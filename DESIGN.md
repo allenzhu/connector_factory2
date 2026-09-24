@@ -1,0 +1,832 @@
+# Kafka Connect 插件改写 Harness 设计
+
+> 状态：Draft  
+> 日期：2026-09-24
+
+## 1. 背景
+
+本项目用于将一个可运行的 Kafka Connect 插件 ZIP 转换为可维护、可构建、可测试、可重新发布的 Maven 源码工程。
+
+系统以原始插件的实际运行行为为基线，通过静态分析、动态执行、反编译、依赖还原和源码改写生成新工程。生成工程必须能够重新构建插件 ZIP，并在 Kafka Connect 中通过与原始插件一致的端到端测试。
+
+整个过程采用证据驱动的半自动化方式。系统不承诺任意插件都能自动转换成功；遇到信息不足、环境缺失或当前能力无法处理的情况时，阶段可以请求人工介入或明确声明不支持。
+
+## 2. 目标与非目标
+
+### 2.1 目标
+
+1. 以插件名称和原始 ZIP 作为最小输入创建唯一工作项。
+2. 提取插件版本、内容指纹、文件清单和组件信息。
+3. 实际运行原始插件，建立可复现、可机器判定的行为基线。
+4. 将插件自有 class 恢复为可读 Java 源码。
+5. 将可公开获取的第三方依赖还原为 Maven 坐标。
+6. 去除 License 校验逻辑和相关依赖，并移除指定的 Confluent copyright 声明。
+7. 将插件自有实现从 `io.confluent.*` 迁移到 `io.automq.*`。
+8. 默认保持原插件的外部运行契约兼容。
+9. 生成包含源码模块、distribution 模块和 `e2e-tests` 模块的 Maven 多模块工程。
+10. 使用 Kafka 和 Kafka Connect 3.9.1 执行生成插件的 E2E 测试。
+11. E2E 失败后形成结构化问题记录，由 Optimize 修复并重新执行 E2E。
+12. 仅发布当前源码最近一次 E2E 成功验证过的插件 ZIP。
+
+### 2.2 非目标
+
+1. 不保证任意第三方 ZIP 都能成功恢复为源码工程。
+2. 不要求新旧实现的源码结构、内部算法或字节码一致。
+3. 不要求测试结果逐字节一致；允许预先声明且可解释的规范化和容差。
+4. 首版不支持多用户或多租户隔离。
+5. 首版假设所有输入 ZIP 均可信，允许阶段直接在宿主机执行。
+6. 不建设跨 Connector 共享的外部系统 Test Environment Provider 框架。
+7. 不将许可证或授权判断作为流水线硬门禁。
+8. 不使用数据库作为工作项和流水线状态的必要依赖。
+
+## 3. 核心设计原则
+
+### 3.1 行为证据优先
+
+反编译源码只能帮助理解实现，不能单独证明插件行为。Evaluate 必须成功运行原始插件，并以外部可观察结果建立行为基线。
+
+### 3.2 外部可观察语义等价
+
+新插件不要求复制原实现细节，但必须在约定的测试范围内保持以下外部语义：
+
+- Connector 类型和入口类契约；
+- 配置键、默认值、校验规则和敏感配置行为；
+- 数据范围、映射规则及 key/value/header/schema；
+- topic、partition 和外部对象之间的映射；
+- Task 划分、再分配和扩缩容行为；
+- offset/checkpoint 提交与故障恢复位置；
+- 消息保障、幂等性、重复范围和顺序性；
+- 错误分类、重试、容错和 DLQ 行为；
+- 批处理、背压和性能边界；
+- Schema 演进行为；
+- 日志、指标和主要运维操作；
+- 外部系统、Kafka Connect worker 和 Kafka 中断后的恢复结果。
+
+时间戳、随机 ID、临时路径、批次边界等非确定内容必须通过显式规范化器或容差处理，不允许在断言中无条件忽略。
+
+### 3.3 Core 轻量，Skill 承载领域能力
+
+Harness Core 只实现确定性的编排和文件契约，不包含插件分析、反编译、源码改写或 Connector 专属测试逻辑。
+
+六个阶段 Skill 独立承担各自领域工作，通过标准文件与 Harness Core 交互。
+
+### 3.4 文件即状态
+
+工作项、任务、结果和证据全部保存到文件系统。`task.yaml` 和 `result.yaml` 用于机器处理，`report.md` 用于人工阅读，`outputs/` 保存可供后续阶段消费的产物，`evidence/` 保存支持阶段结论的原始证据。
+
+### 3.5 历史 attempt 不覆盖
+
+每次执行阶段都创建新的 `attempt_id`。已完成 attempt 的任务、结果、报告和证据不得被后续重试覆盖。
+
+`project/` 是当前可编辑源码状态，不要求每次修改都创建不可变源码快照。
+
+## 4. 总体架构
+
+```text
+                         +------------------+
+                         |   Harness Core   |
+                         |------------------|
+                         | work item        |
+                         | state transition |
+                         | attempt          |
+                         | schema/checksum  |
+                         | skill dispatch   |
+                         +---------+--------+
+                                   |
+        +-------------+------------+-------------+-------------+
+        |             |            |             |             |
+     Init Skill   Evaluate Skill  Magic Skill  Optimize Skill  E2E Skill
+                                                                  |
+                                                             Publish Skill
+        |             |            |             |             |
+        +-------------+------------+-------------+-------------+
+                                   |
+                      work-items/<work_item_id>/
+```
+
+### 4.1 Harness Core 职责
+
+Harness Core 负责：
+
+- 创建和定位工作项；
+- 以源 ZIP SHA-256 保证一个源 ZIP 只对应一个工作项；
+- 创建唯一 `attempt_id`；
+- 生成阶段 `task.yaml`；
+- 调用对应阶段 Skill；
+- 校验 `result.yaml` 和必要输出；
+- 更新 `pipeline.yaml`；
+- 执行状态迁移、重试和断点恢复；
+- 对关键元数据采用临时文件加原子重命名写入；
+- 防止同一工作项被两个 Core 进程同时修改；
+- 计算源码和发布产物指纹；
+- 将中断且未产生结果的 attempt 收敛为 `FAILED`，再创建新 attempt。
+
+Harness Core 不负责：
+
+- 理解 Connector 业务行为；
+- 编写或修改 Connector 源码；
+- 决定具体外部系统如何启动；
+- 生成 Connector 专属测试数据；
+- 分析 E2E 失败的业务根因。
+
+### 4.2 阶段 Skill
+
+建议使用以下 Skill 目录：
+
+```text
+skills/
+├── connector-init/
+├── connector-evaluate/
+├── connector-magic/
+├── connector-optimize/
+├── connector-e2e/
+└── connector-publish/
+```
+
+每个 Skill 必须：
+
+1. 读取当前 attempt 的 `task.yaml`。
+2. 只消费 `task.yaml` 明确引用的输入。
+3. 在当前 attempt 下生成 `result.yaml`、`report.md`、`outputs/` 和 `evidence/`。
+4. 不直接修改 `pipeline.yaml` 或其他 attempt 的内容。
+5. 对所有结论提供可定位的输出或证据引用。
+6. 返回四种结果之一：`SUCCEEDED`、`FAILED`、`NEEDS_HUMAN`、`UNSUPPORTED`。
+
+Magic 和 Optimize 可以修改 `project/`；Publish 可以写入 `releases/`。其他 Skill 原则上不得修改这两个目录中的源码或发布内容。
+
+## 5. 目录结构
+
+```text
+connector_factory2/
+├── README.md
+├── DESIGN.md
+├── .gitignore
+├── skills/
+│   ├── connector-init/
+│   ├── connector-evaluate/
+│   ├── connector-magic/
+│   ├── connector-optimize/
+│   ├── connector-e2e/
+│   └── connector-publish/
+└── work-items/
+    └── <work_item_id>/
+        ├── work-item.yaml
+        ├── pipeline.yaml
+        ├── inputs/
+        │   ├── source.zip
+        │   └── documents/
+        ├── project/
+        │   └── <connector_name>/
+        ├── stages/
+        │   ├── 01-init/
+        │   │   └── attempts/<attempt_id>/
+        │   │       ├── task.yaml
+        │   │       ├── result.yaml
+        │   │       ├── report.md
+        │   │       ├── outputs/
+        │   │       └── evidence/
+        │   ├── 02-evaluate/
+        │   │   └── attempts/<attempt_id>/...
+        │   ├── 03-magic/
+        │   │   └── attempts/<attempt_id>/...
+        │   ├── 04-optimize/
+        │   │   └── attempts/<attempt_id>/...
+        │   ├── 05-e2e/
+        │   │   └── attempts/<attempt_id>/...
+        │   └── 06-publish/
+        │       └── attempts/<attempt_id>/...
+        └── releases/
+            └── <connector_name>/
+                ├── <connector_name>_<version>.zip
+                ├── <connector_name>_<version>.zip.sha256
+                └── release.yaml
+```
+
+`inputs/source.zip` 是原始 ZIP 的工作项内持久化副本。`work-item.yaml` 同时记录用户提供的原始路径和该副本路径。官方文档、示例配置或其他补充材料保存在 `inputs/documents/`，并记录内容指纹。
+
+## 6. 文件契约
+
+所有 YAML 文件必须包含 `schema_version`。时间统一使用带时区的 ISO 8601 格式。
+
+### 6.1 `work-item.yaml`
+
+`work-item.yaml` 保存不会随阶段执行频繁变化的工作项身份和输入信息。
+
+```yaml
+schema_version: 1
+work_item_id: jdbc-source-a1b2c3d4
+created_at: 2026-09-24T10:00:00+08:00
+
+connector:
+  name: jdbc-source
+  normalized_name: jdbc-source
+  version: 1.2.3
+
+source:
+  original_path: /path/to/jdbc-source.zip
+  stored_path: inputs/source.zip
+  sha256: "..."
+  size_bytes: 12345678
+
+documents:
+  - path: inputs/documents/official-guide.pdf
+    kind: official_documentation
+    sha256: "..."
+
+execution_assumptions:
+  trust_model: trusted_single_user
+  execution_mode: host
+```
+
+源 ZIP 的 SHA-256 是去重身份。用户再次提交相同内容的 ZIP 时，Core 返回已有 `work_item_id`，不创建第二个工作项。
+
+### 6.2 `pipeline.yaml`
+
+`pipeline.yaml` 是阶段执行摘要，不替代各 attempt 的 `result.yaml`。
+
+```yaml
+schema_version: 1
+work_item_id: jdbc-source-a1b2c3d4
+pipeline_version: 1
+updated_at: 2026-09-24T11:00:00+08:00
+current_stage: publish
+
+stages:
+  init:
+    selected_attempt: init-0001
+    attempts: [init-0001]
+    status: SUCCEEDED
+  evaluate:
+    selected_attempt: evaluate-0002
+    attempts: [evaluate-0001, evaluate-0002]
+    status: SUCCEEDED
+  magic:
+    selected_attempt: magic-0001
+    attempts: [magic-0001]
+    status: SUCCEEDED
+  optimize:
+    selected_attempt: optimize-0002
+    attempts: [optimize-0001, optimize-0002]
+    status: SUCCEEDED
+  e2e:
+    selected_attempt: e2e-0002
+    attempts: [e2e-0001, e2e-0002]
+    status: SUCCEEDED
+  publish:
+    selected_attempt: null
+    attempts: []
+    status: null
+```
+
+未执行阶段的 `status` 为 `null`。执行中的 attempt 以已经存在 `task.yaml` 但尚不存在 `result.yaml` 表示，不额外扩展阶段结果枚举。
+
+### 6.3 `task.yaml`
+
+`task.yaml` 是 Core 发给 Skill 的不可变任务描述。
+
+```yaml
+schema_version: 1
+work_item_id: jdbc-source-a1b2c3d4
+attempt_id: e2e-0002
+stage: e2e
+created_at: 2026-09-24T11:00:00+08:00
+
+skill:
+  name: connector-e2e
+  version: 1
+
+paths:
+  work_item: .
+  source_zip: inputs/source.zip
+  project: project/jdbc-source
+  attempt: stages/05-e2e/attempts/e2e-0002
+
+inputs:
+  evaluate_result: stages/02-evaluate/attempts/evaluate-0002/result.yaml
+  baseline: stages/02-evaluate/attempts/evaluate-0002/outputs/behavior-baseline.yaml
+  previous_issues: stages/05-e2e/attempts/e2e-0001/outputs/issues.yaml
+
+runtime:
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1
+```
+
+实际路径应使用从工作项根目录可稳定解析的相对路径，Core 在调用 Skill 前负责解析和校验。
+
+### 6.4 `result.yaml`
+
+```yaml
+schema_version: 1
+work_item_id: jdbc-source-a1b2c3d4
+attempt_id: e2e-0002
+stage: e2e
+status: SUCCEEDED
+started_at: 2026-09-24T11:00:01+08:00
+finished_at: 2026-09-24T11:23:45+08:00
+summary: All required baseline scenarios passed.
+
+outputs:
+  - path: outputs/test-summary.yaml
+    sha256: "..."
+  - path: outputs/tested-artifact.zip
+    sha256: "..."
+
+evidence:
+  - path: evidence/maven.log
+  - path: evidence/connect-worker.log
+  - path: evidence/scenarios/
+
+issues: []
+project_fingerprint: "..."
+```
+
+状态要求：
+
+- `SUCCEEDED`：本阶段所有强制验收条件满足。
+- `FAILED`：本次尝试未成功，但修复或重试后可能继续。
+- `NEEDS_HUMAN`：缺少无法可靠自动推导的信息、环境、凭据或决策。必须列出所需人工动作。
+- `UNSUPPORTED`：当前 Harness 能力明确无法处理，必须说明不支持的能力和证据。
+
+`FAILED`、`NEEDS_HUMAN` 和 `UNSUPPORTED` 必须在 `issues` 中至少包含一个结构化问题。
+
+### 6.5 `report.md`
+
+`report.md` 面向人工阅读，至少包含：
+
+- 本次 attempt 的目标；
+- 执行概要；
+- 关键发现；
+- 验收结果；
+- 失败或不支持原因；
+- 输出和证据索引；
+- 下一步建议。
+
+### 6.6 问题记录
+
+E2E 失败必须生成 `outputs/issues.yaml`，供 Optimize 直接消费。
+
+```yaml
+schema_version: 1
+issues:
+  - id: E2E-OFFSET-001
+    category: offset_recovery
+    severity: critical
+    scenario: worker-restart-after-partial-batch
+    summary: Generated connector replays committed records after restart.
+    expected: Resume after offset 120 without duplicate output.
+    actual: Records 111 through 120 were emitted again.
+    reproducible: true
+    evidence:
+      - evidence/scenarios/worker-restart/connect-worker.log
+      - evidence/scenarios/worker-restart/observed-records.json
+    suggested_action: Inspect offset commit timing in JdbcSourceTask.
+```
+
+## 7. 状态机
+
+主流程如下：
+
+```text
+Init -> Evaluate -> Magic -> Optimize -> E2E -> Publish
+                              ^          |
+                              |          |
+                              +-- FAILED-+
+```
+
+状态迁移规则：
+
+1. 当前阶段 `SUCCEEDED` 后进入下一阶段。
+2. E2E 返回 `FAILED` 时，将问题记录作为输入创建新的 Optimize attempt。
+3. Optimize 修复完成并返回 `SUCCEEDED` 后，创建新的 E2E attempt。
+4. 任一阶段返回 `NEEDS_HUMAN` 时暂停推进；人工补充输入后，为同一阶段创建新 attempt。
+5. 任一阶段返回 `UNSUPPORTED` 时终止自动推进，但保留全部工作项和证据。
+6. 非 E2E 阶段返回 `FAILED` 时默认停留在当前阶段，由操作者或策略决定是否重试。
+7. Publish 只有在当前 `project/` 与最近一次成功 E2E 的 `project_fingerprint` 一致时才能开始。
+8. Publish 成功后流水线完成；Publish 不再修改 `project/`。
+
+Optimize 在第一次 E2E 前以 `initial` 模式运行，用于完成编译、依赖、格式和工程结构检查；由 E2E 失败触发时以 `repair` 模式运行。
+
+## 8. 阶段设计
+
+### 8.1 Init
+
+#### 职责
+
+- 接收插件名称、ZIP 和可选补充文档；
+- 计算 ZIP SHA-256，并检查是否已有对应工作项；
+- 将 ZIP 和文档复制到工作项的 `inputs/`；
+- 从 ZIP 中提取版本；
+- 建立 ZIP 文件清单和嵌套 JAR 清单；
+- 记录每个文件的路径、大小和内容指纹；
+- 提取 Manifest、Maven `pom.properties`、插件描述文件和 ServiceLoader 文件；
+- 记录 Init 证据。
+
+#### 版本提取顺序
+
+版本按以下顺序解析，并记录所有候选值及选择理由：
+
+1. 明确的插件描述文件；
+2. `META-INF/maven/**/pom.properties`；
+3. `META-INF/MANIFEST.MF` 中的实现或 Bundle 版本；
+4. ZIP 文件名。
+
+候选值冲突且无法可靠判断时返回 `NEEDS_HUMAN`。
+
+#### 主要输出
+
+```text
+outputs/
+├── archive-manifest.yaml
+├── component-inventory.yaml
+└── version-detection.yaml
+```
+
+#### 成功条件
+
+- 工作项身份和输入副本已持久化；
+- 源 ZIP 指纹和清单完整；
+- 插件版本已确定；
+- ZIP 可以正常解压和读取。
+
+### 8.2 Evaluate
+
+#### 职责
+
+Evaluate 同时进行静态分析和原始插件动态执行。
+
+静态分析用于发现：
+
+- 所有 Connector、Task 及附属组件类；
+- source/sink 类型；
+- 配置项、默认值、验证器和推荐值；
+- 外部系统类型和客户端依赖；
+- Task 划分和分配逻辑；
+- offset/checkpoint 结构；
+- 重试、错误、DLQ 和容错逻辑；
+- 批处理、线程、队列和背压机制；
+- Schema 处理；
+- 动态类加载、反射、ServiceLoader 和类名配置；
+- 日志、指标及运维入口；
+- License 和 Confluent 私有依赖范围。
+
+动态执行用于证明实际行为。没有成功运行原始插件，不得返回 `SUCCEEDED`。
+
+#### 测试环境
+
+- Kafka 和 Kafka Connect 使用原生 3.9.1 版本；
+- 外部软件优先使用 Testcontainers 启动本地 Docker 服务；
+- 云服务可使用语义足够的模拟器，例如 MinIO 或 Azurite；
+- 环境定义属于当前 Connector，不抽象为跨 Connector Provider；
+- 无法自动得到有效环境、配置或测试数据时返回 `NEEDS_HUMAN`。
+
+#### 必须评估的行为维度
+
+1. 数据范围与映射语义。
+2. Task 划分、分配与弹性。
+3. Offset、Checkpoint 与故障恢复。
+4. 消息保障、幂等性与顺序性。
+5. 错误处理、异常处理和重试策略。
+6. 批处理、性能与背压。
+7. Schema 与数据演进。
+8. 可观测性与运维操作。
+9. 外部系统中断后恢复和最终一致性。
+10. Kafka Connect worker 中断后恢复和最终一致性。
+11. Kafka 中断后恢复和最终一致性。
+
+对不适用的维度必须给出不适用理由，不能直接省略。
+
+#### 行为基线
+
+每个场景至少描述：
+
+- 场景 ID 和适用能力；
+- 原始 ZIP 指纹；
+- Connector 类；
+- 固定配置和环境版本；
+- 初始数据和操作步骤；
+- 故障注入及恢复步骤；
+- 预期外部结果；
+- 规范化规则和允许容差；
+- 实际结果摘要；
+- 原始证据路径。
+
+#### 主要输出
+
+```text
+outputs/
+├── analysis/
+│   ├── connectors.yaml
+│   ├── configuration.yaml
+│   ├── dependencies.yaml
+│   ├── dynamic-loading.yaml
+│   └── behavior-analysis.md
+├── behavior-baseline.yaml
+├── e2e-scenarios.yaml
+└── normalization-rules.yaml
+```
+
+`e2e-scenarios.yaml` 是与 Maven 工程无关的场景定义。Magic 将其固化为 `e2e-tests` 模块。
+
+#### 成功条件
+
+- 原始插件已在 Kafka Connect 3.9.1 中被发现并成功启动；
+- 所有必须且适用的基线场景成功执行；
+- 行为结论均能追溯到输入、输出、日志、offset 或环境证据；
+- 已形成可供生成插件复用的场景和断言。
+
+### 8.3 Magic
+
+#### 职责
+
+- 识别插件自有 JAR 和第三方依赖 JAR；
+- 将插件自有 class 反编译为 Java 源码；
+- 按原始组件边界或合理内聚边界组织 Maven 模块；
+- 将可公开获取的依赖替换为 Maven 坐标；
+- 从 Maven Central 和 Confluent 公共仓库解析依赖；
+- 去除 License 校验代码、License 依赖和指定版权声明；
+- 对仍被使用且无法公开解析的通用私有工具依赖进行源码改写；
+- 将插件自有实现包从 `io.confluent.*` 迁移到 `io.automq.*`；
+- 修复反编译产生的语法、泛型、桥接方法和控制流问题；
+- 修复反射、ServiceLoader、Manifest 和配置中的动态类名；
+- 生成 distribution 和 `e2e-tests` 模块；
+- 保持外部运行契约兼容。
+
+#### 包名迁移规则
+
+1. 插件自有实现迁移到 `io.automq.*`。
+2. 公共第三方依赖的包名不得机械重命名；引用必须继续匹配真实依赖。
+3. 原始 Connector/Task FQCN 若属于运行契约，可保留薄兼容入口类作为例外。
+4. 兼容入口只负责委托到 `io.automq.*` 实现，不承载主要业务逻辑。
+5. 字符串类名、配置默认值、ServiceLoader 文件和 Manifest 必须同步处理。
+
+#### Maven 工程结构
+
+```text
+<connector_name>/
+├── pom.xml
+├── <source-module-1>/
+│   ├── pom.xml
+│   └── src/main/...
+├── <source-module-2>/
+│   ├── pom.xml
+│   └── src/main/...
+├── distribution/
+│   ├── pom.xml
+│   └── src/assembly/...
+└── e2e-tests/
+    ├── pom.xml
+    └── src/test/...
+```
+
+根 POM 统一管理：
+
+- module 列表；
+- Java 和 Maven 插件版本；
+- dependency management；
+- Maven Central 和 Confluent 公共仓库；
+- 编译、测试、格式和打包规则。
+
+Kafka Connect API、Kafka 客户端以及 worker 已提供的依赖应根据运行时要求使用 `provided` 或等价方式，避免 distribution 中出现冲突副本。
+
+#### `e2e-tests` 生成规则
+
+- 将 Evaluate 的场景、测试数据、规范化器和断言固化为测试代码；
+- 使用 Testcontainers 管理 Kafka、Kafka Connect 和 Connector 专属外部依赖；
+- 测试应支持指定待测插件 ZIP；
+- 原始 ZIP 基线证据与生成 ZIP 的结果使用相同语义断言；
+- 不依赖跨 Connector 的共享环境 Provider。
+
+#### distribution 规则
+
+- 直接依赖源码模块；
+- 生成可解压到 Kafka Connect `plugin.path` 的 ZIP；
+- 包含运行必需的项目 JAR 和第三方运行时依赖；
+- 排除测试依赖、构建工具、Kafka Connect 已提供依赖和无用 License 组件；
+- 处理重复资源、签名文件和 ServiceLoader 合并；
+- 产物名包含 Connector 名称和版本。
+
+#### 成功条件
+
+- Maven 工程结构完整；
+- `mvn clean package -DskipTests` 成功；
+- distribution ZIP 可以生成；
+- Evaluate 场景已经进入 `e2e-tests`；
+- 没有未解释的插件自有二进制 JAR 替代源码模块；
+- 所有无法恢复或仍有风险的内容已记录。
+
+### 8.4 Optimize
+
+#### 职责
+
+Optimize 有两种执行模式。
+
+`initial` 模式：
+
+- 修复编译和依赖收敛问题；
+- 清理反编译残留和不可读结构；
+- 统一格式；
+- 检查动态加载资源；
+- 检查 distribution 内容；
+- 执行基础单元测试和静态检查。
+
+`repair` 模式：
+
+- 消费最近一次 E2E 的 `issues.yaml`；
+- 根据证据定位行为差异；
+- 修改源码、依赖、打包配置或测试环境；
+- 增加必要的回归测试；
+- 在报告中建立 issue 到修改内容的映射。
+
+Optimize 不得通过无条件放宽断言、删除失败场景或扩大容差来隐藏实现问题。确需修改基线时，必须说明原基线错误的证据，并重新执行原始插件验证。
+
+#### 成功条件
+
+- 工程可以完成要求的构建检查；
+- 本 attempt 目标中的问题已解决或有明确结论；
+- 没有通过削弱有效行为断言规避失败；
+- 修改和证据已记录。
+
+### 8.5 E2E
+
+#### 职责
+
+1. 计算测试前的源码内容指纹。
+2. 执行干净 Maven 构建。
+3. 生成 distribution ZIP。
+4. 启动 Kafka、Kafka Connect 3.9.1 和 Connector 专属外部依赖。
+5. 验证插件发现、Connector 创建和 Task 启动。
+6. 执行 Evaluate 定义的全部适用场景。
+7. 根据规范化规则比较新插件结果与行为基线。
+8. 收集 worker 日志、Connector 状态、offset、数据结果和必要指标。
+9. 测试结束后清理本次创建的容器、网络和临时资源。
+10. 成功时保存实际测试过的 ZIP；失败时生成结构化问题记录。
+
+源码内容指纹必须排除 `target/`、临时日志、IDE 文件和其他构建生成内容，只覆盖会影响源码构建结果的文件。
+
+#### 主要输出
+
+```text
+outputs/
+├── test-summary.yaml
+├── issues.yaml
+├── project-fingerprint.txt
+├── tested-artifact.zip
+└── tested-artifact.zip.sha256
+```
+
+#### 成功条件
+
+- Maven clean build 成功；
+- 插件 ZIP 在 Kafka Connect 3.9.1 中可发现并运行；
+- 所有强制场景通过；
+- 生成结果符合行为基线和明确容差；
+- 实际测试 ZIP、项目指纹和完整证据已保存。
+
+任一强制场景失败时 E2E 返回 `FAILED`，并触发下一轮 Optimize。
+
+### 8.6 Publish
+
+#### 职责
+
+- 获取最近一次 `SUCCEEDED` 的 E2E attempt；
+- 重新计算当前 `project/` 内容指纹；
+- 验证其与成功 E2E 记录的 `project_fingerprint` 一致；
+- 复制该 E2E attempt 中的 `tested-artifact.zip`，不重新构建未测试产物；
+- 按 `<connector_name>_<version>.zip` 命名；
+- 生成 SHA-256 和 `release.yaml`；
+- 记录源 ZIP、项目指纹、测试产物指纹和关键 attempt 引用。
+
+若当前项目指纹已变化，Publish 返回 `FAILED`，流水线必须重新执行 E2E。
+
+#### `release.yaml`
+
+```yaml
+schema_version: 1
+connector_name: jdbc-source
+version: 1.2.3
+published_at: 2026-09-24T12:00:00+08:00
+artifact: jdbc-source_1.2.3.zip
+artifact_sha256: "..."
+source_zip_sha256: "..."
+project_fingerprint: "..."
+evaluate_attempt: evaluate-0002
+e2e_attempt: e2e-0002
+publish_attempt: publish-0001
+```
+
+#### 成功条件
+
+- 发布 ZIP 与最近一次成功 E2E 实际测试的 ZIP 内容一致；
+- 当前源码指纹没有变化；
+- ZIP、checksum 和 release 元数据均已写入 `releases/`。
+
+## 9. 运行契约兼容性
+
+默认目标是 drop-in compatible，而不是内部实现兼容。至少应保持：
+
+- 原 Connector 入口类可继续使用，或存在明确且自动适配的兼容入口；
+- source/sink 类型不变；
+- 配置键、默认值、验证规则和推荐值兼容；
+- 配置中的类名和扩展点可正确加载；
+- plugin.path 部署方式兼容；
+- topic、record、schema、offset 和错误语义兼容；
+- 用户可观察的指标和日志能力不发生无记录的破坏性变化。
+
+确实无法保持的契约必须在 Evaluate、Magic 和 release 元数据中明确记录，并作为 breaking change 处理。未经记录的契约变化视为 E2E 失败。
+
+## 10. 依赖恢复策略
+
+依赖按以下顺序处理：
+
+1. 从嵌套 JAR 的 `pom.properties`、Manifest 和文件内容识别 Maven 坐标。
+2. 优先从 Maven Central 解析。
+3. 其次从 Confluent 公共仓库解析。
+4. 对插件自有 JAR 恢复为源码模块。
+5. 对 License 专用依赖删除调用并移除依赖。
+6. 对不可公开获取但功能通用且范围较小的私有依赖进行源码改写。
+7. 无法可靠恢复且影响核心行为时返回 `NEEDS_HUMAN` 或 `UNSUPPORTED`。
+
+禁止仅因构建方便而把所有原始 JAR 原样放入 distribution。所有保留的二进制依赖都必须有来源、用途和必要性说明。
+
+## 11. 证据模型
+
+证据用于证明阶段结论，不等同于报告摘要。证据应尽量保留原始形式，并通过索引文件关联场景。
+
+典型证据包括：
+
+- ZIP、JAR、class 和源码指纹；
+- Manifest、ServiceLoader 和 Maven 元数据；
+- 静态分析结果；
+- Connector 配置，敏感值需脱敏；
+- Docker 镜像和运行环境版本；
+- 输入夹具和外部系统最终状态；
+- Kafka records、headers、schemas 和 offsets；
+- Connect REST 状态；
+- worker、Connector、Task 和外部系统日志；
+- 故障注入与恢复时间线；
+- Maven 构建、测试和依赖树日志；
+- distribution ZIP 内容清单和 SHA-256。
+
+每个基线场景和 E2E 场景必须能从断言追溯到对应证据。
+
+## 12. 宿主执行模型
+
+首版运行假设如下：
+
+- 单用户；
+- 所有 ZIP 均可信；
+- Core 和 Skill 可以在宿主机直接执行；
+- Maven、JDK、反编译工具和 Docker 在宿主机可用；
+- Testcontainers 使用宿主机 Docker；
+- 各 attempt 仍需设置合理超时，并清理自行创建的容器和网络；
+- 工作项之间通过目录边界和命名隔离，不提供恶意代码安全隔离。
+
+该模型不能直接作为多租户服务部署。未来支持不可信输入时，需要增加独立 runner、专用 Docker daemon、网络策略、资源配额和凭据隔离，但这些不属于首版范围。
+
+## 13. 建议的 Core 命令
+
+具体实现语言不在本文限定范围内。首版可以实现为本地 CLI：
+
+```text
+harness init --name <name> --zip <path> [--document <path> ...]
+harness run --work-item <id> [--until <stage>]
+harness resume --work-item <id>
+harness retry --work-item <id> --stage <stage>
+harness status --work-item <id>
+```
+
+命令语义：
+
+- `init`：创建或返回已存在工作项，并执行 Init。
+- `run`：从当前可执行阶段继续推进。
+- `resume`：人工补充信息后继续当前阶段。
+- `retry`：为指定阶段创建新 attempt，不覆盖历史。
+- `status`：读取文件并展示当前状态、阻塞问题和关键产物。
+
+## 14. 验收标准
+
+Harness 首版完成的总体验收标准：
+
+1. 相同 ZIP 重复 Init 不产生第二个工作项。
+2. 六个阶段均通过统一 task/result 契约执行。
+3. 任一阶段的结果可从报告追溯到 outputs 和 evidence。
+4. Evaluate 无法运行原插件时不会错误返回成功。
+5. Magic 能生成符合约定结构的 Maven 多模块工程。
+6. 生成工程可以通过 Maven 构建 distribution ZIP。
+7. E2E 使用 Kafka 和 Kafka Connect 3.9.1 执行原始行为场景。
+8. E2E 失败会生成 Optimize 可直接消费的结构化问题。
+9. Optimize 与 E2E 可以循环执行且不覆盖历史 attempt。
+10. Publish 不会发布源码变化后未经重新测试的 ZIP。
+11. 最终 release ZIP 能部署到 Kafka Connect 并成功运行。
+
+## 15. 推荐实施顺序
+
+1. 定义并校验 YAML Schema、目录约定和 attempt 生命周期。
+2. 实现轻量 Harness Core、工作项去重和状态迁移。
+3. 实现 Init Skill，完成输入持久化、指纹和清单。
+4. 实现 Evaluate Skill 的组件发现、行为模型和基线执行框架。
+5. 实现 Magic Skill 的 JAR 分类、反编译、依赖恢复和 Maven 工程生成。
+6. 实现 Connector 内自包含的 `e2e-tests` 生成与执行。
+7. 实现 Optimize/E2E 闭环和结构化问题协议。
+8. 实现 Publish 门禁、版本化 ZIP、checksum 和 release 元数据。
+9. 使用至少一个 source Connector 和一个 sink Connector 验证完整流水线。
