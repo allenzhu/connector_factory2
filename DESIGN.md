@@ -1,7 +1,7 @@
 # Kafka Connect 插件改写 Harness 设计
 
 > 状态：Draft  
-> 日期：2026-09-24
+> 日期：2026-09-25
 
 ## 1. 背景
 
@@ -9,7 +9,7 @@
 
 系统以原始插件的实际运行行为为基线，通过静态分析、动态执行、反编译、依赖还原和源码改写生成新工程。生成工程必须能够重新构建插件 ZIP，并在 Kafka Connect 中通过与原始插件一致的端到端测试。
 
-整个过程采用证据驱动的半自动化方式。系统不承诺任意插件都能自动转换成功；遇到信息不足、环境缺失或当前能力无法处理的情况时，阶段可以请求人工介入或明确声明不支持。
+整个过程采用证据驱动的半自动化方式。首版以“人工触发单个阶段、Skill 完成阶段任务”为主要执行方式，便于调试和审计。后续增加独立的流程编排 Skill，将相同的阶段入口串联起来实现自动执行。系统不承诺任意插件都能自动转换成功；遇到信息不足、环境缺失或当前能力无法处理的情况时，阶段可以请求人工介入或明确声明不支持。
 
 ## 2. 目标与非目标
 
@@ -28,6 +28,7 @@
 11. 使用 Kafka 和 Kafka Connect 3.9.1 执行生成插件的 E2E 测试。
 12. E2E 失败后形成结构化问题记录，由 Optimize 修复并重新执行 E2E。
 13. 仅发布当前源码最近一次 E2E 成功验证过的插件 ZIP。
+14. 每个阶段都可以独立人工触发和重复执行；在此基础上支持可选的整体自动编排。
 
 ### 2.2 非目标
 
@@ -67,9 +68,9 @@
 
 ### 3.3 Core 轻量，Skill 承载领域能力
 
-Harness Core 只实现确定性的编排和文件契约，不包含插件分析、反编译、源码改写或 Connector 专属测试逻辑。
+Harness Core 是所有 Skill 共用的轻量公共代码，只实现确定性的持久化、文件契约和阶段执行生命周期，不包含插件分析、反编译、源码改写或 Connector 专属测试逻辑。它不主动决定下一阶段，也不承担整体流程调度。
 
-六个阶段 Skill 独立承担各自领域工作，通过标准文件与 Harness Core 交互。
+六个阶段 Skill 独立承担各自领域工作，通过标准文件和 Harness Core 交互。每个阶段 Skill 都可以被人工直接触发；流程编排 Skill 只是后续增加的上层调用者。
 
 ### 3.4 文件即状态
 
@@ -84,44 +85,61 @@ Harness Core 只实现确定性的编排和文件契约，不包含插件分析�
 ## 4. 总体架构
 
 ```text
-                         +------------------+
-                         |   Harness Core   |
-                         |------------------|
-                         | work item        |
-                         | state transition |
-                         | attempt          |
-                         | schema/checksum  |
-                         | skill dispatch   |
-                         +---------+--------+
-                                   |
-        +-------------+------------+-------------+-------------+
-        |             |            |             |             |
-     Init Skill   Evaluate Skill  Magic Skill  Optimize Skill  E2E Skill
-                                                                  |
-                                                             Publish Skill
-        |             |            |             |             |
-        +-------------+------------+-------------+-------------+
-                                   |
-                      work-items/<work_item_id>/
+                         人工触发
+                             |
+                   +---------v----------+
+                   |    阶段 Skill      |
+                   | Init/Evaluate/...  |
+                   +---------+----------+
+                             |
+                   +---------v----------+
+                   |    Harness Core    |
+                   |--------------------|
+                   | persistence        |
+                   | standard formats   |
+                   | attempt lifecycle  |
+                   | prerequisite check |
+                   | checksum/locking   |
+                   +---------+----------+
+                             |
+                work-items/<work_item_id>/
+
+     后续可选自动模式：
+
+                   +--------------------+
+                   | 流程编排 Skill      |
+                   | scheduling only     |
+                   +---------+----------+
+                             |
+                   调用相同的阶段入口
+                             |
+                         阶段 Skill
 ```
 
 ### 4.1 Harness Core 职责
 
-Harness Core 负责：
+Harness Core 作为公共代码库被每个阶段 Skill 和流程编排 Skill 使用，负责：
 
 - 创建和定位工作项；
 - 根据源链接临时获取 ZIP，并在每次使用前校验内容指纹；
 - 以源 ZIP SHA-256 保证一个源 ZIP 只对应一个工作项；
+- 解析阶段依赖，并使用各前置阶段最新的成功结果；
 - 创建唯一 `attempt_id`；
 - 生成阶段 `task.yaml`；
-- 调用对应阶段 Skill；
+- 提供统一的阶段执行入口和结果提交接口；
 - 校验 `result.yaml` 和必要输出；
 - 更新 `pipeline.yaml`；
-- 执行状态迁移、重试和断点恢复；
 - 对关键元数据采用临时文件加原子重命名写入；
 - 防止同一工作项被两个 Core 进程同时修改；
 - 计算源码和发布产物指纹；
-- 将中断且未产生结果的 attempt 收敛为 `FAILED`，再创建新 attempt。
+- 将中断且未产生结果的 attempt 收敛为 `FAILED`，再允许人工或编排 Skill 创建新 attempt。
+
+阶段 Skill 依赖的最小公共接口可以抽象为：
+
+- `prepare_attempt(work_item_id, stage, trigger)`：校验前置条件、创建 attempt 并生成 `task.yaml`；
+- `load_task(attempt_id)`：读取并校验不可变任务上下文；
+- `commit_result(attempt_id, result)`：校验结果、登记 attempt 并更新 `pipeline.yaml`；
+- `get_latest_successful(stage)`：获取阶段最新成功结果，供后续阶段建立输入引用。
 
 Harness Core 不负责：
 
@@ -129,7 +147,9 @@ Harness Core 不负责：
 - 编写或修改 Connector 源码；
 - 决定具体外部系统如何启动；
 - 生成 Connector 专属测试数据；
-- 分析 E2E 失败的业务根因。
+- 分析 E2E 失败的业务根因；
+- 自动触发下一阶段；
+- 决定 Optimize 的修复策略。
 
 ### 4.2 阶段 Skill
 
@@ -142,19 +162,37 @@ skills/
 ├── connector-magic/
 ├── connector-optimize/
 ├── connector-e2e/
-└── connector-publish/
+├── connector-publish/
+└── connector-orchestrator/
 ```
 
-每个 Skill 必须：
+每个阶段 Skill 必须：
 
-1. 读取当前 attempt 的 `task.yaml`。
+1. 通过 Harness Core 请求创建阶段 attempt，并读取 Core 生成的 `task.yaml`。
 2. 只消费 `task.yaml` 明确引用的输入。
 3. 在当前 attempt 下生成 `result.yaml`、`report.md`、`outputs/` 和 `evidence/`。
-4. 不直接修改 `pipeline.yaml` 或其他 attempt 的内容。
+4. 通过 Harness Core 提交结果，不直接修改 `pipeline.yaml` 或其他 attempt 的内容。
 5. 对所有结论提供可定位的输出或证据引用。
 6. 返回四种结果之一：`SUCCEEDED`、`FAILED`、`NEEDS_HUMAN`、`UNSUPPORTED`。
+7. 不负责调用下一阶段；阶段完成后是否继续由人工或流程编排 Skill 决定。
+
+阶段 Skill 的人工入口和自动入口必须使用同一套 Core API。人工入口用于调试、补充输入和重跑；自动入口由 `connector-orchestrator` 使用。
 
 Magic 和 Optimize 可以修改 `project/`；Publish 可以写入 `releases/`。其他 Skill 原则上不得修改这两个目录中的源码或发布内容。
+
+### 4.3 流程编排 Skill
+
+`connector-orchestrator` 是可选的上层 Skill，首版可以在阶段 Skill 和 Core 稳定后实现。它只负责：
+
+- 读取 `pipeline.yaml` 和各阶段 `result.yaml`；
+- 选择满足前置条件的下一个阶段；
+- 调用与人工执行相同的阶段入口；
+- 在阶段成功后自动推进；
+- 在 `NEEDS_HUMAN`、`UNSUPPORTED` 或普通 `FAILED` 时按策略暂停；
+- 在 E2E 失败时编排 `Optimize -> E2E` 循环；
+- 记录编排运行的策略、次数和停止原因。
+
+它不实现任何 Connector 分析、反编译、源码修改、测试断言或故障注入逻辑，也不复制阶段 Skill 的领域规则。
 
 ## 5. 目录结构
 
@@ -163,13 +201,17 @@ connector_factory2/
 ├── README.md
 ├── DESIGN.md
 ├── .gitignore
+├── harness-core/
+│   ├── README.md
+│   └── <shared implementation>
 ├── skills/
 │   ├── connector-init/
 │   ├── connector-evaluate/
 │   ├── connector-magic/
 │   ├── connector-optimize/
 │   ├── connector-e2e/
-│   └── connector-publish/
+│   ├── connector-publish/
+│   └── connector-orchestrator/
 └── work-items/
     └── <work_item_id>/
         ├── work-item.yaml
@@ -250,47 +292,56 @@ execution_assumptions:
 
 ### 6.2 `pipeline.yaml`
 
-`pipeline.yaml` 是阶段执行摘要，不替代各 attempt 的 `result.yaml`。
+`pipeline.yaml` 是阶段执行摘要，不替代各 attempt 的 `result.yaml`。它记录各阶段最近一次执行和最近一次成功结果，但不代表存在一个必须按顺序推进的“当前阶段”。首版以人工触发为主，因此重新执行某个阶段不会自动删除、修改或标记其后续阶段的历史结果；是否重新执行后续阶段由人工保证，或由流程编排 Skill 根据最新前置结果决定。
 
 ```yaml
 schema_version: 1
 work_item_id: jdbc-source-a1b2c3d4
 pipeline_version: 1
 updated_at: 2026-09-24T11:00:00+08:00
-current_stage: publish
+last_trigger:
+  mode: manual
+  stage: e2e
+  attempt_id: e2e-0002
 
 stages:
   init:
-    selected_attempt: init-0001
+    latest_attempt: init-0001
+    latest_successful_attempt: init-0001
     attempts: [init-0001]
     status: SUCCEEDED
   evaluate:
-    selected_attempt: evaluate-0002
+    latest_attempt: evaluate-0002
+    latest_successful_attempt: evaluate-0002
     attempts: [evaluate-0001, evaluate-0002]
     status: SUCCEEDED
   magic:
-    selected_attempt: magic-0001
+    latest_attempt: magic-0001
+    latest_successful_attempt: magic-0001
     attempts: [magic-0001]
     status: SUCCEEDED
   optimize:
-    selected_attempt: optimize-0002
+    latest_attempt: optimize-0002
+    latest_successful_attempt: optimize-0002
     attempts: [optimize-0001, optimize-0002]
     status: SUCCEEDED
   e2e:
-    selected_attempt: e2e-0002
+    latest_attempt: e2e-0002
+    latest_successful_attempt: e2e-0002
     attempts: [e2e-0001, e2e-0002]
     status: SUCCEEDED
   publish:
-    selected_attempt: null
+    latest_attempt: null
+    latest_successful_attempt: null
     attempts: []
     status: null
 ```
 
-未执行阶段的 `status` 为 `null`。执行中的 attempt 以已经存在 `task.yaml` 但尚不存在 `result.yaml` 表示，不额外扩展阶段结果枚举。
+未执行阶段的 `latest_attempt` 和 `latest_successful_attempt` 为 `null`，其 `status` 为 `null`。`latest_attempt` 指该阶段最近一次已经提交并通过 Core 校验的结果，不论结果状态；`latest_successful_attempt` 指最近一次状态为 `SUCCEEDED` 的结果。阶段前置条件默认引用 `latest_successful_attempt`，而阶段状态展示使用 `latest_attempt` 的状态。历史 attempt 仍保留在 `attempts` 中。执行中的 attempt 以已经存在 `task.yaml` 但尚不存在 `result.yaml` 表示，不额外扩展阶段结果枚举。
 
 ### 6.3 `task.yaml`
 
-`task.yaml` 是 Core 发给 Skill 的不可变任务描述。
+`task.yaml` 是 Core 为一次阶段执行创建的不可变任务描述。它既可以由人工触发，也可以由流程编排 Skill 请求创建。
 
 ```yaml
 schema_version: 1
@@ -298,6 +349,10 @@ work_item_id: jdbc-source-a1b2c3d4
 attempt_id: evaluate-0002
 stage: evaluate
 created_at: 2026-09-24T11:00:00+08:00
+
+trigger:
+  mode: manual
+  requested_by: user
 
 skill:
   name: connector-evaluate
@@ -313,6 +368,11 @@ inputs:
     expected_sha256: "..."
   init_result: stages/01-init/attempts/init-0001/result.yaml
   archive_manifest: stages/01-init/attempts/init-0001/outputs/archive-manifest.yaml
+
+prerequisites:
+  - stage: init
+    attempt_id: init-0001
+    result: stages/01-init/attempts/init-0001/result.yaml
 
 runtime:
   kafka_version: 3.9.1
@@ -392,7 +452,7 @@ issues:
 
 ## 7. 状态机
 
-主流程如下：
+阶段依赖关系如下，但默认不会自动沿依赖关系推进：
 
 ```text
 Init -> Evaluate -> Magic -> Optimize -> E2E -> Publish
@@ -401,20 +461,64 @@ Init -> Evaluate -> Magic -> Optimize -> E2E -> Publish
                               +-- FAILED-+
 ```
 
-状态迁移规则：
+人工执行路径：
 
-1. 当前阶段 `SUCCEEDED` 后进入下一阶段。
-2. E2E 返回 `FAILED` 时，将问题记录作为输入创建新的 Optimize attempt。
-3. Optimize 修复完成并返回 `SUCCEEDED` 后，创建新的 E2E attempt。
-4. 任一阶段返回 `NEEDS_HUMAN` 时暂停推进；人工补充输入后，为同一阶段创建新 attempt。
-5. 任一阶段返回 `UNSUPPORTED` 时终止自动推进，但保留全部工作项和证据。
-6. 非 E2E 阶段返回 `FAILED` 时默认停留在当前阶段，由操作者或策略决定是否重试。
-7. Publish 只有在当前 `project/` 与最近一次成功 E2E 的 `project_fingerprint` 一致时才能开始。
-8. Publish 成功后流水线完成；Publish 不再修改 `project/`。
+```text
+用户选择阶段 -> Harness Core 校验前置条件 -> 创建 attempt
+                                      -> 阶段 Skill 执行
+                                      -> Core 校验并登记 result
+```
+
+自动执行路径：
+
+```text
+流程编排 Skill -> 读取最新阶段结果 -> 调用同一阶段入口
+                                      -> 根据结果决定是否继续
+```
+
+阶段执行规则：
+
+1. 人工可以触发任意阶段，但该阶段的所有前置阶段必须存在 `SUCCEEDED` 的结果。
+2. Core 为每次执行创建新的 `attempt_id`，不覆盖历史 attempt。
+3. 阶段执行使用各前置阶段最新的成功 attempt；前置阶段重新成功后，后续新执行自然使用新的结果。
+4. 阶段成功后，人工模式停止在当前阶段；只有流程编排 Skill 才会按策略自动触发下一阶段。
+5. E2E 返回 `FAILED` 时，人工可以根据问题记录触发 Optimize；编排模式可以自动创建 Optimize attempt。
+6. Optimize 修复完成并返回 `SUCCEEDED` 后，人工或编排 Skill 再触发新的 E2E attempt。
+7. 任一阶段返回 `NEEDS_HUMAN` 时停止当前自动循环；人工补充信息后重新触发同一阶段。
+8. 任一阶段返回 `UNSUPPORTED` 时停止自动流程，但保留全部工作项和证据。
+9. 非 E2E 阶段返回 `FAILED` 时默认停止，由人工决定是否重跑或调整输入。
+10. 重新执行某阶段不会自动修改或删除后续阶段的历史结果；前期允许由人工保证后续结果是否仍然适用。
+11. Publish 只有在当前 `project/` 与最近一次成功 E2E 的 `project_fingerprint` 一致时才能开始。
+12. Publish 成功后流水线完成；Publish 不再修改 `project/`。
+
+阶段前置条件由 Core 校验，建议定义为：
+
+| 阶段 | 必要的最新成功前置结果 |
+| --- | --- |
+| Init | 无 |
+| Evaluate | Init |
+| Magic | Evaluate |
+| Optimize | Magic；修复模式还需要最近一次 E2E 问题记录 |
+| E2E | Magic，以及可用的最新 Optimize 结果（如执行过）和 Evaluate 基线 |
+| Publish | E2E |
 
 Optimize 在第一次 E2E 前以 `initial` 模式运行，用于完成编译、依赖、格式和工程结构检查；由 E2E 失败触发时以 `repair` 模式运行。
 
 ## 8. 阶段设计
+
+#### 通用阶段执行流程
+
+阶段 Skill 不作为必须常驻的调度进程，而是一次完成一个阶段任务。人工单步和自动编排都使用同一套执行流程：
+
+1. 人工或流程编排 Skill 启动目标阶段 Skill，并提交 `work_item_id`、目标阶段和可选参数。
+2. 目标阶段 Skill 调用 Harness Core，Core 读取阶段定义并校验所有前置阶段是否存在最新的 `SUCCEEDED` 结果。
+3. Harness Core 创建新的 `attempt_id`、attempt 目录和不可变的 `task.yaml`。
+4. 阶段 Skill 读取 `task.yaml` 并执行具体任务。
+5. 阶段 Skill 只在当前 attempt 和允许修改的 `project/` 范围内工作，并生成输出和证据。
+6. Harness Core 校验 `result.yaml`，登记 attempt，并更新 `pipeline.yaml`。
+7. 人工模式在本次阶段完成后返回；编排模式由 `connector-orchestrator` 根据结果决定是否调用下一阶段。
+
+阶段重复执行时，Core 总是创建新的 attempt，并将前置阶段的最新成功结果写入 `task.yaml`。Core 不自动修改后续阶段已有的结果；后续阶段是否需要重跑由人工或编排 Skill 决定。
 
 ### 8.1 Init
 
@@ -714,7 +818,7 @@ outputs/
 - 生成结果符合行为基线和明确容差；
 - 实际测试 ZIP、项目指纹和完整证据已保存。
 
-任一强制场景失败时 E2E 返回 `FAILED`，并触发下一轮 Optimize。
+任一强制场景失败时 E2E 返回 `FAILED`，并生成供 Optimize 消费的问题记录。在人工模式下由用户决定是否触发 Optimize；在自动编排模式下由 `connector-orchestrator` 按策略触发下一轮 `Optimize -> E2E`。
 
 ### 8.6 Publish
 
@@ -817,24 +921,24 @@ publish_attempt: publish-0001
 
 该模型不能直接作为多租户服务部署。未来支持不可信输入时，需要增加独立 runner、专用 Docker daemon、网络策略、资源配额和凭据隔离，但这些不属于首版范围。
 
-## 13. 建议的 Core 命令
+## 13. 建议的本地入口
 
-具体实现语言不在本文限定范围内。首版可以实现为本地 CLI：
+具体实现语言不在本文限定范围内。首版可以实现为本地 CLI 或等价的 Skill 调用入口。下面的命令用于说明人工单步和后续自动编排的边界：
 
 ```text
 harness init --name <name> --zip <uri> [--document <uri> ...]
-harness run --work-item <id> [--until <stage>]
-harness resume --work-item <id>
-harness retry --work-item <id> --stage <stage>
+harness stage run --work-item <id> --stage <stage>
+harness stage retry --work-item <id> --stage <stage>
+harness orchestrate run --work-item <id> [--until <stage>]
 harness status --work-item <id>
 ```
 
 命令语义：
 
 - `init`：创建或返回已存在工作项，并执行 Init。
-- `run`：从当前可执行阶段继续推进。
-- `resume`：人工补充信息后继续当前阶段。
-- `retry`：为指定阶段创建新 attempt，不覆盖历史。
+- `stage run`：人工触发指定阶段；Core 校验前置条件后创建并执行一个新的 attempt。
+- `stage retry`：语义上等同于再次人工触发指定阶段，用于调试或人工补充信息后的重跑，不覆盖历史 attempt。
+- `orchestrate run`：调用可选的流程编排 Skill，按策略自动触发多个阶段；它不是阶段领域逻辑的替代品。
 - `status`：读取文件并展示当前状态、阻塞问题和关键产物。
 
 ## 14. 验收标准
@@ -842,28 +946,32 @@ harness status --work-item <id>
 Harness 首版完成的总体验收标准：
 
 1. 相同 ZIP 内容即使通过不同链接提交，重复 Init 也不产生第二个工作项。
-2. 六个阶段均通过统一 task/result 契约执行。
-3. 任一阶段的结果可从报告追溯到 outputs 和 evidence。
-4. 工作项目录、attempt outputs 和 evidence 均不保存完整原始 ZIP。
-5. Evaluate 覆盖全部约定行为维度，并为不适用和原始插件失败的场景给出说明。
-6. Evaluate 生成可执行 E2E 测试，且所有进入行为基线的测试均在原始 ZIP 上通过。
-7. Evaluate 无法运行原插件或存在未处理的阻塞场景时不会错误返回成功。
-8. Magic 能生成符合约定结构的 Maven 多模块工程，并复用 Evaluate 已验证的测试。
-9. 生成工程可以通过 Maven 构建 distribution ZIP。
-10. E2E 使用 Kafka 和 Kafka Connect 3.9.1 对生成插件执行全部基线测试。
-11. E2E 失败会生成 Optimize 可直接消费的结构化问题。
-12. Optimize 与 E2E 可以循环执行且不覆盖历史 attempt。
-13. Publish 不会发布源码变化后未经重新测试的 ZIP。
-14. 最终 release ZIP 能部署到 Kafka Connect 并成功运行。
+2. Harness Core 作为公共代码被每个阶段 Skill 使用，并提供统一的持久化和 `task/result` 契约。
+3. 六个阶段均可以由人工独立触发，并可在满足前置条件时重复执行。
+4. 人工执行阶段不会自动触发下一阶段，也不会自动修改后续阶段结果。
+5. 任一阶段的结果可从报告追溯到 outputs 和 evidence。
+6. 工作项目录、attempt outputs 和 evidence 均不保存完整原始 ZIP。
+7. Evaluate 覆盖全部约定行为维度，并为不适用和原始插件失败的场景给出说明。
+8. Evaluate 生成可执行 E2E 测试，且所有进入行为基线的测试均在原始 ZIP 上通过。
+9. Evaluate 无法运行原插件或存在未处理的阻塞场景时不会错误返回成功。
+10. Magic 能生成符合约定结构的 Maven 多模块工程，并复用 Evaluate 已验证的测试。
+11. 生成工程可以通过 Maven 构建 distribution ZIP。
+12. E2E 使用 Kafka 和 Kafka Connect 3.9.1 对生成插件执行全部基线测试。
+13. E2E 失败会生成 Optimize 可直接消费的结构化问题。
+14. Optimize 与 E2E 可以人工循环执行且不覆盖历史 attempt。
+15. 流程编排 Skill 可以复用相同阶段入口，自动执行成功推进、人工暂停和 Optimize/E2E 循环。
+16. Publish 不会发布源码变化后未经重新测试的 ZIP。
+17. 最终 release ZIP 能部署到 Kafka Connect 并成功运行。
 
 ## 15. 推荐实施顺序
 
-1. 定义并校验 YAML Schema、目录约定和 attempt 生命周期。
-2. 实现轻量 Harness Core、工作项去重和状态迁移。
-3. 实现 Init Skill，完成源链接解析、临时下载、指纹和清单。
+1. 定义并校验 YAML Schema、目录约定、阶段依赖和 attempt 生命周期。
+2. 实现轻量 Harness Core、工作项去重、前置条件校验和结果登记。
+3. 实现 Init Skill，并通过人工入口验证源链接解析、临时下载、指纹和清单。
 4. 实现 Evaluate Skill 的组件发现、行为维度分析、E2E 测试生成和原始 ZIP 基线执行。
 5. 实现 Magic Skill 的 JAR 分类、反编译、依赖恢复和 Maven 工程生成。
-6. 实现 Connector 内自包含的 `e2e-tests` 生成与执行。
-7. 实现 Optimize/E2E 闭环和结构化问题协议。
+6. 将 Evaluate 已验证的测试集成到 Connector 内自包含的 `e2e-tests` 模块。
+7. 实现 Optimize/E2E 闭环和结构化问题协议，先验证人工重复执行。
 8. 实现 Publish 门禁、版本化 ZIP、checksum 和 release 元数据。
-9. 使用至少一个 source Connector 和一个 sink Connector 验证完整流水线。
+9. 使用至少一个 source Connector 和一个 sink Connector 验证完整的人工单步流程。
+10. 在阶段入口稳定后实现 `connector-orchestrator`，验证自动推进、暂停和循环策略。
