@@ -1,9 +1,10 @@
 # connector_factory2
 
 Kafka Connect 插件改写 Harness。当前已实现基于文件的 Harness Core、
-`connector-init`、`connector-evaluate` 和 `connector-magic` 垂直切片。
+`connector-init`、`connector-evaluate`、`connector-magic` 和 `connector-optimize` 垂直切片。
 Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic 负责源码恢复、依赖收敛、
-Maven 多模块工程生成和基线测试迁移。Optimize、E2E、Publish 和 Orchestrator 尚未实现。
+Maven 多模块工程生成和基线测试迁移；Optimize 负责首次工程收敛，以及根据失败 E2E 的
+结构化问题修复行为差异。E2E、Publish 和 Orchestrator 尚未实现。
 
 ## 前置条件
 
@@ -79,3 +80,26 @@ uv run python skills/connector-magic/scripts/commit_magic.py \
 
 Magic 不会自动触发 Optimize 或 E2E。无论结果如何，都应使用返回的 runtime 路径执行
 `cleanup_runtime.py` 清理临时源归档。
+
+## 执行工程优化（Optimize）
+
+在 Magic 成功后，在 Codex 中对同一工作项调用 `$connector-optimize`。准备入口会根据
+最近一次 E2E 状态自动选择模式：未出现失败 E2E 时使用 `initial`，最近一次 E2E 为
+`FAILED` 时使用 `repair`，并要求当前项目指纹与该 E2E 实际测试的源码一致。
+
+```text
+uv run python skills/connector-optimize/scripts/prepare_optimize.py \
+  --work-item <工作项ID>
+```
+
+准备脚本会将修改前项目清单和指纹固化到当前 attempt。完成源码、POM、测试或打包配置修改
+后，提交入口会从修改前清单和当前项目实际推导 change-set，并校验所有工程检查、repair
+issue 闭环和行为基线保护：
+
+```text
+uv run python skills/connector-optimize/scripts/commit_optimize.py \
+  --work-item <工作项ID> --attempt <attempt_id> --dry-run
+```
+
+Optimize 不执行完整 rewritten E2E，也不会自动触发 E2E。distribution ZIP 只用于本阶段
+结构检查，记录清单和 SHA-256 后必须随 Maven `target/` 一并清理。
