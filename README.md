@@ -1,8 +1,9 @@
 # connector_factory2
 
 Kafka Connect 插件改写 Harness。当前已实现基于文件的 Harness Core、
-`connector-init` 垂直切片，以及用于静态分析、原插件动态执行和行为基线生成的
-`connector-evaluate` Skill 与提交门禁。
+`connector-init`、`connector-evaluate` 和 `connector-magic` 垂直切片。
+Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic 负责源码恢复、依赖收敛、
+Maven 多模块工程生成和基线测试迁移。Optimize、E2E、Publish 和 Orchestrator 尚未实现。
 
 ## 前置条件
 
@@ -55,3 +56,26 @@ uv run python skills/connector-evaluate/scripts/prepare_evaluate.py \
 ```
 
 后续分析、测试生成、dry-run 提交和临时目录清理由 Skill 按其 `SKILL.md` 完成。
+
+## 执行源码恢复（Magic）
+
+在 Evaluate 成功后，在 Codex 中对同一工作项调用 `$connector-magic`。确定性的准备入口
+也可以单独执行：
+
+```text
+uv run python skills/connector-magic/scripts/prepare_magic.py \
+  --work-item <工作项ID>
+```
+
+准备脚本会把原始 ZIP 放在系统临时 runtime 中，并将 Evaluate 输出引用写入不可变的
+`task.yaml`。源码工程写入 `work-items/<id>/project/<normalized_name>/`；Magic 提交前
+会校验源码恢复、依赖、动态类名迁移、Maven 构建、distribution 结构、E2E 基线迁移和
+项目内容指纹：
+
+```text
+uv run python skills/connector-magic/scripts/commit_magic.py \
+  --work-item <工作项ID> --attempt <attempt_id> --dry-run
+```
+
+Magic 不会自动触发 Optimize 或 E2E。无论结果如何，都应使用返回的 runtime 路径执行
+`cleanup_runtime.py` 清理临时源归档。

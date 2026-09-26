@@ -81,6 +81,22 @@ class HarnessPaths:
     def pipeline_file(self, work_item_id: str) -> Path:
         return self.work_item_dir(work_item_id) / "pipeline.yaml"
 
+    def project_dir(self, work_item_id: str) -> Path:
+        """Return the editable project root for a work item."""
+
+        return self.work_item_dir(work_item_id) / "project"
+
+    def connector_project_dir(self, work_item_id: str, normalized_name: str) -> Path:
+        """Return the stable project directory for one connector."""
+
+        if (
+            not normalized_name
+            or normalized_name in {".", ".."}
+            or Path(normalized_name).name != normalized_name
+        ):
+            raise ContractError(f"规范化连接器名称无效：{normalized_name!r}")
+        return self.project_dir(work_item_id) / normalized_name
+
     def stage_dir(self, work_item_id: str, stage: str) -> Path:
         validate_stage(stage)
         return self.work_item_dir(work_item_id) / "stages" / STAGE_DIRS[stage]
