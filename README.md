@@ -2,11 +2,12 @@
 
 Kafka Connect 插件改写 Harness。当前已实现基于文件的 Harness Core、
 `connector-init`、`connector-evaluate`、`connector-magic`、`connector-optimize` 和
-`connector-e2e` 垂直切片。
+`connector-e2e`、`connector-publish` 垂直切片。
 Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic 负责源码恢复、依赖收敛、
 Maven 多模块工程生成和基线测试迁移；Optimize 负责首次工程收敛，以及根据失败 E2E 的
 结构化问题修复行为差异；E2E 负责在 Kafka Connect 3.9.1 上验证改写工程并保存实际
-测试过的 distribution ZIP。Publish 和 Orchestrator 尚未实现。
+测试过的 distribution ZIP；Publish 负责对项目指纹和 E2E 产物做最终门禁，并将实际
+测试过的 ZIP 写入版本化 release。Orchestrator 尚未实现。
 
 ## 前置条件
 
@@ -128,3 +129,18 @@ uv run python skills/connector-e2e/scripts/commit_e2e.py \
 
 校验通过后去掉 `--dry-run` 提交。失败 E2E 必须生成 `outputs/issues.yaml`，供下一次
 `connector-optimize` 的 repair 模式消费；E2E 不会自动触发 Optimize 或 Publish。
+
+## 执行发布（Publish）
+
+E2E 成功后，在 Codex 中对同一工作项调用 `$connector-publish`，或直接运行确定性入口：
+
+```text
+uv run python skills/connector-publish/scripts/run_publish.py \
+  --work-item <工作项ID>
+```
+
+Publish 会重新计算当前项目指纹，校验它仍与最近一次成功 E2E 相同，然后把该 E2E 的
+`tested-artifact.zip` 原样写入
+`work-items/<id>/releases/<normalized_name>/<normalized_name>_<version>.zip`，同时生成
+checksum 和 `release.yaml`。它不会重新构建产物；同名同版本的已有 release 会由最新
+内容替换。

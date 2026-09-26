@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import shutil
 import tempfile
 from pathlib import Path
 from typing import Any, Type, TypeVar
@@ -45,6 +46,28 @@ def atomic_write_yaml(path: Path, value: Any) -> None:
         value = value.model_dump(mode="json", exclude_none=False)
     content = yaml.safe_dump(value, sort_keys=False, allow_unicode=True, default_flow_style=False)
     atomic_write_text(path, content)
+
+
+def atomic_copy_file(source: Path, destination: Path) -> None:
+    """Copy a file and expose the new bytes with one atomic rename."""
+
+    if not source.is_file() or source.is_symlink():
+        raise ContractError(f"原子复制源必须是普通文件：{source}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary_name = tempfile.mkstemp(
+        prefix=f".{destination.name}.", suffix=".tmp", dir=destination.parent
+    )
+    temporary_path = Path(temporary_name)
+    try:
+        with os.fdopen(fd, "wb") as output_handle:
+            with source.open("rb") as input_handle:
+                shutil.copyfileobj(input_handle, output_handle, length=1024 * 1024)
+                output_handle.flush()
+                os.fsync(output_handle.fileno())
+        os.replace(temporary_path, destination)
+        _fsync_directory(destination.parent)
+    finally:
+        temporary_path.unlink(missing_ok=True)
 
 
 def read_yaml(path: Path) -> dict[str, Any]:

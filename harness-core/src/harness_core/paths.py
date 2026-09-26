@@ -89,13 +89,19 @@ class HarnessPaths:
     def connector_project_dir(self, work_item_id: str, normalized_name: str) -> Path:
         """Return the stable project directory for one connector."""
 
-        if (
-            not normalized_name
-            or normalized_name in {".", ".."}
-            or Path(normalized_name).name != normalized_name
-        ):
-            raise ContractError(f"规范化连接器名称无效：{normalized_name!r}")
+        _validate_path_component(normalized_name, "规范化连接器名称")
         return self.project_dir(work_item_id) / normalized_name
+
+    def releases_dir(self, work_item_id: str) -> Path:
+        """Return the release root for a work item."""
+
+        return self.work_item_dir(work_item_id) / "releases"
+
+    def connector_release_dir(self, work_item_id: str, normalized_name: str) -> Path:
+        """Return the stable release directory for one connector."""
+
+        _validate_path_component(normalized_name, "规范化连接器名称")
+        return self.releases_dir(work_item_id) / normalized_name
 
     def stage_dir(self, work_item_id: str, stage: str) -> Path:
         validate_stage(stage)
@@ -150,3 +156,9 @@ def assert_relative_path(value: str) -> Path:
     if path.is_absolute() or ".." in path.parts:
         raise ContractError(f"路径必须是相对路径且保持在当前 attempt 内：{value!r}")
     return path
+
+
+def _validate_path_component(value: str, label: str) -> str:
+    if not value or value in {".", ".."} or Path(value).name != value:
+        raise ContractError(f"{label}无效：{value!r}")
+    return value

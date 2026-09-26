@@ -849,6 +849,7 @@ outputs/
 - 按 `<connector_name>_<version>.zip` 命名；
 - 生成 SHA-256 和 `release.yaml`；
 - 记录源 ZIP、项目指纹、测试产物指纹和关键 attempt 引用。
+- 目标路径已有同名同版本 release 时，以本次最新成功 E2E 对应的内容覆盖。
 
 若当前项目指纹已变化，Publish 返回 `FAILED`，流水线必须重新执行 E2E。
 

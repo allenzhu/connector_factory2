@@ -6,6 +6,8 @@
 它还提供稳定的项目路径和 `fingerprint_project()`，用于 Magic/Optimize/E2E 对当前源码工程做
 可复现内容指纹；指纹排除 Maven `target/`、IDE/缓存和临时日志，并拒绝符号链接。
 Optimize 使用同一算法记录修改前后状态，并由阶段契约从两份文件清单推导真实 change-set。
+Core 还提供稳定的 connector release 路径和原子文件复制能力，供 Publish 在校验 E2E
+产物后替换 ZIP、checksum 和发布元数据。
 
 该包通过仓库级 `harness` 命令提供入口。`harness init`（初始化）只接受 HTTP(S)
 ZIP URI。后续阶段可通过 `HarnessCore.acquire_source()` 按工作项中的源引用重新获取
