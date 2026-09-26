@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
+import sys
 import threading
 import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,7 +18,8 @@ from harness_core.core import HarnessCore
 from harness_core.downloader import DownloadResult, download_source
 from harness_core.errors import ArchiveError, ContractError, DownloadError, PrerequisiteError
 from harness_core.init_stage import execute_init
-from harness_core.models import ResultStatus
+from harness_core.models import ResultStatus, SourceReference
+from harness_core.yamlio import atomic_write_yaml
 
 
 class _PayloadHandler(BaseHTTPRequestHandler):
@@ -276,3 +279,84 @@ def test_work_item_paths_reject_traversal(tmp_path: Path) -> None:
 def test_downloader_accepts_only_http_and_https() -> None:
     with pytest.raises(DownloadError):
         download_source("file:///tmp/plugin.zip")
+
+
+def test_acquire_source_falls_back_to_later_reference(tmp_path: Path, source_server) -> None:
+    _, publish = source_server
+    uri = publish("/demo-1.2.3.zip", _plugin_zip())
+    core = HarnessCore(tmp_path / "work-items")
+    item, _, _ = _run_init(core, "demo", uri)
+
+    work_item = core.load_work_item(item.work_item_id)
+    work_item.source.references.insert(
+        0,
+        SourceReference(uri=uri.replace("demo-1.2.3.zip", "missing.zip"), kind="mirror"),
+    )
+    atomic_write_yaml(core.paths.work_item_file(item.work_item_id), work_item)
+
+    download = core.acquire_source(item.work_item_id, max_attempts=1)
+    try:
+        assert download.sha256 == item.source.sha256
+        assert download.requested_uri == uri
+    finally:
+        download.temporary_path.unlink(missing_ok=True)
+
+
+def test_acquire_source_rejects_changed_content(tmp_path: Path, source_server) -> None:
+    _, publish = source_server
+    uri = publish("/demo-1.2.3.zip", _plugin_zip())
+    core = HarnessCore(tmp_path / "work-items")
+    item, _, _ = _run_init(core, "demo", uri)
+    publish("/demo-1.2.3.zip", _plugin_zip(version="9.9.9"))
+
+    with pytest.raises(DownloadError, match="内容指纹不匹配"):
+        core.acquire_source(item.work_item_id, max_attempts=1)
+
+
+def test_prepare_evaluate_keeps_source_outside_work_item(tmp_path: Path, source_server) -> None:
+    _, publish = source_server
+    uri = publish("/demo-1.2.3.zip", _plugin_zip())
+    work_root = tmp_path / "work-items"
+    core = HarnessCore(work_root)
+    item, _, _ = _run_init(core, "demo", uri)
+    repository_root = Path(__file__).resolve().parents[1]
+    prepare_script = repository_root / "skills/connector-evaluate/scripts/prepare_evaluate.py"
+    cleanup_script = repository_root / "skills/connector-evaluate/scripts/cleanup_runtime.py"
+
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(prepare_script),
+            "--work-item",
+            item.work_item_id,
+            "--work-root",
+            str(work_root),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    payload = json.loads(completed.stdout)
+    source_zip = Path(payload["source_zip"])
+    runtime_dir = Path(payload["runtime_dir"])
+    try:
+        assert payload["status"] == "READY"
+        assert source_zip.is_file()
+        assert not source_zip.is_relative_to(core.paths.work_item_dir(item.work_item_id))
+        task = core.load_task(item.work_item_id, payload["attempt_id"], "evaluate")
+        assert task.inputs["archive_manifest"].endswith("outputs/archive-manifest.yaml")
+        assert task.inputs["component_inventory"].endswith("outputs/component-inventory.yaml")
+        assert (
+            task.runtime["original_evaluation"]["confluent_image"]
+            == "confluentinc/cp-kafka-connect:7.9.6"
+        )
+        assert task.runtime["rewritten_e2e"]["kafka_connect_version"] == "3.9.1"
+        assert not list(core.paths.work_item_dir(item.work_item_id).rglob("*.zip"))
+    finally:
+        subprocess.run(
+            [sys.executable, str(cleanup_script), "--runtime-dir", str(runtime_dir)],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    assert not runtime_dir.exists()

@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any, Iterable, Optional, Tuple, Union
 
-from .downloader import DownloadResult
-from .errors import AttemptError, ContractError, PrerequisiteError
+from .downloader import DownloadResult, download_source
+from .errors import AttemptError, ContractError, DownloadError, PrerequisiteError
 from .locking import exclusive_lock
 from .models import (
     ConnectorInfo,
@@ -85,6 +85,62 @@ class HarnessCore:
 
     def load_pipeline(self, work_item_id: str) -> Pipeline:
         return load_model(self.paths.pipeline_file(work_item_id), Pipeline)
+
+    def acquire_source(
+        self,
+        work_item_id: str,
+        timeout_seconds: float = 30.0,
+        max_attempts: int = 3,
+    ) -> DownloadResult:
+        """下载第一个可访问且内容指纹与工作项一致的源归档。"""
+
+        work_item = self.load_work_item(work_item_id)
+        expected_sha256 = work_item.source.sha256
+        if not expected_sha256:
+            raise ContractError("工作项缺少源 ZIP SHA-256，无法重新获取原始归档")
+
+        candidate_uris: list[str] = []
+        for reference in work_item.source.references:
+            if reference.uri not in candidate_uris:
+                candidate_uris.append(reference.uri)
+        if work_item.source.resolved_uri and work_item.source.resolved_uri not in candidate_uris:
+            candidate_uris.append(work_item.source.resolved_uri)
+        if not candidate_uris:
+            raise DownloadError("工作项没有可用于重新获取源 ZIP 的引用")
+
+        failures: list[str] = []
+        for index, uri in enumerate(candidate_uris, start=1):
+            try:
+                download = download_source(
+                    uri,
+                    timeout_seconds=timeout_seconds,
+                    max_attempts=max_attempts,
+                )
+            except DownloadError as exc:
+                failures.append(f"引用 #{index} 下载失败：{exc}")
+                continue
+
+            if download.sha256 != expected_sha256:
+                download.temporary_path.unlink(missing_ok=True)
+                failures.append(
+                    f"引用 #{index} 内容指纹不匹配：期望 {expected_sha256}，实际 {download.sha256}"
+                )
+                continue
+
+            try:
+                with exclusive_lock(self.paths.lock_path()):
+                    current = self.load_work_item(work_item_id)
+                    if current.source.sha256 != expected_sha256:
+                        raise ContractError("获取源 ZIP 期间工作项内容指纹发生变化")
+                    self._merge_source_metadata(current, download)
+                    atomic_write_yaml(self.paths.work_item_file(work_item_id), current)
+            except Exception:
+                download.temporary_path.unlink(missing_ok=True)
+                raise
+            return download
+
+        detail = "；".join(failures) if failures else "没有可用引用"
+        raise DownloadError(f"无法获取与工作项内容指纹一致的源 ZIP：{detail}")
 
     def update_connector_version(self, work_item_id: str, version: str) -> WorkItem:
         """设置此前未知的版本，不覆盖已有冲突。"""

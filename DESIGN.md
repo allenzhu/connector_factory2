@@ -1,7 +1,7 @@
 # Kafka Connect 插件改写 Harness 设计
 
 > 状态：草案
-> 日期：2026-09-25
+> 日期：2026-09-26
 
 ## 1. 背景
 
@@ -377,8 +377,14 @@ prerequisites:
     result: stages/01-init/attempts/init-0001/result.yaml
 
 runtime:
-  kafka_version: 3.9.1
-  kafka_connect_version: 3.9.1
+  original_evaluation:
+    selection: package_origin
+    confluent_image: confluentinc/cp-kafka-connect:7.9.6
+    open_source_kafka_version: 3.9.1
+    open_source_kafka_connect_version: 3.9.1
+  rewritten_e2e:
+    kafka_version: 3.9.1
+    kafka_connect_version: 3.9.1
 ```
 
 实际路径应使用从工作项根目录可稳定解析的相对路径，Core 在调用 Skill 前负责解析和校验。
@@ -586,12 +592,20 @@ Evaluate 同时进行静态分析和原始插件动态执行。
 - 动态类加载、反射、ServiceLoader 和类名配置；
 - 日志、指标及运维入口；
 - License 和 Confluent 私有依赖范围。
+- 原始 ZIP 的发行来源是 Confluent 发行包还是开源发行包，以及该结论的证据。
 
 Evaluate 必须根据分析结果生成可执行 E2E 测试，并将待测插件 ZIP 作为参数运行同一套测试。动态执行用于证明实际行为。没有成功运行原始插件不得返回 `SUCCEEDED`。
 
 #### 测试环境
 
-- Kafka 和 Kafka Connect 使用原生 3.9.1 版本；
+- 原始 ZIP 属于 Confluent 发行包时，原包评估使用
+  `confluentinc/cp-kafka-connect:7.9.6`；
+- 原始 ZIP 属于开源发行包时，原包评估使用 Kafka Connect 3.9.1；
+- 包来源必须根据 Manifest、插件描述、Maven 坐标和官方来源等证据判定，不能只因
+  存在 `io.confluent.*` 依赖就归类为 Confluent；无法可靠判断时返回
+  `NEEDS_HUMAN`；
+- Evaluate 生成的测试套件必须同时支持 `original` 和 `rewritten` 两个运行时 profile；
+  `rewritten` profile 固定使用 Kafka 和 Kafka Connect 3.9.1，供后续 E2E 阶段复用；
 - 外部软件优先使用 Testcontainers 启动本地 Docker 服务；
 - 云服务可使用语义足够的模拟器，例如 MinIO 或 Azurite；
 - 环境定义属于当前 Connector，不抽象为跨 Connector Provider；
@@ -632,6 +646,7 @@ Evaluate 为每个分析场景分配以下状态之一：
 - 原始 ZIP 指纹；
 - Connector 类；
 - 固定配置和环境版本；
+- 原始包来源、实际使用的 Connect 发行版、镜像或版本；
 - 初始数据和操作步骤；
 - 故障注入及恢复步骤；
 - 预期外部结果；
@@ -663,7 +678,8 @@ outputs/
 
 #### 成功条件
 
-- 原始插件已在 Kafka Connect 3.9.1 中被发现并成功启动；
+- 原始插件已在与包来源匹配的运行时中被发现并成功启动：Confluent 发行包使用
+  `confluentinc/cp-kafka-connect:7.9.6`，开源发行包使用 Kafka Connect 3.9.1；
 - 所有行为维度均已有分析和场景分类；
 - 所有进入行为基线的 E2E 测试均已在原始 ZIP 上成功执行；
 - 所有 `NOT_APPLICABLE` 和 `ORIGINAL_FAILED` 场景均有明确说明和证据；
@@ -955,7 +971,9 @@ Harness 首版完成的总体验收标准：
 6. 工作项目录、attempt outputs 和 evidence 均不保存完整原始 ZIP。
 7. Evaluate 覆盖全部约定行为维度，并为不适用和原始插件失败的场景给出说明。
 8. Evaluate 生成可执行 E2E 测试，且所有进入行为基线的测试均在原始 ZIP 上通过。
-9. Evaluate 无法运行原插件或存在未处理的阻塞场景时不会错误返回成功。
+9. Evaluate 按原始包来源选择验证环境：Confluent 发行包使用
+   `confluentinc/cp-kafka-connect:7.9.6`，开源发行包使用 Kafka Connect 3.9.1；
+   无法判断来源、无法运行原插件或存在未处理的阻塞场景时不会错误返回成功。
 10. Magic 能生成符合约定结构的 Maven 多模块工程，并复用 Evaluate 已验证的测试。
 11. 生成工程可以通过 Maven 构建 distribution ZIP。
 12. E2E 使用 Kafka 和 Kafka Connect 3.9.1 对生成插件执行全部基线测试。
