@@ -1,10 +1,12 @@
 # connector_factory2
 
 Kafka Connect 插件改写 Harness。当前已实现基于文件的 Harness Core、
-`connector-init`、`connector-evaluate`、`connector-magic` 和 `connector-optimize` 垂直切片。
+`connector-init`、`connector-evaluate`、`connector-magic`、`connector-optimize` 和
+`connector-e2e` 垂直切片。
 Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic 负责源码恢复、依赖收敛、
 Maven 多模块工程生成和基线测试迁移；Optimize 负责首次工程收敛，以及根据失败 E2E 的
-结构化问题修复行为差异。E2E、Publish 和 Orchestrator 尚未实现。
+结构化问题修复行为差异；E2E 负责在 Kafka Connect 3.9.1 上验证改写工程并保存实际
+测试过的 distribution ZIP。Publish 和 Orchestrator 尚未实现。
 
 ## 前置条件
 
@@ -15,6 +17,8 @@ Maven 多模块工程生成和基线测试迁移；Optimize 负责首次工程�
 
 - JDK 17 和 Maven
 - 可用的 Docker daemon
+
+执行 E2E 同样需要 JDK 17、Maven 和可用的 Docker daemon。
 
 仓库通过 `.python-version` 固定使用 CPython 3.12.12。
 
@@ -103,3 +107,24 @@ uv run python skills/connector-optimize/scripts/commit_optimize.py \
 
 Optimize 不执行完整 rewritten E2E，也不会自动触发 E2E。distribution ZIP 只用于本阶段
 结构检查，记录清单和 SHA-256 后必须随 Maven `target/` 一并清理。
+
+## 执行端到端验证（E2E）
+
+在 Magic 成功后，在 Codex 中对同一工作项调用 `$connector-e2e`。准备入口会记录最新
+Magic/Optimize 引用、Evaluate 行为基线和测试前项目指纹：
+
+```text
+uv run python skills/connector-e2e/scripts/prepare_e2e.py \
+  --work-item <工作项ID>
+```
+
+完成构建、Testcontainers 运行和全部 `BASELINE_PASSED` 场景后，将实际测试的 ZIP 复制到
+当前 attempt 的 `outputs/tested-artifact.zip`，再执行只读契约校验：
+
+```text
+uv run python skills/connector-e2e/scripts/commit_e2e.py \
+  --work-item <工作项ID> --attempt <attempt_id> --dry-run
+```
+
+校验通过后去掉 `--dry-run` 提交。失败 E2E 必须生成 `outputs/issues.yaml`，供下一次
+`connector-optimize` 的 repair 模式消费；E2E 不会自动触发 Optimize 或 Publish。

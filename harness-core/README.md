@@ -3,7 +3,7 @@
 `harness-core` 是各阶段 Skill 共用的、基于文件的 Python 实现，负责工作项
 持久化、YAML 契约、attempt 创建、前置条件检查、结果校验和流水线登记。
 
-它还提供稳定的项目路径和 `fingerprint_project()`，用于 Magic/E2E 对当前源码工程做
+它还提供稳定的项目路径和 `fingerprint_project()`，用于 Magic/Optimize/E2E 对当前源码工程做
 可复现内容指纹；指纹排除 Maven `target/`、IDE/缓存和临时日志，并拒绝符号链接。
 Optimize 使用同一算法记录修改前后状态，并由阶段契约从两份文件清单推导真实 change-set。
 
