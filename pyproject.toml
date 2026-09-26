@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "connector-factory2"
+version = "0.1.0"
+description = "证据驱动的 Kafka Connect 插件改写 Harness"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.8,<3",
+    "PyYAML>=6.0,<7",
+    "typer>=0.12,<1",
+]
+
+[project.scripts]
+harness = "harness_core.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+]
+
+[tool.setuptools]
+package-dir = {"" = "harness-core/src"}
+
+[tool.setuptools.packages.find]
+where = ["harness-core/src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["harness-core/src"]
+testpaths = ["tests"]

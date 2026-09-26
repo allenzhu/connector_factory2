@@ -1,6 +1,6 @@
 # Kafka Connect 插件改写 Harness 设计
 
-> 状态：Draft  
+> 状态：草案
 > 日期：2026-09-25
 
 ## 1. 背景
@@ -76,6 +76,8 @@ Harness Core 是所有 Skill 共用的轻量公共代码，只实现确定性的
 
 工作项、任务、结果和证据全部保存到文件系统。`task.yaml` 和 `result.yaml` 用于机器处理，`report.md` 用于人工阅读，`outputs/` 保存可供后续阶段消费的产物，`evidence/` 保存支持阶段结论的原始证据。
 
+协议字段名、目录名、命令名和机器状态值保持英文，以保证契约稳定；Skill 说明、报告、证据摘要、错误摘要和其他面向人工的自由文本统一使用中文。归档内的原始文件名、类名、Manifest 字段和第三方元数据按原样记录，不做翻译。
+
 ### 3.5 历史 attempt 不覆盖
 
 每次执行阶段都创建新的 `attempt_id`。已完成 attempt 的任务、结果、报告和证据不得被后续重试覆盖。
@@ -95,11 +97,11 @@ Harness Core 是所有 Skill 共用的轻量公共代码，只实现确定性的
                    +---------v----------+
                    |    Harness Core    |
                    |--------------------|
-                   | persistence        |
-                   | standard formats   |
-                   | attempt lifecycle  |
-                   | prerequisite check |
-                   | checksum/locking   |
+                   | 持久化             |
+                   | 标准文件格式       |
+                   | attempt 生命周期   |
+                   | 前置条件检查       |
+                   | 校验和/加锁        |
                    +---------+----------+
                              |
                 work-items/<work_item_id>/
@@ -108,7 +110,7 @@ Harness Core 是所有 Skill 共用的轻量公共代码，只实现确定性的
 
                    +--------------------+
                    | 流程编排 Skill      |
-                   | scheduling only     |
+                   | 仅负责调度         |
                    +---------+----------+
                              |
                    调用相同的阶段入口
@@ -122,7 +124,7 @@ Harness Core 作为公共代码库被每个阶段 Skill 和流程编排 Skill �
 
 - 创建和定位工作项；
 - 根据源链接临时获取 ZIP，并在每次使用前校验内容指纹；
-- 以源 ZIP SHA-256 保证一个源 ZIP 只对应一个工作项；
+- 以规范化插件名称和源 ZIP SHA-256 组成工作项身份；相同 ZIP 使用不同名称时允许创建独立工作项；
 - 解析阶段依赖，并使用各前置阶段最新的成功结果；
 - 创建唯一 `attempt_id`；
 - 生成阶段 `task.yaml`；
@@ -203,7 +205,7 @@ connector_factory2/
 ├── .gitignore
 ├── harness-core/
 │   ├── README.md
-│   └── <shared implementation>
+│   └── <共享实现>
 ├── skills/
 │   ├── connector-init/
 │   ├── connector-evaluate/
@@ -286,7 +288,7 @@ execution_assumptions:
   execution_mode: host
 ```
 
-源 ZIP 的 SHA-256 是去重身份。Init 临时下载链接内容并计算 SHA-256 后再创建或定位工作项。用户再次提交相同内容的 ZIP 时，Core 返回已有 `work_item_id`，不创建第二个工作项。
+工作项身份由 `connector.normalized_name` 和源 ZIP 的 SHA-256 共同决定。Init 临时下载链接内容并计算 SHA-256 后再创建或定位工作项：相同规范化名称和相同内容返回已有 `work_item_id`，相同 ZIP 使用不同名称则创建不同工作项。不同链接只要解析出的内容和规范化名称相同，就应复用同一个工作项，并将新链接追加到 `source.references`。
 
 每次需要原始 ZIP 时，Core 按 `source.references` 获取内容并验证 SHA-256。链接不可访问时返回 `NEEDS_HUMAN`，允许人工补充新的源链接；内容与既有 SHA-256 不一致时不得继续使用该链接。完整 ZIP 不得写入工作项目录、attempt outputs 或 evidence。
 
@@ -391,7 +393,7 @@ stage: e2e
 status: SUCCEEDED
 started_at: 2026-09-24T11:00:01+08:00
 finished_at: 2026-09-24T11:23:45+08:00
-summary: All required baseline scenarios passed.
+summary: 所有必需的基线场景均已通过。
 
 outputs:
   - path: outputs/test-summary.yaml
@@ -440,14 +442,14 @@ issues:
     category: offset_recovery
     severity: critical
     scenario: worker-restart-after-partial-batch
-    summary: Generated connector replays committed records after restart.
-    expected: Resume after offset 120 without duplicate output.
-    actual: Records 111 through 120 were emitted again.
+    summary: 生成的连接器在重启后重复发送已经提交的记录。
+    expected: 从 offset 120 继续处理，且不产生重复输出。
+    actual: 再次发送了第 111 条至第 120 条记录。
     reproducible: true
     evidence:
       - evidence/scenarios/worker-restart/connect-worker.log
       - evidence/scenarios/worker-restart/observed-records.json
-    suggested_action: Inspect offset commit timing in JdbcSourceTask.
+    suggested_action: 检查 JdbcSourceTask 中的 offset 提交时机。
 ```
 
 ## 7. 状态机
@@ -717,7 +719,7 @@ outputs/
 
 - module 列表；
 - Java 和 Maven 插件版本；
-- dependency management；
+- 依赖管理；
 - Maven Central 和 Confluent 公共仓库；
 - 编译、测试、格式和打包规则。
 
@@ -812,7 +814,7 @@ outputs/
 
 #### 成功条件
 
-- Maven clean build 成功；
+- Maven 清理构建成功；
 - 插件 ZIP 在 Kafka Connect 3.9.1 中可发现并运行；
 - 所有强制场景通过；
 - 生成结果符合行为基线和明确容差；
@@ -858,7 +860,7 @@ publish_attempt: publish-0001
 
 ## 9. 运行契约兼容性
 
-默认目标是 drop-in compatible，而不是内部实现兼容。至少应保持：
+默认目标是可直接替换使用，而不是内部实现兼容。至少应保持：
 
 - 原 Connector 入口类可继续使用，或存在明确且自动适配的兼容入口；
 - source/sink 类型不变；
@@ -868,7 +870,7 @@ publish_attempt: publish-0001
 - topic、record、schema、offset 和错误语义兼容；
 - 用户可观察的指标和日志能力不发生无记录的破坏性变化。
 
-确实无法保持的契约必须在 Evaluate、Magic 和 release 元数据中明确记录，并作为 breaking change 处理。未经记录的契约变化视为 E2E 失败。
+确实无法保持的契约必须在 Evaluate、Magic 和发布元数据中明确记录，并作为破坏性变更处理。未经记录的契约变化视为 E2E 失败。
 
 ## 10. 依赖恢复策略
 
@@ -945,7 +947,7 @@ harness status --work-item <id>
 
 Harness 首版完成的总体验收标准：
 
-1. 相同 ZIP 内容即使通过不同链接提交，重复 Init 也不产生第二个工作项。
+1. 相同规范化名称和 ZIP 内容即使通过不同链接提交，重复 Init 也不产生第二个工作项；相同 ZIP 使用不同名称时可以分别创建和运行工作项。
 2. Harness Core 作为公共代码被每个阶段 Skill 使用，并提供统一的持久化和 `task/result` 契约。
 3. 六个阶段均可以由人工独立触发，并可在满足前置条件时重复执行。
 4. 人工执行阶段不会自动触发下一阶段，也不会自动修改后续阶段结果。
