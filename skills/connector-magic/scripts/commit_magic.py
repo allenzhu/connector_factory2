@@ -35,14 +35,43 @@ def build_result(core: HarnessCore, work_item_id: str, attempt_id: str) -> Resul
         raise MagicContractError("工作项缺少源 ZIP SHA-256")
 
     evaluate_attempt = _input_string(task.inputs, "evaluate_attempt")
+    work_item_dir = core.paths.work_item_dir(work_item_id)
+    evaluate_dir = core.paths.attempt_dir(work_item_id, "evaluate", evaluate_attempt)
+
     evaluate_outputs = task.inputs.get("evaluate_outputs")
     if not isinstance(evaluate_outputs, dict):
         raise MagicContractError("task.yaml 缺少 evaluate_outputs 映射")
-    baseline_relative = _input_string(evaluate_outputs, "behavior_baseline")
-    work_item_dir = core.paths.work_item_dir(work_item_id)
-    _ensure_safe_relative(baseline_relative, "behavior_baseline")
-    baseline_path = work_item_dir / baseline_relative
-    _ensure_under(work_item_dir / "stages/02-evaluate", baseline_path, "behavior_baseline")
+    baseline_path = _resolve_stage_input(
+        work_item_dir,
+        evaluate_dir,
+        _input_string(evaluate_outputs, "behavior_baseline"),
+        "behavior_baseline",
+    )
+    connectors_path = _resolve_stage_input(
+        work_item_dir,
+        evaluate_dir,
+        _input_string(evaluate_outputs, "analysis_connectors"),
+        "analysis_connectors",
+    )
+    dependencies_path = _resolve_stage_input(
+        work_item_dir,
+        evaluate_dir,
+        _input_string(evaluate_outputs, "analysis_dependencies"),
+        "analysis_dependencies",
+    )
+
+    component_inventory_relative = _input_string(task.inputs, "component_inventory")
+    _ensure_safe_relative(component_inventory_relative, "component_inventory")
+    component_inventory_path = work_item_dir / component_inventory_relative
+    _ensure_under(
+        work_item_dir / "stages/01-init/attempts",
+        component_inventory_path,
+        "component_inventory",
+    )
+    if not component_inventory_path.is_file():
+        raise MagicContractError(
+            f"component_inventory 不存在：{component_inventory_relative}"
+        )
     project_relative = _input_string(task.inputs, "project_root")
     _ensure_safe_relative(project_relative, "project_root")
     project_root = work_item_dir / project_relative
@@ -54,6 +83,9 @@ def build_result(core: HarnessCore, work_item_id: str, attempt_id: str) -> Resul
         project_root=project_root,
         expected_evaluate_attempt=evaluate_attempt,
         evaluate_baseline_path=baseline_path,
+        evaluate_connectors_path=connectors_path,
+        evaluate_dependencies_path=dependencies_path,
+        component_inventory_path=component_inventory_path,
         expected_project_relative=project_relative,
     )
     output_files = iter_result_files(attempt_dir / "outputs")
@@ -99,6 +131,20 @@ def _ensure_under(root: Path, candidate: Path, label: str) -> None:
         candidate.relative_to(root)
     except ValueError as exc:
         raise MagicContractError(f"{label} 必须位于 {root} 内") from exc
+
+
+def _resolve_stage_input(
+    work_item_dir: Path,
+    attempt_dir: Path,
+    relative: str,
+    label: str,
+) -> Path:
+    _ensure_safe_relative(relative, label)
+    path = work_item_dir / relative
+    _ensure_under(attempt_dir, path, label)
+    if not path.is_file():
+        raise MagicContractError(f"{label} 不存在：{relative}")
+    return path
 
 
 def _ensure_safe_relative(value: str, label: str) -> None:

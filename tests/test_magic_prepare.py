@@ -83,18 +83,26 @@ def test_prepare_magic_references_latest_evaluate_and_uses_temp_source(tmp_path:
     )
     item, _ = core.create_or_locate_work_item("Demo", initial_download)
 
-    _commit_fixture_stage(
+    init_attempt = _commit_fixture_stage(
         core,
         item.work_item_id,
         "init",
         [
             "outputs/archive-manifest.yaml",
-            "outputs/component-inventory.yaml",
+            "outputs/inventories/source-components.yaml",
             "outputs/source-resolution.yaml",
             "outputs/version-detection.yaml",
         ],
     )
-    evaluate_attempt = core.prepare_attempt(item.work_item_id, "evaluate")
+    component_inventory = (
+        f"stages/01-init/attempts/{init_attempt}/"
+        "outputs/inventories/source-components.yaml"
+    )
+    evaluate_attempt = core.prepare_attempt(
+        item.work_item_id,
+        "evaluate",
+        inputs={"component_inventory": component_inventory},
+    )
     evaluate_dir = core.paths.attempt_dir(
         item.work_item_id, "evaluate", evaluate_attempt.attempt_id
     )
@@ -172,6 +180,7 @@ def test_prepare_magic_references_latest_evaluate_and_uses_temp_source(tmp_path:
         )
     )
     assert task_payload["inputs"]["evaluate_attempt"] == evaluate_attempt.attempt_id
+    assert task_payload["inputs"]["component_inventory"] == component_inventory
     assert task_payload["inputs"]["project_root"] == "project/demo"
     assert (work_root / item.work_item_id / "project/demo").is_dir()
     runtime_payload = json.loads((runtime_dir / "runtime.json").read_text(encoding="utf-8"))

@@ -58,6 +58,27 @@ def prepare_magic(core: HarnessCore, work_item_id: str) -> tuple[Task, Path] | t
     if not evaluate_result_path.is_file():
         raise ContractError(f"成功的 Evaluate attempt 缺少 result.yaml：{evaluate_result_path}")
 
+    evaluate_task = core.load_task(work_item_id, evaluate_attempt, "evaluate")
+    component_inventory_relative = evaluate_task.inputs.get("component_inventory")
+    if (
+        not isinstance(component_inventory_relative, str)
+        or not component_inventory_relative.strip()
+    ):
+        raise ContractError("成功的 Evaluate attempt 未引用 Init component inventory")
+    component_inventory_relative = component_inventory_relative.strip()
+    if Path(component_inventory_relative).is_absolute():
+        raise ContractError("Evaluate 引用的 component inventory 必须是相对路径")
+    component_inventory_path = (work_item_dir / component_inventory_relative).resolve()
+    _containing_attempt_dir(
+        work_item_dir / "stages/01-init/attempts",
+        component_inventory_path,
+        "component inventory",
+    )
+    if not component_inventory_path.is_file():
+        raise ContractError(
+            f"Evaluate 引用的 Init component inventory 不存在：{component_inventory_path}"
+        )
+
     required_inputs: dict[str, str] = {}
     for key, relative in EVALUATE_OUTPUTS.items():
         path = evaluate_dir / relative
@@ -79,6 +100,9 @@ def prepare_magic(core: HarnessCore, work_item_id: str) -> tuple[Task, Path] | t
         "evaluate_attempt": evaluate_attempt,
         "evaluate_result": evaluate_result_path.relative_to(work_item_dir).as_posix(),
         "evaluate_outputs": required_inputs,
+        "component_inventory": component_inventory_path.relative_to(
+            work_item_dir
+        ).as_posix(),
         "project_root": project_relative.as_posix(),
     }
     task = core.prepare_attempt(
@@ -264,6 +288,20 @@ def _redact_uri(uri: str) -> str:
     if parts.port is not None:
         host = f"{host}:{parts.port}"
     return urlunsplit((parts.scheme, host, parts.path, "", ""))
+
+
+def _containing_attempt_dir(
+    attempts_root: Path, candidate: Path, label: str
+) -> Path:
+    attempts_root = attempts_root.resolve()
+    candidate = candidate.resolve()
+    try:
+        relative = candidate.relative_to(attempts_root)
+    except ValueError as exc:
+        raise ContractError(f"{label} 必须位于 Init attempt 内") from exc
+    if len(relative.parts) < 2:
+        raise ContractError(f"{label} 必须位于 Init attempt 内")
+    return attempts_root / relative.parts[0]
 
 
 def main() -> None:

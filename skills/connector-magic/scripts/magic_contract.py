@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import re
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any
 
 import yaml
@@ -27,14 +28,17 @@ COMPONENT_CLASSIFICATIONS = {
     "connect_provided",
     "license",
     "private_rewritten",
+    "removed_unused",
     "unknown",
 }
 DECOMPILATION_STATUSES = {"recovered", "compatibility_wrapper", "unresolved"}
 TERMINAL_STATUSES = {"SUCCEEDED", "FAILED", "NEEDS_HUMAN", "UNSUPPORTED"}
 PROJECT_FINGERPRINT_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+MAVEN_PROPERTY_PATTERN = re.compile(r"\$\{([^{}]+)\}")
+JAVA_PACKAGE_PATTERN = re.compile(
+    r"\bpackage\s+([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*;"
+)
 CONFLUENT_CONNECT_IMAGE = "confluentinc/cp-kafka-connect:7.9.6"
-
-
 class MagicContractError(ValueError):
     """A Magic attempt is incomplete or internally inconsistent."""
 
@@ -47,18 +51,54 @@ class MagicOutcome:
     issues: list[dict[str, Any]]
 
 
+@dataclass(frozen=True)
+class SourceComponent:
+    archive_path: str
+    classification: str
+    source_module: str
+    identity_names: frozenset[str]
+
+
+@dataclass(frozen=True)
+class InventoryJar:
+    archive_path: str
+    artifact_ids: frozenset[str]
+
+
+@dataclass(frozen=True)
+class RecoveredClass:
+    original_class: str
+    source_module: str
+    status: str
+    source_path: str | None
+    source_package: str | None
+
+
+@dataclass(frozen=True)
+class PackageMapping:
+    original_package: str
+    rewritten_package: str
+    source_module: str
+
+
 def validate_magic_attempt(
     attempt_dir: Path,
     expected_sha256: str,
     project_root: Path,
     expected_evaluate_attempt: str,
     evaluate_baseline_path: Path,
+    evaluate_connectors_path: Path,
+    evaluate_dependencies_path: Path,
+    component_inventory_path: Path,
     expected_project_relative: str,
 ) -> MagicOutcome:
     """Validate Magic outputs and the editable project they describe."""
 
     attempt_dir = attempt_dir.expanduser().resolve()
     project_root = project_root.expanduser().resolve()
+    component_inventory_path = component_inventory_path.expanduser().resolve()
+    evaluate_connectors_path = evaluate_connectors_path.expanduser().resolve()
+    evaluate_dependencies_path = evaluate_dependencies_path.expanduser().resolve()
     _require_file(attempt_dir / "report.md", "缺少 report.md")
     for relative in REQUIRED_OUTPUTS:
         _require_file(attempt_dir / relative, f"缺少必需输出 {relative}")
@@ -76,25 +116,48 @@ def validate_magic_attempt(
     build_summary = _load_contract(attempt_dir / "outputs/build-summary.yaml")
 
     status = _validate_summary(
-        attempt_dir,
         summary,
         expected_sha256,
         expected_evaluate_attempt,
         expected_project_relative,
     )
-    unresolved_components = _validate_component_map(attempt_dir, component_map)
-    source_recovery_complete = _validate_decompilation(
-        attempt_dir, decompilation, project_root
+    inventory_jars = _read_component_inventory(
+        component_inventory_path, expected_sha256
     )
-    unresolved_dependencies = _validate_dependencies(attempt_dir, dependencies)
-    unresolved_compatibility = _validate_compatibility(attempt_dir, compatibility)
-    _validate_project_manifest(
+    evaluate_relevant_jars = _read_evaluate_relevant_jars(
+        evaluate_dependencies_path, inventory_jars
+    )
+    package_origin, evaluate_entrypoint_classes = _read_evaluate_connectors(
+        evaluate_connectors_path
+    )
+    unresolved_components, source_components = _validate_component_map(
+        attempt_dir,
+        component_map,
+        inventory_jars,
+        evaluate_relevant_jars,
+    )
+    source_recovery_complete, recovered_classes = _validate_decompilation(
+        attempt_dir, decompilation, project_root, source_components
+    )
+    unresolved_dependencies = _validate_dependencies(
+        attempt_dir, dependencies, source_components
+    )
+    unresolved_compatibility = _validate_compatibility(
+        compatibility,
+        source_components,
+        recovered_classes,
+        evaluate_entrypoint_classes,
+    )
+    source_module_roots = _validate_project_manifest(
         project_root,
         project_manifest,
         expected_project_relative,
+        source_components,
+    )
+    _validate_migrated_source_references(
+        project_root, source_module_roots, recovered_classes
     )
     baseline_ids = _read_baseline_ids(evaluate_baseline_path, expected_sha256)
-    package_origin = _read_package_origin(evaluate_baseline_path)
     _validate_e2e_migration(
         attempt_dir,
         e2e_migration,
@@ -104,7 +167,12 @@ def validate_magic_attempt(
         baseline_ids,
     )
     _validate_e2e_test_contract(project_root, e2e_migration, package_origin)
-    build_status = _validate_build_summary(attempt_dir, build_summary, project_root)
+    build_status = _validate_build_summary(
+        attempt_dir,
+        build_summary,
+        project_root,
+        set(source_module_roots),
+    )
 
     fingerprint = _read_fingerprint(attempt_dir / "outputs/project-fingerprint.txt")
     if fingerprint != _fingerprint_project(project_root):
@@ -152,7 +220,6 @@ def iter_result_files(root: Path) -> list[Path]:
 
 
 def _validate_summary(
-    attempt_dir: Path,
     payload: dict[str, Any],
     expected_sha256: str,
     expected_evaluate_attempt: str,
@@ -178,23 +245,149 @@ def _validate_summary(
     return status
 
 
-def _validate_component_map(attempt_dir: Path, payload: dict[str, Any]) -> bool:
+def _read_component_inventory(
+    path: Path, expected_sha256: str
+) -> dict[str, InventoryJar]:
+    payload = _load_contract(path)
+    if payload.get("archive_sha256") != expected_sha256:
+        raise MagicContractError(
+            "Init component inventory 的 archive_sha256 与工作项不一致"
+        )
+    components = _as_list(payload.get("components"), "component inventory components")
+    inventory_jars: dict[str, InventoryJar] = {}
+    for entry in components:
+        component = _as_mapping(entry, "component inventory entry")
+        if component.get("kind") != "nested-jar":
+            continue
+        archive_path = _non_empty_string(
+            component.get("path"), "component inventory nested JAR path"
+        )
+        if archive_path in inventory_jars:
+            raise MagicContractError(f"component inventory JAR 重复：{archive_path}")
+        artifact_ids: set[str] = set()
+        jar_name = PurePosixPath(archive_path).name
+        jar_stem = jar_name[:-4] if jar_name.casefold().endswith(".jar") else jar_name
+        for pom_entry in _as_list(
+            component.get("pom_properties"),
+            f"component inventory {archive_path} pom_properties",
+        ):
+            pom_properties = _as_mapping(
+                pom_entry, f"component inventory {archive_path} pom_properties entry"
+            )
+            artifact_id = pom_properties.get("artifactId")
+            if artifact_id is not None:
+                artifact_id = _non_empty_string(
+                    artifact_id,
+                    f"component inventory {archive_path} pom artifactId",
+                )
+                version = pom_properties.get("version")
+                version = (
+                    _non_empty_string(
+                        version,
+                        f"component inventory {archive_path} pom version",
+                    )
+                    if version is not None
+                    else None
+                )
+                if jar_stem == artifact_id or (
+                    version is not None
+                    and (
+                        jar_stem == f"{artifact_id}-{version}"
+                        or jar_stem.startswith(f"{artifact_id}-{version}-")
+                    )
+                ):
+                    artifact_ids.add(artifact_id)
+        inventory_jars[archive_path] = InventoryJar(
+            archive_path=archive_path,
+            artifact_ids=frozenset(artifact_ids),
+        )
+    if not inventory_jars:
+        raise MagicContractError("Init component inventory 不包含 nested JAR")
+    return inventory_jars
+
+
+def _read_evaluate_relevant_jars(
+    path: Path, inventory_jars: dict[str, InventoryJar]
+) -> set[str]:
+    payload = _load_contract(path)
+    dependencies = _as_list(payload.get("dependencies"), "Evaluate dependencies")
+    relevant_jars: set[str] = set()
+    for entry in dependencies:
+        dependency = _as_mapping(entry, "Evaluate dependency")
+        classification = dependency.get("classification")
+        if classification not in {
+            "plugin_owned",
+            "non_public_dependency",
+            "confluent_shared_dependency",
+        }:
+            continue
+        archive_path = _non_empty_string(
+            dependency.get("archive_path"), "Evaluate plugin_owned archive_path"
+        )
+        inventory_jar = _match_inventory_jar(archive_path, inventory_jars)
+        if inventory_jar.archive_path in relevant_jars:
+            raise MagicContractError(
+                f"Evaluate {classification} JAR 重复：{inventory_jar.archive_path}"
+            )
+        relevant_jars.add(inventory_jar.archive_path)
+    return relevant_jars
+
+
+def _match_inventory_jar(
+    archive_path: str, inventory_jars: dict[str, InventoryJar]
+) -> InventoryJar:
+    normalized = archive_path.lstrip("/")
+    matches = [
+        inventory_jar
+        for inventory_path, inventory_jar in inventory_jars.items()
+        if inventory_path == normalized or inventory_path.endswith(f"/{normalized}")
+    ]
+    if not matches:
+        raise MagicContractError(
+            f"component-map 组件不在 Init component inventory 中：{archive_path}"
+        )
+    if len(matches) > 1:
+        raise MagicContractError(
+            f"component-map 组件无法唯一匹配原始 JAR：{archive_path}"
+        )
+    return matches[0]
+
+
+def _validate_component_map(
+    attempt_dir: Path,
+    payload: dict[str, Any],
+    inventory_jars: dict[str, InventoryJar],
+    evaluate_relevant_jars: set[str],
+) -> tuple[bool, dict[str, SourceComponent]]:
     components = _as_list(payload.get("components"), "component-map components")
     if not components:
         raise MagicContractError("component-map.yaml 至少需要一个组件")
     seen: set[str] = set()
+    source_modules: set[str] = set()
+    source_components: dict[str, SourceComponent] = {}
+    matched_inventory_paths: set[str] = set()
     unresolved = False
     for entry in components:
         component = _as_mapping(entry, "component")
-        archive_path = _non_empty_string(component.get("archive_path"), "component archive_path")
+        archive_path = _non_empty_string(
+            component.get("archive_path"), "component archive_path"
+        )
         if archive_path in seen:
             raise MagicContractError(f"组件重复：{archive_path}")
         seen.add(archive_path)
+        inventory_jar = _match_inventory_jar(archive_path, inventory_jars)
+        if inventory_jar.archive_path in matched_inventory_paths:
+            raise MagicContractError(
+                f"多个 component-map 条目指向同一原始 JAR：{inventory_jar.archive_path}"
+            )
+        matched_inventory_paths.add(inventory_jar.archive_path)
         classification = _non_empty_string(
             component.get("classification"), f"组件 {archive_path} classification"
         )
         if classification not in COMPONENT_CLASSIFICATIONS:
-            raise MagicContractError(f"组件 {archive_path} classification 无效：{classification}")
+            raise MagicContractError(
+                f"组件 {archive_path} classification 无效：{classification}"
+            )
         _non_empty_string(component.get("rationale"), f"组件 {archive_path} rationale")
         _validate_evidence(
             attempt_dir,
@@ -203,49 +396,157 @@ def _validate_component_map(attempt_dir: Path, payload: dict[str, Any]) -> bool:
             required=True,
         )
         if classification in {"plugin_owned", "private_rewritten"}:
-            _non_empty_string(component.get("source_module"), f"组件 {archive_path} source_module")
+            source_module = _non_empty_string(
+                component.get("source_module"), f"组件 {archive_path} source_module"
+            )
+            jar_name = PurePosixPath(inventory_jar.archive_path).name
+            if not jar_name.casefold().endswith(".jar"):
+                raise MagicContractError(
+                    f"组件 {archive_path} 的 inventory path 必须是 JAR"
+                )
+            allowed_module_names = {jar_name[:-4]}
+            if len(inventory_jar.artifact_ids) == 1:
+                allowed_module_names.update(inventory_jar.artifact_ids)
+            if not _matches_original_jar_name(source_module, allowed_module_names):
+                raise MagicContractError(
+                    f"组件 {archive_path} 的 source_module 必须使用可靠 pom artifactId "
+                    "或原 JAR basename（可增加不破坏对应关系的可追溯限定）："
+                    f"允许 {sorted(allowed_module_names)}，实际 {source_module}"
+                )
+            if source_module in source_modules:
+                raise MagicContractError(
+                    f"多个原始 JAR 不得共用 source module：{source_module}"
+                )
+            source_modules.add(source_module)
+            source_components[inventory_jar.archive_path] = SourceComponent(
+                archive_path=inventory_jar.archive_path,
+                classification=classification,
+                source_module=source_module,
+                identity_names=frozenset(allowed_module_names),
+            )
         if classification == "public_dependency":
-            _non_empty_string(component.get("coordinates"), f"组件 {archive_path} coordinates")
+            _non_empty_string(
+                component.get("coordinates"), f"组件 {archive_path} coordinates"
+            )
+            _validate_available_public_resolution(
+                attempt_dir,
+                component.get("public_resolution"),
+                archive_path,
+            )
         if classification == "unknown":
             _non_empty_string(component.get("blocker"), f"组件 {archive_path} blocker")
             unresolved = True
-    return unresolved
+    missing_inventory_paths = sorted(evaluate_relevant_jars - matched_inventory_paths)
+    if missing_inventory_paths:
+        raise MagicContractError(
+            "component-map 未覆盖 Evaluate 标出的源码/私有候选 JAR："
+            + ", ".join(missing_inventory_paths)
+        )
+    return unresolved, source_components
+
+
+def _matches_original_jar_name(module_name: str, candidates: set[str]) -> bool:
+    return any(
+        module_name == candidate
+        or module_name.startswith(f"{candidate}-")
+        or module_name.endswith(f"-{candidate}")
+        for candidate in candidates
+    )
 
 
 def _validate_decompilation(
-    attempt_dir: Path, payload: dict[str, Any], project_root: Path
-) -> bool:
+    attempt_dir: Path,
+    payload: dict[str, Any],
+    project_root: Path,
+    source_components: dict[str, SourceComponent],
+) -> tuple[bool, list[RecoveredClass]]:
     tool = _as_mapping(payload.get("tool"), "decompilation tool")
     _non_empty_string(tool.get("name"), "decompilation tool.name")
     _non_empty_string(tool.get("command"), "decompilation tool.command")
     classes = _as_list(payload.get("classes"), "decompilation classes")
     if not classes:
         raise MagicContractError("decompilation.yaml 至少需要一个 class 记录")
+    components_by_module = {
+        component.source_module: component for component in source_components.values()
+    }
+    recovered_classes: list[RecoveredClass] = []
+    modules_with_classes: set[str] = set()
+    seen_original_classes: set[tuple[str, str]] = set()
     unresolved_from_classes: set[str] = set()
     for entry in classes:
         mapping = _as_mapping(entry, "decompilation class")
         original_class = _non_empty_string(mapping.get("original_class"), "original_class")
+        source_module = _non_empty_string(
+            mapping.get("source_module"), f"{original_class} source_module"
+        )
+        class_key = (source_module, original_class)
+        if class_key in seen_original_classes:
+            raise MagicContractError(
+                f"decompilation class 重复：{source_module}:{original_class}"
+            )
+        seen_original_classes.add(class_key)
+        source_component = components_by_module.get(source_module)
+        if source_component is None:
+            raise MagicContractError(
+                f"{original_class} source_module 未对应源码组件：{source_module}"
+            )
         status = _non_empty_string(mapping.get("status"), f"{original_class} status")
         if status not in DECOMPILATION_STATUSES:
             raise MagicContractError(f"{original_class} decompilation status 无效：{status}")
+        if (
+            status == "compatibility_wrapper"
+            and source_component.classification != "plugin_owned"
+        ):
+            raise MagicContractError(
+                f"private_rewritten 组件不得保留 compatibility wrapper：{original_class}"
+            )
         if status == "unresolved":
             unresolved_from_classes.add(original_class)
         source_path = mapping.get("source_path")
         if status == "unresolved":
+            source_path_value: str | None = None
+            source_package: str | None = None
             if source_path is not None:
-                source_path = _non_empty_string(source_path, f"{original_class} source_path")
+                source_path_value = _non_empty_string(
+                    source_path, f"{original_class} source_path"
+                )
                 _validate_project_relative_file(
-                    project_root, source_path, f"{original_class} source_path", required=False
+                    project_root,
+                    source_path_value,
+                    f"{original_class} source_path",
+                    required=False,
                 )
         else:
-            source_path = _non_empty_string(source_path, f"{original_class} source_path")
-            _validate_project_relative_file(project_root, source_path, f"{original_class} source_path", required=True)
+            source_path_value = _non_empty_string(
+                source_path, f"{original_class} source_path"
+            )
+            source_file = _validate_project_relative_file(
+                project_root,
+                source_path_value,
+                f"{original_class} source_path",
+                required=True,
+            )
+            if source_file.suffix != ".java":
+                raise MagicContractError(
+                    f"已恢复 class 的 source_path 必须是 Java 源码：{source_path_value}"
+                )
+            source_package = _read_java_package(source_file)
         _validate_evidence(
             attempt_dir,
             mapping.get("evidence"),
             f"{original_class} evidence",
             required=True,
         )
+        recovered_classes.append(
+            RecoveredClass(
+                original_class=original_class,
+                source_module=source_module,
+                status=status,
+                source_path=source_path_value,
+                source_package=source_package,
+            )
+        )
+        modules_with_classes.add(source_module)
     complete = payload.get("source_recovery_complete")
     if not isinstance(complete, bool):
         raise MagicContractError("decompilation.source_recovery_complete 必须是布尔值")
@@ -259,89 +560,354 @@ def _validate_decompilation(
         )
     if complete and unresolved_names:
         raise MagicContractError("source_recovery_complete 为 true 时不得存在 unresolved_classes")
-    return complete
+    missing_modules = sorted(set(components_by_module) - modules_with_classes)
+    if missing_modules:
+        raise MagicContractError(
+            "源码组件缺少 class 恢复记录：" + ", ".join(missing_modules)
+        )
+    return complete, recovered_classes
 
 
-def _validate_dependencies(attempt_dir: Path, payload: dict[str, Any]) -> bool:
+def _validate_dependencies(
+    attempt_dir: Path,
+    payload: dict[str, Any],
+    source_components: dict[str, SourceComponent],
+) -> bool:
     dependencies = _as_list(payload.get("dependencies"), "dependencies")
     unresolved = _as_list(payload.get("unresolved"), "dependencies unresolved")
+    private_components = {
+        archive_path: component
+        for archive_path, component in source_components.items()
+        if component.classification == "private_rewritten"
+    }
+    seen_private: set[str] = set()
     for entry in unresolved:
         _non_empty_string(entry, "unresolved dependency")
     for entry in dependencies:
         dependency = _as_mapping(entry, "dependency")
-        archive_path = _non_empty_string(dependency.get("archive_path"), "dependency archive_path")
+        archive_path = _non_empty_string(
+            dependency.get("archive_path"), "dependency archive_path"
+        )
         classification = _non_empty_string(
             dependency.get("classification"), f"dependency {archive_path} classification"
         )
         if classification not in COMPONENT_CLASSIFICATIONS:
-            raise MagicContractError(f"dependency {archive_path} classification 无效：{classification}")
-        _non_empty_string(dependency.get("action"), f"dependency {archive_path} action")
-        _non_empty_string(dependency.get("rationale"), f"dependency {archive_path} rationale")
-        _validate_evidence(
-            attempt_dir,
-            dependency.get("evidence"),
-            f"dependency {archive_path} evidence",
-            required=True,
-        )
-        if classification == "public_dependency":
-            _non_empty_string(dependency.get("coordinates"), f"dependency {archive_path} coordinates")
+            raise MagicContractError(
+                f"dependency {archive_path} classification 无效：{classification}"
+            )
+        if classification == "private_rewritten":
+            source_component = _match_source_component(archive_path, private_components)
+            if source_component is None:
+                raise MagicContractError(
+                    f"private_rewritten dependency 未对应组件：{archive_path}"
+                )
+            source_module = _non_empty_string(
+                dependency.get("source_module"),
+                f"dependency {archive_path} source_module",
+            )
+            if source_module != source_component.source_module:
+                raise MagicContractError(
+                    f"dependency {archive_path} source_module 与 component-map 不一致"
+                )
+            usage = _as_mapping(dependency.get("usage"), f"dependency {archive_path} usage")
+            _validate_evidence(
+                attempt_dir,
+                usage.get("evidence"),
+                f"dependency {archive_path} usage.evidence",
+                required=True,
+            )
+
+            resolution = _as_mapping(
+                dependency.get("public_resolution"),
+                f"dependency {archive_path} public_resolution",
+            )
+            if resolution.get("status") != "unavailable":
+                raise MagicContractError(
+                    f"private_rewritten dependency {archive_path} 必须记录"
+                    " public_resolution.status: unavailable"
+                )
+            repositories = set(
+                _as_string_list(
+                    resolution.get("repositories"),
+                    f"dependency {archive_path} public_resolution.repositories",
+                    require_non_empty=True,
+                )
+            )
+            required_repositories = {"maven_central", "confluent_public"}
+            if not required_repositories.issubset(repositories):
+                raise MagicContractError(
+                    f"private_rewritten dependency {archive_path} 必须验证 Maven Central"
+                    " 和 Confluent 公共仓库"
+                )
+            _validate_evidence(
+                attempt_dir,
+                resolution.get("evidence"),
+                f"dependency {archive_path} public_resolution.evidence",
+                required=True,
+            )
+            if source_component.archive_path in seen_private:
+                raise MagicContractError(
+                    f"private_rewritten dependency 重复：{source_component.archive_path}"
+                )
+            seen_private.add(source_component.archive_path)
         if classification == "unknown":
             unresolved.append(archive_path)
+    missing_private = sorted(set(private_components) - seen_private)
+    if missing_private:
+        raise MagicContractError(
+            "private_rewritten 组件缺少依赖改写记录：" + ", ".join(missing_private)
+        )
     return bool(unresolved)
 
 
-def _validate_compatibility(attempt_dir: Path, payload: dict[str, Any]) -> bool:
+def _match_source_component(
+    archive_path: str, components: dict[str, SourceComponent]
+) -> SourceComponent | None:
+    normalized = archive_path.lstrip("/")
+    matches = [
+        component
+        for component_path, component in components.items()
+        if component_path == normalized or component_path.endswith(f"/{normalized}")
+    ]
+    if len(matches) > 1:
+        raise MagicContractError(
+            f"dependency archive_path 无法唯一匹配原始 JAR：{archive_path}"
+        )
+    return matches[0] if matches else None
+
+
+def _validate_available_public_resolution(
+    attempt_dir: Path,
+    value: Any,
+    archive_path: str,
+) -> None:
+    resolution = _as_mapping(
+        value, f"public_dependency {archive_path} public_resolution"
+    )
+    if resolution.get("status") != "available":
+        raise MagicContractError(
+            f"public_dependency {archive_path} 必须记录 public_resolution.status: available"
+        )
+    repository = _non_empty_string(
+        resolution.get("repository"),
+        f"public_dependency {archive_path} public_resolution.repository",
+    )
+    if repository not in {"maven_central", "confluent_public"}:
+        raise MagicContractError(
+            f"public_dependency {archive_path} 必须由 Maven Central 或 Confluent 公共仓库解析"
+        )
+    _validate_evidence(
+        attempt_dir,
+        resolution.get("evidence"),
+        f"public_dependency {archive_path} public_resolution.evidence",
+        required=True,
+    )
+
+
+def _validate_compatibility(
+    payload: dict[str, Any],
+    source_components: dict[str, SourceComponent],
+    recovered_classes: list[RecoveredClass],
+    evaluate_entrypoint_classes: set[str],
+) -> bool:
     entrypoints = _as_list(payload.get("entrypoints"), "compatibility entrypoints")
     if not entrypoints:
         raise MagicContractError("compatibility.yaml 至少需要一个 entrypoint")
+    entrypoint_classes: set[str] = set()
     for entry in entrypoints:
         mapping = _as_mapping(entry, "compatibility entrypoint")
-        original = _non_empty_string(mapping.get("original_class"), "entrypoint original_class")
-        _non_empty_string(mapping.get("implementation_class"), f"{original} implementation_class")
+        original = _non_empty_string(
+            mapping.get("original_class"), "entrypoint original_class"
+        )
+        _non_empty_string(
+            mapping.get("implementation_class"), f"{original} implementation_class"
+        )
         _non_empty_string(mapping.get("type"), f"{original} type")
         if not isinstance(mapping.get("verified"), bool) or not mapping["verified"]:
             raise MagicContractError(f"entrypoint {original} 必须标记 verified: true")
+        if original not in evaluate_entrypoint_classes:
+            raise MagicContractError(
+                f"compatibility entrypoint 不在 Evaluate Connector/Task 集合中：{original}"
+            )
+        entrypoint_classes.add(original)
 
     migration = _as_mapping(payload.get("package_migration"), "package_migration")
-    original_prefix = _non_empty_string(migration.get("original_prefix"), "original_prefix")
-    rewritten_prefix = _non_empty_string(migration.get("rewritten_prefix"), "rewritten_prefix")
-    if not rewritten_prefix.startswith("io.automq."):
-        raise MagicContractError("package_migration.rewritten_prefix 必须位于 io.automq.*")
+    original_prefix_value = migration.get("original_prefix")
+    rewritten_prefix_value = migration.get("rewritten_prefix")
+    if (original_prefix_value is None) != (rewritten_prefix_value is None):
+        raise MagicContractError(
+            "package_migration.original_prefix 和 rewritten_prefix 必须同时提供"
+        )
+    if original_prefix_value is not None:
+        original_prefix = _non_empty_string(original_prefix_value, "original_prefix")
+        rewritten_prefix = _non_empty_string(
+            rewritten_prefix_value, "rewritten_prefix"
+        )
+        if original_prefix == rewritten_prefix:
+            raise MagicContractError(
+                "package_migration 必须记录原始和迁移后的不同前缀"
+            )
+        if _is_package_or_child(original_prefix, "io.confluent"):
+            expected_prefix = "io.automq" + original_prefix[len("io.confluent") :]
+            if rewritten_prefix != expected_prefix:
+                raise MagicContractError(
+                    "io.confluent package_migration 必须保留后缀迁移到 io.automq"
+                )
     mappings = _as_list(migration.get("mappings"), "package_migration mappings")
+    components_by_module = {
+        component.source_module: component for component in source_components.values()
+    }
+    validated_mappings: list[PackageMapping] = []
+    seen_mappings: set[tuple[str, str]] = set()
     for entry in mappings:
         mapping = _as_mapping(entry, "package mapping")
-        _non_empty_string(mapping.get("from"), "package mapping from")
-        _non_empty_string(mapping.get("to"), "package mapping to")
-        if not mapping["to"].startswith("io.automq."):
-            raise MagicContractError("插件自有包的迁移目标必须位于 io.automq.*")
-    if original_prefix == rewritten_prefix:
-        raise MagicContractError("package_migration 必须记录原始和迁移后的不同前缀")
+        original_package = _non_empty_string(mapping.get("from"), "package mapping from")
+        rewritten_package = _non_empty_string(mapping.get("to"), "package mapping to")
+        source_module = _non_empty_string(
+            mapping.get("source_module"), "package mapping source_module"
+        )
+        if source_module not in components_by_module:
+            raise MagicContractError(
+                f"package mapping source_module 未对应源码组件：{source_module}"
+            )
+        if _is_package_or_child(original_package, "io.confluent"):
+            expected_package = "io.automq" + original_package[len("io.confluent") :]
+            if rewritten_package != expected_package:
+                raise MagicContractError(
+                    f"io.confluent 包必须保留后缀迁移到 io.automq：{original_package}"
+                )
+        mapping_key = (source_module, original_package)
+        if mapping_key in seen_mappings:
+            raise MagicContractError(
+                f"package mapping 重复：{source_module}:{original_package}"
+            )
+        seen_mappings.add(mapping_key)
+        validated_mappings.append(
+            PackageMapping(
+                original_package=original_package,
+                rewritten_package=rewritten_package,
+                source_module=source_module,
+            )
+        )
+
+    for recovered in recovered_classes:
+        if recovered.status == "unresolved":
+            continue
+        if recovered.source_package is None:
+            raise MagicContractError(
+                f"已恢复 class 缺少源码 package：{recovered.original_class}"
+            )
+        original_package = _class_package(recovered.original_class)
+        component = components_by_module[recovered.source_module]
+        matching_mappings = sorted(
+            (
+                mapping
+                for mapping in validated_mappings
+                if mapping.source_module == recovered.source_module
+                and _is_package_or_child(
+                    original_package, mapping.original_package
+                )
+            ),
+            key=lambda mapping: len(mapping.original_package),
+            reverse=True,
+        )
+
+        if recovered.status == "compatibility_wrapper":
+            if recovered.original_class not in entrypoint_classes:
+                raise MagicContractError(
+                    "compatibility_wrapper 必须是已验证的 Connector/Task 入口："
+                    f"{recovered.original_class}"
+                )
+            if recovered.source_package != original_package:
+                raise MagicContractError(
+                    f"compatibility_wrapper 必须保留原始 package：{recovered.original_class}"
+                )
+        if not matching_mappings:
+            if _is_package_or_child(original_package, "io.confluent"):
+                raise MagicContractError(
+                    "io.confluent 源码缺少所属 module 的 io.automq package mapping："
+                    f"{recovered.original_class}"
+                )
+            continue
+        package_mapping = matching_mappings[0]
+        expected_package = (
+            package_mapping.rewritten_package
+            + original_package[len(package_mapping.original_package) :]
+        )
+        if recovered.status != "compatibility_wrapper" and (
+            recovered.source_package != expected_package
+        ):
+            raise MagicContractError(
+                f"Java package 未按 mapping 迁移：{recovered.original_class}；"
+                f"期望 {expected_package}，实际 {recovered.source_package}"
+            )
 
     dynamic_references = _as_list(payload.get("dynamic_references"), "dynamic_references")
+    migrated_packages = {
+        mapping.original_package
+        for mapping in validated_mappings
+        if mapping.original_package != mapping.rewritten_package
+    }
     for entry in dynamic_references:
         mapping = _as_mapping(entry, "dynamic reference")
         _non_empty_string(mapping.get("kind"), "dynamic reference kind")
-        _non_empty_string(mapping.get("original"), "dynamic reference original")
-        _non_empty_string(mapping.get("rewritten"), "dynamic reference rewritten")
+        original = _non_empty_string(
+            mapping.get("original"), "dynamic reference original"
+        )
+        rewritten = _non_empty_string(
+            mapping.get("rewritten"), "dynamic reference rewritten"
+        )
         if not isinstance(mapping.get("verified"), bool) or not mapping["verified"]:
             raise MagicContractError("每个 dynamic reference 都必须标记 verified: true")
+        matching_migrations = sorted(
+            (
+                package_mapping
+                for package_mapping in validated_mappings
+                if package_mapping.original_package
+                != package_mapping.rewritten_package
+                and _references_any_package(
+                    original, {package_mapping.original_package}
+                )
+            ),
+            key=lambda package_mapping: len(package_mapping.original_package),
+            reverse=True,
+        )
+        if matching_migrations and _references_any_package(
+            rewritten, migrated_packages
+        ):
+            raise MagicContractError(
+                "受 package 迁移影响的 dynamic reference 仍引用旧 package："
+                f"{original} -> {rewritten}"
+            )
+        if matching_migrations and not _references_any_package(
+            rewritten, {matching_migrations[0].rewritten_package}
+        ):
+            raise MagicContractError(
+                "受 package 迁移影响的 dynamic reference 未迁移到对应 package："
+                f"{original} -> {rewritten}"
+            )
 
     _as_list(payload.get("breaking_changes"), "breaking_changes")
     unresolved = _as_list(payload.get("unresolved"), "compatibility unresolved")
     for entry in unresolved:
         _non_empty_string(entry, "unresolved compatibility reference")
-    # Keep this local variable explicit: an empty original prefix is invalid even
-    # when the migration list happens to be empty for a non-Confluent connector.
-    if not original_prefix:
-        raise MagicContractError("package_migration.original_prefix 不能为空")
     return bool(unresolved)
+
+
+def _references_any_package(value: str, packages: set[str]) -> bool:
+    normalized = value.replace("/", ".")
+    return any(
+        _contains_qualified_name(normalized, package_name)
+        for package_name in packages
+    )
 
 
 def _validate_project_manifest(
     project_root: Path,
     payload: dict[str, Any],
     expected_project_relative: str,
-) -> None:
+    source_components: dict[str, SourceComponent],
+) -> dict[str, Path]:
     if payload.get("project_root") != expected_project_relative:
         raise MagicContractError("project-manifest.project_root 与 task.yaml 不一致")
     _non_empty_string(payload.get("connector_name"), "project connector_name")
@@ -350,27 +916,79 @@ def _validate_project_manifest(
     if not modules:
         raise MagicContractError("project-manifest.modules 至少需要一个模块")
     kinds: set[str] = set()
+    names: set[str] = set()
     paths: set[str] = set()
+    source_jars: dict[str, str] = {}
+    source_module_roots: dict[str, Path] = {}
+    production_poms: set[Path] = set()
     for entry in modules:
         module = _as_mapping(entry, "project module")
         name = _non_empty_string(module.get("name"), "module name")
         path = _non_empty_string(module.get("path"), f"module {name} path")
         kind = _non_empty_string(module.get("kind"), f"module {name} kind")
-        if kind not in {"source", "distribution", "e2e-tests"}:
+        if kind not in {"source", "distribution", "e2e-tests", "auxiliary"}:
             raise MagicContractError(f"module {name} kind 无效：{kind}")
+        if name in names:
+            raise MagicContractError(f"模块名称重复：{name}")
+        names.add(name)
         if path in paths:
             raise MagicContractError(f"模块路径重复：{path}")
         paths.add(path)
         kinds.add(kind)
         module_root = _validate_project_relative_path(project_root, path, f"module {name} path")
-        _require_file(module_root / "pom.xml", f"模块 {name} 缺少 pom.xml")
+        module_pom = module_root / "pom.xml"
+        _require_file(module_pom, f"模块 {name} 缺少 pom.xml")
+        if kind in {"source", "distribution"}:
+            production_poms.add(module_pom)
+        if kind == "source":
+            source_jar = _non_empty_string(
+                module.get("source_jar"), f"module {name} source_jar"
+            )
+            source_component = _match_source_component(source_jar, source_components)
+            if source_component is None:
+                raise MagicContractError(
+                    f"source module {name} 的 source_jar 未对应源码组件：{source_jar}"
+                )
+            if source_component.archive_path in source_jars:
+                raise MagicContractError(
+                    "多个 source module 指向同一原始 JAR："
+                    f"{source_component.archive_path}"
+                )
+            if name != source_component.source_module:
+                raise MagicContractError(
+                    f"source module {name} 与原始 JAR 的 component-map 名称不一致"
+                )
+            artifact_id = _read_maven_artifact_id(module_pom, project_root)
+            if artifact_id != name:
+                raise MagicContractError(
+                    f"source module {name} 的 Maven artifactId 必须与 module 名称相同"
+                )
+            source_jars[source_component.archive_path] = name
+            source_module_roots[name] = module_root
+        elif module.get("source_jar") is not None:
+            raise MagicContractError(f"非 source module {name} 不得声明 source_jar")
     if not {"source", "distribution", "e2e-tests"}.issubset(kinds):
         raise MagicContractError("project-manifest 必须包含 source、distribution 和 e2e-tests 模块")
-    _require_file(project_root / "pom.xml", "项目根目录缺少 pom.xml")
+    expected_source_jars = set(source_components)
+    if set(source_jars) != expected_source_jars:
+        missing = sorted(expected_source_jars - set(source_jars))
+        extra = sorted(set(source_jars) - expected_source_jars)
+        raise MagicContractError(
+            "source module 与源码化原始 JAR 必须双向一一对应"
+            f"；缺少={missing}；多余={extra}"
+        )
+    root_pom = project_root / "pom.xml"
+    _require_file(root_pom, "项目根目录缺少 pom.xml")
+    _read_maven_pom(root_pom)
+    _reject_maven_system_dependencies(
+        {root_pom, *production_poms}, source_components
+    )
 
     distribution = _as_mapping(payload.get("distribution"), "project distribution")
     distribution_path = _non_empty_string(distribution.get("path"), "distribution.path")
-    _validate_project_relative_path(project_root, distribution_path, "distribution.path")
+    _validate_project_relative_path(
+        project_root, distribution_path, "distribution.path"
+    )
     zip_name = _non_empty_string(distribution.get("zip_name"), "distribution.zip_name")
     if _non_empty_string(payload.get("version"), "project version") not in zip_name:
         raise MagicContractError("distribution.zip_name 必须包含 Connector 版本")
@@ -380,6 +998,464 @@ def _validate_project_manifest(
     _require_file(e2e_root / "pom.xml", "e2e-tests 模块缺少 pom.xml")
     if not any(path.is_file() for path in e2e_root.rglob("*.java")):
         raise MagicContractError("生成的 e2e-tests 模块必须包含 Java 测试源码")
+    return source_module_roots
+
+
+def _read_maven_artifact_id(pom_path: Path, project_root: Path) -> str:
+    root = _read_maven_pom(pom_path)
+    for child in root:
+        if _xml_local_name(child.tag) == "artifactId":
+            expression = _non_empty_string(child.text, f"{pom_path} artifactId")
+            properties = _read_maven_properties_with_parents(
+                pom_path, project_root.resolve(), set()
+            )
+            return _resolve_maven_value(
+                expression, properties, f"{pom_path} artifactId"
+            )
+    raise MagicContractError(f"source module POM 缺少 artifactId：{pom_path}")
+
+
+def _read_maven_properties(root: ET.Element, pom_path: Path) -> dict[str, str]:
+    properties: dict[str, str] = {}
+    properties_element = next(
+        (child for child in root if _xml_local_name(child.tag) == "properties"),
+        None,
+    )
+    if properties_element is None:
+        return properties
+    for property_element in properties_element:
+        name = _xml_local_name(property_element.tag)
+        properties[name] = _non_empty_string(
+            property_element.text, f"{pom_path} property {name}"
+        )
+    return properties
+
+
+def _read_maven_properties_with_parents(
+    pom_path: Path, project_root: Path, visited: set[Path]
+) -> dict[str, str]:
+    pom_path = pom_path.resolve()
+    if pom_path in visited:
+        return {}
+    visited.add(pom_path)
+    root = _read_maven_pom(pom_path)
+    properties: dict[str, str] = {}
+    parent_element = next(
+        (child for child in root if _xml_local_name(child.tag) == "parent"),
+        None,
+    )
+    if parent_element is not None:
+        relative_element = next(
+            (
+                child
+                for child in parent_element
+                if _xml_local_name(child.tag) == "relativePath"
+            ),
+            None,
+        )
+        parent_relative = (
+            "../pom.xml"
+            if relative_element is None
+            else (relative_element.text or "").strip()
+        )
+        if parent_relative:
+            candidate_parent = (pom_path.parent / parent_relative).resolve()
+            try:
+                candidate_parent.relative_to(project_root)
+            except ValueError:
+                candidate_parent = None
+            if candidate_parent is not None and candidate_parent.is_file():
+                properties.update(
+                    _read_maven_properties_with_parents(
+                        candidate_parent, project_root, visited
+                    )
+                )
+    properties.update(_read_maven_properties(root, pom_path))
+    return properties
+
+
+def _reject_maven_system_dependencies(
+    pom_paths: set[Path], source_components: dict[str, SourceComponent]
+) -> None:
+    protected_components = [
+        (
+            component.source_module,
+            PurePosixPath(component.archive_path).name,
+            component.identity_names,
+        )
+        for component in source_components.values()
+    ]
+    for pom_path in sorted(pom_paths):
+        root = _read_maven_pom(pom_path)
+        dependencies = next(
+            (
+                child
+                for child in root
+                if _xml_local_name(child.tag) == "dependencies"
+            ),
+            None,
+        )
+        if dependencies is None:
+            continue
+        dependency_elements = [
+            element
+            for element in dependencies
+            if _xml_local_name(element.tag) == "dependency"
+        ]
+        for dependency in dependency_elements:
+            fields = {
+                _xml_local_name(field.tag): (field.text or "").strip()
+                for field in dependency
+            }
+            system_path = fields.get("systemPath")
+            if not system_path and fields.get("scope") != "system":
+                continue
+            artifact_id = fields.get("artifactId", "")
+            system_name = PurePosixPath(system_path or "").name
+            brings_back_source_binary = any(
+                (
+                    artifact_id
+                    and artifact_id in {source_module, *identity_names}
+                )
+                or (system_name and system_name == archive_name)
+                for source_module, archive_name, identity_names in protected_components
+            )
+            if brings_back_source_binary:
+                raise MagicContractError(
+                    "生成工程不得通过 Maven systemPath 或 system scope "
+                    f"带回已源码化的原始 JAR：{pom_path}"
+                )
+
+
+def _resolve_maven_value(value: str, properties: dict[str, str], label: str) -> str:
+    resolved = value
+    for _ in range(20):
+        matches = MAVEN_PROPERTY_PATTERN.findall(resolved)
+        if not matches:
+            return _non_empty_string(resolved, label)
+        changed = False
+        for property_name in matches:
+            replacement = properties.get(property_name)
+            if replacement is None:
+                raise MagicContractError(
+                    f"{label} 包含无法解析的 Maven 属性：{property_name}"
+                )
+            token = "${" + property_name + "}"
+            next_value = resolved.replace(token, replacement)
+            changed = changed or next_value != resolved
+            resolved = next_value
+        if not changed:
+            break
+    raise MagicContractError(f"{label} 包含循环 Maven 属性：{value}")
+
+
+def _read_maven_pom(pom_path: Path) -> ET.Element:
+    try:
+        return ET.parse(pom_path).getroot()
+    except (OSError, ET.ParseError) as exc:
+        raise MagicContractError(f"无法读取 Maven POM：{pom_path}") from exc
+
+
+def _xml_local_name(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def _read_maven_production_roots(
+    module_root: Path, project_root: Path
+) -> list[tuple[Path, bool]]:
+    pom_path = module_root / "pom.xml"
+    pom = _read_maven_pom(pom_path)
+    properties = _read_maven_properties_with_parents(
+        pom_path, project_root.resolve(), set()
+    )
+    properties.update(
+        {
+            "basedir": str(module_root),
+            "project.basedir": str(module_root),
+        }
+    )
+    build = next(
+        (child for child in pom if _xml_local_name(child.tag) == "build"), None
+    )
+    source_directories = ["src/main/java"]
+    resource_directories = ["src/main/resources"]
+    if build is not None:
+        source_directory = next(
+            (
+                child
+                for child in build
+                if _xml_local_name(child.tag) == "sourceDirectory"
+            ),
+            None,
+        )
+        if source_directory is not None and (source_directory.text or "").strip():
+            source_directories = [(source_directory.text or "").strip()]
+        resources = next(
+            (
+                child
+                for child in build
+                if _xml_local_name(child.tag) == "resources"
+            ),
+            None,
+        )
+        if resources is not None:
+            configured_resources = [
+                (directory.text or "").strip()
+                for resource in resources
+                if _xml_local_name(resource.tag) == "resource"
+                for directory in resource
+                if _xml_local_name(directory.tag) == "directory"
+                and (directory.text or "").strip()
+            ]
+            if configured_resources:
+                resource_directories = configured_resources
+
+    root_specs = [(value, True) for value in source_directories]
+    root_specs.extend((value, False) for value in resource_directories)
+    roots: list[tuple[Path, bool]] = []
+    for value, java_sources in root_specs:
+        try:
+            resolved_value = _resolve_maven_value(
+                value, properties, f"{pom_path} production root"
+            )
+        except MagicContractError:
+            continue
+        configured_path = Path(resolved_value)
+        candidate = (
+            configured_path
+            if configured_path.is_absolute()
+            else module_root / configured_path
+        ).resolve()
+        try:
+            candidate.relative_to(project_root.resolve())
+        except ValueError:
+            continue
+        if candidate.is_dir():
+            roots.append((candidate, java_sources))
+    return roots
+
+
+def _read_java_package(source_path: Path) -> str:
+    try:
+        source = source_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise MagicContractError(f"无法读取 Java 源码：{source_path}") from exc
+    match = JAVA_PACKAGE_PATTERN.search(
+        _strip_java_comments(source, preserve_literals=False)
+    )
+    if match is None:
+        raise MagicContractError(f"Java 源码缺少可识别的 package 声明：{source_path}")
+    return match.group(1)
+
+
+def _strip_java_comments(source: str, preserve_literals: bool = True) -> str:
+    """Remove Java comments and optionally mask literals, preserving line structure."""
+
+    output: list[str] = []
+    index = 0
+    state = "code"
+    while index < len(source):
+        if state == "code":
+            if source.startswith("//", index):
+                output.extend((" ", " "))
+                index += 2
+                state = "line_comment"
+                continue
+            if source.startswith("/*", index):
+                output.extend((" ", " "))
+                index += 2
+                state = "block_comment"
+                continue
+            if source.startswith('"""', index):
+                output.append('"""' if preserve_literals else "   ")
+                index += 3
+                state = "text_block"
+                continue
+            if source[index] == '"':
+                output.append(source[index] if preserve_literals else " ")
+                index += 1
+                state = "string"
+                continue
+            if source[index] == "'":
+                output.append(source[index] if preserve_literals else " ")
+                index += 1
+                state = "character"
+                continue
+            output.append(source[index])
+            index += 1
+            continue
+
+        if state == "line_comment":
+            if source[index] in "\r\n":
+                output.append(source[index])
+                state = "code"
+            else:
+                output.append(" ")
+            index += 1
+            continue
+
+        if state == "block_comment":
+            if source.startswith("*/", index):
+                output.extend((" ", " "))
+                index += 2
+                state = "code"
+            else:
+                output.append(source[index] if source[index] in "\r\n" else " ")
+                index += 1
+            continue
+
+        if state == "text_block" and source.startswith('"""', index):
+            output.append('"""' if preserve_literals else "   ")
+            index += 3
+            state = "code"
+            continue
+
+        character = source[index]
+        output.append(
+            character
+            if preserve_literals or character in "\r\n"
+            else " "
+        )
+        index += 1
+        if character == "\\" and index < len(source):
+            escaped = source[index]
+            output.append(
+                escaped
+                if preserve_literals or escaped in "\r\n"
+                else " "
+            )
+            index += 1
+        elif (state == "string" and character == '"') or (
+            state == "character" and character == "'"
+        ):
+            state = "code"
+
+    return "".join(output)
+
+
+def _validate_migrated_source_references(
+    project_root: Path,
+    source_module_roots: dict[str, Path],
+    recovered_classes: list[RecoveredClass],
+) -> None:
+    for recovered in recovered_classes:
+        if recovered.status == "unresolved" or recovered.source_path is None:
+            continue
+        module_root = source_module_roots.get(recovered.source_module)
+        if module_root is None:
+            raise MagicContractError(
+                f"恢复记录引用了未知 source module：{recovered.source_module}"
+            )
+        source_path = (project_root / recovered.source_path).resolve()
+        try:
+            source_path.relative_to(module_root.resolve())
+        except ValueError as exc:
+            raise MagicContractError(
+                "恢复源码必须位于对应 source module 内："
+                f"{recovered.original_class} -> {recovered.source_path}"
+            ) from exc
+
+    original_classes = {
+        recovered.original_class
+        for recovered in recovered_classes
+        if recovered.status != "unresolved"
+        and _is_package_or_child(recovered.original_class, "io.confluent")
+    }
+
+    compatibility_wrapper_paths = {
+        (project_root / recovered.source_path).resolve()
+        for recovered in recovered_classes
+        if recovered.status == "compatibility_wrapper"
+        and recovered.source_path is not None
+    }
+    production_files: set[Path] = set()
+    for module_root in source_module_roots.values():
+        for production_root, java_sources in _read_maven_production_roots(
+            module_root, project_root
+        ):
+            candidates = (
+                production_root.rglob("*.java")
+                if java_sources
+                else production_root.rglob("*")
+            )
+            production_files.update(path for path in candidates if path.is_file())
+
+    for path in sorted(production_files):
+        try:
+            content = path.read_text(encoding="utf-8")
+        except UnicodeError:
+            continue
+        except OSError as exc:
+            raise MagicContractError(
+                f"无法读取 source module 生产源码或资源：{path}"
+            ) from exc
+        is_wrapper = path.resolve() in compatibility_wrapper_paths
+        if path.suffix == ".java":
+            package_match = JAVA_PACKAGE_PATTERN.search(
+                _strip_java_comments(content, preserve_literals=False)
+            )
+            if (
+                package_match is not None
+                and _is_package_or_child(package_match.group(1), "io.confluent")
+                and not is_wrapper
+            ):
+                raise MagicContractError(
+                    "生产源码中的 io.confluent package 必须迁移到 io.automq："
+                    f"{path.relative_to(project_root)}"
+                )
+            searchable = _strip_java_comments(content)
+        else:
+            searchable = content
+        if is_wrapper:
+            searchable = JAVA_PACKAGE_PATTERN.sub(
+                "package compatibility.wrapper;", searchable, count=1
+            )
+        stale_class = next(
+            (
+                class_name
+                for class_name in sorted(original_classes)
+                if _references_migrated_class(searchable, class_name, path.suffix)
+            ),
+            None,
+        )
+        if stale_class is not None:
+            raise MagicContractError(
+                "source module 仍引用迁移前的私有 package："
+                f"{path.relative_to(project_root)}:{stale_class}"
+            )
+
+
+def _references_migrated_class(
+    content: str, class_name: str, suffix: str
+) -> bool:
+    if _contains_qualified_name(content, class_name):
+        return True
+    if suffix != ".java":
+        return False
+    package_name, _, simple_name = class_name.rpartition(".")
+    wildcard_import = re.compile(
+        rf"\bimport\s+(?:static\s+)?{re.escape(package_name)}\.\*\s*;"
+    )
+    if wildcard_import.search(content) is None:
+        return False
+    without_import = wildcard_import.sub("", content)
+    return _contains_qualified_name(without_import, simple_name)
+
+
+def _contains_qualified_name(content: str, qualified_name: str) -> bool:
+    boundary = rf"(?<![A-Za-z0-9_$]){re.escape(qualified_name)}(?![A-Za-z0-9_$])"
+    return re.search(boundary, content) is not None
+
+
+def _class_package(class_name: str) -> str:
+    package, separator, _ = class_name.rpartition(".")
+    if not separator or not package:
+        raise MagicContractError(f"class 必须使用限定包名：{class_name}")
+    return package
+
+
+def _is_package_or_child(value: str, prefix: str) -> bool:
+    return value == prefix or value.startswith(f"{prefix}.")
 
 
 def _validate_e2e_migration(
@@ -452,14 +1528,26 @@ def _validate_e2e_test_contract(
             raise MagicContractError(f"迁移后的 rewritten runtime {field} 必须是 3.9.1")
 
 
-def _read_package_origin(baseline_path: Path) -> str:
-    connectors_path = baseline_path.parent / "analysis/connectors.yaml"
+def _read_evaluate_connectors(connectors_path: Path) -> tuple[str, set[str]]:
     connectors = _load_contract(connectors_path)
     package_origin = _as_mapping(connectors.get("package_origin"), "Evaluate package_origin")
     origin_type = _non_empty_string(package_origin.get("type"), "Evaluate package_origin.type")
     if origin_type not in {"confluent", "open_source"}:
         raise MagicContractError("成功的 Evaluate 必须声明 confluent 或 open_source 包来源")
-    return origin_type
+    entrypoint_classes: set[str] = set()
+    for entry in _as_list(connectors.get("connectors"), "Evaluate connectors"):
+        connector = _as_mapping(entry, "Evaluate connector")
+        entrypoint_classes.add(
+            _non_empty_string(connector.get("class"), "Evaluate connector class")
+        )
+        task_class = connector.get("task_class")
+        if task_class is not None:
+            entrypoint_classes.add(
+                _non_empty_string(task_class, "Evaluate connector task_class")
+            )
+    if not entrypoint_classes:
+        raise MagicContractError("成功的 Evaluate 必须至少识别一个 Connector 入口")
+    return origin_type, entrypoint_classes
 
 
 def _validate_runtime_profile(runtime: dict[str, Any], package_origin: str, label: str) -> None:
@@ -480,7 +1568,10 @@ def _validate_runtime_profile(runtime: dict[str, Any], package_origin: str, labe
 
 
 def _validate_build_summary(
-    attempt_dir: Path, payload: dict[str, Any], project_root: Path
+    attempt_dir: Path,
+    payload: dict[str, Any],
+    project_root: Path,
+    expected_source_modules: set[str],
 ) -> str:
     status = _non_empty_string(payload.get("status"), "build status")
     if status not in TERMINAL_STATUSES:
@@ -494,11 +1585,32 @@ def _validate_build_summary(
     if not isinstance(payload.get("cleaned"), bool):
         raise MagicContractError("build-summary.cleaned 必须是布尔值")
     _validate_evidence(attempt_dir, payload.get("evidence"), "build evidence", required=True)
-    distribution = _as_mapping(payload.get("distribution_zip"), "distribution_zip")
+    distribution_value = payload.get("distribution_zip")
+    if status != "SUCCEEDED" and distribution_value is None:
+        return status
+    distribution = _as_mapping(distribution_value, "distribution_zip")
     distribution_path = _non_empty_string(distribution.get("path"), "distribution_zip.path")
     retained = distribution.get("retained")
     if not isinstance(retained, bool):
         raise MagicContractError("distribution_zip.retained 必须是布尔值")
+    if status == "SUCCEEDED":
+        included_source_modules = set(
+            _as_string_list(
+                distribution.get("included_source_modules"),
+                "distribution_zip.included_source_modules",
+                require_non_empty=True,
+            )
+        )
+        if included_source_modules != expected_source_modules:
+            raise MagicContractError(
+                "distribution ZIP 必须包含全部 source module 构建产物"
+            )
+        _validate_evidence(
+            attempt_dir,
+            distribution.get("contents_evidence"),
+            "distribution_zip.contents_evidence",
+            required=True,
+        )
     _validate_project_relative_path(project_root, distribution_path, "distribution_zip.path")
     if retained:
         artifact = _validate_project_relative_path(project_root, distribution_path, "distribution_zip.path")
@@ -576,10 +1688,11 @@ def _validate_project_relative_path(project_root: Path, value: str, label: str) 
 
 def _validate_project_relative_file(
     project_root: Path, value: str, label: str, required: bool
-) -> None:
+) -> Path:
     candidate = _validate_project_relative_path(project_root, value, label)
     if required:
         _require_file(candidate, f"{label} 不存在：{value}")
+    return candidate
 
 
 def _validate_attempt_reference(attempt_dir: Path, value: str, label: str) -> Path:

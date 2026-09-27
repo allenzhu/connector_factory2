@@ -22,9 +22,11 @@
 5. 将插件自有 class 恢复为可读 Java 源码。
 6. 将可公开获取的第三方依赖还原为 Maven 坐标。
 7. 去除 License 校验逻辑和相关依赖，并移除指定的 Confluent copyright 声明。
-8. 将插件自有实现从 `io.confluent.*` 迁移到 `io.automq.*`。
+8. 将插件自有实现和源码改写私有工具中的 `io.confluent.*` 包迁移到对应的
+   `io.automq.*`。
 9. 默认保持原插件的外部运行契约兼容。
-10. 生成包含源码模块、distribution 模块和 `e2e-tests` 模块的 Maven 多模块工程。
+10. 按原始 JAR 一一拆分和命名源码模块，生成包含这些源码模块、distribution 模块和
+    `e2e-tests` 模块的 Maven 多模块工程。
 11. 使用 Kafka 和 Kafka Connect 3.9.1 执行生成插件的 E2E 测试。
 12. E2E 失败后形成结构化问题记录，由 Optimize 修复并重新执行 E2E。
 13. 仅发布当前源码最近一次 E2E 成功验证过的插件 ZIP。
@@ -693,12 +695,14 @@ outputs/
 
 - 识别插件自有 JAR 和第三方依赖 JAR；
 - 将插件自有 class 反编译为 Java 源码；
-- 按原始组件边界或合理内聚边界组织 Maven 模块；
+- 每个需要源码恢复的原始 JAR 对应一个独立 Maven source module，并选择能可靠追溯到原
+  JAR 的内嵌 artifactId 或 JAR basename 命名；可增加不破坏对应关系的可追溯限定；
 - 将可公开获取的依赖替换为 Maven 坐标；
 - 从 Maven Central 和 Confluent 公共仓库解析依赖；
 - 去除 License 校验代码、License 依赖和指定版权声明；
 - 对仍被使用且无法公开解析的通用私有工具依赖进行源码改写；
-- 将插件自有实现包从 `io.confluent.*` 迁移到 `io.automq.*`；
+- 将插件自有实现和源码改写私有工具中的 `io.confluent.*` 包迁移到对应的
+  `io.automq.*`；
 - 修复反编译产生的语法、泛型、桥接方法和控制流问题；
 - 修复反射、ServiceLoader、Manifest 和配置中的动态类名；
 - 生成 distribution 和 `e2e-tests` 模块；
@@ -706,13 +710,17 @@ outputs/
 
 #### 包名迁移规则
 
-1. 插件自有实现迁移到 `io.automq.*`。
+1. 插件自有实现以及源码改写私有工具中的 `io.confluent.*` 实现迁移到对应的
+   `io.automq.*`。
 2. 公共第三方依赖的包名不得机械重命名；引用必须继续匹配真实依赖。
 3. 原始 Connector/Task FQCN 若属于运行契约，可保留薄兼容入口类作为例外。
 4. 兼容入口只负责委托到 `io.automq.*` 实现，不承载主要业务逻辑。
 5. 字符串类名、配置默认值、ServiceLoader 文件和 Manifest 必须同步处理。
 
 #### Maven 工程结构
+
+下列目录只是一种可用组织方式，不限制 profile、source root、辅助模块或模块间依赖的具体
+写法：
 
 ```text
 <connector_name>/
@@ -752,7 +760,7 @@ Kafka Connect API、Kafka 客户端以及 worker 已提供的依赖应根据运�
 
 #### distribution 规则
 
-- 直接依赖源码模块；
+- 最终 ZIP 包含所有源码模块的有效构建产物；
 - 生成可解压到 Kafka Connect `plugin.path` 的 ZIP；
 - 包含运行必需的项目 JAR 和第三方运行时依赖；
 - 排除测试依赖、构建工具、Kafka Connect 已提供依赖和无用 License 组件；
@@ -762,6 +770,8 @@ Kafka Connect API、Kafka 客户端以及 worker 已提供的依赖应根据运�
 #### 成功条件
 
 - Maven 工程结构完整；
+- 每个 `plugin_owned` 或 `private_rewritten` 原 JAR 与 source module 双向一一对应，module
+  名使用可靠内嵌 artifactId 或 JAR basename（可增加可追溯限定），并可追溯到原 JAR；
 - `mvn clean package -DskipTests` 成功；
 - distribution ZIP 可以生成；
 - Evaluate 场景已经进入 `e2e-tests`；
@@ -898,7 +908,9 @@ publish_attempt: publish-0001
 3. 其次从 Confluent 公共仓库解析。
 4. 对插件自有 JAR 恢复为源码模块。
 5. 对 License 专用依赖删除调用并移除依赖。
-6. 对不可公开获取但功能通用且范围较小的私有依赖进行源码改写。
+6. 对 License 逻辑移除后仍被保留代码或动态引用使用、且无法从 Maven Central 和
+   Confluent 公共仓库解析的通用私有工具依赖进行源码改写；其 `io.confluent.*` 包迁移到
+   对应的 `io.automq.*`。
 7. 无法可靠恢复且影响核心行为时返回 `NEEDS_HUMAN` 或 `UNSUPPORTED`。
 
 禁止仅因构建方便而把所有原始 JAR 原样放入 distribution。所有保留的二进制依赖都必须有来源、用途和必要性说明。
