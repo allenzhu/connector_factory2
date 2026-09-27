@@ -1,0 +1,281 @@
+schema_version: 1
+connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+scope_note: >-
+  记录主插件 Azure ConfigDef 的全部直接键及关键继承键。继承的 storage、partitioner、
+  licensing 配置仍需按各自 ConfigDef 完整枚举；unknown 表示尚无可复核默认值。
+configurations:
+  - name: azblob.account.name
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: ['pattern [a-z0-9]{3,24}']
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.account.key
+    type: PASSWORD
+    required: false
+    conditional_requirement: 与 credentials.provider.class 二选一，必须提供其中之一。
+    default: null
+    importance: HIGH
+    sensitive: true
+    validators: [mutually_exclusive_with_credentials.provider.class]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: credentials.provider.class
+    type: STRING
+    required: false
+    conditional_requirement: 与 azblob.account.key 二选一，必须提供其中之一。
+    default: null
+    importance: LOW
+    sensitive: false
+    validators: [no_arg_constructor, implements_Kafka_Configurable, implements_Azure_ICredentials]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+  - name: azblob.container.name
+    type: STRING
+    required: false
+    default: default
+    importance: MEDIUM
+    sensitive: false
+    validators: ['pattern [a-z0-9\-]{3,63}']
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.block.size
+    type: INT
+    required: false
+    default: 26214400
+    importance: HIGH
+    sensitive: false
+    validators: [BlockRange]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.retry.type
+    type: STRING
+    required: false
+    default: unknown
+    importance: LOW
+    sensitive: false
+    validators: [RetryPolicyType_enum_upper_or_lowercase]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.retry.retries
+    type: INT
+    required: false
+    default: 3
+    importance: MEDIUM
+    sensitive: false
+    validators: ['atLeast(1)']
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.connection.timeout.ms
+    type: LONG
+    required: false
+    default: unknown
+    importance: MEDIUM
+    sensitive: false
+    validators: ['between(1,2147483647000)']
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.retry.backoff.ms
+    type: LONG
+    required: false
+    default: 4000
+    importance: LOW
+    sensitive: false
+    validators: ['atLeast(0)']
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.retry.max.backoff.ms
+    type: LONG
+    required: false
+    default: 120000
+    importance: LOW
+    sensitive: false
+    validators: ['atLeast(1)']
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.retry.secondary.host
+    type: STRING
+    required: false
+    default: unknown
+    importance: LOW
+    sensitive: false
+    validators: [http_or_https_URI_or_empty]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.proxy.url
+    type: STRING
+    required: false
+    default: ''
+    importance: LOW
+    sensitive: false
+    validators: [http_or_https_URI_or_empty]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.proxy.user
+    type: STRING
+    required: false
+    default: unknown
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.proxy.password
+    type: PASSWORD
+    required: false
+    default: unknown
+    importance: LOW
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: enable.conditional.writes
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: azblob.write.timeout.ms
+    type: LONG
+    required: false
+    default: unknown
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: connect.azblob.useragent
+    type: STRING
+    required: false
+    default: APN/1.0 Confluent/1.0 AzureBlobSink/
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: format.class
+    type: CLASS
+    required: false
+    default: unknown
+    importance: unknown
+    sensitive: false
+    validators: [Confluent_storage_Format]
+    recommended_values:
+      - io.confluent.connect.azure.blob.format.avro.AvroFormat
+      - io.confluent.connect.azure.blob.format.json.JsonFormat
+      - io.confluent.connect.azure.blob.format.bytearray.ByteArrayFormat
+    evidence: [evidence/static/configdef.txt, evidence/static/connector-bytecode.txt]
+  - name: flush.size
+    type: INT
+    required: false
+    default: unknown
+    importance: unknown
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt, evidence/static/connector-bytecode.txt]
+  - name: rotate.interval.ms
+    type: LONG
+    required: false
+    default: -1
+    importance: unknown
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: rotate.schedule.interval.ms
+    type: LONG
+    required: false
+    default: -1
+    importance: unknown
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: schema.compatibility
+    type: STRING
+    required: false
+    default: NONE
+    importance: unknown
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: partitioner.class
+    type: CLASS
+    required: false
+    default: unknown
+    importance: unknown
+    sensitive: false
+    validators: [Confluent_storage_Partitioner]
+    recommended_values: [io.confluent.connect.storage.partitioner.DefaultPartitioner]
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+  - name: storage.class
+    type: CLASS
+    required: false
+    default: io.confluent.connect.azure.blob.storage.AzureBlobStorage
+    importance: unknown
+    sensitive: false
+    validators: [AzureStorage_implementation]
+    recommended_values: [io.confluent.connect.azure.blob.storage.AzureBlobStorage]
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+  - name: behavior.on.null.values
+    type: STRING
+    required: false
+    default: FAIL
+    importance: LOW
+    sensitive: false
+    validators: [BehaviorOnNullValues_enum]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: az.compression.type
+    type: STRING
+    required: false
+    default: NONE
+    importance: LOW
+    sensitive: false
+    validators: [CompressionType_enum]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: format.bytearray.extension
+    type: STRING
+    required: false
+    default: .bin
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: partitioner.max.open.files
+    type: INT
+    required: false
+    default: -1
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: rotate.file.on.partition.change
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.license
+    type: unknown
+    required: false
+    default: unknown
+    importance: unknown
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/connector-bytecode.txt, evidence/static/configdef.txt]

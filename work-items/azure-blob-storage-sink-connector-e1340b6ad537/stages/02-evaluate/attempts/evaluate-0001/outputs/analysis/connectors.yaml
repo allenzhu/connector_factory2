@@ -1,0 +1,20 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: >-
+    ZIP 内插件描述将所有者标为 Confluent, Inc.，明确声明 Confluent Commercial Connector
+    和 Confluent Software Evaluation License；主 JAR 的 Maven 坐标与之吻合。
+  evidence:
+    - evidence/static/package-origin.txt
+connectors:
+  - class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    type: sink
+    task_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkTask
+    discovery:
+      mechanisms: [class_scan]
+      evidence:
+        - evidence/static/connector-bytecode.txt
+        - evidence/static/dynamic-loading.txt
+        - evidence/environment/plugin-discovery.json
+    evidence:
+      - evidence/static/connector-bytecode.txt

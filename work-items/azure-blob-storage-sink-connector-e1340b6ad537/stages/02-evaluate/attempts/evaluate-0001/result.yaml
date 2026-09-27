@@ -1,0 +1,135 @@
+schema_version: 1
+work_item_id: azure-blob-storage-sink-connector-e1340b6ad537
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-09-26T16:05:12.227702Z'
+finished_at: '2026-09-26T17:22:37.664167Z'
+summary: 原始 Confluent ZIP 已在匹配发行来源的运行时中发现并启动 Connector 和 Task；11 个场景全部通过，无阻塞场景。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: a60807bcf21a4efe700a1898d8c66566ad5c1d84afdce2a2713087c2bb1d1f84
+- path: outputs/analysis/configuration.yaml
+  sha256: e3537ffc83d6baaf7b35ac017aa015fb825c1f8d178f4888cbb4519070006b33
+- path: outputs/analysis/connectors.yaml
+  sha256: eaa002dbaeca2cf4549f4151266003d8f6086637a7e6557ce63eda22f29df678
+- path: outputs/analysis/dependencies.yaml
+  sha256: 35cd66832a9e0e243c3eb3a9bc7cb36618936d75b78fedb022776032362d24da
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: 94bfb85ec3b2ee73b7f341298663a54bc4e427f4d2a31d9ff19f29264a9f4831
+- path: outputs/behavior-baseline.yaml
+  sha256: e82d7168c783b82c0c6c57495581006264904eb510f78fbc3b34c61a8e4fa131
+- path: outputs/dimension-assessment.yaml
+  sha256: e861ae1263d07e31b5cfc28f02792080792d77b2bc6b5fbab2dfb917b2a101e3
+- path: outputs/e2e-tests/pom.xml
+  sha256: 819a81dd042c00427034987cdbaef0bbe4d122225dba83944efd86734f4f91ac
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+  sha256: 57ec945d628a3b3993d0fb139e4e6f91a0cec21f2d7bb8a7b4b7925344349b32
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: e7be90dd9aea558c095cedf4169961d114f410c880eb1b489a913405f5273cc9
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: 63ca8c775c04dd99f6ff10ba41ff3228d8d0a9adf060a2f2f715846bba6fab64
+- path: outputs/scenario-catalog.yaml
+  sha256: c5a39e8593923385db353567b52557a10b8db9d227a853a59b08f7a43b99ecdf
+evidence:
+- path: evidence/candidates/acl-classpath-startup-timeout/cleanup.json
+- path: evidence/candidates/acl-classpath-startup-timeout/command-exit.txt
+- path: evidence/candidates/acl-classpath-startup-timeout/maven.log
+- path: evidence/candidates/acl-reflections-conflict/connect-worker.log
+- path: evidence/candidates/acl-reflections-conflict/maven.log
+- path: evidence/candidates/core-baseline-success/command-exit.txt
+- path: evidence/candidates/core-baseline-success/connect-status.json
+- path: evidence/candidates/core-baseline-success/connect-worker.log
+- path: evidence/candidates/core-baseline-success/maven.log
+- path: evidence/candidates/core-baseline-success/result.json
+- path: evidence/candidates/http-client-after-worker-restart/first-run-surefire.txt
+- path: evidence/candidates/http-client-after-worker-restart/kafka-recovery-followon-failure.json
+- path: evidence/candidates/http-client-after-worker-restart/second-run-kafka-recovery-followon-failure.json
+- path: evidence/candidates/http-client-after-worker-restart/second-run-worker-recovery-failure.json
+- path: evidence/candidates/http-client-after-worker-restart/worker-recovery-failure.json
+- path: evidence/candidates/java17-azure-sdk-module-access/connect-status.json
+- path: evidence/candidates/java17-azure-sdk-module-access/connect-worker.log
+- path: evidence/candidates/java17-azure-sdk-module-access/maven.log
+- path: evidence/candidates/java17-java-lang-access/command-exit.txt
+- path: evidence/candidates/java17-java-lang-access/connect-status.json
+- path: evidence/candidates/java17-java-lang-access/connect-worker.log
+- path: evidence/candidates/java17-java-lang-access/maven.log
+- path: evidence/candidates/license-classpath-failure/command-exit.txt
+- path: evidence/candidates/license-classpath-failure/connect-worker.log
+- path: evidence/candidates/license-classpath-failure/connector-create.json
+- path: evidence/candidates/license-classpath-failure/maven.log
+- path: evidence/candidates/license-command-protobuf-mismatch/command-exit.txt
+- path: evidence/candidates/license-command-protobuf-mismatch/connect-status.json
+- path: evidence/candidates/license-command-protobuf-mismatch/connect-worker.log
+- path: evidence/candidates/license-command-protobuf-mismatch/maven.log
+- path: evidence/candidates/license-proto-serde-missing/command-exit.txt
+- path: evidence/candidates/license-proto-serde-missing/connect-status.json
+- path: evidence/candidates/license-proto-serde-missing/connect-worker.log
+- path: evidence/candidates/license-proto-serde-missing/maven.log
+- path: evidence/candidates/license-public-key-missing/command-exit.txt
+- path: evidence/candidates/license-public-key-missing/connect-status.json
+- path: evidence/candidates/license-public-key-missing/connect-worker.log
+- path: evidence/candidates/license-public-key-missing/maven.log
+- path: evidence/environment/azurite.log
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.txt
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/final-11-scenario-maven.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/original-command-exit.txt
+- path: evidence/environment/original-surefire.txt
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.json
+- path: evidence/scenarios/azure-basic-write/connect-status.json
+- path: evidence/scenarios/azure-basic-write/connector-create.json
+- path: evidence/scenarios/azure-basic-write/result.json
+- path: evidence/scenarios/azure-batching-backpressure/connect-status.json
+- path: evidence/scenarios/azure-batching-backpressure/connector-create.json
+- path: evidence/scenarios/azure-batching-backpressure/result.json
+- path: evidence/scenarios/azure-batching-backpressure/timeline.json
+- path: evidence/scenarios/azure-connect-worker-recovery/connect-status.json
+- path: evidence/scenarios/azure-connect-worker-recovery/connector-create.json
+- path: evidence/scenarios/azure-connect-worker-recovery/result.json
+- path: evidence/scenarios/azure-connect-worker-recovery/timeline.json
+- path: evidence/scenarios/azure-delivery-ordering/connect-status.json
+- path: evidence/scenarios/azure-delivery-ordering/connector-create.json
+- path: evidence/scenarios/azure-delivery-ordering/result.json
+- path: evidence/scenarios/azure-delivery-ordering/timeline.json
+- path: evidence/scenarios/azure-error-retry-dlq/connect-status.json
+- path: evidence/scenarios/azure-error-retry-dlq/connector-create.json
+- path: evidence/scenarios/azure-error-retry-dlq/result.json
+- path: evidence/scenarios/azure-error-retry-dlq/timeline.json
+- path: evidence/scenarios/azure-external-system-recovery/connect-status.json
+- path: evidence/scenarios/azure-external-system-recovery/connector-create.json
+- path: evidence/scenarios/azure-external-system-recovery/result.json
+- path: evidence/scenarios/azure-external-system-recovery/timeline.json
+- path: evidence/scenarios/azure-kafka-recovery/connect-status.json
+- path: evidence/scenarios/azure-kafka-recovery/connector-create.json
+- path: evidence/scenarios/azure-kafka-recovery/result.json
+- path: evidence/scenarios/azure-kafka-recovery/timeline.json
+- path: evidence/scenarios/azure-observability-operations/connect-status.json
+- path: evidence/scenarios/azure-observability-operations/connector-create.json
+- path: evidence/scenarios/azure-observability-operations/result.json
+- path: evidence/scenarios/azure-observability-operations/timeline.json
+- path: evidence/scenarios/azure-offset-recovery/connect-status.json
+- path: evidence/scenarios/azure-offset-recovery/connector-create.json
+- path: evidence/scenarios/azure-offset-recovery/result.json
+- path: evidence/scenarios/azure-offset-recovery/timeline.json
+- path: evidence/scenarios/azure-schema-evolution/connect-status.json
+- path: evidence/scenarios/azure-schema-evolution/connector-create.json
+- path: evidence/scenarios/azure-schema-evolution/result.json
+- path: evidence/scenarios/azure-schema-evolution/timeline.json
+- path: evidence/scenarios/azure-task-assignment/connect-status.json
+- path: evidence/scenarios/azure-task-assignment/connector-create.json
+- path: evidence/scenarios/azure-task-assignment/result.json
+- path: evidence/scenarios/azure-task-assignment/timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/configdef.txt
+- path: evidence/static/connector-bytecode.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+issues: []
+project_fingerprint: null

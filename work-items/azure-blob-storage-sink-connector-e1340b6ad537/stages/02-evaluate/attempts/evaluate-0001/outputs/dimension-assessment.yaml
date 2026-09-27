@@ -1,0 +1,35 @@
+schema_version: 1
+dimensions:
+  - id: data_mapping
+    assessment: 已验证单分区 ByteArray 值按 UTF-8 行写入 Azure Blob，三条记录内容和顺序一致；未覆盖 key 或 header 的持久化。
+    scenario_ids: [azure-basic-write]
+  - id: task_assignment
+    assessment: 两个 Kafka 分区配合 tasks.max=2 时，两个 Task 均处于 RUNNING，两个分区各生成一个 Blob。
+    scenario_ids: [azure-task-assignment]
+  - id: offset_recovery
+    assessment: Task 重启前后各提交一条记录，最终两个 Blob 中的记录各出现一次。
+    scenario_ids: [azure-offset-recovery]
+  - id: delivery_ordering
+    assessment: 同一 Kafka 分区内的三条记录按产生顺序写入同一 Blob。
+    scenario_ids: [azure-delivery-ordering]
+  - id: error_retry_dlq
+    assessment: 无效 JSON 被送入 DLQ，有效 JSON 写入 Blob；本场景未注入外部系统重试故障。
+    scenario_ids: [azure-error-retry-dlq]
+  - id: batching_backpressure
+    assessment: flush.size=3 时前两条记录在观察窗口内未产生 Blob，第三条到达后生成单个 Blob。
+    scenario_ids: [azure-batching-backpressure]
+  - id: schema_evolution
+    assessment: 带版本 1 和版本 2 schema 的 JSON 输入生成两个 Blob，第二条输出保留新增的 label 字段。
+    scenario_ids: [azure-schema-evolution]
+  - id: observability_operations
+    assessment: Connect REST 报告 Connector 和 Task 均为 RUNNING，worker 日志包含 Connector 名称，并可观察到 Blob 写入。
+    scenario_ids: [azure-observability-operations]
+  - id: external_system_recovery
+    assessment: 暂停再恢复 Azurite 后，待写记录最终进入 Blob。
+    scenario_ids: [azure-external-system-recovery]
+  - id: connect_worker_recovery
+    assessment: 重启 Connect worker 容器后，Connector 和 Task 恢复 RUNNING，重启前后记录各写入一次。
+    scenario_ids: [azure-connect-worker-recovery]
+  - id: kafka_recovery
+    assessment: 暂停再恢复 Kafka 容器后，新写入的记录最终进入 Blob。
+    scenario_ids: [azure-kafka-recovery]

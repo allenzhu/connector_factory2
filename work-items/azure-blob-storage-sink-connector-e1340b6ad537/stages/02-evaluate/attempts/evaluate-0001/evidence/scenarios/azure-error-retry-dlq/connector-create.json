@@ -1,0 +1,31 @@
+{
+  "name" : "azure-error-retry-dlq",
+  "config" : {
+    "connector.class" : "io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "azure-error-retry-dlq",
+    "flush.size" : "1",
+    "azblob.account.name" : "devstoreaccount1",
+    "azblob.account.key" : "[REDACTED_ACCOUNT_KEY]",
+    "azblob.container.name" : "evaluate-container",
+    "store.url" : "http://azurite:10000/devstoreaccount1",
+    "format.class" : "io.confluent.connect.azure.storage.format.json.JsonFormat",
+    "format.bytearray.extension" : ".txt",
+    "format.bytearray.separator" : "\n",
+    "schema.compatibility" : "NONE",
+    "behavior.on.null.values" : "IGNORE",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable" : "false",
+    "errors.tolerance" : "all",
+    "errors.deadletterqueue.topic.name" : "azure-error-retry-dlq-dlq",
+    "errors.deadletterqueue.context.headers.enable" : "true",
+    "name" : "azure-error-retry-dlq"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

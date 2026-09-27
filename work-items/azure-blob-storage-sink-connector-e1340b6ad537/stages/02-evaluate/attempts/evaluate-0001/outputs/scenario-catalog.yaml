@@ -1,0 +1,101 @@
+schema_version: 1
+scenarios:
+  - id: azure-basic-write
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: 原始 ZIP 的 ByteArray 写入测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: 一个 Blob 按顺序包含 alpha、beta、gamma 三行。
+    actual: 生成一个分区 0 的 .txt Blob，读取结果为 alpha、beta、gamma。
+    evidence: [evidence/scenarios/azure-basic-write/result.json, evidence/scenarios/azure-basic-write/connect-status.json]
+  - id: azure-task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: 两个分区和两个 Task 的原始 ZIP 测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: 两个 Task 处于 RUNNING，分区 0 与分区 1 各有一个 Blob。
+    actual: 观察到两个 RUNNING Task，以及分别含 partition=0 和 partition=1 的两个 Blob。
+    evidence: [evidence/scenarios/azure-task-assignment/result.json, evidence/scenarios/azure-task-assignment/connect-status.json]
+  - id: azure-offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: Task 重启后的原始 ZIP 测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: 重启前后的两条记录分别出现一次，顺序为 before-restart、after-restart。
+    actual: 两个 Blob 中读取到 before-restart、after-restart，未观察到重复记录。
+    evidence: [evidence/scenarios/azure-offset-recovery/result.json, evidence/scenarios/azure-offset-recovery/connect-status.json]
+  - id: azure-delivery-ordering
+    dimension: delivery_ordering
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: 同分区记录顺序测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: 单个 Blob 的记录顺序为 first、second、third。
+    actual: 读取单个 Blob 得到 first、second、third。
+    evidence: [evidence/scenarios/azure-delivery-ordering/result.json]
+  - id: azure-error-retry-dlq
+    dimension: error_retry_dlq
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: JSON 解析错误与 DLQ 路由测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: 无效 JSON 原值进入 DLQ，有效 JSON 写入 Blob。
+    actual: DLQ 收到 {invalid-json，有效记录生成一个 .json Blob，内容含 id 字段。
+    evidence: [evidence/scenarios/azure-error-retry-dlq/result.json, evidence/scenarios/azure-error-retry-dlq/connect-status.json]
+  - id: azure-batching-backpressure
+    dimension: batching_backpressure
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: flush.size=3 的批量提交测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: 两条记录时无 Blob；第三条到达后一个 Blob 包含 one、two、three。
+    actual: 两秒观察窗口内无 Blob，随后一个 Blob 包含 one、two、three。
+    evidence: [evidence/scenarios/azure-batching-backpressure/result.json, evidence/scenarios/azure-batching-backpressure/timeline.json]
+  - id: azure-schema-evolution
+    dimension: schema_evolution
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: 两个版本的 JSON schema 输入测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: 两个 JSON Blob；版本 2 输出保留新增的 label 字段。
+    actual: 输出为 {"id":1} 与 {"id":2,"label":"new"} 两条 JSON 记录。
+    evidence: [evidence/scenarios/azure-schema-evolution/result.json]
+  - id: azure-observability-operations
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: Connect 状态、worker 日志与输出观察测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: Connector 和 Task 均为 RUNNING，日志包含 Connector 名称，并生成 Blob。
+    actual: REST 状态均为 RUNNING，日志断言为 true，生成一个 Blob。
+    evidence: [evidence/scenarios/azure-observability-operations/result.json, evidence/scenarios/azure-observability-operations/connect-status.json]
+  - id: azure-external-system-recovery
+    dimension: external_system_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: Azurite 暂停再恢复后的原始 ZIP 测试通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: Azurite 恢复后，一个 Blob 包含 after-outage。
+    actual: Azurite 恢复后生成一个 Blob，测试读取并断言为 after-outage。
+    evidence: [evidence/scenarios/azure-external-system-recovery/result.json, evidence/scenarios/azure-external-system-recovery/timeline.json]
+  - id: azure-connect-worker-recovery
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: 修正测试夹具的 REST 映射端口刷新后，Connect worker 重启场景通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: worker 重启后 Connector 和 Task 恢复 RUNNING，重启前后两条记录各写入一次。
+    actual: 重启后运行状态恢复，生成偏移 0 和 1 的两个 Blob，测试断言两条记录各一次。
+    evidence: [evidence/scenarios/azure-connect-worker-recovery/result.json, evidence/scenarios/azure-connect-worker-recovery/connect-status.json]
+  - id: azure-kafka-recovery
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rationale: 修正前序 worker 重启导致的 REST 地址问题后，Kafka 暂停恢复场景通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    expected: Kafka 恢复后，新写入的 after-kafka-outage 最终进入 Blob。
+    actual: Kafka 暂停再恢复后生成一个 Blob，测试读取并断言为 after-kafka-outage。
+    evidence: [evidence/scenarios/azure-kafka-recovery/result.json, evidence/scenarios/azure-kafka-recovery/connect-status.json]

@@ -1,0 +1,26 @@
+Source: runtime_dir/extracted/confluentinc-kafka-connect-azure-blob-storage-2.2.10
+Commands:
+  find lib -maxdepth 1 -type f -name '*.jar' | wc -l
+  unzip -p lib/azure-storage-common-2.2.10.jar META-INF/maven/io.confluent/azure-storage-common/pom.properties
+  unzip -p lib/connect-licensing-extensions-0.8.22.jar META-INF/maven/io.confluent/connect-licensing-extensions/pom.properties
+  find lib -maxdepth 1 -type f -name '*kafka*.jar' -o -name '*connect*.jar' | sort
+  unzip -p lib/kafka-connect-storage-core-12.0.14.jar META-INF/maven/io.confluent/kafka-connect-storage-core/pom.properties
+  unzip -p lib/connect-ak-non-public-0.24.0.jar META-INF/maven/io.confluent/connect-ak-non-public/pom.properties
+
+Count: 211 library JARs.
+Init component-inventory.yaml: 179 JARs carry at least one Maven pom.properties;
+  12 first Maven groups are io.confluent, 167 are other groups, and 32 have no pom.properties.
+azure-storage-common pom.properties: io.confluent:azure-storage-common:2.2.10
+connect-licensing-extensions pom.properties: io.confluent:connect-licensing-extensions:0.8.22
+kafka-connect-storage-core pom.properties: io.confluent:kafka-connect-storage-core:12.0.14
+connect-ak-non-public pom.properties: io.confluent:connect-ak-non-public:0.24.0
+
+Plugin-owned: kafka-connect-azure-blob-storage-2.2.10.jar, azure-storage-common-2.2.10.jar.
+Confluent shared libraries: kafka-connect-storage-core/common/format/partitioner-12.0.14.jar,
+  connect-utils-0.6.6.jar, common-utils-7.5.17-2.jar.
+License component: connect-licensing-extensions-0.8.22.jar.
+Non-public component: connect-ak-non-public-0.24.0.jar.
+Public library examples: azure-storage-blob-11.0.0.jar, azure-identity-1.17.0.jar,
+  netty-handler-4.1.137.Final.jar, parquet-avro-1.15.2.jar, hadoop-common-3.4.3.jar.
+No kafka-clients, connect-api, or connect-runtime JAR exists in lib; their APIs are worker-provided.
+The Init component inventory contains each nested JAR's checksum, Manifest, and available Maven coordinates.

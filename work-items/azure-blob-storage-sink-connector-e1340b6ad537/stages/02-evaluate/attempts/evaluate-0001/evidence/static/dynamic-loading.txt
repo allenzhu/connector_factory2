@@ -1,0 +1,29 @@
+Source: runtime_dir/extracted/confluentinc-kafka-connect-azure-blob-storage-2.2.10
+Commands:
+  jar tf lib/kafka-connect-azure-blob-storage-2.2.10.jar | rg '^META-INF/services/'
+  for j in lib/*.jar; do if unzip -Z1 "$j" | rg -q '^META-INF/services/org\.apache\.kafka\.connect\.connector\.Connector$'; then printf '%s\n' "$j"; fi; done
+  javap -classpath lib/kafka-connect-azure-blob-storage-2.2.10.jar -c -p 'io.confluent.connect.azure.blob.AzureBlobStorageSinkConnectorConfig$CredentialsProviderClassValidator'
+  javap -classpath lib/kafka-connect-azure-blob-storage-2.2.10.jar -c -p io.confluent.connect.azure.blob.storage.AzureBlobStorage
+  javap -classpath lib/azure-storage-common-2.2.10.jar -c -p io.confluent.connect.azure.storage.AzureStorageSinkConnectorConfig
+  unzip -Z1 lib/azure-core-http-netty-1.16.0.jar | rg '^META-INF/services/'
+  unzip -Z1 lib/hadoop-common-3.4.3.jar | rg '^META-INF/services/'
+
+No Connector ServiceLoader descriptor was found in the main JAR or any of 211 lib JARs.
+The Init inventory records non-Connector ServiceLoader resources in 25 dependency JARs.
+Examples include Azure HttpClientProvider, Hadoop FileSystem, Jackson JsonFactory,
+and AWS SdkHttpService. These dependency SPIs do not advertise a Kafka Connector.
+Representative descriptor paths from Init component-inventory.yaml:
+  lib/azure-core-http-netty-1.16.0.jar: META-INF/services/com.azure.core.http.HttpClientProvider
+  lib/hadoop-common-3.4.3.jar: META-INF/services/org.apache.hadoop.fs.FileSystem
+  lib/kafka-connect-storage-format-12.0.14.jar: META-INF/services/com.fasterxml.jackson.core.JsonFactory
+  lib/apache-client-2.36.0.jar: META-INF/services/software.amazon.awssdk.http.SdkHttpService
+The quickstart file explicitly names the Connector class; discovery by worker class scanning
+must be checked at runtime.
+
+credentials.provider.class validator invokes Class.forName(String), getDeclaredConstructor(),
+and Constructor.newInstance(), then requires Kafka Configurable and Azure ICredentials.
+AzureBlobStorage.instantiateCredentialsProvider also uses Class.forName and reflection.
+format.class and partitioner.class use AbstractConfig.getClass(String).
+storage.class is a CLASS config inherited from AzureStorageCommonConfig.
+AzureStorageSinkConnectorConfig.configDef(...) registers LicenseConfigUtil.addToConfigDef(...).
+The main JAR Manifest only has Maven archiver/build metadata, not a plugin entry point.

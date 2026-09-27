@@ -1,0 +1,195 @@
+schema_version: 1
+source_zip_sha256: e1340b6ad5375fa1eb8057b8feedfb9e2bc05892869f7b4d96fdf905bbe2c467
+scenarios:
+  - scenario_id: azure-basic-write
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-evaluate-topic
+      tasks.max: "1"
+      flush.size: "3"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: &original_environment
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      kafka_version: "3.9.1"
+      external_system: mcr.microsoft.com/azure-storage/azurite:3.35.0
+    initial_data: 单分区 Kafka topic 中的 alpha、beta、gamma 三条 UTF-8 记录。
+    operations: [创建 topic 与 Connector, 等待 Connector 和 Task RUNNING, 写入三条记录, 读取 Azure Blob 内容]
+    fault_injection: []
+    expected: 一个 Blob 按顺序包含 alpha、beta、gamma。
+    normalization_rules: []
+    tolerance: Blob 内容和顺序不允许差异；生成等待上限三分钟。
+    actual: 单个分区 0 Blob 中按顺序读到 alpha、beta、gamma。
+    evidence: [evidence/scenarios/azure-basic-write/result.json]
+  - scenario_id: azure-task-assignment
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-task-assignment
+      tasks.max: "2"
+      flush.size: "1"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: *original_environment
+    initial_data: 两分区 topic，分区 0 和分区 1 各一条记录。
+    operations: [创建两分区 topic, 启动两个 Task, 分别写入分区 0 和 1, 检查 Blob 名称]
+    fault_injection: []
+    expected: 两个 Task RUNNING，两个分区各生成一个 Blob。
+    normalization_rules: []
+    tolerance: Task 数量与分区集合不允许差异；生成等待上限三分钟。
+    actual: 两个 Task RUNNING，partition=0 和 partition=1 各有一个 Blob。
+    evidence: [evidence/scenarios/azure-task-assignment/result.json, evidence/scenarios/azure-task-assignment/connect-status.json]
+  - scenario_id: azure-offset-recovery
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-offset-recovery
+      tasks.max: "1"
+      flush.size: "1"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: *original_environment
+    initial_data: Task 重启前后依次写入 before-restart 和 after-restart。
+    operations: [写入并确认第一条记录, 通过 Connect REST 重启 Task 0, 等待 Task RUNNING, 写入第二条记录, 读取两个 Blob]
+    fault_injection: [重启 Connector 的 Task 0]
+    expected: 重启前后两条记录分别出现一次，顺序不变。
+    normalization_rules: []
+    tolerance: 内容、顺序与出现次数不允许差异；恢复等待上限三分钟。
+    actual: 两个 Blob 中依次为 before-restart 和 after-restart，均仅出现一次。
+    evidence: [evidence/scenarios/azure-offset-recovery/result.json]
+  - scenario_id: azure-delivery-ordering
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-delivery-ordering
+      tasks.max: "1"
+      flush.size: "3"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: *original_environment
+    initial_data: 单分区中的 first、second、third 三条记录。
+    operations: [创建单分区 topic, 启动 Connector, 依序发送三条记录, 读取生成的 Blob]
+    fault_injection: []
+    expected: Blob 中保持 first、second、third 顺序。
+    normalization_rules: []
+    tolerance: 内容与顺序不允许差异；生成等待上限三分钟。
+    actual: 单个 Blob 中依次读到 first、second、third。
+    evidence: [evidence/scenarios/azure-delivery-ordering/result.json]
+  - scenario_id: azure-error-retry-dlq
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-error-retry-dlq
+      tasks.max: "1"
+      flush.size: "1"
+      format.class: io.confluent.connect.azure.storage.format.json.JsonFormat
+      value.converter: org.apache.kafka.connect.json.JsonConverter
+      value.converter.schemas.enable: "false"
+      errors.tolerance: all
+      errors.deadletterqueue.topic.name: azure-error-retry-dlq-dlq
+      errors.deadletterqueue.context.headers.enable: "true"
+    environment: *original_environment
+    initial_data: 输入 topic 中依次为无效 JSON {invalid-json 和有效 JSON {"id":1}。
+    operations: [创建输入与 DLQ topic, 启动 Connector, 发送两条 JSON 输入, 消费 DLQ 并检查 Blob]
+    fault_injection: []
+    expected: 无效记录原值进入 DLQ，有效记录进入 JSON Blob。
+    normalization_rules: []
+    tolerance: DLQ 值完全一致，JSON Blob 必须包含 id 字段；等待上限三分钟。
+    actual: DLQ 收到 {invalid-json，生成一个含 id 字段的 .json Blob。
+    evidence: [evidence/scenarios/azure-error-retry-dlq/result.json]
+  - scenario_id: azure-batching-backpressure
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-batching-backpressure
+      tasks.max: "1"
+      flush.size: "3"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: *original_environment
+    initial_data: 先发送 one、two，观察后再发送 three。
+    operations: [发送前两条记录, 等待两秒并确认没有 Blob, 发送第三条记录, 检查单个 Blob]
+    fault_injection: []
+    expected: 前两条不提交；第三条到达后一个 Blob 包含 one、two、three。
+    normalization_rules: []
+    tolerance: 前两秒无 Blob，最终内容与顺序无差异；生成等待上限三分钟。
+    actual: 两秒内无 Blob，随后一个 Blob 中依次为 one、two、three。
+    evidence: [evidence/scenarios/azure-batching-backpressure/result.json]
+  - scenario_id: azure-schema-evolution
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-schema-evolution
+      tasks.max: "1"
+      flush.size: "1"
+      format.class: io.confluent.connect.azure.storage.format.json.JsonFormat
+      value.converter: org.apache.kafka.connect.json.JsonConverter
+      value.converter.schemas.enable: "true"
+      schema.compatibility: NONE
+    environment: *original_environment
+    initial_data: 版本 1 schema 的 id=1，以及版本 2 增加可选 label 字段的 id=2 记录。
+    operations: [创建单分区 topic, 启动 JSON Connector, 发送两个 schema 版本, 读取两个 JSON Blob]
+    fault_injection: []
+    expected: 两条记录各生成一个 JSON Blob，第二条输出包含 label 字段。
+    normalization_rules: []
+    tolerance: Blob 数量为二，新增字段和值必须保留；生成等待上限三分钟。
+    actual: 两个 Blob 分别含 {"id":1} 和 {"id":2,"label":"new"}。
+    evidence: [evidence/scenarios/azure-schema-evolution/result.json]
+  - scenario_id: azure-observability-operations
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-observability-operations
+      tasks.max: "1"
+      flush.size: "1"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: *original_environment
+    initial_data: 单分区 topic 中的一条 observable 记录。
+    operations: [启动 Connector, 查询 Connect REST 状态, 写入记录并检查 Blob, 检查 worker 日志]
+    fault_injection: []
+    expected: Connector 与 Task 均 RUNNING，worker 日志出现名称，并生成 Blob。
+    normalization_rules: []
+    tolerance: 状态与日志标识必须精确，Blob 生成等待上限三分钟。
+    actual: 状态为 RUNNING，日志包含名称，生成一个 Blob。
+    evidence: [evidence/scenarios/azure-observability-operations/result.json]
+  - scenario_id: azure-external-system-recovery
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-external-system-recovery
+      tasks.max: "1"
+      flush.size: "1"
+      azblob.retry.retries: "10"
+      azblob.retry.backoff.ms: "500"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: *original_environment
+    initial_data: Azurite 暂停期间发送 after-outage。
+    operations: [启动 Connector, 暂停 Azurite, 发送记录并等待约 1.5 秒, 恢复 Azurite, 读取 Blob]
+    fault_injection: [暂停并恢复 Azurite 容器]
+    expected: Azurite 恢复后，待写记录进入 Blob。
+    normalization_rules: []
+    tolerance: 记录内容必须精确，恢复后生成等待上限三分钟。
+    actual: 恢复后生成一个 Blob，测试断言其内容为 after-outage。
+    evidence: [evidence/scenarios/azure-external-system-recovery/result.json, evidence/scenarios/azure-external-system-recovery/timeline.json]
+  - scenario_id: azure-connect-worker-recovery
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-connect-worker-recovery
+      tasks.max: "1"
+      flush.size: "1"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: *original_environment
+    initial_data: worker 重启前后的 before-worker-restart 与 after-worker-restart。
+    operations: [写入并确认第一条记录, 重启 Connect worker 容器, 刷新 REST 映射端口并等待 Task RUNNING, 写入第二条记录, 核对两个 Blob]
+    fault_injection: [重启 Connect worker 容器]
+    expected: worker 恢复后两条记录分别写入一次。
+    normalization_rules: []
+    tolerance: 内容、顺序和次数不允许差异；恢复等待上限三分钟。
+    actual: 恢复后生成偏移 0 与 1 的两个 Blob，测试断言两条记录各一次。
+    evidence: [evidence/scenarios/azure-connect-worker-recovery/result.json, evidence/scenarios/azure-connect-worker-recovery/connect-status.json]
+  - scenario_id: azure-kafka-recovery
+    connector_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    fixed_configuration:
+      topics: azure-kafka-recovery
+      tasks.max: "1"
+      flush.size: "1"
+      format.class: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    environment: *original_environment
+    initial_data: Kafka 暂停并恢复后发送 after-kafka-outage。
+    operations: [启动 Connector, 暂停 Kafka 约两秒, 恢复 Kafka, 写入记录, 核对 Blob]
+    fault_injection: [暂停并恢复 Kafka 容器]
+    expected: Kafka 恢复后，记录进入一个 Blob。
+    normalization_rules: []
+    tolerance: 记录内容必须精确，恢复后生成等待上限三分钟。
+    actual: 恢复后生成一个 Blob，测试断言其内容为 after-kafka-outage。
+    evidence: [evidence/scenarios/azure-kafka-recovery/result.json, evidence/scenarios/azure-kafka-recovery/connect-status.json]

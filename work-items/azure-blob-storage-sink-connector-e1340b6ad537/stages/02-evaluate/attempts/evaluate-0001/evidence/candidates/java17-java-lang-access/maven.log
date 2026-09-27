@@ -1,0 +1,69 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --< io.automq.connectorfactory.evaluate:azure-blob-storage-sink-e2e >---
+[INFO] Building Azure Blob Storage Sink Connector behavior baseline 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ azure-blob-storage-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ azure-blob-storage-sink-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ azure-blob-storage-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ azure-blob-storage-sink-e2e ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ azure-blob-storage-sink-e2e ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [connector.runtime.profile], [connector.plugin.zip], [connector.evidence.dir] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: Failed to load class "org.slf4j.impl.StaticMDCBinder".
+SLF4J: Defaulting to no-operation MDCAdapter implementation.
+SLF4J: See http://www.slf4j.org/codes.html#no_static_mdc_binder for further details.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 30.65 s <<< FAILURE! -- in io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest
+[ERROR] io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.writesOrderedByteArrayBatchToAzureBlob -- Time elapsed: 4.565 s <<< FAILURE!
+java.lang.AssertionError: Connector entered FAILED state: {"name":"azure-evaluate-sink","connector":{"state":"RUNNING","worker_id":"connect:8083"},"tasks":[{"id":0,"state":"FAILED","worker_id":"connect:8083","trace":"org.apache.kafka.connect.errors.ConnectException: Failed to start task.\n\tat io.confluent.connect.azure.storage.AzureStorageSinkTask.start(AzureStorageSinkTask.java:114)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.initializeAndStart(WorkerSinkTask.java:324)\n\tat org.apache.kafka.connect.runtime.WorkerTask.doStart(WorkerTask.java:176)\n\tat org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:225)\n\tat org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: org.apache.kafka.connect.errors.ConnectException: java.lang.reflect.InvocationTargetException\n\tat io.confluent.connect.storage.StorageFactory.createStorage(StorageFactory.java:55)\n\tat io.confluent.connect.azure.storage.AzureStorageSinkTask.start(AzureStorageSinkTask.java:90)\n\t... 10 more\nCaused by: java.lang.reflect.InvocationTargetException\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(Unknown Source)\n\tat java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat io.confluent.connect.storage.StorageFactory.createStorage(StorageFactory.java:50)\n\t... 11 more\nCaused by: java.lang.reflect.InaccessibleObjectException: Unable to make field static final char[] java.lang.Integer.digits accessible: module java.base does not \"opens java.lang\" to unnamed module @7b5b0e88\n\tat java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(Unknown Source)\n\tat java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(Unknown Source)\n\tat java.base/java.lang.reflect.Field.checkCanSetAccessible(Unknown Source)\n\tat java.base/java.lang.reflect.Field.setAccessible(Unknown Source)\n\tat com.microsoft.rest.v2.Validator.validateClass(Validator.java:112)\n\tat com.microsoft.rest.v2.Validator.validate(Validator.java:70)\n\tat com.microsoft.rest.v2.Validator.validateClass(Validator.java:150)\n\tat com.microsoft.rest.v2.Validator.validate(Validator.java:70)\n\tat com.microsoft.azure.storage.blob.GeneratedContainers.createWithRestResponseAsync(GeneratedContainers.java:213)\n\tat com.microsoft.azure.storage.blob.ContainerURL.create(ContainerURL.java:208)\n\tat com.microsoft.azure.storage.blob.ContainerURL.create(ContainerURL.java:178)\n\tat io.confluent.connect.azure.blob.storage.AzureBlobStorage.createContainerAsync(AzureBlobStorage.java:128)\n\tat io.confluent.connect.azure.blob.storage.AzureBlobStorage.createContainerIfNotExists(AzureBlobStorage.java:146)\n\tat io.confluent.connect.azure.blob.storage.AzureBlobStorage.<init>(AzureBlobStorage.java:96)\n\t... 17 more\n"}],"type":"sink"}
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.connectorStatusOrFail(AzureBlobStorageSinkE2ETest.java:402)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.awaitValue(AzureBlobStorageSinkE2ETest.java:560)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.writesOrderedByteArrayBatchToAzureBlob(AzureBlobStorageSinkE2ETest.java:189)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   AzureBlobStorageSinkE2ETest.writesOrderedByteArrayBatchToAzureBlob:189->awaitValue:560->connectorStatusOrFail:402 Connector entered FAILED state: {"name":"azure-evaluate-sink","connector":{"state":"RUNNING","worker_id":"connect:8083"},"tasks":[{"id":0,"state":"FAILED","worker_id":"connect:8083","trace":"org.apache.kafka.connect.errors.ConnectException: Failed to start task.\n\tat io.confluent.connect.azure.storage.AzureStorageSinkTask.start(AzureStorageSinkTask.java:114)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.initializeAndStart(WorkerSinkTask.java:324)\n\tat org.apache.kafka.connect.runtime.WorkerTask.doStart(WorkerTask.java:176)\n\tat org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:225)\n\tat org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: org.apache.kafka.connect.errors.ConnectException: java.lang.reflect.InvocationTargetException\n\tat io.confluent.connect.storage.StorageFactory.createStorage(StorageFactory.java:55)\n\tat io.confluent.connect.azure.storage.AzureStorageSinkTask.start(AzureStorageSinkTask.java:90)\n\t... 10 more\nCaused by: java.lang.reflect.InvocationTargetException\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)\n\tat java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(Unknown Source)\n\tat java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Unknown Source)\n\tat java.base/java.lang.reflect.Constructor.newInstance(Unknown Source)\n\tat io.confluent.connect.storage.StorageFactory.createStorage(StorageFactory.java:50)\n\t... 11 more\nCaused by: java.lang.reflect.InaccessibleObjectException: Unable to make field static final char[] java.lang.Integer.digits accessible: module java.base does not \"opens java.lang\" to unnamed module @7b5b0e88\n\tat java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(Unknown Source)\n\tat java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(Unknown Source)\n\tat java.base/java.lang.reflect.Field.checkCanSetAccessible(Unknown Source)\n\tat java.base/java.lang.reflect.Field.setAccessible(Unknown Source)\n\tat com.microsoft.rest.v2.Validator.validateClass(Validator.java:112)\n\tat com.microsoft.rest.v2.Validator.validate(Validator.java:70)\n\tat com.microsoft.rest.v2.Validator.validateClass(Validator.java:150)\n\tat com.microsoft.rest.v2.Validator.validate(Validator.java:70)\n\tat com.microsoft.azure.storage.blob.GeneratedContainers.createWithRestResponseAsync(GeneratedContainers.java:213)\n\tat com.microsoft.azure.storage.blob.ContainerURL.create(ContainerURL.java:208)\n\tat com.microsoft.azure.storage.blob.ContainerURL.create(ContainerURL.java:178)\n\tat io.confluent.connect.azure.blob.storage.AzureBlobStorage.createContainerAsync(AzureBlobStorage.java:128)\n\tat io.confluent.connect.azure.blob.storage.AzureBlobStorage.createContainerIfNotExists(AzureBlobStorage.java:146)\n\tat io.confluent.connect.azure.blob.storage.AzureBlobStorage.<init>(AzureBlobStorage.java:96)\n\t... 17 more\n"}],"type":"sink"}
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  32.812 s
+[INFO] Finished at: 2026-09-27T00:48:19+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project azure-blob-storage-sink-e2e: There are test failures.
+[ERROR] 
+[ERROR] See /Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

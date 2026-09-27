@@ -1,0 +1,22 @@
+Source: runtime_dir/extracted/confluentinc-kafka-connect-azure-blob-storage-2.2.10
+Commands:
+  cat etc/quickstart-blob.properties
+  javap -classpath lib/kafka-connect-azure-blob-storage-2.2.10.jar -c -p io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+  javap -classpath lib/kafka-connect-azure-blob-storage-2.2.10.jar -p io.confluent.connect.azure.blob.AzureBlobStorageSinkTask
+
+Quickstart:
+connector.class=io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+tasks.max=1
+format.class=io.confluent.connect.azure.blob.format.avro.AvroFormat
+confluent.license=
+
+Bytecode findings:
+  AzureBlobStorageSinkConnector extends org.apache.kafka.connect.sink.SinkConnector.
+  taskClass(): ldc class io/confluent/connect/azure/blob/AzureBlobStorageSinkTask; areturn.
+  taskConfigs(int): constructs one HashMap(configProps), adds that map once per requested task.
+  start(Map): constructs AzureBlobStorageSinkConnectorConfig; calls LicenseConfigUtil.createLicenseManager and doStart.
+  doStart(): calls ConnectLicenseManager.registerOrValidateLicense.
+  config(): returns AzureBlobStorageSinkConnectorConfig.configDef().
+  AzureBlobStorageSinkTask extends io.confluent.connect.azure.storage.AzureStorageSinkTask.
+
+These are static findings; successful discovery and task startup require runtime evidence.

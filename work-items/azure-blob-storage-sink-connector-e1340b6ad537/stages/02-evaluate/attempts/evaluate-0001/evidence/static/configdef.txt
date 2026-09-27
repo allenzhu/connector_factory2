@@ -1,0 +1,39 @@
+Source: runtime_dir/extracted/confluentinc-kafka-connect-azure-blob-storage-2.2.10
+Commands:
+  javap -classpath lib/kafka-connect-azure-blob-storage-2.2.10.jar -c -p io.confluent.connect.azure.blob.AzureBlobStorageSinkConnectorConfig
+  javap -classpath lib/kafka-connect-azure-blob-storage-2.2.10.jar -constants -p io.confluent.connect.azure.blob.AzureBlobStorageSinkConnectorConfig
+  javap -classpath lib/azure-storage-common-2.2.10.jar -c -p io.confluent.connect.azure.storage.AzureStorageSinkConnectorConfig
+  javap -classpath lib/kafka-connect-storage-core-12.0.14.jar -constants -p io.confluent.connect.storage.StorageSinkConnectorConfig
+  javap -classpath lib/kafka-connect-storage-partitioner-12.0.14.jar -constants -p io.confluent.connect.storage.partitioner.PartitionerConfig
+
+AzureBlobStorageSinkConnectorConfig.configDef() calls AzureStorageSinkConnectorConfig.configDef(...), then addAzureConfigs(...).
+The parent configDef merges AzureStorageCommonConfig, StorageSinkConnectorConfig, PartitionerConfig, and LicenseConfigUtil.
+
+Direct ConfigDef entries (name | type | default | importance | validator):
+azblob.account.name | STRING | NO_DEFAULT_VALUE | HIGH | pattern [a-z0-9]{3,24}
+azblob.account.key | PASSWORD | null | HIGH | none in ConfigDef
+credentials.provider.class | STRING | null | LOW | CredentialsProviderClassValidator
+azblob.container.name | STRING | default | MEDIUM | pattern [a-z0-9\\-]{3,63}
+azblob.block.size | INT | 26214400 | HIGH | BlockRange
+azblob.retry.type | STRING | field RETRY_TYPE_DEFAULT | LOW | RetryPolicyType enum, upper/lowercase
+azblob.retry.retries | INT | 3 | MEDIUM | atLeast(1)
+azblob.connection.timeout.ms | LONG | field CONNECTION_TIMEOUT_MS_DEFAULT | MEDIUM | between(1,2147483647000)
+azblob.retry.backoff.ms | LONG | 4000 | LOW | atLeast(0)
+azblob.retry.max.backoff.ms | LONG | 120000 | LOW | atLeast(1)
+azblob.retry.secondary.host | STRING | field RETRY_SECONDARY_HOST_DEFAULT | LOW | HTTP(S) URI or empty
+azblob.proxy.url | STRING | empty string | LOW | HTTP(S) URI or empty
+azblob.proxy.user | STRING | field PROXY_USER_DEFAULT | LOW | none in ConfigDef
+azblob.proxy.password | PASSWORD | field PROXY_PASSWORD_DEFAULT | LOW | none in ConfigDef
+enable.conditional.writes | BOOLEAN | true | LOW | none in ConfigDef
+azblob.write.timeout.ms | LONG | field AZ_WRITE_TIMEOUT_DEFAULT | LOW | none in ConfigDef
+connect.azblob.useragent | STRING | APN/1.0 Confluent/1.0 AzureBlobSink/ | LOW | none in ConfigDef
+
+validateCredentialsConfiguration() rejects setting both account key and provider class, or setting neither.
+Parent entries include format.class, flush.size, rotate.interval.ms, rotate.schedule.interval.ms,
+schema.compatibility, partitioner.class, storage.class, store.url, az.compression.type,
+behavior.on.null.values, format.bytearray.extension, format.bytearray.separator,
+partitioner.max.open.files, max.files.scan.limit, and rotate.file.on.partition.change.
+The parent default of behavior.on.null.values is FAIL; az.compression.type is NONE.
+
+For fields whose static constant was initialized at runtime, this evidence deliberately reports
+the field name rather than guessing its value.

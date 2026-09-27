@@ -1,0 +1,22 @@
+schema_version: 1
+plugin_zip_property: connector.plugin.zip
+runtime_profile_property: connector.runtime.profile
+original_test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-2bvfq2w6/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/stages/02-evaluate/attempts/evaluate-0001/evidence
+rewritten_test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/absolute/path/rewritten.zip
+  -Dconnector.runtime.profile=rewritten
+runtime_profiles:
+  original:
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: "3.9.1"
+  rewritten:
+    connect_distribution: apache
+    kafka_version: "3.9.1"
+    kafka_connect_version: "3.9.1"

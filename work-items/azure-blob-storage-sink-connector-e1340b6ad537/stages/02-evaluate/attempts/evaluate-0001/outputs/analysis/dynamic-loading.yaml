@@ -1,0 +1,71 @@
+schema_version: 1
+service_loaders:
+  - archive_path: lib/azure-core-http-netty-1.16.0.jar
+    descriptor: META-INF/services/com.azure.core.http.HttpClientProvider
+    role: Azure SDK HTTP client provider
+    evidence: [evidence/static/dynamic-loading.txt]
+  - archive_path: lib/hadoop-common-3.4.3.jar
+    descriptor: META-INF/services/org.apache.hadoop.fs.FileSystem
+    role: Hadoop filesystem implementation
+    evidence: [evidence/static/dynamic-loading.txt]
+  - archive_path: lib/kafka-connect-storage-format-12.0.14.jar
+    descriptor: META-INF/services/com.fasterxml.jackson.core.JsonFactory
+    role: Jackson format provider
+    evidence: [evidence/static/dynamic-loading.txt]
+  - archive_path: lib/apache-client-2.36.0.jar
+    descriptor: META-INF/services/software.amazon.awssdk.http.SdkHttpService
+    role: AWS SDK HTTP client provider
+    evidence: [evidence/static/dynamic-loading.txt]
+reflection_sites:
+  - class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnectorConfig$CredentialsProviderClassValidator
+    mechanism: Class.forName and no-arg Constructor.newInstance
+    configuration_key: credentials.provider.class
+    evidence: [evidence/static/dynamic-loading.txt]
+  - class: io.confluent.connect.azure.blob.storage.AzureBlobStorage
+    mechanism: Class.forName and Constructor.newInstance
+    configuration_key: credentials.provider.class
+    evidence: [evidence/static/dynamic-loading.txt]
+class_name_configs:
+  - name: credentials.provider.class
+    required_contract: Kafka Configurable and Azure ICredentials with no-arg constructor
+    evidence: [evidence/static/dynamic-loading.txt]
+  - name: format.class
+    required_contract: Confluent storage Format
+    evidence: [evidence/static/dynamic-loading.txt]
+  - name: partitioner.class
+    required_contract: Confluent storage Partitioner
+    evidence: [evidence/static/dynamic-loading.txt]
+  - name: storage.class
+    required_contract: AzureStorage implementation
+    evidence: [evidence/static/dynamic-loading.txt]
+manifest_entries:
+  - archive_path: lib/kafka-connect-azure-blob-storage-2.2.10.jar
+    entries:
+      Manifest-Version: '1.0'
+      Archiver-Version: Plexus Archiver
+      Created-By: Apache Maven 3.9.4.1
+      Build-Jdk: 1.8.0_504
+    evidence: [evidence/static/package-origin.txt]
+resource_files:
+  - path: manifest.json
+    role: Confluent Hub plugin descriptor
+    evidence: [evidence/static/package-origin.txt]
+  - path: etc/quickstart-blob.properties
+    role: example connector.class and format.class settings
+    evidence: [evidence/static/connector-bytecode.txt]
+  - path: lib/kafka-connect-azure-blob-storage-2.2.10.jar!/io/confluent/connect/azure/blob/version.properties
+    role: connector version resource
+    evidence: [evidence/static/package-origin.txt]
+risks:
+  - description: >-
+      自定义凭据提供类需在插件类加载器可见，且满足反射构造及接口约束；
+      普通账户密钥路径不触发这个扩展点。
+    evidence: [evidence/static/dynamic-loading.txt]
+  - description: >-
+      格式、分区器和存储实现可由类名配置替换，改写时必须保留对应公开类型与类加载行为。
+    evidence: [evidence/static/dynamic-loading.txt]
+  - description: >-
+      无 Connector ServiceLoader 描述文件；应以运行时插件发现结果确认 Connect 类扫描。
+    evidence: [evidence/static/dynamic-loading.txt]
+inspection_evidence: [evidence/static/dynamic-loading.txt]
+other_service_loader_inventory: stages/01-init/attempts/init-0001/outputs/component-inventory.yaml

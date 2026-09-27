@@ -1,0 +1,28 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 原始 Confluent ZIP 已在匹配发行来源的运行时中发现并启动 Connector 和 Task；11 个场景全部通过，无阻塞场景。
+source_zip_sha256: e1340b6ad5375fa1eb8057b8feedfb9e2bc05892869f7b4d96fdf905bbe2c467
+test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-2bvfq2w6/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/stages/02-evaluate/attempts/evaluate-0001/evidence
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: '3.9.1'
+  evidence:
+    - evidence/environment/runtime.json
+    - evidence/environment/original-command-exit.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 11
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 0
+  BLOCKED: 0
+issues: []

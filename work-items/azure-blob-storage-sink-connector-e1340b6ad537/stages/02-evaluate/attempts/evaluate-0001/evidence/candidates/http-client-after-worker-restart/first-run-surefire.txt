@@ -1,0 +1,49 @@
+-------------------------------------------------------------------------------
+Test set: io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 266.2 s <<< FAILURE! -- in io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest
+io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.resumesAfterConnectWorkerRestart -- Time elapsed: 189.5 s <<< FAILURE!
+java.lang.AssertionError: Timed out waiting for azure-connect-worker-recovery and 1 tasks RUNNING; last value=null
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.awaitValue(AzureBlobStorageSinkE2ETest.java:923)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.awaitRunning(AzureBlobStorageSinkE2ETest.java:436)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.lambda$resumesAfterConnectWorkerRestart$35(AzureBlobStorageSinkE2ETest.java:397)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.runScenario(AzureBlobStorageSinkE2ETest.java:460)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.resumesAfterConnectWorkerRestart(AzureBlobStorageSinkE2ETest.java:391)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.resumesAfterKafkaOutage -- Time elapsed: 0.089 s <<< ERROR!
+java.net.ConnectException
+	at java.net.http/jdk.internal.net.http.HttpClientImpl.send(HttpClientImpl.java:574)
+	at java.net.http/jdk.internal.net.http.HttpClientFacade.send(HttpClientFacade.java:123)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.send(AzureBlobStorageSinkE2ETest.java:790)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.post(AzureBlobStorageSinkE2ETest.java:786)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.startConnector(AzureBlobStorageSinkE2ETest.java:428)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.lambda$resumesAfterKafkaOutage$38(AzureBlobStorageSinkE2ETest.java:411)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.runScenario(AzureBlobStorageSinkE2ETest.java:460)
+	at io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.resumesAfterKafkaOutage(AzureBlobStorageSinkE2ETest.java:409)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.net.ConnectException
+	at java.net.http/jdk.internal.net.http.common.Utils.toConnectException(Utils.java:1068)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:198)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.checkRetryConnect(PlainHttpConnection.java:230)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$1(PlainHttpConnection.java:206)
+	at java.base/java.util.concurrent.CompletableFuture.uniHandle(CompletableFuture.java:934)
+	at java.base/java.util.concurrent.CompletableFuture$UniHandle.tryFire(CompletableFuture.java:911)
+	at java.base/java.util.concurrent.CompletableFuture.postComplete(CompletableFuture.java:510)
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1773)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:842)
+Caused by: java.nio.channels.ClosedChannelException
+	at java.base/sun.nio.ch.SocketChannelImpl.ensureOpen(SocketChannelImpl.java:195)
+	at java.base/sun.nio.ch.SocketChannelImpl.beginConnect(SocketChannelImpl.java:760)
+	at java.base/sun.nio.ch.SocketChannelImpl.connect(SocketChannelImpl.java:848)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.lambda$connectAsync$0(PlainHttpConnection.java:183)
+	at java.base/java.security.AccessController.doPrivileged(AccessController.java:569)
+	at java.net.http/jdk.internal.net.http.PlainHttpConnection.connectAsync(PlainHttpConnection.java:185)
+	... 9 more
+

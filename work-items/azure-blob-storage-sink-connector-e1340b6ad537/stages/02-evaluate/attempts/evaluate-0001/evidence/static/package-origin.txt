@@ -1,0 +1,32 @@
+Source: runtime_dir/extracted/confluentinc-kafka-connect-azure-blob-storage-2.2.10
+Commands: cat manifest.json; cat doc/README.md; unzip -p lib/kafka-connect-azure-blob-storage-2.2.10.jar META-INF/maven/io.confluent/kafka-connect-azure-blob-storage/pom.properties
+Archive verification in runtime_dir: env LC_ALL=C LANG=C shasum -a 256 source.zip
+e1340b6ad5375fa1eb8057b8feedfb9e2bc05892869f7b4d96fdf905bbe2c467  source.zip
+
+manifest.json:
+  "name" : "kafka-connect-azure-blob-storage",
+  "version" : "2.2.10",
+  "title" : "Kafka Connect Azure Blob Storage Sink Connector",
+  "owner" : { "username" : "confluentinc", "type" : "organization", "name" : "Confluent, Inc." },
+  "support" : { "summary" : "This connector is a Confluent Commercial Connector ... You can also use this connector for a 30-day trial without an enterprise license key ..." },
+  "license" : [ { "name" : "Confluent Software Evaluation License" } ],
+  "component_types" : [ "sink" ],
+  "release_date" : "2026-09-23"
+
+doc/README.md: Source Code: https://github.com/confluentinc/kafka-connect-azure-blob-storage
+
+pom.properties:
+version=2.2.10
+groupId=io.confluent
+artifactId=kafka-connect-azure-blob-storage
+
+Main JAR META-INF/MANIFEST.MF:
+Manifest-Version: 1.0
+Archiver-Version: Plexus Archiver
+Built-By: semaphore
+Created-By: Apache Maven 3.9.4.1
+Build-Jdk: 1.8.0_504
+
+Main JAR io/confluent/connect/azure/blob/version.properties: version=2.2.10
+
+The support summary above is abbreviated; use cat manifest.json for its exact full text.

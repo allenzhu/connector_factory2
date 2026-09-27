@@ -1,0 +1,10 @@
+{
+  "name" : "azure-evaluate-sink",
+  "connector" : {
+    "state" : "FAILED",
+    "worker_id" : "connect:8083",
+    "trace" : "java.lang.NullPointerException: Cannot invoke \"java.io.InputStream.read(byte[])\" because \"in\" is null\n\tat io.confluent.license.License.readFully(License.java:205)\n\tat io.confluent.license.License.loadPublicKey(License.java:197)\n\tat io.confluent.license.License.loadPublicKey(License.java:191)\n\tat io.confluent.license.LicenseManager.loadPublicKey(LicenseManager.java:1265)\n\tat io.confluent.license.LicenseManager.doRegisterOrValidateMultiLicense(LicenseManager.java:623)\n\tat io.confluent.license.LicenseManager.registerOrValidateLicense(LicenseManager.java:579)\n\tat io.confluent.connect.utils.licensing.ConnectLicenseManager.registerOrValidateLicense(ConnectLicenseManager.java:257)\n\tat io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector.doStart(AzureBlobStorageSinkConnector.java:44)\n\tat io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector.start(AzureBlobStorageSinkConnector.java:40)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doStart(WorkerConnector.java:216)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.start(WorkerConnector.java:245)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:404)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:385)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doRun(WorkerConnector.java:165)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.run(WorkerConnector.java:125)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

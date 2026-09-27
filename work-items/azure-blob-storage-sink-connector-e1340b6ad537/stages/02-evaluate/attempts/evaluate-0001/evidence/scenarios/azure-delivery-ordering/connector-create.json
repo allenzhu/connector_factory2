@@ -1,0 +1,26 @@
+{
+  "name" : "azure-delivery-ordering",
+  "config" : {
+    "connector.class" : "io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "azure-delivery-ordering",
+    "flush.size" : "3",
+    "azblob.account.name" : "devstoreaccount1",
+    "azblob.account.key" : "[REDACTED_ACCOUNT_KEY]",
+    "azblob.container.name" : "evaluate-container",
+    "store.url" : "http://azurite:10000/devstoreaccount1",
+    "format.class" : "io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat",
+    "format.bytearray.extension" : ".txt",
+    "format.bytearray.separator" : "\n",
+    "schema.compatibility" : "NONE",
+    "behavior.on.null.values" : "IGNORE",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "azure-delivery-ordering"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

@@ -1,0 +1,141 @@
+schema_version: 1
+inventory_reference: stages/01-init/attempts/init-0001/outputs/component-inventory.yaml
+inventory_summary: 归档包含 211 个 lib JAR；下列条目列出全部 Confluent 组件和行为相关第三方依赖。
+classification_summary:
+  plugin_owned: 2
+  confluent_shared_dependency: 8
+  license_component: 1
+  non_public_dependency: 1
+  public_dependency_with_embedded_maven_coordinates: 167
+  unidentified_coordinates: 32
+dependencies:
+  - archive_path: lib/kafka-connect-azure-blob-storage-2.2.10.jar
+    classification: plugin_owned
+    coordinates: io.confluent:kafka-connect-azure-blob-storage:2.2.10
+    confidence: high
+    evidence: [evidence/static/package-origin.txt, evidence/static/dependencies.txt]
+  - archive_path: lib/azure-storage-common-2.2.10.jar
+    classification: plugin_owned
+    coordinates: io.confluent:azure-storage-common:2.2.10
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-storage-core-12.0.14.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:kafka-connect-storage-core:12.0.14
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-storage-common-12.0.14.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:kafka-connect-storage-common:12.0.14
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-storage-format-12.0.14.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:kafka-connect-storage-format:12.0.14
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-storage-partitioner-12.0.14.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:kafka-connect-storage-partitioner:12.0.14
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/connect-utils-0.6.6.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:connect-utils:0.6.6
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/common-utils-7.5.17-2.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:common-utils:7.5.17-2
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/credential-providers-0.180.0.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:credential-providers:0.180.0
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/provider-integration-0.194.0.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:provider-integration:0.194.0
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/connect-licensing-extensions-0.8.22.jar
+    classification: license_component
+    coordinates: io.confluent:connect-licensing-extensions:0.8.22
+    confidence: high
+    evidence: [evidence/static/dependencies.txt, evidence/static/connector-bytecode.txt]
+  - archive_path: lib/connect-ak-non-public-0.24.0.jar
+    classification: non_public_dependency
+    coordinates: io.confluent:connect-ak-non-public:0.24.0
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/azure-storage-blob-11.0.0.jar
+    classification: public_dependency
+    coordinates: com.microsoft.azure:azure-storage-blob:11.0.0
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/azure-identity-1.17.0.jar
+    classification: public_dependency
+    coordinates: com.azure:azure-identity:1.17.0
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/netty-handler-4.1.137.Final.jar
+    classification: public_dependency
+    coordinates: io.netty:netty-handler:4.1.137.Final
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/parquet-avro-1.15.2.jar
+    classification: public_dependency
+    coordinates: org.apache.parquet:parquet-avro:1.15.2
+    confidence: medium
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/hadoop-common-3.4.3.jar
+    classification: public_dependency
+    coordinates: org.apache.hadoop:hadoop-common:3.4.3
+    confidence: medium
+    evidence: [evidence/static/dependencies.txt]
+provided_dependencies:
+  - name: Kafka Connect API and runtime
+    classification: worker_provided
+    rationale: lib 中没有 connect-api、connect-runtime 或 kafka-clients JAR；Connector 字节码引用这些 API。
+    evidence: [evidence/static/dependencies.txt, evidence/static/connector-bytecode.txt]
+unclassified_dependencies:
+  count: 32
+  rationale: >-
+    这些 JAR 没有嵌入 pom.properties，因此坐标尚未逐项确认；
+    文件名暗示多为公开第三方库，但不据此推断精确 Maven 坐标。
+    另外 167 个非 Confluent JAR 的逐项坐标、Manifest 和 checksum 见 Init component-inventory.yaml。
+  archive_names:
+    - checker-qual-3.21.4.jar
+    - zstd-jni-1.5.5-1.jar
+    - asm-9.3.jar
+    - opencensus-api-0.31.0.jar
+    - reactor-netty-core-1.2.8.jar
+    - jna-5.12.1.jar
+    - okio-3.9.0.jar
+    - okio-jvm-3.6.0.jar
+    - annotations-17.0.0.jar
+    - kotlin-stdlib-jdk7-1.8.21.jar
+    - logging-interceptor-4.12.0.jar
+    - snappy-java-1.1.10.5.jar
+    - protobuf-java-4.28.2.jar
+    - jsp-api-2.1.jar
+    - jaxb-impl-2.2.3-1.jar
+    - grpc-context-1.75.0.jar
+    - grpc-api-1.75.0.jar
+    - opencensus-contrib-http-util-0.31.0.jar
+    - reactor-netty-http-1.2.8.jar
+    - jna-platform-5.13.0.jar
+    - kotlin-stdlib-jdk8-1.8.21.jar
+    - kotlin-stdlib-1.8.21.jar
+    - bcutil-jdk18on-1.86.jar
+    - rxjava-2.2.0.jar
+    - protobuf-java-util-4.28.2.jar
+    - third-party-jackson-core-2.36.0.jar
+    - okhttp-4.12.0.jar
+    - kotlin-stdlib-common-1.9.10.jar
+    - bcpkix-jdk18on-1.86.jar
+    - reactive-streams-1.0.2.jar
+    - bcprov-jdk18on-1.86.jar
+    - reactor-core-3.7.8.jar
+  evidence: [evidence/static/dependencies.txt]
