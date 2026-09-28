@@ -40,8 +40,9 @@ description: 收敛 Magic 生成的 Kafka Connect Maven 工程，或根据最近
 
 - 先复现或定位目标问题，再修改源码、POM、资源、distribution 配置或 Connector 专属测试
   环境。只做本 attempt 目标需要的修改。
-- 保留原 Connector/Task 入口、配置、动态类名和 Evaluate 已验证场景。修改 ServiceLoader、
-  Manifest、反射字符串或配置类名时，同步检查所有动态入口。
+- 保留 Magic 生成的迁移后 Connector/Task 入口、配置、动态类名和 Evaluate 已验证场景，不得
+  重新引入原 `io.confluent.*` 兼容入口。修改 ServiceLoader、Manifest、反射字符串或配置
+  类名时，同步检查所有动态入口。
 - 不得删除基线场景、无条件放宽断言、扩大容差或把失败测试改成跳过。若证据表明基线本身
   有误，记录 `baseline_revalidation_required: true`，返回非成功终态，并要求重新执行原始
   插件 Evaluate；Optimize 不直接改写历史基线。

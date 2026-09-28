@@ -122,6 +122,7 @@ def test_commit_magic_builds_and_registers_core_result(tmp_path: Path) -> None:
     dependencies_relative = "outputs/contracts/library-classification-v1.yaml"
     dynamic_loading_relative = "outputs/runtime/class-loading-v1.yaml"
     baseline_relative = "outputs/baselines/selected-behavior-v1.yaml"
+    scenario_catalog_relative = "outputs/scenario-catalog.yaml"
     evaluate_files = {
         connectors_relative: {
             "schema_version": 1,
@@ -143,7 +144,14 @@ def test_commit_magic_builds_and_registers_core_result(tmp_path: Path) -> None:
                 }
             ],
         },
-        dynamic_loading_relative: {"schema_version": 1},
+        dynamic_loading_relative: {
+            "schema_version": 1,
+            "service_loaders": [],
+            "reflection_sites": [],
+            "class_name_configs": [],
+            "manifest_entries": [],
+            "resource_files": [],
+        },
         "outputs/analysis/behavior-analysis.md": None,
         "outputs/dimension-assessment.yaml": {"schema_version": 1},
         baseline_relative: {
@@ -152,7 +160,18 @@ def test_commit_magic_builds_and_registers_core_result(tmp_path: Path) -> None:
             "scenarios": [{"scenario_id": "basic"}],
         },
         "outputs/normalization-rules.yaml": {"schema_version": 1},
-        "outputs/scenario-catalog.yaml": {"schema_version": 1},
+        scenario_catalog_relative: {
+            "schema_version": 1,
+            "scenarios": [
+                {
+                    "id": "basic",
+                    "status": "BASELINE_PASSED",
+                    "test_source": (
+                        "outputs/e2e-tests/src/test/java/demo/DemoTest.java"
+                    ),
+                }
+            ],
+        },
         "outputs/original-test-summary.yaml": {"schema_version": 1},
         "outputs/e2e-tests/pom.xml": None,
     }
@@ -215,7 +234,11 @@ def test_commit_magic_builds_and_registers_core_result(tmp_path: Path) -> None:
                 "behavior_baseline": (
                     f"stages/02-evaluate/attempts/{evaluate_task.attempt_id}/"
                     f"{baseline_relative}"
-                )
+                ),
+                "scenario_catalog": (
+                    f"stages/02-evaluate/attempts/{evaluate_task.attempt_id}/"
+                    f"{scenario_catalog_relative}"
+                ),
             },
             "project_root": project_relative,
         },

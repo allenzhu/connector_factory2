@@ -24,9 +24,10 @@
 7. 去除 License 校验逻辑和相关依赖，并移除指定的 Confluent copyright 声明。
 8. 将插件自有实现和源码改写私有工具中的 `io.confluent.*` 包迁移到对应的
    `io.automq.*`。
-9. 默认保持原插件的外部运行契约兼容。
-10. 按原始 JAR 一一拆分和命名源码模块，生成包含这些源码模块、distribution 模块和
-    `e2e-tests` 模块的 Maven 多模块工程。
+9. 除入口类迁移到最新的 `io.automq.*` 实现外，默认保持原插件的外部可观察行为契约兼容。
+10. 将插件自有 JAR 分别组织为按原 JAR 命名的源码模块；私有依赖只恢复实际使用的代码，
+    少量工具类可并入现有模块，内容较多、内聚且领域独立时可按原 JAR 新建模块。生成工程还
+    包含 distribution 模块和 `e2e-tests` 模块。
 11. 使用 Kafka 和 Kafka Connect 3.9.1 执行生成插件的 E2E 测试。
 12. E2E 失败后形成结构化问题记录，由 Optimize 修复并重新执行 E2E。
 13. 仅发布当前源码最近一次 E2E 成功验证过的插件 ZIP。
@@ -53,7 +54,7 @@
 
 新插件不要求复制原实现细节，但必须在约定的测试范围内保持以下外部语义：
 
-- Connector 类型和入口类契约；
+- Connector 类型和迁移后入口类的可加载性；
 - 配置键、默认值、校验规则和敏感配置行为；
 - 数据范围、映射规则及 key/value/header/schema；
 - topic、partition 和外部对象之间的映射；
@@ -676,7 +677,7 @@ outputs/
 
 `scenario-catalog.yaml` 覆盖全部分析场景及其分类。`behavior-baseline.yaml` 只引用在原始 ZIP 上通过的场景。
 
-`outputs/e2e-tests/` 是 Evaluate 生成并已经对原始 ZIP 执行的测试源码、配置、夹具和运行脚本。测试必须支持通过参数指定待测插件 ZIP。Magic 将该测试套件迁移到最终 Maven 工程的 `e2e-tests` 模块，而不是重新发明另一套行为断言。
+`outputs/e2e-tests/` 是 Evaluate 生成并已经对原始 ZIP 执行的测试源码、配置、夹具和运行脚本。测试必须支持通过参数指定待测插件 ZIP。Magic 以该测试套件为行为语义来源，按迁移后的包名、入口类和工程布局适配到最终 Maven 工程的 `e2e-tests` 模块，而不是原样复制或重新发明另一套行为断言；场景、输入、执行动作、夹具、规范化和断言语义必须保持一致。
 
 #### 成功条件
 
@@ -695,27 +696,33 @@ outputs/
 
 - 识别插件自有 JAR 和第三方依赖 JAR；
 - 将插件自有 class 反编译为 Java 源码；
-- 每个需要源码恢复的原始 JAR 对应一个独立 Maven source module，并选择能可靠追溯到原
-  JAR 的内嵌 artifactId 或 JAR basename 命名；可增加不破坏对应关系的可追溯限定；
+- 每个插件自有 JAR 对应一个独立 Maven source module，并选择能可靠追溯到原 JAR 的内嵌
+  artifactId 或 JAR basename 命名；可增加不破坏对应关系的可追溯限定；
 - 将可公开获取的依赖替换为 Maven 坐标；
 - 从 Maven Central 和 Confluent 公共仓库解析依赖；
 - 去除 License 校验代码、License 依赖和指定版权声明；
-- 对仍被使用且无法公开解析的通用私有工具依赖进行源码改写；
+- 对仍被使用且无法公开解析的通用私有工具依赖，只恢复实际使用的类及其必要支撑代码；
+  少量工具类并入合适的现有 source module，改写内容较多、内聚且领域独立时可按原 JAR
+  命名新建 source module；
 - 将插件自有实现和源码改写私有工具中的 `io.confluent.*` 包迁移到对应的
   `io.automq.*`；
 - 修复反编译产生的语法、泛型、桥接方法和控制流问题；
+- 整理生成的 Java 源码：类注释只保留长期有用的语义或设计说明，不记录反编译工具、恢复
+  步骤等执行过程；无必要时不写类注释，并移除同包类型和未使用的 import；
 - 修复反射、ServiceLoader、Manifest 和配置中的动态类名；
-- 生成 distribution 和 `e2e-tests` 模块；
-- 保持外部运行契约兼容。
+- 以 Evaluate 测试为行为语义来源，按新包名、入口类和工程布局生成 `e2e-tests` 模块；
+- 生成 distribution 模块；
+- 除入口类迁移外，保持外部可观察行为契约兼容。
 
 #### 包名迁移规则
 
 1. 插件自有实现以及源码改写私有工具中的 `io.confluent.*` 实现迁移到对应的
    `io.automq.*`。
 2. 公共第三方依赖的包名不得机械重命名；引用必须继续匹配真实依赖。
-3. 原始 Connector/Task FQCN 若属于运行契约，可保留薄兼容入口类作为例外。
-4. 兼容入口只负责委托到 `io.automq.*` 实现，不承载主要业务逻辑。
-5. 字符串类名、配置默认值、ServiceLoader 文件和 Manifest 必须同步处理。
+3. Connector/Task 直接使用迁移后的最新 `io.automq.*` 类作为入口，不保留原始
+   `io.confluent.*` 兼容入口类。
+4. 字符串类名、配置默认值、ServiceLoader 文件和 Manifest 必须同步指向迁移后的入口和
+   实现。
 
 #### Maven 工程结构
 
@@ -751,7 +758,10 @@ Kafka Connect API、Kafka 客户端以及 worker 已提供的依赖应根据运�
 
 #### `e2e-tests` 生成规则
 
-- 将 Evaluate 的场景、测试数据、规范化器和断言固化为测试代码；
+- 以 Evaluate 的测试为行为语义来源，按迁移后的包名、入口类和工程布局适配测试源码，
+  不要求也不应原样复制；
+- 保持 Evaluate 场景、输入、执行动作、测试数据、夹具、规范化和断言的实际语义一致，
+  不得删除场景或弱化验证；
 - 使用 Testcontainers 管理 Kafka、Kafka Connect 和 Connector 专属外部依赖；
 - 测试应支持指定待测插件 ZIP；
 - 原始 ZIP 基线证据与生成 ZIP 的结果使用相同语义断言；
@@ -770,12 +780,16 @@ Kafka Connect API、Kafka 客户端以及 worker 已提供的依赖应根据运�
 #### 成功条件
 
 - Maven 工程结构完整；
-- 每个 `plugin_owned` 或 `private_rewritten` 原 JAR 与 source module 双向一一对应，module
-  名使用可靠内嵌 artifactId 或 JAR basename（可增加可追溯限定），并可追溯到原 JAR；
+- 每个 `plugin_owned` 原 JAR 对应独立 source module，module 名使用可靠内嵌 artifactId
+  或 JAR basename（可增加可追溯限定），并可追溯到原 JAR；
+- `private_rewritten` 只包含实际使用的类及其必要支撑代码；少量工具类已进入合适的现有
+  source module，独立 module 只用于内容较多、内聚且领域独立的依赖，并按原 JAR 命名；
+- 生产源码和运行时资源不保留已迁移实现的 `io.confluent.*` 类或引用，Connector/Task 及
+  动态加载入口均指向最新的 `io.automq.*` 类；
 - `mvn clean package -DskipTests` 成功；
 - distribution ZIP 可以生成；
-- Evaluate 场景已经进入 `e2e-tests`；
-- 没有未解释的插件自有二进制 JAR 替代源码模块；
+- Evaluate 基线场景已经按新包名和入口适配进入 `e2e-tests`，且测试行为语义未被删除或弱化；
+- 没有用原始插件自有或已源码改写的私有二进制 JAR 替代源码；
 - 所有无法恢复或仍有风险的内容已记录。
 
 ### 8.4 Optimize
@@ -887,9 +901,11 @@ publish_attempt: publish-0001
 
 ## 9. 运行契约兼容性
 
-默认目标是可直接替换使用，而不是内部实现兼容。至少应保持：
+默认目标是除入口类包名迁移外保持外部可观察行为兼容，而不是保持内部实现或旧类兼容。
+Connector/Task 入口明确迁移到最新的 `io.automq.*` 类，调用方和运行时资源必须使用新入口，
+不通过保留原始 `io.confluent.*` 类提供兼容层。至少应保持：
 
-- 原 Connector 入口类可继续使用，或存在明确且自动适配的兼容入口；
+- 迁移后的 Connector/Task 入口可被 Kafka Connect 正确发现、加载和执行；
 - source/sink 类型不变；
 - 配置键、默认值、验证规则和推荐值兼容；
 - 配置中的类名和扩展点可正确加载；
@@ -897,7 +913,9 @@ publish_attempt: publish-0001
 - topic、record、schema、offset 和错误语义兼容；
 - 用户可观察的指标和日志能力不发生无记录的破坏性变化。
 
-确实无法保持的契约必须在 Evaluate、Magic 和发布元数据中明确记录，并作为破坏性变更处理。未经记录的契约变化视为 E2E 失败。
+入口 FQCN 的 `io.confluent.* -> io.automq.*` 迁移是明确的设计变更，必须同步到配置、资源和
+E2E 测试，但不要求旧 FQCN 继续可用。除此之外确实无法保持的契约必须在 Evaluate、Magic
+和发布元数据中明确记录，并作为破坏性变更处理。未经记录的契约变化视为 E2E 失败。
 
 ## 10. 依赖恢复策略
 
@@ -906,12 +924,15 @@ publish_attempt: publish-0001
 1. 从嵌套 JAR 的 `pom.properties`、Manifest 和文件内容识别 Maven 坐标。
 2. 优先从 Maven Central 解析。
 3. 其次从 Confluent 公共仓库解析。
-4. 对插件自有 JAR 恢复为源码模块。
+4. 对每个插件自有 JAR 恢复为独立源码模块，并使用可追溯到原 JAR 的名称。
 5. 对 License 专用依赖删除调用并移除依赖。
 6. 对 License 逻辑移除后仍被保留代码或动态引用使用、且无法从 Maven Central 和
-   Confluent 公共仓库解析的通用私有工具依赖进行源码改写；其 `io.confluent.*` 包迁移到
-   对应的 `io.automq.*`。
-7. 无法可靠恢复且影响核心行为时返回 `NEEDS_HUMAN` 或 `UNSUPPORTED`。
+   Confluent 公共仓库解析的通用私有工具依赖进行源码改写。只恢复实际使用的类及必要支撑
+   代码：少量工具类并入合适的现有 source module；内容较多、内聚且领域独立时可按原 JAR
+   命名新建 source module。
+7. 插件自有实现和源码改写私有工具中的 `io.confluent.*` 包迁移到对应的 `io.automq.*`，
+   并由最新类直接承担 Connector/Task 和动态加载入口，不保留旧包兼容类。
+8. 无法可靠恢复且影响核心行为时返回 `NEEDS_HUMAN` 或 `UNSUPPORTED`。
 
 禁止仅因构建方便而把所有原始 JAR 原样放入 distribution。所有保留的二进制依赖都必须有来源、用途和必要性说明。
 
@@ -987,7 +1008,8 @@ Harness 首版完成的总体验收标准：
 9. Evaluate 按原始包来源选择验证环境：Confluent 发行包使用
    `confluentinc/cp-kafka-connect:7.9.6`，开源发行包使用 Kafka Connect 3.9.1；
    无法判断来源、无法运行原插件或存在未处理的阻塞场景时不会错误返回成功。
-10. Magic 能生成符合约定结构的 Maven 多模块工程，并复用 Evaluate 已验证的测试。
+10. Magic 能生成符合约定结构的 Maven 多模块工程，并按迁移后的包名和入口适配 Evaluate
+    已验证的测试，同时保持测试行为语义一致。
 11. 生成工程可以通过 Maven 构建 distribution ZIP。
 12. E2E 使用 Kafka 和 Kafka Connect 3.9.1 对生成插件执行全部基线测试。
 13. E2E 失败会生成 Optimize 可直接消费的结构化问题。

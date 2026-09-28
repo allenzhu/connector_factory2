@@ -40,25 +40,30 @@ description: 从已成功评估的 Kafka Connect 插件恢复可读源码，解�
 - 只删除有证据的 License 校验调用、License 专用依赖和指定 Confluent copyright。完成这些
   删除后，分别判断私有候选 JAR 是仍被使用、已不再使用、由 Connect 运行时提供还是仅用于
   License。若保留代码或运行时引用仍使用某个通用私有工具 JAR，且候选坐标在上述两个公共
-  仓库均不可用，必须将其标记为 `private_rewritten` 并改写为源码；其他处置也必须有对应
-  证据，例如无剩余静态/动态引用、目标 Connect 运行时实际提供，或只存在于已删除的 License
-  路径。网络或仓库临时故障不能作为“不可公开解析”的结论。
-- 每个需要恢复源码的原始 JAR（`plugin_owned` 或 `private_rewritten`）必须对应且只对应一个
-  独立 source module；不同 JAR 不得合并，同一 JAR 也不得拆到多个 module。module 名可以
-  选择能与原 JAR 可靠对应的内嵌 `pom.properties` artifactId，或原 JAR basename；也可增加
-  不破坏对应关系的路径限定或稳定后缀。记录选择依据，并将该名称用作 Maven `artifactId`；
-  module 目录可以按工程需要组织。
+  仓库均不可用，必须将其标记为 `private_rewritten` 并改写实际使用的类及其必要支撑代码，
+  不要求恢复整个依赖 JAR；其他处置也必须有对应证据，例如无剩余静态/动态引用、目标
+  Connect 运行时实际提供，或只存在于已删除的 License 路径。网络或仓库临时故障不能作为
+  “不可公开解析”的结论。
+- 每个 `plugin_owned` 原始 JAR 独立组织为 source module。module 名可以选择能与原 JAR 可靠
+  对应的内嵌 `pom.properties` artifactId 或原 JAR basename，也可增加不破坏对应关系的路径
+  限定或稳定后缀；将该名称用作 Maven `artifactId`。`private_rewritten` 只涉及少量工具类时，
+  可以将所需源码放入合适的现有 source module，无需为原依赖单独新建 module；改写内容较
+  多、内聚且领域独立时，可以新建按原 JAR 可追溯命名的 source module。module 目录可以按
+  工程需要组织。
 - 插件自有实现以及源码改写私有工具中的 `io.confluent.*` 实现迁移到对应的
   `io.automq.*`，保留 `io.confluent` 后面的包路径。非 `io.confluent.*` 私有源码不要求迁移，
-  可按工程设计组织；公共依赖继续使用其真实包名。原始 Connector/Task 入口属于运行契约时
-  可以保留薄兼容入口，但该入口必须已由 Evaluate 识别，主要逻辑必须位于迁移后的实现中。
+  可按工程设计组织；公共依赖继续使用其真实包名。不要保留原 `io.confluent.*` 实现或薄兼容
+  入口，Connector/Task 直接使用迁移后的类作为入口。
 - 同步修改受包迁移影响的 ServiceLoader、Manifest、反射字符串、配置默认类名和其他运行时
   引用，并在 `compatibility.yaml` 中记录验证结果。最终生产源码和运行时资源不得继续引用
-  已迁移私有实现的旧包名，明确保留的兼容入口除外。
-- 在 `project_root` 生成或更新 Maven 多模块工程，其中包含按原始 JAR 一一拆分和命名的源码
-  module、可生成插件 ZIP 的 distribution 构建以及可执行的 E2E 测试。具体 module 目录、
-  profile、source root 和依赖声明方式由工程自行选择。迁移 Evaluate 已验证的基线场景、
-  测试夹具、规范化器和 `test-contract.yaml`，不要重新发明断言或删除场景。
+  已迁移插件自有或私有实现的旧包名。
+- 生成的 Java 类注释只保留长期有用的语义或设计说明，不写反编译工具、源码恢复步骤、包迁移
+  过程等执行信息；没有必要说明的内容时不写类注释。移除同包类型 import 和未使用 import。
+- 在 `project_root` 生成或更新 Maven 多模块工程，其中包含上述源码 module、可生成插件 ZIP
+  的 distribution 构建以及可执行的 E2E 测试。具体 module 目录、profile、source root 和
+  依赖声明方式由工程自行选择。以 Evaluate 已验证的基线为语义来源，按迁移后的包名、入口和
+  工程布局调整测试源码，而不是原样复制；保持场景、测试夹具、输入、执行动作、规范化器和
+  断言语义一致，并迁移 `test-contract.yaml`，不得删除场景或弱化验证。
 - 生成 distribution ZIP 并执行干净构建。捕获 Maven 日志和 ZIP 内容清单后删除
   `target/`；项目中不得保留未解释的 plugin JAR、class 或 ZIP。
 

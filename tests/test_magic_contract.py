@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import shutil
 import sys
 from pathlib import Path
 
@@ -236,6 +237,21 @@ def _fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
         },
     )
     _write_yaml(
+        baseline.parent / "scenario-catalog.yaml",
+        {
+            "schema_version": 1,
+            "scenarios": [
+                {
+                    "id": "basic",
+                    "status": "BASELINE_PASSED",
+                    "test_source": (
+                        "outputs/e2e-tests/src/test/java/demo/DemoTest.java"
+                    ),
+                }
+            ],
+        },
+    )
+    _write_yaml(
         attempt / "outputs/analysis/component-map.yaml",
         {
             "schema_version": 1,
@@ -282,6 +298,7 @@ def _fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
             "tool": {"name": "fixture-decompiler", "command": "fixture-decompiler"},
             "classes": [
                 {
+                    "archive_path": "lib/demo-plugin-1.0.0.jar",
                     "original_class": "io.confluent.demo.Demo",
                     "source_module": "demo-plugin",
                     "source_path": "demo-plugin/src/main/java/io/automq/demo/Demo.java",
@@ -289,6 +306,7 @@ def _fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
                     "evidence": ["evidence/decompilation/demo.txt"],
                 },
                 {
+                    "archive_path": "lib/private-tools-1.0.0.jar",
                     "original_class": "io.confluent.common.PrivateTool",
                     "source_module": "private-tools",
                     "source_path": (
@@ -418,6 +436,19 @@ def _fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
             "evaluate_attempt": "evaluate-0001",
             "source_zip_sha256": SOURCE_SHA256,
             "baseline_scenario_ids": ["basic"],
+            "scenario_migrations": [
+                {
+                    "scenario_id": "basic",
+                    "evaluate_test_source": (
+                        "outputs/e2e-tests/src/test/java/demo/DemoTest.java"
+                    ),
+                    "migrated_test_source": (
+                        "e2e-tests/src/test/java/demo/DemoTest.java"
+                    ),
+                    "adaptations": ["将测试入口更新为迁移后的实现类。"],
+                    "evidence": ["evidence/e2e/migration.txt"],
+                }
+            ],
             "copied_paths": [
                 "e2e-tests/pom.xml",
                 "e2e-tests/src/test/java/demo/DemoTest.java",
@@ -472,6 +503,10 @@ def _validate(attempt: Path, project: Path, baseline: Path):
         evaluate_baseline_path=baseline,
         evaluate_connectors_path=baseline.parent / "analysis/connectors.yaml",
         evaluate_dependencies_path=baseline.parent / "analysis/dependencies.yaml",
+        evaluate_dynamic_loading_path=(
+            baseline.parent / "analysis/dynamic-loading.yaml"
+        ),
+        evaluate_scenario_catalog_path=baseline.parent / "scenario-catalog.yaml",
         component_inventory_path=baseline.parent / "component-inventory.yaml",
         expected_project_relative="project/demo",
     )
@@ -596,6 +631,30 @@ def test_baseline_scenario_loss_is_rejected(tmp_path: Path) -> None:
         _validate(attempt, project, baseline)
 
 
+def test_missing_scenario_migrations_is_rejected(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    migration_path = attempt / "outputs/e2e-migration.yaml"
+    migration = yaml.safe_load(migration_path.read_text(encoding="utf-8"))
+    migration.pop("scenario_migrations")
+    _write_yaml(migration_path, migration)
+
+    with pytest.raises(MagicContractError, match="scenario_migrations"):
+        _validate(attempt, project, baseline)
+
+
+def test_migrated_test_source_must_belong_to_e2e_module(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    migration_path = attempt / "outputs/e2e-migration.yaml"
+    migration = yaml.safe_load(migration_path.read_text(encoding="utf-8"))
+    migration["scenario_migrations"][0]["migrated_test_source"] = (
+        "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    )
+    _write_yaml(migration_path, migration)
+
+    with pytest.raises(MagicContractError, match="必须位于 e2e-tests module"):
+        _validate(attempt, project, baseline)
+
+
 def test_project_fingerprint_detects_source_changes(tmp_path: Path) -> None:
     attempt, project, baseline = _fixture(tmp_path)
     source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
@@ -613,7 +672,7 @@ def test_project_target_and_binaries_are_rejected(tmp_path: Path) -> None:
         _validate(attempt, project, baseline)
 
 
-def test_source_jars_cannot_share_a_source_module(tmp_path: Path) -> None:
+def test_plugin_owned_jars_cannot_share_a_source_module(tmp_path: Path) -> None:
     attempt, project, baseline = _fixture(tmp_path)
     inventory_path = baseline.parent / "component-inventory.yaml"
     inventory = yaml.safe_load(inventory_path.read_text(encoding="utf-8"))
@@ -635,12 +694,108 @@ def test_source_jars_cannot_share_a_source_module(tmp_path: Path) -> None:
     component_map["components"][1].update(
         {
             "archive_path": "other/demo-plugin-1.0.0.jar",
+            "classification": "plugin_owned",
             "source_module": "demo-plugin",
         }
     )
     _write_yaml(component_path, component_map)
 
-    with pytest.raises(MagicContractError, match="不得共用 source module"):
+    with pytest.raises(MagicContractError, match="plugin_owned.*不得共用 source module"):
+        _validate(attempt, project, baseline)
+
+
+def test_small_private_rewrite_may_share_plugin_source_module(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    private_source = (
+        project / "private-tools/src/main/java/io/automq/common/PrivateTool.java"
+    )
+    integrated_source = (
+        project / "demo-plugin/src/main/java/io/automq/common/PrivateTool.java"
+    )
+    integrated_source.parent.mkdir(parents=True)
+    integrated_source.write_text(
+        private_source.read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    shutil.rmtree(project / "private-tools")
+
+    root_pom = project / "pom.xml"
+    root_pom.write_text(
+        root_pom.read_text(encoding="utf-8").replace(
+            "    <module>private-tools</module>\n", ""
+        ),
+        encoding="utf-8",
+    )
+    distribution_pom = project / "distribution/pom.xml"
+    distribution_pom.write_text(
+        distribution_pom.read_text(encoding="utf-8").replace(
+            """    <dependency>
+      <groupId>io.automq.connectors</groupId><artifactId>private-tools</artifactId>
+      <version>1.0.0</version>
+    </dependency>
+""",
+            "",
+        ),
+        encoding="utf-8",
+    )
+
+    component_path = attempt / "outputs/analysis/component-map.yaml"
+    component_map = yaml.safe_load(component_path.read_text(encoding="utf-8"))
+    component_map["components"][1]["source_module"] = "demo-plugin"
+    _write_yaml(component_path, component_map)
+
+    decompilation_path = attempt / "outputs/analysis/decompilation.yaml"
+    decompilation = yaml.safe_load(decompilation_path.read_text(encoding="utf-8"))
+    decompilation["classes"][1].update(
+        {
+            "source_module": "demo-plugin",
+            "source_path": (
+                "demo-plugin/src/main/java/io/automq/common/PrivateTool.java"
+            ),
+        }
+    )
+    _write_yaml(decompilation_path, decompilation)
+
+    dependencies_path = attempt / "outputs/analysis/dependencies.yaml"
+    dependencies = yaml.safe_load(dependencies_path.read_text(encoding="utf-8"))
+    dependencies["dependencies"][1]["source_module"] = "demo-plugin"
+    _write_yaml(dependencies_path, dependencies)
+
+    compatibility_path = attempt / "outputs/analysis/compatibility.yaml"
+    compatibility = yaml.safe_load(compatibility_path.read_text(encoding="utf-8"))
+    compatibility["package_migration"]["mappings"][1]["source_module"] = "demo-plugin"
+    _write_yaml(compatibility_path, compatibility)
+
+    manifest_path = attempt / "outputs/project-manifest.yaml"
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    manifest["modules"] = [
+        module for module in manifest["modules"] if module["name"] != "private-tools"
+    ]
+    _write_yaml(manifest_path, manifest)
+
+    build_summary_path = attempt / "outputs/build-summary.yaml"
+    build_summary = yaml.safe_load(build_summary_path.read_text(encoding="utf-8"))
+    build_summary["distribution_zip"]["included_source_modules"] = ["demo-plugin"]
+    _write_yaml(build_summary_path, build_summary)
+
+    _refresh_fingerprint(attempt, project)
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_shared_module_requires_a_recovery_record_for_each_source_jar(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    component_path = attempt / "outputs/analysis/component-map.yaml"
+    component_map = yaml.safe_load(component_path.read_text(encoding="utf-8"))
+    component_map["components"][1]["source_module"] = "demo-plugin"
+    _write_yaml(component_path, component_map)
+
+    decompilation_path = attempt / "outputs/analysis/decompilation.yaml"
+    decompilation = yaml.safe_load(decompilation_path.read_text(encoding="utf-8"))
+    decompilation["classes"] = decompilation["classes"][:1]
+    _write_yaml(decompilation_path, decompilation)
+
+    with pytest.raises(MagicContractError, match="源码组件缺少 class 恢复记录"):
         _validate(attempt, project, baseline)
 
 
@@ -881,6 +1036,11 @@ def test_different_source_modules_may_recover_same_class_name(tmp_path: Path) ->
         )
         decompilation["classes"].append(
             {
+                "archive_path": (
+                    "lib/demo-plugin-1.0.0.jar"
+                    if module == "demo-plugin"
+                    else "lib/private-tools-1.0.0.jar"
+                ),
                 "original_class": "com.example.Shared",
                 "source_module": module,
                 "source_path": source_path.relative_to(project).as_posix(),
@@ -941,34 +1101,139 @@ def test_compatibility_may_record_unaffected_dynamic_reference(tmp_path: Path) -
     assert _validate(attempt, project, baseline).status == "SUCCEEDED"
 
 
-def test_compatibility_wrapper_must_be_an_evaluated_entrypoint(
+def test_affected_evaluate_dynamic_item_requires_evaluate_reference(
     tmp_path: Path,
 ) -> None:
     attempt, project, baseline = _fixture(tmp_path)
-    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
-    source.write_text(
-        "package io.confluent.demo;\nclass Demo {}\n", encoding="utf-8"
+    dynamic_loading_path = baseline.parent / "analysis/dynamic-loading.yaml"
+    dynamic_loading = yaml.safe_load(
+        dynamic_loading_path.read_text(encoding="utf-8")
     )
-    decompilation_path = attempt / "outputs/analysis/decompilation.yaml"
-    decompilation = yaml.safe_load(decompilation_path.read_text(encoding="utf-8"))
-    decompilation["classes"][0].update(
+    dynamic_loading["service_loaders"] = [
         {
-            "original_class": "io.confluent.demo.Internal",
-            "status": "compatibility_wrapper",
+            "service": "org.apache.kafka.connect.connector.Connector",
+            "providers": ["io.confluent.demo.Demo"],
         }
-    )
-    _write_yaml(decompilation_path, decompilation)
+    ]
+    _write_yaml(dynamic_loading_path, dynamic_loading)
+
     compatibility_path = attempt / "outputs/analysis/compatibility.yaml"
     compatibility = yaml.safe_load(compatibility_path.read_text(encoding="utf-8"))
-    compatibility["entrypoints"][0].update(
+    compatibility["dynamic_references"] = [
         {
-            "original_class": "io.confluent.demo.Internal",
-            "implementation_class": "io.automq.demo.Internal",
+            "kind": "service_loader",
+            "original": "io.confluent.demo.Demo",
+            "rewritten": "io.automq.demo.Demo",
+            "verified": True,
         }
+    ]
+    _write_yaml(compatibility_path, compatibility)
+
+    with pytest.raises(
+        MagicContractError,
+        match=r"未覆盖受包迁移影响.*service_loaders\[0\]",
+    ):
+        _validate(attempt, project, baseline)
+
+
+def test_dynamic_analysis_metadata_does_not_require_a_migration_record(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    dynamic_loading_path = baseline.parent / "analysis/dynamic-loading.yaml"
+    dynamic_loading = yaml.safe_load(
+        dynamic_loading_path.read_text(encoding="utf-8")
+    )
+    dynamic_loading["reflection_sites"] = [
+        {
+            "class": "io.confluent.demo.Demo",
+            "mechanism": "Class.forName",
+            "configuration_key": "provider.class",
+            "evidence": ["evidence/static/io.confluent.demo.Demo.txt"],
+        }
+    ]
+    _write_yaml(dynamic_loading_path, dynamic_loading)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_affected_evaluate_dynamic_item_may_be_referenced_and_migrated(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    dynamic_loading_path = baseline.parent / "analysis/dynamic-loading.yaml"
+    dynamic_loading = yaml.safe_load(
+        dynamic_loading_path.read_text(encoding="utf-8")
+    )
+    dynamic_loading["service_loaders"] = [
+        {
+            "service": "org.apache.kafka.connect.connector.Connector",
+            "providers": ["io.confluent.demo.Demo"],
+        }
+    ]
+    _write_yaml(dynamic_loading_path, dynamic_loading)
+
+    compatibility_path = attempt / "outputs/analysis/compatibility.yaml"
+    compatibility = yaml.safe_load(compatibility_path.read_text(encoding="utf-8"))
+    compatibility["dynamic_references"] = [
+        {
+            "kind": "service_loader",
+            "original": "io.confluent.demo.Demo",
+            "rewritten": "io.automq.demo.Demo",
+            "evaluate_reference": "service_loaders[0]",
+            "verified": True,
+        }
+    ]
+    _write_yaml(compatibility_path, compatibility)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_compatibility_wrapper_status_is_rejected(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    decompilation_path = attempt / "outputs/analysis/decompilation.yaml"
+    decompilation = yaml.safe_load(decompilation_path.read_text(encoding="utf-8"))
+    decompilation["classes"][0]["status"] = "compatibility_wrapper"
+    _write_yaml(decompilation_path, decompilation)
+
+    with pytest.raises(MagicContractError, match="decompilation status 无效"):
+        _validate(attempt, project, baseline)
+
+
+def test_entrypoint_must_use_rewritten_implementation_class(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    compatibility_path = attempt / "outputs/analysis/compatibility.yaml"
+    compatibility = yaml.safe_load(compatibility_path.read_text(encoding="utf-8"))
+    compatibility["entrypoints"][0]["implementation_class"] = (
+        "io.confluent.demo.Demo"
     )
     _write_yaml(compatibility_path, compatibility)
 
-    with pytest.raises(MagicContractError, match="Evaluate Connector/Task"):
+    with pytest.raises(MagicContractError, match="直接使用迁移后的实现类"):
+        _validate(attempt, project, baseline)
+
+
+def test_all_evaluated_entrypoints_must_be_migrated(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    connectors_path = baseline.parent / "analysis/connectors.yaml"
+    connectors = yaml.safe_load(connectors_path.read_text(encoding="utf-8"))
+    connectors["connectors"][0]["task_class"] = "io.confluent.demo.DemoTask"
+    _write_yaml(connectors_path, connectors)
+
+    with pytest.raises(MagicContractError, match="未覆盖全部 Evaluate Connector/Task"):
+        _validate(attempt, project, baseline)
+
+
+def test_entrypoint_implementation_must_have_recovered_source(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    compatibility_path = attempt / "outputs/analysis/compatibility.yaml"
+    compatibility = yaml.safe_load(compatibility_path.read_text(encoding="utf-8"))
+    compatibility["entrypoints"][0]["implementation_class"] = (
+        "io.automq.demo.DoesNotExist"
+    )
+    _write_yaml(compatibility_path, compatibility)
+
+    with pytest.raises(MagicContractError, match="没有对应的恢复源码"):
         _validate(attempt, project, baseline)
 
 
@@ -1181,7 +1446,44 @@ def test_embedded_dependency_pom_cannot_name_the_original_jar_module(
     )
     _write_yaml(component_path, component_map)
 
-    with pytest.raises(MagicContractError, match="可靠 pom artifactId|JAR basename"):
+    decompilation_path = attempt / "outputs/analysis/decompilation.yaml"
+    decompilation = yaml.safe_load(decompilation_path.read_text(encoding="utf-8"))
+    decompilation["classes"][1]["source_module"] = "embedded-helper"
+    _write_yaml(decompilation_path, decompilation)
+
+    dependencies_path = attempt / "outputs/analysis/dependencies.yaml"
+    dependencies = yaml.safe_load(dependencies_path.read_text(encoding="utf-8"))
+    dependencies["dependencies"][1]["source_module"] = "embedded-helper"
+    _write_yaml(dependencies_path, dependencies)
+
+    compatibility_path = attempt / "outputs/analysis/compatibility.yaml"
+    compatibility = yaml.safe_load(compatibility_path.read_text(encoding="utf-8"))
+    compatibility["package_migration"]["mappings"][1]["source_module"] = (
+        "embedded-helper"
+    )
+    _write_yaml(compatibility_path, compatibility)
+
+    manifest_path = attempt / "outputs/project-manifest.yaml"
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    manifest["modules"][1]["name"] = "embedded-helper"
+    _write_yaml(manifest_path, manifest)
+
+    build_summary_path = attempt / "outputs/build-summary.yaml"
+    build_summary = yaml.safe_load(build_summary_path.read_text(encoding="utf-8"))
+    build_summary["distribution_zip"]["included_source_modules"][1] = "embedded-helper"
+    _write_yaml(build_summary_path, build_summary)
+
+    private_pom = project / "private-tools/pom.xml"
+    private_pom.write_text(
+        private_pom.read_text(encoding="utf-8").replace(
+            "<artifactId>private-tools</artifactId>",
+            "<artifactId>embedded-helper</artifactId>",
+        ),
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须按其原始 JAR 命名"):
         _validate(attempt, project, baseline)
 
 
@@ -1237,13 +1539,29 @@ def test_plugin_owned_consumer_resources_cannot_reference_old_package(
         _validate(attempt, project, baseline)
 
 
+def test_distribution_resources_cannot_reference_old_entrypoint(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    service_file = (
+        project
+        / "distribution/src/main/resources/META-INF/services/"
+        "org.apache.kafka.connect.connector.Connector"
+    )
+    service_file.parent.mkdir(parents=True)
+    service_file.write_text("io.confluent.demo.Demo\n", encoding="utf-8")
+
+    with pytest.raises(MagicContractError, match="迁移前的私有 package"):
+        _validate(attempt, project, baseline)
+
+
 def test_private_reference_scanner_ignores_java_comments(tmp_path: Path) -> None:
     attempt, project, baseline = _fixture(tmp_path)
     source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
     source.write_text(
         """package io.automq.demo;
-// migrated from io.confluent.common.PrivateTool
-/* old package: io.confluent.common */
+// PublicApi remains supplied by io.confluent.common.
+/* The runtime contract mentions io.confluent.common.PublicApi. */
 class Demo {}
 """,
         encoding="utf-8",

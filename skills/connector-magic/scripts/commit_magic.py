@@ -59,6 +59,18 @@ def build_result(core: HarnessCore, work_item_id: str, attempt_id: str) -> Resul
         _input_string(evaluate_outputs, "analysis_dependencies"),
         "analysis_dependencies",
     )
+    dynamic_loading_path = _resolve_stage_input(
+        work_item_dir,
+        evaluate_dir,
+        _input_string(evaluate_outputs, "analysis_dynamic_loading"),
+        "analysis_dynamic_loading",
+    )
+    scenario_catalog_path = _resolve_stage_input(
+        work_item_dir,
+        evaluate_dir,
+        _input_string(evaluate_outputs, "scenario_catalog"),
+        "scenario_catalog",
+    )
 
     component_inventory_relative = _input_string(task.inputs, "component_inventory")
     _ensure_safe_relative(component_inventory_relative, "component_inventory")
@@ -85,6 +97,8 @@ def build_result(core: HarnessCore, work_item_id: str, attempt_id: str) -> Resul
         evaluate_baseline_path=baseline_path,
         evaluate_connectors_path=connectors_path,
         evaluate_dependencies_path=dependencies_path,
+        evaluate_dynamic_loading_path=dynamic_loading_path,
+        evaluate_scenario_catalog_path=scenario_catalog_path,
         component_inventory_path=component_inventory_path,
         expected_project_relative=project_relative,
     )
