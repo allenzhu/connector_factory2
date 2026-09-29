@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import shlex
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -40,9 +41,13 @@ MAVEN_PROPERTY_PATTERN = re.compile(r"\$\{([^{}]+)\}")
 JAVA_PACKAGE_PATTERN = re.compile(
     r"\bpackage\s+([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*;"
 )
-JAVA_EMPTY_PACKAGE_PATTERN = re.compile(r"(?m)^[ \t]*package[ \t\r\n]*;")
-SAFE_OPENREWRITE_FORMAT_RECIPES = frozenset(
+JAVA_EMPTY_PACKAGE_PATTERN = re.compile(r"package[ \t\f\r\n]*;")
+JAVA_TYPE_DECLARATION_PATTERN = re.compile(
+    r"(?<![.\w$])(?:class|interface|enum|record)\b"
+)
+SAFE_OPENREWRITE_SOURCE_RECIPES = frozenset(
     {
+        "org.openrewrite.java.RemoveUnusedImports",
         "org.openrewrite.java.format.AutoFormat",
         "org.openrewrite.java.format.BlankLines",
         "org.openrewrite.java.format.EmptyNewlineAtEndOfFile",
@@ -177,6 +182,7 @@ def validate_magic_attempt(
     attempt_dir: Path,
     expected_sha256: str,
     expected_project_version: str,
+    project_dir: Path,
     project_root: Path,
     expected_evaluate_attempt: str,
     evaluate_baseline_path: Path,
@@ -190,6 +196,7 @@ def validate_magic_attempt(
     """Validate Magic outputs and the editable project they describe."""
 
     attempt_dir = attempt_dir.expanduser().resolve()
+    project_dir = project_dir.expanduser().resolve()
     project_root = project_root.expanduser().resolve()
     component_inventory_path = component_inventory_path.expanduser().resolve()
     evaluate_connectors_path = evaluate_connectors_path.expanduser().resolve()
@@ -201,7 +208,10 @@ def validate_magic_attempt(
         _require_file(attempt_dir / relative, f"缺少必需输出 {relative}")
 
     _reject_attempt_binaries(attempt_dir)
+    _validate_project_workspace(project_dir, project_root)
     _validate_project_tree(project_root)
+    _validate_nonempty_java_package_directories(project_root)
+    _validate_no_empty_java_package_declarations(project_root)
 
     summary = _load_contract(attempt_dir / "outputs/magic-summary.yaml")
     component_map = _load_contract(attempt_dir / "outputs/analysis/component-map.yaml")
@@ -289,7 +299,11 @@ def validate_magic_attempt(
         baseline_ids,
         baseline_test_sources,
     )
-    _validate_e2e_test_contract(project_root, e2e_migration, package_origin)
+    e2e_test_contract = _validate_e2e_test_contract(
+        project_root,
+        e2e_migration,
+        package_origin,
+    )
     build_status = _validate_build_summary(
         attempt_dir,
         build_summary,
@@ -302,6 +316,7 @@ def validate_magic_attempt(
             project_root,
             production_module_roots,
             e2e_root,
+            e2e_test_contract,
             maven_command_contexts,
         )
 
@@ -1481,6 +1496,16 @@ def _validate_project_manifest(
             for model_path, _ in _read_local_maven_model_chain(
                 pom_path, project_root
             )
+        )
+    undeclared_maven_projects = sorted(
+        path.relative_to(project_root).as_posix()
+        for path in project_root.rglob("pom.xml")
+        if path.is_file() and path.resolve() not in effective_poms_with_parents
+    )
+    if undeclared_maven_projects:
+        raise MagicContractError(
+            "当前 Connector 工程不得包含未声明的其他 Maven 项目："
+            + ", ".join(undeclared_maven_projects)
         )
     _reject_persistent_openrewrite_plugin(
         effective_poms_with_parents,
@@ -2886,9 +2911,14 @@ def _validate_e2e_migration(
 
 def _validate_e2e_test_contract(
     project_root: Path, migration: dict[str, Any], package_origin: str
-) -> None:
+) -> Path:
     contract_path = _non_empty_string(migration.get("test_contract"), "e2e test_contract")
-    contract = _load_contract(_validate_project_relative_path(project_root, contract_path, "e2e test_contract"))
+    resolved_contract = _validate_project_relative_path(
+        project_root,
+        contract_path,
+        "e2e test_contract",
+    )
+    contract = _load_contract(resolved_contract)
     if contract.get("plugin_zip_property") != "connector.plugin.zip":
         raise MagicContractError("迁移后的 test-contract 必须使用 connector.plugin.zip")
     if contract.get("runtime_profile_property") != "connector.runtime.profile":
@@ -2914,6 +2944,21 @@ def _validate_e2e_test_contract(
     for field in ("kafka_version", "kafka_connect_version"):
         if str(rewritten.get(field)) != "3.9.1":
             raise MagicContractError(f"迁移后的 rewritten runtime {field} 必须是 3.9.1")
+    non_original_metadata = {
+        key: value
+        for key, value in contract.items()
+        if key not in {"original_test_command", "runtime_profiles"}
+    }
+    non_original_metadata["rewritten_test_command"] = rewritten_command
+    non_original_metadata["runtime_profiles"] = {
+        key: value for key, value in profiles.items() if key != "original"
+    }
+    if _contains_cp_kafka_connect_reference(non_original_metadata):
+        raise MagicContractError(
+            "迁移后的 test-contract 仅允许 original runtime 审计元数据引用 "
+            "cp-kafka-connect"
+        )
+    return resolved_contract
 
 
 def _read_evaluate_connectors(connectors_path: Path) -> tuple[str, set[str]]:
@@ -3096,13 +3141,25 @@ def _validate_source_normalization(
         "source_normalization.recipes",
         require_non_empty=True,
     )
-    if not set(recipes).issubset(SAFE_OPENREWRITE_FORMAT_RECIPES):
+    if len(recipes) != len(set(recipes)):
+        raise MagicContractError("source_normalization.recipes 不得包含重复 recipe")
+    if not set(recipes).issubset(SAFE_OPENREWRITE_SOURCE_RECIPES):
         raise MagicContractError(
-            "source_normalization.recipes 只能使用允许的 OpenRewrite 内置 Java format recipe"
+            "source_normalization.recipes 只能使用允许的 OpenRewrite 内置 Java 源码归一化 recipe"
         )
     if "org.openrewrite.java.format.AutoFormat" not in recipes:
         raise MagicContractError(
             "source_normalization.recipes 必须包含 OpenRewrite AutoFormat"
+        )
+    if "org.openrewrite.java.RemoveUnusedImports" not in recipes:
+        raise MagicContractError(
+            "source_normalization.recipes 必须包含 OpenRewrite RemoveUnusedImports"
+        )
+    if recipes.index("org.openrewrite.java.RemoveUnusedImports") > recipes.index(
+        "org.openrewrite.java.format.AutoFormat"
+    ):
+        raise MagicContractError(
+            "source_normalization.recipes 必须先执行 RemoveUnusedImports，再执行 AutoFormat"
         )
     styles = _as_string_list(
         normalization.get("styles"),
@@ -3426,17 +3483,24 @@ def _validate_declared_openrewrite_options(
             )
         return values[0].strip()
 
-    for name, expected in (
-        ("rewrite.activeRecipes", set(recipes)),
-        ("rewrite.activeStyles", set(styles)),
-    ):
-        actual = {
-            entry.strip() for entry in read_property(name).split(",") if entry.strip()
-        }
-        if actual != expected:
-            raise MagicContractError(
-                f"source_normalization.command 的 {name} 必须与记录一致"
-            )
+    active_recipes = [
+        entry.strip()
+        for entry in read_property("rewrite.activeRecipes").split(",")
+        if entry.strip()
+    ]
+    if active_recipes != recipes:
+        raise MagicContractError(
+            "source_normalization.command 的 rewrite.activeRecipes 必须与记录一致且顺序相同"
+        )
+    active_styles = {
+        entry.strip()
+        for entry in read_property("rewrite.activeStyles").split(",")
+        if entry.strip()
+    }
+    if active_styles != set(styles):
+        raise MagicContractError(
+            "source_normalization.command 的 rewrite.activeStyles 必须与记录一致"
+        )
     config_location = read_property("rewrite.configLocation")
     if read_property("rewrite.checkstyleDetectionEnabled").casefold() != "false":
         raise MagicContractError(
@@ -3455,6 +3519,7 @@ def _validate_java_source_format(
     project_root: Path,
     production_module_roots: set[Path],
     e2e_root: Path,
+    e2e_test_contract: Path,
     maven_command_contexts: tuple[MavenCommandContext, ...] = (
         DEFAULT_MAVEN_COMMAND_CONTEXTS
     ),
@@ -3498,15 +3563,28 @@ def _validate_java_source_format(
         ):
             java_files.update(test_source_root.rglob("*.java"))
 
+    _validate_e2e_test_assets(e2e_root, project_root, e2e_test_contract)
+
     for path in sorted(path for path in java_files if path.is_file()):
         try:
             content = path.read_text(encoding="utf-8")
         except (OSError, UnicodeError) as exc:
             raise MagicContractError(f"无法读取 Java 源码进行格式校验：{path}") from exc
         relative = path.relative_to(project_root)
+        structural_content, raw_spans = _translate_java_unicode_escapes_with_spans(
+            content
+        )
+        structural_masked_content = _strip_java_comments(
+            structural_content,
+            preserve_literals=False,
+        )
+        _validate_short_inheritance_declarations(
+            content,
+            raw_spans,
+            structural_masked_content,
+            relative,
+        )
         masked_content = _strip_java_comments(content, preserve_literals=False)
-        if JAVA_EMPTY_PACKAGE_PATTERN.search(masked_content):
-            raise MagicContractError(f"Java 源码不得存在空 package：{relative}")
         masked_lines = masked_content.splitlines()
         comment_free_lines = _strip_java_comments(
             content, preserve_literals=True
@@ -3593,6 +3671,419 @@ def _validate_java_source_format(
                 )
 
 
+def _validate_e2e_test_assets(
+    e2e_root: Path,
+    project_root: Path,
+    e2e_test_contract: Path,
+) -> None:
+    """Reject obsolete runtime setup outside the original-runtime audit record."""
+
+    for asset_path in sorted(e2e_root.rglob("*")):
+        if not asset_path.is_file() or asset_path == e2e_test_contract:
+            continue
+        try:
+            content = asset_path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            content = ""
+        except OSError as exc:
+            raise MagicContractError(
+                f"无法读取迁移后的 E2E 测试文件：{asset_path}"
+            ) from exc
+        relative = asset_path.relative_to(project_root)
+        if _contains_cp_kafka_connect_reference(
+            relative.as_posix()
+        ) or _contains_cp_kafka_connect_reference(content):
+            raise MagicContractError(
+                "迁移后的 E2E 测试工程不得保留无关的 cp-kafka-connect 镜像引用："
+                f"{relative}"
+            )
+
+
+def _contains_cp_kafka_connect_reference(value: Any) -> bool:
+    """Recognize direct and trivially concatenated cp-kafka-connect references."""
+
+    if isinstance(value, str):
+        translated = _translate_java_unicode_escapes(value)
+        compact = re.sub(r"[\s\"'`+]+", "", translated.casefold())
+        return "cp-kafka-connect" in compact
+    if isinstance(value, dict):
+        return any(
+            _contains_cp_kafka_connect_reference(key)
+            or _contains_cp_kafka_connect_reference(entry)
+            for key, entry in value.items()
+        )
+    if isinstance(value, (list, tuple, set)):
+        return any(_contains_cp_kafka_connect_reference(entry) for entry in value)
+    return False
+
+
+def _validate_nonempty_java_package_directories(project_root: Path) -> None:
+    """Reject package directories with no file anywhere below them."""
+
+    source_roots = {
+        path
+        for path in project_root.rglob("java")
+        if path.is_dir()
+        and path.parent.name in {"main", "test"}
+        and path.parent.parent.name == "src"
+    }
+    for source_root in sorted(source_roots):
+        package_dirs = {
+            path for path in source_root.rglob("*") if path.is_dir()
+        }
+        package_dirs_with_files: set[Path] = set()
+        for file_path in (
+            path for path in source_root.rglob("*") if path.is_file()
+        ):
+            parent = file_path.parent
+            while parent != source_root:
+                package_dirs_with_files.add(parent)
+                parent = parent.parent
+        for package_dir in sorted(package_dirs - package_dirs_with_files):
+            raise MagicContractError(
+                "Java package 目录不得没有任何文件后代："
+                f"{package_dir.relative_to(project_root)}"
+            )
+
+
+def _validate_no_empty_java_package_declarations(project_root: Path) -> None:
+    """Reject empty package declarations in every Java file in the project."""
+
+    for source_path in sorted(project_root.rglob("*.java")):
+        if not source_path.is_file():
+            continue
+        try:
+            content = source_path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            raise MagicContractError(
+                f"无法读取 Java 源码检查 package 声明：{source_path}"
+            ) from exc
+        structural_content = _translate_java_unicode_escapes(content)
+        masked_content = _strip_java_comments(
+            structural_content,
+            preserve_literals=False,
+        )
+        if _contains_empty_java_package_declaration(masked_content):
+            raise MagicContractError(
+                "Java 源码不得存在空 package："
+                f"{source_path.relative_to(project_root)}"
+            )
+
+
+def _validate_short_inheritance_declarations(
+    raw_content: str,
+    raw_spans: list[tuple[int, int]],
+    masked_content: str,
+    relative: Path,
+) -> None:
+    """Require short type declarations with extends/implements on one line."""
+
+    for match in JAVA_TYPE_DECLARATION_PATTERN.finditer(masked_content):
+        previous_index = match.start() - 1
+        while previous_index >= 0 and masked_content[previous_index].isspace():
+            previous_index -= 1
+        if previous_index >= 0 and masked_content[previous_index] == ".":
+            continue
+        angle_depth = 0
+        parenthesis_depth = 0
+        bracket_depth = 0
+        has_inheritance_clause = False
+        body_index: int | None = None
+        index = match.end()
+        while index < len(masked_content):
+            character = masked_content[index]
+            if (
+                character == "<"
+                and parenthesis_depth == 0
+                and bracket_depth == 0
+            ):
+                angle_depth += 1
+            elif (
+                character == ">"
+                and angle_depth
+                and parenthesis_depth == 0
+                and bracket_depth == 0
+            ):
+                angle_depth -= 1
+            elif character == "(":
+                parenthesis_depth += 1
+            elif character == ")" and parenthesis_depth:
+                parenthesis_depth -= 1
+            elif character == "[":
+                bracket_depth += 1
+            elif character == "]" and bracket_depth:
+                bracket_depth -= 1
+            elif (
+                character == "{"
+                and angle_depth == 0
+                and parenthesis_depth == 0
+                and bracket_depth == 0
+            ):
+                body_index = index
+                break
+            elif (
+                character == ";"
+                and angle_depth == 0
+                and parenthesis_depth == 0
+                and bracket_depth == 0
+            ):
+                break
+            elif (
+                (character.isalpha() or character in "_$")
+                and angle_depth == 0
+                and parenthesis_depth == 0
+                and bracket_depth == 0
+            ):
+                token_end = index + 1
+                while token_end < len(masked_content) and (
+                    masked_content[token_end].isalnum()
+                    or masked_content[token_end] in "_$"
+                ):
+                    token_end += 1
+                if masked_content[index:token_end] in {"extends", "implements"}:
+                    has_inheritance_clause = True
+                index = token_end
+                continue
+            index += 1
+
+        if body_index is None or not has_inheritance_clause:
+            continue
+        raw_match_start = raw_spans[match.start()][0]
+        raw_body_end = raw_spans[body_index][1]
+        line_start = raw_content.rfind("\n", 0, raw_match_start) + 1
+        declaration = raw_content[line_start:raw_body_end]
+        if "\n" not in declaration and "\r" not in declaration:
+            continue
+        first_line = declaration.splitlines()[0]
+        indentation = len(first_line) - len(first_line.lstrip(" \t"))
+        collapsed = _collapse_java_code_whitespace(declaration)
+        if indentation + len(collapsed) <= 120:
+            line_number = raw_content.count("\n", 0, raw_match_start) + 1
+            raise MagicContractError(
+                "不超过 120 字符的 extends/implements 类型声明必须合并为单行："
+                f"{relative}:{line_number}"
+            )
+
+
+def _collapse_java_code_whitespace(source: str) -> str:
+    """Collapse code whitespace while retaining literal and comment contents."""
+
+    output: list[str] = []
+    index = 0
+    state = "code"
+    pending_space = False
+    parenthesis_kinds: list[str] = []
+
+    def output_ends_with_annotation_name() -> bool:
+        output_index = len(output) - 1
+        while output_index >= 0 and (
+            output[output_index].isalnum()
+            or output[output_index] in {"_", "$", "."}
+        ):
+            output_index -= 1
+        return output_index >= 0 and output[output_index] == "@"
+
+    def flush_space(next_character: str) -> None:
+        nonlocal pending_space
+        if not pending_space or not output or output[-1].isspace():
+            pending_space = False
+            return
+        previous_character = output[-1]
+        before_call_parenthesis = (
+            next_character == "("
+            and previous_character not in "=+-*/%&|^!~?:<>"
+        )
+        type_context = not parenthesis_kinds or parenthesis_kinds[-1] == "type"
+        omit = (
+            next_character in {",", ";", ")", "[", "]", "."}
+            or before_call_parenthesis
+            or previous_character in {"(", "[", ".", "@"}
+            or (
+                type_context
+                and (next_character in {"<", ">"} or previous_character == "<")
+            )
+            or (
+                bool(parenthesis_kinds)
+                and (next_character == "}" or previous_character == "{")
+            )
+        )
+        if not omit:
+            output.append(" ")
+        pending_space = False
+
+    while index < len(source):
+        if state == "code":
+            if source.startswith("//", index):
+                flush_space("/")
+                output.append("//")
+                index += 2
+                state = "line_comment"
+                continue
+            if source.startswith("/*", index):
+                flush_space("/")
+                output.append("/*")
+                index += 2
+                state = "block_comment"
+                continue
+            if source.startswith('"""', index):
+                flush_space('"')
+                output.append('"""')
+                index += 3
+                state = "text_block"
+                continue
+            character = source[index]
+            if character == '"':
+                flush_space(character)
+                output.append(character)
+                index += 1
+                state = "string"
+                continue
+            if character == "'":
+                flush_space(character)
+                output.append(character)
+                index += 1
+                state = "character"
+                continue
+            if character.isspace():
+                pending_space = True
+            else:
+                if character == "{" and not parenthesis_kinds:
+                    pending_space = True
+                annotation_parenthesis = (
+                    character == "(" and output_ends_with_annotation_name()
+                )
+                flush_space(character)
+                output.append(character)
+                if character == "(":
+                    expression_parenthesis = (
+                        bool(parenthesis_kinds)
+                        and parenthesis_kinds[-1] == "expression"
+                    ) or annotation_parenthesis
+                    parenthesis_kinds.append(
+                        "expression" if expression_parenthesis else "type"
+                    )
+                elif character == ")" and parenthesis_kinds:
+                    parenthesis_kinds.pop()
+                elif character == ",":
+                    pending_space = True
+            index += 1
+            continue
+
+        if state == "line_comment":
+            character = source[index]
+            output.append(character)
+            index += 1
+            if character in "\r\n":
+                state = "code"
+            continue
+
+        if state == "block_comment":
+            if source.startswith("*/", index):
+                output.append("*/")
+                index += 2
+                state = "code"
+            else:
+                output.append(source[index])
+                index += 1
+            continue
+
+        if state == "text_block" and source.startswith('"""', index):
+            output.append('"""')
+            index += 3
+            state = "code"
+            continue
+
+        character = source[index]
+        output.append(character)
+        index += 1
+        if character == "\\" and index < len(source):
+            output.append(source[index])
+            index += 1
+        elif (state == "string" and character == '"') or (
+            state == "character" and character == "'"
+        ):
+            state = "code"
+
+    return "".join(output).strip()
+
+
+def _contains_empty_java_package_declaration(source: str) -> bool:
+    for match in JAVA_EMPTY_PACKAGE_PATTERN.finditer(source):
+        if match.start() == 0 or not _is_java_identifier_part(
+            source[match.start() - 1]
+        ):
+            return True
+    return False
+
+
+def _is_java_identifier_part(character: str) -> bool:
+    category = unicodedata.category(character)
+    return (
+        character in {"$", "_"}
+        or character.isalnum()
+        or category in {"Sc", "Pc", "Mn", "Mc", "Cf"}
+    )
+
+
+def _translate_java_unicode_escapes(source: str) -> str:
+    """Apply Java's pre-tokenization Unicode escape translation for scanning."""
+
+    translated, _ = _translate_java_unicode_escapes_with_spans(source)
+    return translated
+
+
+def _translate_java_unicode_escapes_with_spans(
+    source: str,
+) -> tuple[str, list[tuple[int, int]]]:
+    """Translate eligible Java Unicode escapes and retain their raw source spans."""
+
+    output: list[str] = []
+    raw_spans: list[tuple[int, int]] = []
+    index = 0
+    trailing_backslashes = 0
+    most_recent_was_translated = False
+    while index < len(source):
+        character = source[index]
+        if character != "\\":
+            output.append(character)
+            raw_spans.append((index, index + 1))
+            trailing_backslashes = 0
+            most_recent_was_translated = False
+            index += 1
+            continue
+
+        unicode_start = index + 1
+        unicode_end = unicode_start
+        while unicode_end < len(source) and source[unicode_end] == "u":
+            unicode_end += 1
+        digits_end = unicode_end + 4
+        eligible = most_recent_was_translated or trailing_backslashes % 2 == 0
+        digits = source[unicode_end:digits_end]
+        if (
+            eligible
+            and unicode_end > unicode_start
+            and len(digits) == 4
+            and all(character in "0123456789abcdefABCDEF" for character in digits)
+        ):
+            translated = chr(int(digits, 16))
+            output.append(translated)
+            raw_spans.append((index, digits_end))
+            index = digits_end
+            trailing_backslashes = (
+                trailing_backslashes + 1 if translated == "\\" else 0
+            )
+            most_recent_was_translated = True
+            continue
+
+        output.append(character)
+        raw_spans.append((index, index + 1))
+        trailing_backslashes += 1
+        most_recent_was_translated = False
+        index += 1
+
+    return "".join(output), raw_spans
+
+
 def _validate_issues(value: Any, attempt_dir: Path) -> list[dict[str, Any]]:
     entries = _as_list(value, "magic issues")
     issues: list[dict[str, Any]] = []
@@ -3644,6 +4135,25 @@ def _validate_project_tree(project_root: Path) -> None:
             raise MagicContractError(f"提交 Magic 前必须清理 Maven target：{path}")
         if path.is_file() and path.suffix.casefold() in {".jar", ".class", ".zip"}:
             raise MagicContractError(f"project 不得保留未解释的二进制归档：{path}")
+
+
+def _validate_project_workspace(project_dir: Path, project_root: Path) -> None:
+    """Require work-item project/ to contain only the current connector project."""
+
+    if not project_dir.is_dir():
+        raise MagicContractError(f"工作项 project/ 目录不存在：{project_dir}")
+    if project_root.parent != project_dir:
+        raise MagicContractError("当前 Connector Maven 工程必须是工作项 project/ 的直接子目录")
+    unexpected = sorted(
+        path.name
+        for path in project_dir.iterdir()
+        if path != project_root
+    )
+    if unexpected:
+        raise MagicContractError(
+            "工作项 project/ 除当前 Connector Maven 工程外不得保留其他内容："
+            + ", ".join(unexpected)
+        )
 
 
 def _validate_project_relative_path(project_root: Path, value: str, label: str) -> Path:

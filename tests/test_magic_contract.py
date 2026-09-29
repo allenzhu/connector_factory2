@@ -498,12 +498,16 @@ styleConfigs:
                 "status": "SUCCEEDED",
                 "tool": "openrewrite",
                 "version": "6.46.1",
-                "recipes": ["org.openrewrite.java.format.AutoFormat"],
+                "recipes": [
+                    "org.openrewrite.java.RemoveUnusedImports",
+                    "org.openrewrite.java.format.AutoFormat",
+                ],
                 "styles": ["io.automq.magic.MagicFormatting"],
                 "command": (
                     "mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork "
                     "-Drewrite.configLocation=rewrite.yml "
-                    "-Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat "
+                    "-Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,"
+                    "org.openrewrite.java.format.AutoFormat "
                     "-Drewrite.activeStyles=io.automq.magic.MagicFormatting "
                     "-Drewrite.checkstyleDetectionEnabled=false "
                     "-Drewrite.failOnInvalidActiveRecipes=true "
@@ -548,6 +552,7 @@ def _validate(attempt: Path, project: Path, baseline: Path):
         attempt_dir=attempt,
         expected_sha256=SOURCE_SHA256,
         expected_project_version="1.0.0",
+        project_dir=project.parent,
         project_root=project,
         expected_evaluate_attempt="evaluate-0001",
         evaluate_baseline_path=baseline,
@@ -581,6 +586,28 @@ def test_valid_magic_attempt_passes_contract(tmp_path: Path) -> None:
     assert outcome.status == "SUCCEEDED"
     assert outcome.issues == []
     assert len(outcome.project_fingerprint) == 64
+
+
+@pytest.mark.parametrize("residue", ["legacy/pom.xml", ".DS_Store"])
+def test_project_workspace_must_only_contain_current_connector(
+    tmp_path: Path,
+    residue: str,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    residue_path = project.parent / residue
+    residue_path.parent.mkdir(parents=True, exist_ok=True)
+    residue_path.write_text("residue\n", encoding="utf-8")
+
+    with pytest.raises(MagicContractError, match="不得保留其他内容"):
+        _validate(attempt, project, baseline)
+
+
+def test_project_workspace_rejects_symlink_residue(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    (project.parent / "legacy-link").symlink_to(project, target_is_directory=True)
+
+    with pytest.raises(MagicContractError, match="不得保留其他内容"):
+        _validate(attempt, project, baseline)
 
 
 def test_project_manifest_version_must_match_work_item_version(tmp_path: Path) -> None:
@@ -699,6 +726,28 @@ def test_normalization_requires_autoformat_recipe(tmp_path: Path) -> None:
         _validate(attempt, project, baseline)
 
 
+def test_normalization_requires_remove_unused_imports_recipe(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    build_path = attempt / "outputs/build-summary.yaml"
+    build = yaml.safe_load(build_path.read_text(encoding="utf-8"))
+    build["source_normalization"]["recipes"] = [
+        "org.openrewrite.java.format.AutoFormat"
+    ]
+    build["source_normalization"]["command"] = build["source_normalization"][
+        "command"
+    ].replace(
+        "org.openrewrite.java.RemoveUnusedImports,",
+        "",
+    )
+    _write_yaml(build_path, build)
+
+    with pytest.raises(
+        MagicContractError,
+        match="必须包含 OpenRewrite RemoveUnusedImports",
+    ):
+        _validate(attempt, project, baseline)
+
+
 def test_explicit_normalization_command_recipe_must_match_record(tmp_path: Path) -> None:
     attempt, project, baseline = _fixture(tmp_path)
     build_path = attempt / "outputs/build-summary.yaml"
@@ -706,12 +755,63 @@ def test_explicit_normalization_command_recipe_must_match_record(tmp_path: Path)
     build["source_normalization"]["command"] = build["source_normalization"][
         "command"
     ].replace(
-        "-Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat",
+        (
+            "-Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,"
+            "org.openrewrite.java.format.AutoFormat"
+        ),
         "-Drewrite.activeRecipes=org.openrewrite.java.ChangeType",
     )
     _write_yaml(build_path, build)
 
     with pytest.raises(MagicContractError, match="activeRecipes 必须与记录一致"):
+        _validate(attempt, project, baseline)
+
+
+def test_normalization_removes_unused_imports_before_autoformat(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    build_path = attempt / "outputs/build-summary.yaml"
+    build = yaml.safe_load(build_path.read_text(encoding="utf-8"))
+    build["source_normalization"]["recipes"] = [
+        "org.openrewrite.java.format.AutoFormat",
+        "org.openrewrite.java.RemoveUnusedImports",
+    ]
+    build["source_normalization"]["command"] = build["source_normalization"][
+        "command"
+    ].replace(
+        (
+            "org.openrewrite.java.RemoveUnusedImports,"
+            "org.openrewrite.java.format.AutoFormat"
+        ),
+        (
+            "org.openrewrite.java.format.AutoFormat,"
+            "org.openrewrite.java.RemoveUnusedImports"
+        ),
+    )
+    _write_yaml(build_path, build)
+
+    with pytest.raises(MagicContractError, match="先执行 RemoveUnusedImports"):
+        _validate(attempt, project, baseline)
+
+
+def test_normalization_rejects_duplicate_recipes(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    build_path = attempt / "outputs/build-summary.yaml"
+    build = yaml.safe_load(build_path.read_text(encoding="utf-8"))
+    build["source_normalization"]["recipes"].append(
+        "org.openrewrite.java.RemoveUnusedImports"
+    )
+    build["source_normalization"]["command"] = build["source_normalization"][
+        "command"
+    ].replace(
+        "org.openrewrite.java.format.AutoFormat",
+        (
+            "org.openrewrite.java.format.AutoFormat,"
+            "org.openrewrite.java.RemoveUnusedImports"
+        ),
+    )
+    _write_yaml(build_path, build)
+
+    with pytest.raises(MagicContractError, match="不得包含重复 recipe"):
         _validate(attempt, project, baseline)
 
 
@@ -787,7 +887,10 @@ def test_normalization_requires_fixed_plugin_version(
     "option",
     [
         "-Drewrite.configLocation=rewrite.yml",
-        "-Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat",
+        (
+            "-Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,"
+            "org.openrewrite.java.format.AutoFormat"
+        ),
         "-Drewrite.activeStyles=io.automq.magic.MagicFormatting",
         "-Drewrite.checkstyleDetectionEnabled=false",
         "-Drewrite.failOnInvalidActiveRecipes=true",
@@ -1162,7 +1265,7 @@ def test_generated_pom_must_not_declare_openrewrite_properties(
         _validate(attempt, project, baseline)
 
 
-def test_unrelated_non_reactor_pom_is_outside_openrewrite_audit(
+def test_unrelated_non_reactor_maven_project_is_rejected(
     tmp_path: Path,
 ) -> None:
     attempt, project, baseline = _fixture(tmp_path)
@@ -1181,7 +1284,8 @@ def test_unrelated_non_reactor_pom_is_outside_openrewrite_audit(
     )
     _refresh_fingerprint(attempt, project)
 
-    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+    with pytest.raises(MagicContractError, match="未声明的其他 Maven 项目"):
+        _validate(attempt, project, baseline)
 
 
 @pytest.mark.parametrize("config_name", ["maven.config", "jvm.config"])
@@ -2788,6 +2892,434 @@ def test_java_source_line_must_not_exceed_120_columns(tmp_path: Path) -> None:
         _validate(attempt, project, baseline)
 
 
+@pytest.mark.parametrize("clause", ["extends Base", "implements Runnable"])
+def test_short_extends_or_implements_declaration_must_be_one_line(
+    tmp_path: Path,
+    clause: str,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class Demo\n"
+        f"    {clause} {{\n"
+        "}\n"
+        "class Base {\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须合并为单行"):
+        _validate(attempt, project, baseline)
+
+
+def test_type_annotation_comparison_does_not_hide_short_extends_clause(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class Demo\n"
+        "    extends @Flag(value = 1 < 2) Base {\n"
+        "}\n"
+        "@interface Flag {\n"
+        "    boolean value();\n"
+        "}\n"
+        "class Base {\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须合并为单行"):
+        _validate(attempt, project, baseline)
+
+
+def test_extra_code_spaces_do_not_hide_short_extends_clause(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "package io.automq.demo;\n"
+        f"class{' ' * 100}Demo\n"
+        "    extends Base {\n"
+        "}\n"
+        "class Base {\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须合并为单行"):
+        _validate(attempt, project, baseline)
+
+
+def test_generic_punctuation_spaces_do_not_hide_short_implements_clause(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    interfaces = " , ".join(f"I{index} < T{index} >" for index in range(10))
+    canonical = "class Demo implements " + ", ".join(
+        f"I{index}<T{index}>" for index in range(10)
+    ) + " {"
+    assert len(canonical) < 120
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class Demo\n"
+        f"    implements {interfaces} {{\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须合并为单行"):
+        _validate(attempt, project, baseline)
+
+
+def test_annotation_array_spaces_do_not_hide_short_extends_clause(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    spaced_literals = [
+        "A00000000 . class",
+        *(f"A{index} . class" for index in range(1, 8)),
+    ]
+    canonical_literals = ", ".join(
+        ["A00000000.class", *(f"A{index}.class" for index in range(1, 8))]
+    )
+    canonical = f"class Demo extends @Flag({{{canonical_literals}}}) Base {{"
+    assert len(canonical) <= 120
+    declaration_lines = [
+        "class Demo",
+        "    extends @Flag( {",
+        f"        {' , '.join(spaced_literals[:4])} ,",
+        f"        {' , '.join(spaced_literals[4:])}",
+        "    } ) Base {",
+    ]
+    assert max(map(len, declaration_lines)) <= 120
+    source.write_text(
+        "package io.automq.demo;\n"
+        + "\n".join(declaration_lines)
+        + "\n}\n"
+        + "@interface Flag {\n"
+        + "    Class<?>[] value();\n"
+        + "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须合并为单行"):
+        _validate(attempt, project, baseline)
+
+
+def test_record_component_generic_spaces_do_not_hide_short_implements_clause(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    prefix = "record Demo(java.util.List<String> value) implements "
+    suffix = " {"
+    interface_name = "I" * (120 - len(prefix) - len(suffix))
+    assert len(prefix + interface_name + suffix) == 120
+    declaration_lines = [
+        "record Demo(java.util.List < String > value)",
+        f"    implements {interface_name} {{",
+    ]
+    assert max(map(len, declaration_lines)) <= 120
+    source.write_text(
+        "package io.automq.demo;\n"
+        + "\n".join(declaration_lines)
+        + "\n}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须合并为单行"):
+        _validate(attempt, project, baseline)
+
+
+def test_annotation_grouping_space_counts_toward_merged_length(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    prefix = "class Demo extends @Flag(value = (true)) "
+    suffix = " {"
+    base_name = "B" * (121 - len(prefix) - len(suffix))
+    assert len(prefix + base_name + suffix) == 121
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class Demo\n"
+        f"    extends @Flag(value = (true)) {base_name} {{\n"
+        "}\n"
+        "@interface Flag {\n"
+        "    boolean value();\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_literal_spaces_count_toward_merged_declaration_length(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    literal = " " * 82
+    declaration_lines = [
+        "class Demo",
+        f'    extends @Flag(value = "{literal}") Base {{',
+    ]
+    assert max(map(len, declaration_lines)) <= 120
+    assert len(" ".join(line.strip() for line in declaration_lines)) > 120
+    source.write_text(
+        "package io.automq.demo;\n"
+        + "\n".join(declaration_lines)
+        + "\n}\n"
+        + "@interface Flag {\n"
+        + "    String value();\n"
+        + "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_unicode_type_name_follows_short_extends_rule(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class 示例\n"
+        "    extends Base {\n"
+        "}\n"
+        "class Base {\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须合并为单行"):
+        _validate(attempt, project, baseline)
+
+
+def test_unicode_escape_extends_follows_short_declaration_rule(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class Demo\n"
+        "    \\u0065xtends Base {\n"
+        "}\n"
+        "class Base {\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="必须合并为单行"):
+        _validate(attempt, project, baseline)
+
+
+def test_unicode_escape_length_uses_raw_java_source(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    encoded_base_name = "\\u0041" * 17
+    merged = f"class Demo extends {encoded_base_name} {{"
+    assert len(merged) > 120
+    assert len(f"    extends {encoded_base_name} {{") <= 120
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class Demo\n"
+        f"    extends {encoded_base_name} {{\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_commented_class_literal_is_not_a_type_declaration(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "package io.automq.demo;\n"
+        "@Flag(Base./* keep */class)\n"
+        "class Demo extends Base {\n"
+        "}\n"
+        "@interface Flag {\n"
+        "    Class<?> value();\n"
+        "}\n"
+        "class Base {\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+@pytest.mark.parametrize("merged_length", [120, 121])
+def test_extends_declaration_wrap_boundary(
+    tmp_path: Path,
+    merged_length: int,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    prefix = "class Demo extends "
+    suffix = " {"
+    base_name = "B" * (merged_length - len(prefix) - len(suffix))
+    assert len(prefix + base_name + suffix) == merged_length
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class Demo\n"
+        f"    extends {base_name} {{\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    if merged_length == 120:
+        with pytest.raises(MagicContractError, match="必须合并为单行"):
+            _validate(attempt, project, baseline)
+    else:
+        assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_generic_bound_is_not_treated_as_type_extends_clause(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "package io.automq.demo;\n"
+        "class Demo<\n"
+        "    T extends Comparable<T>> {\n"
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+@pytest.mark.parametrize(
+    "image",
+    [
+        "confluentinc/cp-kafka-connect:7.9.6",
+        "registry.example/cp-kafka-connect:8.0.0",
+    ],
+)
+def test_migrated_e2e_java_must_not_reference_cp_kafka_connect(
+    tmp_path: Path,
+    image: str,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "e2e-tests/src/test/java/demo/DemoTest.java"
+    source.write_text(
+        "class DemoTest {\n"
+        f'    String unusedImage = "{image}";\n'
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="cp-kafka-connect"):
+        _validate(attempt, project, baseline)
+
+
+def test_cp_kafka_connect_is_rejected_outside_active_e2e_source_roots(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "e2e-tests/legacy/OldTest.java"
+    source.parent.mkdir()
+    source.write_text(
+        '// obsolete image: registry.example/cp-kafka-connect:8.0.0\n',
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="cp-kafka-connect"):
+        _validate(attempt, project, baseline)
+
+
+def test_concatenated_cp_kafka_connect_is_rejected_in_e2e_java(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "e2e-tests/src/test/java/demo/DemoTest.java"
+    source.write_text(
+        "class DemoTest {\n"
+        '    String unusedImage = "confluentinc/cp-kafka-" + "connect:7.9.6";\n'
+        "}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="cp-kafka-connect"):
+        _validate(attempt, project, baseline)
+
+
+def test_cp_kafka_connect_is_rejected_in_e2e_pom(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    pom = project / "e2e-tests/pom.xml"
+    pom.write_text(
+        pom.read_text(encoding="utf-8").replace(
+            "</project>",
+            (
+                "<properties><test.image>confluentinc/cp-kafka-connect:7.9.6"
+                "</test.image></properties></project>"
+            ),
+        ),
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="cp-kafka-connect"):
+        _validate(attempt, project, baseline)
+
+
+def test_cp_kafka_connect_is_rejected_in_rewritten_runtime_metadata(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    contract_path = project / "e2e-tests/test-contract.yaml"
+    contract = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
+    contract["runtime_profiles"]["rewritten"]["image"] = (
+        "confluentinc/cp-kafka-connect:7.9.6"
+    )
+    _write_yaml(contract_path, contract)
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="original runtime 审计元数据"):
+        _validate(attempt, project, baseline)
+
+
+@pytest.mark.parametrize(
+    "relative",
+    [
+        "demo-plugin/src/main/java/io/automq/unused",
+        "e2e-tests/src/test/java/demo/unused",
+    ],
+)
+def test_java_package_directory_must_have_file_descendant(
+    tmp_path: Path,
+    relative: str,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    (project / relative).mkdir(parents=True)
+
+    with pytest.raises(MagicContractError, match="不得没有任何文件后代"):
+        _validate(attempt, project, baseline)
+
+
+def test_empty_java_source_root_itself_is_allowed(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    (project / "distribution/src/test/java").mkdir(parents=True)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
 def test_java_source_indentation_must_not_use_tabs(tmp_path: Path) -> None:
     attempt, project, baseline = _fixture(tmp_path)
     source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
@@ -3050,12 +3582,105 @@ def test_production_java_source_must_not_have_commented_multiline_empty_package(
         _validate(attempt, project, baseline)
 
 
+def test_uncompiled_java_file_must_not_have_empty_package(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    example = project / "docs/EmptyPackage.java"
+    example.parent.mkdir()
+    example.write_text("package ;\nclass EmptyPackage {}\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="不得存在空 package"):
+        _validate(attempt, project, baseline)
+
+
+@pytest.mark.parametrize(
+    "declaration",
+    [
+        "@Deprecated package ;",
+        "\fpackage ;",
+        "\\u0070ackage ;",
+    ],
+    ids=["annotated", "form-feed", "unicode-escape"],
+)
+def test_empty_package_variants_are_rejected(
+    tmp_path: Path,
+    declaration: str,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    example = project / "docs/EmptyPackage.java"
+    example.parent.mkdir()
+    example.write_text(f"{declaration}\nclass EmptyPackage {{}}\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="不得存在空 package"):
+        _validate(attempt, project, baseline)
+
+
+def test_dollar_prefixed_package_identifier_is_not_a_package_declaration(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    example = project / "docs/DollarIdentifier.java"
+    example.parent.mkdir()
+    example.write_text("class Demo { int $package; }\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+@pytest.mark.parametrize("prefix", ["€", "£", "¥"])
+def test_currency_prefixed_package_identifier_is_not_a_package_declaration(
+    tmp_path: Path,
+    prefix: str,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    example = project / "docs/CurrencyIdentifier.java"
+    example.parent.mkdir()
+    example.write_text(
+        f"class Demo {{ int {prefix}package; }}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_ineligible_unicode_escape_does_not_end_java_comment(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    example = project / "docs/IneligibleEscape.java"
+    example.parent.mkdir()
+    example.write_text(
+        "// \\\\u000a package ;\nclass Demo {}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_unicode_escape_backslash_participates_in_escape_eligibility(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    example = project / "docs/TranslatedBackslash.java"
+    example.parent.mkdir()
+    example.write_text(
+        "/* \\u005c\\\\u002a/ package ; */\nclass Demo {}\n",
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="不得存在空 package"):
+        _validate(attempt, project, baseline)
+
+
 def test_custom_production_source_root_is_scanned(tmp_path: Path) -> None:
     attempt, project, baseline = _fixture(tmp_path)
     original_source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
     custom_source = project / "demo-plugin/test/io/automq/demo/Demo.java"
     custom_source.parent.mkdir(parents=True)
     original_source.rename(custom_source)
+    shutil.rmtree(project / "demo-plugin/src/main/java/io")
     legacy_source = project / "demo-plugin/test/io/confluent/demo/Legacy.java"
     legacy_source.parent.mkdir(parents=True)
     legacy_source.write_text(
@@ -3742,7 +4367,7 @@ def test_non_inherited_parent_build_helper_root_is_not_scanned(
     assert _validate(attempt, project, baseline).status == "SUCCEEDED"
 
 
-def test_inactive_profile_modules_and_build_helper_roots_are_not_scanned(
+def test_inactive_profile_source_roots_are_not_scanned(
     tmp_path: Path,
 ) -> None:
     attempt, project, baseline = _fixture(tmp_path)
@@ -3751,11 +4376,10 @@ def test_inactive_profile_modules_and_build_helper_roots_are_not_scanned(
         root_pom.read_text(encoding="utf-8").replace(
             "</project>",
             """
-  <profiles>
-    <profile>
-      <id>optional-sources</id>
-      <modules><module>hidden-optional</module></modules>
-      <build>
+      <profiles>
+        <profile>
+          <id>optional-sources</id>
+          <build>
         <sourceDirectory>optional-direct-src</sourceDirectory>
         <testSourceDirectory>optional-direct-tests</testSourceDirectory>
         <plugins>
@@ -3774,13 +4398,6 @@ def test_inactive_profile_modules_and_build_helper_roots_are_not_scanned(
   </profiles>
 </project>""",
         ),
-        encoding="utf-8",
-    )
-    hidden = project / "hidden-optional"
-    hidden.mkdir()
-    (hidden / "pom.xml").write_text(
-        "<project><artifactId>hidden-optional</artifactId>"
-        "<version>1.0.0</version></project>\n",
         encoding="utf-8",
     )
     optional_source = project / "optional-src/demo/Optional.java"
@@ -3831,6 +4448,7 @@ def test_source_module_may_use_custom_source_root(tmp_path: Path) -> None:
     )
     custom_source.parent.mkdir(parents=True)
     original_source.rename(custom_source)
+    shutil.rmtree(project / "private-tools/src/main/java/io")
     decompilation_path = attempt / "outputs/analysis/decompilation.yaml"
     decompilation = yaml.safe_load(decompilation_path.read_text(encoding="utf-8"))
     decompilation["classes"][1]["source_path"] = (

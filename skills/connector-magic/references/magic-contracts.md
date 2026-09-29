@@ -33,15 +33,18 @@
 ```
 
 原始 ZIP、原始 JAR、`.class`、Maven `target/` 和 distribution 二进制不得写入
-`outputs/` 或 `evidence/`。生成项目位于工作项的 `project/<normalized_name>/`；提交前同样
-不得保留 `.jar`、`.class`、`.zip` 或 `target/`。
+`outputs/` 或 `evidence/`。生成项目必须位于工作项规范的
+`project/<normalized_name>/`；`project/` 的唯一直接条目必须是该工程，不得保留其他 Maven
+工程、临时目录、日志、`.DS_Store` 或其他运行痕迹。提交前工程内同样不得保留 `.jar`、
+`.class`、`.zip` 或 `target/`。
 
 `task.yaml` 引用的 Evaluate 输入只需位于选定的成功 attempt 内；`component_inventory` 只需
 位于当前工作项的 Init attempts 内，且其 `archive_sha256` 与工作项源 ZIP 一致。契约不要求
 固定文件布局，也不逐项复核前置 `result.yaml` 中的输出 SHA-256。
 
-Magic 生成的 Java 源码在提交前必须完成一次保守的 OpenRewrite AST 格式归一化。归一化只处理
-可证明不改变行为的机械格式，不改变控制流、异常处理、表达式/API 语义或运行时资源。契约
+Magic 生成的 Java 源码在提交前必须完成一次保守的 OpenRewrite AST 源码归一化，包括移除
+未使用 import 和机械格式整理。归一化只处理可证明不改变行为的源码清理与格式，不改变控制流、
+异常处理、表达式/API 语义或运行时资源。契约
 不增加固定的归一化输出文件；工具版本、recipe、配置、命令和结果可通过现有 `evidence/`
 或 `build-summary.yaml` 的 evidence 引用记录。
 
@@ -153,15 +156,20 @@ root。每个 `plugin_owned` 或 `private_rewritten` 组件至少有一条 class
 
 ### Java 源码归一化
 
-各 Maven module 的生产 Java 源和测试 Java 源都应执行一次 OpenRewrite Java format recipe，
-至少使用 `org.openrewrite.java.format.AutoFormat`。只使用固定 OpenRewrite 版本自带的 Java
-format recipe；不得用同名自定义 declarative recipe 包装语义变更。核心格式要求为：
+各 Maven module 的生产 Java 源和测试 Java 源都必须执行一次 OpenRewrite 源码归一化，按顺序
+使用 `org.openrewrite.java.RemoveUnusedImports` 和
+`org.openrewrite.java.format.AutoFormat`。只使用固定 OpenRewrite 版本自带且契约允许的源码
+清理/Java format recipe；不得用同名自定义 declarative recipe 包装语义变更。核心要求为：
 
+- 不存在未使用 import；
 - Java 代码缩进使用四个空格，不使用制表符；
 - Java 行长度不超过 120 个字符；
-- `extends`、`implements` 在不超过 120 个字符时尽量保持同一行，超长时再换行；
+- 含 `extends`、`implements` 的完整类型声明合并后不超过 120 个字符时必须位于同一物理行，
+  只有合并后超过 120 字符时才允许换行；
 - 链式调用相对于起始表达式位置缩进；
-- 不存在空的 `package` 声明。
+- 不存在空的 `package` 声明；
+- `src/main/java` 和 `src/test/java` 下的每个 package 目录必须至少有一个文件后代，源根目录
+  本身可以为空。
 
 文本块内容及结束分隔符的前导空白可能参与字符串值计算，不属于代码缩进门禁；不得为了满足
 四空格规则而改变这些语义空白。文本块所在物理行仍受 120 字符上限约束。
@@ -230,7 +238,7 @@ styleConfigs:
 ```text
 mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork \
   -Drewrite.configLocation=rewrite.yml \
-  -Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat \
+  -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,org.openrewrite.java.format.AutoFormat \
   -Drewrite.activeStyles=io.automq.magic.MagicFormatting \
   -Drewrite.checkstyleDetectionEnabled=false \
   -Drewrite.failOnInvalidActiveRecipes=true \
@@ -260,9 +268,10 @@ OpenRewrite 变成生成工程的运行时依赖。该 YAML 只能包含 OpenRew
 同名 declarative recipe 包装语义变更。
 `ChopIfTooLong` 对单个 `extends` 类型、长字符串/注释、
 长标识符等不可安全拆分的源码单元不保证换行；不得为满足列宽而改变字面量或程序语义，应记录
-残余问题并返回非成功终态。它也可能保留原本已有的短 `extends`/`implements` 换行，因此
-“尽量同一行”是保守格式化偏好，不应为强制合并而引入自定义语义改写。成功记录至少应包含
-OpenRewrite 版本、仅格式化 recipe、style、命令、退出码、零解析失败和 evidence。
+残余问题并返回非成功终态。它也可能保留原本已有的短 `extends`/`implements` 换行；此时应
+在不改变 token 和语义的前提下合并这些换行，并通过提交脚本的最终源码门禁，不得通过自定义
+语义 recipe 绕过。成功记录至少应包含 OpenRewrite 版本、允许的源码归一化 recipe、style、
+命令、退出码、零解析失败和 evidence。
 
 ### `analysis/dependencies.yaml`
 
@@ -357,6 +366,8 @@ module 的 owner。module 目录、packaging、source root、profile、辅助 mo
 module 名作为 `artifactId`。根 POM version 必须与工作项及 manifest 的 Connector version 一致；
 子 module 的 POM `<version>` 可以保留各自真实版本。`source_jar` 和 distribution ZIP 名也保留
 真实版本，不属于 module 名称约束。根 POM 直接或经子 reactor 声明的 module 必须出现在 manifest。
+工程内的每个 `pom.xml` 必须是根 POM、manifest/reactor module POM 或这些 POM 的项目内父 POM；
+不得保留 examples、临时工程或其他未声明的 Maven 项目。
 
 ```yaml
 schema_version: 1
@@ -398,8 +409,14 @@ module 数量或直接依赖写法，也不禁止与这些原始 JAR 无关的 `
 `behavior-baseline.yaml` 完全一致；不得删除场景或把 `NOT_APPLICABLE`、`ORIGINAL_FAILED`
 场景伪装成基线。E2E 测试源码必须按迁移后的包名、Connector/Task 入口和必要的工程布局进行
 调整，不能原样使用已经引用旧包名的 Evaluate 测试代码；场景、测试夹具、输入、执行动作、
-规范化器和断言语义必须保持一致。`copied_paths` 记录基线材料迁入项目后的路径，不表示文件
-内容必须逐字复制。
+规范化器和断言语义必须保持一致。测试源码、fixture、依赖和辅助配置不得包含这些场景无关的
+逻辑或资源；迁移后的 E2E 工程不得在 Java、POM、fixture 或其他执行文件中再引用
+`cp-kafka-connect` 镜像，因为改写后测试固定使用 Apache Kafka Connect 3.9.1。
+`copied_paths` 记录基线材料迁入项目后的路径，不表示文件内容必须逐字复制。
+
+`test-contract.yaml` 中的 `original_test_command` 和 original runtime profile 用于追溯 Evaluate
+基线，可以记录原始 Confluent runtime 及其镜像；它们是契约元数据，不表示迁移后的 Java 测试、
+fixture、POM 或 rewritten runtime 仍可依赖或启动该镜像。
 
 ```yaml
 schema_version: 1
@@ -443,12 +460,14 @@ source_normalization:
   status: SUCCEEDED
   tool: openrewrite
   version: 6.46.1
-  recipes: [org.openrewrite.java.format.AutoFormat]
+  recipes:
+    - org.openrewrite.java.RemoveUnusedImports
+    - org.openrewrite.java.format.AutoFormat
   styles: [io.automq.magic.MagicFormatting]
   command: >-
     mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork
     -Drewrite.configLocation=rewrite.yml
-    -Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat
+    -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,org.openrewrite.java.format.AutoFormat
     -Drewrite.activeStyles=io.automq.magic.MagicFormatting
     -Drewrite.checkstyleDetectionEnabled=false
     -Drewrite.failOnInvalidActiveRecipes=true
@@ -466,9 +485,9 @@ evidence: [evidence/build/maven.log]
 ```
 
 Magic 和 `build-summary` 都为 `SUCCEEDED` 时，`source_normalization` 必须记录成功的
-OpenRewrite 格式化运行（允许的内置 Java format recipe、激活的 style、实际命令、退出码 0、
-解析失败数 0、实际 style YAML 和可定位日志 evidence）；命令中显式声明的 recipe/style 必须
-与记录一致。
+OpenRewrite 源码归一化运行（按顺序包含 `RemoveUnusedImports` 和 `AutoFormat`、激活的 style、
+实际命令、退出码 0、解析失败数 0、实际 style YAML 和可定位日志 evidence）；命令中显式
+声明的 recipe/style 必须与记录及顺序一致。
 OpenRewrite 的 Maven goal 可能只警告源码解析失败而仍返回 0，因此必须从完整日志确认
 `parse_failures: 0`；不能把未解析源码视为已归一化。
 Magic 为非成功终态时，该记录可以省略，或只保留失败状态及诊断 evidence。

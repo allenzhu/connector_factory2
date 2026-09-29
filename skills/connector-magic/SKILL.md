@@ -65,13 +65,16 @@ description: 从已成功评估的 Kafka Connect 插件恢复可读源码，解�
 - 生成的 Java 类注释只保留长期有用的语义或设计说明，不写反编译工具、源码恢复步骤、包迁移
   过程等执行信息；没有必要说明的内容时不写类注释。移除同包类型 import 和未使用 import。
 - 源码工程生成完成后，对各 Maven module 的生产 Java 源和测试 Java 源执行一次 OpenRewrite
-  Java format recipe，至少使用 `org.openrewrite.java.format.AutoFormat`。只使用固定工具版本
-  自带的 Java format recipe，不用同名自定义 recipe 包装其他变更。归一化只允许
-  处理空白、换行、缩进、括号、链式调用布局和其他可证明不改变行为的机械细节；不得使用
-  改变控制流、异常处理、表达式/API 语义或运行时资源的 recipe。核心结果是 Java 代码使用四个空格缩进、
-  单行不超过 120 个字符、`extends`/`implements` 在不超长时尽量同一行、链式调用相对起始
-  表达式缩进；其他多行 continuation 使用四空格缩进，不留下空的
-  `package` 声明。记录 OpenRewrite 工具版本、recipe、style、实际命令、解析失败数和格式检查
+  源码归一化；按顺序启用 `org.openrewrite.java.RemoveUnusedImports` 和
+  `org.openrewrite.java.format.AutoFormat`，先移除未使用 import，再做最终格式化。只使用固定
+  工具版本自带且契约允许的源码清理/format recipe，不用同名自定义 recipe 包装其他变更。
+  归一化只允许处理 import 清理、空白、换行、缩进、括号、链式调用布局和其他可证明不改变行为
+  的机械细节；不得使用改变控制流、异常处理、表达式/API 语义或运行时资源的 recipe。核心结果
+  是 Java 代码使用四个空格缩进、单行不超过 120 个字符；含 `extends`/`implements` 的类型声明
+  合并后不超过 120 字符时必须位于同一物理行，只有合并后超长才换行；链式调用相对起始表达式
+  缩进，其他多行 continuation 使用四空格缩进。Java 源码不得留下空的 `package` 声明；任何
+  `src/main/java` 或 `src/test/java` 源根下都不得保留没有文件后代的 package 目录，源根目录
+  本身可以为空。记录 OpenRewrite 工具版本、recipe、style、实际命令、解析失败数和格式检查
   结果；使用 `mvn` 或 Maven wrapper 直接执行单条固定版本、全限定的 OpenRewrite Maven
   `run`/`runNoFork` goal。命令显式传入实际 config、recipe、style，禁用 Checkstyle 自动探测，
   开启无效 recipe 失败并明确不跳过执行；不得夹带 shell 操作、其他 Maven goal 或限制 reactor
@@ -87,10 +90,18 @@ description: 从已成功评估的 Kafka Connect 插件恢复可读源码，解�
   的 distribution 构建以及可执行的 E2E 测试。具体 module 目录、profile、source root 和
   依赖声明方式由工程自行选择。以 Evaluate 已验证的基线为语义来源，按迁移后的包名、入口和
   工程布局调整测试源码，而不是原样复制；保持场景、测试夹具、输入、执行动作、规范化器和
-  断言语义一致，并迁移 `test-contract.yaml`，不得删除场景或弱化验证。
+  断言语义一致，并迁移 `test-contract.yaml`，不得删除场景或弱化验证。测试源码、fixture、
+  依赖和辅助配置只保留这些场景实际需要的内容；迁移后的 E2E 工程不得在 Java、POM、fixture
+  或其他执行文件中保留 `cp-kafka-connect` 等只服务于原包测试、改写后测试不再使用的镜像或
+  分支。
+  `test-contract.yaml` 的 original runtime profile 仍作为 Evaluate 基线的审计元数据保留，
+  但 Java 测试、fixture、POM 和 rewritten runtime 不得依赖或启动其中的原始镜像。
 - 完成源码归一化后生成 distribution ZIP 并执行干净构建。捕获归一化、Maven 日志和 ZIP 内容清单
   后删除
   `target/`；项目中不得保留未解释的 plugin JAR、class 或 ZIP。
+- 交付前检查工作项的 `project/`：它只能包含当前 `project/<normalized_name>/` Maven 工程。
+  清理 Magic 运行产生的其他工程、临时目录、日志和 `.DS_Store` 等残留；若无法确认额外内容的
+  归属，不要静默删除，返回非成功终态并说明需要人工处理。
 
 ## 输出与提交
 

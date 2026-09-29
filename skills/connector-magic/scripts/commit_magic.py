@@ -90,12 +90,25 @@ def build_result(core: HarnessCore, work_item_id: str, attempt_id: str) -> Resul
     project_relative = _input_string(task.inputs, "project_root")
     _ensure_safe_relative(project_relative, "project_root")
     project_root = work_item_dir / project_relative
+    project_dir = core.paths.project_dir(work_item_id)
+    canonical_project_root = core.paths.connector_project_dir(
+        work_item_id, work_item.connector.normalized_name
+    )
+    canonical_project_relative = canonical_project_root.relative_to(
+        work_item_dir
+    ).as_posix()
+    if project_relative != canonical_project_relative:
+        raise MagicContractError(
+            "task.yaml 的 project_root 必须是当前 Connector 的规范工程目录："
+            f"{canonical_project_relative}"
+        )
 
-    _ensure_under(work_item_dir / "project", project_root, "project_root")
+    _ensure_under(project_dir, project_root, "project_root")
     outcome = validate_magic_attempt(
         attempt_dir=attempt_dir,
         expected_sha256=expected_sha256,
         expected_project_version=expected_project_version,
+        project_dir=project_dir,
         project_root=project_root,
         expected_evaluate_attempt=evaluate_attempt,
         evaluate_baseline_path=baseline_path,

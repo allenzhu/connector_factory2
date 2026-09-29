@@ -258,6 +258,21 @@ def test_commit_magic_builds_and_registers_core_result(tmp_path: Path) -> None:
     assert result.status == ResultStatus.SUCCEEDED
     assert result.project_fingerprint
 
+    residue = core.paths.project_dir(item.work_item_id) / ".DS_Store"
+    residue.write_text("residue\n", encoding="utf-8")
+    with pytest.raises(MagicContractError, match="不得保留其他内容"):
+        build_result(core, item.work_item_id, magic_task.attempt_id)
+    residue.unlink()
+
+    magic_task_path = magic_dir / "task.yaml"
+    original_magic_task = magic_task_path.read_bytes()
+    magic_task_payload = yaml.safe_load(original_magic_task)
+    magic_task_payload["inputs"]["project_root"] = "project/other"
+    _write_yaml(magic_task_path, magic_task_payload)
+    with pytest.raises(MagicContractError, match="规范工程目录"):
+        build_result(core, item.work_item_id, magic_task.attempt_id)
+    magic_task_path.write_bytes(original_magic_task)
+
     dependencies_path = evaluate_dir / dependencies_relative
     other_evaluate_task = core.prepare_attempt(
         item.work_item_id,
@@ -271,8 +286,6 @@ def test_commit_magic_builds_and_registers_core_result(tmp_path: Path) -> None:
     other_dependencies.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(dependencies_path, other_dependencies)
 
-    magic_task_path = magic_dir / "task.yaml"
-    original_magic_task = magic_task_path.read_bytes()
     magic_task_payload = yaml.safe_load(original_magic_task)
     magic_task_payload["inputs"]["evaluate_outputs"]["analysis_dependencies"] = (
         f"stages/02-evaluate/attempts/{other_evaluate_task.attempt_id}/"
