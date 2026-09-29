@@ -1,0 +1,17 @@
+私有依赖公开解析核验（2026-09-28）
+
+请求方式：分别对 Maven Central 与 Confluent Public 的候选 POM 执行 curl --location；
+所有请求均稳定返回 404，不是超时、认证失败或临时仓库错误。
+
+坐标                                            Maven Central  Confluent Public
+io.confluent:connect-utils:0.6.6                 404            404
+io.confluent:common-utils:7.5.17-2               404            404
+io.confluent:connect-ak-non-public:0.24.0        404            404
+io.confluent:credential-providers:0.180.0        404            404
+io.confluent:provider-integration:0.194.0         404            404
+
+URL 模式：
+- https://repo1.maven.org/maven2/io/confluent/<artifact>/<version>/<artifact>-<version>.pom
+- https://packages.confluent.io/maven/io/confluent/<artifact>/<version>/<artifact>-<version>.pom
+
+以上五项都有保留代码或运行时引用，因此按 private_rewritten 处理，而非静默删除。

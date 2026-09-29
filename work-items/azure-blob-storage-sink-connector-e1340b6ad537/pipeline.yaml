@@ -1,12 +1,12 @@
 schema_version: 1
 work_item_id: azure-blob-storage-sink-connector-e1340b6ad537
-pipeline_version: 3
-updated_at: '2026-09-26T17:22:37.678217Z'
+pipeline_version: 4
+updated_at: '2026-09-29T06:56:42.448882Z'
 last_trigger:
   mode: manual
   requested_by: user
-  stage: evaluate
-  attempt_id: evaluate-0001
+  stage: magic
+  attempt_id: magic-0001
 stages:
   init:
     latest_attempt: init-0001
@@ -21,10 +21,11 @@ stages:
     - evaluate-0001
     status: SUCCEEDED
   magic:
-    latest_attempt: null
-    latest_successful_attempt: null
-    attempts: []
-    status: null
+    latest_attempt: magic-0001
+    latest_successful_attempt: magic-0001
+    attempts:
+    - magic-0001
+    status: SUCCEEDED
   optimize:
     latest_attempt: null
     latest_successful_attempt: null

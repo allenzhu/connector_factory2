@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+summary: Azure Blob Storage Sink Connector 的源码恢复、私有依赖改写、入口迁移、基线测试迁移与 Maven 构建均已完成。
+source_zip_sha256: e1340b6ad5375fa1eb8057b8feedfb9e2bc05892869f7b4d96fdf905bbe2c467
+evaluate_attempt: evaluate-0001
+project_root: project/azure-blob-storage-sink-connector
+project_fingerprint: 4562b095aaae9ffb139a47677ad69fc68c0492dbcfe1404b5a78b7a72fc64bd2
+key_findings:
+  - 两个插件自有 JAR 已分别恢复为 azure-storage-common 和 kafka-connect-azure-blob-storage 源码模块。
+  - 五个不可公开解析但仍被使用的私有依赖已按实际闭包源码化，最终 ZIP 不再携带原私有 JAR。
+  - Connector、Task、Format 与凭据提供器的私有实现已迁移到 io.automq，未保留旧入口兼容层。
+  - Evaluate 的 11 个 BASELINE_PASSED 场景已完整迁移；Magic 阶段未宣称 rewritten E2E 已通过。
+  - Netty、Bouncy Castle 与 Jackson 已收敛到原发行包验证版本，修复了最终 ZIP 中可复现的 Netty 类链接错误。
+  - 干净 Maven 构建及两个凭据离线单元测试均通过，构建产物清单已在清理前留证。
+issues: []

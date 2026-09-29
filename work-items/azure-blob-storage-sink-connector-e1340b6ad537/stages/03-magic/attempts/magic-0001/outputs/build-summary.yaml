@@ -1,0 +1,36 @@
+schema_version: 1
+status: SUCCEEDED
+command: mvn -B clean package -DskipTests
+exit_code: 0
+cleaned: true
+source_normalization:
+  status: SUCCEEDED
+  tool: openrewrite
+  version: 6.46.1
+  recipes:
+    - org.openrewrite.java.RemoveUnusedImports
+    - org.openrewrite.java.format.AutoFormat
+  styles: [io.automq.magic.MagicFormatting]
+  command: >-
+    mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork
+    -Drewrite.configLocation=rewrite.yml
+    -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,org.openrewrite.java.format.AutoFormat
+    -Drewrite.activeStyles=io.automq.magic.MagicFormatting
+    -Drewrite.checkstyleDetectionEnabled=false
+    -Drewrite.failOnInvalidActiveRecipes=true
+    -Drewrite.skip=false
+  exit_code: 0
+  parse_failures: 0
+  configuration_evidence: evidence/build/rewrite.yml
+  evidence: [evidence/build/openrewrite.log]
+distribution_zip:
+  path: distribution/target/azure-blob-storage-sink-connector-2.2.10.zip
+  retained: false
+  included_source_modules:
+    - azure-storage-common
+    - kafka-connect-azure-blob-storage
+  contents_evidence: [evidence/build/distribution-contents.txt]
+evidence:
+  - evidence/build/maven.log
+  - evidence/build/unit-tests.log
+  - evidence/dependencies/runtime-convergence.txt
