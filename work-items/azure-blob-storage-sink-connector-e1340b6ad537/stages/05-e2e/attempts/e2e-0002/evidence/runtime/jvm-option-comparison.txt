@@ -1,0 +1,37 @@
+[original Evaluate fixture JVM options]
+          .withEnv("CONNECT_KEY_CONVERTER", "org.apache.kafka.connect.converters.ByteArrayConverter")
+          .withEnv("CONNECT_VALUE_CONVERTER", "org.apache.kafka.connect.converters.ByteArrayConverter")
+          .withEnv("CONNECT_PLUGIN_PATH", "/usr/share/java,/usr/share/confluent-hub-components,/opt/connectors")
+          .withEnv(
+              "KAFKA_OPTS",
+              "--add-opens=java.base/java.util=ALL-UNNAMED "
+                  + "--add-opens=java.base/java.lang=ALL-UNNAMED")
+          .withCommand(
+              "/bin/bash",
+
+[rewritten fixture Connect command]
+        return new GenericContainer<>(DockerImageName.parse("apache/kafka:3.9.1"))
+                                                                                  .withNetwork(network)
+                                                                                  .withNetworkAliases("connect")
+                                                                                  .withExposedPorts(8083)
+                                                                                  .withCopyFileToContainer(
+                                                                                      MountableFile.forHostPath(pluginRoot),
+                                                                                      "/opt/connectors/azure-blob")
+                                                                                  .withCopyToContainer(
+                                                                                      Transferable.of(workerProperties.getBytes(UTF_8),
+                                                                                          0644),
+                                                                                      "/opt/evaluate/connect-distributed.properties")
+                                                                                  .withCommand(
+                                                                                      "/bin/bash",
+                                                                                      "-c",
+                                                                                      "/opt/kafka/bin/connect-distributed.sh"
+                                                                                          + " /opt/evaluate/connect-distributed.properties")
+                                                                                  .withLogConsumer(this::appendConnectLog)
+                                                                                  .withStartupAttempts(1)
+                                                                                  .waitingFor(
+                                                                                      Wait.forHttp("/connector-plugins")
+                                                                                          .forStatusCode(200)
+                                                                                          .withStartupTimeout(Duration.ofMinutes(8)));
+    }
+
+    private Map<String, String> connectorConfig(String topic, int flushSize) {
