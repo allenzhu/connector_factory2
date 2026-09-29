@@ -1,0 +1,24 @@
+schema_version: 1
+project_root: project/azure-blob-storage-sink-connector
+connector_name: azure-blob-storage-sink-connector
+version: 2.2.10
+modules:
+  - name: azure-storage-common
+    path: azure-storage-common
+    kind: source
+    source_jar: lib/azure-storage-common-2.2.10.jar
+  - name: kafka-connect-azure-blob-storage
+    path: kafka-connect-azure-blob-storage
+    kind: source
+    source_jar: lib/kafka-connect-azure-blob-storage-2.2.10.jar
+  - name: distribution
+    path: distribution
+    kind: distribution
+  - name: e2e-tests
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: azure-blob-storage-sink-connector-2.2.10.zip
+e2e_tests:
+  path: e2e-tests

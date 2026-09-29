@@ -1,0 +1,25 @@
+源码恢复记录（2026-09-28）
+
+主工具：Vineflower 1.12.0
+主命令模式：java -jar vineflower-1.12.0.jar --outputdir <temporary-dir> <jar>
+补偿工具：CFR 0.152；仅对 ByteArray/Json provider 做交叉核对，未用于替代主恢复结果。
+补偿命令模式：java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+中间文件位置：Magic runtime 临时目录；未复制到工作项。
+
+恢复范围：
+- azure-storage-common-2.2.10.jar：恢复插件自有 Java 类型；原 JAR 内嵌的
+  4 个 storage-format 接口与公开 12.0.14 构件字节一致，因此不重复恢复。
+- kafka-connect-azure-blob-storage-2.2.10.jar：恢复插件自有 Java 类型，
+  包括 Connector、Task、配置、Format 适配器及 Blob Storage 实现。
+- connect-utils-0.6.6.jar：按实际调用闭包恢复 10 个顶层 Java 类型。
+- common-utils-7.5.17-2.jar：按实际调用闭包恢复 Time、SystemTime。
+- connect-ak-non-public-0.24.0.jar：未恢复；配置逻辑已改用 JDK String.join，静态、动态和资源扫描均无剩余引用，按 removed_unused 处置。
+- credential-providers-0.180.0.jar：恢复 AzureICredentialsTokenProvider。
+- provider-integration-0.194.0.jar：恢复 Azure 凭据交换所需 13 个顶层 Java 类型。
+
+最终工程共有 54 个生产 Java 源文件：azure-storage-common 32 个，
+kafka-connect-azure-blob-storage 22 个；另有 3 个测试 Java 源文件。所有插件自有及私有
+保留的插件自有及私有 io.confluent 实现均按原后缀迁移到 io.automq；公开依赖继续使用其真实包名。
+
+源码整理：已去除反编译执行注释、同包 import 和未使用 import；异常日志保留 Throwable。
+源码、资源与最终模块 JAR 均未发现旧私有实现 FQCN。构建和运行所需范围无未恢复 class。

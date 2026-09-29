@@ -1,0 +1,27 @@
+私有依赖使用闭包核验（2026-09-28）
+
+connect-utils-0.6.6.jar
+- Connector、配置及公共配置源码继续使用 Version、Strings、ImmutableMap、Recommenders、
+  Validators 与 ConfigValidation；实际闭包恢复到 azure-storage-common。
+
+common-utils-7.5.17-2.jar
+- AzureStorageSinkTask、TopicPartitionWriter 与 AzureBlobStorageSinkTask 继续使用 Time/
+  SystemTime；两个类型恢复到 azure-storage-common。
+
+connect-ak-non-public-0.24.0.jar（removed_unused）
+- AzureStorageSinkConnectorConfig 的 ParquetCodecRecommender 已改用 JDK String.join 处理允许的
+  codec 值错误信息。生产源码、资源、反射/Class.forName、ServiceLoader 和最终 ZIP 扫描均无
+  connect-ak-non-public 或 io.confluent.connect.ak.util.Utils 的剩余引用，因此不恢复该类。
+
+credential-providers-0.180.0.jar
+- credentials.provider.class 通过 Class.forName、公共无参构造、Kafka Configurable 和
+  Azure ICredentials 契约动态加载。AzureICredentialsTokenProvider 已恢复到主模块，
+  quickstart 使用新 FQCN，离线反射契约单测通过。
+
+provider-integration-0.194.0.jar
+- AzureICredentialsTokenProvider 直接使用 AzureCredentialsProvider 及配置/异常闭包；
+  运行路径包含 Kubernetes TokenRequest 和 Azure token exchange。所需 13 个顶层类型已
+  恢复到主模块，注入客户端的离线 configure 单测通过。
+
+最终 distribution 不含上述四个 private_rewritten 原始私有 JAR 或一个 removed_unused JAR；
+迁移后的类型编译进入两个源码模块 JAR。

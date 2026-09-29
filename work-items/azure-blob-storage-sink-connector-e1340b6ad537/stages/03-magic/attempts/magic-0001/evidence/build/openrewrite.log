@@ -1,0 +1,144 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent                           [pom]
+[INFO] azure-storage-common                                               [jar]
+[INFO] kafka-connect-azure-blob-storage                                   [jar]
+[INFO] azure-blob-storage-sink-connector                                  [pom]
+[INFO] azure-blob-storage-sink-e2e                                        [jar]
+[INFO] 
+[INFO] --< io.automq.connect.azure:azure-blob-storage-sink-connector-parent >--
+[INFO] Building azure-blob-storage-sink-connector-parent 2.2.10           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ azure-blob-storage-sink-connector-parent ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.azure:azure-blob-storage-sink-connector-parent:2.2.10
+[INFO] 
+[INFO] ------------< io.automq.connect.azure:azure-storage-common >------------
+[INFO] Building azure-storage-common 2.2.10                               [2/5]
+[INFO]   from azure-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ azure-storage-common ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.azure:azure-storage-common:2.2.10
+[INFO] 
+[INFO] ------< io.automq.connect.azure:kafka-connect-azure-blob-storage >------
+[INFO] Building kafka-connect-azure-blob-storage 2.2.10                   [3/5]
+[INFO]   from kafka-connect-azure-blob-storage/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-azure-blob-storage ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.azure:kafka-connect-azure-blob-storage:2.2.10
+[INFO] 
+[INFO] -----< io.automq.connect.azure:azure-blob-storage-sink-connector >------
+[INFO] Building azure-blob-storage-sink-connector 2.2.10                  [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ azure-blob-storage-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.azure:azure-blob-storage-sink-connector:2.2.10
+[INFO] 
+[INFO] --------< io.automq.connect.azure:azure-blob-storage-sink-e2e >---------
+[INFO] Building azure-blob-storage-sink-e2e 2.2.10                        [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ azure-blob-storage-sink-e2e ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [azure-blob-storage-sink-connector-parent] Resolving Poms...
+[INFO] Project [azure-blob-storage-sink-connector-parent] Parsing source files
+[INFO] Project [azure-storage-common] Parsing source files
+[INFO] Project [kafka-connect-azure-blob-storage] Parsing source files
+[INFO] Project [azure-blob-storage-sink-connector] Parsing source files
+[INFO] Project [azure-blob-storage-sink-e2e] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorageOutputStream.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/TopicPartitionWriter.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorageSinkConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorage.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/CompressionType.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/bytearray/AzureByteArrayConverter.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/bytearray/ByteArrayRecordWriterProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/json/JsonRecordWriterProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/parquet/ParquetRecordWriterProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorageSinkTask.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/azure/storage/validation/Validations.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/utils/collect/ImmutableMap.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/utils/Strings.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/utils/recommenders/Recommenders.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/utils/validators/all/NoOpValidationCheck.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/utils/validators/Validators.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/java/io/automq/connect/utils/Version.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/credentialproviders/azure/AzureICredentialsTokenProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/azure/AzureTokenClient.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/azure/AzureCredentialsProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/azure/AzureCredentialsProviderConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/CredentialProviderConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/util/StringUtils.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/util/ProviderValidationUtils.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/util/RetryUtils.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/client/KubernetesTokenClient.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/storage/BlobStorageOutputStream.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/storage/AzureBlobStorage.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/AzureBlobStorageSinkConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/AzureBlobStorageSinkTask.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/format/bytearray/ByteArrayFormat.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/format/json/JsonFormat.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/format/avro/AvroFormat.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/test/java/io/automq/provider/integration/azure/AzureCredentialsProviderTest.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 2h 55m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for azure-blob-storage-sink-connector-parent 2.2.10:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent ........... SUCCESS [  0.409 s]
+[INFO] azure-storage-common ............................... SUCCESS [  0.460 s]
+[INFO] kafka-connect-azure-blob-storage ................... SUCCESS [  0.155 s]
+[INFO] azure-blob-storage-sink-connector .................. SUCCESS [  0.031 s]
+[INFO] azure-blob-storage-sink-e2e ........................ SUCCESS [ 15.039 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.216 s
+[INFO] Finished at: 2026-09-29T14:38:19+08:00
+[INFO] ------------------------------------------------------------------------

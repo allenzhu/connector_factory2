@@ -1,0 +1,21 @@
+公开依赖解析核验（2026-09-28）
+
+请求方式：curl --location 获取候选 POM 的 HTTP 状态；200 为可解析，404 为仓库明确不存在。
+
+io.confluent:kafka-connect-storage-core:12.0.14
+- Maven Central: https://repo1.maven.org/maven2/io/confluent/kafka-connect-storage-core/12.0.14/kafka-connect-storage-core-12.0.14.pom -> 404
+- Confluent Public: https://packages.confluent.io/maven/io/confluent/kafka-connect-storage-core/12.0.14/kafka-connect-storage-core-12.0.14.pom -> 200
+
+io.confluent:kafka-connect-storage-common:12.0.14
+- Maven Central: https://repo1.maven.org/maven2/io/confluent/kafka-connect-storage-common/12.0.14/kafka-connect-storage-common-12.0.14.pom -> 404
+- Confluent Public: https://packages.confluent.io/maven/io/confluent/kafka-connect-storage-common/12.0.14/kafka-connect-storage-common-12.0.14.pom -> 200
+
+io.confluent:kafka-connect-storage-format:12.0.14
+- Maven Central: https://repo1.maven.org/maven2/io/confluent/kafka-connect-storage-format/12.0.14/kafka-connect-storage-format-12.0.14.pom -> 404
+- Confluent Public: https://packages.confluent.io/maven/io/confluent/kafka-connect-storage-format/12.0.14/kafka-connect-storage-format-12.0.14.pom -> 200
+
+io.confluent:kafka-connect-storage-partitioner:12.0.14
+- Maven Central: https://repo1.maven.org/maven2/io/confluent/kafka-connect-storage-partitioner/12.0.14/kafka-connect-storage-partitioner-12.0.14.pom -> 404
+- Confluent Public: https://packages.confluent.io/maven/io/confluent/kafka-connect-storage-partitioner/12.0.14/kafka-connect-storage-partitioner-12.0.14.pom -> 200
+
+四项均由 Confluent Public 稳定返回 200，不以超时、认证错误或临时故障作为解析结论。

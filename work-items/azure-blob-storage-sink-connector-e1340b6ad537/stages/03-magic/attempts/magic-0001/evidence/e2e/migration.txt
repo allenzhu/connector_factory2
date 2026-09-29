@@ -1,0 +1,24 @@
+Azure Blob Storage Sink E2E migration evidence
+================================================
+
+Evaluate attempt: evaluate-0001
+Source ZIP SHA-256: e1340b6ad5375fa1eb8057b8feedfb9e2bc05892869f7b4d96fdf905bbe2c467
+
+Source test:
+  stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+
+Migrated test:
+  project/azure-blob-storage-sink-connector/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+
+Migrated contract:
+  project/azure-blob-storage-sink-connector/e2e-tests/test-contract.yaml
+
+Verified migration changes:
+- The original connector entrypoint remains available only to the original runtime profile.
+- The rewritten runtime profile selects io.automq.connect.azure.blob.AzureBlobStorageSinkConnector.
+- Azure JSON and ByteArray format class names are selected by runtime profile, preserving the original class names for the baseline and using io.automq names for the rewritten distribution.
+- The rewritten connector configuration no longer supplies confluent.license, confluent.topic.bootstrap.servers, or confluent.topic.replication.factor.
+- The original profile remains Confluent Kafka Connect 7.9.6; the rewritten profile uses Apache Kafka Connect 3.9.1.
+- All 11 BASELINE_PASSED scenarios remain present with their original fixtures, operations, normalization behavior, and assertions.
+
+This evidence records migration and traceability only. Magic does not claim that the rewritten E2E suite has executed successfully.
