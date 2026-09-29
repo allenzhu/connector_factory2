@@ -14,7 +14,7 @@ public final class Version {
     private static final String PATH = "version.properties";
     private static final String UNKNOWN_VERSION = "unknown";
     private static final ConcurrentMap<Class<?>, String> versionsByClass =
-            new ConcurrentHashMap<>();
+        new ConcurrentHashMap<>();
 
     private Version() {
     }
@@ -33,10 +33,10 @@ public final class Version {
             try (InputStream stream = type.getResourceAsStream(PATH)) {
                 if (stream == null) {
                     log.warn(
-                            "Version resource was not found for class={}, resource={}/{}",
-                            type.getName(),
-                            packagePath(type),
-                            PATH);
+                        "Version resource was not found for class={}, resource={}/{}",
+                        type.getName(),
+                        packagePath(type),
+                        PATH);
                     return UNKNOWN_VERSION;
                 }
                 Properties properties = new Properties();
@@ -45,11 +45,11 @@ public final class Version {
             }
         } catch (Exception e) {
             log.warn(
-                    "Failed to read connector version for class={}, resource={}/{}",
-                    type.getName(),
-                    packagePath(type),
-                    PATH,
-                    e);
+                "Failed to read connector version for class={}, resource={}/{}",
+                type.getName(),
+                packagePath(type),
+                PATH,
+                e);
             return UNKNOWN_VERSION;
         }
     }

@@ -20,19 +20,19 @@ public class AzureByteArrayConverter implements Converter, Versioned {
     public byte[] fromConnectData(String topic, Schema schema, Object value) {
         if (schema != null && schema.type() != Schema.Type.BYTES) {
             throw new DataException(
-                    "Invalid schema type for ByteArrayConverter: " + schema.type().toString());
+                "Invalid schema type for ByteArrayConverter: " + schema.type().toString());
         }
         if (value != null && !(value instanceof byte[])) {
             throw new DataException(
-                    "ByteArrayConverter is not compatible with objects of type "
-                            + value.getClass());
+                "ByteArrayConverter is not compatible with objects of type "
+                    + value.getClass());
         }
         return (byte[]) value;
     }
 
     public SchemaAndValue toConnectData(String topic, byte[] value) {
         throw new UnsupportedOperationException(
-                "AzureStorageSinkConnector ByteArrayFormat should be use as sink only");
+            "AzureStorageSinkConnector ByteArrayFormat should be use as sink only");
     }
 
     public String version() {
@@ -42,8 +42,8 @@ public class AzureByteArrayConverter implements Converter, Versioned {
     private static String loadKafkaVersion() {
         Properties props = new Properties();
         try (InputStream in =
-                AzureByteArrayConverter.class.getResourceAsStream(
-                        "/kafka/kafka-version.properties");) {
+            AzureByteArrayConverter.class.getResourceAsStream(
+                "/kafka/kafka-version.properties");) {
             if (in != null) {
                 props.load(in);
             }

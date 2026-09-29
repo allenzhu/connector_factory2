@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 class AzureICredentialsTokenProviderTest {
     private static final String PROVIDER_CLASS_NAME =
-            "io.automq.credentialproviders.azure.AzureICredentialsTokenProvider";
+        "io.automq.credentialproviders.azure.AzureICredentialsTokenProvider";
 
     @Test
     void loadsPublicNoArgProviderWithRequiredContracts() throws Exception {

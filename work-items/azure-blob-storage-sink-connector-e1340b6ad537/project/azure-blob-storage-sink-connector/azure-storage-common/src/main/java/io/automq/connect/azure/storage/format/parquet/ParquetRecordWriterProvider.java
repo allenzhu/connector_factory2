@@ -25,10 +25,12 @@ public class ParquetRecordWriterProvider implements RecordWriterProvider<AzureSt
     private static final Logger log = LoggerFactory.getLogger(ParquetRecordWriterProvider.class);
     private static final String EXTENSION = ".parquet";
     private static final int PAGE_SIZE = 65536;
-    private final AzureStorage storage;
+    private final AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage;
     private final AvroData avroData;
 
-    ParquetRecordWriterProvider(AzureStorage storage, AvroData avroData) {
+    ParquetRecordWriterProvider(
+        AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage,
+        AvroData avroData) {
         this.storage = storage;
         this.avroData = avroData;
     }
@@ -36,14 +38,14 @@ public class ParquetRecordWriterProvider implements RecordWriterProvider<AzureSt
     @Override
     public String getExtension() {
         return ((AzureStorageSinkConnectorConfig) this.storage.conf())
-                .parquetCompressionCodecName()
-                .getExtension()
-                + EXTENSION;
+                                                                      .parquetCompressionCodecName()
+                                                                      .getExtension()
+            + EXTENSION;
     }
 
     @Override
     public RecordWriter getRecordWriter(
-            AzureStorageSinkConnectorConfig conf, final String filename) {
+        AzureStorageSinkConnectorConfig conf, final String filename) {
         return new RecordWriter() {
             org.apache.kafka.connect.data.Schema schema;
             ParquetWriter<GenericRecord> writer;
@@ -54,57 +56,43 @@ public class ParquetRecordWriterProvider implements RecordWriterProvider<AzureSt
                 if (this.schema == null) {
                     this.schema = record.valueSchema();
                     try {
-                        log.debug("Opening record writer for: {}", (Object) filename);
+                        log.debug("Opening record writer for: {}", filename);
                         Schema avroSchema =
-                                ParquetRecordWriterProvider.this.avroData.fromConnectSchema(
-                                        this.schema);
+                            ParquetRecordWriterProvider.this.avroData.fromConnectSchema(
+                                this.schema);
                         this.azureParquetOutputFile =
-                                new AzureParquetOutputFile(
-                                        ParquetRecordWriterProvider.this.storage, filename);
+                            new AzureParquetOutputFile(
+                                ParquetRecordWriterProvider.this.storage, filename);
                         this.writer =
-                                ((AvroParquetWriter.Builder)
-                                        ((AvroParquetWriter.Builder)
-                                                ((AvroParquetWriter.Builder)
-                                                        ((AvroParquetWriter
-                                                                .Builder)
-                                                                AvroParquetWriter
-                                                                        .builder(
-                                                                                this
-                                                                                        .azureParquetOutputFile)
-                                                                        .withSchema(
-                                                                                avroSchema)
-                                                                        .withWriteMode(
-                                                                                ParquetFileWriter
-                                                                                        .Mode
-                                                                                        .OVERWRITE))
-                                                                .withDictionaryEncoding(
-                                                                        true))
-                                                        .withCompressionCodec(
-                                                                ((AzureStorageSinkConnectorConfig)
-                                                                        ParquetRecordWriterProvider
-                                                                                .this
-                                                                                .storage
-                                                                                .conf())
-                                                                        .parquetCompressionCodecName()))
-                                                .withPageSize(65536))
-                                        .build();
+                            AvroParquetWriter.<GenericRecord>builder(
+                                this.azureParquetOutputFile)
+                                             .withSchema(avroSchema)
+                                             .withWriteMode(ParquetFileWriter.Mode.OVERWRITE)
+                                             .withDictionaryEncoding(true)
+                                             .withCompressionCodec(
+                                                 ParquetRecordWriterProvider.this
+                                                     .storage
+                                                             .conf()
+                                                             .parquetCompressionCodecName())
+                                             .withPageSize(PAGE_SIZE)
+                                             .build();
                     } catch (IOException e) {
-                        throw new ConnectException((Throwable) e);
+                        throw new ConnectException(e);
                     }
                 }
                 log.trace(
-                        "Writing record from topic:{}; partition:{}; offset: {} to {}",
-                        record.topic(),
-                        record.kafkaPartition(),
-                        record.kafkaOffset(),
-                        filename);
+                    "Writing record from topic:{}; partition:{}; offset: {} to {}",
+                    record.topic(),
+                    record.kafkaPartition(),
+                    record.kafkaOffset(),
+                    filename);
                 Object value =
-                        ParquetRecordWriterProvider.this.avroData.fromConnectData(
-                                this.schema, record.value());
+                    ParquetRecordWriterProvider.this.avroData.fromConnectData(
+                        this.schema, record.value());
                 try {
                     this.writer.write((GenericRecord) value);
                 } catch (IOException e) {
-                    throw new ConnectException((Throwable) e);
+                    throw new ConnectException(e);
                 }
             }
 
@@ -115,7 +103,7 @@ public class ParquetRecordWriterProvider implements RecordWriterProvider<AzureSt
                         this.writer.close();
                     }
                 } catch (IOException e) {
-                    throw new ConnectException((Throwable) e);
+                    throw new ConnectException(e);
                 }
             }
 
@@ -127,7 +115,7 @@ public class ParquetRecordWriterProvider implements RecordWriterProvider<AzureSt
                         this.writer.close();
                     }
                 } catch (IOException e) {
-                    throw new ConnectException((Throwable) e);
+                    throw new ConnectException(e);
                 }
             }
         };
@@ -135,11 +123,13 @@ public class ParquetRecordWriterProvider implements RecordWriterProvider<AzureSt
 
     private static class AzureParquetOutputFile implements OutputFile {
         private static final int DEFAULT_BLOCK_SIZE = 0;
-        private final AzureStorage storage;
+        private final AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage;
         private final String filename;
         private AzureStorageOutputStream out;
 
-        AzureParquetOutputFile(AzureStorage storage, String filename) {
+        AzureParquetOutputFile(
+            AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage,
+            String filename) {
             this.storage = storage;
             this.filename = filename;
         }

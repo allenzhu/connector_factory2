@@ -10,7 +10,7 @@ public class BlobStorageParquetOutputStream extends BlobStorageOutputStream {
     private volatile boolean commit = false;
 
     public BlobStorageParquetOutputStream(
-            String key, AzureBlobStorageSinkConnectorConfig conf, ContainerURL container) {
+        String key, AzureBlobStorageSinkConnectorConfig conf, ContainerURL container) {
         super(key, conf, container);
     }
 

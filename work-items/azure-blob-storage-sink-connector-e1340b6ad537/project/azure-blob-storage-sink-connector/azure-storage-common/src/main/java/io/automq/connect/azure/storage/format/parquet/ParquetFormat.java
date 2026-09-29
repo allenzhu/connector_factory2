@@ -9,13 +9,13 @@ import io.confluent.connect.storage.format.RecordWriterProvider;
 import io.confluent.connect.storage.format.SchemaFileReader;
 
 public class ParquetFormat implements Format<AzureStorageSinkConnectorConfig, String> {
-    private final AzureStorage storage;
+    private final AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage;
     private final AvroData avroData;
 
-    public ParquetFormat(AzureStorage storage) {
+    public ParquetFormat(AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage) {
         this.storage = storage;
         this.avroData =
-                new AvroData(((StorageSinkConnectorConfig) storage.conf()).avroDataConfig());
+            new AvroData(((StorageSinkConnectorConfig) storage.conf()).avroDataConfig());
     }
 
     @Override
@@ -26,14 +26,14 @@ public class ParquetFormat implements Format<AzureStorageSinkConnectorConfig, St
     @Override
     public SchemaFileReader<AzureStorageSinkConnectorConfig, String> getSchemaFileReader() {
         throw new UnsupportedOperationException(
-                "Reading schemas from GCS is not currently supported");
+            "Reading schemas from GCS is not currently supported");
     }
 
     @Override
     @Deprecated
     public Object getHiveFactory() {
         throw new UnsupportedOperationException(
-                "Hive integration is not currently supported in GCS Connector");
+            "Hive integration is not currently supported in GCS Connector");
     }
 
     public AvroData getAvroData() {

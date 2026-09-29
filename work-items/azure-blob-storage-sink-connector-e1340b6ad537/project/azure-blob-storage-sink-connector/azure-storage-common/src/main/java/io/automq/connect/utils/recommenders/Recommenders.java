@@ -25,7 +25,7 @@ public final class Recommenders {
     }
 
     public static <T, V> ConfigDef.Recommender anyOf(
-            Iterable<T> allowedValues, Function<T, V> mapping) {
+        Iterable<T> allowedValues, Function<T, V> mapping) {
         List<Object> mapped = new ArrayList<>();
         for (T value : allowedValues) {
             mapped.add(mapping.apply(value));
@@ -35,17 +35,17 @@ public final class Recommenders {
 
     @SafeVarargs
     public static <T extends Enum<T>> ConfigDef.Recommender enumValues(
-            Class<T> enumClass, T... excludedValues) {
+        Class<T> enumClass, T... excludedValues) {
         return enumValues(
-                enumClass, VisibleCallback.ALWAYS_VISIBLE, Strings::toLowerCase, excludedValues);
+            enumClass, VisibleCallback.ALWAYS_VISIBLE, Strings::toLowerCase, excludedValues);
     }
 
     @SafeVarargs
     public static <T extends Enum<T>> ConfigDef.Recommender enumValues(
-            Class<T> enumClass,
-            VisibleCallback visible,
-            Function<String, String> conversion,
-            T... excludedValues) {
+        Class<T> enumClass,
+        VisibleCallback visible,
+        Function<String, String> conversion,
+        T... excludedValues) {
         Set<T> excluded = new LinkedHashSet<>(Arrays.asList(excludedValues));
         List<Object> values = new ArrayList<>();
         for (T value : enumClass.getEnumConstants()) {

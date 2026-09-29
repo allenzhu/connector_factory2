@@ -17,7 +17,7 @@ public class Utils {
     }
 
     public static <T> String mkString(
-            Stream<T> values, String begin, String end, String separator) {
+        Stream<T> values, String begin, String end, String separator) {
         Objects.requireNonNull(values);
         StringBuilder result = new StringBuilder(begin);
         Iterator<T> iterator = values.iterator();

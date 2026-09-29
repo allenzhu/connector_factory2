@@ -14,41 +14,41 @@ public class Validations {
     private static final Logger log = LoggerFactory.getLogger(Validations.class);
 
     public static void validateAll(
-            Map<String, Object> parsedConfigs, ConfigValidationResult result) {
+        Map<String, Object> parsedConfigs, ConfigValidationResult result) {
         Validations.validateGzipFormatCompatibility(parsedConfigs, result);
     }
 
     private static void validateGzipFormatCompatibility(
-            Map<String, Object> parsedConfigs, ConfigValidationResult result) {
+        Map<String, Object> parsedConfigs, ConfigValidationResult result) {
         String compression = (String) parsedConfigs.get("az.compression.type");
         Object formatClassObj = parsedConfigs.get("format.class");
         String formatClassName = null;
-        if (formatClassObj instanceof Class) {
-            formatClassName = ((Class) formatClassObj).getName();
+        if (formatClassObj instanceof Class<?>) {
+            formatClassName = ((Class<?>) formatClassObj).getName();
         }
         if (compression != null
-                && formatClassName != null
-                && CompressionType.GZIP.name.equalsIgnoreCase(compression)
-                && !Validations.isSupportedFormatForGzip(formatClassName)) {
+            && formatClassName != null
+            && CompressionType.GZIP.name.equalsIgnoreCase(compression)
+            && !Validations.isSupportedFormatForGzip(formatClassName)) {
             log.debug(
-                    "Validation failed: GZIP compression with unsupported format: {}",
-                    (Object) formatClassName);
+                "Validation failed: GZIP compression with unsupported format: {}",
+                formatClassName);
             result.recordErrors(
-                    "GZIP compression is only supported with JSON and ByteArray formats. Please set"
-                            + " az.compression.type to 'none' or use a supported format.",
-                    "az.compression.type");
+                "GZIP compression is only supported with JSON and ByteArray formats. Please set"
+                    + " az.compression.type to 'none' or use a supported format.",
+                "az.compression.type");
         }
     }
 
     private static boolean isSupportedFormatForGzip(String formatClassName) {
         boolean isJsonFormat =
-                formatClassName.equals(JsonFormat.class.getName())
-                        || formatClassName.equals(
-                        "io.automq.connect.azure.blob.format.json.JsonFormat");
+            formatClassName.equals(JsonFormat.class.getName())
+                || formatClassName.equals(
+                "io.automq.connect.azure.blob.format.json.JsonFormat");
         boolean isByteArrayFormat =
-                formatClassName.equals(ByteArrayFormat.class.getName())
-                        || formatClassName.equals(
-                        "io.automq.connect.azure.blob.format.bytearray.ByteArrayFormat");
+            formatClassName.equals(ByteArrayFormat.class.getName())
+                || formatClassName.equals(
+                "io.automq.connect.azure.blob.format.bytearray.ByteArrayFormat");
         return isJsonFormat || isByteArrayFormat;
     }
 }

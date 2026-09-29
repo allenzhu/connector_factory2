@@ -30,32 +30,32 @@ public class BlobStorageProxy {
                 Integer port = proxyUri.getPort() != -1 ? proxyUri.getPort() : 8080;
                 proxy = new Proxy(Proxy.Type.HTTP, new InetSocketAddress(host, (int) port));
                 log.debug(
-                        "Proxy configured with host {} and port {}", (Object) host, (Object) port);
+                    "Proxy configured with host {} and port {}", host, port);
                 final String proxyUsername = conf.proxyUser();
                 final Password proxyPassword = conf.proxyPassword();
                 if (StringUtils.isNotBlank(proxyUsername)
-                        && StringUtils.isNotBlank(proxyPassword.value())) {
+                    && StringUtils.isNotBlank(proxyPassword.value())) {
                     log.debug(
-                            "The process configure an authenticator for proxy with username {}",
-                            (Object) proxyUsername);
+                        "The process configure an authenticator for proxy with username {}",
+                        proxyUsername);
                     Authenticator.setDefault(
-                            new Authenticator() {
+                        new Authenticator() {
 
-                                @Override
-                                protected PasswordAuthentication getPasswordAuthentication() {
-                                    if (this.getRequestorType()
-                                            == Authenticator.RequestorType.PROXY) {
-                                        return new PasswordAuthentication(
-                                                proxyUsername, proxyPassword.value().toCharArray());
-                                    }
-                                    return super.getPasswordAuthentication();
+                            @Override
+                            protected PasswordAuthentication getPasswordAuthentication() {
+                                if (this.getRequestorType()
+                                    == Authenticator.RequestorType.PROXY) {
+                                    return new PasswordAuthentication(
+                                        proxyUsername, proxyPassword.value().toCharArray());
                                 }
-                            });
+                                return super.getPasswordAuthentication();
+                            }
+                        });
                 }
             } catch (URISyntaxException e) {
                 throw new ConnectException(
-                        MessageFormat.format("Invalid URI {} at proxy configuration", proxyUrl),
-                        (Throwable) e);
+                    MessageFormat.format("Invalid URI {0} at proxy configuration", proxyUrl),
+                    e);
             }
         }
         return proxy;

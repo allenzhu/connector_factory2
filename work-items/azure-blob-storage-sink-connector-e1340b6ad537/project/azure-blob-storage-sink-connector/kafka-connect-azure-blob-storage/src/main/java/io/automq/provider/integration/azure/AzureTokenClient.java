@@ -37,38 +37,38 @@ final class AzureTokenClient implements Closeable {
 
     AzureTokenClient(int timeoutMillis) {
         RequestConfig config =
-                RequestConfig.custom()
-                        .setSocketTimeout(timeoutMillis)
-                        .setConnectTimeout(timeoutMillis)
-                        .setConnectionRequestTimeout(timeoutMillis)
-                        .build();
+            RequestConfig.custom()
+                         .setSocketTimeout(timeoutMillis)
+                         .setConnectTimeout(timeoutMillis)
+                         .setConnectionRequestTimeout(timeoutMillis)
+                         .build();
         httpClient = HttpClients.custom().setDefaultRequestConfig(config).build();
         gson = new Gson();
     }
 
     TokenResponse exchangeToken(
-            String tokenEndpoint, String clientId, String ksaToken, String scope)
-            throws IOException {
+        String tokenEndpoint, String clientId, String ksaToken, String scope)
+        throws IOException {
         HttpPost request = new HttpPost(tokenEndpoint);
         request.setHeader("Content-Type", "application/x-www-form-urlencoded");
         request.setEntity(
-                new UrlEncodedFormEntity(
-                        Arrays.asList(
-                                new BasicNameValuePair("client_id", clientId),
-                                new BasicNameValuePair(
-                                        "client_assertion_type",
-                                        "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"),
-                                new BasicNameValuePair("client_assertion", ksaToken),
-                                new BasicNameValuePair("grant_type", "client_credentials"),
-                                new BasicNameValuePair("scope", scope)),
-                        StandardCharsets.UTF_8));
+            new UrlEncodedFormEntity(
+                Arrays.asList(
+                    new BasicNameValuePair("client_id", clientId),
+                    new BasicNameValuePair(
+                        "client_assertion_type",
+                        "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"),
+                    new BasicNameValuePair("client_assertion", ksaToken),
+                    new BasicNameValuePair("grant_type", "client_credentials"),
+                    new BasicNameValuePair("scope", scope)),
+                StandardCharsets.UTF_8));
 
         logger.debug("Exchanging Kubernetes service account token for Azure access token");
         try (CloseableHttpResponse response = httpClient.execute(request)) {
             int statusCode = response.getStatusLine().getStatusCode();
             HttpEntity responseEntity = response.getEntity();
             String responseBody =
-                    responseEntity == null ? "" : EntityUtils.toString(responseEntity);
+                responseEntity == null ? "" : EntityUtils.toString(responseEntity);
             if (statusCode == 200) {
                 return parseTokenResponse(responseBody);
             }
@@ -86,7 +86,7 @@ final class AzureTokenClient implements Closeable {
         Object expiresInValue = response.get("expires_in");
         if (!(expiresInValue instanceof Number)) {
             throw new MiddlewareCredentialsProviderException(
-                    "expires_in missing or not numeric in Azure response");
+                "expires_in missing or not numeric in Azure response");
         }
         long expiresIn = ((Number) expiresInValue).longValue();
         if (expiresIn <= 0) {
@@ -100,89 +100,89 @@ final class AzureTokenClient implements Closeable {
         if (responseBody == null || responseBody.trim().isEmpty()) {
             if (statusCode >= 500) {
                 throw new RetryableMiddlewareException(
-                        "Azure token exchange failed: HTTP " + statusCode + " - empty response");
+                    "Azure token exchange failed: HTTP " + statusCode + " - empty response");
             }
             throw new MiddlewareCredentialsProviderException(
-                    "Azure token exchange failed: HTTP " + statusCode + " - empty response");
+                "Azure token exchange failed: HTTP " + statusCode + " - empty response");
         }
 
         try {
             Map<String, Object> errorResponse = gson.fromJson(responseBody, JSON_MAP_TYPE);
             String error = errorResponse == null ? null : (String) errorResponse.get("error");
             String description =
-                    errorResponse == null ? null : (String) errorResponse.get("error_description");
+                errorResponse == null ? null : (String) errorResponse.get("error_description");
             logger.error(
-                    "Azure token exchange rejected, statusCode={}, errorCode={}",
-                    statusCode,
-                    error);
+                "Azure token exchange rejected, statusCode={}, errorCode={}",
+                statusCode,
+                error);
             categorizeAndThrowAzureException(description, statusCode, error);
         } catch (MiddlewareCredentialsProviderException | UserCredentialsProviderException e) {
             throw e;
         } catch (Exception e) {
             logger.error(
-                    "Failed to parse Azure token error response, statusCode={}", statusCode, e);
+                "Failed to parse Azure token error response, statusCode={}", statusCode, e);
             if (statusCode >= 500) {
                 throw new RetryableMiddlewareException(
-                        "Azure token exchange failed: HTTP "
-                                + statusCode
-                                + " - invalid response format",
-                        e);
+                    "Azure token exchange failed: HTTP "
+                        + statusCode
+                        + " - invalid response format",
+                    e);
             }
             throw new CredentialsProviderException(
-                    "Azure token exchange failed: HTTP "
-                            + statusCode
-                            + " - invalid response format",
-                    e);
+                "Azure token exchange failed: HTTP "
+                    + statusCode
+                    + " - invalid response format",
+                e);
         }
     }
 
     private void categorizeAndThrowAzureException(
-            String description, int statusCode, String error) {
+        String description, int statusCode, String error) {
         if (description == null) {
             throw new MiddlewareCredentialsProviderException(
-                    "Azure token exchange failed: HTTP " + statusCode + " - " + error);
+                "Azure token exchange failed: HTTP " + statusCode + " - " + error);
         }
         if (description.contains("AADSTS700024")) {
             throw new RetryableMiddlewareException(
-                    "Stale Kubernetes service account token detected");
+                "Stale Kubernetes service account token detected");
         }
         if (description.contains("AADSTS700211")) {
             throw new RetryableMiddlewareException(
-                    "No matching federated identity record found for issuer");
+                "No matching federated identity record found for issuer");
         }
         if (description.contains("AADSTS700213")) {
             throw new RetryableMiddlewareException(
-                    "No matching federated identity credential found");
+                "No matching federated identity credential found");
         }
         if (description.contains("AADSTS700212")) {
             throw new RetryableMiddlewareException(
-                    "No matching federated identity record found for audience");
+                "No matching federated identity record found for audience");
         }
         if (statusCode == 401) {
             throw new RetryableMiddlewareException(
-                    "Azure token exchange failed: HTTP " + statusCode + " - " + error);
+                "Azure token exchange failed: HTTP " + statusCode + " - " + error);
         }
         if (description.contains("AADSTS90002")) {
             throw new UserCredentialsProviderException(
-                    "Customer tenant not found - check tenant ID configuration");
+                "Customer tenant not found - check tenant ID configuration");
         }
         if (description.contains("AADSTS7000229")) {
             throw new UserCredentialsProviderException(
-                    "Azure application service principal missing in tenant");
+                "Azure application service principal missing in tenant");
         }
         if (description.contains("AADSTS700016")) {
             throw new MiddlewareCredentialsProviderException(
-                    "Middleware application not found in tenant - invalid client ID");
+                "Middleware application not found in tenant - invalid client ID");
         }
         if (description.contains("AADSTS1002012")) {
             throw new MiddlewareCredentialsProviderException(
-                    "Invalid scope format - scope must have /.default suffix");
+                "Invalid scope format - scope must have /.default suffix");
         }
         if (description.contains("AADSTS500011")) {
             throw new MiddlewareCredentialsProviderException("Invalid resource specified in scope");
         }
         throw new MiddlewareCredentialsProviderException(
-                "Azure token exchange failed: HTTP " + statusCode + " - " + error);
+            "Azure token exchange failed: HTTP " + statusCode + " - " + error);
     }
 
     @Override

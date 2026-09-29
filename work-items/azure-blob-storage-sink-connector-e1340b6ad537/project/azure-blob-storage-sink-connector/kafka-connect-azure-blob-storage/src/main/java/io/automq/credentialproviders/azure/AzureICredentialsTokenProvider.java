@@ -22,7 +22,7 @@ import java.util.Map;
 
 public class AzureICredentialsTokenProvider implements ICredentials, Configurable {
     private static final Logger logger =
-            LoggerFactory.getLogger(AzureICredentialsTokenProvider.class);
+        LoggerFactory.getLogger(AzureICredentialsTokenProvider.class);
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String BEARER_PREFIX = "Bearer ";
     private static final String STORAGE_SCOPE = "https://storage.azure.com/.default";
@@ -55,7 +55,7 @@ public class AzureICredentialsTokenProvider implements ICredentials, Configurabl
     private void ensureInitialized() {
         if (tokenCredential == null) {
             throw new CredentialsProviderException(
-                    "AzureICredentialsTokenProvider is not initialized; call configure(Map) first");
+                "AzureICredentialsTokenProvider is not initialized; call configure(Map) first");
         }
     }
 
@@ -71,18 +71,18 @@ public class AzureICredentialsTokenProvider implements ICredentials, Configurabl
             ensureInitialized();
             if (!"https".equals(request.url().getProtocol())) {
                 throw new CredentialsProviderException(
-                        "Token credentials require a URL using the https protocol scheme");
+                    "Token credentials require a URL using the https protocol scheme");
             }
             try {
                 TokenRequestContext requestContext =
-                        new TokenRequestContext().addScopes(STORAGE_SCOPE);
+                    new TokenRequestContext().addScopes(STORAGE_SCOPE);
                 AccessToken accessToken = tokenCredential.getTokenSync(requestContext);
                 request.withHeader(AUTHORIZATION_HEADER, BEARER_PREFIX + accessToken.getToken());
                 return nextPolicy.sendAsync(request);
             } catch (Exception e) {
                 logger.error("Failed to authenticate Azure Storage request", e);
                 throw new CredentialsProviderException(
-                        "Failed to authenticate Azure Storage request", e);
+                    "Failed to authenticate Azure Storage request", e);
             }
         }
     }

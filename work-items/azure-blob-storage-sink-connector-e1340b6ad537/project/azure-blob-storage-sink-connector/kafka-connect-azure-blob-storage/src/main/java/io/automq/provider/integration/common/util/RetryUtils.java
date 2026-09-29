@@ -17,20 +17,20 @@ public final class RetryUtils {
     }
 
     public static <T> T exponentialBackoffRetry(
-            Callable<T> callable, int maxRetries, int initialDelayMillis) throws Exception {
+        Callable<T> callable, int maxRetries, int initialDelayMillis) throws Exception {
         return exponentialBackoffRetry(
-                callable,
-                maxRetries,
-                initialDelayMillis,
-                exception -> exception instanceof RetryableMiddlewareException);
+            callable,
+            maxRetries,
+            initialDelayMillis,
+            exception -> exception instanceof RetryableMiddlewareException);
     }
 
     static <T> T exponentialBackoffRetry(
-            Callable<T> callable,
-            int maxRetries,
-            int initialDelayMillis,
-            Predicate<Exception> retryable)
-            throws Exception {
+        Callable<T> callable,
+        int maxRetries,
+        int initialDelayMillis,
+        Predicate<Exception> retryable)
+        throws Exception {
         long delayMillis = initialDelayMillis;
         Exception lastException = null;
         for (int attempt = 0; attempt <= maxRetries; attempt++) {
@@ -39,17 +39,17 @@ public final class RetryUtils {
                     long jitter = (long) (delayMillis * JITTER_FACTOR * Math.random());
                     long sleepMillis = delayMillis + jitter;
                     log.warn(
-                            "Retry attempt {}/{} after {} ms",
-                            attempt,
-                            maxRetries,
-                            sleepMillis,
-                            lastException);
+                        "Retry attempt {}/{} after {} ms",
+                        attempt,
+                        maxRetries,
+                        sleepMillis,
+                        lastException);
                     Thread.sleep(sleepMillis);
                 }
                 return callable.call();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                throw new InterruptedException("Retry interrupted");
+                throw e;
             } catch (Exception e) {
                 lastException = e;
                 if (!retryable.test(e) || attempt >= maxRetries) {

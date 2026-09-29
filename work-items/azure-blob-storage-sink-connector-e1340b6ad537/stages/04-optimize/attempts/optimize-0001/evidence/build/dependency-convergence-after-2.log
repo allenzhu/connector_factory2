@@ -1,0 +1,76 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent                           [pom]
+[INFO] azure-storage-common                                               [jar]
+[INFO] kafka-connect-azure-blob-storage                                   [jar]
+[INFO] azure-blob-storage-sink-connector                                  [pom]
+[INFO] azure-blob-storage-sink-e2e                                        [jar]
+[INFO] 
+[INFO] --< io.automq.connect.azure:azure-blob-storage-sink-connector-parent >--
+[INFO] Building azure-blob-storage-sink-connector-parent 2.2.10           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ azure-blob-storage-sink-connector-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------------< io.automq.connect.azure:azure-storage-common >------------
+[INFO] Building azure-storage-common 2.2.10                               [2/5]
+[INFO]   from azure-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ azure-storage-common ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------< io.automq.connect.azure:kafka-connect-azure-blob-storage >------
+[INFO] Building kafka-connect-azure-blob-storage 2.2.10                   [3/5]
+[INFO]   from kafka-connect-azure-blob-storage/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-azure-blob-storage ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for azure-blob-storage-sink-connector-parent 2.2.10:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent ........... SUCCESS [  0.142 s]
+[INFO] azure-storage-common ............................... SUCCESS [  0.484 s]
+[INFO] kafka-connect-azure-blob-storage ................... FAILURE [  0.107 s]
+[INFO] azure-blob-storage-sink-connector .................. SKIPPED
+[INFO] azure-blob-storage-sink-e2e ........................ SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.836 s
+[INFO] Finished at: 2026-09-29T19:04:38+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (default-cli) on project kafka-connect-azure-blob-storage: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10 paths to dependency are:
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[ERROR]     +-io.kubernetes:client-java-api:jar:24.0.0-legacy:compile
+[ERROR]       +-com.squareup.okhttp3:okhttp:jar:4.12.0:compile
+[ERROR]         +-com.squareup.okio:okio:jar:3.6.0:compile
+[ERROR]           +-com.squareup.okio:okio-jvm:jar:3.6.0:compile
+[ERROR]             +-org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10:compile
+[ERROR] and
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[ERROR]     +-io.kubernetes:client-java-api:jar:24.0.0-legacy:compile
+[ERROR]       +-com.squareup.okhttp3:okhttp:jar:4.12.0:compile
+[ERROR]         +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:compile
+[ERROR]           +-org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:compile
+[ERROR]             +-org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.8.21:compile
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-azure-blob-storage

@@ -70,7 +70,7 @@ public class TopicPartitionWriter {
     private final String fileDelim;
     private final Time time;
     private final AzureStorageSinkConnectorConfig connectorConfig;
-    private AzureStorage<AzureStorageSinkConnectorConfig, ?> storage;
+    private AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage;
     private String topicsDir;
     private State state;
     private int recordCount;
@@ -86,23 +86,23 @@ public class TopicPartitionWriter {
     Map<Long, String> offsetToFilenameMap;
 
     public TopicPartitionWriter(
-            TopicPartition tp,
-            RecordWriterProvider<AzureStorageSinkConnectorConfig> writerProvider,
-            Partitioner<?> partitioner,
-            AzureStorageSinkConnectorConfig connectorConfig,
-            SinkTaskContext context,
-            AzureStorage<AzureStorageSinkConnectorConfig, ?> storage) {
+        TopicPartition tp,
+        RecordWriterProvider<AzureStorageSinkConnectorConfig> writerProvider,
+        Partitioner<?> partitioner,
+        AzureStorageSinkConnectorConfig connectorConfig,
+        SinkTaskContext context,
+        AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage) {
         this(tp, writerProvider, partitioner, connectorConfig, context, SYSTEM_TIME, storage);
     }
 
     public TopicPartitionWriter(
-            TopicPartition tp,
-            RecordWriterProvider<AzureStorageSinkConnectorConfig> writerProvider,
-            Partitioner<?> partitioner,
-            AzureStorageSinkConnectorConfig connectorConfig,
-            SinkTaskContext context,
-            Time time,
-            AzureStorage<AzureStorageSinkConnectorConfig, ?> storage) {
+        TopicPartition tp,
+        RecordWriterProvider<AzureStorageSinkConnectorConfig> writerProvider,
+        Partitioner<?> partitioner,
+        AzureStorageSinkConnectorConfig connectorConfig,
+        SinkTaskContext context,
+        Time time,
+        AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage) {
         this.connectorConfig = connectorConfig;
         this.storage = storage;
         this.time = time;
@@ -112,12 +112,12 @@ public class TopicPartitionWriter {
         this.partitioner = partitioner;
         this.partitionerClassName = partitioner.getClass().getSimpleName();
         this.encodedPartitionSafeToLog =
-                partitioner instanceof TimeBasedPartitioner
-                        || partitioner.getClass() == DefaultPartitioner.class;
+            partitioner instanceof TimeBasedPartitioner
+                || partitioner.getClass() == DefaultPartitioner.class;
         this.timestampExtractor =
-                partitioner instanceof TimeBasedPartitioner
-                        ? ((TimeBasedPartitioner) partitioner).getTimestampExtractor()
-                        : null;
+            partitioner instanceof TimeBasedPartitioner
+                ? ((TimeBasedPartitioner) partitioner).getTimestampExtractor()
+                : null;
         this.flushSize = connectorConfig.flushSize();
         this.partitionerMaxOpenFiles = connectorConfig.partitionerMaxOpenFiles();
         this.topicsDir = connectorConfig.topicsDir();
@@ -129,7 +129,7 @@ public class TopicPartitionWriter {
         this.timeoutMs = connectorConfig.retryBackOff();
         this.compatibility = connectorConfig.schemaCompatibility();
         this.buffer = new LinkedList<SinkRecord>();
-        this.commitFiles = new LinkedHashMap();
+        this.commitFiles = new LinkedHashMap<>();
         this.offsetToFilenameMap = new HashMap<Long, String>();
         this.writers = new HashMap<String, RecordWriter>();
         this.currentSchemas = new HashMap<String, Schema>();
@@ -173,17 +173,18 @@ public class TopicPartitionWriter {
         if (this.timestampExtractor != null) {
             try {
                 this.currentTimestamp =
-                        this.timestampExtractor.extract((ConnectRecord<?>) record, now);
+                    this.timestampExtractor.extract((ConnectRecord<?>) record, now);
                 if (this.baseRecordTimestamp == null) {
                     this.baseRecordTimestamp = this.currentTimestamp;
                 }
             } catch (DataException e) {
                 log.error(
-                        "Failed to extract timestamp from record: topic={}, partition={},"
-                                + " offset={}",
-                        new Object[]{
-                                record.topic(), record.kafkaPartition(), record.kafkaOffset(), e
-                        });
+                    "Failed to extract timestamp from record: topic={}, partition={},"
+                        + " offset={}",
+                    record.topic(),
+                    record.kafkaPartition(),
+                    record.kafkaOffset(),
+                    e);
                 throw e;
             }
         }
@@ -208,12 +209,12 @@ public class TopicPartitionWriter {
                     currentValueSchema = valueSchema;
                 }
                 if (this.offsetToFilenameMap.size()
-                        < this.connectorConfig.getInt("max.files.scan.limit")) {
+                    < this.connectorConfig.getInt("max.files.scan.limit")) {
                     this.offsetToFilenameMap.put(
-                            record.kafkaOffset(), this.getCommitFilename(record));
+                        record.kafkaOffset(), this.getCommitFilename(record));
                 }
                 if (!this.checkRotationOrAppend(
-                        record, currentValueSchema, valueSchema, encodedPartition, now)) break;
+                    record, currentValueSchema, valueSchema, encodedPartition, now)) break;
             }
             case SHOULD_ROTATE:
             {
@@ -228,85 +229,85 @@ public class TopicPartitionWriter {
             default:
             {
                 log.error(
-                        "{} is not a valid state to write record for topic partition {}.",
-                        (Object) this.state,
-                        (Object) this.tp);
+                    "{} is not a valid state to write record for topic partition {}.",
+                    this.state,
+                    this.tp);
             }
         }
     }
 
     private boolean checkRotationOrAppend(
-            SinkRecord record,
-            Schema currentValueSchema,
-            Schema valueSchema,
-            String encodedPartition,
-            long now) {
+        SinkRecord record,
+        Schema currentValueSchema,
+        Schema valueSchema,
+        String encodedPartition,
+        long now) {
         if (this.compatibility
-                .shouldChangeSchema((ConnectRecord<?>) record, null, currentValueSchema)
-                .isInCompatible()
-                && this.recordCount > 0) {
+                              .shouldChangeSchema((ConnectRecord<?>) record, null, currentValueSchema)
+                              .isInCompatible()
+            && this.recordCount > 0) {
             log.info(
-                    "ROTATION TRIGGERED: Schema incompatibility detected for topic-partition {},"
-                            + " encoded-partition: {}, current-encoded-partition: {}, incompatibility"
-                            + " type: {}, record count: {}, current offset: {}",
-                    this.tp,
-                    this.partitionForLogging(encodedPartition),
-                    this.partitionForLogging(this.currentEncodedPartition),
-                    "schema_change",
-                    this.recordCount,
-                    this.currentOffset);
+                "ROTATION TRIGGERED: Schema incompatibility detected for topic-partition {},"
+                    + " encoded-partition: {}, current-encoded-partition: {}, incompatibility"
+                    + " type: {}, record count: {}, current offset: {}",
+                this.tp,
+                this.partitionForLogging(encodedPartition),
+                this.partitionForLogging(this.currentEncodedPartition),
+                "schema_change",
+                this.recordCount,
+                this.currentOffset);
             this.currentSchemas.put(encodedPartition, valueSchema);
             this.nextState();
         } else if (this.rotateOnTime(encodedPartition, this.currentTimestamp, now)) {
             long timeDiff =
-                    this.currentTimestamp != null && this.baseRecordTimestamp != null
-                            ? this.currentTimestamp - this.baseRecordTimestamp
-                            : 0L;
+                this.currentTimestamp != null && this.baseRecordTimestamp != null
+                    ? this.currentTimestamp - this.baseRecordTimestamp
+                    : 0L;
             String rotationReason =
-                    this.determineTimeBasedRotationReason(
-                            encodedPartition, this.currentTimestamp, now);
+                this.determineTimeBasedRotationReason(
+                    encodedPartition, this.currentTimestamp, now);
             log.info(
-                    "ROTATION TRIGGERED: {} for topic-partition {}, encoded-partition: {},"
-                            + " current-encoded-partition: {}, time elapsed: {}ms (limit: {}ms), record"
-                            + " count: {}",
-                    rotationReason,
-                    this.tp,
-                    this.partitionForLogging(encodedPartition),
-                    this.partitionForLogging(this.currentEncodedPartition),
-                    timeDiff,
-                    SCHEDULED_TIME_ROTATION.equals(rotationReason)
-                            ? this.rotateScheduleIntervalMs
-                            : this.rotateIntervalMs,
-                    this.recordCount);
+                "ROTATION TRIGGERED: {} for topic-partition {}, encoded-partition: {},"
+                    + " current-encoded-partition: {}, time elapsed: {}ms (limit: {}ms), record"
+                    + " count: {}",
+                rotationReason,
+                this.tp,
+                this.partitionForLogging(encodedPartition),
+                this.partitionForLogging(this.currentEncodedPartition),
+                timeDiff,
+                SCHEDULED_TIME_ROTATION.equals(rotationReason)
+                    ? this.rotateScheduleIntervalMs
+                    : this.rotateIntervalMs,
+                this.recordCount);
             this.setNextScheduledRotation();
             this.nextState();
         } else if (this.rotateOnPartitionerMaxOpenFiles(encodedPartition)) {
             log.info(
-                    "ROTATION TRIGGERED: Max open files limit reached for topic-partition {},"
-                            + " encoded-partition: {}, current-encoded-partition: {}, open files: {}"
-                            + " (limit: {})",
-                    this.tp,
-                    this.partitionForLogging(encodedPartition),
-                    this.partitionForLogging(this.currentEncodedPartition),
-                    this.commitFiles.size(),
-                    this.partitionerMaxOpenFiles);
+                "ROTATION TRIGGERED: Max open files limit reached for topic-partition {},"
+                    + " encoded-partition: {}, current-encoded-partition: {}, open files: {}"
+                    + " (limit: {})",
+                this.tp,
+                this.partitionForLogging(encodedPartition),
+                this.partitionForLogging(this.currentEncodedPartition),
+                this.commitFiles.size(),
+                this.partitionerMaxOpenFiles);
             this.nextState();
         } else {
             this.currentEncodedPartition = encodedPartition;
             SinkRecord projectedRecord =
-                    this.compatibility.project(record, null, currentValueSchema);
+                this.compatibility.project(record, null, currentValueSchema);
             this.writeRecord(projectedRecord);
             this.buffer.poll();
             if (this.rotateOnSize()) {
                 log.info(
-                        "ROTATION TRIGGERED: Flush size limit reached for topic-partition {},"
-                                + " encoded-partition: {}, current encoded-partition: {}, records"
-                                + " processed: {} (limit: {})",
-                        this.tp,
-                        this.partitionForLogging(encodedPartition),
-                        this.partitionForLogging(this.currentEncodedPartition),
-                        this.recordCount,
-                        this.flushSize);
+                    "ROTATION TRIGGERED: Flush size limit reached for topic-partition {},"
+                        + " encoded-partition: {}, current encoded-partition: {}, records"
+                        + " processed: {} (limit: {})",
+                    this.tp,
+                    this.partitionForLogging(encodedPartition),
+                    this.partitionForLogging(this.currentEncodedPartition),
+                    this.recordCount,
+                    this.flushSize);
                 this.nextState();
             } else {
                 return false;
@@ -318,21 +319,21 @@ public class TopicPartitionWriter {
     private void commitOnTimeIfNoData(long now) {
         if (this.buffer.isEmpty()) {
             if (this.recordCount > 0
-                    && this.rotateOnTime(
-                    this.currentEncodedPartition, this.currentTimestamp, now)) {
+                && this.rotateOnTime(
+                this.currentEncodedPartition, this.currentTimestamp, now)) {
                 String rotationReason =
-                        this.determineTimeBasedRotationReason(
-                                this.currentEncodedPartition, this.currentTimestamp, now);
+                    this.determineTimeBasedRotationReason(
+                        this.currentEncodedPartition, this.currentTimestamp, now);
                 log.info(
-                        "ROTATION TRIGGERED: {} for topic-partition {}, encoded-partition: {}, time"
-                                + " interval: {}ms, flush size limit: {}",
-                        rotationReason,
-                        this.tp,
-                        this.partitionForLogging(this.currentEncodedPartition),
-                        SCHEDULED_TIME_ROTATION.equals(rotationReason)
-                                ? this.rotateScheduleIntervalMs
-                                : this.rotateIntervalMs,
-                        this.flushSize);
+                    "ROTATION TRIGGERED: {} for topic-partition {}, encoded-partition: {}, time"
+                        + " interval: {}ms, flush size limit: {}",
+                    rotationReason,
+                    this.tp,
+                    this.partitionForLogging(this.currentEncodedPartition),
+                    SCHEDULED_TIME_ROTATION.equals(rotationReason)
+                        ? this.rotateScheduleIntervalMs
+                        : this.rotateIntervalMs,
+                    this.flushSize);
                 this.setNextScheduledRotation();
                 this.commitFiles();
             }
@@ -342,7 +343,7 @@ public class TopicPartitionWriter {
     }
 
     public void close() throws ConnectException {
-        log.debug("Closing TopicPartitionWriter {}", (Object) this.tp);
+        log.debug("Closing TopicPartitionWriter {}", this.tp);
         for (RecordWriter writer : this.writers.values()) {
             writer.close();
         }
@@ -375,7 +376,7 @@ public class TopicPartitionWriter {
 
     private Long minStartOffset() {
         Optional<Long> minStartOffset =
-                this.startOffsets.values().stream().min(Comparator.comparing(Long::valueOf));
+            this.startOffsets.values().stream().min(Comparator.comparing(Long::valueOf));
         return minStartOffset.isPresent() ? minStartOffset.get() : null;
     }
 
@@ -392,9 +393,7 @@ public class TopicPartitionWriter {
     }
 
     private boolean shouldRotateFileOnPartitionChange(String encodedPartition) {
-        boolean encodedPartitionChanged;
-        boolean bl =
-                encodedPartitionChanged = !encodedPartition.equals(this.currentEncodedPartition);
+        boolean encodedPartitionChanged = !encodedPartition.equals(this.currentEncodedPartition);
         if (this.connectorConfig.rotateFileOnPartitionChange()) {
             return encodedPartitionChanged;
         }
@@ -409,48 +408,48 @@ public class TopicPartitionWriter {
         boolean doRotateFileOnPartitionChange = false;
         if (this.timestampExtractor != null) {
             doPeriodicRotation =
-                    this.rotateIntervalMs > 0L
-                            && recordTimestamp - this.baseRecordTimestamp >= this.rotateIntervalMs;
+                this.rotateIntervalMs > 0L
+                    && recordTimestamp - this.baseRecordTimestamp >= this.rotateIntervalMs;
             doRotateFileOnPartitionChange =
-                    this.shouldRotateFileOnPartitionChange(encodedPartition);
+                this.shouldRotateFileOnPartitionChange(encodedPartition);
         }
         boolean doScheduledRotation = this.shouldApplyScheduledRotation(now);
         boolean shouldRotate =
-                doPeriodicRotation || doRotateFileOnPartitionChange || doScheduledRotation;
+            doPeriodicRotation || doRotateFileOnPartitionChange || doScheduledRotation;
         log.trace(
-                "rotateOnTime check: tp='{}', recordCount='{}', encodedPartition='{}',"
-                        + " currentEncodedPartition='{}', rotateIntervalMs='{}',"
-                        + " baseRecordTimestamp='{}', recordTimestamp='{}', now='{}',"
-                        + " timestampExtractor={}, doRotateFileOnPartitionChange={},"
-                        + " doPeriodicRotation={}, doScheduledRotation={}; shouldRotate: {}",
-                this.tp,
-                this.recordCount,
-                encodedPartition,
-                this.currentEncodedPartition,
-                this.rotateIntervalMs,
-                this.baseRecordTimestamp,
-                recordTimestamp,
-                now,
-                this.timestampExtractor != null ? "present" : "null",
-                doRotateFileOnPartitionChange,
-                doPeriodicRotation,
-                doScheduledRotation,
-                shouldRotate);
+            "rotateOnTime check: tp='{}', recordCount='{}', encodedPartition='{}',"
+                + " currentEncodedPartition='{}', rotateIntervalMs='{}',"
+                + " baseRecordTimestamp='{}', recordTimestamp='{}', now='{}',"
+                + " timestampExtractor={}, doRotateFileOnPartitionChange={},"
+                + " doPeriodicRotation={}, doScheduledRotation={}; shouldRotate: {}",
+            this.tp,
+            this.recordCount,
+            encodedPartition,
+            this.currentEncodedPartition,
+            this.rotateIntervalMs,
+            this.baseRecordTimestamp,
+            recordTimestamp,
+            now,
+            this.timestampExtractor != null ? "present" : "null",
+            doRotateFileOnPartitionChange,
+            doPeriodicRotation,
+            doScheduledRotation,
+            shouldRotate);
         return shouldRotate;
     }
 
     private boolean shouldApplyScheduledRotation(long now) {
         boolean scheduledRotation =
-                this.rotateScheduleIntervalMs > 0L && now >= this.nextScheduledRotation;
+            this.rotateScheduleIntervalMs > 0L && now >= this.nextScheduledRotation;
         log.trace(
-                "Should apply scheduled rotation for topic-partition '{}':"
-                        + " (rotateScheduleIntervalMs: '{}', nextScheduledRotation: '{}', now: '{}')?"
-                        + " {}",
-                this.tp,
-                this.rotateScheduleIntervalMs,
-                this.nextScheduledRotation,
-                now,
-                scheduledRotation);
+            "Should apply scheduled rotation for topic-partition '{}':"
+                + " (rotateScheduleIntervalMs: '{}', nextScheduledRotation: '{}', now: '{}')?"
+                + " {}",
+            this.tp,
+            this.rotateScheduleIntervalMs,
+            this.nextScheduledRotation,
+            now,
+            scheduledRotation);
         return scheduledRotation;
     }
 
@@ -458,16 +457,15 @@ public class TopicPartitionWriter {
         if (this.rotateScheduleIntervalMs > 0L) {
             long now = this.time.milliseconds();
             this.nextScheduledRotation =
-                    DateTimeUtils.getNextTimeAdjustedByDay(
-                            now, this.rotateScheduleIntervalMs, this.timeZone);
+                DateTimeUtils.getNextTimeAdjustedByDay(
+                    now, this.rotateScheduleIntervalMs, this.timeZone);
             if (log.isDebugEnabled()) {
                 log.debug(
-                        "Update scheduled rotation timer. Next rotation for {} will be at {}",
-                        (Object) this.tp,
-                        (Object)
-                                new DateTime(this.nextScheduledRotation)
-                                        .withZone(this.timeZone)
-                                        .toString());
+                    "Update scheduled rotation timer. Next rotation for {} will be at {}",
+                    this.tp,
+                    new DateTime(this.nextScheduledRotation)
+                                                            .withZone(this.timeZone)
+                                                            .toString());
             }
         }
     }
@@ -477,46 +475,46 @@ public class TopicPartitionWriter {
             return false;
         }
         boolean rotate =
-                !this.commitFiles.containsKey(encodedPartition)
-                        && this.commitFiles.size() == this.partitionerMaxOpenFiles;
+            !this.commitFiles.containsKey(encodedPartition)
+                && this.commitFiles.size() == this.partitionerMaxOpenFiles;
         log.trace(
-                "Should apply rotation on max open files for topic-partition '{}':"
-                        + " (partitionerMaxOpenFiles: '{}', commitFiles.size(): '{}')? {}",
-                this.tp,
-                this.partitionerMaxOpenFiles,
-                this.commitFiles.size(),
-                rotate);
+            "Should apply rotation on max open files for topic-partition '{}':"
+                + " (partitionerMaxOpenFiles: '{}', commitFiles.size(): '{}')? {}",
+            this.tp,
+            this.partitionerMaxOpenFiles,
+            this.commitFiles.size(),
+            rotate);
         return rotate;
     }
 
     private boolean rotateOnSize() {
         boolean messageSizeRotation = this.recordCount >= this.flushSize;
         log.trace(
-                "Should apply size-based rotation (count {} >= flush size {})? {}",
-                this.recordCount,
-                this.flushSize,
-                messageSizeRotation);
+            "Should apply size-based rotation (count {} >= flush size {})? {}",
+            this.recordCount,
+            this.flushSize,
+            messageSizeRotation);
         return messageSizeRotation;
     }
 
     private void pause() {
-        log.trace("Pausing writer for topic-partition '{}'", (Object) this.tp);
+        log.trace("Pausing writer for topic-partition '{}'", this.tp);
         this.context.pause(new TopicPartition[]{this.tp});
     }
 
     private void resume() {
-        log.trace("Resuming writer for topic-partition '{}'", (Object) this.tp);
+        log.trace("Resuming writer for topic-partition '{}'", this.tp);
         this.context.resume(new TopicPartition[]{this.tp});
     }
 
     private RecordWriter getWriter(SinkRecord record, String encodedPartition)
-            throws ConnectException, AzureFileExistsException {
+        throws ConnectException, AzureFileExistsException {
         if (this.writers.containsKey(encodedPartition)) {
             return this.writers.get(encodedPartition);
         }
         String commitFilename = this.getCommitFilename(encodedPartition);
         RecordWriter writer =
-                this.writerProvider.getRecordWriter(this.connectorConfig, commitFilename);
+            this.writerProvider.getRecordWriter(this.connectorConfig, commitFilename);
         this.writers.put(encodedPartition, writer);
         return writer;
     }
@@ -524,27 +522,27 @@ public class TopicPartitionWriter {
     private long findNextAvailableFile(String encodedPartition) {
         long startOffset = this.startOffsets.get(encodedPartition) + 1L;
         long targetEndOffset =
-                startOffset + (long) this.connectorConfig.getInt("max.files.scan.limit").intValue();
+            startOffset + (long) this.connectorConfig.getInt("max.files.scan.limit").intValue();
         log.info(
-                "Scanning for available files for topic-partition {} (encoded-partition: {})"
-                        + " start_offset:{}",
-                this.tp,
-                this.partitionForLogging(encodedPartition),
-                startOffset);
+            "Scanning for available files for topic-partition {} (encoded-partition: {})"
+                + " start_offset:{}",
+            this.tp,
+            this.partitionForLogging(encodedPartition),
+            startOffset);
         do {
             try {
                 if (!this.offsetToFilenameMap.containsKey(startOffset)) {
-                    log.info("Start offset {} not present in offsets map. ", (Object) startOffset);
+                    log.info("Start offset {} not present in offsets map. ", startOffset);
                     return startOffset;
                 }
                 if (!this.storage.exists(this.offsetToFilenameMap.get(startOffset))) {
                     log.info(
-                            "File for topic-partition {} (encoded-partition: {}) start_offset {}"
-                                    + " does not exist in Azure. Next target offset to reset to is {}",
-                            this.tp,
-                            this.partitionForLogging(encodedPartition),
-                            startOffset,
-                            startOffset);
+                        "File for topic-partition {} (encoded-partition: {}) start_offset {}"
+                            + " does not exist in Azure. Next target offset to reset to is {}",
+                        this.tp,
+                        this.partitionForLogging(encodedPartition),
+                        startOffset,
+                        startOffset);
                     return startOffset;
                 }
             } catch (StorageException e) {
@@ -555,7 +553,7 @@ public class TopicPartitionWriter {
                 throw e;
             }
         } while (++startOffset < targetEndOffset);
-        log.info("Max scanning limit reached. Resetting offset to {}", (Object) targetEndOffset);
+        log.info("Max scanning limit reached. Resetting offset to {}", targetEndOffset);
         return targetEndOffset;
     }
 
@@ -580,18 +578,18 @@ public class TopicPartitionWriter {
     private String fileKey(String topicsPrefix, String keyPrefix, String name) {
         String suffix = keyPrefix + this.dirDelim + name;
         return StringUtils.isNotBlank(topicsPrefix)
-                ? topicsPrefix + this.dirDelim + suffix
-                : suffix;
+            ? topicsPrefix + this.dirDelim + suffix
+            : suffix;
     }
 
     private String fileKeyToCommit(String dirPrefix, long startOffset) {
         String name =
-                this.tp.topic()
-                        + this.fileDelim
-                        + this.tp.partition()
-                        + this.fileDelim
-                        + String.format(this.zeroPadOffsetFormat, startOffset)
-                        + this.extension;
+            this.tp.topic()
+                + this.fileDelim
+                + this.tp.partition()
+                + this.fileDelim
+                + String.format(this.zeroPadOffsetFormat, startOffset)
+                + this.extension;
         return this.fileKey(this.topicsDir, dirPrefix, name);
     }
 
@@ -599,9 +597,9 @@ public class TopicPartitionWriter {
         this.currentOffset = record.kafkaOffset();
         if (!this.startOffsets.containsKey(this.currentEncodedPartition)) {
             log.trace(
-                    "Setting writer's start offset for '{}' to {}",
-                    (Object) this.currentEncodedPartition,
-                    (Object) this.currentOffset);
+                "Setting writer's start offset for '{}' to {}",
+                this.currentEncodedPartition,
+                this.currentOffset);
             this.startOffsets.put(this.currentEncodedPartition, this.currentOffset);
             this.recordCounts.put(this.currentEncodedPartition, 0L);
         }
@@ -611,17 +609,17 @@ public class TopicPartitionWriter {
         } catch (AzureFileExistsException e) {
             long nextStartOffset = this.findNextAvailableFile(this.currentEncodedPartition);
             log.info(
-                    "Next available offset for topic-partition {} (encoded-partition: {}) is {}",
-                    this.tp,
-                    this.partitionForLogging(this.currentEncodedPartition),
-                    nextStartOffset);
+                "Next available offset for topic-partition {} (encoded-partition: {}) is {}",
+                this.tp,
+                this.partitionForLogging(this.currentEncodedPartition),
+                nextStartOffset);
             this.startOffsets.put(this.currentEncodedPartition, nextStartOffset);
             throw e;
         }
         ++this.recordCount;
         this.recordCounts.put(
-                this.currentEncodedPartition,
-                this.recordCounts.getOrDefault(this.currentEncodedPartition, 0L) + 1L);
+            this.currentEncodedPartition,
+            this.recordCounts.getOrDefault(this.currentEncodedPartition, 0L) + 1L);
     }
 
     private void commitFiles() {
@@ -637,7 +635,7 @@ public class TopicPartitionWriter {
         } catch (AzureFileImmutableException e) {
             throw e;
         } catch (ConnectException e) {
-            throw new RetriableException((Throwable) e);
+            throw new RetriableException(e);
         }
         this.offsetToCommit = this.currentOffset + 1L;
         this.commitFiles.clear();
@@ -646,21 +644,21 @@ public class TopicPartitionWriter {
         this.recordCount = 0;
         this.baseRecordTimestamp = null;
         log.info(
-                "FILES COMMITTED: Topic-partition {}, files: {}, target commit offset: {}, records"
-                        + " per file: {}",
-                this.tp,
-                filesToCommit,
-                this.offsetToCommit,
-                rotationStats);
+            "FILES COMMITTED: Topic-partition {}, files: {}, target commit offset: {}, records"
+                + " per file: {}",
+            this.tp,
+            filesToCommit,
+            this.offsetToCommit,
+            rotationStats);
     }
 
     private void commitFile(String encodedPartition) {
         if (!this.startOffsets.containsKey(encodedPartition)) {
             log.warn(
-                    "Tried to commit file with missing starting offset for topic-partition {}"
-                            + " (encoded-partition: {}). Ignoring.",
-                    (Object) this.tp,
-                    (Object) this.partitionForLogging(encodedPartition));
+                "Tried to commit file with missing starting offset for topic-partition {}"
+                    + " (encoded-partition: {}). Ignoring.",
+                this.tp,
+                this.partitionForLogging(encodedPartition));
             return;
         }
         if (this.writers.containsKey(encodedPartition)) {
@@ -670,11 +668,11 @@ public class TopicPartitionWriter {
             } catch (AzureFileExistsException e) {
                 long nextStartOffset = this.findNextAvailableFile(encodedPartition);
                 log.info(
-                        "Next available offset for topic-partition {} (encoded-partition: {}) is"
-                                + " {}",
-                        this.tp,
-                        this.partitionForLogging(encodedPartition),
-                        nextStartOffset);
+                    "Next available offset for topic-partition {} (encoded-partition: {}) is"
+                        + " {}",
+                    this.tp,
+                    this.partitionForLogging(encodedPartition),
+                    nextStartOffset);
                 this.startOffsets.put(encodedPartition, nextStartOffset);
                 throw e;
             }
@@ -685,33 +683,32 @@ public class TopicPartitionWriter {
     private void logDiagnosticInfoIfNeeded(long now) {
         if (now - this.lastDiagnosticLogTime >= 300000L) {
             log.info(
-                    "DIAGNOSTIC: Connector has {} total buffered records for {} (flush size limit:"
-                            + " {}, partitioner max open files limit: {}), time-based rotation: {},"
-                            + " scheduled rotation: {}, active partitions: {}",
-                    this.recordCount,
-                    this.tp,
-                    this.flushSize,
-                    this.partitionerMaxOpenFiles,
-                    this.rotateIntervalMs > 0L ? "ENABLED" : "DISABLED",
-                    this.rotateScheduleIntervalMs > 0L ? "ENABLED" : "DISABLED",
-                    this.recordCounts.size());
+                "DIAGNOSTIC: Connector has {} total buffered records for {} (flush size limit:"
+                    + " {}, partitioner max open files limit: {}), time-based rotation: {},"
+                    + " scheduled rotation: {}, active partitions: {}",
+                this.recordCount,
+                this.tp,
+                this.flushSize,
+                this.partitionerMaxOpenFiles,
+                this.rotateIntervalMs > 0L ? "ENABLED" : "DISABLED",
+                this.rotateScheduleIntervalMs > 0L ? "ENABLED" : "DISABLED",
+                this.recordCounts.size());
             this.lastDiagnosticLogTime = now;
         }
     }
 
     private String determineTimeBasedRotationReason(
-            String encodedPartition, Long recordTimestamp, long now) {
-        boolean hasValidTimestamps;
+        String encodedPartition, Long recordTimestamp, long now) {
         if (this.timestampExtractor != null
-                && this.shouldRotateFileOnPartitionChange(encodedPartition)) {
+            && this.shouldRotateFileOnPartitionChange(encodedPartition)) {
             return "Partition change rotation";
         }
-        boolean bl =
-                hasValidTimestamps = this.baseRecordTimestamp != null && recordTimestamp != null;
+        boolean hasValidTimestamps =
+            this.baseRecordTimestamp != null && recordTimestamp != null;
         if (this.rotateIntervalMs > 0L
-                && this.timestampExtractor != null
-                && hasValidTimestamps
-                && recordTimestamp - this.baseRecordTimestamp >= this.rotateIntervalMs) {
+            && this.timestampExtractor != null
+            && hasValidTimestamps
+            && recordTimestamp - this.baseRecordTimestamp >= this.rotateIntervalMs) {
             return "Periodic time interval rotation";
         }
         if (this.shouldApplyScheduledRotation(now)) {
@@ -725,40 +722,40 @@ public class TopicPartitionWriter {
             return "no active partitions";
         }
         return this.recordCounts.entrySet().stream()
-                .map(
-                        e ->
-                                this.partitionForLogging((String) e.getKey())
-                                        + ":"
-                                        + e.getValue()
-                                        + " records")
-                .collect(Collectors.joining(", "));
+                                .map(
+                                    e ->
+                                        this.partitionForLogging((String) e.getKey())
+                                            + ":"
+                                            + e.getValue()
+                                            + " records")
+                                .collect(Collectors.joining(", "));
     }
 
     private String partitionForLogging(String encodedPartition) {
         return this.encodedPartitionSafeToLog
-                ? encodedPartition
-                : "<redacted:" + this.partitionerClassName + ">";
+            ? encodedPartition
+            : "<redacted:" + this.partitionerClassName + ">";
     }
 
     public String toString() {
         return "TopicPartitionWriter{tp="
-                + this.tp
-                + ", extension='"
-                + this.extension
-                + '\''
-                + ", time="
-                + this.time
-                + ", topicsDir='"
-                + this.topicsDir
-                + '\''
-                + ", currentOffset="
-                + this.currentOffset
-                + ", currentTimestamp="
-                + this.currentTimestamp
-                + ", currentEncodedPartition='"
-                + this.currentEncodedPartition
-                + '\''
-                + '}';
+            + this.tp
+            + ", extension='"
+            + this.extension
+            + '\''
+            + ", time="
+            + this.time
+            + ", topicsDir='"
+            + this.topicsDir
+            + '\''
+            + ", currentOffset="
+            + this.currentOffset
+            + ", currentTimestamp="
+            + this.currentTimestamp
+            + ", currentEncodedPartition='"
+            + this.currentEncodedPartition
+            + '\''
+            + '}';
     }
 
     private static enum State {

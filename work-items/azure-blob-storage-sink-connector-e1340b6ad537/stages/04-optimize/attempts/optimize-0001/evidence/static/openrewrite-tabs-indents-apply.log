@@ -1,0 +1,116 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent                           [pom]
+[INFO] azure-storage-common                                               [jar]
+[INFO] kafka-connect-azure-blob-storage                                   [jar]
+[INFO] azure-blob-storage-sink-connector                                  [pom]
+[INFO] azure-blob-storage-sink-e2e                                        [jar]
+[INFO] 
+[INFO] --< io.automq.connect.azure:azure-blob-storage-sink-connector-parent >--
+[INFO] Building azure-blob-storage-sink-connector-parent 2.2.10           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ azure-blob-storage-sink-connector-parent ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.azure:azure-blob-storage-sink-connector-parent:2.2.10
+[INFO] 
+[INFO] ------------< io.automq.connect.azure:azure-storage-common >------------
+[INFO] Building azure-storage-common 2.2.10                               [2/5]
+[INFO]   from azure-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ azure-storage-common ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ azure-storage-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ azure-storage-common ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/azure-storage-common/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ azure-storage-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ azure-storage-common ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.azure:azure-storage-common:2.2.10
+[INFO] 
+[INFO] ------< io.automq.connect.azure:kafka-connect-azure-blob-storage >------
+[INFO] Building kafka-connect-azure-blob-storage 2.2.10                   [3/5]
+[INFO]   from kafka-connect-azure-blob-storage/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-azure-blob-storage ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-azure-blob-storage ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-azure-blob-storage ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-azure-blob-storage ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-azure-blob-storage ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.azure:kafka-connect-azure-blob-storage:2.2.10
+[INFO] 
+[INFO] -----< io.automq.connect.azure:azure-blob-storage-sink-connector >------
+[INFO] Building azure-blob-storage-sink-connector 2.2.10                  [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ azure-blob-storage-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.azure:azure-blob-storage-sink-connector:2.2.10
+[INFO] 
+[INFO] --------< io.automq.connect.azure:azure-blob-storage-sink-e2e >---------
+[INFO] Building azure-blob-storage-sink-e2e 2.2.10                        [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ azure-blob-storage-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ azure-blob-storage-sink-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ azure-blob-storage-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ azure-blob-storage-sink-e2e ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ azure-blob-storage-sink-e2e ---
+[INFO] Using active recipe(s) [org.openrewrite.java.format.TabsAndIndents]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [azure-blob-storage-sink-connector-parent] Resolving Poms...
+[INFO] Project [azure-blob-storage-sink-connector-parent] Parsing source files
+[INFO] Project [azure-storage-common] Parsing source files
+[INFO] Project [kafka-connect-azure-blob-storage] Parsing source files
+[INFO] Project [azure-blob-storage-sink-connector] Parsing source files
+[INFO] Project [azure-blob-storage-sink-e2e] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/util/RetryUtils.java by:
+[WARNING]     org.openrewrite.java.format.TabsAndIndents
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/AzureBlobStorageSinkConnector.java by:
+[WARNING]     org.openrewrite.java.format.TabsAndIndents
+[WARNING] Changes have been made to work-items/azure-blob-storage-sink-connector-e1340b6ad537/project/azure-blob-storage-sink-connector/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java by:
+[WARNING]     org.openrewrite.java.format.TabsAndIndents
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 15m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for azure-blob-storage-sink-connector-parent 2.2.10:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent ........... SUCCESS [  0.352 s]
+[INFO] azure-storage-common ............................... SUCCESS [  0.497 s]
+[INFO] kafka-connect-azure-blob-storage ................... SUCCESS [  0.122 s]
+[INFO] azure-blob-storage-sink-connector .................. SUCCESS [  0.020 s]
+[INFO] azure-blob-storage-sink-e2e ........................ SUCCESS [ 12.583 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.680 s
+[INFO] Finished at: 2026-09-29T19:33:49+08:00
+[INFO] ------------------------------------------------------------------------

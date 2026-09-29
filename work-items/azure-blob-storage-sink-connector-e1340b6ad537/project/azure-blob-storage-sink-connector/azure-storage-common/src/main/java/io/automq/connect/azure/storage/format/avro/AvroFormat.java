@@ -9,13 +9,13 @@ import io.confluent.connect.storage.format.RecordWriterProvider;
 import io.confluent.connect.storage.format.SchemaFileReader;
 
 public class AvroFormat implements Format<AzureStorageSinkConnectorConfig, String> {
-    final AzureStorage storage;
+    final AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage;
     private final AvroData avroData;
 
-    public AvroFormat(AzureStorage storage) {
+    public AvroFormat(AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage) {
         this.storage = storage;
         this.avroData =
-                new AvroData(((StorageSinkConnectorConfig) storage.conf()).avroDataConfig());
+            new AvroData(((StorageSinkConnectorConfig) storage.conf()).avroDataConfig());
     }
 
     @Override
@@ -26,14 +26,14 @@ public class AvroFormat implements Format<AzureStorageSinkConnectorConfig, Strin
     @Override
     public SchemaFileReader<AzureStorageSinkConnectorConfig, String> getSchemaFileReader() {
         throw new UnsupportedOperationException(
-                "Reading schemas from AzureStorageSinkConnector is not currently supported");
+            "Reading schemas from AzureStorageSinkConnector is not currently supported");
     }
 
     @Override
     @Deprecated
     public Object getHiveFactory() {
         throw new UnsupportedOperationException(
-                "Hive integration is not currently supported in AzureStorageSinkConnector");
+            "Hive integration is not currently supported in AzureStorageSinkConnector");
     }
 
     public AvroData getAvroData() {

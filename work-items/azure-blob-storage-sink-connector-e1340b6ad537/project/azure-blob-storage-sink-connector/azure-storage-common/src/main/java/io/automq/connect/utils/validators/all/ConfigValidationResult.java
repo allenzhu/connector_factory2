@@ -25,8 +25,8 @@ public interface ConfigValidationResult {
 
     default ValidationOperation whenEachAreValid(String... keys) {
         return areEachValid(keys)
-                ? new ConfigValidationCheck(keys, this)
-                : NoOpValidationCheck.INSTANCE;
+            ? new ConfigValidationCheck(keys, this)
+            : NoOpValidationCheck.INSTANCE;
     }
 
     interface ValidationOperation {

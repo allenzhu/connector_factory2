@@ -1,0 +1,1294 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent                           [pom]
+[INFO] azure-storage-common                                               [jar]
+[INFO] kafka-connect-azure-blob-storage                                   [jar]
+[INFO] azure-blob-storage-sink-connector                                  [pom]
+[INFO] azure-blob-storage-sink-e2e                                        [jar]
+[INFO] 
+[INFO] --< io.automq.connect.azure:azure-blob-storage-sink-connector-parent >--
+[INFO] Building azure-blob-storage-sink-connector-parent 2.2.10           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ azure-blob-storage-sink-connector-parent ---
+[INFO] io.automq.connect.azure:azure-blob-storage-sink-connector-parent:pom:2.2.10
+[INFO] 
+[INFO] ------------< io.automq.connect.azure:azure-storage-common >------------
+[INFO] Building azure-storage-common 2.2.10                               [2/5]
+[INFO]   from azure-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ azure-storage-common ---
+[INFO] io.automq.connect.azure:azure-storage-common:jar:2.2.10
+[INFO] +- org.apache.kafka:connect-api:jar:3.9.1:provided
+[INFO] |  +- (org.apache.kafka:kafka-clients:jar:3.9.1:provided - version managed from 3.9.1; omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:1.7.36:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  \- javax.ws.rs:javax.ws.rs-api:jar:2.1.1:provided
+[INFO] +- org.apache.kafka:connect-json:jar:3.9.1:provided
+[INFO] |  +- (org.apache.kafka:connect-api:jar:3.9.1:provided - version managed from 3.9.1; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile (version managed from 2.16.2; scope not updated to compile)
+[INFO] |  |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile (version managed from 2.21)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.5:compile (version managed from 2.16.2; scope not updated to compile)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.module:jackson-module-afterburner:jar:2.21.5:provided (version managed from 2.16.2)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:provided - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:provided - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- org.apache.kafka:kafka-clients:jar:3.9.1:provided (scope not updated to compile)
+[INFO] |  +- com.github.luben:zstd-jni:jar:1.5.6-4:compile (scope not updated to compile)
+[INFO] |  +- org.lz4:lz4-java:jar:1.8.0:provided
+[INFO] |  +- org.xerial.snappy:snappy-java:jar:1.1.10.5:compile (scope not updated to compile)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- io.confluent:kafka-connect-storage-core:jar:12.0.14:compile
+[INFO] |  +- (io.confluent:kafka-connect-storage-common:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  +- (io.confluent:kafka-connect-avro-data:jar:7.7.11:compile - omitted for conflict with 7.9.6)
+[INFO] |  +- (joda-time:joda-time:jar:2.13.1:compile - version managed from 2.13.1; omitted for duplicate)
+[INFO] |  +- jline:jline:jar:2.12.1:compile
+[INFO] |  \- io.confluent:common-utils:jar:7.7.11:compile
+[INFO] |     \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- io.confluent:kafka-connect-storage-common:jar:12.0.14:compile
+[INFO] |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] +- io.confluent:kafka-connect-storage-partitioner:jar:12.0.14:compile
+[INFO] |  +- (io.confluent:kafka-connect-storage-core:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  +- (joda-time:joda-time:jar:2.13.1:compile - version managed from 2.13.1; omitted for duplicate)
+[INFO] |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] +- io.confluent:kafka-connect-storage-format:jar:12.0.14:compile
+[INFO] |  +- (io.confluent:kafka-connect-avro-data:jar:7.7.11:compile - omitted for conflict with 7.9.6)
+[INFO] |  +- org.apache.parquet:parquet-column:jar:1.15.2:compile
+[INFO] |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  +- org.apache.parquet:parquet-encoding:jar:1.15.2:compile
+[INFO] |  |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  +- (org.apache.parquet:parquet-avro:jar:1.15.2:compile - version managed from 1.15.2; omitted for duplicate)
+[INFO] |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] +- io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[INFO] |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.5; omitted for duplicate)
+[INFO] |  +- (io.confluent:kafka-avro-serializer:jar:7.9.6:compile - omitted for duplicate)
+[INFO] |  +- io.confluent:kafka-schema-converter:jar:7.9.6:compile
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] +- io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[INFO] |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.5; omitted for duplicate)
+[INFO] |  +- org.apache.commons:commons-compress:jar:1.26.1:compile
+[INFO] |  |  +- (commons-codec:commons-codec:jar:1.16.1:compile - omitted for conflict with 1.15)
+[INFO] |  |  +- (commons-io:commons-io:jar:2.15.1:compile - omitted for conflict with 2.16.1)
+[INFO] |  |  \- (org.apache.commons:commons-lang3:jar:3.14.0:compile - omitted for conflict with 3.18.0)
+[INFO] |  +- io.confluent:kafka-schema-serializer:jar:7.9.6:compile
+[INFO] |  |  +- (io.confluent:kafka-schema-registry-client:jar:7.9.6:compile - omitted for duplicate)
+[INFO] |  |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.21.5:compile (version managed from 2.16.0)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  +- io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[INFO] |  |  +- org.yaml:snakeyaml:jar:2.0:compile
+[INFO] |  |  +- (org.apache.kafka:kafka-clients:jar:3.9.1:compile - version managed from 7.9.6-ccs; omitted for duplicate)
+[INFO] |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.5; omitted for duplicate)
+[INFO] |  |  +- (org.apache.commons:commons-compress:jar:1.26.1:compile - omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.16.0; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.5:compile - version managed from 2.16.0; omitted for duplicate)
+[INFO] |  |  +- io.swagger.core.v3:swagger-annotations:jar:2.1.10:compile
+[INFO] |  |  +- (com.google.guava:guava:jar:32.0.1-jre:compile - omitted for duplicate)
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  +- com.google.guava:guava:jar:32.0.1-jre:compile
+[INFO] |  |  +- com.google.guava:failureaccess:jar:1.0.1:compile
+[INFO] |  |  +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
+[INFO] |  |  +- (com.google.code.findbugs:jsr305:jar:3.0.2:compile - omitted for duplicate)
+[INFO] |  |  +- org.checkerframework:checker-qual:jar:3.33.0:compile
+[INFO] |  |  +- com.google.errorprone:error_prone_annotations:jar:2.18.0:compile
+[INFO] |  |  \- com.google.j2objc:j2objc-annotations:jar:2.8:compile
+[INFO] |  +- io.confluent:logredactor:jar:1.0.17:compile
+[INFO] |  |  +- (com.google.re2j:re2j:jar:1.6:compile - omitted for conflict with 1.1)
+[INFO] |  |  +- io.confluent:logredactor-metrics:jar:1.0.17:compile
+[INFO] |  |  +- com.eclipsesource.minimal-json:minimal-json:jar:0.9.5:compile
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] +- com.microsoft.azure:azure-storage-blob:jar:11.0.0:compile
+[INFO] |  +- com.microsoft.rest.v2:client-runtime:jar:2.1.1:compile (version managed from 2.1.0)
+[INFO] |  |  +- (io.netty:netty-handler:jar:4.1.137.Final:compile - version managed from 4.1.28.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-handler-proxy:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-codec-socks:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-http:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-buffer:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  |  \- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-http:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-handler:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.5:compile (version managed from 2.9.6)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.21.5:compile (version managed from 2.9.6)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  +- (org.codehaus.woodstox:stax2-api:jar:4.2.2:compile - omitted for conflict with 4.2.1)
+[INFO] |  |  |  \- (com.fasterxml.woodstox:woodstox-core:jar:7.1.1:compile - omitted for conflict with 5.4.0)
+[INFO] |  |  +- io.reactivex.rxjava2:rxjava:jar:2.2.0:compile
+[INFO] |  |  |  \- org.reactivestreams:reactive-streams:jar:1.0.2:compile
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.22; omitted for duplicate)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.25; omitted for duplicate)
+[INFO] +- org.apache.parquet:parquet-avro:jar:1.15.2:compile
+[INFO] |  +- (org.apache.parquet:parquet-column:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  +- org.apache.parquet:parquet-hadoop:jar:1.15.2:compile
+[INFO] |  |  +- (org.apache.parquet:parquet-column:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  +- org.apache.parquet:parquet-format-structures:jar:1.15.2:compile
+[INFO] |  |  |  \- javax.annotation:javax.annotation-api:jar:1.3.2:compile
+[INFO] |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  +- org.apache.parquet:parquet-jackson:jar:1.15.2:runtime
+[INFO] |  |  +- (org.xerial.snappy:snappy-java:jar:1.1.10.7:compile - omitted for conflict with 1.1.10.5)
+[INFO] |  |  +- io.airlift:aircompressor:jar:2.0.2:compile
+[INFO] |  |  +- commons-pool:commons-pool:jar:1.6:compile
+[INFO] |  |  +- (com.github.luben:zstd-jni:jar:1.5.6-6:compile - omitted for conflict with 1.5.6-4)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  +- org.apache.parquet:parquet-common:jar:1.15.2:compile
+[INFO] |  |  +- (org.apache.parquet:parquet-format-structures:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.4; omitted for duplicate)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] +- org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[INFO] |  +- org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25:jar:1.5.0:compile
+[INFO] |  +- org.apache.hadoop:hadoop-annotations:jar:3.4.3:compile
+[INFO] |  +- org.apache.hadoop.thirdparty:hadoop-shaded-guava:jar:1.5.0:compile
+[INFO] |  +- (com.google.guava:guava:jar:32.0.1-jre:compile - omitted for duplicate)
+[INFO] |  +- commons-cli:commons-cli:jar:1.9.0:compile
+[INFO] |  +- org.apache.commons:commons-math3:jar:3.6.1:compile
+[INFO] |  +- org.apache.httpcomponents:httpclient:jar:4.5.13:compile (version managed from 4.5.13)
+[INFO] |  |  +- org.apache.httpcomponents:httpcore:jar:4.4.13:compile
+[INFO] |  |  +- commons-logging:commons-logging:jar:1.2:compile
+[INFO] |  |  \- (commons-codec:commons-codec:jar:1.11:compile - omitted for conflict with 1.15)
+[INFO] |  +- commons-codec:commons-codec:jar:1.15:compile
+[INFO] |  +- commons-io:commons-io:jar:2.16.1:compile
+[INFO] |  +- commons-net:commons-net:jar:3.9.0:compile
+[INFO] |  +- org.apache.commons:commons-collections4:jar:4.4:compile
+[INFO] |  +- javax.servlet:javax.servlet-api:jar:3.1.0:compile
+[INFO] |  +- jakarta.activation:jakarta.activation-api:jar:1.2.1:runtime
+[INFO] |  +- org.eclipse.jetty:jetty-server:jar:9.4.57.v20241219:compile
+[INFO] |  |  +- (javax.servlet:javax.servlet-api:jar:3.1.0:compile - omitted for duplicate)
+[INFO] |  |  +- org.eclipse.jetty:jetty-http:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  +- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  \- (org.eclipse.jetty:jetty-io:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  \- org.eclipse.jetty:jetty-io:jar:9.4.57.v20241219:compile
+[INFO] |  |     \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  +- org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile
+[INFO] |  +- org.eclipse.jetty:jetty-servlet:jar:9.4.57.v20241219:compile
+[INFO] |  |  +- org.eclipse.jetty:jetty-security:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  \- (org.eclipse.jetty:jetty-server:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  \- org.eclipse.jetty:jetty-util-ajax:jar:9.4.57.v20241219:compile
+[INFO] |  |     \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  +- org.eclipse.jetty:jetty-webapp:jar:9.4.57.v20241219:compile
+[INFO] |  |  +- org.eclipse.jetty:jetty-xml:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  \- (org.eclipse.jetty:jetty-servlet:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  +- javax.servlet.jsp:jsp-api:jar:2.1:runtime
+[INFO] |  +- com.sun.jersey:jersey-core:jar:1.19.4:compile
+[INFO] |  |  \- javax.ws.rs:jsr311-api:jar:1.1.1:compile
+[INFO] |  +- com.sun.jersey:jersey-servlet:jar:1.19.4:compile
+[INFO] |  |  \- (com.sun.jersey:jersey-server:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  +- com.github.pjfanning:jersey-json:jar:1.22.0:compile
+[INFO] |  |  +- (com.sun.jersey:jersey-core:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  |  \- com.sun.xml.bind:jaxb-impl:jar:2.2.3-1:compile
+[INFO] |  |     \- javax.xml.bind:jaxb-api:jar:2.2.2:compile
+[INFO] |  |        +- javax.xml.stream:stax-api:jar:1.0-2:compile
+[INFO] |  |        \- javax.activation:activation:jar:1.1:compile
+[INFO] |  +- org.codehaus.jettison:jettison:jar:1.5.4:compile
+[INFO] |  +- com.sun.jersey:jersey-server:jar:1.19.4:compile
+[INFO] |  |  \- (com.sun.jersey:jersey-core:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  +- ch.qos.reload4j:reload4j:jar:1.2.22:compile (scope not updated to compile)
+[INFO] |  +- org.apache.commons:commons-configuration2:jar:2.10.1:compile
+[INFO] |  |  +- (org.apache.commons:commons-lang3:jar:3.14.0:compile - omitted for conflict with 3.18.0)
+[INFO] |  |  +- (org.apache.commons:commons-text:jar:1.11.0:compile - omitted for conflict with 1.14.0)
+[INFO] |  |  \- (commons-logging:commons-logging:jar:1.3.0:compile - omitted for conflict with 1.2)
+[INFO] |  +- org.apache.commons:commons-lang3:jar:3.18.0:compile
+[INFO] |  +- org.apache.commons:commons-text:jar:1.14.0:compile
+[INFO] |  |  \- (org.apache.commons:commons-lang3:jar:3.18.0:compile - omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- org.slf4j:slf4j-reload4j:jar:1.7.36:compile (scope not updated to compile)
+[INFO] |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  \- (ch.qos.reload4j:reload4j:jar:1.2.19:compile - omitted for conflict with 1.2.22)
+[INFO] |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.4; omitted for duplicate)
+[INFO] |  +- com.google.re2j:re2j:jar:1.1:compile
+[INFO] |  +- com.google.code.gson:gson:jar:2.9.0:compile (version managed from 2.9.0)
+[INFO] |  +- org.apache.hadoop:hadoop-auth:jar:3.4.3:compile
+[INFO] |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  +- (commons-codec:commons-codec:jar:1.15:compile - omitted for duplicate)
+[INFO] |  |  +- (ch.qos.reload4j:reload4j:jar:1.2.22:runtime - omitted for duplicate)
+[INFO] |  |  +- (org.slf4j:slf4j-reload4j:jar:1.7.36:runtime - omitted for duplicate)
+[INFO] |  |  +- (org.apache.httpcomponents:httpclient:jar:4.5.13:compile - version managed from 4.5.13; omitted for duplicate)
+[INFO] |  |  +- com.nimbusds:nimbus-jose-jwt:jar:10.4:compile
+[INFO] |  |  +- (org.apache.zookeeper:zookeeper:jar:3.8.4:compile - omitted for duplicate)
+[INFO] |  |  +- (io.dropwizard.metrics:metrics-core:jar:3.2.4:compile - omitted for duplicate)
+[INFO] |  |  +- org.apache.curator:curator-framework:jar:5.2.0:compile
+[INFO] |  |  |  \- (org.apache.curator:curator-client:jar:5.2.0:compile - omitted for duplicate)
+[INFO] |  |  +- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  +- org.apache.kerby:kerb-util:jar:2.0.3:compile
+[INFO] |  |  |  +- org.apache.kerby:kerby-config:jar:2.0.3:compile
+[INFO] |  |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  \- org.apache.kerby:kerb-crypto:jar:2.0.3:compile
+[INFO] |  |  |     +- (org.apache.kerby:kerby-util:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |     \- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  \- (org.apache.hadoop.thirdparty:hadoop-shaded-guava:jar:1.5.0:compile - omitted for duplicate)
+[INFO] |  +- com.jcraft:jsch:jar:0.1.55:compile
+[INFO] |  +- org.apache.curator:curator-client:jar:5.2.0:compile
+[INFO] |  +- org.apache.curator:curator-recipes:jar:5.2.0:compile
+[INFO] |  |  \- (org.apache.curator:curator-framework:jar:5.2.0:compile - omitted for duplicate)
+[INFO] |  +- com.google.code.findbugs:jsr305:jar:3.0.2:compile
+[INFO] |  +- org.apache.zookeeper:zookeeper:jar:3.8.4:compile
+[INFO] |  |  +- org.apache.zookeeper:zookeeper-jute:jar:3.8.4:compile
+[INFO] |  |  |  \- (org.apache.yetus:audience-annotations:jar:0.12.0:compile - omitted for duplicate)
+[INFO] |  |  \- org.apache.yetus:audience-annotations:jar:0.12.0:compile
+[INFO] |  +- io.netty:netty-handler:jar:4.1.137.Final:compile (version managed from 4.1.127.Final)
+[INFO] |  |  +- io.netty:netty-common:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  +- io.netty:netty-resolver:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  \- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-resolver:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-codec:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |     +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |     \- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  +- io.netty:netty-transport-native-epoll:jar:4.1.137.Final:compile (version managed from 4.1.127.Final)
+[INFO] |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-transport-classes-epoll:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |     +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  +- io.dropwizard.metrics:metrics-core:jar:3.2.4:compile
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.22; omitted for duplicate)
+[INFO] |  +- (org.apache.commons:commons-compress:jar:1.26.1:compile - omitted for duplicate)
+[INFO] |  +- org.bouncycastle:bcprov-jdk18on:jar:1.86:compile (version managed from 1.82)
+[INFO] |  +- org.apache.kerby:kerb-core:jar:2.0.3:compile
+[INFO] |  |  \- org.apache.kerby:kerby-pkix:jar:2.0.3:compile
+[INFO] |  |     +- org.apache.kerby:kerby-asn1:jar:2.0.3:compile
+[INFO] |  |     +- org.apache.kerby:kerby-util:jar:2.0.3:compile
+[INFO] |  |     \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.12.7.1; omitted for duplicate)
+[INFO] |  +- org.codehaus.woodstox:stax2-api:jar:4.2.1:compile
+[INFO] |  +- com.fasterxml.woodstox:woodstox-core:jar:5.4.0:compile
+[INFO] |  |  \- (org.codehaus.woodstox:stax2-api:jar:4.2:compile - omitted for conflict with 4.2.1)
+[INFO] |  +- dnsjava:dnsjava:jar:3.6.1:compile
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  \- (org.xerial.snappy:snappy-java:jar:1.1.10.4:compile - omitted for conflict with 1.1.10.5)
+[INFO] +- org.apache.avro:avro:jar:1.11.4:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile (version managed from 2.14.3)
+[INFO] |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.14.3; omitted for duplicate)
+[INFO] |  +- (org.apache.commons:commons-compress:jar:1.26.2:compile - omitted for conflict with 1.26.1)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- joda-time:joda-time:jar:2.13.1:compile
+[INFO] \- org.slf4j:slf4j-api:jar:1.7.36:compile
+[INFO] 
+[INFO] ------< io.automq.connect.azure:kafka-connect-azure-blob-storage >------
+[INFO] Building kafka-connect-azure-blob-storage 2.2.10                   [3/5]
+[INFO]   from kafka-connect-azure-blob-storage/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ kafka-connect-azure-blob-storage ---
+[INFO] io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[INFO] +- io.automq.connect.azure:azure-storage-common:jar:2.2.10:compile
+[INFO] |  +- io.confluent:kafka-connect-storage-core:jar:12.0.14:compile (version managed from 12.0.14)
+[INFO] |  |  +- (io.confluent:kafka-connect-storage-common:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  |  +- (io.confluent:kafka-connect-avro-data:jar:7.7.11:compile - omitted for conflict with 7.9.6)
+[INFO] |  |  +- (joda-time:joda-time:jar:2.13.1:compile - version managed from 2.13.1; omitted for duplicate)
+[INFO] |  |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] |  +- io.confluent:kafka-connect-storage-common:jar:12.0.14:compile (version managed from 12.0.14)
+[INFO] |  |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] |  +- (io.confluent:kafka-connect-storage-partitioner:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  +- io.confluent:kafka-connect-storage-format:jar:12.0.14:compile (version managed from 12.0.14)
+[INFO] |  |  +- (io.confluent:kafka-connect-avro-data:jar:7.7.11:compile - omitted for conflict with 7.9.6)
+[INFO] |  |  +- org.apache.parquet:parquet-column:jar:1.15.2:compile
+[INFO] |  |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.apache.parquet:parquet-encoding:jar:1.15.2:compile
+[INFO] |  |  |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  |  +- (org.apache.parquet:parquet-avro:jar:1.15.2:compile - version managed from 1.15.2; omitted for duplicate)
+[INFO] |  |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] |  +- io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[INFO] |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.5; omitted for duplicate)
+[INFO] |  |  +- (io.confluent:kafka-avro-serializer:jar:7.9.6:compile - omitted for duplicate)
+[INFO] |  |  +- io.confluent:kafka-schema-converter:jar:7.9.6:compile
+[INFO] |  |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  +- io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[INFO] |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.5; omitted for duplicate)
+[INFO] |  |  +- (org.apache.commons:commons-compress:jar:1.26.1:compile - omitted for conflict with 1.27.1)
+[INFO] |  |  +- io.confluent:kafka-schema-serializer:jar:7.9.6:compile
+[INFO] |  |  |  +- (io.confluent:kafka-schema-registry-client:jar:7.9.6:compile - omitted for duplicate)
+[INFO] |  |  |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.21.5:compile (version managed from 2.16.0)
+[INFO] |  |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  |  |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  |  +- io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[INFO] |  |  |  +- (org.yaml:snakeyaml:jar:2.0:compile - omitted for conflict with 2.4)
+[INFO] |  |  |  +- (org.apache.kafka:kafka-clients:jar:3.9.1:compile - version managed from 7.9.6-ccs; omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.5; omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.commons:commons-compress:jar:1.26.1:compile - omitted for conflict with 1.27.1)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.16.0; omitted for duplicate)
+[INFO] |  |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.5:compile (version managed from 2.16.0)
+[INFO] |  |  |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  +- io.swagger.core.v3:swagger-annotations:jar:2.1.10:compile
+[INFO] |  |  |  +- (com.google.guava:guava:jar:32.0.1-jre:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  |  +- com.google.guava:guava:jar:32.0.1-jre:compile
+[INFO] |  |  |  +- com.google.guava:failureaccess:jar:1.0.1:compile
+[INFO] |  |  |  +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
+[INFO] |  |  |  +- (com.google.code.findbugs:jsr305:jar:3.0.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.checkerframework:checker-qual:jar:3.33.0:compile
+[INFO] |  |  |  +- com.google.errorprone:error_prone_annotations:jar:2.18.0:compile
+[INFO] |  |  |  \- com.google.j2objc:j2objc-annotations:jar:2.8:compile
+[INFO] |  |  +- io.confluent:logredactor:jar:1.0.17:compile
+[INFO] |  |  |  +- (com.google.re2j:re2j:jar:1.6:compile - omitted for conflict with 1.1)
+[INFO] |  |  |  +- io.confluent:logredactor-metrics:jar:1.0.17:compile
+[INFO] |  |  |  +- com.eclipsesource.minimal-json:minimal-json:jar:0.9.5:compile
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  +- (com.microsoft.azure:azure-storage-blob:jar:11.0.0:compile - version managed from 11.0.0; omitted for duplicate)
+[INFO] |  +- org.apache.parquet:parquet-avro:jar:1.15.2:compile (version managed from 1.15.2)
+[INFO] |  |  +- (org.apache.parquet:parquet-column:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  +- org.apache.parquet:parquet-hadoop:jar:1.15.2:compile
+[INFO] |  |  |  +- (org.apache.parquet:parquet-column:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.apache.parquet:parquet-format-structures:jar:1.15.2:compile
+[INFO] |  |  |  |  \- (javax.annotation:javax.annotation-api:jar:1.3.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.apache.parquet:parquet-jackson:jar:1.15.2:runtime
+[INFO] |  |  |  +- (org.xerial.snappy:snappy-java:jar:1.1.10.7:compile - omitted for conflict with 1.1.10.5)
+[INFO] |  |  |  +- io.airlift:aircompressor:jar:2.0.2:compile
+[INFO] |  |  |  +- commons-pool:commons-pool:jar:1.6:compile
+[INFO] |  |  |  +- (com.github.luben:zstd-jni:jar:1.5.6-6:compile - omitted for conflict with 1.5.6-4)
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  |  +- org.apache.parquet:parquet-common:jar:1.15.2:compile
+[INFO] |  |  |  +- (org.apache.parquet:parquet-format-structures:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.4; omitted for duplicate)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  +- org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[INFO] |  |  +- org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25:jar:1.5.0:compile
+[INFO] |  |  +- org.apache.hadoop:hadoop-annotations:jar:3.4.3:compile
+[INFO] |  |  +- org.apache.hadoop.thirdparty:hadoop-shaded-guava:jar:1.5.0:compile
+[INFO] |  |  +- (com.google.guava:guava:jar:32.0.1-jre:compile - omitted for duplicate)
+[INFO] |  |  +- commons-cli:commons-cli:jar:1.9.0:compile
+[INFO] |  |  +- org.apache.commons:commons-math3:jar:3.6.1:compile
+[INFO] |  |  +- (org.apache.httpcomponents:httpclient:jar:4.5.13:compile - version managed from 4.5.13; omitted for duplicate)
+[INFO] |  |  +- (commons-codec:commons-codec:jar:1.15:compile - omitted for conflict with 1.11)
+[INFO] |  |  +- (commons-io:commons-io:jar:2.16.1:compile - omitted for conflict with 2.14.0)
+[INFO] |  |  +- commons-net:commons-net:jar:3.9.0:compile
+[INFO] |  |  +- (org.apache.commons:commons-collections4:jar:4.4:compile - omitted for conflict with 4.5.0)
+[INFO] |  |  +- javax.servlet:javax.servlet-api:jar:3.1.0:compile
+[INFO] |  |  +- jakarta.activation:jakarta.activation-api:jar:1.2.1:runtime
+[INFO] |  |  +- org.eclipse.jetty:jetty-server:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  +- (javax.servlet:javax.servlet-api:jar:3.1.0:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.eclipse.jetty:jetty-http:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  +- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- (org.eclipse.jetty:jetty-io:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  \- org.eclipse.jetty:jetty-io:jar:9.4.57.v20241219:compile
+[INFO] |  |  |     \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  +- org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile
+[INFO] |  |  +- org.eclipse.jetty:jetty-servlet:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  +- org.eclipse.jetty:jetty-security:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  \- (org.eclipse.jetty:jetty-server:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  \- org.eclipse.jetty:jetty-util-ajax:jar:9.4.57.v20241219:compile
+[INFO] |  |  |     \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  +- org.eclipse.jetty:jetty-webapp:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  +- org.eclipse.jetty:jetty-xml:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  \- (org.eclipse.jetty:jetty-servlet:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  +- javax.servlet.jsp:jsp-api:jar:2.1:runtime
+[INFO] |  |  +- com.sun.jersey:jersey-core:jar:1.19.4:compile
+[INFO] |  |  |  \- javax.ws.rs:jsr311-api:jar:1.1.1:compile
+[INFO] |  |  +- com.sun.jersey:jersey-servlet:jar:1.19.4:compile
+[INFO] |  |  |  \- (com.sun.jersey:jersey-server:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  |  +- com.github.pjfanning:jersey-json:jar:1.22.0:compile
+[INFO] |  |  |  +- (com.sun.jersey:jersey-core:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  |  |  \- com.sun.xml.bind:jaxb-impl:jar:2.2.3-1:compile
+[INFO] |  |  |     \- javax.xml.bind:jaxb-api:jar:2.2.2:compile
+[INFO] |  |  |        +- javax.xml.stream:stax-api:jar:1.0-2:compile
+[INFO] |  |  |        \- javax.activation:activation:jar:1.1:compile
+[INFO] |  |  +- org.codehaus.jettison:jettison:jar:1.5.4:compile
+[INFO] |  |  +- com.sun.jersey:jersey-server:jar:1.19.4:compile
+[INFO] |  |  |  \- (com.sun.jersey:jersey-core:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  |  +- ch.qos.reload4j:reload4j:jar:1.2.22:compile (scope not updated to compile)
+[INFO] |  |  +- org.apache.commons:commons-configuration2:jar:2.10.1:compile
+[INFO] |  |  |  +- (org.apache.commons:commons-lang3:jar:3.14.0:compile - omitted for conflict with 3.17.0)
+[INFO] |  |  |  +- (org.apache.commons:commons-text:jar:1.11.0:compile - omitted for conflict with 1.14.0)
+[INFO] |  |  |  \- (commons-logging:commons-logging:jar:1.3.0:compile - omitted for conflict with 1.2)
+[INFO] |  |  +- (org.apache.commons:commons-lang3:jar:3.18.0:compile - omitted for conflict with 3.17.0)
+[INFO] |  |  +- org.apache.commons:commons-text:jar:1.14.0:compile
+[INFO] |  |  |  \- (org.apache.commons:commons-lang3:jar:3.18.0:compile - omitted for conflict with 3.17.0)
+[INFO] |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  +- org.slf4j:slf4j-reload4j:jar:1.7.36:compile (scope not updated to compile)
+[INFO] |  |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  \- (ch.qos.reload4j:reload4j:jar:1.2.19:compile - omitted for conflict with 1.2.22)
+[INFO] |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.4; omitted for duplicate)
+[INFO] |  |  +- com.google.re2j:re2j:jar:1.1:compile
+[INFO] |  |  +- (com.google.code.gson:gson:jar:2.9.0:compile - version managed from 2.9.0; omitted for duplicate)
+[INFO] |  |  +- org.apache.hadoop:hadoop-auth:jar:3.4.3:compile
+[INFO] |  |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  +- (commons-codec:commons-codec:jar:1.15:compile - omitted for conflict with 1.11)
+[INFO] |  |  |  +- (ch.qos.reload4j:reload4j:jar:1.2.22:runtime - omitted for duplicate)
+[INFO] |  |  |  +- (org.slf4j:slf4j-reload4j:jar:1.7.36:runtime - omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.httpcomponents:httpclient:jar:4.5.13:compile - version managed from 4.5.13; omitted for duplicate)
+[INFO] |  |  |  +- com.nimbusds:nimbus-jose-jwt:jar:10.4:compile
+[INFO] |  |  |  +- (org.apache.zookeeper:zookeeper:jar:3.8.4:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.dropwizard.metrics:metrics-core:jar:3.2.4:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.apache.curator:curator-framework:jar:5.2.0:compile
+[INFO] |  |  |  |  \- (org.apache.curator:curator-client:jar:5.2.0:compile - omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.apache.kerby:kerb-util:jar:2.0.3:compile
+[INFO] |  |  |  |  +- org.apache.kerby:kerby-config:jar:2.0.3:compile
+[INFO] |  |  |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  |  +- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- org.apache.kerby:kerb-crypto:jar:2.0.3:compile
+[INFO] |  |  |  |     +- (org.apache.kerby:kerby-util:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  |     \- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  \- (org.apache.hadoop.thirdparty:hadoop-shaded-guava:jar:1.5.0:compile - omitted for duplicate)
+[INFO] |  |  +- com.jcraft:jsch:jar:0.1.55:compile
+[INFO] |  |  +- org.apache.curator:curator-client:jar:5.2.0:compile
+[INFO] |  |  +- org.apache.curator:curator-recipes:jar:5.2.0:compile
+[INFO] |  |  |  \- (org.apache.curator:curator-framework:jar:5.2.0:compile - omitted for duplicate)
+[INFO] |  |  +- com.google.code.findbugs:jsr305:jar:3.0.2:compile
+[INFO] |  |  +- org.apache.zookeeper:zookeeper:jar:3.8.4:compile
+[INFO] |  |  |  +- org.apache.zookeeper:zookeeper-jute:jar:3.8.4:compile
+[INFO] |  |  |  |  \- (org.apache.yetus:audience-annotations:jar:0.12.0:compile - omitted for duplicate)
+[INFO] |  |  |  \- org.apache.yetus:audience-annotations:jar:0.12.0:compile
+[INFO] |  |  +- (io.netty:netty-handler:jar:4.1.137.Final:compile - version managed from 4.1.127.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport-native-epoll:jar:4.1.137.Final:compile (version managed from 4.1.127.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- io.netty:netty-transport-classes-epoll:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |     +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.dropwizard.metrics:metrics-core:jar:3.2.4:compile
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.22; omitted for duplicate)
+[INFO] |  |  +- (org.apache.commons:commons-compress:jar:1.26.1:compile - omitted for conflict with 1.27.1)
+[INFO] |  |  +- org.bouncycastle:bcprov-jdk18on:jar:1.86:compile (version managed from 1.82)
+[INFO] |  |  +- org.apache.kerby:kerb-core:jar:2.0.3:compile
+[INFO] |  |  |  \- org.apache.kerby:kerby-pkix:jar:2.0.3:compile
+[INFO] |  |  |     +- org.apache.kerby:kerby-asn1:jar:2.0.3:compile
+[INFO] |  |  |     +- org.apache.kerby:kerby-util:jar:2.0.3:compile
+[INFO] |  |  |     \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.12.7.1; omitted for duplicate)
+[INFO] |  |  +- org.codehaus.woodstox:stax2-api:jar:4.2.1:compile
+[INFO] |  |  +- com.fasterxml.woodstox:woodstox-core:jar:5.4.0:compile
+[INFO] |  |  |  \- (org.codehaus.woodstox:stax2-api:jar:4.2:compile - omitted for conflict with 4.2.1)
+[INFO] |  |  +- dnsjava:dnsjava:jar:3.6.1:compile
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  \- (org.xerial.snappy:snappy-java:jar:1.1.10.4:compile - omitted for conflict with 1.1.10.5)
+[INFO] |  +- org.apache.avro:avro:jar:1.11.4:compile (version managed from 1.11.4)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.14.3; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.14.3; omitted for duplicate)
+[INFO] |  |  +- (org.apache.commons:commons-compress:jar:1.26.2:compile - omitted for conflict with 1.27.1)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- joda-time:joda-time:jar:2.13.1:compile (version managed from 2.13.1)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- org.apache.kafka:connect-api:jar:3.9.1:provided
+[INFO] |  +- (org.apache.kafka:kafka-clients:jar:3.9.1:provided - version managed from 3.9.1; omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:1.7.36:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  \- javax.ws.rs:javax.ws.rs-api:jar:2.1.1:provided
+[INFO] +- org.apache.kafka:kafka-clients:jar:3.9.1:provided (scope not updated to compile)
+[INFO] |  +- com.github.luben:zstd-jni:jar:1.5.6-4:compile (scope not updated to compile)
+[INFO] |  +- org.lz4:lz4-java:jar:1.8.0:provided
+[INFO] |  +- org.xerial.snappy:snappy-java:jar:1.1.10.5:compile (scope not updated to compile)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- io.confluent:kafka-connect-storage-partitioner:jar:12.0.14:compile
+[INFO] |  +- (io.confluent:kafka-connect-storage-core:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  +- (joda-time:joda-time:jar:2.13.1:compile - version managed from 2.13.1; omitted for duplicate)
+[INFO] |  +- jline:jline:jar:2.12.1:compile
+[INFO] |  \- io.confluent:common-utils:jar:7.7.11:compile
+[INFO] |     \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- com.microsoft.azure:azure-storage-blob:jar:11.0.0:compile
+[INFO] |  +- (com.microsoft.rest.v2:client-runtime:jar:2.1.1:compile - version managed from 2.1.0; omitted for duplicate)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.25; omitted for duplicate)
+[INFO] +- com.microsoft.rest.v2:client-runtime:jar:2.1.1:compile
+[INFO] |  +- io.netty:netty-handler:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  +- io.netty:netty-common:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  +- io.netty:netty-resolver:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  \- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-resolver:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-codec:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |     +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |     \- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  +- io.netty:netty-handler-proxy:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-socks:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  \- (io.netty:netty-codec-http:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  +- io.netty:netty-buffer:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  \- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  +- io.netty:netty-codec-http:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  \- (io.netty:netty-handler:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.5:compile (version managed from 2.9.6)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.21.5:compile (version managed from 2.9.6)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  +- (org.codehaus.woodstox:stax2-api:jar:4.2.2:compile - omitted for conflict with 4.2.1)
+[INFO] |  |  \- (com.fasterxml.woodstox:woodstox-core:jar:7.1.1:compile - omitted for conflict with 5.4.0)
+[INFO] |  +- io.reactivex.rxjava2:rxjava:jar:2.2.0:compile
+[INFO] |  |  \- org.reactivestreams:reactive-streams:jar:1.0.2:compile
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.22; omitted for duplicate)
+[INFO] +- com.azure:azure-core:jar:1.56.0:compile
+[INFO] |  +- com.azure:azure-json:jar:1.5.0:compile
+[INFO] |  +- com.azure:azure-xml:jar:1.2.0:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile (version managed from 2.18.4)
+[INFO] |  +- com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile (version managed from 2.18.4.1)
+[INFO] |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile (version managed from 2.18.4)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  +- (com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.5:compile - version managed from 2.18.4; omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  \- io.projectreactor:reactor-core:jar:3.7.8:compile
+[INFO] |     \- (org.reactivestreams:reactive-streams:jar:1.0.4:compile - omitted for conflict with 1.0.2)
+[INFO] +- com.google.code.gson:gson:jar:2.9.0:compile
+[INFO] +- org.apache.httpcomponents:httpclient:jar:4.5.13:compile (scope not updated to compile)
+[INFO] |  +- org.apache.httpcomponents:httpcore:jar:4.4.13:compile
+[INFO] |  +- commons-logging:commons-logging:jar:1.2:compile
+[INFO] |  \- commons-codec:commons-codec:jar:1.11:compile
+[INFO] +- io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[INFO] |  +- io.prometheus:simpleclient:jar:0.16.0:compile
+[INFO] |  |  +- io.prometheus:simpleclient_tracer_otel:jar:0.16.0:compile
+[INFO] |  |  |  \- io.prometheus:simpleclient_tracer_common:jar:0.16.0:compile
+[INFO] |  |  \- io.prometheus:simpleclient_tracer_otel_agent:jar:0.16.0:compile
+[INFO] |  |     \- (io.prometheus:simpleclient_tracer_common:jar:0.16.0:compile - omitted for duplicate)
+[INFO] |  +- io.prometheus:simpleclient_httpserver:jar:0.16.0:compile
+[INFO] |  |  +- (io.prometheus:simpleclient:jar:0.16.0:compile - omitted for duplicate)
+[INFO] |  |  \- io.prometheus:simpleclient_common:jar:0.16.0:compile
+[INFO] |  |     \- (io.prometheus:simpleclient:jar:0.16.0:compile - omitted for duplicate)
+[INFO] |  +- io.kubernetes:client-java-api:jar:24.0.0-legacy:compile
+[INFO] |  |  +- javax.annotation:javax.annotation-api:jar:1.3.2:compile
+[INFO] |  |  +- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:compile
+[INFO] |  |  +- io.swagger:swagger-annotations:jar:1.6.16:compile
+[INFO] |  |  +- com.squareup.okhttp3:okhttp:jar:4.12.0:compile
+[INFO] |  |  |  +- com.squareup.okio:okio:jar:3.6.0:compile
+[INFO] |  |  |  |  \- com.squareup.okio:okio-jvm:jar:3.6.0:compile
+[INFO] |  |  |  |     +- (org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.9.10:compile - omitted for conflict with 1.8.21)
+[INFO] |  |  |  |     \- org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10:compile
+[INFO] |  |  |  \- org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:compile
+[INFO] |  |  |     +- org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:compile
+[INFO] |  |  |     |  +- (org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.8.21:compile - omitted for conflict with 1.9.10)
+[INFO] |  |  |     |  \- org.jetbrains:annotations:jar:13.0:compile
+[INFO] |  |  |     \- org.jetbrains.kotlin:kotlin-stdlib-jdk7:jar:1.8.21:compile
+[INFO] |  |  |        \- (org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:compile - omitted for duplicate)
+[INFO] |  |  +- com.squareup.okhttp3:logging-interceptor:jar:4.12.0:compile
+[INFO] |  |  |  +- (com.squareup.okhttp3:okhttp:jar:4.12.0:compile - omitted for duplicate)
+[INFO] |  |  |  \- (org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:compile - omitted for duplicate)
+[INFO] |  |  +- (com.google.code.gson:gson:jar:2.9.0:compile - version managed from 2.13.1; omitted for duplicate)
+[INFO] |  |  +- io.gsonfire:gson-fire:jar:1.9.0:compile
+[INFO] |  |  |  \- (com.google.code.gson:gson:jar:2.9.0:compile - version managed from 2.10.1; omitted for duplicate)
+[INFO] |  |  +- (org.apache.commons:commons-lang3:jar:3.17.0:compile - omitted for duplicate)
+[INFO] |  |  +- (com.google.code.findbugs:jsr305:jar:3.0.2:compile - omitted for duplicate)
+[INFO] |  |  +- jakarta.ws.rs:jakarta.ws.rs-api:jar:4.0.0:compile
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.19.0; omitted for duplicate)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.19.0; omitted for duplicate)
+[INFO] |  +- io.kubernetes:client-java-proto:jar:24.0.0-legacy:compile
+[INFO] |  |  \- (com.google.protobuf:protobuf-java:jar:3.25.3:compile - omitted for duplicate)
+[INFO] |  +- org.yaml:snakeyaml:jar:2.4:compile
+[INFO] |  +- (commons-codec:commons-codec:jar:1.18.0:compile - omitted for conflict with 1.11)
+[INFO] |  +- org.apache.commons:commons-compress:jar:1.27.1:compile
+[INFO] |  |  +- (commons-codec:commons-codec:jar:1.17.1:compile - omitted for conflict with 1.11)
+[INFO] |  |  +- (commons-io:commons-io:jar:2.16.1:compile - omitted for conflict with 2.14.0)
+[INFO] |  |  \- (org.apache.commons:commons-lang3:jar:3.16.0:compile - omitted for conflict with 3.17.0)
+[INFO] |  +- org.apache.commons:commons-lang3:jar:3.17.0:compile
+[INFO] |  +- (commons-io:commons-io:jar:2.19.0:compile - omitted for conflict with 2.14.0)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 2.0.17; omitted for duplicate)
+[INFO] |  +- org.bouncycastle:bcpkix-jdk18on:jar:1.86:compile (version managed from 1.80)
+[INFO] |  |  \- org.bouncycastle:bcutil-jdk18on:jar:1.86:compile (version managed from 1.86)
+[INFO] |  |     \- (org.bouncycastle:bcprov-jdk18on:jar:1.86:compile - version managed from 1.86; omitted for duplicate)
+[INFO] |  +- com.microsoft.azure:adal4j:jar:1.6.7:compile
+[INFO] |  |  +- com.nimbusds:oauth2-oidc-sdk:jar:9.4:compile
+[INFO] |  |  |  +- com.github.stephenc.jcip:jcip-annotations:jar:1.0-1:compile
+[INFO] |  |  |  +- com.nimbusds:content-type:jar:2.1:compile
+[INFO] |  |  |  +- net.minidev:json-smart:jar:2.4.2:compile
+[INFO] |  |  |  |  \- net.minidev:accessors-smart:jar:2.4.2:compile
+[INFO] |  |  |  |     \- org.ow2.asm:asm:jar:8.0.1:compile
+[INFO] |  |  |  +- com.nimbusds:lang-tag:jar:1.5:compile
+[INFO] |  |  |  \- (com.nimbusds:nimbus-jose-jwt:jar:9.8.1:compile - omitted for conflict with 10.4)
+[INFO] |  |  +- (com.google.code.gson:gson:jar:2.9.0:compile - version managed from 2.8.0; omitted for duplicate)
+[INFO] |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.21; omitted for duplicate)
+[INFO] |  |  +- (commons-codec:commons-codec:jar:1.14:compile - omitted for conflict with 1.11)
+[INFO] |  |  \- (org.apache.commons:commons-lang3:jar:3.5:compile - omitted for conflict with 3.17.0)
+[INFO] |  +- com.amazonaws:aws-java-sdk-sts:jar:1.12.783:compile
+[INFO] |  |  +- com.amazonaws:aws-java-sdk-core:jar:1.12.783:compile
+[INFO] |  |  |  +- (commons-logging:commons-logging:jar:1.1.3:compile - omitted for conflict with 1.2)
+[INFO] |  |  |  +- (commons-codec:commons-codec:jar:1.15:compile - omitted for conflict with 1.11)
+[INFO] |  |  |  +- (org.apache.httpcomponents:httpclient:jar:4.5.13:compile - version managed from 4.5.13; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.17.2; omitted for duplicate)
+[INFO] |  |  |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-cbor:jar:2.21.5:compile (version managed from 2.17.2)
+[INFO] |  |  |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  \- (joda-time:joda-time:jar:2.13.1:compile - version managed from 2.12.7; omitted for duplicate)
+[INFO] |  |  \- com.amazonaws:jmespath-java:jar:1.12.783:compile
+[INFO] |  |     \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.17.2; omitted for duplicate)
+[INFO] |  +- com.google.protobuf:protobuf-java:jar:3.25.3:compile
+[INFO] |  +- org.apache.commons:commons-collections4:jar:4.5.0:compile
+[INFO] |  \- org.bitbucket.b_c:jose4j:jar:0.9.6:compile
+[INFO] |     \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- commons-io:commons-io:jar:2.14.0:compile
+[INFO] +- org.slf4j:slf4j-api:jar:1.7.36:compile
+[INFO] \- org.junit.jupiter:junit-jupiter:jar:5.11.4:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test
+[INFO]    |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO]    |  +- org.junit.platform:junit-platform-commons:jar:1.11.4:test
+[INFO]    |  |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO]    |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-params:jar:5.11.4:test
+[INFO]    |  +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test - omitted for duplicate)
+[INFO]    |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO]    \- org.junit.jupiter:junit-jupiter-engine:jar:5.11.4:test
+[INFO]       +- org.junit.platform:junit-platform-engine:jar:1.11.4:test
+[INFO]       |  +- (org.opentest4j:opentest4j:jar:1.3.0:test - omitted for duplicate)
+[INFO]       |  +- (org.junit.platform:junit-platform-commons:jar:1.11.4:test - omitted for duplicate)
+[INFO]       |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO]       +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test - omitted for duplicate)
+[INFO]       \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] 
+[INFO] -----< io.automq.connect.azure:azure-blob-storage-sink-connector >------
+[INFO] Building azure-blob-storage-sink-connector 2.2.10                  [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ azure-blob-storage-sink-connector ---
+[INFO] io.automq.connect.azure:azure-blob-storage-sink-connector:pom:2.2.10
+[INFO] +- io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10:compile
+[INFO] |  +- io.automq.connect.azure:azure-storage-common:jar:2.2.10:compile
+[INFO] |  |  +- io.confluent:kafka-connect-storage-core:jar:12.0.14:compile (version managed from 12.0.14)
+[INFO] |  |  |  +- (io.confluent:kafka-connect-storage-common:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  |  |  +- (io.confluent:kafka-connect-avro-data:jar:7.7.11:compile - omitted for conflict with 7.9.6)
+[INFO] |  |  |  +- (joda-time:joda-time:jar:2.13.1:compile - version managed from 2.13.1; omitted for duplicate)
+[INFO] |  |  |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] |  |  +- io.confluent:kafka-connect-storage-common:jar:12.0.14:compile (version managed from 12.0.14)
+[INFO] |  |  |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] |  |  +- (io.confluent:kafka-connect-storage-partitioner:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  |  +- (io.confluent:kafka-connect-storage-format:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  |  +- (io.confluent:kafka-connect-avro-data:jar:7.9.6:compile - omitted for duplicate)
+[INFO] |  |  +- (io.confluent:kafka-avro-serializer:jar:7.9.6:compile - omitted for duplicate)
+[INFO] |  |  +- (com.microsoft.azure:azure-storage-blob:jar:11.0.0:compile - version managed from 11.0.0; omitted for duplicate)
+[INFO] |  |  +- (org.apache.parquet:parquet-avro:jar:1.15.2:compile - version managed from 1.15.2; omitted for duplicate)
+[INFO] |  |  +- org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[INFO] |  |  |  +- org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25:jar:1.5.0:compile
+[INFO] |  |  |  +- org.apache.hadoop:hadoop-annotations:jar:3.4.3:compile
+[INFO] |  |  |  +- org.apache.hadoop.thirdparty:hadoop-shaded-guava:jar:1.5.0:compile
+[INFO] |  |  |  +- (com.google.guava:guava:jar:32.0.1-jre:compile - omitted for duplicate)
+[INFO] |  |  |  +- commons-cli:commons-cli:jar:1.9.0:compile
+[INFO] |  |  |  +- org.apache.commons:commons-math3:jar:3.6.1:compile
+[INFO] |  |  |  +- (org.apache.httpcomponents:httpclient:jar:4.5.13:compile - version managed from 4.5.13; omitted for duplicate)
+[INFO] |  |  |  +- (commons-codec:commons-codec:jar:1.15:compile - omitted for conflict with 1.11)
+[INFO] |  |  |  +- (commons-io:commons-io:jar:2.16.1:compile - omitted for conflict with 2.14.0)
+[INFO] |  |  |  +- commons-net:commons-net:jar:3.9.0:compile
+[INFO] |  |  |  +- (org.apache.commons:commons-collections4:jar:4.4:compile - omitted for conflict with 4.5.0)
+[INFO] |  |  |  +- javax.servlet:javax.servlet-api:jar:3.1.0:compile
+[INFO] |  |  |  +- jakarta.activation:jakarta.activation-api:jar:1.2.1:runtime
+[INFO] |  |  |  +- org.eclipse.jetty:jetty-server:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  +- (javax.servlet:javax.servlet-api:jar:3.1.0:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- org.eclipse.jetty:jetty-http:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  |  +- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  |  |  \- (org.eclipse.jetty:jetty-io:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- org.eclipse.jetty:jetty-io:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |     \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  +- org.eclipse.jetty:jetty-servlet:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  +- org.eclipse.jetty:jetty-security:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  |  \- (org.eclipse.jetty:jetty-server:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- org.eclipse.jetty:jetty-util-ajax:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |     \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.eclipse.jetty:jetty-webapp:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  +- org.eclipse.jetty:jetty-xml:jar:9.4.57.v20241219:compile
+[INFO] |  |  |  |  |  \- (org.eclipse.jetty:jetty-util:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- (org.eclipse.jetty:jetty-servlet:jar:9.4.57.v20241219:compile - omitted for duplicate)
+[INFO] |  |  |  +- javax.servlet.jsp:jsp-api:jar:2.1:runtime
+[INFO] |  |  |  +- com.sun.jersey:jersey-core:jar:1.19.4:compile
+[INFO] |  |  |  |  \- javax.ws.rs:jsr311-api:jar:1.1.1:compile
+[INFO] |  |  |  +- com.sun.jersey:jersey-servlet:jar:1.19.4:compile
+[INFO] |  |  |  |  \- (com.sun.jersey:jersey-server:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  |  |  +- com.github.pjfanning:jersey-json:jar:1.22.0:compile
+[INFO] |  |  |  |  +- (com.sun.jersey:jersey-core:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- com.sun.xml.bind:jaxb-impl:jar:2.2.3-1:compile
+[INFO] |  |  |  |     \- javax.xml.bind:jaxb-api:jar:2.2.2:compile
+[INFO] |  |  |  |        +- javax.xml.stream:stax-api:jar:1.0-2:compile
+[INFO] |  |  |  |        \- javax.activation:activation:jar:1.1:compile
+[INFO] |  |  |  +- org.codehaus.jettison:jettison:jar:1.5.4:compile
+[INFO] |  |  |  +- com.sun.jersey:jersey-server:jar:1.19.4:compile
+[INFO] |  |  |  |  \- (com.sun.jersey:jersey-core:jar:1.19.4:compile - omitted for duplicate)
+[INFO] |  |  |  +- ch.qos.reload4j:reload4j:jar:1.2.22:compile (scope not updated to compile)
+[INFO] |  |  |  +- org.apache.commons:commons-configuration2:jar:2.10.1:compile
+[INFO] |  |  |  |  +- (org.apache.commons:commons-lang3:jar:3.14.0:compile - omitted for conflict with 3.17.0)
+[INFO] |  |  |  |  +- (org.apache.commons:commons-text:jar:1.11.0:compile - omitted for conflict with 1.14.0)
+[INFO] |  |  |  |  \- (commons-logging:commons-logging:jar:1.3.0:compile - omitted for conflict with 1.2)
+[INFO] |  |  |  +- (org.apache.commons:commons-lang3:jar:3.18.0:compile - omitted for conflict with 3.17.0)
+[INFO] |  |  |  +- org.apache.commons:commons-text:jar:1.14.0:compile
+[INFO] |  |  |  |  \- (org.apache.commons:commons-lang3:jar:3.18.0:compile - omitted for conflict with 3.17.0)
+[INFO] |  |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  +- org.slf4j:slf4j-reload4j:jar:1.7.36:compile (scope not updated to compile)
+[INFO] |  |  |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  |  \- (ch.qos.reload4j:reload4j:jar:1.2.19:compile - omitted for conflict with 1.2.22)
+[INFO] |  |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.4; omitted for duplicate)
+[INFO] |  |  |  +- (com.google.re2j:re2j:jar:1.1:compile - omitted for conflict with 1.6)
+[INFO] |  |  |  +- (com.google.code.gson:gson:jar:2.9.0:compile - version managed from 2.9.0; omitted for duplicate)
+[INFO] |  |  |  +- org.apache.hadoop:hadoop-auth:jar:3.4.3:compile
+[INFO] |  |  |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  |  +- (commons-codec:commons-codec:jar:1.15:compile - omitted for conflict with 1.11)
+[INFO] |  |  |  |  +- (ch.qos.reload4j:reload4j:jar:1.2.22:runtime - omitted for duplicate)
+[INFO] |  |  |  |  +- (org.slf4j:slf4j-reload4j:jar:1.7.36:runtime - omitted for duplicate)
+[INFO] |  |  |  |  +- (org.apache.httpcomponents:httpclient:jar:4.5.13:compile - version managed from 4.5.13; omitted for duplicate)
+[INFO] |  |  |  |  +- com.nimbusds:nimbus-jose-jwt:jar:10.4:compile
+[INFO] |  |  |  |  +- (org.apache.zookeeper:zookeeper:jar:3.8.4:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- (io.dropwizard.metrics:metrics-core:jar:3.2.4:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- org.apache.curator:curator-framework:jar:5.2.0:compile
+[INFO] |  |  |  |  |  \- (org.apache.curator:curator-client:jar:5.2.0:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- org.apache.kerby:kerb-util:jar:2.0.3:compile
+[INFO] |  |  |  |  |  +- org.apache.kerby:kerby-config:jar:2.0.3:compile
+[INFO] |  |  |  |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  |  |  +- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  |  |  \- org.apache.kerby:kerb-crypto:jar:2.0.3:compile
+[INFO] |  |  |  |  |     +- (org.apache.kerby:kerby-util:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  |  |     \- (org.apache.kerby:kerb-core:jar:2.0.3:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- (org.apache.hadoop.thirdparty:hadoop-shaded-guava:jar:1.5.0:compile - omitted for duplicate)
+[INFO] |  |  |  +- com.jcraft:jsch:jar:0.1.55:compile
+[INFO] |  |  |  +- org.apache.curator:curator-client:jar:5.2.0:compile
+[INFO] |  |  |  +- org.apache.curator:curator-recipes:jar:5.2.0:compile
+[INFO] |  |  |  |  \- (org.apache.curator:curator-framework:jar:5.2.0:compile - omitted for duplicate)
+[INFO] |  |  |  +- (com.google.code.findbugs:jsr305:jar:3.0.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.apache.zookeeper:zookeeper:jar:3.8.4:compile
+[INFO] |  |  |  |  +- org.apache.zookeeper:zookeeper-jute:jar:3.8.4:compile
+[INFO] |  |  |  |  |  \- (org.apache.yetus:audience-annotations:jar:0.12.0:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- org.apache.yetus:audience-annotations:jar:0.12.0:compile
+[INFO] |  |  |  +- (io.netty:netty-handler:jar:4.1.137.Final:compile - version managed from 4.1.127.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-transport-native-epoll:jar:4.1.137.Final:compile (version managed from 4.1.127.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- io.netty:netty-transport-classes-epoll:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  |     +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |     +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |     +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.dropwizard.metrics:metrics-core:jar:3.2.4:compile
+[INFO] |  |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.22; omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.commons:commons-compress:jar:1.26.1:compile - omitted for duplicate)
+[INFO] |  |  |  +- org.bouncycastle:bcprov-jdk18on:jar:1.86:compile (version managed from 1.82)
+[INFO] |  |  |  +- org.apache.kerby:kerb-core:jar:2.0.3:compile
+[INFO] |  |  |  |  \- org.apache.kerby:kerby-pkix:jar:2.0.3:compile
+[INFO] |  |  |  |     +- org.apache.kerby:kerby-asn1:jar:2.0.3:compile
+[INFO] |  |  |  |     +- org.apache.kerby:kerby-util:jar:2.0.3:compile
+[INFO] |  |  |  |     \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.12.7.1; omitted for duplicate)
+[INFO] |  |  |  +- org.codehaus.woodstox:stax2-api:jar:4.2.1:compile
+[INFO] |  |  |  +- com.fasterxml.woodstox:woodstox-core:jar:5.4.0:compile
+[INFO] |  |  |  |  \- (org.codehaus.woodstox:stax2-api:jar:4.2:compile - omitted for conflict with 4.2.1)
+[INFO] |  |  |  +- dnsjava:dnsjava:jar:3.6.1:compile
+[INFO] |  |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  |  \- org.xerial.snappy:snappy-java:jar:1.1.10.4:compile (scope not updated to compile)
+[INFO] |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.4; omitted for duplicate)
+[INFO] |  |  +- joda-time:joda-time:jar:2.13.1:compile (version managed from 2.13.1)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- io.confluent:kafka-connect-storage-partitioner:jar:12.0.14:compile (version managed from 12.0.14)
+[INFO] |  |  +- (io.confluent:kafka-connect-storage-core:jar:12.0.14:compile - version managed from 12.0.14; omitted for duplicate)
+[INFO] |  |  +- (joda-time:joda-time:jar:2.13.1:compile - version managed from 2.13.1; omitted for duplicate)
+[INFO] |  |  +- (jline:jline:jar:2.12.1:compile - omitted for duplicate)
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.7.11:compile - omitted for duplicate)
+[INFO] |  +- com.microsoft.azure:azure-storage-blob:jar:11.0.0:compile (version managed from 11.0.0)
+[INFO] |  |  +- (com.microsoft.rest.v2:client-runtime:jar:2.1.1:compile - version managed from 2.1.0; omitted for duplicate)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.25; omitted for duplicate)
+[INFO] |  +- com.microsoft.rest.v2:client-runtime:jar:2.1.1:compile (version managed from 2.1.1)
+[INFO] |  |  +- io.netty:netty-handler:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  |  +- io.netty:netty-common:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  +- io.netty:netty-resolver:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  \- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-transport:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-resolver:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- io.netty:netty-codec:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |     +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     \- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-handler-proxy:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-codec-socks:jar:4.1.137.Final:compile (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-http:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-buffer:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  |  \- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-http:jar:4.1.137.Final:compile (version managed from 4.1.28.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-handler:jar:4.1.137.Final:compile - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.5:compile (version managed from 2.9.6)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-xml:jar:2.21.5:compile (version managed from 2.9.6)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  +- (org.codehaus.woodstox:stax2-api:jar:4.2.2:compile - omitted for conflict with 4.2.1)
+[INFO] |  |  |  \- (com.fasterxml.woodstox:woodstox-core:jar:7.1.1:compile - omitted for conflict with 5.4.0)
+[INFO] |  |  +- io.reactivex.rxjava2:rxjava:jar:2.2.0:compile
+[INFO] |  |  |  \- org.reactivestreams:reactive-streams:jar:1.0.2:compile
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.22; omitted for duplicate)
+[INFO] |  +- com.azure:azure-core:jar:1.56.0:compile (version managed from 1.56.0)
+[INFO] |  |  +- com.azure:azure-json:jar:1.5.0:compile
+[INFO] |  |  +- com.azure:azure-xml:jar:1.2.0:compile
+[INFO] |  |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile (version managed from 2.18.4)
+[INFO] |  |  +- com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile (version managed from 2.18.4.1)
+[INFO] |  |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile (version managed from 2.18.4)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.5:compile - version managed from 2.18.4; omitted for duplicate)
+[INFO] |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  \- io.projectreactor:reactor-core:jar:3.7.8:compile
+[INFO] |  |     \- (org.reactivestreams:reactive-streams:jar:1.0.4:compile - omitted for conflict with 1.0.2)
+[INFO] |  +- com.google.code.gson:gson:jar:2.9.0:compile (version managed from 2.9.0)
+[INFO] |  +- org.apache.httpcomponents:httpclient:jar:4.5.13:compile (version managed from 4.5.13)
+[INFO] |  |  +- org.apache.httpcomponents:httpcore:jar:4.4.13:compile
+[INFO] |  |  +- commons-logging:commons-logging:jar:1.2:compile
+[INFO] |  |  \- commons-codec:commons-codec:jar:1.11:compile
+[INFO] |  +- io.kubernetes:client-java:jar:24.0.0-legacy:compile (version managed from 24.0.0-legacy)
+[INFO] |  |  +- io.prometheus:simpleclient:jar:0.16.0:compile
+[INFO] |  |  |  +- io.prometheus:simpleclient_tracer_otel:jar:0.16.0:compile
+[INFO] |  |  |  |  \- io.prometheus:simpleclient_tracer_common:jar:0.16.0:compile
+[INFO] |  |  |  \- io.prometheus:simpleclient_tracer_otel_agent:jar:0.16.0:compile
+[INFO] |  |  |     \- (io.prometheus:simpleclient_tracer_common:jar:0.16.0:compile - omitted for duplicate)
+[INFO] |  |  +- io.prometheus:simpleclient_httpserver:jar:0.16.0:compile
+[INFO] |  |  |  +- (io.prometheus:simpleclient:jar:0.16.0:compile - omitted for duplicate)
+[INFO] |  |  |  \- io.prometheus:simpleclient_common:jar:0.16.0:compile
+[INFO] |  |  |     \- (io.prometheus:simpleclient:jar:0.16.0:compile - omitted for duplicate)
+[INFO] |  |  +- io.kubernetes:client-java-api:jar:24.0.0-legacy:compile
+[INFO] |  |  |  +- javax.annotation:javax.annotation-api:jar:1.3.2:compile
+[INFO] |  |  |  +- jakarta.annotation:jakarta.annotation-api:jar:3.0.0:compile
+[INFO] |  |  |  +- io.swagger:swagger-annotations:jar:1.6.16:compile
+[INFO] |  |  |  +- com.squareup.okhttp3:okhttp:jar:4.12.0:compile
+[INFO] |  |  |  |  +- com.squareup.okio:okio:jar:3.6.0:compile
+[INFO] |  |  |  |  |  \- com.squareup.okio:okio-jvm:jar:3.6.0:compile
+[INFO] |  |  |  |  |     +- (org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.9.10:compile - omitted for conflict with 1.8.21)
+[INFO] |  |  |  |  |     \- org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10:compile
+[INFO] |  |  |  |  \- org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:compile
+[INFO] |  |  |  |     +- org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:compile
+[INFO] |  |  |  |     |  +- (org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.8.21:compile - omitted for conflict with 1.9.10)
+[INFO] |  |  |  |     |  \- org.jetbrains:annotations:jar:13.0:compile
+[INFO] |  |  |  |     \- org.jetbrains.kotlin:kotlin-stdlib-jdk7:jar:1.8.21:compile
+[INFO] |  |  |  |        \- (org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:compile - omitted for duplicate)
+[INFO] |  |  |  +- com.squareup.okhttp3:logging-interceptor:jar:4.12.0:compile
+[INFO] |  |  |  |  +- (com.squareup.okhttp3:okhttp:jar:4.12.0:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- (org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:compile - omitted for duplicate)
+[INFO] |  |  |  +- (com.google.code.gson:gson:jar:2.9.0:compile - version managed from 2.13.1; omitted for duplicate)
+[INFO] |  |  |  +- io.gsonfire:gson-fire:jar:1.9.0:compile
+[INFO] |  |  |  |  \- (com.google.code.gson:gson:jar:2.9.0:compile - version managed from 2.10.1; omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.commons:commons-lang3:jar:3.17.0:compile - omitted for duplicate)
+[INFO] |  |  |  +- (com.google.code.findbugs:jsr305:jar:3.0.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- jakarta.ws.rs:jakarta.ws.rs-api:jar:4.0.0:compile
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.19.0; omitted for duplicate)
+[INFO] |  |  |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.19.0; omitted for duplicate)
+[INFO] |  |  +- io.kubernetes:client-java-proto:jar:24.0.0-legacy:compile
+[INFO] |  |  |  \- (com.google.protobuf:protobuf-java:jar:3.25.3:compile - omitted for duplicate)
+[INFO] |  |  +- org.yaml:snakeyaml:jar:2.4:compile
+[INFO] |  |  +- (commons-codec:commons-codec:jar:1.18.0:compile - omitted for conflict with 1.11)
+[INFO] |  |  +- (org.apache.commons:commons-compress:jar:1.27.1:compile - omitted for conflict with 1.26.1)
+[INFO] |  |  +- org.apache.commons:commons-lang3:jar:3.17.0:compile
+[INFO] |  |  +- (commons-io:commons-io:jar:2.19.0:compile - omitted for conflict with 2.14.0)
+[INFO] |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 2.0.17; omitted for duplicate)
+[INFO] |  |  +- org.bouncycastle:bcpkix-jdk18on:jar:1.86:compile (version managed from 1.80)
+[INFO] |  |  |  \- org.bouncycastle:bcutil-jdk18on:jar:1.86:compile (version managed from 1.86)
+[INFO] |  |  |     \- (org.bouncycastle:bcprov-jdk18on:jar:1.86:compile - version managed from 1.86; omitted for duplicate)
+[INFO] |  |  +- com.microsoft.azure:adal4j:jar:1.6.7:compile
+[INFO] |  |  |  +- com.nimbusds:oauth2-oidc-sdk:jar:9.4:compile
+[INFO] |  |  |  |  +- com.github.stephenc.jcip:jcip-annotations:jar:1.0-1:compile
+[INFO] |  |  |  |  +- com.nimbusds:content-type:jar:2.1:compile
+[INFO] |  |  |  |  +- net.minidev:json-smart:jar:2.4.2:compile
+[INFO] |  |  |  |  |  \- net.minidev:accessors-smart:jar:2.4.2:compile
+[INFO] |  |  |  |  |     \- org.ow2.asm:asm:jar:8.0.1:compile
+[INFO] |  |  |  |  +- com.nimbusds:lang-tag:jar:1.5:compile
+[INFO] |  |  |  |  \- (com.nimbusds:nimbus-jose-jwt:jar:9.8.1:compile - omitted for conflict with 10.4)
+[INFO] |  |  |  +- (com.google.code.gson:gson:jar:2.9.0:compile - version managed from 2.8.0; omitted for duplicate)
+[INFO] |  |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.21; omitted for duplicate)
+[INFO] |  |  |  +- (commons-codec:commons-codec:jar:1.14:compile - omitted for conflict with 1.11)
+[INFO] |  |  |  \- (org.apache.commons:commons-lang3:jar:3.5:compile - omitted for conflict with 3.17.0)
+[INFO] |  |  +- com.amazonaws:aws-java-sdk-sts:jar:1.12.783:compile
+[INFO] |  |  |  +- com.amazonaws:aws-java-sdk-core:jar:1.12.783:compile
+[INFO] |  |  |  |  +- (commons-logging:commons-logging:jar:1.1.3:compile - omitted for conflict with 1.2)
+[INFO] |  |  |  |  +- (commons-codec:commons-codec:jar:1.15:compile - omitted for conflict with 1.11)
+[INFO] |  |  |  |  +- (org.apache.httpcomponents:httpclient:jar:4.5.13:compile - version managed from 4.5.13; omitted for duplicate)
+[INFO] |  |  |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.17.2; omitted for duplicate)
+[INFO] |  |  |  |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-cbor:jar:2.21.5:compile (version managed from 2.17.2)
+[INFO] |  |  |  |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  |  \- (joda-time:joda-time:jar:2.13.1:compile - version managed from 2.12.7; omitted for duplicate)
+[INFO] |  |  |  \- com.amazonaws:jmespath-java:jar:1.12.783:compile
+[INFO] |  |  |     \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.17.2; omitted for duplicate)
+[INFO] |  |  +- com.google.protobuf:protobuf-java:jar:3.25.3:compile
+[INFO] |  |  +- org.apache.commons:commons-collections4:jar:4.5.0:compile
+[INFO] |  |  \- org.bitbucket.b_c:jose4j:jar:0.9.6:compile
+[INFO] |  |     \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- commons-io:commons-io:jar:2.14.0:compile
+[INFO] |  \- org.slf4j:slf4j-api:jar:1.7.36:compile (version managed from 1.7.36)
+[INFO] +- io.confluent:kafka-connect-storage-format:jar:12.0.14:compile
+[INFO] |  +- (io.confluent:kafka-connect-avro-data:jar:7.7.11:compile - omitted for conflict with 7.9.6)
+[INFO] |  +- org.apache.parquet:parquet-column:jar:1.15.2:compile
+[INFO] |  |  +- org.apache.parquet:parquet-common:jar:1.15.2:compile
+[INFO] |  |  |  +- org.apache.parquet:parquet-format-structures:jar:1.15.2:compile
+[INFO] |  |  |  |  \- (javax.annotation:javax.annotation-api:jar:1.3.2:compile - omitted for duplicate)
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  |  +- org.apache.parquet:parquet-encoding:jar:1.15.2:compile
+[INFO] |  |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  +- org.apache.parquet:parquet-avro:jar:1.15.2:compile (version managed from 1.15.2)
+[INFO] |  |  +- (org.apache.parquet:parquet-column:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  +- org.apache.parquet:parquet-hadoop:jar:1.15.2:compile
+[INFO] |  |  |  +- (org.apache.parquet:parquet-column:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.parquet:parquet-format-structures:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- (org.xerial.snappy:snappy-java:jar:1.1.10.7:compile - omitted for conflict with 1.1.10.4)
+[INFO] |  |  |  +- io.airlift:aircompressor:jar:2.0.2:compile
+[INFO] |  |  |  +- commons-pool:commons-pool:jar:1.6:compile
+[INFO] |  |  |  +- com.github.luben:zstd-jni:jar:1.5.6-6:compile (scope not updated to compile)
+[INFO] |  |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  |  +- (org.apache.parquet:parquet-common:jar:1.15.2:compile - omitted for duplicate)
+[INFO] |  |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.4; omitted for duplicate)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.33; omitted for duplicate)
+[INFO] |  +- jline:jline:jar:2.12.1:compile
+[INFO] |  \- io.confluent:common-utils:jar:7.7.11:compile
+[INFO] |     \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[INFO] |  +- org.apache.avro:avro:jar:1.11.4:compile (version managed from 1.11.5)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.14.3; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.14.3; omitted for duplicate)
+[INFO] |  |  +- (org.apache.commons:commons-compress:jar:1.26.2:compile - omitted for conflict with 1.26.1)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- (io.confluent:kafka-avro-serializer:jar:7.9.6:compile - omitted for duplicate)
+[INFO] |  +- io.confluent:kafka-schema-converter:jar:7.9.6:compile
+[INFO] |  |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] \- io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[INFO]    +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.5; omitted for duplicate)
+[INFO]    +- org.apache.commons:commons-compress:jar:1.26.1:compile
+[INFO]    |  +- (commons-codec:commons-codec:jar:1.16.1:compile - omitted for conflict with 1.11)
+[INFO]    |  +- (commons-io:commons-io:jar:2.15.1:compile - omitted for conflict with 2.14.0)
+[INFO]    |  \- (org.apache.commons:commons-lang3:jar:3.14.0:compile - omitted for conflict with 3.17.0)
+[INFO]    +- io.confluent:kafka-schema-serializer:jar:7.9.6:compile
+[INFO]    |  +- (io.confluent:kafka-schema-registry-client:jar:7.9.6:compile - omitted for duplicate)
+[INFO]    |  +- com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.21.5:compile (version managed from 2.16.0)
+[INFO]    |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO]    |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile - version managed from 2.21; omitted for duplicate)
+[INFO]    |  |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO]    |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO]    +- io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[INFO]    |  +- (org.yaml:snakeyaml:jar:2.0:compile - omitted for conflict with 2.4)
+[INFO]    |  +- org.apache.kafka:kafka-clients:jar:3.9.1:compile (version managed from 7.9.6-ccs)
+[INFO]    |  |  +- (com.github.luben:zstd-jni:jar:1.5.6-4:runtime - omitted for conflict with 1.5.6-6)
+[INFO]    |  |  +- org.lz4:lz4-java:jar:1.8.0:runtime
+[INFO]    |  |  +- (org.xerial.snappy:snappy-java:jar:1.1.10.5:runtime - omitted for conflict with 1.1.10.4)
+[INFO]    |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:runtime - version managed from 1.7.36; omitted for duplicate)
+[INFO]    |  +- (org.apache.avro:avro:jar:1.11.4:compile - version managed from 1.11.5; omitted for duplicate)
+[INFO]    |  +- (org.apache.commons:commons-compress:jar:1.26.1:compile - omitted for duplicate)
+[INFO]    |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.16.0; omitted for duplicate)
+[INFO]    |  +- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.5:compile (version managed from 2.16.0)
+[INFO]    |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO]    |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile - version managed from 2.21.5; omitted for duplicate)
+[INFO]    |  +- io.swagger.core.v3:swagger-annotations:jar:2.1.10:compile
+[INFO]    |  +- (com.google.guava:guava:jar:32.0.1-jre:compile - omitted for duplicate)
+[INFO]    |  \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO]    +- com.google.guava:guava:jar:32.0.1-jre:compile
+[INFO]    |  +- com.google.guava:failureaccess:jar:1.0.1:compile
+[INFO]    |  +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
+[INFO]    |  +- com.google.code.findbugs:jsr305:jar:3.0.2:compile
+[INFO]    |  +- org.checkerframework:checker-qual:jar:3.33.0:compile
+[INFO]    |  +- com.google.errorprone:error_prone_annotations:jar:2.18.0:compile
+[INFO]    |  \- com.google.j2objc:j2objc-annotations:jar:2.8:compile
+[INFO]    +- io.confluent:logredactor:jar:1.0.17:compile
+[INFO]    |  +- com.google.re2j:re2j:jar:1.6:compile
+[INFO]    |  +- io.confluent:logredactor-metrics:jar:1.0.17:compile
+[INFO]    |  +- com.eclipsesource.minimal-json:minimal-json:jar:0.9.5:compile
+[INFO]    |  \- (org.slf4j:slf4j-api:jar:1.7.36:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO]    \- (io.confluent:common-utils:jar:7.9.6:compile - omitted for conflict with 7.7.11)
+[INFO] 
+[INFO] --------< io.automq.connect.azure:azure-blob-storage-sink-e2e >---------
+[INFO] Building azure-blob-storage-sink-e2e 2.2.10                        [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ azure-blob-storage-sink-e2e ---
+[INFO] io.automq.connect.azure:azure-blob-storage-sink-e2e:jar:2.2.10
+[INFO] +- org.junit.jupiter:junit-jupiter:jar:5.11.4:test
+[INFO] |  +- org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test
+[INFO] |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  +- org.junit.platform:junit-platform-commons:jar:1.11.4:test
+[INFO] |  |  |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  +- org.junit.jupiter:junit-jupiter-params:jar:5.11.4:test
+[INFO] |  |  +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test - omitted for duplicate)
+[INFO] |  |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |  \- org.junit.jupiter:junit-jupiter-engine:jar:5.11.4:test
+[INFO] |     +- org.junit.platform:junit-platform-engine:jar:1.11.4:test
+[INFO] |     |  +- (org.opentest4j:opentest4j:jar:1.3.0:test - omitted for duplicate)
+[INFO] |     |  +- (org.junit.platform:junit-platform-commons:jar:1.11.4:test - omitted for duplicate)
+[INFO] |     |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |     +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test - omitted for duplicate)
+[INFO] |     \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] +- org.testcontainers:junit-jupiter:jar:1.20.6:test
+[INFO] |  \- org.testcontainers:testcontainers:jar:1.20.6:test (version managed from 1.20.6)
+[INFO] |     +- junit:junit:jar:4.13.2:test
+[INFO] |     |  \- org.hamcrest:hamcrest-core:jar:1.3:test
+[INFO] |     +- (org.slf4j:slf4j-api:jar:1.7.36:test - version managed from 1.7.36; omitted for duplicate)
+[INFO] |     +- org.apache.commons:commons-compress:jar:1.24.0:test
+[INFO] |     +- org.rnorth.duct-tape:duct-tape:jar:1.0.8:test
+[INFO] |     |  \- org.jetbrains:annotations:jar:17.0.0:test
+[INFO] |     +- com.github.docker-java:docker-java-api:jar:3.4.1:test
+[INFO] |     |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:test - version managed from 2.10.3; omitted for duplicate)
+[INFO] |     |  \- (org.slf4j:slf4j-api:jar:1.7.36:test - version managed from 1.7.30; omitted for duplicate)
+[INFO] |     \- com.github.docker-java:docker-java-transport-zerodep:jar:3.4.1:test
+[INFO] |        +- com.github.docker-java:docker-java-transport:jar:3.4.1:test
+[INFO] |        +- (org.slf4j:slf4j-api:jar:1.7.36:test - version managed from 1.7.25; omitted for duplicate)
+[INFO] |        \- net.java.dev.jna:jna:jar:5.13.0:test
+[INFO] +- org.testcontainers:kafka:jar:1.20.6:test
+[INFO] |  \- (org.testcontainers:testcontainers:jar:1.20.6:test - version managed from 1.20.6; omitted for duplicate)
+[INFO] +- org.apache.kafka:kafka-clients:jar:3.9.1:test
+[INFO] |  +- com.github.luben:zstd-jni:jar:1.5.6-4:test
+[INFO] |  +- org.lz4:lz4-java:jar:1.8.0:test
+[INFO] |  +- org.xerial.snappy:snappy-java:jar:1.1.10.5:test
+[INFO] |  \- org.slf4j:slf4j-api:jar:1.7.36:test (version managed from 1.7.36)
+[INFO] +- com.azure:azure-storage-blob:jar:12.30.0:test
+[INFO] |  +- com.azure:azure-xml:jar:1.2.0:test
+[INFO] |  +- com.azure:azure-core:jar:1.56.0:test (version managed from 1.55.3)
+[INFO] |  |  +- com.azure:azure-json:jar:1.5.0:test
+[INFO] |  |  +- (com.azure:azure-xml:jar:1.2.0:test - omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:test - version managed from 2.18.4; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:test - version managed from 2.18.4.1; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:test - version managed from 2.18.4; omitted for conflict with 2.18.2)
+[INFO] |  |  +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.5:test (version managed from 2.18.4)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.21:test - version managed from 2.21; omitted for duplicate)
+[INFO] |  |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.21.5:test - version managed from 2.21.5; omitted for duplicate)
+[INFO] |  |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:test - version managed from 2.21.5; omitted for conflict with 2.18.2)
+[INFO] |  |  +- (org.slf4j:slf4j-api:jar:1.7.36:test - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  \- io.projectreactor:reactor-core:jar:3.7.8:test
+[INFO] |  |     \- org.reactivestreams:reactive-streams:jar:1.0.4:test
+[INFO] |  +- com.azure:azure-core-http-netty:jar:1.15.11:test
+[INFO] |  |  +- (com.azure:azure-core:jar:1.56.0:test - version managed from 1.55.3; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-handler:jar:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-resolver:jar:4.1.137.Final:test (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  \- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-transport:jar:4.1.137.Final:test (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-resolver:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-handler-proxy:jar:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-codec-socks:jar:4.1.137.Final:test (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-codec:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-http:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-buffer:jar:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  \- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec:jar:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-http:jar:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-handler:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-http2:jar:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-handler:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-http:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport-native-epoll:jar:linux-x86_64:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- io.netty:netty-transport-classes-epoll:jar:4.1.137.Final:test (version managed from 4.1.137.Final)
+[INFO] |  |  |     +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport-native-kqueue:jar:osx-x86_64:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  \- io.netty:netty-transport-classes-kqueue:jar:4.1.137.Final:test (version managed from 4.1.137.Final)
+[INFO] |  |  |     +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-tcnative-boringssl-static:jar:2.0.81.Final:test (version managed from 2.0.70.Final)
+[INFO] |  |  |  +- io.netty:netty-tcnative-classes:jar:2.0.81.Final:test (version managed from 2.0.81.Final)
+[INFO] |  |  |  +- io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.81.Final:test (version managed from 2.0.81.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.81.Final:test (version managed from 2.0.81.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.81.Final:test (version managed from 2.0.81.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.81.Final:test (version managed from 2.0.81.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |  \- io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.81.Final:test (version managed from 2.0.81.Final)
+[INFO] |  |  |     +- (io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  |     \- (io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.81.Final:test - version managed from 2.0.81.Final; omitted for duplicate)
+[INFO] |  |  +- io.projectreactor.netty:reactor-netty-http:jar:1.0.48:test
+[INFO] |  |  |  +- (io.netty:netty-codec-http:jar:4.1.137.Final:test - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec-http2:jar:4.1.137.Final:test - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-resolver-dns:jar:4.1.137.Final:test (version managed from 4.1.112.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-resolver:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-codec:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- io.netty:netty-codec-dns:jar:4.1.137.Final:test (version managed from 4.1.137.Final)
+[INFO] |  |  |  |  |  +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  |  +- (io.netty:netty-transport:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  |  \- (io.netty:netty-codec:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-handler:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-resolver-dns-native-macos:jar:osx-x86_64:4.1.137.Final:test (version managed from 4.1.112.Final)
+[INFO] |  |  |  |  \- io.netty:netty-resolver-dns-classes-macos:jar:4.1.137.Final:test (version managed from 4.1.137.Final)
+[INFO] |  |  |  |     +- (io.netty:netty-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |     +- (io.netty:netty-resolver-dns:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.137.Final:test - version managed from 4.1.137.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport-native-epoll:jar:linux-x86_64:4.1.137.Final:test - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.projectreactor.netty:reactor-netty-core:jar:1.0.48:test
+[INFO] |  |  |  |  +- (io.netty:netty-handler:jar:4.1.137.Final:test - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-handler-proxy:jar:4.1.137.Final:test - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-resolver-dns:jar:4.1.137.Final:test - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-resolver-dns-native-macos:jar:osx-x86_64:4.1.137.Final:test - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport-native-epoll:jar:linux-x86_64:4.1.137.Final:test - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.projectreactor:reactor-core:jar:3.4.41:test - omitted for conflict with 3.7.8)
+[INFO] |  |  |  \- (io.projectreactor:reactor-core:jar:3.4.41:test - omitted for conflict with 3.7.8)
+[INFO] |  |  \- io.netty:netty-common:jar:4.1.137.Final:test (version managed from 4.1.118.Final)
+[INFO] |  +- com.azure:azure-storage-common:jar:12.29.0:test
+[INFO] |  |  +- (com.azure:azure-xml:jar:1.2.0:test - omitted for duplicate)
+[INFO] |  |  +- (com.azure:azure-core:jar:1.56.0:test - version managed from 1.55.3; omitted for duplicate)
+[INFO] |  |  \- (com.azure:azure-core-http-netty:jar:1.15.11:test - omitted for duplicate)
+[INFO] |  \- com.azure:azure-storage-internal-avro:jar:12.15.0:test
+[INFO] |     +- (com.azure:azure-xml:jar:1.2.0:test - omitted for duplicate)
+[INFO] |     +- (com.azure:azure-core:jar:1.56.0:test - version managed from 1.55.3; omitted for duplicate)
+[INFO] |     \- (com.azure:azure-storage-common:jar:12.29.0:test - omitted for duplicate)
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.18.2:test (scope not updated to test)
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.21:test (version managed from 2.18.2)
+[INFO] |  \- com.fasterxml.jackson.core:jackson-core:jar:2.21.5:test (version managed from 2.18.2)
+[INFO] \- org.slf4j:slf4j-simple:jar:2.0.16:test
+[INFO]    \- (org.slf4j:slf4j-api:jar:1.7.36:test - version managed from 2.0.16; omitted for duplicate)
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for azure-blob-storage-sink-connector-parent 2.2.10:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent ........... SUCCESS [  0.471 s]
+[INFO] azure-storage-common ............................... SUCCESS [  0.391 s]
+[INFO] kafka-connect-azure-blob-storage ................... SUCCESS [  0.148 s]
+[INFO] azure-blob-storage-sink-connector .................. SUCCESS [  0.023 s]
+[INFO] azure-blob-storage-sink-e2e ........................ SUCCESS [  0.052 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.264 s
+[INFO] Finished at: 2026-09-29T19:02:31+08:00
+[INFO] ------------------------------------------------------------------------

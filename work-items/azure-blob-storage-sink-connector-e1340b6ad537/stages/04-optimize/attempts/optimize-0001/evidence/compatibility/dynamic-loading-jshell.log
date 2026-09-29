@@ -1,0 +1,52 @@
+|  ???? JShell -- ?? 17.0.14
+|  ????????, ???: /help intro
+
+jshell> void req(String p,String c)throws Exception{Class<?> pp=Class.forName(p),cc=Class.forName(c);if(!pp.isAssignableFrom(cc))throw new AssertionError(c+" !<: "+p);System.out.println("ASSIGNABLE="+c+" -> "+p);}|  ??? ?? req(String,String)
+
+jshell> void ctor(String n)throws Exception{Object o=Class.forName(n).getConstructor().newInstance();System.out.println("NO_ARG_INSTANCE="+o.getClass().getName());}|  ??? ?? ctor(String)
+
+jshell> void absent(String n)throws Exception{try{Class.forName(n);throw new AssertionError("forbidden loadable: "+n);}catch(ClassNotFoundException ok){System.out.println("ABSENT="+n);}}|  ??? ?? absent(String)
+
+jshell> passed ==> false
+
+jshell> try{
+   ...>      String c="io.automq.connect.azure.blob.AzureBlobStorageSinkConnector",t="io.automq.connect.azure.blob.AzureBlobStorageSinkTask";
+   ...>      req("org.apache.kafka.connect.sink.SinkConnector",c); req("org.apache.kafka.connect.sink.SinkTask",t);
+   ...>      Object co=Class.forName(c).getConstructor().newInstance(); Class<?> linked=(Class<?>)co.getClass().getMethod("taskClass").invoke(co); if(!linked.getName().equals(t))throw new AssertionError("taskClass="+linked.getName()); System.out.println("TASK_LINK="+c+" -> "+linked.getName());
+   ...>      Class<?> st=Class.forName("io.automq.connect.azure.storage.AzureStorage");
+   ...>      for(String f:java.util.List.of("io.automq.connect.azure.storage.format.avro.AvroFormat","io.automq.connect.azure.storage.format.bytearray.ByteArrayFormat","io.automq.connect.azure.storage.format.json.JsonFormat","io.automq.connect.azure.storage.format.parquet.ParquetFormat")){req("io.confluent.connect.storage.format.Format",f);Class.forName(f).getConstructor(st);System.out.println("FORMAT_CTOR="+f);}
+   ...>      String tp="io.automq.credentialproviders.azure.AzureICredentialsTokenProvider",cp="io.automq.provider.integration.azure.AzureCredentialsProvider";
+   ...>      req("com.microsoft.azure.storage.blob.ICredentials",tp);req("org.apache.kafka.common.Configurable",tp);req("com.azure.core.credential.TokenCredential",cp);req("org.apache.kafka.common.Configurable",cp);
+   ...>      for(String n:java.util.List.of(c,t,tp,cp))ctor(n);
+   ...>      for(String n:java.util.List.of("io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector","io.confluent.connect.azure.blob.AzureBlobStorageSinkTask","io.confluent.connect.azure.storage.format.avro.AvroFormat","io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat","io.confluent.connect.azure.storage.format.json.JsonFormat","io.confluent.connect.azure.storage.format.parquet.ParquetFormat","io.confluent.credentialproviders.azure.AzureICredentialsTokenProvider","io.confluent.provider.integration.azure.AzureCredentialsProvider"))absent(n);
+   ...>      passed=true;System.out.println("DYNAMIC_LOADING_OK");
+   ...>     }}catch(Throwable x){x.printStackTrace();}ASSIGNABLE=io.automq.connect.azure.blob.AzureBlobStorageSinkConnector -> org.apache.kafka.connect.sink.SinkConnector
+ASSIGNABLE=io.automq.connect.azure.blob.AzureBlobStorageSinkTask -> org.apache.kafka.connect.sink.SinkTask
+TASK_LINK=io.automq.connect.azure.blob.AzureBlobStorageSinkConnector -> io.automq.connect.azure.blob.AzureBlobStorageSinkTask
+ASSIGNABLE=io.automq.connect.azure.storage.format.avro.AvroFormat -> io.confluent.connect.storage.format.Format
+FORMAT_CTOR=io.automq.connect.azure.storage.format.avro.AvroFormat
+ASSIGNABLE=io.automq.connect.azure.storage.format.bytearray.ByteArrayFormat -> io.confluent.connect.storage.format.Format
+FORMAT_CTOR=io.automq.connect.azure.storage.format.bytearray.ByteArrayFormat
+ASSIGNABLE=io.automq.connect.azure.storage.format.json.JsonFormat -> io.confluent.connect.storage.format.Format
+FORMAT_CTOR=io.automq.connect.azure.storage.format.json.JsonFormat
+ASSIGNABLE=io.automq.connect.azure.storage.format.parquet.ParquetFormat -> io.confluent.connect.storage.format.Format
+FORMAT_CTOR=io.automq.connect.azure.storage.format.parquet.ParquetFormat
+ASSIGNABLE=io.automq.credentialproviders.azure.AzureICredentialsTokenProvider -> com.microsoft.azure.storage.blob.ICredentials
+ASSIGNABLE=io.automq.credentialproviders.azure.AzureICredentialsTokenProvider -> org.apache.kafka.common.Configurable
+ASSIGNABLE=io.automq.provider.integration.azure.AzureCredentialsProvider -> com.azure.core.credential.TokenCredential
+ASSIGNABLE=io.automq.provider.integration.azure.AzureCredentialsProvider -> org.apache.kafka.common.Configurable
+NO_ARG_INSTANCE=io.automq.connect.azure.blob.AzureBlobStorageSinkConnector
+NO_ARG_INSTANCE=io.automq.connect.azure.blob.AzureBlobStorageSinkTask
+NO_ARG_INSTANCE=io.automq.credentialproviders.azure.AzureICredentialsTokenProvider
+NO_ARG_INSTANCE=io.automq.provider.integration.azure.AzureCredentialsProvider
+ABSENT=io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+ABSENT=io.confluent.connect.azure.blob.AzureBlobStorageSinkTask
+ABSENT=io.confluent.connect.azure.storage.format.avro.AvroFormat
+ABSENT=io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+ABSENT=io.confluent.connect.azure.storage.format.json.JsonFormat
+ABSENT=io.confluent.connect.azure.storage.format.parquet.ParquetFormat
+ABSENT=io.confluent.credentialproviders.azure.AzureICredentialsTokenProvider
+ABSENT=io.confluent.provider.integration.azure.AzureCredentialsProvider
+DYNAMIC_LOADING_OK
+
+jshell> |  ??

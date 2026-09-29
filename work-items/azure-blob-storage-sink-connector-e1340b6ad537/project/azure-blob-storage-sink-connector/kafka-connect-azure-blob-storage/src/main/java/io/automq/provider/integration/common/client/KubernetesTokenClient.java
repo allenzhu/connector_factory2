@@ -36,72 +36,72 @@ public class KubernetesTokenClient {
         } catch (Exception e) {
             logger.error("Failed to initialize Kubernetes client", e);
             throw new MiddlewareCredentialsProviderException(
-                    "Failed to initialize Kubernetes client - ensure running in a Kubernetes"
-                            + " cluster",
-                    e);
+                "Failed to initialize Kubernetes client - ensure running in a Kubernetes"
+                    + " cluster",
+                e);
         }
     }
 
     public String createToken(
-            String serviceAccountName, String namespace, long expirationSeconds, String audience) {
+        String serviceAccountName, String namespace, long expirationSeconds, String audience) {
         try {
             V1TokenRequestSpec spec =
-                    new V1TokenRequestSpec()
-                            .expirationSeconds(expirationSeconds)
-                            .audiences(Collections.singletonList(audience));
+                new V1TokenRequestSpec()
+                                        .expirationSeconds(expirationSeconds)
+                                        .audiences(Collections.singletonList(audience));
             AuthenticationV1TokenRequest request = new AuthenticationV1TokenRequest().spec(spec);
             AuthenticationV1TokenRequest response =
-                    k8sApi.createNamespacedServiceAccountToken(
-                            serviceAccountName, namespace, request, null, null, null, null);
+                k8sApi.createNamespacedServiceAccountToken(
+                    serviceAccountName, namespace, request, null, null, null, null);
             String token =
-                    response != null && response.getStatus() != null
-                            ? response.getStatus().getToken()
-                            : null;
+                response != null && response.getStatus() != null
+                    ? response.getStatus().getToken()
+                    : null;
             if (StringUtils.isBlank(token)) {
                 throw new MiddlewareCredentialsProviderException(
-                        "TokenRequest API returned an empty token");
+                    "TokenRequest API returned an empty token");
             }
             return token.trim();
         } catch (ApiException e) {
             String context =
-                    String.format(
-                            "HTTP %d | serviceAccount=%s, namespace=%s",
-                            e.getCode(), serviceAccountName, namespace);
+                String.format(
+                    "HTTP %d | serviceAccount=%s, namespace=%s",
+                    e.getCode(), serviceAccountName, namespace);
             throw new CredentialsProviderException(
-                    "Failed to generate Kubernetes service account token: " + context, e);
+                "Failed to generate Kubernetes service account token: " + context, e);
         } catch (CredentialsProviderException e) {
             throw e;
         } catch (Exception e) {
             throw new CredentialsProviderException(
-                    "Unexpected error generating Kubernetes service account token", e);
+                "Unexpected error generating Kubernetes service account token", e);
         }
     }
 
     public String createTokenWithAudience(
-            String serviceAccountName,
-            String namespace,
-            long expirationSeconds,
-            String resourceIdentifier,
-            String providerIntegrationId)
-            throws IOException {
+        String serviceAccountName,
+        String namespace,
+        long expirationSeconds,
+        String resourceIdentifier,
+        String providerIntegrationId)
+        throws IOException {
         return createToken(
-                serviceAccountName,
-                namespace,
-                expirationSeconds,
-                computeAudience(resourceIdentifier, providerIntegrationId));
+            serviceAccountName,
+            namespace,
+            expirationSeconds,
+            computeAudience(resourceIdentifier, providerIntegrationId));
     }
 
     public String computeAudience(String resourceIdentifier, String providerIntegrationId) {
         try {
             StringUtils.ResourceComponents components =
-                    StringUtils.parseResourceIdentifier(resourceIdentifier);
+                StringUtils.parseResourceIdentifier(resourceIdentifier);
             return StringUtils.createAudienceFromResourceIdentifier(
-                    components.getOrganizationId(),
-                    components.getEnvironmentId(),
-                    providerIntegrationId);
+                components.getOrganizationId(),
+                components.getEnvironmentId(),
+                providerIntegrationId);
         } catch (IllegalArgumentException e) {
             throw new MiddlewareCredentialsProviderException(
-                    "Failed to parse resource identifier or compute audience", e);
+                "Failed to parse resource identifier or compute audience", e);
         }
     }
 }

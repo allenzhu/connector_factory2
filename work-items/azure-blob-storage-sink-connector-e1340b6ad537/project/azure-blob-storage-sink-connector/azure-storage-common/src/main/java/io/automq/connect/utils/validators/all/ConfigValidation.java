@@ -21,9 +21,9 @@ public class ConfigValidation implements ConfigValidationResult {
     private final Map<String, Object> parsedConfig = new HashMap<>();
 
     public ConfigValidation(
-            ConfigDef configDef,
-            Map<String, String> connectorConfigs,
-            ConfigValidator... validators) {
+        ConfigDef configDef,
+        Map<String, String> connectorConfigs,
+        ConfigValidator... validators) {
         this.configDef = Objects.requireNonNull(configDef);
         this.originals = Map.copyOf(Objects.requireNonNull(connectorConfigs));
         this.validators = List.of(Objects.requireNonNull(validators));
@@ -47,14 +47,14 @@ public class ConfigValidation implements ConfigValidationResult {
             return;
         }
         ConfigValue value =
-                valuesByKey.computeIfAbsent(
+            valuesByKey.computeIfAbsent(
+                key,
+                ignored ->
+                    new ConfigValue(
                         key,
-                        ignored ->
-                                new ConfigValue(
-                                        key,
-                                        originals.get(key),
-                                        new ArrayList<>(),
-                                        new ArrayList<>()));
+                        originals.get(key),
+                        new ArrayList<>(),
+                        new ArrayList<>()));
         if (Strings.isNotBlank(message)) {
             value.addErrorMessage(message);
         }

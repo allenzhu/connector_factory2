@@ -37,7 +37,7 @@ public class AzureBlobStorageSinkConnector extends SinkConnector {
     }
 
     public void stop() {
-        log.info("Shutting down AzureBlobStorageSinkConnector {}", (Object) this.config.name());
+        log.info("Shutting down AzureBlobStorageSinkConnector {}", this.config.name());
     }
 
     public ConfigDef config() {
@@ -49,13 +49,13 @@ public class AzureBlobStorageSinkConnector extends SinkConnector {
     }
 
     public String version() {
-        return Version.forClass(((Object) ((Object) this)).getClass());
+        return Version.forClass(getClass());
     }
 
     public Config validate(Map<String, String> connectorConfigs) {
         Config config =
-                new ConfigValidation(this.config(), connectorConfigs, Validations::validateAll)
-                        .validate();
+            new ConfigValidation(this.config(), connectorConfigs, Validations::validateAll)
+                                                                                           .validate();
         return new FieldPartitionerValidator(connectorConfigs, config).validate();
     }
 }

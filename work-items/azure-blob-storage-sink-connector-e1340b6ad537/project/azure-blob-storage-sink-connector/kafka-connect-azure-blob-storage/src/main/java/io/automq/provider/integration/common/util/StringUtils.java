@@ -11,7 +11,7 @@ import javax.crypto.spec.SecretKeySpec;
 
 public final class StringUtils {
     private static final Pattern RESOURCE_IDENTIFIER_PATTERN =
-            Pattern.compile("crn://confluent\\.cloud/organization=([^/]+)/environment=([^/]+)/.*");
+        Pattern.compile("crn://confluent\\.cloud/organization=([^/]+)/environment=([^/]+)/.*");
 
     private StringUtils() {
     }
@@ -27,13 +27,13 @@ public final class StringUtils {
         Matcher matcher = RESOURCE_IDENTIFIER_PATTERN.matcher(resourceIdentifier);
         if (!matcher.matches()) {
             throw new IllegalArgumentException(
-                    "Invalid resource identifier format: " + resourceIdentifier);
+                "Invalid resource identifier format: " + resourceIdentifier);
         }
         return new ResourceComponents(matcher.group(1), matcher.group(2));
     }
 
     public static String createAudienceFromResourceIdentifier(
-            String organizationId, String environmentId, String providerIntegrationId) {
+        String organizationId, String environmentId, String providerIntegrationId) {
         if (isBlank(organizationId)) {
             throw new IllegalArgumentException("Organization ID cannot be null or blank");
         }

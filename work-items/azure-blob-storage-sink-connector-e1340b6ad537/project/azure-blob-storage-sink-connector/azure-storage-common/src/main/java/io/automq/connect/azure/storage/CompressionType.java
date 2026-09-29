@@ -17,7 +17,7 @@ public enum CompressionType {
             try {
                 return new GZIPOutputStream(out, 8192);
             } catch (Exception e) {
-                throw new ConnectException((Throwable) e);
+                throw new ConnectException(e);
             }
         }
 
@@ -26,7 +26,7 @@ public enum CompressionType {
             try {
                 return new GZIPInputStream(in);
             } catch (Exception e) {
-                throw new ConnectException((Throwable) e);
+                throw new ConnectException(e);
             }
         }
 
@@ -36,12 +36,12 @@ public enum CompressionType {
                 try {
                     ((DeflaterOutputStream) compressionFilter).finish();
                 } catch (Exception e) {
-                    throw new ConnectException((Throwable) e);
+                    throw new ConnectException(e);
                 }
             } else {
                 throw new ConnectException(
-                        "Expected compressionFilter to be a DeflatorOutputStream, but was passed an"
-                                + " instance that does not match that type.");
+                    "Expected compressionFilter to be a DeflatorOutputStream, but was passed an"
+                        + " instance that does not match that type.");
             }
         }
     };

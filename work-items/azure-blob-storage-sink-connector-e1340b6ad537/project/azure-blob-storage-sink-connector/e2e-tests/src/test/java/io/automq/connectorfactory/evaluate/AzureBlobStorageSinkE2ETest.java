@@ -69,12 +69,12 @@ import java.util.zip.ZipInputStream;
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class AzureBlobStorageSinkE2ETest {
     private static final ObjectMapper JSON =
-            new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
+        new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
     private static final String REWRITTEN_CONNECTOR_CLASS =
-            "io.automq.connect.azure.blob.AzureBlobStorageSinkConnector";
+        "io.automq.connect.azure.blob.AzureBlobStorageSinkConnector";
     private static final String ACCOUNT_NAME = "devstoreaccount1";
     private static final String ACCOUNT_KEY =
-            Base64.getEncoder().encodeToString("0123456789abcdef0123456789abcdef".getBytes(UTF_8));
+        Base64.getEncoder().encodeToString("0123456789abcdef0123456789abcdef".getBytes(UTF_8));
     private static final String CONTAINER_NAME = "evaluate-container";
     private static final String TOPIC = "azure-evaluate-topic";
     private static final String CONNECTOR_NAME = "azure-evaluate-sink";
@@ -98,43 +98,45 @@ class AzureBlobStorageSinkE2ETest {
         runtimeProfile = requiredProperty("connector.runtime.profile");
         if (!runtimeProfile.equals("rewritten")) {
             throw new IllegalArgumentException(
-                    "Unsupported connector.runtime.profile: " + runtimeProfile);
+                "Unsupported connector.runtime.profile: " + runtimeProfile);
         }
 
         Path pluginZip =
-                Path.of(requiredProperty("connector.plugin.zip")).toAbsolutePath().normalize();
+            Path.of(requiredProperty("connector.plugin.zip")).toAbsolutePath().normalize();
         assertTrue(
-                Files.isRegularFile(pluginZip),
-                "connector.plugin.zip must identify a readable ZIP");
+            Files.isRegularFile(pluginZip),
+            "connector.plugin.zip must identify a readable ZIP");
         evidenceRoot = evidenceRoot();
         extractionRoot = Files.createTempDirectory("azure-blob-evaluate-plugin-");
         Path pluginRoot = extractPlugin(pluginZip, extractionRoot);
 
         network = Network.newNetwork();
         kafka =
-                new KafkaContainer(DockerImageName.parse("apache/kafka:3.9.1"))
-                        .withNetwork(network)
-                        .withNetworkAliases("kafka")
-                        .withListener("kafka:19092");
+            new KafkaContainer(DockerImageName.parse("apache/kafka:3.9.1"))
+                                                                           .withNetwork(network)
+                                                                           .withNetworkAliases("kafka")
+                                                                           .withListener("kafka:19092");
         azurite =
-                new GenericContainer<>(
-                        DockerImageName.parse(
-                                "mcr.microsoft.com/azure-storage/azurite:3.35.0"))
-                        .withNetwork(network)
-                        .withNetworkAliases("azurite")
-                        .withEnv("AZURITE_ACCOUNTS", ACCOUNT_NAME + ":" + ACCOUNT_KEY)
-                        .withExposedPorts(10000)
-                        .withCommand(
-                                "azurite-blob",
-                                "--blobHost",
-                                "0.0.0.0",
-                                "--blobPort",
-                                "10000",
-                                "--disableProductStyleUrl",
-                                "--loose",
-                                "--skipApiVersionCheck")
-                        .waitingFor(
-                                Wait.forListeningPort().withStartupTimeout(Duration.ofMinutes(2)));
+            new GenericContainer<>(
+                DockerImageName.parse(
+                    "mcr.microsoft.com/azure-storage/azurite:3.35.0"))
+                                                                      .withNetwork(network)
+                                                                      .withNetworkAliases("azurite")
+                                                                      .withEnv("AZURITE_ACCOUNTS",
+                                                                          ACCOUNT_NAME + ":" + ACCOUNT_KEY)
+                                                                      .withExposedPorts(10000)
+                                                                      .withCommand(
+                                                                          "azurite-blob",
+                                                                          "--blobHost",
+                                                                          "0.0.0.0",
+                                                                          "--blobPort",
+                                                                          "10000",
+                                                                          "--disableProductStyleUrl",
+                                                                          "--loose",
+                                                                          "--skipApiVersionCheck")
+                                                                      .waitingFor(
+                                                                          Wait.forListeningPort()
+                                                                              .withStartupTimeout(Duration.ofMinutes(2)));
 
         kafka.start();
         azurite.start();
@@ -144,23 +146,23 @@ class AzureBlobStorageSinkE2ETest {
         connectBaseUrl = "http://" + connect.getHost() + ":" + connect.getMappedPort(8083);
 
         BlobServiceClient blobService =
-                new BlobServiceClientBuilder()
-                        .endpoint(
-                                "http://"
-                                        + azurite.getHost()
-                                        + ":"
-                                        + azurite.getMappedPort(10000)
-                                        + "/"
-                                        + ACCOUNT_NAME)
-                        .credential(new StorageSharedKeyCredential(ACCOUNT_NAME, ACCOUNT_KEY))
-                        .buildClient();
+            new BlobServiceClientBuilder()
+                                          .endpoint(
+                                              "http://"
+                                                  + azurite.getHost()
+                                                  + ":"
+                                                  + azurite.getMappedPort(10000)
+                                                  + "/"
+                                                  + ACCOUNT_NAME)
+                                          .credential(new StorageSharedKeyCredential(ACCOUNT_NAME, ACCOUNT_KEY))
+                                          .buildClient();
         blobContainer = blobService.getBlobContainerClient(CONTAINER_NAME);
 
         writeJson(
-                evidenceRoot.resolve("environment/plugin-discovery.json"),
-                JSON.readTree(get("/connector-plugins")));
+            evidenceRoot.resolve("environment/plugin-discovery.json"),
+            JSON.readTree(get("/connector-plugins")));
         assertTrue(
-                get("/connector-plugins").contains(connectorClass()), "plugin was not discovered");
+            get("/connector-plugins").contains(connectorClass()), "plugin was not discovered");
         writeEnvironmentEvidence(runtimeProfile, pluginZip);
     }
 
@@ -169,8 +171,8 @@ class AzureBlobStorageSinkE2ETest {
         if (connect != null) {
             if (!Files.exists(evidenceRoot.resolve("environment/connect-worker.log"))) {
                 writeText(
-                        evidenceRoot.resolve("environment/connect-worker.log"),
-                        redact(connect.getLogs()));
+                    evidenceRoot.resolve("environment/connect-worker.log"),
+                    redact(connect.getLogs()));
             }
             connect.stop();
             cleanupEvents.add("connect: stopped and removed");
@@ -195,8 +197,8 @@ class AzureBlobStorageSinkE2ETest {
         }
         if (evidenceRoot != null) {
             writeJson(
-                    evidenceRoot.resolve("environment/cleanup.json"),
-                    Map.of("completed_at", Instant.now().toString(), "events", cleanupEvents));
+                evidenceRoot.resolve("environment/cleanup.json"),
+                Map.of("completed_at", Instant.now().toString(), "events", cleanupEvents));
         }
     }
 
@@ -206,38 +208,38 @@ class AzureBlobStorageSinkE2ETest {
         createTopic(TOPIC, 1);
         Map<String, String> config = connectorConfig(TOPIC, 3);
         String createResponse =
-                post("/connectors", Map.of("name", CONNECTOR_NAME, "config", config));
+            post("/connectors", Map.of("name", CONNECTOR_NAME, "config", config));
         writeJson(
-                scenarioPath("azure-basic-write", "connector-create.json"),
-                JSON.readTree(redact(createResponse)));
+            scenarioPath("azure-basic-write", "connector-create.json"),
+            JSON.readTree(redact(createResponse)));
 
         JsonNode runningStatus =
-                awaitValue(
-                        "connector and task RUNNING",
-                        this::connectorStatusOrFail,
-                        status ->
-                                status != null
-                                        && "RUNNING"
-                                        .equals(
-                                                status.path("connector")
-                                                        .path("state")
-                                                        .asText())
-                                        && status.path("tasks").size() == 1
-                                        && "RUNNING"
-                                        .equals(
-                                                status.path("tasks")
-                                                        .get(0)
-                                                        .path("state")
-                                                        .asText()));
+            awaitValue(
+                "connector and task RUNNING",
+                this::connectorStatusOrFail,
+                status ->
+                    status != null
+                        && "RUNNING"
+                                .equals(
+                                    status.path("connector")
+                                          .path("state")
+                                          .asText())
+                        && status.path("tasks").size() == 1
+                        && "RUNNING"
+                                .equals(
+                                    status.path("tasks")
+                                          .get(0)
+                                          .path("state")
+                                          .asText()));
         writeJson(scenarioPath("azure-basic-write", "connect-status.json"), runningStatus);
 
         List<String> expectedRecords = List.of("alpha", "beta", "gamma");
         produce(TOPIC, expectedRecords);
         List<String> blobNames =
-                awaitValue(
-                        "one committed blob",
-                        this::listBlobNames,
-                        names -> names.size() == 1 && names.get(0).contains("+0+0000000000"));
+            awaitValue(
+                "one committed blob",
+                this::listBlobNames,
+                names -> names.size() == 1 && names.get(0).contains("+0+0000000000"));
         byte[] payload = blobContainer.getBlobClient(blobNames.get(0)).downloadContent().toBytes();
         List<String> actualRecords;
         try (Stream<String> lines = new String(payload, UTF_8).lines()) {
@@ -245,9 +247,9 @@ class AzureBlobStorageSinkE2ETest {
         }
 
         assertEquals(
-                expectedRecords,
-                actualRecords,
-                "blob records must preserve partition order and value bytes");
+            expectedRecords,
+            actualRecords,
+            "blob records must preserve partition order and value bytes");
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("scenario_id", "azure-basic-write");
         result.put("observed_at", Instant.now().toString());
@@ -267,31 +269,31 @@ class AzureBlobStorageSinkE2ETest {
         String topic = id;
         String connector = id;
         runScenario(
-                id,
-                () -> {
-                    createTopic(topic, 2);
-                    Map<String, String> config = connectorConfig(topic, 1);
-                    config.put("tasks.max", "2");
-                    startConnector(id, connector, config, 2);
-                    produce(topic, 0, List.of("partition-zero"));
-                    produce(topic, 1, List.of("partition-one"));
-                    List<String> names =
-                            awaitValue(
-                                    "two partition blobs",
-                                    () -> listBlobNames(topic),
-                                    n -> n.size() == 2);
-                    assertTrue(names.stream().anyMatch(n -> n.contains("partition=0")));
-                    assertTrue(names.stream().anyMatch(n -> n.contains("partition=1")));
-                    writeResult(
-                            id,
-                            Map.of(
-                                    "blob_names",
-                                    names,
-                                    "records",
-                                    readRecords(names),
-                                    "task_count",
-                                    2));
-                });
+            id,
+            () -> {
+                createTopic(topic, 2);
+                Map<String, String> config = connectorConfig(topic, 1);
+                config.put("tasks.max", "2");
+                startConnector(id, connector, config, 2);
+                produce(topic, 0, List.of("partition-zero"));
+                produce(topic, 1, List.of("partition-one"));
+                List<String> names =
+                    awaitValue(
+                        "two partition blobs",
+                        () -> listBlobNames(topic),
+                        n -> n.size() == 2);
+                assertTrue(names.stream().anyMatch(n -> n.contains("partition=0")));
+                assertTrue(names.stream().anyMatch(n -> n.contains("partition=1")));
+                writeResult(
+                    id,
+                    Map.of(
+                        "blob_names",
+                        names,
+                        "records",
+                        readRecords(names),
+                        "task_count",
+                        2));
+            });
     }
 
     @Test
@@ -299,20 +301,20 @@ class AzureBlobStorageSinkE2ETest {
     void recoversCommittedOffsetsAfterTaskRestart() throws Exception {
         String id = "azure-offset-recovery";
         runScenario(
-                id,
-                () -> {
-                    createTopic(id, 1);
-                    startConnector(id, id, connectorConfig(id, 1), 1);
-                    produce(id, 0, List.of("before-restart"));
-                    awaitValue("first blob", () -> listBlobNames(id), n -> n.size() == 1);
-                    post("/connectors/" + id + "/tasks/0/restart", Map.of());
-                    awaitRunning(id, id, 1);
-                    produce(id, 0, List.of("after-restart"));
-                    List<String> names =
-                            awaitValue("second blob", () -> listBlobNames(id), n -> n.size() == 2);
-                    assertEquals(List.of("before-restart", "after-restart"), readRecords(names));
-                    writeResult(id, Map.of("blob_names", names, "records", readRecords(names)));
-                });
+            id,
+            () -> {
+                createTopic(id, 1);
+                startConnector(id, id, connectorConfig(id, 1), 1);
+                produce(id, 0, List.of("before-restart"));
+                awaitValue("first blob", () -> listBlobNames(id), n -> n.size() == 1);
+                post("/connectors/" + id + "/tasks/0/restart", Map.of());
+                awaitRunning(id, id, 1);
+                produce(id, 0, List.of("after-restart"));
+                List<String> names =
+                    awaitValue("second blob", () -> listBlobNames(id), n -> n.size() == 2);
+                assertEquals(List.of("before-restart", "after-restart"), readRecords(names));
+                writeResult(id, Map.of("blob_names", names, "records", readRecords(names)));
+            });
     }
 
     @Test
@@ -320,17 +322,17 @@ class AzureBlobStorageSinkE2ETest {
     void preservesOrderWithinKafkaPartition() throws Exception {
         String id = "azure-delivery-ordering";
         runScenario(
-                id,
-                () -> {
-                    createTopic(id, 1);
-                    startConnector(id, id, connectorConfig(id, 3), 1);
-                    List<String> expected = List.of("first", "second", "third");
-                    produce(id, 0, expected);
-                    List<String> names =
-                            awaitValue("ordered blob", () -> listBlobNames(id), n -> n.size() == 1);
-                    assertEquals(expected, readRecords(names));
-                    writeResult(id, Map.of("blob_names", names, "records", readRecords(names)));
-                });
+            id,
+            () -> {
+                createTopic(id, 1);
+                startConnector(id, id, connectorConfig(id, 3), 1);
+                List<String> expected = List.of("first", "second", "third");
+                produce(id, 0, expected);
+                List<String> names =
+                    awaitValue("ordered blob", () -> listBlobNames(id), n -> n.size() == 1);
+                assertEquals(expected, readRecords(names));
+                writeResult(id, Map.of("blob_names", names, "records", readRecords(names)));
+            });
     }
 
     @Test
@@ -338,34 +340,34 @@ class AzureBlobStorageSinkE2ETest {
     void sendsMalformedJsonToDeadLetterQueue() throws Exception {
         String id = "azure-error-retry-dlq";
         runScenario(
-                id,
-                () -> {
-                    String dlq = id + "-dlq";
-                    createTopic(id, 1);
-                    createTopic(dlq, 1);
-                    Map<String, String> config = connectorConfig(id, 1);
-                    config.put("format.class", formatClass("json.JsonFormat"));
-                    config.put("value.converter", "org.apache.kafka.connect.json.JsonConverter");
-                    config.put("value.converter.schemas.enable", "false");
-                    config.put("errors.tolerance", "all");
-                    config.put("errors.deadletterqueue.topic.name", dlq);
-                    config.put("errors.deadletterqueue.context.headers.enable", "true");
-                    startConnector(id, id, config, 1);
-                    produce(id, 0, List.of("{invalid-json", "{\"id\":1}"));
-                    List<String> names =
-                            awaitValue(
-                                    "valid JSON blob", () -> listBlobNames(id), n -> n.size() == 1);
-                    List<String> dlqRecords = consumeValues(dlq, 1);
-                    String blobPayload = readBlob(names.get(0));
-                    assertEquals("{invalid-json", dlqRecords.get(0));
-                    assertTrue(blobPayload.contains("\"id\""));
-                    writeResult(
-                            id,
-                            Map.of(
-                                    "blob_names", names,
-                                    "blob_payload", blobPayload,
-                                    "dlq_records", dlqRecords));
-                });
+            id,
+            () -> {
+                String dlq = id + "-dlq";
+                createTopic(id, 1);
+                createTopic(dlq, 1);
+                Map<String, String> config = connectorConfig(id, 1);
+                config.put("format.class", formatClass("json.JsonFormat"));
+                config.put("value.converter", "org.apache.kafka.connect.json.JsonConverter");
+                config.put("value.converter.schemas.enable", "false");
+                config.put("errors.tolerance", "all");
+                config.put("errors.deadletterqueue.topic.name", dlq);
+                config.put("errors.deadletterqueue.context.headers.enable", "true");
+                startConnector(id, id, config, 1);
+                produce(id, 0, List.of("{invalid-json", "{\"id\":1}"));
+                List<String> names =
+                    awaitValue(
+                        "valid JSON blob", () -> listBlobNames(id), n -> n.size() == 1);
+                List<String> dlqRecords = consumeValues(dlq, 1);
+                String blobPayload = readBlob(names.get(0));
+                assertEquals("{invalid-json", dlqRecords.get(0));
+                assertTrue(blobPayload.contains("\"id\""));
+                writeResult(
+                    id,
+                    Map.of(
+                        "blob_names", names,
+                        "blob_payload", blobPayload,
+                        "dlq_records", dlqRecords));
+            });
     }
 
     @Test
@@ -373,27 +375,27 @@ class AzureBlobStorageSinkE2ETest {
     void flushesOnlyAtConfiguredBatchSize() throws Exception {
         String id = "azure-batching-backpressure";
         runScenario(
-                id,
-                () -> {
-                    createTopic(id, 1);
-                    startConnector(id, id, connectorConfig(id, 3), 1);
-                    produce(id, 0, List.of("one", "two"));
-                    Thread.sleep(2000);
-                    List<String> partialBlobNames = listBlobNames(id);
-                    assertTrue(
-                            partialBlobNames.isEmpty(), "partial batch should remain uncommitted");
-                    produce(id, 0, List.of("three"));
-                    List<String> names =
-                            awaitValue(
-                                    "full batch blob", () -> listBlobNames(id), n -> n.size() == 1);
-                    assertEquals(List.of("one", "two", "three"), readRecords(names));
-                    writeResult(
-                            id,
-                            Map.of(
-                                    "blob_names", names,
-                                    "blob_names_before_threshold", partialBlobNames,
-                                    "records", readRecords(names)));
-                });
+            id,
+            () -> {
+                createTopic(id, 1);
+                startConnector(id, id, connectorConfig(id, 3), 1);
+                produce(id, 0, List.of("one", "two"));
+                Thread.sleep(2000);
+                List<String> partialBlobNames = listBlobNames(id);
+                assertTrue(
+                    partialBlobNames.isEmpty(), "partial batch should remain uncommitted");
+                produce(id, 0, List.of("three"));
+                List<String> names =
+                    awaitValue(
+                        "full batch blob", () -> listBlobNames(id), n -> n.size() == 1);
+                assertEquals(List.of("one", "two", "three"), readRecords(names));
+                writeResult(
+                    id,
+                    Map.of(
+                        "blob_names", names,
+                        "blob_names_before_threshold", partialBlobNames,
+                        "records", readRecords(names)));
+            });
     }
 
     @Test
@@ -401,31 +403,31 @@ class AzureBlobStorageSinkE2ETest {
     void writesRecordsWithEvolvingSchemas() throws Exception {
         String id = "azure-schema-evolution";
         runScenario(
-                id,
-                () -> {
-                    createTopic(id, 1);
-                    Map<String, String> config = connectorConfig(id, 1);
-                    config.put("format.class", formatClass("json.JsonFormat"));
-                    config.put("value.converter", "org.apache.kafka.connect.json.JsonConverter");
-                    config.put("value.converter.schemas.enable", "true");
-                    startConnector(id, id, config, 1);
-                    String v1 =
-                            "{\"schema\":{\"type\":\"struct\",\"fields\":[{\"field\":\"id\",\"type\":\"int32\"}],"
-                                    + "\"optional\":false,\"name\":\"Fixture\",\"version\":1},\"payload\":{\"id\":1}}";
-                    String v2 =
-                            "{\"schema\":{\"type\":\"struct\",\"fields\":[{\"field\":\"id\",\"type\":\"int32\"},"
-                                    + "{\"field\":\"label\",\"type\":\"string\",\"optional\":true}],"
-                                    + "\"optional\":false,\"name\":\"Fixture\",\"version\":2},"
-                                    + "\"payload\":{\"id\":2,\"label\":\"new\"}}";
-                    produce(id, 0, List.of(v1, v2));
-                    List<String> names =
-                            awaitValue(
-                                    "two schema blobs",
-                                    () -> listBlobNames(id),
-                                    n -> n.size() == 2);
-                    assertTrue(readRecords(names).stream().anyMatch(r -> r.contains("\"label\"")));
-                    writeResult(id, Map.of("blob_names", names, "records", readRecords(names)));
-                });
+            id,
+            () -> {
+                createTopic(id, 1);
+                Map<String, String> config = connectorConfig(id, 1);
+                config.put("format.class", formatClass("json.JsonFormat"));
+                config.put("value.converter", "org.apache.kafka.connect.json.JsonConverter");
+                config.put("value.converter.schemas.enable", "true");
+                startConnector(id, id, config, 1);
+                String v1 =
+                    "{\"schema\":{\"type\":\"struct\",\"fields\":[{\"field\":\"id\",\"type\":\"int32\"}],"
+                        + "\"optional\":false,\"name\":\"Fixture\",\"version\":1},\"payload\":{\"id\":1}}";
+                String v2 =
+                    "{\"schema\":{\"type\":\"struct\",\"fields\":[{\"field\":\"id\",\"type\":\"int32\"},"
+                        + "{\"field\":\"label\",\"type\":\"string\",\"optional\":true}],"
+                        + "\"optional\":false,\"name\":\"Fixture\",\"version\":2},"
+                        + "\"payload\":{\"id\":2,\"label\":\"new\"}}";
+                produce(id, 0, List.of(v1, v2));
+                List<String> names =
+                    awaitValue(
+                        "two schema blobs",
+                        () -> listBlobNames(id),
+                        n -> n.size() == 2);
+                assertTrue(readRecords(names).stream().anyMatch(r -> r.contains("\"label\"")));
+                writeResult(id, Map.of("blob_names", names, "records", readRecords(names)));
+            });
     }
 
     @Test
@@ -433,27 +435,27 @@ class AzureBlobStorageSinkE2ETest {
     void exposesOperationalStatusAndLogs() throws Exception {
         String id = "azure-observability-operations";
         runScenario(
-                id,
-                () -> {
-                    createTopic(id, 1);
-                    JsonNode status = startConnector(id, id, connectorConfig(id, 1), 1);
-                    produce(id, 0, List.of("observable"));
-                    List<String> names =
-                            awaitValue(
-                                    "observable blob", () -> listBlobNames(id), n -> n.size() == 1);
-                    assertTrue(connect.getLogs().contains(id));
-                    writeResult(
-                            id,
-                            Map.of(
-                                    "status",
-                                    status,
-                                    "blob_names",
-                                    names,
-                                    "records",
-                                    readRecords(names),
-                                    "worker_log_contains_connector",
-                                    true));
-                });
+            id,
+            () -> {
+                createTopic(id, 1);
+                JsonNode status = startConnector(id, id, connectorConfig(id, 1), 1);
+                produce(id, 0, List.of("observable"));
+                List<String> names =
+                    awaitValue(
+                        "observable blob", () -> listBlobNames(id), n -> n.size() == 1);
+                assertTrue(connect.getLogs().contains(id));
+                writeResult(
+                    id,
+                    Map.of(
+                        "status",
+                        status,
+                        "blob_names",
+                        names,
+                        "records",
+                        readRecords(names),
+                        "worker_log_contains_connector",
+                        true));
+            });
     }
 
     @Test
@@ -461,37 +463,37 @@ class AzureBlobStorageSinkE2ETest {
     void resumesAfterAzuriteOutage() throws Exception {
         String id = "azure-external-system-recovery";
         runScenario(
-                id,
-                () -> {
-                    createTopic(id, 1);
-                    Map<String, String> config = connectorConfig(id, 1);
-                    config.put("azblob.retry.retries", "10");
-                    config.put("azblob.retry.backoff.ms", "500");
-                    startConnector(id, id, config, 1);
-                    Instant faultStartedAt = Instant.now();
-                    pauseContainer(azurite);
-                    try {
-                        produce(id, 0, List.of("after-outage"));
-                        Thread.sleep(1500);
-                    } finally {
-                        unpauseContainer(azurite);
-                    }
-                    Instant faultEndedAt = Instant.now();
-                    List<String> names =
-                            awaitValue(
-                                    "blob after Azurite recovery",
-                                    () -> listBlobNames(id),
-                                    n -> n.size() == 1);
-                    assertEquals(List.of("after-outage"), readRecords(names));
-                    writeResult(
-                            id,
-                            Map.of(
-                                    "blob_names", names,
-                                    "records", readRecords(names),
-                                    "fault", "Azurite paused then unpaused",
-                                    "fault_started_at", faultStartedAt.toString(),
-                                    "fault_ended_at", faultEndedAt.toString()));
-                });
+            id,
+            () -> {
+                createTopic(id, 1);
+                Map<String, String> config = connectorConfig(id, 1);
+                config.put("azblob.retry.retries", "10");
+                config.put("azblob.retry.backoff.ms", "500");
+                startConnector(id, id, config, 1);
+                Instant faultStartedAt = Instant.now();
+                pauseContainer(azurite);
+                try {
+                    produce(id, 0, List.of("after-outage"));
+                    Thread.sleep(1500);
+                } finally {
+                    unpauseContainer(azurite);
+                }
+                Instant faultEndedAt = Instant.now();
+                List<String> names =
+                    awaitValue(
+                        "blob after Azurite recovery",
+                        () -> listBlobNames(id),
+                        n -> n.size() == 1);
+                assertEquals(List.of("after-outage"), readRecords(names));
+                writeResult(
+                    id,
+                    Map.of(
+                        "blob_names", names,
+                        "records", readRecords(names),
+                        "fault", "Azurite paused then unpaused",
+                        "fault_started_at", faultStartedAt.toString(),
+                        "fault_ended_at", faultEndedAt.toString()));
+            });
     }
 
     @Test
@@ -499,39 +501,39 @@ class AzureBlobStorageSinkE2ETest {
     void resumesAfterConnectWorkerRestart() throws Exception {
         String id = "azure-connect-worker-recovery";
         runScenario(
-                id,
-                () -> {
-                    createTopic(id, 1);
-                    startConnector(id, id, connectorConfig(id, 1), 1);
-                    produce(id, 0, List.of("before-worker-restart"));
-                    awaitValue("first worker blob", () -> listBlobNames(id), n -> n.size() == 1);
-                    Instant faultStartedAt = Instant.now();
-                    DockerClientFactory.instance()
-                            .client()
-                            .restartContainerCmd(connect.getContainerId())
-                            .exec();
-                    http = newHttpClient();
-                    refreshConnectBaseUrl();
-                    awaitRunning(id, id, 1);
-                    Instant faultEndedAt = Instant.now();
-                    produce(id, 0, List.of("after-worker-restart"));
-                    List<String> names =
-                            awaitValue(
-                                    "second worker blob",
-                                    () -> listBlobNames(id),
-                                    n -> n.size() == 2);
-                    assertEquals(
-                            List.of("before-worker-restart", "after-worker-restart"),
-                            readRecords(names));
-                    writeResult(
-                            id,
-                            Map.of(
-                                    "blob_names", names,
-                                    "records", readRecords(names),
-                                    "fault", "Connect container restarted",
-                                    "fault_started_at", faultStartedAt.toString(),
-                                    "fault_ended_at", faultEndedAt.toString()));
-                });
+            id,
+            () -> {
+                createTopic(id, 1);
+                startConnector(id, id, connectorConfig(id, 1), 1);
+                produce(id, 0, List.of("before-worker-restart"));
+                awaitValue("first worker blob", () -> listBlobNames(id), n -> n.size() == 1);
+                Instant faultStartedAt = Instant.now();
+                DockerClientFactory.instance()
+                                   .client()
+                                   .restartContainerCmd(connect.getContainerId())
+                                   .exec();
+                http = newHttpClient();
+                refreshConnectBaseUrl();
+                awaitRunning(id, id, 1);
+                Instant faultEndedAt = Instant.now();
+                produce(id, 0, List.of("after-worker-restart"));
+                List<String> names =
+                    awaitValue(
+                        "second worker blob",
+                        () -> listBlobNames(id),
+                        n -> n.size() == 2);
+                assertEquals(
+                    List.of("before-worker-restart", "after-worker-restart"),
+                    readRecords(names));
+                writeResult(
+                    id,
+                    Map.of(
+                        "blob_names", names,
+                        "records", readRecords(names),
+                        "fault", "Connect container restarted",
+                        "fault_started_at", faultStartedAt.toString(),
+                        "fault_ended_at", faultEndedAt.toString()));
+            });
     }
 
     @Test
@@ -539,70 +541,70 @@ class AzureBlobStorageSinkE2ETest {
     void resumesAfterKafkaOutage() throws Exception {
         String id = "azure-kafka-recovery";
         runScenario(
-                id,
-                () -> {
-                    createTopic(id, 1);
-                    startConnector(id, id, connectorConfig(id, 1), 1);
-                    Instant faultStartedAt = Instant.now();
-                    pauseContainer(kafka);
-                    try {
-                        Thread.sleep(2000);
-                    } finally {
-                        unpauseContainer(kafka);
-                    }
-                    Instant faultEndedAt = Instant.now();
-                    produce(id, 0, List.of("after-kafka-outage"));
-                    List<String> names =
-                            awaitValue(
-                                    "blob after Kafka recovery",
-                                    () -> listBlobNames(id),
-                                    n -> n.size() == 1);
-                    assertEquals(List.of("after-kafka-outage"), readRecords(names));
-                    writeResult(
-                            id,
-                            Map.of(
-                                    "blob_names", names,
-                                    "records", readRecords(names),
-                                    "fault", "Kafka container paused then unpaused",
-                                    "fault_started_at", faultStartedAt.toString(),
-                                    "fault_ended_at", faultEndedAt.toString()));
-                });
+            id,
+            () -> {
+                createTopic(id, 1);
+                startConnector(id, id, connectorConfig(id, 1), 1);
+                Instant faultStartedAt = Instant.now();
+                pauseContainer(kafka);
+                try {
+                    Thread.sleep(2000);
+                } finally {
+                    unpauseContainer(kafka);
+                }
+                Instant faultEndedAt = Instant.now();
+                produce(id, 0, List.of("after-kafka-outage"));
+                List<String> names =
+                    awaitValue(
+                        "blob after Kafka recovery",
+                        () -> listBlobNames(id),
+                        n -> n.size() == 1);
+                assertEquals(List.of("after-kafka-outage"), readRecords(names));
+                writeResult(
+                    id,
+                    Map.of(
+                        "blob_names", names,
+                        "records", readRecords(names),
+                        "fault", "Kafka container paused then unpaused",
+                        "fault_started_at", faultStartedAt.toString(),
+                        "fault_ended_at", faultEndedAt.toString()));
+            });
     }
 
     private JsonNode startConnector(
-            String scenarioId, String connectorName, Map<String, String> config, int expectedTasks)
-            throws Exception {
+        String scenarioId, String connectorName, Map<String, String> config, int expectedTasks)
+        throws Exception {
         String response = post("/connectors", Map.of("name", connectorName, "config", config));
         writeJson(
-                scenarioPath(scenarioId, "connector-create.json"), JSON.readTree(redact(response)));
+            scenarioPath(scenarioId, "connector-create.json"), JSON.readTree(redact(response)));
         return awaitRunning(scenarioId, connectorName, expectedTasks);
     }
 
     private JsonNode awaitRunning(String scenarioId, String connectorName, int expectedTasks)
-            throws Exception {
+        throws Exception {
         JsonNode status =
-                awaitValue(
-                        connectorName + " and " + expectedTasks + " tasks RUNNING",
-                        () -> getJsonQuietly("/connectors/" + connectorName + "/status"),
-                        value -> {
-                            if (value == null
-                                    || !"RUNNING"
-                                    .equals(
-                                            value.path("connector")
-                                                    .path("state")
-                                                    .asText())) {
-                                return false;
-                            }
-                            if (value.path("tasks").size() != expectedTasks) {
-                                return false;
-                            }
-                            for (JsonNode task : value.path("tasks")) {
-                                if (!"RUNNING".equals(task.path("state").asText())) {
-                                    return false;
-                                }
-                            }
-                            return true;
-                        });
+            awaitValue(
+                connectorName + " and " + expectedTasks + " tasks RUNNING",
+                () -> getJsonQuietly("/connectors/" + connectorName + "/status"),
+                value -> {
+                    if (value == null
+                        || !"RUNNING"
+                                 .equals(
+                                     value.path("connector")
+                                          .path("state")
+                                          .asText())) {
+                        return false;
+                    }
+                    if (value.path("tasks").size() != expectedTasks) {
+                        return false;
+                    }
+                    for (JsonNode task : value.path("tasks")) {
+                        if (!"RUNNING".equals(task.path("state").asText())) {
+                            return false;
+                        }
+                    }
+                    return true;
+                });
         writeJson(scenarioPath(scenarioId, "connect-status.json"), status);
         return status;
     }
@@ -637,8 +639,8 @@ class AzureBlobStorageSinkE2ETest {
                 failure.printStackTrace(System.err);
             }
             writeJson(
-                    scenarioPath(scenarioId, "timeline.json"),
-                    Map.of("started_at", started.toString(), "ended_at", Instant.now().toString()));
+                scenarioPath(scenarioId, "timeline.json"),
+                Map.of("started_at", started.toString(), "ended_at", Instant.now().toString()));
         }
     }
 
@@ -676,11 +678,11 @@ class AzureBlobStorageSinkE2ETest {
         try (KafkaProducer<byte[], byte[]> producer = new KafkaProducer<>(properties)) {
             for (int index = 0; index < records.size(); index++) {
                 producer.send(
-                        new ProducerRecord<>(
-                                topic,
-                                partition,
-                                ("key-" + index).getBytes(UTF_8),
-                                records.get(index).getBytes(UTF_8)))
+                    new ProducerRecord<>(
+                        topic,
+                        partition,
+                        ("key-" + index).getBytes(UTF_8),
+                        records.get(index).getBytes(UTF_8)))
                         .get(30, TimeUnit.SECONDS);
             }
             producer.flush();
@@ -693,11 +695,11 @@ class AzureBlobStorageSinkE2ETest {
         properties.put(ConsumerConfig.GROUP_ID_CONFIG, "evaluate-" + UUID.randomUUID());
         properties.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         properties.put(
-                ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG,
-                ByteArrayDeserializer.class.getName());
+            ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG,
+            ByteArrayDeserializer.class.getName());
         properties.put(
-                ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG,
-                ByteArrayDeserializer.class.getName());
+            ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG,
+            ByteArrayDeserializer.class.getName());
         List<String> values = new ArrayList<>();
         try (KafkaConsumer<byte[], byte[]> consumer = new KafkaConsumer<>(properties)) {
             consumer.subscribe(List.of(topic));
@@ -713,32 +715,32 @@ class AzureBlobStorageSinkE2ETest {
 
     private void pauseContainer(GenericContainer<?> container) {
         DockerClientFactory.instance()
-                .client()
-                .pauseContainerCmd(container.getContainerId())
-                .exec();
+                           .client()
+                           .pauseContainerCmd(container.getContainerId())
+                           .exec();
     }
 
     private void unpauseContainer(GenericContainer<?> container) {
         DockerClientFactory.instance()
-                .client()
-                .unpauseContainerCmd(container.getContainerId())
-                .exec();
+                           .client()
+                           .unpauseContainerCmd(container.getContainerId())
+                           .exec();
     }
 
     private void deleteConnector(String connectorName) throws Exception {
         HttpRequest request =
-                HttpRequest.newBuilder(URI.create(connectBaseUrl + "/connectors/" + connectorName))
-                        .timeout(Duration.ofSeconds(30))
-                        .DELETE()
-                        .build();
+            HttpRequest.newBuilder(URI.create(connectBaseUrl + "/connectors/" + connectorName))
+                       .timeout(Duration.ofSeconds(30))
+                       .DELETE()
+                       .build();
         HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() != 404
-                && (response.statusCode() < 200 || response.statusCode() >= 300)) {
+            && (response.statusCode() < 200 || response.statusCode() >= 300)) {
             throw new IOException(
-                    "Connect DELETE returned "
-                            + response.statusCode()
-                            + ": "
-                            + redact(response.body()));
+                "Connect DELETE returned "
+                    + response.statusCode()
+                    + ": "
+                    + redact(response.body()));
         }
     }
 
@@ -749,43 +751,45 @@ class AzureBlobStorageSinkE2ETest {
 
     private GenericContainer<?> createConnectContainer(Path pluginRoot) throws IOException {
         String workerProperties =
-                String.join(
-                        "\n",
-                        "bootstrap.servers=kafka:19092",
-                        "group.id=azure-evaluate-connect",
-                        "key.converter=org.apache.kafka.connect.converters.ByteArrayConverter",
-                        "value.converter=org.apache.kafka.connect.converters.ByteArrayConverter",
-                        "config.storage.topic=azure-evaluate-configs",
-                        "offset.storage.topic=azure-evaluate-offsets",
-                        "status.storage.topic=azure-evaluate-status",
-                        "config.storage.replication.factor=1",
-                        "offset.storage.replication.factor=1",
-                        "status.storage.replication.factor=1",
-                        "listeners=http://0.0.0.0:8083",
-                        "rest.advertised.host.name=connect",
-                        "plugin.path=/opt/connectors",
-                        "offset.flush.interval.ms=1000",
-                        "");
+            String.join(
+                "\n",
+                "bootstrap.servers=kafka:19092",
+                "group.id=azure-evaluate-connect",
+                "key.converter=org.apache.kafka.connect.converters.ByteArrayConverter",
+                "value.converter=org.apache.kafka.connect.converters.ByteArrayConverter",
+                "config.storage.topic=azure-evaluate-configs",
+                "offset.storage.topic=azure-evaluate-offsets",
+                "status.storage.topic=azure-evaluate-status",
+                "config.storage.replication.factor=1",
+                "offset.storage.replication.factor=1",
+                "status.storage.replication.factor=1",
+                "listeners=http://0.0.0.0:8083",
+                "rest.advertised.host.name=connect",
+                "plugin.path=/opt/connectors",
+                "offset.flush.interval.ms=1000",
+                "");
         return new GenericContainer<>(DockerImageName.parse("apache/kafka:3.9.1"))
-                .withNetwork(network)
-                .withNetworkAliases("connect")
-                .withExposedPorts(8083)
-                .withCopyFileToContainer(
-                        MountableFile.forHostPath(pluginRoot), "/opt/connectors/azure-blob")
-                .withCopyToContainer(
-                        Transferable.of(workerProperties.getBytes(UTF_8), 0644),
-                        "/opt/evaluate/connect-distributed.properties")
-                .withCommand(
-                        "/bin/bash",
-                        "-c",
-                        "/opt/kafka/bin/connect-distributed.sh"
-                                + " /opt/evaluate/connect-distributed.properties")
-                .withLogConsumer(this::appendConnectLog)
-                .withStartupAttempts(1)
-                .waitingFor(
-                        Wait.forHttp("/connector-plugins")
-                                .forStatusCode(200)
-                                .withStartupTimeout(Duration.ofMinutes(8)));
+                                                                                  .withNetwork(network)
+                                                                                  .withNetworkAliases("connect")
+                                                                                  .withExposedPorts(8083)
+                                                                                  .withCopyFileToContainer(
+                                                                                      MountableFile.forHostPath(pluginRoot),
+                                                                                      "/opt/connectors/azure-blob")
+                                                                                  .withCopyToContainer(
+                                                                                      Transferable.of(workerProperties.getBytes(UTF_8),
+                                                                                          0644),
+                                                                                      "/opt/evaluate/connect-distributed.properties")
+                                                                                  .withCommand(
+                                                                                      "/bin/bash",
+                                                                                      "-c",
+                                                                                      "/opt/kafka/bin/connect-distributed.sh"
+                                                                                          + " /opt/evaluate/connect-distributed.properties")
+                                                                                  .withLogConsumer(this::appendConnectLog)
+                                                                                  .withStartupAttempts(1)
+                                                                                  .waitingFor(
+                                                                                      Wait.forHttp("/connector-plugins")
+                                                                                          .forStatusCode(200)
+                                                                                          .withStartupTimeout(Duration.ofMinutes(8)));
     }
 
     private Map<String, String> connectorConfig(String topic, int flushSize) {
@@ -821,8 +825,8 @@ class AzureBlobStorageSinkE2ETest {
         properties.put("bootstrap.servers", kafka.getBootstrapServers());
         try (AdminClient admin = AdminClient.create(properties)) {
             admin.createTopics(List.of(new NewTopic(topic, partitions, (short) 1)))
-                    .all()
-                    .get(30, TimeUnit.SECONDS);
+                 .all()
+                 .get(30, TimeUnit.SECONDS);
         }
     }
 
@@ -835,11 +839,11 @@ class AzureBlobStorageSinkE2ETest {
         try (KafkaProducer<byte[], byte[]> producer = new KafkaProducer<>(properties)) {
             for (int index = 0; index < records.size(); index++) {
                 producer.send(
-                        new ProducerRecord<>(
-                                topic,
-                                0,
-                                ("key-" + index).getBytes(UTF_8),
-                                records.get(index).getBytes(UTF_8)))
+                    new ProducerRecord<>(
+                        topic,
+                        0,
+                        ("key-" + index).getBytes(UTF_8),
+                        records.get(index).getBytes(UTF_8)))
                         .get(30, TimeUnit.SECONDS);
             }
             producer.flush();
@@ -858,10 +862,10 @@ class AzureBlobStorageSinkE2ETest {
 
     private String get(String path) throws Exception {
         HttpRequest request =
-                HttpRequest.newBuilder(URI.create(connectBaseUrl + path))
-                        .timeout(Duration.ofSeconds(20))
-                        .GET()
-                        .build();
+            HttpRequest.newBuilder(URI.create(connectBaseUrl + path))
+                       .timeout(Duration.ofSeconds(20))
+                       .GET()
+                       .build();
         return send(request);
     }
 
@@ -878,12 +882,12 @@ class AzureBlobStorageSinkE2ETest {
 
     private void refreshConnectBaseUrl() {
         var inspected =
-                DockerClientFactory.instance()
-                        .client()
-                        .inspectContainerCmd(connect.getContainerId())
-                        .exec();
+            DockerClientFactory.instance()
+                               .client()
+                               .inspectContainerCmd(connect.getContainerId())
+                               .exec();
         var bindings =
-                inspected.getNetworkSettings().getPorts().getBindings().get(ExposedPort.tcp(8083));
+            inspected.getNetworkSettings().getPorts().getBindings().get(ExposedPort.tcp(8083));
         if (bindings == null || bindings.length == 0) {
             throw new IllegalStateException("Connect REST port 8083 is not mapped after restart");
         }
@@ -893,7 +897,7 @@ class AzureBlobStorageSinkE2ETest {
     private JsonNode connectorStatusOrFail() {
         JsonNode status = getJsonQuietly("/connectors/" + CONNECTOR_NAME + "/status");
         boolean connectorFailed =
-                status != null && "FAILED".equals(status.path("connector").path("state").asText());
+            status != null && "FAILED".equals(status.path("connector").path("state").asText());
         boolean taskFailed = false;
         if (status != null && status.path("tasks").isArray()) {
             for (JsonNode task : status.path("tasks")) {
@@ -908,8 +912,8 @@ class AzureBlobStorageSinkE2ETest {
                 writeJson(scenarioPath("azure-basic-write", "connect-status.json"), status);
             } catch (IOException failure) {
                 AssertionError assertion =
-                        new AssertionError(
-                                "Connector failed and its status evidence could not be written");
+                    new AssertionError(
+                        "Connector failed and its status evidence could not be written");
                 assertion.initCause(failure);
                 throw assertion;
             }
@@ -926,11 +930,11 @@ class AzureBlobStorageSinkE2ETest {
             Path log = evidenceRoot.resolve("environment/connect-worker.log");
             Files.createDirectories(log.getParent());
             Files.writeString(
-                    log,
-                    redact(frame.getUtf8String()),
-                    UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND);
+                log,
+                redact(frame.getUtf8String()),
+                UTF_8,
+                StandardOpenOption.CREATE,
+                StandardOpenOption.APPEND);
         } catch (IOException failure) {
             failure.printStackTrace(System.err);
         }
@@ -939,11 +943,11 @@ class AzureBlobStorageSinkE2ETest {
     private String post(String path, Object body) throws Exception {
         String json = JSON.writeValueAsString(body);
         HttpRequest request =
-                HttpRequest.newBuilder(URI.create(connectBaseUrl + path))
-                        .timeout(Duration.ofSeconds(30))
-                        .header("Content-Type", "application/json")
-                        .POST(HttpRequest.BodyPublishers.ofString(json))
-                        .build();
+            HttpRequest.newBuilder(URI.create(connectBaseUrl + path))
+                       .timeout(Duration.ofSeconds(30))
+                       .header("Content-Type", "application/json")
+                       .POST(HttpRequest.BodyPublishers.ofString(json))
+                       .build();
         return send(request);
     }
 
@@ -951,14 +955,14 @@ class AzureBlobStorageSinkE2ETest {
         HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
             throw new IOException(
-                    "Connect REST "
-                            + request.method()
-                            + " "
-                            + request.uri().getPath()
-                            + " returned "
-                            + response.statusCode()
-                            + ": "
-                            + redact(response.body()));
+                "Connect REST "
+                    + request.method()
+                    + " "
+                    + request.uri().getPath()
+                    + " returned "
+                    + response.statusCode()
+                    + ": "
+                    + redact(response.body()));
         }
         return response.body();
     }
@@ -978,13 +982,13 @@ class AzureBlobStorageSinkE2ETest {
         writeJson(evidenceRoot.resolve("environment/runtime.json"), runtime);
 
         GenericContainer.ExecResult version =
-                connect.execInContainer("bash", "-c", "connect-distributed --version 2>&1 || true");
+            connect.execInContainer("bash", "-c", "connect-distributed --version 2>&1 || true");
         writeText(
-                evidenceRoot.resolve("environment/connect-version.txt"),
-                "exit_code="
-                        + version.getExitCode()
-                        + "\n"
-                        + redact(version.getStdout() + version.getStderr()));
+            evidenceRoot.resolve("environment/connect-version.txt"),
+            "exit_code="
+                + version.getExitCode()
+                + "\n"
+                + redact(version.getStdout() + version.getStderr()));
     }
 
     private static String sha256(Path path) throws Exception {
@@ -1032,9 +1036,9 @@ class AzureBlobStorageSinkE2ETest {
     private Path evidenceRoot() throws IOException {
         String configured = System.getProperty("connector.evidence.dir", "").trim();
         Path root =
-                configured.isEmpty()
-                        ? Path.of("target", "evaluate-evidence").toAbsolutePath()
-                        : Path.of(configured).toAbsolutePath().normalize();
+            configured.isEmpty()
+                ? Path.of("target", "evaluate-evidence").toAbsolutePath()
+                : Path.of(configured).toAbsolutePath().normalize();
         Files.createDirectories(root.resolve("environment"));
         Files.createDirectories(root.resolve("scenarios"));
         return root;
@@ -1067,8 +1071,8 @@ class AzureBlobStorageSinkE2ETest {
     }
 
     private static <T> T awaitValue(
-            String description, Supplier<T> supplier, java.util.function.Predicate<T> predicate)
-            throws Exception {
+        String description, Supplier<T> supplier, java.util.function.Predicate<T> predicate)
+        throws Exception {
         Instant deadline = Instant.now().plus(SCENARIO_TIMEOUT);
         T last = null;
         RuntimeException lastFailure = null;
@@ -1085,7 +1089,7 @@ class AzureBlobStorageSinkE2ETest {
             Thread.sleep(1000);
         }
         AssertionError timeout =
-                new AssertionError("Timed out waiting for " + description + "; last value=" + last);
+            new AssertionError("Timed out waiting for " + description + "; last value=" + last);
         if (lastFailure != null) {
             timeout.initCause(lastFailure);
         }

@@ -15,18 +15,18 @@ import org.slf4j.LoggerFactory;
 import java.util.Map;
 
 public class AzureBlobStorageSinkTask extends AzureStorageSinkTask<AzureBlobStorageSinkConnectorConfig> {
-    private static Logger log = LoggerFactory.getLogger(AzureBlobStorageSinkTask.class);
+    private static final Logger log = LoggerFactory.getLogger(AzureBlobStorageSinkTask.class);
 
     public AzureBlobStorageSinkTask() {
     }
 
     AzureBlobStorageSinkTask(
-            AzureBlobStorageSinkConnectorConfig config,
-            SinkTaskContext context,
-            AzureBlobStorage storage,
-            Partitioner<?> partitioner,
-            Format<AzureStorageSinkConnectorConfig, String> format,
-            Time time) {
+        AzureBlobStorageSinkConnectorConfig config,
+        SinkTaskContext context,
+        AzureBlobStorage storage,
+        Partitioner<?> partitioner,
+        Format<AzureStorageSinkConnectorConfig, String> format,
+        Time time) {
         super(config, context, storage, partitioner, format, time);
     }
 
@@ -38,6 +38,6 @@ public class AzureBlobStorageSinkTask extends AzureStorageSinkTask<AzureBlobStor
     }
 
     public String version() {
-        return Version.forClass(((Object) ((Object) this)).getClass());
+        return Version.forClass(getClass());
     }
 }

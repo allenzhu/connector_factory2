@@ -21,8 +21,8 @@ public final class Validators {
     public static ComposeableValidator pattern(String pattern) {
         Pattern compiled = Pattern.compile(pattern);
         return validator(
-                value -> value != null && compiled.matcher(value.toString()).matches(),
-                "Must match pattern " + pattern);
+            value -> value != null && compiled.matcher(value.toString()).matches(),
+            "Must match pattern " + pattern);
     }
 
     public static <E extends Enum<E>> ComposeableValidator oneOf(Class<E> enumClass) {
@@ -38,48 +38,48 @@ public final class Validators {
     }
 
     public static ComposeableValidator oneStringOf(
-            Iterable<String> allowedValues, boolean matchCase) {
+        Iterable<String> allowedValues, boolean matchCase) {
         Set<String> values = new LinkedHashSet<>();
         allowedValues.forEach(values::add);
         return validator(
-                value -> {
-                    if (value == null) {
-                        return false;
-                    }
-                    String candidate = value.toString();
-                    return matchCase
-                            ? values.contains(candidate)
-                            : values.stream().anyMatch(item -> item.equalsIgnoreCase(candidate));
-                },
-                "Must be one of " + values);
+            value -> {
+                if (value == null) {
+                    return false;
+                }
+                String candidate = value.toString();
+                return matchCase
+                    ? values.contains(candidate)
+                    : values.stream().anyMatch(item -> item.equalsIgnoreCase(candidate));
+            },
+            "Must be one of " + values);
     }
 
     public static ComposeableValidator validUri(String... schemes) {
         Set<String> allowedSchemes = new LinkedHashSet<>(Arrays.asList(schemes));
         return validator(
-                value -> {
-                    if (value == null) {
-                        return false;
-                    }
-                    try {
-                        URI uri = URI.create(value.toString());
-                        return uri.getScheme() != null && allowedSchemes.contains(uri.getScheme());
-                    } catch (IllegalArgumentException e) {
-                        return false;
-                    }
-                },
-                "Must be a valid URI with scheme " + allowedSchemes);
+            value -> {
+                if (value == null) {
+                    return false;
+                }
+                try {
+                    URI uri = URI.create(value.toString());
+                    return uri.getScheme() != null && allowedSchemes.contains(uri.getScheme());
+                } catch (IllegalArgumentException e) {
+                    return false;
+                }
+            },
+            "Must be a valid URI with scheme " + allowedSchemes);
     }
 
     private static <E extends Enum<E>> ComposeableValidator oneOf(
-            Class<E> enumClass, java.util.function.Function<String, String> conversion) {
+        Class<E> enumClass, java.util.function.Function<String, String> conversion) {
         Set<String> values = new LinkedHashSet<>();
         for (E value : enumClass.getEnumConstants()) {
             values.add(conversion.apply(value.name()));
         }
         return validator(
-                value -> value != null && values.contains(value.toString()),
-                "Must be one of " + values);
+            value -> value != null && values.contains(value.toString()),
+            "Must be one of " + values);
     }
 
     private static ComposeableValidator validator(Predicate<Object> predicate, String message) {

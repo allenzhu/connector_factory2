@@ -17,17 +17,17 @@ public abstract class AzureStorage<C extends AzureStorageSinkConnectorConfig, T>
     public void commit(OutputStream azureStorageOutputStream) throws IOException {
         if (!(azureStorageOutputStream instanceof AzureStorageOutputStream)) {
             throw new UnsupportedOperationException(
-                    "This should be an Azure Storage OutputStream.");
+                "This should be an Azure Storage OutputStream.");
         }
         ((AzureStorageOutputStream) azureStorageOutputStream).commit();
     }
 
-    public abstract AzureStorageOutputStream create(String var1, boolean var2);
+    public abstract AzureStorageOutputStream create(String path, boolean overwrite);
 
     @Override
     public boolean create(String name) {
         throw new UnsupportedOperationException(
-                "This will not be supported in an Azure Storage Connector");
+            "This will not be supported in an Azure Storage Connector");
     }
 
     @Override
@@ -38,13 +38,13 @@ public abstract class AzureStorage<C extends AzureStorageSinkConnectorConfig, T>
     @Override
     public OutputStream append(String filename) {
         throw new UnsupportedOperationException(
-                "This is not currently supported in an Azure Storage Connector");
+            "This is not currently supported in an Azure Storage Connector");
     }
 
     @Override
     public void delete(String name) {
         throw new UnsupportedOperationException(
-                "This is not currently supported in an Azure Storage Connector");
+            "This is not currently supported in an Azure Storage Connector");
     }
 
     @Override
@@ -59,12 +59,12 @@ public abstract class AzureStorage<C extends AzureStorageSinkConnectorConfig, T>
     @Override
     public Iterable<T> list(String path) {
         throw new UnsupportedOperationException(
-                "This is not currently supported in an Azure Storage Connector");
+            "This is not currently supported in an Azure Storage Connector");
     }
 
     @Override
     public SeekableInput open(String path, C conf) {
         throw new UnsupportedOperationException(
-                "This is not currently supported in an Azure Storage Connector");
+            "This is not currently supported in an Azure Storage Connector");
     }
 }

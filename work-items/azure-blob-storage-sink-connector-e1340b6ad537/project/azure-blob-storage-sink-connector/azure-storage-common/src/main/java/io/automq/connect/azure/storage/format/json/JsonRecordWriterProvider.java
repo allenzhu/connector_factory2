@@ -25,12 +25,14 @@ public class JsonRecordWriterProvider implements RecordWriterProvider<AzureStora
     private static final String EXTENSION = ".json";
     private static final String LINE_SEPARATOR = System.lineSeparator();
     private static final byte[] LINE_SEPARATOR_BYTES =
-            LINE_SEPARATOR.getBytes(StandardCharsets.UTF_8);
-    private final AzureStorage storage;
+        LINE_SEPARATOR.getBytes(StandardCharsets.UTF_8);
+    private final AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage;
     private final ObjectMapper mapper;
     private final Converter converter;
 
-    JsonRecordWriterProvider(AzureStorage storage, Converter converter) {
+    JsonRecordWriterProvider(
+        AzureStorage<? extends AzureStorageSinkConnectorConfig, ?> storage,
+        Converter converter) {
         this.storage = storage;
         this.mapper = new ObjectMapper();
         this.converter = converter;
@@ -39,14 +41,14 @@ public class JsonRecordWriterProvider implements RecordWriterProvider<AzureStora
     @Override
     public String getExtension() {
         return EXTENSION
-                + ((AzureStorageSinkConnectorConfig) this.storage.conf())
-                .compressionType()
-                .extension;
+            + ((AzureStorageSinkConnectorConfig) this.storage.conf())
+                                                                 .compressionType()
+            .extension;
     }
 
     @Override
     public RecordWriter getRecordWriter(
-            AzureStorageSinkConnectorConfig conf, final String filename) {
+        AzureStorageSinkConnectorConfig conf, final String filename) {
         try {
             return new RecordWriter() {
                 final OutputStream azureOutputStream;
@@ -55,16 +57,16 @@ public class JsonRecordWriterProvider implements RecordWriterProvider<AzureStora
 
                 {
                     this.azureOutputStream =
-                            JsonRecordWriterProvider.this.storage.create(filename, true);
+                        JsonRecordWriterProvider.this.storage.create(filename, true);
                     this.compressedWrapper =
-                            ((AzureStorageOutputStream) this.azureOutputStream)
-                                    .wrapForCompression();
+                        ((AzureStorageOutputStream) this.azureOutputStream)
+                                                                           .wrapForCompression();
                     this.writer =
-                            JsonRecordWriterProvider.this
-                                    .mapper
-                                    .getFactory()
-                                    .createGenerator(this.compressedWrapper)
-                                    .setRootValueSeparator(null);
+                        JsonRecordWriterProvider.this
+                            .mapper
+                                   .getFactory()
+                                   .createGenerator(this.compressedWrapper)
+                                   .setRootValueSeparator(null);
                 }
 
                 @Override
@@ -73,8 +75,8 @@ public class JsonRecordWriterProvider implements RecordWriterProvider<AzureStora
                         Object value = record.value();
                         if (value instanceof Struct) {
                             byte[] rawJson =
-                                    JsonRecordWriterProvider.this.converter.fromConnectData(
-                                            record.topic(), record.valueSchema(), value);
+                                JsonRecordWriterProvider.this.converter.fromConnectData(
+                                    record.topic(), record.valueSchema(), value);
                             this.compressedWrapper.write(rawJson);
                             this.compressedWrapper.write(LINE_SEPARATOR_BYTES);
                         } else {
@@ -82,7 +84,7 @@ public class JsonRecordWriterProvider implements RecordWriterProvider<AzureStora
                             this.writer.writeRaw(LINE_SEPARATOR);
                         }
                     } catch (IOException e) {
-                        throw new ConnectException((Throwable) e);
+                        throw new ConnectException(e);
                     }
                 }
 
@@ -94,7 +96,7 @@ public class JsonRecordWriterProvider implements RecordWriterProvider<AzureStora
                         JsonRecordWriterProvider.this.storage.commit(this.azureOutputStream);
                         this.writer.close();
                     } catch (IOException e) {
-                        throw new ConnectException((Throwable) e);
+                        throw new ConnectException(e);
                     }
                 }
 
@@ -104,12 +106,12 @@ public class JsonRecordWriterProvider implements RecordWriterProvider<AzureStora
                     try {
                         this.writer.close();
                     } catch (IOException e) {
-                        throw new ConnectException((Throwable) e);
+                        throw new ConnectException(e);
                     }
                 }
             };
         } catch (IOException e) {
-            throw new ConnectException((Throwable) e);
+            throw new ConnectException(e);
         }
     }
 }
