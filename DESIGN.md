@@ -25,9 +25,12 @@
 8. 将插件自有实现和源码改写私有工具中的 `io.confluent.*` 包迁移到对应的
    `io.automq.*`。
 9. 除入口类迁移到最新的 `io.automq.*` 实现外，默认保持原插件的外部可观察行为契约兼容。
-10. 将插件自有 JAR 分别组织为按原 JAR 命名的源码模块；私有依赖只恢复实际使用的代码，
-    少量工具类可并入现有模块，内容较多、内聚且领域独立时可按原 JAR 新建模块。生成工程还
-    包含 distribution 模块和 `e2e-tests` 模块。
+10. 将插件自有 JAR 分别组织为按原 JAR 命名、去掉已确认版本号片段后的源码模块；私有依赖只恢复
+    实际使用的代码，少量工具类可并入现有模块，内容较多、内聚且领域独立时可按去掉已确认版本号
+    片段后的原 JAR 可追溯名新建模块。对生成的 Java 源执行一次保守的 OpenRewrite AST 格式归一化，
+    生成工程还包含 distribution
+    模块和 `e2e-tests` 模块。`source_jar`、POM `<version>` 和 distribution ZIP 名仍保留真实
+    版本。
 11. 使用 Kafka 和 Kafka Connect 3.9.1 执行生成插件的 E2E 测试。
 12. E2E 失败后形成结构化问题记录，由 Optimize 修复并重新执行 E2E。
 13. 仅发布当前源码最近一次 E2E 成功验证过的插件 ZIP。
@@ -513,7 +516,8 @@ Init -> Evaluate -> Magic -> Optimize -> E2E -> Publish
 | E2E | Magic，以及可用的最新 Optimize 结果（如执行过）和 Evaluate 基线 |
 | Publish | E2E |
 
-Optimize 在第一次 E2E 前以 `initial` 模式运行，用于完成编译、依赖、格式和工程结构检查；由 E2E 失败触发时以 `repair` 模式运行。
+Optimize 在第一次 E2E 前以 `initial` 模式运行，用于完成编译、依赖、工程结构和 Magic 格式归一化
+结果检查；仅在发现残余问题时进行局部格式修复。由 E2E 失败触发时以 `repair` 模式运行。
 
 ## 8. 阶段设计
 
@@ -696,19 +700,25 @@ outputs/
 
 - 识别插件自有 JAR 和第三方依赖 JAR；
 - 将插件自有 class 反编译为 Java 源码；
-- 每个插件自有 JAR 对应一个独立 Maven source module，并选择能可靠追溯到原 JAR 的内嵌
-  artifactId 或 JAR basename 命名；可增加不破坏对应关系的可追溯限定；
+- 每个插件自有 JAR 对应一个独立 Maven source module，并选择能可靠追溯到原 JAR、去掉已确认
+  版本号片段后的内嵌 artifactId 或 JAR basename 命名；可增加不破坏对应关系的无版本可追溯限定；
 - 将可公开获取的依赖替换为 Maven 坐标；
 - 从 Maven Central 和 Confluent 公共仓库解析依赖；
 - 去除 License 校验代码、License 依赖和指定版权声明；
 - 对仍被使用且无法公开解析的通用私有工具依赖，只恢复实际使用的类及其必要支撑代码；
-  少量工具类并入合适的现有 source module，改写内容较多、内聚且领域独立时可按原 JAR
-  命名新建 source module；
+  少量工具类并入合适的现有 source module，改写内容较多、内聚且领域独立时可按去掉已确认版本号
+  片段后的原 JAR 可追溯名新建 source module；
 - 将插件自有实现和源码改写私有工具中的 `io.confluent.*` 包迁移到对应的
   `io.automq.*`；
 - 修复反编译产生的语法、泛型、桥接方法和控制流问题；
 - 整理生成的 Java 源码：类注释只保留长期有用的语义或设计说明，不记录反编译工具、恢复
   步骤等执行过程；无必要时不写类注释，并移除同包类型和未使用的 import；
+- 使用 OpenRewrite 的仅格式化 Java AST recipe 对生产源码和迁移后的测试源码做一次保守归一化：
+  Java 代码使用四个空格缩进、行长不超过 120、`extends`/`implements` 不超长时尽量同一行、链式调用相对
+  起始表达式缩进；其他多行 continuation 使用四空格缩进，且不留下空的 `package` 声明。
+  不得做改变控制流、异常处理、表达式/API 语义或运行时资源的优化；
+  记录工具、配置、实际 recipe/style、命令、零解析失败和结果 evidence；生成 POM 和项目级
+  Maven 配置不得持久化或隐式覆盖这次 OpenRewrite 执行，也不得裁剪归一化的 reactor 范围。
 - 修复反射、ServiceLoader、Manifest 和配置中的动态类名；
 - 以 Evaluate 测试为行为语义来源，按新包名、入口类和工程布局生成 `e2e-tests` 模块；
 - 生成 distribution 模块；
@@ -780,12 +790,15 @@ Kafka Connect API、Kafka 客户端以及 worker 已提供的依赖应根据运�
 #### 成功条件
 
 - Maven 工程结构完整；
-- 每个 `plugin_owned` 原 JAR 对应独立 source module，module 名使用可靠内嵌 artifactId
-  或 JAR basename（可增加可追溯限定），并可追溯到原 JAR；
+- 每个 `plugin_owned` 原 JAR 对应独立 source module，module 名使用去掉已确认版本号片段后的
+  可靠内嵌 artifactId 或 JAR basename（可增加无版本可追溯限定），并可追溯到原 JAR；
 - `private_rewritten` 只包含实际使用的类及其必要支撑代码；少量工具类已进入合适的现有
-  source module，独立 module 只用于内容较多、内聚且领域独立的依赖，并按原 JAR 命名；
+  source module，独立 module 只用于内容较多、内聚且领域独立的依赖，并按去掉已确认版本号
+  片段后的原 JAR 可追溯名命名；
 - 生产源码和运行时资源不保留已迁移实现的 `io.confluent.*` 类或引用，Connector/Task 及
   动态加载入口均指向最新的 `io.automq.*` 类；
+- 生成的 Java 源已完成保守 AST 归一化：四个空格缩进、行长不超过 120、核心换行/链式调用
+  规则满足，且没有空的 `package` 声明；
 - `mvn clean package -DskipTests` 成功；
 - distribution ZIP 可以生成；
 - Evaluate 基线场景已经按新包名和入口适配进入 `e2e-tests`，且测试行为语义未被删除或弱化；
@@ -802,7 +815,7 @@ Optimize 有两种执行模式。
 
 - 修复编译和依赖收敛问题；
 - 清理反编译残留和不可读结构；
-- 统一格式；
+- 验证 Magic 已完成的格式归一化，并只处理必要的残余格式问题；
 - 检查动态加载资源；
 - 检查 distribution 内容；
 - 执行基础单元测试和静态检查。
@@ -924,12 +937,12 @@ E2E 测试，但不要求旧 FQCN 继续可用。除此之外确实无法保持�
 1. 从嵌套 JAR 的 `pom.properties`、Manifest 和文件内容识别 Maven 坐标。
 2. 优先从 Maven Central 解析。
 3. 其次从 Confluent 公共仓库解析。
-4. 对每个插件自有 JAR 恢复为独立源码模块，并使用可追溯到原 JAR 的名称。
+4. 对每个插件自有 JAR 恢复为独立源码模块，并使用去掉已确认版本号片段后的、仍可追溯到原 JAR 的名称。
 5. 对 License 专用依赖删除调用并移除依赖。
 6. 对 License 逻辑移除后仍被保留代码或动态引用使用、且无法从 Maven Central 和
    Confluent 公共仓库解析的通用私有工具依赖进行源码改写。只恢复实际使用的类及必要支撑
-   代码：少量工具类并入合适的现有 source module；内容较多、内聚且领域独立时可按原 JAR
-   命名新建 source module。
+    代码：少量工具类并入合适的现有 source module；内容较多、内聚且领域独立时可按去掉已确认版本号
+    片段后的原 JAR 可追溯名新建 source module。
 7. 插件自有实现和源码改写私有工具中的 `io.confluent.*` 包迁移到对应的 `io.automq.*`，
    并由最新类直接承担 Connector/Task 和动态加载入口，不保留旧包兼容类。
 8. 无法可靠恢复且影响核心行为时返回 `NEEDS_HUMAN` 或 `UNSUPPORTED`。
@@ -953,6 +966,7 @@ E2E 测试，但不要求旧 FQCN 继续可用。除此之外确实无法保持�
 - worker、Connector、Task 和外部系统日志；
 - 故障注入与恢复时间线；
 - Maven 构建、测试和依赖树日志；
+- OpenRewrite 归一化工具、recipe、配置、命令和格式检查结果；
 - distribution ZIP 内容清单和 SHA-256。
 
 每个基线场景和 E2E 场景必须能从断言追溯到对应证据。
@@ -1008,8 +1022,9 @@ Harness 首版完成的总体验收标准：
 9. Evaluate 按原始包来源选择验证环境：Confluent 发行包使用
    `confluentinc/cp-kafka-connect:7.9.6`，开源发行包使用 Kafka Connect 3.9.1；
    无法判断来源、无法运行原插件或存在未处理的阻塞场景时不会错误返回成功。
-10. Magic 能生成符合约定结构的 Maven 多模块工程，并按迁移后的包名和入口适配 Evaluate
-    已验证的测试，同时保持测试行为语义一致。
+10. Magic 能生成符合约定结构的 Maven 多模块工程，module 名和 Maven `artifactId` 不带
+    已确认版本号片段，并按迁移后的包名和入口适配 Evaluate 已验证的测试，同时保持测试行为语义一致；
+    生成的 Java 源完成保守 OpenRewrite AST 归一化。
 11. 生成工程可以通过 Maven 构建 distribution ZIP。
 12. E2E 使用 Kafka 和 Kafka Connect 3.9.1 对生成插件执行全部基线测试。
 13. E2E 失败会生成 Optimize 可直接消费的结构化问题。

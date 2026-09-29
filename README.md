@@ -4,8 +4,9 @@ Kafka Connect 插件改写 Harness。当前已实现基于文件的 Harness Core
 `connector-init`、`connector-evaluate`、`connector-magic`、`connector-optimize` 和
 `connector-e2e`、`connector-publish` 垂直切片。
 Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic 负责源码恢复、依赖收敛、
-Maven 多模块工程生成和基线测试迁移；Optimize 负责首次工程收敛，以及根据失败 E2E 的
-结构化问题修复行为差异；E2E 负责在 Kafka Connect 3.9.1 上验证改写工程并保存实际
+保守的 OpenRewrite AST 源码归一化、Maven 多模块工程生成和基线测试迁移；Optimize 负责
+首次工程收敛、验证 Magic 的格式结果、处理残余问题，以及根据失败 E2E 的结构化问题修复
+行为差异；E2E 负责在 Kafka Connect 3.9.1 上验证改写工程并保存实际
 测试过的 distribution ZIP；Publish 负责对项目指纹和 E2E 产物做最终门禁，并将实际
 测试过的 ZIP 写入版本化 release。Orchestrator 尚未实现。
 
@@ -75,8 +76,9 @@ uv run python skills/connector-magic/scripts/prepare_magic.py \
 
 准备脚本会把原始 ZIP 放在系统临时 runtime 中，并将 Evaluate 输出引用写入不可变的
 `task.yaml`。源码工程写入 `work-items/<id>/project/<normalized_name>/`；Magic 提交前
-会校验源码恢复、依赖、动态类名迁移、Maven 构建、distribution 结构、E2E 基线迁移和
-项目内容指纹：
+会校验源码恢复、依赖、动态类名迁移、OpenRewrite 源码归一化、Maven 构建、distribution
+结构、E2E 基线迁移和项目内容指纹。module 名和 Maven `artifactId` 去掉已确认的
+版本号片段；`source_jar`、POM `<version>` 和 distribution ZIP 名保留真实版本：
 
 ```text
 uv run python skills/connector-magic/scripts/commit_magic.py \
@@ -97,9 +99,9 @@ uv run python skills/connector-optimize/scripts/prepare_optimize.py \
   --work-item <工作项ID>
 ```
 
-准备脚本会将修改前项目清单和指纹固化到当前 attempt。完成源码、POM、测试或打包配置修改
-后，提交入口会从修改前清单和当前项目实际推导 change-set，并校验所有工程检查、repair
-issue 闭环和行为基线保护：
+准备脚本会将修改前项目清单和指纹固化到当前 attempt。Magic 已完成格式归一化后，Optimize
+只在发现残余格式或其他工程问题时修改源码、POM、测试或打包配置；提交入口会从修改前清单
+和当前项目实际推导 change-set，并校验所有工程检查、repair issue 闭环和行为基线保护：
 
 ```text
 uv run python skills/connector-optimize/scripts/commit_optimize.py \

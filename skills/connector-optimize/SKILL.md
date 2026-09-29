@@ -27,8 +27,9 @@ description: 收敛 Magic 生成的 Kafka Connect Maven 工程，或根据最近
 
 ## 模式
 
-- `initial`：最近一次 E2E 不是 `FAILED`，用于修复编译、依赖收敛、格式、反编译残留、
-  动态加载、distribution、单元测试和静态检查问题。
+- `initial`：最近一次 E2E 不是 `FAILED`，用于收敛编译、依赖、反编译残留、动态加载、
+  distribution、单元测试和静态检查问题，并验证 Magic 已完成的源码格式归一化。只有发现
+  核心格式要求仍未满足的残余问题时，才做局部修复；不把 Optimize 作为主要格式化阶段。
 - `repair`：最近一次 E2E 为 `FAILED`，且其 `outputs/issues.yaml` 与当前项目指纹匹配。
   必须逐项处理 task 中固定的全部 E2E issue，并建立 issue、修改、回归测试、验证命令和
   evidence 的映射。
@@ -48,8 +49,9 @@ description: 收敛 Magic 生成的 Kafka Connect Maven 工程，或根据最近
   插件 Evaluate；Optimize 不直接改写历史基线。
 - repair 模式下，每个源 issue 都必须有唯一 resolution。`RESOLVED` 必须关联真实修改或
   回归测试；`NOT_REPRODUCIBLE` 必须保留复现步骤和原始观测证据。
-- 实际执行干净构建、依赖收敛、格式、单元测试、静态分析、动态加载和 distribution 检查。
-  命令、退出码及完整日志写入 evidence；不得用只匹配文本的伪检查代替构建或测试。
+- 实际执行干净构建、依赖收敛、源码格式一致性检查、单元测试、静态分析、动态加载和
+  distribution 检查。格式检查应验证 Magic 的 OpenRewrite 归一化结果；只有处理残余问题时
+  才修改源码。命令、退出码及完整日志写入 evidence；不得用只匹配文本的伪检查代替构建或测试。
 - 收集 distribution 清单和 SHA-256 后删除 Maven `target/`。提交时 `project/`、`outputs/`
   和 `evidence/` 中不得保留 JAR、class、ZIP、符号链接或构建缓存。
 - 根据准备脚本记录的修改前清单生成精确的 `change-set.yaml`。不要遗漏、虚构或合并实际

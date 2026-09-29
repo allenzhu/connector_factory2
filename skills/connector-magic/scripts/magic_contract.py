@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import shlex
 import xml.etree.ElementTree as ET
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -38,6 +39,39 @@ PROJECT_FINGERPRINT_PATTERN = re.compile(r"^[0-9a-f]{64}$")
 MAVEN_PROPERTY_PATTERN = re.compile(r"\$\{([^{}]+)\}")
 JAVA_PACKAGE_PATTERN = re.compile(
     r"\bpackage\s+([A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\s*;"
+)
+JAVA_EMPTY_PACKAGE_PATTERN = re.compile(r"(?m)^[ \t]*package[ \t\r\n]*;")
+SAFE_OPENREWRITE_FORMAT_RECIPES = frozenset(
+    {
+        "org.openrewrite.java.format.AutoFormat",
+        "org.openrewrite.java.format.BlankLines",
+        "org.openrewrite.java.format.EmptyNewlineAtEndOfFile",
+        "org.openrewrite.java.format.MethodParamPad",
+        "org.openrewrite.java.format.NoWhitespaceAfter",
+        "org.openrewrite.java.format.NoWhitespaceBefore",
+        "org.openrewrite.java.format.NormalizeFormat",
+        "org.openrewrite.java.format.NormalizeLineBreaks",
+        "org.openrewrite.java.format.NormalizeTabsOrSpaces",
+        "org.openrewrite.java.format.PadEmptyForLoopComponents",
+        "org.openrewrite.java.format.RemoveTrailingWhitespace",
+        "org.openrewrite.java.format.SingleLineComments",
+        "org.openrewrite.java.format.Spaces",
+        "org.openrewrite.java.format.TabsAndIndents",
+        "org.openrewrite.java.format.TypecastParenPad",
+        "org.openrewrite.java.format.WrappingAndBraces",
+    }
+)
+MAVEN_REACTOR_NARROWING_OPTIONS = frozenset(
+    {
+        "-n",
+        "--non-recursive",
+        "-f",
+        "--file",
+        "-pl",
+        "--projects",
+        "-rf",
+        "--resume-from",
+    }
 )
 DYNAMIC_RUNTIME_VALUE_FIELDS = {
     "service_loaders": frozenset(
@@ -108,6 +142,7 @@ class SourceComponent:
 class InventoryJar:
     archive_path: str
     artifact_ids: frozenset[str]
+    versions: frozenset[str] = frozenset()
 
 
 @dataclass(frozen=True)
@@ -127,9 +162,21 @@ class PackageMapping:
     source_module: str
 
 
+@dataclass(frozen=True)
+class MavenCommandContext:
+    """Maven profile selectors and user properties from one recorded command."""
+
+    active_profile_ids: frozenset[str] = frozenset()
+    user_properties: tuple[tuple[str, str], ...] = ()
+
+
+DEFAULT_MAVEN_COMMAND_CONTEXTS = (MavenCommandContext(),)
+
+
 def validate_magic_attempt(
     attempt_dir: Path,
     expected_sha256: str,
+    expected_project_version: str,
     project_root: Path,
     expected_evaluate_attempt: str,
     evaluate_baseline_path: Path,
@@ -164,6 +211,7 @@ def validate_magic_attempt(
     project_manifest = _load_contract(attempt_dir / "outputs/project-manifest.yaml")
     e2e_migration = _load_contract(attempt_dir / "outputs/e2e-migration.yaml")
     build_summary = _load_contract(attempt_dir / "outputs/build-summary.yaml")
+    maven_command_contexts = _read_maven_command_contexts(build_summary, project_root)
 
     status = _validate_summary(
         summary,
@@ -171,8 +219,20 @@ def validate_magic_attempt(
         expected_evaluate_attempt,
         expected_project_relative,
     )
+    expected_project_version = _non_empty_string(
+        expected_project_version, "expected project version"
+    )
+    project_version = _non_empty_string(
+        project_manifest.get("version"), "project version"
+    )
+    if project_version != expected_project_version:
+        raise MagicContractError(
+            "project-manifest.version 与工作项 Connector 版本不一致"
+        )
     inventory_jars = _read_component_inventory(
-        component_inventory_path, expected_sha256
+        component_inventory_path,
+        expected_sha256,
+        project_version=expected_project_version,
     )
     evaluate_relevant_jars = _read_evaluate_relevant_jars(
         evaluate_dependencies_path, inventory_jars
@@ -205,12 +265,15 @@ def validate_magic_attempt(
         project_manifest,
         expected_project_relative,
         source_components,
+        maven_command_contexts,
     )
     _validate_migrated_source_references(
         project_root,
         source_module_roots,
         production_module_roots,
         recovered_classes,
+        maven_command_contexts,
+        fail_on_unresolved=status == "SUCCEEDED",
     )
     baseline_ids = _read_baseline_ids(evaluate_baseline_path, expected_sha256)
     baseline_test_sources = _read_baseline_test_sources(
@@ -232,7 +295,15 @@ def validate_magic_attempt(
         build_summary,
         project_root,
         set(source_module_roots),
+        require_source_normalization=status == "SUCCEEDED",
     )
+    if status == "SUCCEEDED":
+        _validate_java_source_format(
+            project_root,
+            production_module_roots,
+            e2e_root,
+            maven_command_contexts,
+        )
 
     fingerprint = _read_fingerprint(attempt_dir / "outputs/project-fingerprint.txt")
     if fingerprint != _fingerprint_project(project_root):
@@ -306,7 +377,9 @@ def _validate_summary(
 
 
 def _read_component_inventory(
-    path: Path, expected_sha256: str
+    path: Path,
+    expected_sha256: str,
+    project_version: str | None = None,
 ) -> dict[str, InventoryJar]:
     payload = _load_contract(path)
     if payload.get("archive_sha256") != expected_sha256:
@@ -325,6 +398,7 @@ def _read_component_inventory(
         if archive_path in inventory_jars:
             raise MagicContractError(f"component inventory JAR 重复：{archive_path}")
         artifact_ids: set[str] = set()
+        versions: set[str] = set()
         jar_name = PurePosixPath(archive_path).name
         jar_stem = jar_name[:-4] if jar_name.casefold().endswith(".jar") else jar_name
         for pom_entry in _as_list(
@@ -349,17 +423,42 @@ def _read_component_inventory(
                     if version is not None
                     else None
                 )
-                if jar_stem == artifact_id or (
-                    version is not None
-                    and (
-                        jar_stem == f"{artifact_id}-{version}"
-                        or jar_stem.startswith(f"{artifact_id}-{version}-")
-                    )
-                ):
+                version_names = (
+                    _version_name_variants(version) if version is not None else set()
+                )
+                matches_versioned_artifact = any(
+                    jar_stem == f"{artifact_id}-{version_name}"
+                    or jar_stem.startswith(f"{artifact_id}-{version_name}-")
+                    for version_name in version_names
+                )
+                if jar_stem == artifact_id or matches_versioned_artifact:
                     artifact_ids.add(artifact_id)
+                    if version is not None and matches_versioned_artifact:
+                        versions.add(version)
+        manifest = _as_mapping(
+            component.get("manifest", {}),
+            f"component inventory {archive_path} manifest",
+        )
+        for manifest_key in ("Implementation-Version", "Bundle-Version"):
+            manifest_version = manifest.get(manifest_key)
+            if manifest_version is None:
+                continue
+            version = _non_empty_string(
+                manifest_version,
+                f"component inventory {archive_path} manifest {manifest_key}",
+            )
+            if _version_marker_index(jar_stem, version) is not None:
+                versions.add(version)
+        if (
+            project_version is not None
+            and _version_marker_index(jar_stem, project_version) is not None
+            and jar_stem not in artifact_ids
+        ):
+            versions.add(project_version)
         inventory_jars[archive_path] = InventoryJar(
             archive_path=archive_path,
             artifact_ids=frozenset(artifact_ids),
+            versions=frozenset(versions),
         )
     if not inventory_jars:
         raise MagicContractError("Init component inventory 不包含 nested JAR")
@@ -459,14 +558,17 @@ def _validate_component_map(
             source_module = _non_empty_string(
                 component.get("source_module"), f"组件 {archive_path} source_module"
             )
+            if _contains_known_version_fragment(source_module, inventory_jar.versions):
+                raise MagicContractError(
+                    f"组件 {archive_path} 的 source_module 不得包含原始 JAR 版本号："
+                    f"{source_module}"
+                )
             jar_name = PurePosixPath(inventory_jar.archive_path).name
             if not jar_name.casefold().endswith(".jar"):
                 raise MagicContractError(
                     f"组件 {archive_path} 的 inventory path 必须是 JAR"
                 )
-            allowed_module_names = {jar_name[:-4]}
-            if len(inventory_jar.artifact_ids) == 1:
-                allowed_module_names.update(inventory_jar.artifact_ids)
+            allowed_module_names = _module_identity_names(inventory_jar)
             if classification == "plugin_owned":
                 if not _matches_original_jar_name(source_module, allowed_module_names):
                     raise MagicContractError(
@@ -513,6 +615,73 @@ def _matches_original_jar_name(module_name: str, candidates: set[str]) -> bool:
         or module_name.endswith(f"-{candidate}")
         for candidate in candidates
     )
+
+
+def _module_identity_names(inventory_jar: InventoryJar) -> set[str]:
+    """Return stable names that can identify a source module's owning JAR."""
+
+    jar_name = PurePosixPath(inventory_jar.archive_path).name
+    jar_stem = jar_name[:-4] if jar_name.casefold().endswith(".jar") else jar_name
+    candidates = {jar_stem}
+    # Multiple matching pom.properties entries are ambiguous (for example a
+    # shaded archive).  Keep the basename as the only identity in that case.
+    if len(inventory_jar.artifact_ids) == 1:
+        candidates.update(inventory_jar.artifact_ids)
+    for version in sorted(inventory_jar.versions, key=len, reverse=True):
+        marker_index = _version_marker_index(jar_stem, version)
+        if marker_index is not None:
+            candidates.add(jar_stem[:marker_index])
+    return candidates
+
+
+def _version_name_variants(version: str) -> set[str]:
+    """Accept the common optional ``v`` prefix used in JAR filenames."""
+
+    variants = {version}
+    if version.casefold().startswith("v") and len(version) > 1:
+        variants.add(version[1:])
+    elif not version.casefold().startswith("v"):
+        variants.add(f"v{version}")
+    return variants
+
+
+def _version_marker_index(value: str, version: str) -> int | None:
+    """Locate an evidenced version suffix, allowing a following classifier."""
+
+    indexes: list[int] = []
+    for version_name in _version_name_variants(version):
+        marker = f"-{version_name}"
+        start = 0
+        while (marker_index := value.find(marker, start)) >= 0:
+            marker_end = marker_index + len(marker)
+            if marker_index > 0 and (
+                marker_end == len(value) or value[marker_end] == "-"
+            ):
+                indexes.append(marker_index)
+            start = marker_index + 1
+    return max(indexes) if indexes else None
+
+
+def _contains_known_version_fragment(
+    value: str, versions: frozenset[str] | set[str]
+) -> bool:
+    """Match only version fragments proven by inventory metadata, not arbitrary digits."""
+
+    for version in versions:
+        for version_name in _version_name_variants(version):
+            escaped = re.escape(version_name)
+            # Treat common artifact-name separators as version-fragment boundaries, while
+            # avoiding a shorter numeric version matching the prefix of a longer
+            # dotted version (for example ``1.0`` in ``1.0.0``).
+            if (
+                re.search(
+                    rf"(?:^|[-_.]){escaped}(?=$|[-_.])(?!\.\d)",
+                    value,
+                )
+                is not None
+            ):
+                return True
+    return False
 
 
 def _validate_decompilation(
@@ -1125,11 +1294,14 @@ def _validate_project_manifest(
     payload: dict[str, Any],
     expected_project_relative: str,
     source_components: dict[str, SourceComponent],
+    maven_command_contexts: tuple[MavenCommandContext, ...] = (
+        DEFAULT_MAVEN_COMMAND_CONTEXTS
+    ),
 ) -> tuple[dict[str, Path], set[Path], Path]:
     if payload.get("project_root") != expected_project_relative:
         raise MagicContractError("project-manifest.project_root 与 task.yaml 不一致")
     _non_empty_string(payload.get("connector_name"), "project connector_name")
-    _non_empty_string(payload.get("version"), "project version")
+    project_version = _non_empty_string(payload.get("version"), "project version")
     modules = _as_list(payload.get("modules"), "project modules")
     if not modules:
         raise MagicContractError("project-manifest.modules 至少需要一个模块")
@@ -1138,6 +1310,8 @@ def _validate_project_manifest(
     paths: set[str] = set()
     source_jars: dict[str, str] = {}
     source_module_roots: dict[str, Path] = {}
+    manifest_module_roots: set[Path] = set()
+    manifest_poms: set[Path] = set()
     production_module_roots: set[Path] = set()
     production_poms: set[Path] = set()
     for entry in modules:
@@ -1147,6 +1321,13 @@ def _validate_project_manifest(
         kind = _non_empty_string(module.get("kind"), f"module {name} kind")
         if kind not in {"source", "distribution", "e2e-tests", "auxiliary"}:
             raise MagicContractError(f"module {name} kind 无效：{kind}")
+        if kind != "source" and _contains_known_version_fragment(
+            name, {project_version}
+        ):
+            raise MagicContractError(
+                f"module {name} 名称不得包含已确认的版本号；"
+                "版本只应出现在 project/POM version、source_jar 或 distribution 文件名中"
+            )
         if name in names:
             raise MagicContractError(f"模块名称重复：{name}")
         names.add(name)
@@ -1155,8 +1336,18 @@ def _validate_project_manifest(
         paths.add(path)
         kinds.add(kind)
         module_root = _validate_project_relative_path(project_root, path, f"module {name} path")
+        manifest_module_roots.add(module_root.resolve())
         module_pom = module_root / "pom.xml"
         _require_file(module_pom, f"模块 {name} 缺少 pom.xml")
+        manifest_poms.add(module_pom)
+        artifact_id = _read_maven_artifact_id(module_pom, project_root)
+        if kind != "source" and _contains_known_version_fragment(
+            artifact_id, {project_version}
+        ):
+            raise MagicContractError(
+                f"module {name} 的 Maven artifactId 不得包含已确认的版本号："
+                f"{artifact_id}"
+            )
         if kind in {"source", "distribution", "auxiliary"}:
             production_poms.add(module_pom)
             production_module_roots.add(module_root)
@@ -1168,6 +1359,31 @@ def _validate_project_manifest(
             if source_component is None:
                 raise MagicContractError(
                     f"source module {name} 的 source_jar 未对应源码组件：{source_jar}"
+                )
+            version_bearing_identities = {
+                identity
+                for identity in source_component.identity_names
+                if _contains_known_version_fragment(identity, {project_version})
+            }
+            if (
+                _contains_known_version_fragment(name, {project_version})
+                and not _matches_original_jar_name(
+                    name, version_bearing_identities
+                )
+            ):
+                raise MagicContractError(
+                    f"source module {name} 名称不得包含已确认的 Connector 版本号；"
+                    "版本只应出现在 project/POM version、source_jar 或 distribution 文件名中"
+                )
+            if (
+                _contains_known_version_fragment(artifact_id, {project_version})
+                and not _matches_original_jar_name(
+                    artifact_id, version_bearing_identities
+                )
+            ):
+                raise MagicContractError(
+                    f"source module {name} 的 Maven artifactId 不得包含已确认的 "
+                    f"Connector 版本号：{artifact_id}"
                 )
             if source_component.archive_path in source_jars:
                 raise MagicContractError(
@@ -1185,7 +1401,6 @@ def _validate_project_manifest(
                     f"source module {name} 必须按其原始 JAR 命名："
                     f"允许 {sorted(source_component.identity_names)}"
                 )
-            artifact_id = _read_maven_artifact_id(module_pom, project_root)
             if artifact_id != name:
                 raise MagicContractError(
                     f"source module {name} 的 Maven artifactId 必须与 module 名称相同"
@@ -1221,9 +1436,56 @@ def _validate_project_manifest(
         )
     root_pom = project_root / "pom.xml"
     _require_file(root_pom, "项目根目录缺少 pom.xml")
-    _read_maven_pom(root_pom)
+    root_artifact_id = _read_maven_artifact_id(root_pom, project_root)
+    if _contains_known_version_fragment(root_artifact_id, {project_version}):
+        raise MagicContractError(
+            "项目根 Maven artifactId 不得包含已确认的版本号："
+            f"{root_artifact_id}"
+        )
+    root_version = _read_maven_project_version(root_pom, project_root)
+    if root_version != project_version:
+        raise MagicContractError(
+            "项目根 POM version 与 project-manifest.version 不一致"
+        )
+    reactor_module_roots: set[Path] = set()
+    for context in maven_command_contexts:
+        reactor_module_roots.update(
+            _read_maven_reactor_module_roots(
+                root_pom,
+                project_root,
+                context.active_profile_ids,
+                dict(context.user_properties),
+            )
+        )
+    undeclared_reactor_modules = sorted(
+        path.relative_to(project_root).as_posix()
+        for path in reactor_module_roots - manifest_module_roots
+    )
+    if undeclared_reactor_modules:
+        raise MagicContractError(
+            "Maven reactor module 未在 project-manifest 中声明："
+            + ", ".join(undeclared_reactor_modules)
+        )
     _reject_maven_system_dependencies(
         {root_pom, *production_poms}, source_components
+    )
+    effective_poms = {
+        root_pom,
+        *manifest_poms,
+        *(module_root / "pom.xml" for module_root in reactor_module_roots),
+    }
+    effective_poms_with_parents: set[Path] = set()
+    for pom_path in effective_poms:
+        effective_poms_with_parents.update(
+            model_path
+            for model_path, _ in _read_local_maven_model_chain(
+                pom_path, project_root
+            )
+        )
+    _reject_persistent_openrewrite_plugin(
+        effective_poms_with_parents,
+        project_root,
+        maven_command_contexts,
     )
 
     distribution = _as_mapping(payload.get("distribution"), "project distribution")
@@ -1254,7 +1516,274 @@ def _read_maven_artifact_id(pom_path: Path, project_root: Path) -> str:
             return _resolve_maven_value(
                 expression, properties, f"{pom_path} artifactId"
             )
-    raise MagicContractError(f"source module POM 缺少 artifactId：{pom_path}")
+    raise MagicContractError(f"Maven POM 缺少 artifactId：{pom_path}")
+
+
+def _read_maven_command_contexts(
+    build_summary: dict[str, Any],
+    project_root: Path,
+) -> tuple[MavenCommandContext, ...]:
+    """Read effective profile selectors and properties for each Maven command."""
+
+    jvm_config_tokens = _read_maven_option_file(
+        project_root / ".mvn/jvm.config", ".mvn/jvm.config"
+    )
+    maven_config_tokens = _read_maven_option_file(
+        project_root / ".mvn/maven.config", ".mvn/maven.config"
+    )
+    _reject_implicit_openrewrite_properties(
+        jvm_config_tokens, ".mvn/jvm.config"
+    )
+    _reject_implicit_openrewrite_properties(
+        maven_config_tokens, ".mvn/maven.config"
+    )
+    _reject_maven_reactor_narrowing(
+        maven_config_tokens,
+        ".mvn/maven.config 不得限制 Maven reactor module 范围",
+    )
+
+    implicit_active: set[str] = set()
+    implicit_properties: dict[str, str] = {}
+    _merge_maven_context_tokens(
+        jvm_config_tokens,
+        implicit_active,
+        implicit_properties,
+        include_profiles=False,
+    )
+    _merge_maven_context_tokens(
+        maven_config_tokens,
+        implicit_active,
+        implicit_properties,
+    )
+
+    commands: list[str] = []
+    build_command = build_summary.get("command")
+    if isinstance(build_command, str):
+        commands.append(build_command)
+    normalization = build_summary.get("source_normalization")
+    if isinstance(normalization, dict):
+        normalization_command = normalization.get("command")
+        if isinstance(normalization_command, str):
+            commands.append(normalization_command)
+
+    contexts: list[MavenCommandContext] = []
+    for command in commands or [""]:
+        active = set(implicit_active)
+        user_properties = dict(implicit_properties)
+        try:
+            tokens = shlex.split(command)
+        except ValueError:
+            tokens = []
+        _merge_maven_context_tokens(tokens[1:], active, user_properties)
+        contexts.append(
+            MavenCommandContext(
+                active_profile_ids=frozenset(active),
+                user_properties=tuple(sorted(user_properties.items())),
+            )
+        )
+    return tuple(dict.fromkeys(contexts)) or DEFAULT_MAVEN_COMMAND_CONTEXTS
+
+
+def _read_maven_option_file(path: Path, label: str) -> tuple[str, ...]:
+    if not path.exists():
+        return ()
+    if not path.is_file():
+        raise MagicContractError(f"{label} 必须是普通文件")
+    try:
+        content = path.read_text(encoding="utf-8")
+        return tuple(shlex.split(content, comments=True, posix=True))
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise MagicContractError(f"{label} 不是可解析的 Maven 配置") from exc
+
+
+def _iter_maven_property_declarations(
+    tokens: tuple[str, ...] | list[str],
+) -> Iterator[tuple[str, str]]:
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        declaration: str | None = None
+        if token in {"-D", "--define"}:
+            index += 1
+            if index < len(tokens):
+                declaration = tokens[index]
+        elif token.startswith("--define="):
+            declaration = token[len("--define=") :]
+        elif token.startswith("-D") and len(token) > 2:
+            declaration = token[2:]
+        if declaration:
+            if "=" in declaration:
+                property_name, property_value = declaration.split("=", 1)
+            else:
+                property_name, property_value = declaration, "true"
+            if property_name:
+                yield property_name, property_value
+        index += 1
+
+
+def _merge_maven_context_tokens(
+    tokens: tuple[str, ...] | list[str],
+    active_profile_ids: set[str],
+    user_properties: dict[str, str],
+    *,
+    include_profiles: bool = True,
+) -> None:
+    for property_name, property_value in _iter_maven_property_declarations(tokens):
+        user_properties[property_name] = property_value
+    if not include_profiles:
+        return
+
+    index = 0
+    while index < len(tokens):
+        token = tokens[index]
+        profile_value: str | None = None
+        if token in {"-P", "--activate-profiles"}:
+            index += 1
+            if index < len(tokens):
+                profile_value = tokens[index]
+        elif token.startswith("--activate-profiles="):
+            profile_value = token.split("=", 1)[1]
+        elif token.startswith("-P") and len(token) > 2:
+            profile_value = token[2:].removeprefix("=")
+        if profile_value is not None:
+            for selector in profile_value.split(","):
+                selector = selector.strip()
+                if not selector:
+                    continue
+                selector = selector.lstrip("?")
+                deactivated = selector.startswith(("!", "-"))
+                profile_id = selector.lstrip("!+-")
+                if profile_id:
+                    active_profile_ids.add(
+                        f"!{profile_id}" if deactivated else profile_id
+                    )
+        index += 1
+
+
+def _reject_implicit_openrewrite_properties(
+    tokens: tuple[str, ...], label: str
+) -> None:
+    for property_name, _ in _iter_maven_property_declarations(tokens):
+        if property_name.casefold().startswith("rewrite."):
+            raise MagicContractError(
+                f"{label} 不得隐式声明 OpenRewrite 参数：{property_name}"
+            )
+
+
+def _is_maven_reactor_narrowing_option(token: str) -> bool:
+    normalized_token = token.casefold()
+    option_name = normalized_token.split("=", 1)[0]
+    compact_file_selection = (
+        normalized_token.startswith("-f")
+        and not normalized_token.startswith("--")
+        and normalized_token not in {"-fae", "-ff", "-fn"}
+    )
+    return (
+        option_name in MAVEN_REACTOR_NARROWING_OPTIONS
+        or normalized_token.startswith(("-pl", "-rf"))
+        or compact_file_selection
+    )
+
+
+def _reject_maven_reactor_narrowing(
+    tokens: tuple[str, ...] | list[str], message: str
+) -> None:
+    if any(_is_maven_reactor_narrowing_option(token) for token in tokens):
+        raise MagicContractError(message)
+
+
+def _read_maven_project_version(pom_path: Path, project_root: Path) -> str:
+    root = _read_maven_pom(pom_path)
+    version_element = next(
+        (child for child in root if _xml_local_name(child.tag) == "version"),
+        None,
+    )
+    if version_element is None:
+        parent = next(
+            (child for child in root if _xml_local_name(child.tag) == "parent"),
+            None,
+        )
+        if parent is not None:
+            version_element = next(
+                (child for child in parent if _xml_local_name(child.tag) == "version"),
+                None,
+            )
+    if version_element is None:
+        raise MagicContractError(f"Maven POM 缺少 project version：{pom_path}")
+    expression = _non_empty_string(version_element.text, f"{pom_path} project version")
+    properties = _read_maven_properties_with_parents(
+        pom_path, project_root.resolve(), set()
+    )
+    return _resolve_maven_value(expression, properties, f"{pom_path} project version")
+
+
+def _read_maven_reactor_module_roots(
+    root_pom: Path,
+    project_root: Path,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+) -> set[Path]:
+    project_root = project_root.resolve()
+    maven_user_properties = maven_user_properties or {}
+    module_roots: set[Path] = set()
+    visited: set[Path] = set()
+
+    def visit(pom_path: Path) -> None:
+        pom_path = pom_path.resolve()
+        if pom_path in visited:
+            return
+        visited.add(pom_path)
+        pom = _read_maven_pom(pom_path)
+        properties = _read_maven_properties_with_parents(
+            pom_path,
+            project_root,
+            set(),
+            active_maven_profiles,
+            maven_user_properties,
+        )
+        properties.update(
+            {
+                "basedir": str(pom_path.parent),
+                "project.basedir": str(pom_path.parent),
+            }
+        )
+        model_elements = [
+            pom,
+            *_iter_active_maven_profiles(
+                pom, active_maven_profiles, maven_user_properties
+            ),
+        ]
+        module_elements = [
+            child
+            for model_element in model_elements
+            for child in model_element
+            if _xml_local_name(child.tag) == "modules"
+        ]
+        for modules in module_elements:
+            for module in modules:
+                if _xml_local_name(module.tag) != "module":
+                    continue
+                expression = _non_empty_string(
+                    module.text, f"{pom_path} reactor module"
+                )
+                relative = _resolve_maven_value(
+                    expression, properties, f"{pom_path} reactor module"
+                )
+                candidate = (pom_path.parent / relative).resolve()
+                candidate_pom = candidate if candidate.is_file() else candidate / "pom.xml"
+                try:
+                    candidate_pom.relative_to(project_root)
+                except ValueError as exc:
+                    raise MagicContractError(
+                        f"Maven reactor module 必须位于 project 内：{relative}"
+                    ) from exc
+                _require_file(candidate_pom, f"Maven reactor module 缺少 POM：{relative}")
+                module_root = candidate_pom.parent.resolve()
+                module_roots.add(module_root)
+                visit(candidate_pom)
+
+    visit(root_pom)
+    return module_roots
 
 
 def _read_maven_properties(root: ET.Element, pom_path: Path) -> dict[str, str]:
@@ -1274,46 +1803,229 @@ def _read_maven_properties(root: ET.Element, pom_path: Path) -> dict[str, str]:
 
 
 def _read_maven_properties_with_parents(
-    pom_path: Path, project_root: Path, visited: set[Path]
+    pom_path: Path,
+    project_root: Path,
+    visited: set[Path],
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
 ) -> dict[str, str]:
     pom_path = pom_path.resolve()
     if pom_path in visited:
         return {}
     visited.add(pom_path)
     root = _read_maven_pom(pom_path)
+    maven_user_properties = maven_user_properties or {}
     properties: dict[str, str] = {}
-    parent_element = next(
-        (child for child in root if _xml_local_name(child.tag) == "parent"),
+    parent_pom = _read_local_maven_parent_pom(root, pom_path, project_root)
+    if parent_pom is not None:
+        properties.update(
+            _read_maven_properties_with_parents(
+                parent_pom,
+                project_root,
+                visited,
+                active_maven_profiles,
+                maven_user_properties,
+            )
+        )
+    properties.update(_read_maven_properties(root, pom_path))
+    for profile in _iter_active_maven_profiles(
+        root, active_maven_profiles, maven_user_properties
+    ):
+        properties.update(_read_maven_properties(profile, pom_path))
+    properties.update(maven_user_properties)
+    return properties
+
+
+def _read_local_maven_parent_pom(
+    pom: ET.Element, pom_path: Path, project_root: Path
+) -> Path | None:
+    """Resolve a POM's local parent without leaving the generated project."""
+
+    parent = next(
+        (child for child in pom if _xml_local_name(child.tag) == "parent"), None
+    )
+    if parent is None:
+        return None
+    relative_element = next(
+        (
+            child
+            for child in parent
+            if _xml_local_name(child.tag) == "relativePath"
+        ),
         None,
     )
-    if parent_element is not None:
-        relative_element = next(
+    relative = (
+        "../pom.xml"
+        if relative_element is None
+        else (relative_element.text or "").strip()
+    )
+    if not relative:
+        return None
+    candidate = (pom_path.parent / relative).resolve()
+    try:
+        candidate.relative_to(project_root.resolve())
+    except ValueError:
+        return None
+    return candidate if candidate.is_file() else None
+
+
+def _iter_active_maven_profiles(
+    pom: ET.Element,
+    active_profile_ids: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+) -> Iterator[ET.Element]:
+    """Yield default profiles plus local profiles explicitly selected by ID."""
+
+    profiles = next(
+        (child for child in pom if _xml_local_name(child.tag) == "profiles"), None
+    )
+    if profiles is None:
+        return
+    maven_user_properties = maven_user_properties or {}
+    profile_entries = [
+        profile
+        for profile in profiles
+        if _xml_local_name(profile.tag) == "profile"
+    ]
+    explicit_profile_ids = {
+        profile_id
+        for profile_id in active_profile_ids
+        if not profile_id.startswith("!")
+    }
+    deactivated_profile_ids = {
+        profile_id[1:]
+        for profile_id in active_profile_ids
+        if profile_id.startswith("!")
+    }
+    local_profile_ids = {
+        (child.text or "").strip()
+        for profile in profile_entries
+        for child in profile
+        if _xml_local_name(child.tag) == "id" and (child.text or "").strip()
+    }
+    property_active_profile_ids = {
+        _maven_profile_id(profile)
+        for profile in profile_entries
+        if _maven_profile_property_is_active(profile, maven_user_properties)
+    }
+    property_active_profile_ids.discard("")
+    environment_profile_ids = {
+        _maven_profile_id(profile)
+        for profile in profile_entries
+        if _maven_profile_has_environment_activation(profile)
+    }
+    environment_profile_ids.discard("")
+    has_explicit_local_profile = bool(
+        (explicit_profile_ids | property_active_profile_ids) & local_profile_ids
+    )
+    for profile in profile_entries:
+        activation = next(
             (
                 child
-                for child in parent_element
-                if _xml_local_name(child.tag) == "relativePath"
+                for child in profile
+                if _xml_local_name(child.tag) == "activation"
             ),
             None,
         )
-        parent_relative = (
-            "../pom.xml"
-            if relative_element is None
-            else (relative_element.text or "").strip()
+        active_by_default = (
+            next(
+                (
+                    (child.text or "").strip()
+                    for child in activation
+                    if _xml_local_name(child.tag) == "activeByDefault"
+                ),
+                "",
+            )
+            if activation is not None
+            else ""
         )
-        if parent_relative:
-            candidate_parent = (pom_path.parent / parent_relative).resolve()
-            try:
-                candidate_parent.relative_to(project_root)
-            except ValueError:
-                candidate_parent = None
-            if candidate_parent is not None and candidate_parent.is_file():
-                properties.update(
-                    _read_maven_properties_with_parents(
-                        candidate_parent, project_root, visited
-                    )
-                )
-    properties.update(_read_maven_properties(root, pom_path))
-    return properties
+        profile_id = _maven_profile_id(profile)
+        if profile_id in deactivated_profile_ids:
+            continue
+        if (
+            profile_id in explicit_profile_ids
+            or profile_id in property_active_profile_ids
+            # JDK, OS, and file activation can take effect without appearing
+            # in the recorded command. Cover these profiles conservatively so
+            # they cannot hide reactor modules or Java source roots.
+            or profile_id in environment_profile_ids
+            or (
+                active_by_default.casefold() == "true"
+                and not has_explicit_local_profile
+            )
+        ):
+            yield profile
+
+
+def _maven_profile_id(profile: ET.Element) -> str:
+    return next(
+        (
+            (child.text or "").strip()
+            for child in profile
+            if _xml_local_name(child.tag) == "id"
+        ),
+        "",
+    )
+
+
+def _maven_profile_has_environment_activation(profile: ET.Element) -> bool:
+    activation = next(
+        (child for child in profile if _xml_local_name(child.tag) == "activation"),
+        None,
+    )
+    return activation is not None and any(
+        _xml_local_name(child.tag) in {"file", "jdk", "os"}
+        for child in activation
+    )
+
+
+def _maven_profile_property_is_active(
+    profile: ET.Element, maven_user_properties: dict[str, str]
+) -> bool:
+    activation = next(
+        (child for child in profile if _xml_local_name(child.tag) == "activation"),
+        None,
+    )
+    if activation is None:
+        return False
+    property_activation = next(
+        (
+            child
+            for child in activation
+            if _xml_local_name(child.tag) == "property"
+        ),
+        None,
+    )
+    if property_activation is None:
+        return False
+    name = next(
+        (
+            (child.text or "").strip()
+            for child in property_activation
+            if _xml_local_name(child.tag) == "name"
+        ),
+        "",
+    )
+    value = next(
+        (
+            (child.text or "").strip()
+            for child in property_activation
+            if _xml_local_name(child.tag) == "value"
+        ),
+        None,
+    )
+    if not name:
+        return False
+    if name.startswith("!"):
+        return name[1:] not in maven_user_properties
+    if value is not None and value.startswith("!"):
+        return maven_user_properties.get(name) != value[1:]
+    if name not in maven_user_properties:
+        return False
+    actual = maven_user_properties[name]
+    if value is None:
+        return True
+    return actual == value
 
 
 def _reject_maven_system_dependencies(
@@ -1369,6 +2081,96 @@ def _reject_maven_system_dependencies(
                 )
 
 
+def _reject_persistent_openrewrite_plugin(
+    pom_paths: set[Path],
+    project_root: Path,
+    maven_command_contexts: tuple[MavenCommandContext, ...],
+) -> None:
+    """Keep effective one-shot formatter configuration out of generated POMs."""
+
+    for pom_path in sorted(pom_paths):
+        pom = _read_maven_pom(pom_path)
+        property_values: dict[str, set[str]] = {}
+        for _, model in _read_local_maven_model_chain(pom_path, project_root):
+            for properties in model.iter():
+                if _xml_local_name(properties.tag) != "properties":
+                    continue
+                for property_element in properties:
+                    property_value = (property_element.text or "").strip()
+                    if property_value:
+                        property_values.setdefault(
+                            _xml_local_name(property_element.tag), set()
+                        ).add(property_value)
+        for context in maven_command_contexts:
+            for property_name, property_value in context.user_properties:
+                property_values.setdefault(property_name, set()).add(property_value)
+        project_artifact_id = next(
+            (
+                (child.text or "").strip()
+                for child in pom
+                if _xml_local_name(child.tag) == "artifactId"
+            ),
+            "",
+        )
+        if project_artifact_id:
+            for property_name in ("artifactId", "pom.artifactId", "project.artifactId"):
+                property_values.setdefault(property_name, set()).add(project_artifact_id)
+        for properties in pom.iter():
+            if _xml_local_name(properties.tag) != "properties":
+                continue
+            for property_element in properties:
+                property_name = _xml_local_name(property_element.tag)
+                if property_name.casefold().startswith("rewrite."):
+                    raise MagicContractError(
+                        "生成工程 POM 不得声明 rewrite.* 属性；"
+                        f"Magic 必须显式控制 OpenRewrite 参数：{pom_path}"
+                    )
+        for plugin in pom.iter():
+            if _xml_local_name(plugin.tag) != "plugin":
+                continue
+            artifact_id = next(
+                (
+                    (child.text or "").strip()
+                    for child in plugin
+                    if _xml_local_name(child.tag) == "artifactId"
+                ),
+                "",
+            )
+            if _maven_expression_can_resolve_to(
+                artifact_id, "rewrite-maven-plugin", property_values
+            ):
+                raise MagicContractError(
+                    "生成工程 POM 不得保留 rewrite-maven-plugin 配置；"
+                    "Magic 必须使用临时的全限定 OpenRewrite goal"
+                )
+
+
+def _maven_expression_can_resolve_to(
+    expression: str,
+    target: str,
+    property_values: dict[str, set[str]],
+) -> bool:
+    candidates = {expression}
+    visited: set[str] = set()
+    for _ in range(20):
+        if target in candidates:
+            return True
+        next_candidates: set[str] = set()
+        for candidate in candidates - visited:
+            visited.add(candidate)
+            match = MAVEN_PROPERTY_PATTERN.search(candidate)
+            if match is None:
+                continue
+            for replacement in property_values.get(match.group(1), set()):
+                next_candidates.add(
+                    candidate[: match.start()] + replacement + candidate[match.end() :]
+                )
+        if not next_candidates:
+            return False
+        candidates = next_candidates
+    return target in candidates
+
+
 def _resolve_maven_value(value: str, properties: dict[str, str], label: str) -> str:
     resolved = value
     for _ in range(20):
@@ -1402,13 +2204,214 @@ def _xml_local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
+def _read_build_helper_source_directories(
+    build: ET.Element | None, goal: str, *, inherited: bool = False
+) -> list[str]:
+    """Read build-helper roots from active top-level build plugins."""
+
+    if build is None:
+        return []
+    plugins = next(
+        (child for child in build if _xml_local_name(child.tag) == "plugins"),
+        None,
+    )
+    if plugins is None:
+        return []
+    directories: list[str] = []
+    for plugin in plugins:
+        if _xml_local_name(plugin.tag) != "plugin":
+            continue
+        artifact_id = next(
+            (
+                (child.text or "").strip()
+                for child in plugin
+                if _xml_local_name(child.tag) == "artifactId"
+            ),
+            "",
+        )
+        if artifact_id != "build-helper-maven-plugin":
+            continue
+        if inherited and not _maven_element_is_inherited(plugin):
+            continue
+        plugin_configuration = next(
+            (
+                child
+                for child in plugin
+                if _xml_local_name(child.tag) == "configuration"
+            ),
+            None,
+        )
+        executions = next(
+            (child for child in plugin if _xml_local_name(child.tag) == "executions"),
+            None,
+        )
+        if executions is None:
+            continue
+        for execution in executions:
+            if _xml_local_name(execution.tag) != "execution":
+                continue
+            if inherited and not _maven_element_is_inherited(execution):
+                continue
+            goals = {
+                (candidate.text or "").strip()
+                for goals_element in execution
+                if _xml_local_name(goals_element.tag) == "goals"
+                for candidate in goals_element
+                if _xml_local_name(candidate.tag) == "goal"
+            }
+            if goal not in goals:
+                continue
+            execution_configuration = next(
+                (
+                    child
+                    for child in execution
+                    if _xml_local_name(child.tag) == "configuration"
+                ),
+                None,
+            )
+            for configuration in (plugin_configuration, execution_configuration):
+                if configuration is None:
+                    continue
+                directories.extend(
+                    (source.text or "").strip()
+                    for source in configuration.iter()
+                    if _xml_local_name(source.tag) == "source"
+                    and (source.text or "").strip()
+                )
+    return list(dict.fromkeys(directories))
+
+
+def _maven_element_is_inherited(element: ET.Element) -> bool:
+    inherited = next(
+        (
+            (child.text or "").strip()
+            for child in element
+            if _xml_local_name(child.tag) == "inherited"
+        ),
+        "true",
+    )
+    return inherited.casefold() != "false"
+
+
+def _read_local_maven_model_chain(
+    pom_path: Path, project_root: Path
+) -> list[tuple[Path, ET.Element]]:
+    """Return local Maven models from the oldest parent through the target POM."""
+
+    models: list[tuple[Path, ET.Element]] = []
+    visited: set[Path] = set()
+    current = pom_path.resolve()
+    project_root = project_root.resolve()
+    while current not in visited:
+        visited.add(current)
+        pom = _read_maven_pom(current)
+        models.append((current, pom))
+        parent = _read_local_maven_parent_pom(pom, current, project_root)
+        if parent is None:
+            break
+        current = parent
+    return list(reversed(models))
+
+
+def _read_inherited_build_helper_source_directories(
+    pom_path: Path,
+    project_root: Path,
+    goal: str,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+) -> list[str]:
+    """Read active build-helper executions from a POM and its local parents."""
+
+    directories: list[str] = []
+    maven_user_properties = maven_user_properties or {}
+    target_pom = pom_path.resolve()
+    for model_path, pom in _read_local_maven_model_chain(pom_path, project_root):
+        inherited = model_path != target_pom
+        model_elements = [
+            pom,
+            *_iter_active_maven_profiles(
+                pom, active_maven_profiles, maven_user_properties
+            ),
+        ]
+        builds = [
+            child
+            for model_element in model_elements
+            for child in model_element
+            if _xml_local_name(child.tag) == "build"
+        ]
+        for build in builds:
+            directories.extend(
+                _read_build_helper_source_directories(
+                    build, goal, inherited=inherited
+                )
+            )
+    return list(dict.fromkeys(directories))
+
+
+def _read_effective_maven_build_directory(
+    pom_path: Path,
+    project_root: Path,
+    element_name: str,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+) -> str | None:
+    """Resolve one inherited build directory with narrow profile support."""
+
+    value: str | None = None
+    maven_user_properties = maven_user_properties or {}
+    target_pom = pom_path.resolve()
+    for model_path, pom in _read_local_maven_model_chain(pom_path, project_root):
+        direct_build = next(
+            (child for child in pom if _xml_local_name(child.tag) == "build"), None
+        )
+        profile_builds = [
+            child
+            for profile in _iter_active_maven_profiles(
+                pom, active_maven_profiles, maven_user_properties
+            )
+            for child in profile
+            if _xml_local_name(child.tag) == "build"
+        ]
+        # Keep the child's direct declaration authoritative while allowing an
+        # active-by-default profile to override inherited parent defaults.
+        builds = (
+            [*profile_builds, direct_build]
+            if model_path == target_pom
+            else [direct_build, *profile_builds]
+        )
+        for build in builds:
+            if build is None:
+                continue
+            configured = next(
+                (
+                    child
+                    for child in build
+                    if _xml_local_name(child.tag) == element_name
+                ),
+                None,
+            )
+            if configured is not None and (configured.text or "").strip():
+                value = (configured.text or "").strip()
+    return value
+
+
 def _read_maven_production_roots(
-    module_root: Path, project_root: Path
+    module_root: Path,
+    project_root: Path,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+    *,
+    fail_on_unresolved: bool = True,
 ) -> list[tuple[Path, bool]]:
     pom_path = module_root / "pom.xml"
     pom = _read_maven_pom(pom_path)
+    maven_user_properties = maven_user_properties or {}
     properties = _read_maven_properties_with_parents(
-        pom_path, project_root.resolve(), set()
+        pom_path,
+        project_root.resolve(),
+        set(),
+        active_maven_profiles,
+        maven_user_properties,
     )
     properties.update(
         {
@@ -1419,19 +2422,16 @@ def _read_maven_production_roots(
     build = next(
         (child for child in pom if _xml_local_name(child.tag) == "build"), None
     )
-    source_directories = ["src/main/java"]
+    configured_source_directory = _read_effective_maven_build_directory(
+        pom_path,
+        project_root,
+        "sourceDirectory",
+        active_maven_profiles,
+        maven_user_properties,
+    )
+    source_directories = [configured_source_directory or "src/main/java"]
     resource_directories = ["src/main/resources"]
     if build is not None:
-        source_directory = next(
-            (
-                child
-                for child in build
-                if _xml_local_name(child.tag) == "sourceDirectory"
-            ),
-            None,
-        )
-        if source_directory is not None and (source_directory.text or "").strip():
-            source_directories = [(source_directory.text or "").strip()]
         resources = next(
             (
                 child
@@ -1451,6 +2451,15 @@ def _read_maven_production_roots(
             ]
             if configured_resources:
                 resource_directories = configured_resources
+    source_directories.extend(
+        _read_inherited_build_helper_source_directories(
+            pom_path,
+            project_root,
+            "add-source",
+            active_maven_profiles,
+            maven_user_properties,
+        )
+    )
 
     root_specs = [(value, True) for value in source_directories]
     root_specs.extend((value, False) for value in resource_directories)
@@ -1461,6 +2470,8 @@ def _read_maven_production_roots(
                 value, properties, f"{pom_path} production root"
             )
         except MagicContractError:
+            if fail_on_unresolved:
+                raise
             continue
         configured_path = Path(resolved_value)
         candidate = (
@@ -1474,6 +2485,74 @@ def _read_maven_production_roots(
             continue
         if candidate.is_dir():
             roots.append((candidate, java_sources))
+    return roots
+
+
+def _read_maven_test_source_roots(
+    module_root: Path,
+    project_root: Path,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+    *,
+    fail_on_unresolved: bool = True,
+) -> list[Path]:
+    pom_path = module_root / "pom.xml"
+    maven_user_properties = maven_user_properties or {}
+    properties = _read_maven_properties_with_parents(
+        pom_path,
+        project_root.resolve(),
+        set(),
+        active_maven_profiles,
+        maven_user_properties,
+    )
+    properties.update(
+        {
+            "basedir": str(module_root),
+            "project.basedir": str(module_root),
+        }
+    )
+    configured_test_source_directory = _read_effective_maven_build_directory(
+        pom_path,
+        project_root,
+        "testSourceDirectory",
+        active_maven_profiles,
+        maven_user_properties,
+    )
+    test_source_directories = [
+        configured_test_source_directory or "src/test/java"
+    ]
+    test_source_directories.extend(
+        _read_inherited_build_helper_source_directories(
+            pom_path,
+            project_root,
+            "add-test-source",
+            active_maven_profiles,
+            maven_user_properties,
+        )
+    )
+
+    roots: list[Path] = []
+    for value in test_source_directories:
+        try:
+            resolved_value = _resolve_maven_value(
+                value, properties, f"{pom_path} test source root"
+            )
+        except MagicContractError:
+            if fail_on_unresolved:
+                raise
+            continue
+        configured_path = Path(resolved_value)
+        candidate = (
+            configured_path
+            if configured_path.is_absolute()
+            else module_root / configured_path
+        ).resolve()
+        try:
+            candidate.relative_to(project_root.resolve())
+        except ValueError:
+            continue
+        if candidate.is_dir() and candidate not in roots:
+            roots.append(candidate)
     return roots
 
 
@@ -1580,6 +2659,11 @@ def _validate_migrated_source_references(
     source_module_roots: dict[str, Path],
     production_module_roots: set[Path],
     recovered_classes: list[RecoveredClass],
+    maven_command_contexts: tuple[MavenCommandContext, ...] = (
+        DEFAULT_MAVEN_COMMAND_CONTEXTS
+    ),
+    *,
+    fail_on_unresolved: bool = True,
 ) -> None:
     for recovered in recovered_classes:
         if recovered.status == "unresolved" or recovered.source_path is None:
@@ -1607,15 +2691,22 @@ def _validate_migrated_source_references(
 
     production_files: set[Path] = set()
     for module_root in production_module_roots:
-        for production_root, java_sources in _read_maven_production_roots(
-            module_root, project_root
-        ):
-            candidates = (
-                production_root.rglob("*.java")
-                if java_sources
-                else production_root.rglob("*")
-            )
-            production_files.update(path for path in candidates if path.is_file())
+        for context in maven_command_contexts:
+            for production_root, java_sources in _read_maven_production_roots(
+                module_root,
+                project_root,
+                context.active_profile_ids,
+                dict(context.user_properties),
+                fail_on_unresolved=fail_on_unresolved,
+            ):
+                candidates = (
+                    production_root.rglob("*.java")
+                    if java_sources
+                    else production_root.rglob("*")
+                )
+                production_files.update(
+                    path for path in candidates if path.is_file()
+                )
 
     for path in sorted(production_files):
         try:
@@ -1896,6 +2987,7 @@ def _validate_build_summary(
     payload: dict[str, Any],
     project_root: Path,
     expected_source_modules: set[str],
+    require_source_normalization: bool = False,
 ) -> str:
     status = _non_empty_string(payload.get("status"), "build status")
     if status not in TERMINAL_STATUSES:
@@ -1909,6 +3001,11 @@ def _validate_build_summary(
     if not isinstance(payload.get("cleaned"), bool):
         raise MagicContractError("build-summary.cleaned 必须是布尔值")
     _validate_evidence(attempt_dir, payload.get("evidence"), "build evidence", required=True)
+    _validate_source_normalization(
+        attempt_dir,
+        payload.get("source_normalization"),
+        required=require_source_normalization,
+    )
     distribution_value = payload.get("distribution_zip")
     if status != "SUCCEEDED" and distribution_value is None:
         return status
@@ -1943,6 +3040,557 @@ def _validate_build_summary(
         if not PROJECT_FINGERPRINT_PATTERN.fullmatch(checksum):
             raise MagicContractError("distribution_zip.sha256 必须是 64 位小写 SHA-256")
     return status
+
+
+def _validate_source_normalization(
+    attempt_dir: Path,
+    value: Any,
+    required: bool = False,
+) -> None:
+    """Require an auditable OpenRewrite pass for successful Magic builds."""
+
+    if value is None:
+        if required:
+            raise MagicContractError(
+                "Magic 成功时 build-summary.source_normalization 必须记录 OpenRewrite"
+            )
+        return
+
+    normalization = _as_mapping(value, "source_normalization")
+    status = _non_empty_string(
+        normalization.get("status"), "source_normalization.status"
+    )
+    successful = status in {"SUCCEEDED", "PASSED"}
+    if not successful and not required:
+        # A failed/blocked build may record only the terminal normalization
+        # status and an optional diagnostic evidence list.  Do not turn a
+        # partial failure report into a second, unrelated contract failure.
+        if normalization.get("evidence") is not None:
+            _validate_evidence(
+                attempt_dir,
+                normalization.get("evidence"),
+                "source_normalization.evidence",
+                required=False,
+            )
+        return
+    if not successful:
+        raise MagicContractError(
+            "Magic 成功时 source_normalization.status 必须是 SUCCEEDED 或 PASSED"
+        )
+    tool = _non_empty_string(normalization.get("tool"), "source_normalization.tool")
+    if tool.casefold() != "openrewrite":
+        raise MagicContractError("source_normalization.tool 必须是 OpenRewrite")
+    version = _non_empty_string(
+        normalization.get("version"), "source_normalization.version"
+    )
+    if (
+        re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", version) is None
+        or version.casefold() in {"latest", "release", "latest.release", "latest.integration"}
+        or version.casefold().endswith("-snapshot")
+    ):
+        raise MagicContractError(
+            "source_normalization.version 必须使用固定版本的 OpenRewrite 插件"
+        )
+    recipes = _as_string_list(
+        normalization.get("recipes"),
+        "source_normalization.recipes",
+        require_non_empty=True,
+    )
+    if not set(recipes).issubset(SAFE_OPENREWRITE_FORMAT_RECIPES):
+        raise MagicContractError(
+            "source_normalization.recipes 只能使用允许的 OpenRewrite 内置 Java format recipe"
+        )
+    if "org.openrewrite.java.format.AutoFormat" not in recipes:
+        raise MagicContractError(
+            "source_normalization.recipes 必须包含 OpenRewrite AutoFormat"
+        )
+    styles = _as_string_list(
+        normalization.get("styles"),
+        "source_normalization.styles",
+        require_non_empty=True,
+    )
+    configuration_evidence = _validate_openrewrite_configuration(
+        attempt_dir,
+        normalization.get("configuration_evidence"),
+        styles,
+    )
+    command = _non_empty_string(
+        normalization.get("command"), "source_normalization.command"
+    )
+    config_location = _validate_declared_openrewrite_options(
+        command, version, recipes, styles
+    )
+    _validate_openrewrite_configuration_location(
+        config_location, configuration_evidence
+    )
+    exit_code = normalization.get("exit_code")
+    if type(exit_code) is not int:
+        raise MagicContractError("source_normalization.exit_code 必须是整数")
+    if exit_code != 0:
+        raise MagicContractError(
+            "source_normalization 成功时 exit_code 必须为 0"
+        )
+    parse_failures = normalization.get("parse_failures")
+    if type(parse_failures) is not int or parse_failures < 0:
+        raise MagicContractError(
+            "source_normalization.parse_failures 必须是非负整数"
+        )
+    if parse_failures != 0:
+        raise MagicContractError(
+            "source_normalization 成功时 parse_failures 必须为 0"
+        )
+    evidence_entries = _validate_evidence(
+        attempt_dir,
+        normalization.get("evidence"),
+        "source_normalization.evidence",
+        required=True,
+    )
+    for relative in evidence_entries:
+        evidence_path = _validate_attempt_reference(
+            attempt_dir, relative, "source_normalization.evidence"
+        )
+        try:
+            is_non_empty_file = evidence_path.is_file() and evidence_path.stat().st_size > 0
+        except OSError as exc:
+            raise MagicContractError(
+                f"无法读取 source_normalization.evidence：{relative}"
+            ) from exc
+        if not is_non_empty_file:
+            raise MagicContractError(
+                "source_normalization.evidence 必须引用非空普通文件："
+                f"{relative}"
+            )
+
+
+def _validate_openrewrite_configuration(
+    attempt_dir: Path, value: Any, styles: list[str]
+) -> str:
+    """Verify that the retained OpenRewrite configuration is formatting-only."""
+
+    relative = _non_empty_string(
+        value, "source_normalization.configuration_evidence"
+    )
+    config_path = _validate_attempt_reference(
+        attempt_dir,
+        relative,
+        "source_normalization.configuration_evidence",
+    )
+    _require_file(
+        config_path,
+        "source_normalization.configuration_evidence 必须引用实际使用的 YAML 文件",
+    )
+    try:
+        documents = [
+            document
+            for document in yaml.safe_load_all(config_path.read_text(encoding="utf-8"))
+            if document is not None
+        ]
+    except (OSError, UnicodeError, yaml.YAMLError) as exc:
+        raise MagicContractError(
+            "source_normalization.configuration_evidence 不是有效 YAML"
+        ) from exc
+    if not documents:
+        raise MagicContractError(
+            "source_normalization.configuration_evidence 不得为空"
+        )
+
+    configured_styles: set[str] = set()
+    style_configs: dict[str, dict[str, Any]] = {}
+    for index, document in enumerate(documents):
+        style_document = _as_mapping(
+            document,
+            f"source_normalization.configuration_evidence 文档 {index}",
+        )
+        if style_document.get("type") != "specs.openrewrite.org/v1beta/style":
+            raise MagicContractError(
+                "source_normalization.configuration_evidence 只能包含 OpenRewrite style 文档"
+            )
+        style_name = _non_empty_string(
+            style_document.get("name"),
+            "source_normalization.configuration_evidence style name",
+        )
+        if style_name in configured_styles:
+            raise MagicContractError(
+                "source_normalization.configuration_evidence style name 不得重复"
+            )
+        configured_styles.add(style_name)
+        for entry in _as_list(
+            style_document.get("styleConfigs"),
+            f"OpenRewrite style {style_name} styleConfigs",
+        ):
+            style_entry = _as_mapping(entry, f"OpenRewrite style {style_name} 配置")
+            if len(style_entry) != 1:
+                raise MagicContractError("OpenRewrite style 配置必须一次声明一个 style 类型")
+            style_type, raw_config = next(iter(style_entry.items()))
+            if style_type in style_configs:
+                raise MagicContractError(f"OpenRewrite style 配置重复：{style_type}")
+            style_configs[style_type] = _as_mapping(
+                raw_config, f"OpenRewrite style {style_type}"
+            )
+
+    if configured_styles != set(styles):
+        raise MagicContractError(
+            "source_normalization.configuration_evidence 的 style 必须与记录一致"
+        )
+    _validate_core_openrewrite_style(style_configs)
+    return relative
+
+
+def _validate_openrewrite_configuration_location(
+    config_location: str, configuration_evidence: str
+) -> None:
+    """Bind the retained style YAML to a project-relative config location."""
+
+    normalized_location = config_location.replace("\\", "/")
+    location_path = PurePosixPath(normalized_location)
+    if (
+        location_path.is_absolute()
+        or ".." in location_path.parts
+        or "://" in normalized_location
+        or re.match(r"^[A-Za-z]:/", normalized_location)
+    ):
+        raise MagicContractError(
+            "source_normalization.command 的 configLocation 必须是 project 内相对路径"
+        )
+    evidence_path = PurePosixPath(configuration_evidence)
+    location_parts = location_path.parts
+    if (
+        not location_parts
+        or len(evidence_path.parts) < len(location_parts)
+        or evidence_path.parts[-len(location_parts) :] != location_parts
+    ):
+        raise MagicContractError(
+            "source_normalization.configuration_evidence 必须对应命令中的 configLocation"
+        )
+
+
+def _validate_core_openrewrite_style(
+    style_configs: dict[str, dict[str, Any]],
+) -> None:
+    """Check only the style values needed for the requested source invariants."""
+
+    tabs_name = "org.openrewrite.java.style.TabsAndIndentsStyle"
+    wrapping_name = "org.openrewrite.java.style.WrappingAndBracesStyle"
+    tabs = _as_mapping(style_configs.get(tabs_name), f"OpenRewrite style {tabs_name}")
+    wrapping = _as_mapping(
+        style_configs.get(wrapping_name), f"OpenRewrite style {wrapping_name}"
+    )
+
+    expected_tab_values = {
+        "useTabCharacter": False,
+        "tabSize": 4,
+        "indentSize": 4,
+        "continuationIndent": 4,
+    }
+    for field, expected in expected_tab_values.items():
+        actual = tabs.get(field)
+        if type(actual) is not type(expected) or actual != expected:
+            raise MagicContractError(
+                f"OpenRewrite 核心格式参数 {tabs_name}.{field} 必须为 {expected}"
+            )
+    hard_wrap_at = wrapping.get("hardWrapAt")
+    if type(hard_wrap_at) is not int or hard_wrap_at != 120:
+        raise MagicContractError(
+            f"OpenRewrite 核心格式参数 {wrapping_name}.hardWrapAt 必须为 120"
+        )
+
+    expected_wrapping = {
+        "extendsImplementsPermitsList": {
+            "wrap": "ChopIfTooLong",
+            "alignWhenMultiline": False,
+        },
+        "extendsImplementsPermitsKeyword": {"wrap": "DoNotWrap"},
+        "chainedMethodCalls": {
+            "wrap": "ChopIfTooLong",
+            "wrapFirstCall": False,
+            "alignWhenMultiline": True,
+        },
+    }
+    for section, expected_values in expected_wrapping.items():
+        actual_values = _as_mapping(
+            wrapping.get(section),
+            f"OpenRewrite style {wrapping_name}.{section}",
+        )
+        for field, expected in expected_values.items():
+            actual = actual_values.get(field)
+            if type(actual) is not type(expected) or actual != expected:
+                raise MagicContractError(
+                    "OpenRewrite 核心格式参数 "
+                    f"{wrapping_name}.{section}.{field} 必须为 {expected}"
+                )
+
+
+def _validate_declared_openrewrite_options(
+    command: str, version: str, recipes: list[str], styles: list[str]
+) -> str:
+    """Validate one auditable OpenRewrite invocation and its explicit options."""
+
+    if "\n" in command or "\r" in command:
+        raise MagicContractError(
+            "source_normalization.command 必须是单条 OpenRewrite 命令"
+        )
+    try:
+        lexer = shlex.shlex(command, posix=True, punctuation_chars=";&|<>")
+        lexer.whitespace_split = True
+        lexer.commenters = ""
+        tokens = list(lexer)
+    except ValueError as exc:
+        raise MagicContractError(
+            "source_normalization.command 不是可解析的命令"
+        ) from exc
+    if (
+        "#" in command
+        or any(
+            token and all(character in ";&|<>" for character in token)
+            for token in tokens
+        )
+        or any("$(" in token or "`" in token for token in tokens)
+    ):
+        raise MagicContractError(
+            "source_normalization.command 不得包含 shell 复合、注释、重定向或替换"
+        )
+
+    executable = Path(tokens[0]).name.casefold() if tokens else ""
+    expected_goals = {
+        f"org.openrewrite.maven:rewrite-maven-plugin:{version}:run",
+        f"org.openrewrite.maven:rewrite-maven-plugin:{version}:runNoFork",
+    }
+    positional_arguments: list[str] = []
+    index = 1
+    while index < len(tokens):
+        token = tokens[index]
+        if token in {"-P", "--activate-profiles"}:
+            if index + 1 >= len(tokens):
+                raise MagicContractError(
+                    "source_normalization.command 的 Maven profile 参数缺少值"
+                )
+            index += 2
+            continue
+        if not token.startswith("-"):
+            positional_arguments.append(token)
+        index += 1
+    rewrite_goals = [
+        token for token in positional_arguments if token in expected_goals
+    ]
+    has_rewrite_goal = (
+        executable in {"mvn", "mvn.cmd", "mvnw", "mvnw.cmd"}
+        and len(rewrite_goals) == 1
+    )
+    if not has_rewrite_goal:
+        raise MagicContractError(
+            "source_normalization.command 必须直接执行记录版本的 OpenRewrite Maven run goal"
+        )
+    unexpected_positionals = [
+        token
+        for token in positional_arguments
+        if token not in expected_goals
+    ]
+    if unexpected_positionals:
+        raise MagicContractError(
+            "source_normalization.command 只能包含一个 OpenRewrite Maven goal"
+        )
+
+    _reject_maven_reactor_narrowing(
+        tokens[1:],
+        "source_normalization.command 不得限制 Maven reactor module 范围",
+    )
+
+    allowed_rewrite_properties = {
+        "rewrite.activeRecipes",
+        "rewrite.activeStyles",
+        "rewrite.checkstyleDetectionEnabled",
+        "rewrite.configLocation",
+        "rewrite.failOnInvalidActiveRecipes",
+        "rewrite.skip",
+    }
+    declared_rewrite_properties: list[tuple[str, str]] = []
+    for property_name, property_value in _iter_maven_property_declarations(tokens[1:]):
+        if not property_name.casefold().startswith("rewrite."):
+            continue
+        if property_name not in allowed_rewrite_properties:
+            raise MagicContractError(
+                "source_normalization.command 包含不允许的 OpenRewrite 参数："
+                f"{property_name}"
+            )
+        declared_rewrite_properties.append((property_name, property_value))
+
+    def read_property(name: str) -> str:
+        values = [
+            value
+            for property_name, value in declared_rewrite_properties
+            if property_name == name
+        ]
+        if len(values) != 1 or not values[0].strip():
+            raise MagicContractError(
+                f"source_normalization.command 必须且只能声明一次 {name}"
+            )
+        return values[0].strip()
+
+    for name, expected in (
+        ("rewrite.activeRecipes", set(recipes)),
+        ("rewrite.activeStyles", set(styles)),
+    ):
+        actual = {
+            entry.strip() for entry in read_property(name).split(",") if entry.strip()
+        }
+        if actual != expected:
+            raise MagicContractError(
+                f"source_normalization.command 的 {name} 必须与记录一致"
+            )
+    config_location = read_property("rewrite.configLocation")
+    if read_property("rewrite.checkstyleDetectionEnabled").casefold() != "false":
+        raise MagicContractError(
+            "source_normalization.command 必须禁用 checkstyleDetectionEnabled"
+        )
+    if read_property("rewrite.failOnInvalidActiveRecipes").casefold() != "true":
+        raise MagicContractError(
+            "source_normalization.command 必须启用 failOnInvalidActiveRecipes"
+        )
+    if read_property("rewrite.skip").casefold() != "false":
+        raise MagicContractError("source_normalization.command 不得跳过 OpenRewrite")
+    return config_location
+
+
+def _validate_java_source_format(
+    project_root: Path,
+    production_module_roots: set[Path],
+    e2e_root: Path,
+    maven_command_contexts: tuple[MavenCommandContext, ...] = (
+        DEFAULT_MAVEN_COMMAND_CONTEXTS
+    ),
+) -> None:
+    """Apply only the small, lexical postconditions that are safe to audit here."""
+
+    java_files: set[Path] = set()
+    for module_root in {project_root, *production_module_roots}:
+        for context in maven_command_contexts:
+            user_properties = dict(context.user_properties)
+            for source_root, is_java_source in _read_maven_production_roots(
+                module_root,
+                project_root,
+                context.active_profile_ids,
+                user_properties,
+            ):
+                if is_java_source:
+                    java_files.update(source_root.rglob("*.java"))
+            for test_source_root in _read_maven_test_source_roots(
+                module_root,
+                project_root,
+                context.active_profile_ids,
+                user_properties,
+            ):
+                java_files.update(test_source_root.rglob("*.java"))
+    for context in maven_command_contexts:
+        user_properties = dict(context.user_properties)
+        for source_root, is_java_source in _read_maven_production_roots(
+            e2e_root,
+            project_root,
+            context.active_profile_ids,
+            user_properties,
+        ):
+            if is_java_source:
+                java_files.update(source_root.rglob("*.java"))
+        for test_source_root in _read_maven_test_source_roots(
+            e2e_root,
+            project_root,
+            context.active_profile_ids,
+            user_properties,
+        ):
+            java_files.update(test_source_root.rglob("*.java"))
+
+    for path in sorted(path for path in java_files if path.is_file()):
+        try:
+            content = path.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            raise MagicContractError(f"无法读取 Java 源码进行格式校验：{path}") from exc
+        relative = path.relative_to(project_root)
+        masked_content = _strip_java_comments(content, preserve_literals=False)
+        if JAVA_EMPTY_PACKAGE_PATTERN.search(masked_content):
+            raise MagicContractError(f"Java 源码不得存在空 package：{relative}")
+        masked_lines = masked_content.splitlines()
+        comment_free_lines = _strip_java_comments(
+            content, preserve_literals=True
+        ).splitlines()
+        brace_depth = 0
+        inside_text_block = False
+        for line_number, line in enumerate(content.splitlines(), start=1):
+            if len(line.rstrip("\r")) > 120:
+                raise MagicContractError(
+                    f"Java 源码行长度超过 120：{relative}:{line_number}"
+                )
+            leading = line[: len(line) - len(line.lstrip(" \t"))]
+            masked_line = (
+                masked_lines[line_number - 1]
+                if line_number <= len(masked_lines)
+                else ""
+            )
+            comment_free_line = (
+                comment_free_lines[line_number - 1]
+                if line_number <= len(comment_free_lines)
+                else ""
+            )
+            masked_first_token = masked_line.lstrip(" \t")
+            delimiter_index = comment_free_line.find('"""')
+            text_block_delimiter_line = (
+                delimiter_index >= 0
+                and not masked_line[:delimiter_index].strip()
+            )
+            semantic_text_block_line = text_block_delimiter_line or (
+                inside_text_block and not masked_line.strip()
+            )
+            if comment_free_line.count('"""') % 2 == 1:
+                inside_text_block = not inside_text_block
+            comment_only_line = (
+                bool(line.strip()) and not comment_free_line.strip()
+            )
+            indentation_subject = bool(line.strip()) and not semantic_text_block_line
+            if (
+                "\t" in leading
+                and bool(line.strip())
+                and not semantic_text_block_line
+            ):
+                raise MagicContractError(
+                    f"Java 源码缩进不得使用 tab：{relative}:{line_number}"
+                )
+            # Chained-call alignment targets the expression start and can
+            # therefore use a column that is not a multiple of four.  Keep
+            # the four-space invariant for ordinary code lines while allowing
+            # explicit chain alignment. Text-block delimiter indentation also
+            # affects the literal value, so it must remain under the AST
+            # formatter's control rather than this lexical postcondition.
+            if (
+                indentation_subject
+                and not masked_first_token.startswith(".")
+                and not semantic_text_block_line
+            ):
+                javadoc_continuation = (
+                    comment_only_line
+                    and line.lstrip(" \t").startswith("*")
+                )
+                valid_indent = len(leading) % 4 == 0 or (
+                    javadoc_continuation
+                    and len(leading) > 0
+                    and (len(leading) - 1) % 4 == 0
+                )
+                if not valid_indent:
+                    raise MagicContractError(
+                        "Java 源码缩进必须使用 4 个空格的倍数："
+                        f"{relative}:{line_number}"
+                    )
+            if masked_line.strip() and masked_first_token.startswith("."):
+                minimum_chain_indent = (brace_depth + 1) * 4
+                if len(leading) < minimum_chain_indent:
+                    raise MagicContractError(
+                        "Java 链式调用必须相对于起始表达式缩进："
+                        f"{relative}:{line_number}"
+                    )
+            if not text_block_delimiter_line:
+                brace_depth = max(
+                    0,
+                    brace_depth
+                    + masked_line.count("{")
+                    - masked_line.count("}"),
+                )
 
 
 def _validate_issues(value: Any, attempt_dir: Path) -> list[dict[str, Any]]:

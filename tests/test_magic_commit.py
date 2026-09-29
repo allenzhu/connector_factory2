@@ -43,6 +43,7 @@ def test_commit_magic_builds_and_registers_core_result(tmp_path: Path) -> None:
         temporary_path=source_path,
     )
     item, _ = core.create_or_locate_work_item("demo", download)
+    core.update_connector_version(item.work_item_id, "1.0.0")
 
     init_task = core.prepare_attempt(item.work_item_id, "init")
     init_dir = core.paths.attempt_dir(item.work_item_id, "init", init_task.attempt_id)

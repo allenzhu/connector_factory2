@@ -40,6 +40,11 @@
 位于当前工作项的 Init attempts 内，且其 `archive_sha256` 与工作项源 ZIP 一致。契约不要求
 固定文件布局，也不逐项复核前置 `result.yaml` 中的输出 SHA-256。
 
+Magic 生成的 Java 源码在提交前必须完成一次保守的 OpenRewrite AST 格式归一化。归一化只处理
+可证明不改变行为的机械格式，不改变控制流、异常处理、表达式/API 语义或运行时资源。契约
+不增加固定的归一化输出文件；工具版本、recipe、配置、命令和结果可通过现有 `evidence/`
+或 `build-summary.yaml` 的 evidence 引用记录。
+
 `component-map.yaml` 只需逐项覆盖 Evaluate 标记为 `plugin_owned`、
 `non_public_dependency` 或 `confluent_shared_dependency` 的 JAR。Evaluate 分类是分析起点，
 Magic 可以依据更完整的反编译和解析证据修正分类；最终标记为 `plugin_owned` 的 JAR 必须恢复
@@ -91,9 +96,17 @@ components:
 `removed_unused`、`connect_provided`、`license` 或 `unknown`。插件自有和源码改写组件必须用
 `source_module` 记录源码实际落入的 module。每个 `plugin_owned` JAR 必须拥有独立 source
 module；该 module 名可以使用确实属于原 JAR、且能与文件名可靠对应的 `pom.properties`
-artifactId，或原 JAR 文件名去掉 `.jar`，两者没有优先级。发生重名时可以增加可追溯的路径
-限定或稳定后缀。module 目录名可以不同，但 Maven `artifactId` 必须使用选定的 module 名。
-自行声明的候选坐标不是命名证据。各分类所需的最小证据见下文；未知组件必须有 `blocker`。
+artifactId，或原 JAR 文件名去掉 `.jar`，两者没有优先级；从名称中去除有证据确认的版本号片段
+后，才能作为生成的 module 名和 Maven `artifactId`。这里的“已确认版本号片段”是文件名中的
+完整版本字符串，例如 `1.0.0` 或 `v1.0.0`；只有同时得到 JAR 元数据与文件名支持时才可以
+移除。没有完整 artifactId 与 JAR basename 精确匹配时，也可用工作项 Connector version
+作为确认文件名版本后缀的额外证据。名称中的其他数字不属于这个范围。不根据
+任意数字片段猜测，也不把与完整 JAR basename 精确匹配但缺少版本元数据的 artifactId 猜成
+带版本名称。发生重名时可以增加不含版本的、可追溯
+的路径限定或稳定后缀。`source_jar` archive path、POM `<version>` 和 distribution ZIP 名
+仍可保留真实版本。module 目录名可以不同，但 source module 的 Maven `artifactId` 必须使用
+选定的无版本 module 名。自行声明的候选坐标不是命名证据。各分类所需的最小证据见下文；
+未知组件必须有 `blocker`。
 
 对 Evaluate 的私有候选改报为 `removed_unused`、`connect_provided` 或 `license` 时，不增加
 另一套重复状态字段，但 `rationale` 和 evidence 必须分别证明：保留代码及运行时引用已不再
@@ -138,6 +151,119 @@ root。每个 `plugin_owned` 或 `private_rewritten` 组件至少有一条 class
 过程等执行信息；这些审计信息记录在本文件和 evidence 中。没有必要说明的内容时不写类注释，
 并移除同包类型 import 和未使用 import。
 
+### Java 源码归一化
+
+各 Maven module 的生产 Java 源和测试 Java 源都应执行一次 OpenRewrite Java format recipe，
+至少使用 `org.openrewrite.java.format.AutoFormat`。只使用固定 OpenRewrite 版本自带的 Java
+format recipe；不得用同名自定义 declarative recipe 包装语义变更。核心格式要求为：
+
+- Java 代码缩进使用四个空格，不使用制表符；
+- Java 行长度不超过 120 个字符；
+- `extends`、`implements` 在不超过 120 个字符时尽量保持同一行，超长时再换行；
+- 链式调用相对于起始表达式位置缩进；
+- 不存在空的 `package` 声明。
+
+文本块内容及结束分隔符的前导空白可能参与字符串值计算，不属于代码缩进门禁；不得为了满足
+四空格规则而改变这些语义空白。文本块所在物理行仍受 120 字符上限约束。
+
+上述归一化不得改变控制流、异常处理、表达式/API 语义或运行时资源，也不增加独立的格式化
+输出文件。实际工具版本、recipe、配置、命令、解析或格式检查结果应在现有 evidence 或
+`build-summary.source_normalization` 中可定位；若源码无法被安全解析或格式化，应返回非成功
+终态并保留 issue，而不是静默跳过。
+
+推荐将以下最小 style 保存为临时 `rewrite.yml`，并固定一个当前仓库可解析的
+`rewrite-maven-plugin` 版本（例如 `6.46.1`，不要使用 `latest.release`）：
+
+```yaml
+type: specs.openrewrite.org/v1beta/style
+name: io.automq.magic.MagicFormatting
+displayName: Magic formatting
+description: Conservative Java source normalization.
+styleConfigs:
+  - org.openrewrite.java.style.TabsAndIndentsStyle:
+      useTabCharacter: false
+      tabSize: 4
+      indentSize: 4
+      continuationIndent: 4
+  - org.openrewrite.java.style.WrappingAndBracesStyle:
+      hardWrapAt: 120
+      extendsImplementsPermitsList:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      extendsImplementsPermitsKeyword:
+        wrap: DoNotWrap
+      throwsList:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+        alignThrowsToMethodStart: false
+      methodDeclarationParameters:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      methodCallArguments:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      forStatement:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      tryWithResources:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      arrayInitializer:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      annotationParameters:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      recordComponents:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      textBlocks:
+        alignWhenMultiline: false
+      chainedMethodCalls:
+        wrap: ChopIfTooLong
+        wrapFirstCall: false
+        alignWhenMultiline: true
+```
+
+可通过以下命令执行，并用 `activeStyles` 激活上述 style：
+
+```text
+mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork \
+  -Drewrite.configLocation=rewrite.yml \
+  -Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat \
+  -Drewrite.activeStyles=io.automq.magic.MagicFormatting \
+  -Drewrite.checkstyleDetectionEnabled=false \
+  -Drewrite.failOnInvalidActiveRecipes=true \
+  -Drewrite.skip=false
+```
+
+成功记录必须使用 `mvn` 或 Maven wrapper 直接执行单条固定版本、全限定的 OpenRewrite Maven
+`run`/`runNoFork` goal。命令必须各显式声明一次 `configLocation`、`activeRecipes` 和
+`activeStyles`，并与记录字段一致；同时设置 `checkstyleDetectionEnabled=false`、
+`failOnInvalidActiveRecipes=true` 和 `skip=false`。不使用动态或 SNAPSHOT 插件版本，不附加
+其他 Maven goal，不限制 reactor module 范围，也不使用 shell 复合、注释、重定向或替换夹带
+其他操作。只传递契约允许的 `rewrite.*` 参数，避免跳过或排除源码。
+
+OpenRewrite 是一次性生成步骤：参与 manifest/reactor 的 POM（包括其中的 profile）及其
+项目内父 POM 不得保留 `rewrite-maven-plugin` 声明或 `rewrite.*` 属性，以免有效模型覆盖
+命令行中的 recipe、skip、exclusions 等参数。项目内 `.mvn/maven.config` 和
+`.mvn/jvm.config` 不得隐式声明
+`rewrite.*` 参数，且 `.mvn/maven.config` 不得使用 `-N`、`-pl`、`-rf`、`-f` 等参数裁剪
+reactor。普通 `-P` 和非 Rewrite 的 `-D` 属性可以保留，并应纳入实际 source root 和 profile
+覆盖范围校验。JDK、OS 或 file 条件可在命令行没有 `-P` 时自动激活，因此这些 profile
+声明的 reactor module 和 Java source root 也应保守纳入归一化覆盖范围。
+
+格式化完成后将实际使用的 `rewrite.yml` 原文写入现有 evidence，由
+`source_normalization.configuration_evidence` 引用，再删除临时配置及构建缓存，不把
+OpenRewrite 变成生成工程的运行时依赖。该 YAML 只能包含 OpenRewrite style 文档；其中 style
+名称以及四空格、120 列、继承列表和链式调用的核心参数必须与记录和本节配置一致，不能定义
+同名 declarative recipe 包装语义变更。
+`ChopIfTooLong` 对单个 `extends` 类型、长字符串/注释、
+长标识符等不可安全拆分的源码单元不保证换行；不得为满足列宽而改变字面量或程序语义，应记录
+残余问题并返回非成功终态。它也可能保留原本已有的短 `extends`/`implements` 换行，因此
+“尽量同一行”是保守格式化偏好，不应为强制合并而引入自定义语义改写。成功记录至少应包含
+OpenRewrite 版本、仅格式化 recipe、style、命令、退出码、零解析失败和 evidence。
+
 ### `analysis/dependencies.yaml`
 
 公开依赖的坐标、实际命中的公共仓库和 evidence 记录在 `component-map.yaml`，无需在本文件
@@ -168,7 +294,7 @@ unresolved: []
 仓库；超时、认证失败或临时仓库错误不能作为 `unavailable` 证据。满足上述条件的通用私有
 工具必须源码改写，最终产物不得继续保留其原二进制或静默删除调用。示例中的
 `example-connector` 表示少量工具源码并入现有 module；若内容较多、内聚且领域独立，也可以
-用按原 JAR 可追溯命名的独立 module。
+用按去掉已确认版本号片段后的原 JAR 可追溯名命名的独立 module。
 
 ### `analysis/compatibility.yaml`
 
@@ -226,8 +352,11 @@ distribution 和承载 E2E 测试的位置。每个 source module 用唯一的 `
 插件自有 module 的 owner 是对应 `plugin_owned` JAR；独立的私有改写 module 的 owner 是对应
 `private_rewritten` JAR。并入现有 module 的私有源码不增加 manifest module，也不改变该
 module 的 owner。module 目录、packaging、source root、profile、辅助 module 和依赖声明方式
-可以根据工程需要选择；source module 的 Maven `artifactId` 使用 component map 中 owner
-组件选定的 module 名。
+可以根据工程需要选择。每个 module 的 manifest `name` 和 Maven `artifactId` 都不得包含已确认
+的 Connector 版本号片段；source module 还必须使用 component map 中 owner 组件选定的无版本
+module 名作为 `artifactId`。根 POM version 必须与工作项及 manifest 的 Connector version 一致；
+子 module 的 POM `<version>` 可以保留各自真实版本。`source_jar` 和 distribution ZIP 名也保留
+真实版本，不属于 module 名称约束。根 POM 直接或经子 reactor 声明的 module 必须出现在 manifest。
 
 ```yaml
 schema_version: 1
@@ -302,7 +431,7 @@ evidence: [evidence/e2e/migration.txt]
 ### `build-summary.yaml`
 
 记录实际执行的 Maven 命令、退出码、构建状态、distribution ZIP 路径、是否保留产物、
-ZIP 实际包含的 source module、内容清单 evidence，以及 Maven 日志 evidence：
+ZIP 实际包含的 source module、内容清单 evidence，以及 Maven 和源码归一化日志 evidence：
 
 ```yaml
 schema_version: 1
@@ -310,6 +439,24 @@ status: SUCCEEDED
 command: mvn -B clean package -DskipTests
 exit_code: 0
 cleaned: true
+source_normalization:
+  status: SUCCEEDED
+  tool: openrewrite
+  version: 6.46.1
+  recipes: [org.openrewrite.java.format.AutoFormat]
+  styles: [io.automq.magic.MagicFormatting]
+  command: >-
+    mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork
+    -Drewrite.configLocation=rewrite.yml
+    -Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat
+    -Drewrite.activeStyles=io.automq.magic.MagicFormatting
+    -Drewrite.checkstyleDetectionEnabled=false
+    -Drewrite.failOnInvalidActiveRecipes=true
+    -Drewrite.skip=false
+  exit_code: 0
+  parse_failures: 0
+  configuration_evidence: evidence/build/rewrite.yml
+  evidence: [evidence/build/openrewrite.log]
 distribution_zip:
   path: distribution/target/example-connector-1.0.0.zip
   retained: false
@@ -317,6 +464,14 @@ distribution_zip:
   contents_evidence: [evidence/build/distribution-contents.txt]
 evidence: [evidence/build/maven.log]
 ```
+
+Magic 和 `build-summary` 都为 `SUCCEEDED` 时，`source_normalization` 必须记录成功的
+OpenRewrite 格式化运行（允许的内置 Java format recipe、激活的 style、实际命令、退出码 0、
+解析失败数 0、实际 style YAML 和可定位日志 evidence）；命令中显式声明的 recipe/style 必须
+与记录一致。
+OpenRewrite 的 Maven goal 可能只警告源码解析失败而仍返回 0，因此必须从完整日志确认
+`parse_failures: 0`；不能把未解析源码视为已归一化。
+Magic 为非成功终态时，该记录可以省略，或只保留失败状态及诊断 evidence。
 
 成功构建时，`included_source_modules` 必须与 project manifest 中的全部 source module
 一致；`contents_evidence` 是清理前从实际 ZIP 捕获的内容清单，用于证明这些 module 的构建

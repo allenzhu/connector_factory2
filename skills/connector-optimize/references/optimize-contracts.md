@@ -182,7 +182,7 @@ baseline_revalidation_required: false
 ## Evidence 与报告
 
 Evidence 应包含实际命令、退出码、完整错误上下文、依赖树、格式和静态检查结果、动态入口
-检查、测试报告、distribution 清单，以及每个 repair issue 的复现和修复后观测。凭据、token
+检查、测试报告、distribution 清单，以及每个 repair issue 的复现和修复后观测。凭据、访问令牌
 和敏感 payload 必须脱敏。
 
 `report.md` 至少包含目标、模式、执行概要、问题与修改映射、全部工程检查、基线保护结论、

@@ -33,6 +33,9 @@ def build_result(core: HarnessCore, work_item_id: str, attempt_id: str) -> Resul
     expected_sha256 = work_item.source.sha256
     if not expected_sha256:
         raise MagicContractError("工作项缺少源 ZIP SHA-256")
+    expected_project_version = work_item.connector.version
+    if not expected_project_version:
+        raise MagicContractError("工作项缺少 Connector 版本")
 
     evaluate_attempt = _input_string(task.inputs, "evaluate_attempt")
     work_item_dir = core.paths.work_item_dir(work_item_id)
@@ -92,6 +95,7 @@ def build_result(core: HarnessCore, work_item_id: str, attempt_id: str) -> Resul
     outcome = validate_magic_attempt(
         attempt_dir=attempt_dir,
         expected_sha256=expected_sha256,
+        expected_project_version=expected_project_version,
         project_root=project_root,
         expected_evaluate_attempt=evaluate_attempt,
         evaluate_baseline_path=baseline_path,

@@ -46,10 +46,15 @@ description: 从已成功评估的 Kafka Connect 插件恢复可读源码，解�
   “不可公开解析”的结论。
 - 每个 `plugin_owned` 原始 JAR 独立组织为 source module。module 名可以选择能与原 JAR 可靠
   对应的内嵌 `pom.properties` artifactId 或原 JAR basename，也可增加不破坏对应关系的路径
-  限定或稳定后缀；将该名称用作 Maven `artifactId`。`private_rewritten` 只涉及少量工具类时，
-  可以将所需源码放入合适的现有 source module，无需为原依赖单独新建 module；改写内容较
-  多、内聚且领域独立时，可以新建按原 JAR 可追溯命名的 source module。module 目录可以按
-  工程需要组织。
+  限定或稳定后缀；根据 JAR 元数据与文件名共同确认版本号片段后，从名称中去掉该片段；没有完整
+  artifactId 与 JAR basename 精确匹配时，也可用工作项 Connector version 确认文件名中的版本后缀。
+  将处理后的名称用作 Maven `artifactId`。生成的 module 名和各 module 的 Maven
+  `artifactId` 不得带已确认版本号片段；
+  `source_jar`、POM `<version>` 和 distribution ZIP 名仍按真实版本记录。`private_rewritten`
+  只涉及少量工具类时，可以将所需源码放入合适的现有 source module，无需为原依赖单独新建
+  module；改写内容较多、内聚且领域独立时，可以新建按去掉已确认版本号片段后的原 JAR 可追溯名
+  命名的 source module。
+  module 目录可以按工程需要组织。
 - 插件自有实现以及源码改写私有工具中的 `io.confluent.*` 实现迁移到对应的
   `io.automq.*`，保留 `io.confluent` 后面的包路径。非 `io.confluent.*` 私有源码不要求迁移，
   可按工程设计组织；公共依赖继续使用其真实包名。不要保留原 `io.confluent.*` 实现或薄兼容
@@ -59,12 +64,32 @@ description: 从已成功评估的 Kafka Connect 插件恢复可读源码，解�
   已迁移插件自有或私有实现的旧包名。
 - 生成的 Java 类注释只保留长期有用的语义或设计说明，不写反编译工具、源码恢复步骤、包迁移
   过程等执行信息；没有必要说明的内容时不写类注释。移除同包类型 import 和未使用 import。
+- 源码工程生成完成后，对各 Maven module 的生产 Java 源和测试 Java 源执行一次 OpenRewrite
+  Java format recipe，至少使用 `org.openrewrite.java.format.AutoFormat`。只使用固定工具版本
+  自带的 Java format recipe，不用同名自定义 recipe 包装其他变更。归一化只允许
+  处理空白、换行、缩进、括号、链式调用布局和其他可证明不改变行为的机械细节；不得使用
+  改变控制流、异常处理、表达式/API 语义或运行时资源的 recipe。核心结果是 Java 代码使用四个空格缩进、
+  单行不超过 120 个字符、`extends`/`implements` 在不超长时尽量同一行、链式调用相对起始
+  表达式缩进；其他多行 continuation 使用四空格缩进，不留下空的
+  `package` 声明。记录 OpenRewrite 工具版本、recipe、style、实际命令、解析失败数和格式检查
+  结果；使用 `mvn` 或 Maven wrapper 直接执行单条固定版本、全限定的 OpenRewrite Maven
+  `run`/`runNoFork` goal。命令显式传入实际 config、recipe、style，禁用 Checkstyle 自动探测，
+  开启无效 recipe 失败并明确不跳过执行；不得夹带 shell 操作、其他 Maven goal 或限制 reactor
+  module 范围。只有退出码和解析失败数均为 0 才能成功。
+  将实际使用且只包含 style 文档的临时 YAML 保存到现有 evidence，以
+  `configuration_evidence` 引用后再删除临时文件；style 名和四空格、120 列、继承列表、链式
+  调用等核心配置必须与记录一致。参与 manifest/reactor 的 POM 及其项目内父 POM 不得保留
+  `rewrite-maven-plugin` 声明或 `rewrite.*` 属性；`.mvn/maven.config` 和
+  `.mvn/jvm.config` 不得隐式声明 `rewrite.*` 参数，且 `maven.config` 不得裁剪 reactor。
+  普通 profile 和构建属性仍可按工程需要使用。
+  无需新增独立输出文件，成功构建在现有 build-summary 中记录归一化结果。
 - 在 `project_root` 生成或更新 Maven 多模块工程，其中包含上述源码 module、可生成插件 ZIP
   的 distribution 构建以及可执行的 E2E 测试。具体 module 目录、profile、source root 和
   依赖声明方式由工程自行选择。以 Evaluate 已验证的基线为语义来源，按迁移后的包名、入口和
   工程布局调整测试源码，而不是原样复制；保持场景、测试夹具、输入、执行动作、规范化器和
   断言语义一致，并迁移 `test-contract.yaml`，不得删除场景或弱化验证。
-- 生成 distribution ZIP 并执行干净构建。捕获 Maven 日志和 ZIP 内容清单后删除
+- 完成源码归一化后生成 distribution ZIP 并执行干净构建。捕获归一化、Maven 日志和 ZIP 内容清单
+  后删除
   `target/`；项目中不得保留未解释的 plugin JAR、class 或 ZIP。
 
 ## 输出与提交
@@ -95,8 +120,8 @@ description: 从已成功评估的 Kafka Connect 插件恢复可读源码，解�
 
 ## 终态
 
-- `SUCCEEDED` 仅表示源码恢复、依赖收敛、动态入口同步、Maven 构建、distribution 生成
-  和 Evaluate 基线迁移全部通过契约；它不表示 E2E 已经通过。
+- `SUCCEEDED` 仅表示源码恢复、依赖收敛、动态入口同步、保守源码归一化、Maven 构建、
+  distribution 生成和 Evaluate 基线迁移全部通过契约；它不表示 E2E 已经通过。
 - `FAILED` 表示可重试的工具、构建或执行故障。
 - `NEEDS_HUMAN` 表示无法可靠判断私有依赖的用途、归属、候选坐标、许可证边界或其他需要
   人工决策的信息；仅仅没有公开坐标不是停止理由，满足私有工具改写条件时应继续源码化。
