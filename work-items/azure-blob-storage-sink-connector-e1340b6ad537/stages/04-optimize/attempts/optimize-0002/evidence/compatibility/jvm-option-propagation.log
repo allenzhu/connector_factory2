@@ -1,0 +1,21 @@
+check=rewritten Apache Connect container KAFKA_OPTS propagation
+rewritten source matches required module opens:
+773-                                                                                  .withNetworkAliases("connect")
+774-                                                                                  .withExposedPorts(8083)
+775-                                                                                  .withEnv(
+776:                                                                                      "KAFKA_OPTS",
+777:                                                                                      "--add-opens=java.base/java.util=ALL-UNNAMED "
+778:                                                                                          + "--add-opens=java.base/java.lang=ALL-UNNAMED")
+779-                                                                                  .withCopyFileToContainer(
+780-                                                                                      MountableFile.forHostPath(pluginRoot),
+781-                                                                                      "/opt/connectors/azure-blob")
+original Evaluate reference:
+649-          .withEnv("CONNECT_PLUGIN_PATH", "/usr/share/java,/usr/share/confluent-hub-components,/opt/connectors")
+650-          .withEnv(
+651:              "KAFKA_OPTS",
+652:              "--add-opens=java.base/java.util=ALL-UNNAMED "
+653:                  + "--add-opens=java.base/java.lang=ALL-UNNAMED")
+654-          .withCommand(
+655-              "/bin/bash",
+rewritten_flag_count=1
+JVM_OPTION_PROPAGATION_OK

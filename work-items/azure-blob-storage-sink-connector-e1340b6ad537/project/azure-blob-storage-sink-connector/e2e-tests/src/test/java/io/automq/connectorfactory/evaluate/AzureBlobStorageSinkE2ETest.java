@@ -772,6 +772,10 @@ class AzureBlobStorageSinkE2ETest {
                                                                                   .withNetwork(network)
                                                                                   .withNetworkAliases("connect")
                                                                                   .withExposedPorts(8083)
+                                                                                  .withEnv(
+                                                                                      "KAFKA_OPTS",
+                                                                                      "--add-opens=java.base/java.util=ALL-UNNAMED "
+                                                                                          + "--add-opens=java.base/java.lang=ALL-UNNAMED")
                                                                                   .withCopyFileToContainer(
                                                                                       MountableFile.forHostPath(pluginRoot),
                                                                                       "/opt/connectors/azure-blob")

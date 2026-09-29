@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+summary: 已恢复 rewritten Apache Connect 夹具缺失的两个 JVM 模块开放参数，并完成全部工程检查。
+magic_attempt: magic-0001
+e2e_attempt: e2e-0002
+project_root: project/azure-blob-storage-sink-connector
+before_project_fingerprint: 95c64aef3f0d8e8ed35016f293bff30100a45002bc1adb486def75e6ff413293
+after_project_fingerprint: ab94fe4fa094dca4b8c543cac4b0b6e8073b2454a7e9f2da13991485df942a84
+changed_file_count: 1
+key_findings:
+  - rewritten Apache Connect 容器恢复 java.util 与 java.lang 两个 --add-opens 参数。
+  - 失败 Task 的 InaccessibleObjectException 根因已由静态配置、编译和动态入口证据闭环。
+  - 未修改连接器业务源码、动态入口或行为基线断言。
+issues: []

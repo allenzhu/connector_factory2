@@ -1,0 +1,56 @@
+schema_version: 1
+work_item_id: azure-blob-storage-sink-connector-e1340b6ad537
+attempt_id: optimize-0002
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-09-29T15:33:31.200232Z'
+finished_at: '2026-09-29T16:11:58.257064Z'
+summary: 已恢复 rewritten Apache Connect 夹具缺失的两个 JVM 模块开放参数，并完成全部工程检查。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: d3ff38b6b04c965ced850fac4f695122ba2b0d3a33152d6775586f13a13afc20
+- path: outputs/change-set.yaml
+  sha256: cf590e74fbd5d133976a337781fa7af3f8a7230efc563ac91c7c018d9bb9ed6b
+- path: outputs/issue-resolution.yaml
+  sha256: adce20c9147d39469d0751ee70503e876fad7078bad732894a7093df09bb7330
+- path: outputs/optimize-summary.yaml
+  sha256: 4ac1bc6579efa64d0f529ebf81fa7994b4d1b4a20cdd280de75e6bd303f1983a
+- path: outputs/project-fingerprint-after.txt
+  sha256: c5e9c3cc49a525b4319462ab92c3eb26a9cba88f87a3b5846275757ef4f1ed0d
+- path: outputs/project-fingerprint-before.txt
+  sha256: f7723e4a90dd2c5bc23f7633b8f30059ec750806ecd56a0ba39e46a0d2457be0
+- path: outputs/verification-summary.yaml
+  sha256: 8ea727eac05f504edb8f6e06ac87475259e479ea945f1fceec2737c89db621a1
+evidence:
+- path: evidence/build/dependency-convergence.exit-code
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/maven-clean-verify.exit-code
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-cleanup.exit-code
+- path: evidence/build/maven-cleanup.log
+- path: evidence/build/residual-scan.exit-code
+- path: evidence/build/residual-scan.log
+- path: evidence/changes/E2E-AZURE-JVM-MODULE-001.md
+- path: evidence/changes/baseline-review.md
+- path: evidence/changes/formatting-review.md
+- path: evidence/changes/verification-command-index.md
+- path: evidence/compatibility/dynamic-loading-jshell.exit-code
+- path: evidence/compatibility/dynamic-loading-jshell.log
+- path: evidence/compatibility/jvm-option-propagation.exit-code
+- path: evidence/compatibility/jvm-option-propagation.log
+- path: evidence/distribution/distribution-validation.exit-code
+- path: evidence/distribution/distribution-validation.log
+- path: evidence/distribution/required-classes.txt
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/unzip-test.exit-code
+- path: evidence/distribution/zip-entries.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/openrewrite-format-dry-run.exit-code
+- path: evidence/static/openrewrite-format-dry-run.log
+- path: evidence/static/spotbugs.exit-code
+- path: evidence/static/spotbugs.log
+- path: evidence/tests/unit-tests.exit-code
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: ab94fe4fa094dca4b8c543cac4b0b6e8073b2454a7e9f2da13991485df942a84
