@@ -8,7 +8,8 @@ Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic
 首次工程收敛、验证 Magic 的格式结果、处理残余问题，以及根据失败 E2E 的结构化问题修复
 行为差异；E2E 负责在 Kafka Connect 3.9.1 上验证改写工程并保存实际
 测试过的 distribution ZIP；Publish 负责对项目指纹和 E2E 产物做最终门禁，并将实际
-测试过的 ZIP 写入版本化 release。Orchestrator 尚未实现。
+测试过的 ZIP 写入版本化 release，同时把该 E2E 验证过的 Maven 工程发布到固定 GitHub
+仓库。Orchestrator 尚未实现。
 
 ## 前置条件
 
@@ -21,6 +22,11 @@ Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic
 - 可用的 Docker daemon
 
 执行 E2E 同样需要 JDK 17、Maven 和可用的 Docker daemon。
+
+执行 Publish 的 GitHub 部分还需要已安装并对 `github.com` 完成认证的 GitHub CLI（`gh`），
+以及在 `allenzhu` 下查询和创建仓库、推送分支及创建 PR 的权限。每次外部写操作都必须来自
+当前请求的明确授权。Publish 固定使用 HTTPS，并通过当前 `gh` 身份为临时 Git 子进程提供
+凭据，不要求修改用户的全局 Git 配置。
 
 仓库通过 `.python-version` 固定使用 CPython 3.12.12。
 
@@ -134,11 +140,13 @@ uv run python skills/connector-e2e/scripts/commit_e2e.py \
 
 ## 执行发布（Publish）
 
-E2E 成功后，在 Codex 中对同一工作项调用 `$connector-publish`，或直接运行确定性入口：
+E2E 成功后，在 Codex 中对同一工作项调用 `$connector-publish`。确认当前请求已明确授权
+向 GitHub 写入后，也可以直接运行入口：
 
 ```text
 uv run python skills/connector-publish/scripts/run_publish.py \
-  --work-item <工作项ID>
+  --work-item <工作项ID> \
+  --confirm-github-write
 ```
 
 Publish 会重新计算当前项目指纹，校验它仍与最近一次成功 E2E 相同，然后把该 E2E 的
@@ -146,3 +154,18 @@ Publish 会重新计算当前项目指纹，校验它仍与最近一次成功 E2
 `work-items/<id>/releases/<normalized_name>/<normalized_name>_<version>.zip`，同时生成
 checksum 和 `release.yaml`。它不会重新构建产物；同名同版本的已有 release 会由最新
 内容替换。
+
+随后 Publish 从临时副本把 `project/<normalized_name>/` 发布到
+`https://github.com/allenzhu/<normalized_name>`，不会修改源工程。只有 GitHub GET 查询明确
+返回仓库不存在时才新建仓库；已有仓库的 canonical `full_name` 必须与固定目标一致，重命名
+或转移产生的重定向会暂停处理。新仓库默认 private，除非用户明确要求 public，并将首次
+提交直接推送到 `main` 后返回 `SUCCEEDED`。认证、权限、限流、网络或服务端错误不能当作
+仓库不存在。
+
+`--confirm-github-write` 只能在当前请求已明确授权外部写操作时使用。省略该参数时，入口仍
+写入已验证的本地 release，但会在任何 GitHub 写操作前以 `NEEDS_HUMAN` 停止。
+
+目标仓库已存在且 `main` 内容不一致时，Publish 从最新 main 创建发布分支并创建或复用 PR，
+随后以 `NEEDS_HUMAN` 返回 PR URL 等待人工审批；它不会批准或合并 PR，此时本地 release
+已经写入。PR 合并后重新运行 Publish，远端 main 的工程指纹与当前 E2E 项目指纹一致时才
+返回 `SUCCEEDED`。
