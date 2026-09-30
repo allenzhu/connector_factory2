@@ -1,12 +1,12 @@
 schema_version: 1
 work_item_id: azure-blob-storage-sink-connector-e1340b6ad537
-pipeline_version: 10
-updated_at: '2026-09-30T07:51:51.218503Z'
+pipeline_version: 11
+updated_at: '2026-09-30T09:34:36.958103Z'
 last_trigger:
   mode: manual
   requested_by: user
   stage: publish
-  attempt_id: publish-0002
+  attempt_id: publish-0003
 stages:
   init:
     latest_attempt: init-0001
@@ -41,9 +41,10 @@ stages:
     - e2e-0003
     status: SUCCEEDED
   publish:
-    latest_attempt: publish-0002
-    latest_successful_attempt: publish-0001
+    latest_attempt: publish-0003
+    latest_successful_attempt: publish-0003
     attempts:
     - publish-0001
     - publish-0002
-    status: NEEDS_HUMAN
+    - publish-0003
+    status: SUCCEEDED
