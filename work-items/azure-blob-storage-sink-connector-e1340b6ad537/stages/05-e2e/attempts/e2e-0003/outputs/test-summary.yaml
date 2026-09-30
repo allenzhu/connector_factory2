@@ -1,0 +1,144 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 所有 11 个 Evaluate 行为基线场景均通过，插件、Connector 和 Task 均成功启动。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0002
+evaluate_attempt: evaluate-0001
+project_root: project/azure-blob-storage-sink-connector
+project_fingerprint: ab94fe4fa094dca4b8c543cac4b0b6e8073b2454a7e9f2da13991485df942a84
+test_command: >-
+  mvn -B -pl e2e-tests verify
+  -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/stages/05-e2e/attempts/e2e-0003/outputs/tested-artifact.zip
+  -Dconnector.runtime.profile=rewritten
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/azure-blob-storage-sink-connector-e1340b6ad537/stages/05-e2e/attempts/e2e-0003/evidence/runtime
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: "3.9.1"
+  kafka_connect_version: "3.9.1"
+  evidence:
+    - evidence/runtime/environment/runtime.json
+    - evidence/runtime/environment/plugin-discovery.json
+    - evidence/runtime/environment/connect-worker.log
+    - evidence/runtime/environment/cleanup.json
+    - evidence/runtime/maven-e2e.log
+    - evidence/runtime/test-summary.txt
+    - evidence/runtime/surefire-reports/io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.txt
+    - evidence/runtime/surefire-reports/TEST-io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.xml
+build:
+  status: SUCCEEDED
+  command: mvn -B clean package -DskipTests
+  exit_code: 0
+  evidence:
+    - evidence/build/build-command.txt
+    - evidence/build/maven-clean-package.log
+    - evidence/build/exit-code.txt
+    - evidence/build/build-summary.txt
+    - evidence/build/dependency-tree.log
+    - evidence/build/dependency-tree-exit-code.txt
+    - evidence/build/distribution-contents.txt
+    - evidence/build/distribution-integrity.log
+    - evidence/build/distribution-sha256.txt
+    - evidence/build/distribution-summary.txt
+    - evidence/build/artifact-source.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 11
+  FAILED: 0
+  BLOCKED: 0
+  NOT_RUN: 0
+scenarios:
+  - scenario_id: azure-basic-write
+    status: PASSED
+    expected: 一个 Blob 按顺序包含 alpha、beta、gamma。
+    actual: 单个 partition=0 Blob 中读取到 alpha、beta、gamma，顺序一致。
+    evidence:
+      - evidence/runtime/scenarios/azure-basic-write/connect-status.json
+      - evidence/runtime/scenarios/azure-basic-write/result.json
+  - scenario_id: azure-batching-backpressure
+    status: PASSED
+    expected: 前两条记录在观察窗口内不产生 Blob，第三条到达后一个 Blob 包含 one、two、three。
+    actual: 两秒观察窗口内 Blob 列表为空；第三条到达后单个 Blob 包含 one、two、three。
+    evidence:
+      - evidence/runtime/scenarios/azure-batching-backpressure/connect-status.json
+      - evidence/runtime/scenarios/azure-batching-backpressure/result.json
+      - evidence/runtime/scenarios/azure-batching-backpressure/timeline.json
+  - scenario_id: azure-connect-worker-recovery
+    status: PASSED
+    expected: worker 重启后两条记录分别写入一次。
+    actual: Connect worker 重启并恢复后生成两个 Blob，记录为 before-worker-restart、after-worker-restart，各一次。
+    evidence:
+      - evidence/runtime/scenarios/azure-connect-worker-recovery/connect-status.json
+      - evidence/runtime/scenarios/azure-connect-worker-recovery/result.json
+      - evidence/runtime/scenarios/azure-connect-worker-recovery/timeline.json
+  - scenario_id: azure-delivery-ordering
+    status: PASSED
+    expected: Blob 中保持 first、second、third 顺序。
+    actual: 单个 Blob 中读取到 first、second、third，顺序一致。
+    evidence:
+      - evidence/runtime/scenarios/azure-delivery-ordering/connect-status.json
+      - evidence/runtime/scenarios/azure-delivery-ordering/result.json
+  - scenario_id: azure-error-retry-dlq
+    status: PASSED
+    expected: 无效 JSON 原值进入 DLQ，有效 JSON 进入 JSON Blob。
+    actual: DLQ 收到 {invalid-json；有效记录生成 JSON Blob，内容为 {"id":1}。
+    evidence:
+      - evidence/runtime/scenarios/azure-error-retry-dlq/connect-status.json
+      - evidence/runtime/scenarios/azure-error-retry-dlq/result.json
+      - evidence/runtime/scenarios/azure-error-retry-dlq/timeline.json
+  - scenario_id: azure-external-system-recovery
+    status: PASSED
+    expected: Azurite 恢复后，待写记录 after-outage 进入 Blob。
+    actual: Azurite 暂停并恢复后生成一个 Blob，记录为 after-outage。
+    evidence:
+      - evidence/runtime/scenarios/azure-external-system-recovery/connect-status.json
+      - evidence/runtime/scenarios/azure-external-system-recovery/result.json
+      - evidence/runtime/scenarios/azure-external-system-recovery/timeline.json
+  - scenario_id: azure-kafka-recovery
+    status: PASSED
+    expected: Kafka 恢复后，记录 after-kafka-outage 进入 Blob。
+    actual: Kafka 暂停并恢复后生成一个 Blob，记录为 after-kafka-outage。
+    evidence:
+      - evidence/runtime/scenarios/azure-kafka-recovery/connect-status.json
+      - evidence/runtime/scenarios/azure-kafka-recovery/result.json
+      - evidence/runtime/scenarios/azure-kafka-recovery/timeline.json
+  - scenario_id: azure-observability-operations
+    status: PASSED
+    expected: Connector 与 Task 均为 RUNNING，worker 日志出现名称，并生成 Blob。
+    actual: REST 状态为 RUNNING，worker 日志包含 Connector 名称，并生成 observable Blob。
+    evidence:
+      - evidence/runtime/scenarios/azure-observability-operations/connect-status.json
+      - evidence/runtime/scenarios/azure-observability-operations/result.json
+      - evidence/runtime/scenarios/azure-observability-operations/timeline.json
+  - scenario_id: azure-offset-recovery
+    status: PASSED
+    expected: 重启前后两条记录分别出现一次，顺序为 before-restart、after-restart。
+    actual: Task 0 重启后生成两个 Blob，记录为 before-restart、after-restart，各出现一次。
+    evidence:
+      - evidence/runtime/scenarios/azure-offset-recovery/connect-status.json
+      - evidence/runtime/scenarios/azure-offset-recovery/result.json
+      - evidence/runtime/scenarios/azure-offset-recovery/timeline.json
+  - scenario_id: azure-schema-evolution
+    status: PASSED
+    expected: 两条记录各生成一个 JSON Blob，第二条输出包含 label 字段。
+    actual: 生成两个 JSON Blob，记录为 {"id":1} 与 {"id":2,"label":"new"}。
+    evidence:
+      - evidence/runtime/scenarios/azure-schema-evolution/connect-status.json
+      - evidence/runtime/scenarios/azure-schema-evolution/result.json
+      - evidence/runtime/scenarios/azure-schema-evolution/timeline.json
+  - scenario_id: azure-task-assignment
+    status: PASSED
+    expected: 两个 Task RUNNING，partition=0 和 partition=1 各有一个 Blob。
+    actual: 两个 Task RUNNING，task_count=2，两个分区各生成一个 Blob。
+    evidence:
+      - evidence/runtime/scenarios/azure-task-assignment/connect-status.json
+      - evidence/runtime/scenarios/azure-task-assignment/result.json
+      - evidence/runtime/scenarios/azure-task-assignment/timeline.json
+issues: []
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: 48726ceb331677f41b57d070eeca446680efc1b70948dee3eeb39bc475c9f511
+  available: true
