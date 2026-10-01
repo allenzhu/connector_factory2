@@ -242,7 +242,14 @@ def test_publish_copies_exact_successful_e2e_artifact(tmp_path: Path) -> None:
     core, work_item_id, e2e_attempt, project, artifact_bytes, _ = _fixture(tmp_path)
 
     publisher = FakeGitHubPublisher()
-    result = _execute_publish(core, work_item_id, publisher)
+    result = execute_publish(
+        core,
+        work_item_id,
+        github_publisher=publisher,
+        github_write_authorized=True,
+        trigger_mode="orchestrated",
+        requested_by="connector-orchestrator:run-123",
+    )
 
     assert result.status == ResultStatus.SUCCEEDED
     assert result.project_fingerprint == fingerprint_project(project)
@@ -260,6 +267,8 @@ def test_publish_copies_exact_successful_e2e_artifact(tmp_path: Path) -> None:
 
     attempt_dir = core.paths.attempt_dir(work_item_id, "publish", result.attempt_id)
     task = yaml.safe_load((attempt_dir / "task.yaml").read_text(encoding="utf-8"))
+    assert task["trigger"]["mode"] == "orchestrated"
+    assert task["trigger"]["requested_by"] == "connector-orchestrator:run-123"
     assert task["inputs"]["e2e_attempt"] == e2e_attempt
     assert task["inputs"]["github_repository"] == "allenzhu/demo"
     assert task["runtime"]["rebuild_performed"] is False

@@ -1,15 +1,17 @@
 # connector_factory2
 
 Kafka Connect 插件改写 Harness。当前已实现基于文件的 Harness Core、
-`connector-init`、`connector-evaluate`、`connector-magic`、`connector-optimize` 和
-`connector-e2e`、`connector-publish` 垂直切片。
+`connector-init`、`connector-evaluate`、`connector-magic`、`connector-optimize`、
+`connector-e2e`、`connector-publish` 垂直切片，以及串联这些阶段的
+`connector-orchestrator`。
 Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic 负责源码恢复、依赖收敛、
 保守的 OpenRewrite AST 源码归一化、Maven 多模块工程生成和基线测试迁移；Optimize 负责
 首次工程收敛、验证 Magic 的格式结果、处理残余问题，以及根据失败 E2E 的结构化问题修复
 行为差异；E2E 负责在 Kafka Connect 3.9.1 上验证改写工程并保存实际
 测试过的 distribution ZIP；Publish 负责对项目指纹和 E2E 产物做最终门禁，并将实际
 测试过的 ZIP 写入版本化 release，同时把该 E2E 验证过的 Maven 工程发布到固定 GitHub
-仓库。Orchestrator 尚未实现。
+仓库。Orchestrator 为每次阶段执行创建独立 subagent，严格串行推进，并在 E2E 失败时执行
+有界的 Optimize/E2E 修复闭环。
 
 ## 前置条件
 
@@ -169,3 +171,22 @@ checksum 和 `release.yaml`。它不会重新构建产物；同名同版本的�
 随后以 `NEEDS_HUMAN` 返回 PR URL 等待人工审批；它不会批准或合并 PR，此时本地 release
 已经写入。PR 合并后重新运行 Publish，远端 main 的工程指纹与当前 E2E 项目指纹一致时才
 返回 `SUCCEEDED`。
+
+## 执行自动编排（Orchestrator）
+
+在 Codex 中调用 `$connector-orchestrator`，提供新的连接器名称与 HTTP(S) ZIP URI，或提供
+已有的 `work_item_id`。默认运行到 Publish，也可以指定较早的目标阶段。每个阶段 attempt、
+包括每轮 repair Optimize 和后续 E2E，都由一个新的 subagent 执行。Orchestrator 在取得
+新工作项会先持有 work-root 全局 Init 租约，并在 Init 确定工作项 ID 后无窗口地交接到工作项
+级租约；活动工作项租约也会阻止新的 Init，避免同一 ZIP 通过另一个入口并发写入。阶段内部
+只有写入范围完全互斥时才可并行。人工直接运行阶段不参与这些租约，因此编排仍会在每阶段
+前后核对所有 attempt 集合和 `pipeline_version`，发现意外并发修改即停止。
+
+E2E 失败后自动执行 `Optimize -> E2E`，每次编排最多允许 10 个 repair 轮次；连续两次失败
+的 issue ID 集合和项目指纹都相同时会提前暂停。任一阶段需要人工处理、不受支持、普通失败或
+留下未提交 attempt 时，编排都会停止，不会伪造成功或绕过阶段契约。
+
+成功取得工作项租约的每次编排结束后会在工作项根目录生成不可覆盖的
+`pipeline-summary-<run_id>.md`，记录本次 attempt、repair 次数、停止原因、问题和下一步。
+运行到 Publish 并不自动授权 GitHub 写操作；仍需在当前请求中明确授权创建仓库、推送或创建
+PR，且 Orchestrator 不会批准或合并 PR。

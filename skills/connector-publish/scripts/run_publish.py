@@ -61,6 +61,8 @@ def execute_publish(
     github_publisher: GitHubPublisher,
     github_visibility: str = "private",
     github_write_authorized: bool = False,
+    trigger_mode: str = "manual",
+    requested_by: str = "user",
 ) -> Result:
     """Create, execute, and commit one local-and-GitHub Publish attempt."""
 
@@ -69,6 +71,8 @@ def execute_publish(
         work_item_id,
         github_visibility=github_visibility,
         github_write_authorized=github_write_authorized,
+        trigger_mode=trigger_mode,
+        requested_by=requested_by,
     )
     try:
         context = validate_publish_task(core, task)
@@ -852,6 +856,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-item", required=True)
     parser.add_argument("--work-root", type=Path, default=Path("work-items"))
+    parser.add_argument("--trigger-mode", default="manual")
+    parser.add_argument("--requested-by", default="user")
     parser.add_argument(
         "--github-visibility",
         choices=("private", "public"),
@@ -873,6 +879,8 @@ def main() -> None:
             github_publisher=publish_project_to_github,
             github_visibility=args.github_visibility,
             github_write_authorized=args.confirm_github_write,
+            trigger_mode=args.trigger_mode,
+            requested_by=args.requested_by,
         )
     except (HarnessError, OSError, ValueError) as exc:
         print(json.dumps({"status": "ERROR", "error": str(exc)}, ensure_ascii=False))

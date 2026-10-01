@@ -12,7 +12,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 OPTIMIZE_SCRIPTS = REPOSITORY_ROOT / "skills/connector-optimize/scripts"
 sys.path.insert(0, str(OPTIMIZE_SCRIPTS))
 
-from prepare_optimize import prepare_optimize  # noqa: E402
+from prepare_optimize import MAGIC_OUTPUTS, prepare_optimize  # noqa: E402
 from harness_core.core import HarnessCore  # noqa: E402
 from harness_core.downloader import DownloadResult  # noqa: E402
 from harness_core.errors import ContractError  # noqa: E402
@@ -152,7 +152,17 @@ def _core_with_magic(tmp_path: Path) -> tuple[HarnessCore, str, str, Path]:
 
 
 def _commit_failed_e2e(core: HarnessCore, work_item_id: str, project: Path) -> str:
-    task = core.prepare_attempt(work_item_id, "e2e")
+    pipeline = core.load_pipeline(work_item_id)
+    task = core.prepare_attempt(
+        work_item_id,
+        "e2e",
+        inputs={
+            "magic_attempt": pipeline.stages["magic"].latest_successful_attempt,
+            "evaluate_attempt": pipeline.stages["evaluate"].latest_successful_attempt,
+            "project_root": "project/demo",
+            "project_fingerprint_before": fingerprint_project(project),
+        },
+    )
     attempt_dir = core.paths.attempt_dir(work_item_id, "e2e", task.attempt_id)
     issues_path = attempt_dir / "outputs/issues.yaml"
     _write_yaml(
@@ -204,8 +214,15 @@ def _commit_failed_e2e(core: HarnessCore, work_item_id: str, project: Path) -> s
 def test_prepare_optimize_selects_initial_and_records_project_state(tmp_path: Path) -> None:
     core, work_item_id, magic_attempt, project = _core_with_magic(tmp_path)
 
-    task = prepare_optimize(core, work_item_id)
+    task = prepare_optimize(
+        core,
+        work_item_id,
+        trigger_mode="orchestrated",
+        requested_by="connector-orchestrator:run-123",
+    )
 
+    assert task.trigger.mode == "orchestrated"
+    assert task.trigger.requested_by == "connector-orchestrator:run-123"
     assert task.inputs["mode"] == "initial"
     assert task.inputs["magic_attempt"] == magic_attempt
     assert task.inputs["project_fingerprint_before"] == fingerprint_project(project)
@@ -237,3 +254,31 @@ def test_prepare_rejects_stale_failed_e2e_issues(tmp_path: Path) -> None:
 
     with pytest.raises(ContractError, match="指纹.*不一致"):
         prepare_optimize(core, work_item_id)
+
+
+def test_prepare_ignores_failed_e2e_from_replaced_magic_lineage(tmp_path: Path) -> None:
+    core, work_item_id, old_magic_attempt, project = _core_with_magic(tmp_path)
+    _commit_failed_e2e(core, work_item_id, project)
+    old_magic_dir = core.paths.attempt_dir(work_item_id, "magic", old_magic_attempt)
+    old_magic_task = core.load_task(work_item_id, old_magic_attempt, "magic")
+    replacement_outputs: dict[str, dict | str] = {}
+    for relative in MAGIC_OUTPUTS.values():
+        path = old_magic_dir / relative
+        if path.suffix == ".yaml":
+            replacement_outputs[relative] = yaml.safe_load(path.read_text(encoding="utf-8"))
+        else:
+            replacement_outputs[relative] = path.read_text(encoding="utf-8")
+    replacement_magic, _ = _commit_stage(
+        core,
+        work_item_id,
+        "magic",
+        inputs=dict(old_magic_task.inputs),
+        outputs=replacement_outputs,
+        project_fingerprint=fingerprint_project(project),
+    )
+
+    task = prepare_optimize(core, work_item_id)
+
+    assert task.inputs["mode"] == "initial"
+    assert task.inputs["magic_attempt"] == replacement_magic
+    assert "e2e_failure" not in task.inputs

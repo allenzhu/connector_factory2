@@ -112,6 +112,8 @@ def prepare_publish_task(
     *,
     github_visibility: str = "private",
     github_write_authorized: bool = False,
+    trigger_mode: str = "manual",
+    requested_by: str = "user",
 ) -> Task:
     """Freeze the latest successful E2E references into a Publish task."""
 
@@ -162,6 +164,7 @@ def prepare_publish_task(
     task = core.prepare_attempt(
         work_item_id,
         "publish",
+        trigger={"mode": trigger_mode, "requested_by": requested_by},
         inputs=inputs,
         runtime={
             "project_writable": False,

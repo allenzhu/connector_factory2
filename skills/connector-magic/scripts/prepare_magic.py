@@ -45,7 +45,13 @@ EVALUATE_OUTPUTS = {
 }
 
 
-def prepare_magic(core: HarnessCore, work_item_id: str) -> tuple[Task, Path] | tuple[Result, None]:
+def prepare_magic(
+    core: HarnessCore,
+    work_item_id: str,
+    *,
+    trigger_mode: str = "manual",
+    requested_by: str = "user",
+) -> tuple[Task, Path] | tuple[Result, None]:
     """Prepare a Magic attempt using the latest successful Evaluate result."""
 
     evaluate_attempt = core.latest_successful_attempt(work_item_id, "evaluate")
@@ -108,6 +114,7 @@ def prepare_magic(core: HarnessCore, work_item_id: str) -> tuple[Task, Path] | t
     task = core.prepare_attempt(
         work_item_id,
         "magic",
+        trigger={"mode": trigger_mode, "requested_by": requested_by},
         inputs=inputs,
         runtime=MAGIC_RUNTIME,
     )
@@ -308,10 +315,17 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-item", required=True)
     parser.add_argument("--work-root", type=Path, default=Path("work-items"))
+    parser.add_argument("--trigger-mode", default="manual")
+    parser.add_argument("--requested-by", default="user")
     args = parser.parse_args()
 
     try:
-        result, runtime_dir = prepare_magic(HarnessCore(args.work_root), args.work_item)
+        result, runtime_dir = prepare_magic(
+            HarnessCore(args.work_root),
+            args.work_item,
+            trigger_mode=args.trigger_mode,
+            requested_by=args.requested_by,
+        )
     except (ContractError, OSError, ValueError) as exc:
         print(json.dumps({"status": "ERROR", "error": str(exc)}, ensure_ascii=False))
         raise SystemExit(1)

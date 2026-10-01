@@ -45,6 +45,8 @@ def init_command(
     document: Optional[List[str]] = typer.Option(None, "--document", help="补充文档 URI。"),
     version: Optional[str] = typer.Option(None, "--version", help="人工确认的版本覆盖值。"),
     work_root: Path = typer.Option(Path("work-items"), "--work-root", help="工作项根目录。"),
+    trigger_mode: str = typer.Option("manual", "--trigger-mode", help="attempt 触发模式。"),
+    requested_by: str = typer.Option("user", "--requested-by", help="attempt 请求方。"),
     json_output: bool = typer.Option(False, "--json", help="输出机器可读的摘要。"),
 ) -> None:
     """创建或定位工作项，并执行一次初始化尝试。"""
@@ -58,7 +60,11 @@ def init_command(
     try:
         core = HarnessCore(work_root)
         work_item, created = core.create_or_locate_work_item(name, download, document or [])
-        task = core.prepare_attempt(work_item.work_item_id, "init")
+        task = core.prepare_attempt(
+            work_item.work_item_id,
+            "init",
+            trigger={"mode": trigger_mode, "requested_by": requested_by},
+        )
         result = execute_init(core, task, download, manual_version=version)
     except (HarnessError, OSError, ValueError) as exc:
         _emit_error(str(exc), json_output)
