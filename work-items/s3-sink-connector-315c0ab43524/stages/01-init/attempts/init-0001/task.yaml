@@ -1,0 +1,24 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: init-0001
+stage: init
+created_at: '2026-10-01T04:19:55.183261Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:s3-sink-20261001T041540Z
+  stage: init
+  attempt_id: init-0001
+skill:
+  name: connector-init
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/01-init/attempts/init-0001
+inputs:
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+prerequisites: []
+runtime:
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

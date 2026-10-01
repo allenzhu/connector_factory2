@@ -1,0 +1,8 @@
+Package migration verification.
+
+All plugin-owned production classes were moved from io.confluent.connect.* to
+io.automq.connect.* while preserving the suffix. Connector and Task entrypoints
+are io.automq.connect.s3.S3SinkConnector and io.automq.connect.s3.S3SinkTask.
+Configured storage, format, and partitioner defaults in production code and
+the migrated E2E test use io.automq.connect names. No plugin-owned class or
+runtime resource retains an io.confluent.connect implementation name.

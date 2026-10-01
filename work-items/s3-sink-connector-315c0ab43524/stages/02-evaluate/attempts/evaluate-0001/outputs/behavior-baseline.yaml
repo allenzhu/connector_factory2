@@ -1,0 +1,123 @@
+schema_version: 1
+source_zip_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+scenarios:
+  - scenario_id: s3-basic-write
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '3', format.class: io.confluent.connect.s3.format.bytearray.ByteArrayFormat}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [alpha, beta, gamma]
+    operations: [创建单分区 topic, 启动 Connector 和 Task, 写入三条记录, 读取 S3 对象]
+    fault_injection: []
+    expected: 单个 partition=0 对象按输入顺序包含三条记录。
+    normalization_rules: []
+    tolerance: 无字段差异容忍；对象名称仅要求包含 topic、partition 和起始 offset。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-basic-write/result.json]
+  - scenario_id: s3-task-assignment
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {tasks.max: '2', flush.size: '1', partitioner.class: io.confluent.connect.storage.partitioner.DefaultPartitioner}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [partition-zero, partition-one]
+    operations: [创建双分区 topic, 启动两个 Task, 分别写入两个分区, 列出对象和 REST 状态]
+    fault_injection: []
+    expected: 两个 Task RUNNING 且对象路径保留分区编号。
+    normalization_rules: []
+    tolerance: 对象 UUID 或时间字段不适用；只比较分区路径和状态。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-task-assignment/result.json]
+  - scenario_id: s3-offset-recovery
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [before-restart, after-restart]
+    operations: [写入第一条, 等待对象提交, 重启 Task, 写入第二条, 比较对象内容]
+    fault_injection: [REST task restart]
+    expected: 两个连续 offset 对象且记录不重复。
+    normalization_rules: []
+    tolerance: 仅忽略观测时间；记录内容和 offset 必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-offset-recovery/result.json]
+  - scenario_id: s3-delivery-ordering
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '3', format.bytearray.separator: '\n'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [first, second, third]
+    operations: [写入同一分区三条记录, 读取对象并按行比较]
+    fault_injection: []
+    expected: 对象行顺序与 Kafka 分区顺序相同。
+    normalization_rules: []
+    tolerance: 无顺序或内容容忍。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-delivery-ordering/result.json]
+  - scenario_id: s3-batching-backpressure
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '3'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [one, two, three]
+    operations: [写入两条并观察, 写入第三条, 读取提交对象]
+    fault_injection: []
+    expected: 阈值前没有对象，阈值达到后一个对象含三条记录。
+    normalization_rules: []
+    tolerance: 观察窗口为 2500ms；对象名称可含固定宽度 offset。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-batching-backpressure/result.json]
+  - scenario_id: s3-schema-evolution
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '1', format.class: io.confluent.connect.s3.format.json.JsonFormat, value.converter: org.apache.kafka.connect.json.JsonConverter, value.converter.schemas.enable: 'true'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [schema-v1-id-1, schema-v2-id-2-label-new]
+    operations: [写入 schema version 1, 写入新增 label 的 version 2, 读取 JSON 对象]
+    fault_injection: []
+    expected: 两个 JSON 对象且第二个保留 label。
+    normalization_rules: []
+    tolerance: JSON 字段顺序不作为差异；字段和值必须保留。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-schema-evolution/result.json]
+  - scenario_id: s3-observability-operations
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [observable]
+    operations: [查询 connector status, 查询 task status, 写入记录, 检查 worker 日志和对象]
+    fault_injection: []
+    expected: REST 和日志均可观测，记录写入对象。
+    normalization_rules: []
+    tolerance: worker_id 和时间戳不固定，只比较状态和 connector 名称。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-observability-operations/result.json]
+  - scenario_id: s3-external-system-recovery
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '1', s3.part.retries: '10', s3.retry.backoff.ms: '500'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [after-minio-outage]
+    operations: [启动 Connector, 暂停 MinIO, 产生记录, 恢复 MinIO, 读取对象]
+    fault_injection: [MinIO container pause/unpause]
+    expected: 外部系统恢复后记录最终写入。
+    normalization_rules: []
+    tolerance: 故障恢复时间不固定，只比较最终内容。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-external-system-recovery/result.json]
+  - scenario_id: s3-connect-worker-recovery
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [before-worker-restart, after-worker-restart]
+    operations: [写入第一条, 重启 Connect 容器, 等待状态恢复, 写入第二条, 读取对象]
+    fault_injection: [Connect worker container restart]
+    expected: 两条记录各写入一次。
+    normalization_rules: []
+    tolerance: 容器 ID 和 worker_id 可变化；内容和对象数量必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-connect-worker-recovery/result.json]
+  - scenario_id: s3-kafka-recovery
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    fixed_configuration: {flush.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: minio:RELEASE.2025-05-24T17-08-30Z}
+    initial_data: [after-kafka-outage]
+    operations: [启动 Connector, 暂停 Kafka, 恢复 Kafka, 产生记录, 读取对象]
+    fault_injection: [Kafka container pause/unpause]
+    expected: Kafka 恢复后记录写入 S3。
+    normalization_rules: []
+    tolerance: 故障恢复时间不固定，只比较最终内容。
+    actual: 已通过。
+    evidence: [evidence/scenarios/s3-kafka-recovery/result.json]

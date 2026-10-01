@@ -1,0 +1,95 @@
+command: jar tf kafka-connect-s3-12.1.13.jar
+io/confluent/connect/s3/S3SinkConnector.class
+io/confluent/connect/s3/S3SinkConnectorConfig$1.class
+io/confluent/connect/s3/S3SinkConnectorConfig$AffixType.class
+io/confluent/connect/s3/S3SinkConnectorConfig$CannedAclValidator.class
+io/confluent/connect/s3/S3SinkConnectorConfig$CompressionLevelValidator.class
+io/confluent/connect/s3/S3SinkConnectorConfig$CompressionTypeValidator.class
+io/confluent/connect/s3/S3SinkConnectorConfig$CredentialsProviderValidator.class
+io/confluent/connect/s3/S3SinkConnectorConfig$EnumValidator.class
+io/confluent/connect/s3/S3SinkConnectorConfig$IgnoreOrFailBehavior.class
+io/confluent/connect/s3/S3SinkConnectorConfig$OutputWriteBehavior.class
+io/confluent/connect/s3/S3SinkConnectorConfig$ParquetCodecRecommender.class
+io/confluent/connect/s3/S3SinkConnectorConfig$PartRange.class
+io/confluent/connect/s3/S3SinkConnectorConfig$RegionRecommender.class
+io/confluent/connect/s3/S3SinkConnectorConfig$RegionValidator.class
+io/confluent/connect/s3/S3SinkConnectorConfig$SseAlgorithmRecommender.class
+io/confluent/connect/s3/S3SinkConnectorConfig$SseKmsKeyIdRecommender.class
+io/confluent/connect/s3/S3SinkConnectorConfig.class
+io/confluent/connect/s3/S3SinkConnectorValidator$1.class
+io/confluent/connect/s3/S3SinkConnectorValidator.class
+io/confluent/connect/s3/S3SinkTask.class
+io/confluent/connect/s3/format/KeyValueHeaderRecordWriterProvider$1.class
+io/confluent/connect/s3/format/KeyValueHeaderRecordWriterProvider.class
+io/confluent/connect/s3/format/RecordView.class
+io/confluent/connect/s3/format/RecordViewSetter.class
+io/confluent/connect/s3/format/RecordViews$1.class
+io/confluent/connect/s3/format/RecordViews$BaseRecordView.class
+io/confluent/connect/s3/format/RecordViews$HeaderRecordView.class
+io/confluent/connect/s3/format/RecordViews$KeyRecordView.class
+io/confluent/connect/s3/format/RecordViews$ValueRecordView.class
+io/confluent/connect/s3/format/RecordViews.class
+io/confluent/connect/s3/format/S3RetriableRecordWriter.class
+io/confluent/connect/s3/format/avro/AvroFormat.class
+io/confluent/connect/s3/format/avro/AvroRecordWriterProvider$1.class
+io/confluent/connect/s3/format/avro/AvroRecordWriterProvider.class
+io/confluent/connect/s3/format/bytearray/ByteArrayFormat.class
+io/confluent/connect/s3/format/bytearray/ByteArrayRecordWriterProvider$1.class
+io/confluent/connect/s3/format/bytearray/ByteArrayRecordWriterProvider.class
+io/confluent/connect/s3/format/json/JsonFormat.class
+io/confluent/connect/s3/format/json/JsonRecordWriterProvider$1.class
+io/confluent/connect/s3/format/json/JsonRecordWriterProvider.class
+io/confluent/connect/s3/format/parquet/ParquetFormat.class
+io/confluent/connect/s3/format/parquet/ParquetRecordWriterProvider$1.class
+io/confluent/connect/s3/format/parquet/ParquetRecordWriterProvider$2.class
+io/confluent/connect/s3/format/parquet/ParquetRecordWriterProvider$S3ParquetOutputFile.class
+io/confluent/connect/s3/format/parquet/ParquetRecordWriterProvider.class
+io/confluent/connect/s3/storage/ByteBuf.class
+io/confluent/connect/s3/storage/CompressionType$1$1.class
+io/confluent/connect/s3/storage/CompressionType$1.class
+io/confluent/connect/s3/storage/CompressionType.class
+io/confluent/connect/s3/storage/ElasticByteBuffer.class
+io/confluent/connect/s3/storage/IORecordWriter.class
+io/confluent/connect/s3/storage/S3OutputStream$MultipartUpload.class
+io/confluent/connect/s3/storage/S3OutputStream.class
+io/confluent/connect/s3/storage/S3ParquetOutputStream.class
+io/confluent/connect/s3/storage/S3Storage.class
+io/confluent/connect/s3/storage/SimpleByteBuffer.class
+io/confluent/connect/s3/util/DelegatingPartitioner.class
+io/confluent/connect/s3/util/FileRotationTracker$1.class
+io/confluent/connect/s3/util/FileRotationTracker$RotationMetrics.class
+io/confluent/connect/s3/util/FileRotationTracker.class
+io/confluent/connect/s3/util/RetryUtil.class
+io/confluent/connect/s3/util/S3ErrorUtils.class
+io/confluent/connect/s3/util/S3FileUtils.class
+io/confluent/connect/s3/util/S3ProxyConfig.class
+io/confluent/connect/s3/util/SchemaPartitioner.class
+io/confluent/connect/s3/util/TombstoneSupportedPartitioner.class
+io/confluent/connect/s3/util/TombstoneTimestampExtractor.class
+io/confluent/connect/s3/util/Utils.class
+io/confluent/connect/s3/util/Version.class
+
+command: javap connector/task
+Compiled from "S3SinkConnector.java"
+public class io.confluent.connect.s3.S3SinkConnector extends org.apache.kafka.connect.sink.SinkConnector {
+  public io.confluent.connect.s3.S3SinkConnector();
+  public java.lang.String version();
+  public void start(java.util.Map<java.lang.String, java.lang.String>);
+  public java.lang.Class<? extends org.apache.kafka.connect.connector.Task> taskClass();
+  public java.util.List<java.util.Map<java.lang.String, java.lang.String>> taskConfigs(int);
+  public void stop();
+  public org.apache.kafka.common.config.ConfigDef config();
+  public org.apache.kafka.common.config.Config validate(java.util.Map<java.lang.String, java.lang.String>);
+}
+Compiled from "S3SinkTask.java"
+public class io.confluent.connect.s3.S3SinkTask extends org.apache.kafka.connect.sink.SinkTask {
+  public io.confluent.connect.s3.S3SinkTask();
+  public void start(java.util.Map<java.lang.String, java.lang.String>);
+  public java.lang.String version();
+  public void open(java.util.Collection<org.apache.kafka.common.TopicPartition>);
+  public void put(java.util.Collection<org.apache.kafka.connect.sink.SinkRecord>) throws org.apache.kafka.connect.errors.ConnectException;
+  public void flush(java.util.Map<org.apache.kafka.common.TopicPartition, org.apache.kafka.clients.consumer.OffsetAndMetadata>);
+  public java.util.Map<org.apache.kafka.common.TopicPartition, org.apache.kafka.clients.consumer.OffsetAndMetadata> preCommit(java.util.Map<org.apache.kafka.common.TopicPartition, org.apache.kafka.clients.consumer.OffsetAndMetadata>);
+  public void close(java.util.Collection<org.apache.kafka.common.TopicPartition>);
+  public void stop();
+}

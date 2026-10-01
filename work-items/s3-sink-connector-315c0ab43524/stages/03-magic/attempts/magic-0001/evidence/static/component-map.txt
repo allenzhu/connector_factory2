@@ -1,0 +1,22 @@
+Magic component mapping evidence for s3-sink-connector 12.1.13.
+
+The five plugin-owned archives were identified from Init pom.properties and the
+class inventories captured during Evaluate:
+
+- lib/kafka-connect-s3-12.1.13.jar -> kafka-connect-s3
+- lib/kafka-connect-storage-common-12.0.14.jar -> kafka-connect-storage-common
+- lib/kafka-connect-storage-format-12.0.14.jar -> kafka-connect-storage-format
+- lib/kafka-connect-storage-core-12.0.14.jar -> kafka-connect-storage-core
+- lib/kafka-connect-storage-partitioner-12.0.14.jar -> kafka-connect-storage-partitioner
+
+common-utils-7.7.11-34.jar remains a public Confluent dependency and is resolved
+from the Confluent public repository. The archive
+kafka-connect-storage-common-hadoop-shaded-guava-12.0.14.jar is a shaded Guava
+bundle; no retained source or runtime class references it directly, and the
+distribution uses the public org.apache.hadoop.thirdparty:hadoop-shaded-guava
+artifact instead.
+
+Evidence commands used during analysis:
+  jar tf <plugin jar>
+  javap -classpath <plugin jar> <Connector/Task>
+  rg -n 'io\\.confluent\\.connect' project/s3-sink-connector

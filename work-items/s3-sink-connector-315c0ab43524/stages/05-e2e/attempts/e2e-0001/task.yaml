@@ -1,0 +1,65 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: e2e-0001
+stage: e2e
+created_at: '2026-10-01T09:16:40.169607Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:s3-sink-20261001T041540Z
+  stage: e2e
+  attempt_id: e2e-0001
+skill:
+  name: connector-e2e
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/05-e2e/attempts/e2e-0001
+inputs:
+  magic_attempt: magic-0001
+  magic_result: stages/03-magic/attempts/magic-0001/result.yaml
+  magic_outputs:
+    project_manifest: stages/03-magic/attempts/magic-0001/outputs/project-manifest.yaml
+    e2e_migration: stages/03-magic/attempts/magic-0001/outputs/e2e-migration.yaml
+    build_summary: stages/03-magic/attempts/magic-0001/outputs/build-summary.yaml
+    project_fingerprint: stages/03-magic/attempts/magic-0001/outputs/project-fingerprint.txt
+  evaluate_attempt: evaluate-0001
+  evaluate_baseline: stages/02-evaluate/attempts/evaluate-0001/outputs/behavior-baseline.yaml
+  evaluate_outputs:
+    behavior_baseline: stages/02-evaluate/attempts/evaluate-0001/outputs/behavior-baseline.yaml
+    normalization_rules: stages/02-evaluate/attempts/evaluate-0001/outputs/normalization-rules.yaml
+    scenario_catalog: stages/02-evaluate/attempts/evaluate-0001/outputs/scenario-catalog.yaml
+    dimension_assessment: stages/02-evaluate/attempts/evaluate-0001/outputs/dimension-assessment.yaml
+  baseline_source_zip_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+  baseline_scenario_ids:
+  - s3-basic-write
+  - s3-batching-backpressure
+  - s3-connect-worker-recovery
+  - s3-delivery-ordering
+  - s3-external-system-recovery
+  - s3-kafka-recovery
+  - s3-observability-operations
+  - s3-offset-recovery
+  - s3-schema-evolution
+  - s3-task-assignment
+  project_root: project/s3-sink-connector
+  project_fingerprint_before: b5cec64afade077cae42b7eed9504f303141819f30cd372c8e728425b0da0faa
+  e2e_tests_path: e2e-tests
+  distribution_path: distribution
+  optimize_attempt: optimize-0001
+  optimize_result: stages/04-optimize/attempts/optimize-0001/result.yaml
+  optimize_project_fingerprint: b5cec64afade077cae42b7eed9504f303141819f30cd372c8e728425b0da0faa
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+prerequisites:
+- stage: magic
+  attempt_id: magic-0001
+  result: stages/03-magic/attempts/magic-0001/result.yaml
+runtime:
+  java_version: '17'
+  maven_required: true
+  docker_required: true
+  project_writable: false
+  runtime_profile: rewritten
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

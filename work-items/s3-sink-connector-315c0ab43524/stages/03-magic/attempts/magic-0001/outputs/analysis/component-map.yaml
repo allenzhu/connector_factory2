@@ -1,0 +1,45 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-s3-12.1.13.jar
+    classification: plugin_owned
+    source_module: kafka-connect-s3
+    rationale: JAR pom.properties、Connector/Task bytecode 和包内容均表明这是插件自有实现，已恢复为 kafka-connect-s3 源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-common-12.0.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-storage-common
+    rationale: JAR pom.properties 与 Evaluate 的 storage common 类清单一致，保留代码已恢复到独立源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-format-12.0.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-storage-format
+    rationale: JAR pom.properties 与格式接口/读取器实现一致，已恢复到独立源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-core-12.0.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-storage-core
+    rationale: JAR pom.properties 与 Storage、schema compatibility 实现一致，已恢复到独立源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-partitioner-12.0.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-storage-partitioner
+    rationale: JAR pom.properties 与分区器实现一致，已恢复到独立源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/common-utils-7.7.11-34.jar
+    classification: public_dependency
+    coordinates: io.confluent:common-utils:7.7.11-34
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence: [evidence/dependencies/common-utils-resolution.txt]
+    rationale: 仅提供公共 common-utils 类型，保留实现通过 Confluent 公共仓库解析。
+    evidence: [evidence/static/public-resolution.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-common-hadoop-shaded-guava-12.0.14.jar
+    classification: public_dependency
+    coordinates: org.apache.hadoop.thirdparty:hadoop-shaded-guava:1.4.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/hadoop-shaded-guava-resolution.txt]
+    rationale: 原始归档是 shaded Guava 二进制，保留工程使用公开 Hadoop 坐标，不带回原始 JAR。
+    evidence: [evidence/dependencies/hadoop-shaded-guava-usage.txt]

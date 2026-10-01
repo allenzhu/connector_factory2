@@ -1,0 +1,15 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: 归档 manifest 将 owner/support 标为 Confluent, Inc.，声明 Confluent Community License，并与官方 Kafka Connect S3 文档和下载 URI 一致。
+  evidence:
+    - evidence/static/package-origin.txt
+connectors:
+  - class: io.confluent.connect.s3.S3SinkConnector
+    type: sink
+    task_class: io.confluent.connect.s3.S3SinkTask
+    discovery:
+      mechanisms: [plugin_path_class_scan]
+      evidence:
+        - evidence/static/connector-bytecode.txt
+        - evidence/environment/plugin-discovery.json

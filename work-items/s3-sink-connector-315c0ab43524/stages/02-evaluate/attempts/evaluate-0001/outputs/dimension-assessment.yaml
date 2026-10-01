@@ -1,0 +1,35 @@
+schema_version: 1
+dimensions:
+  - id: data_mapping
+    assessment: 已验证 ByteArray 记录按输入值和分区路径写入 S3 对象。
+    scenario_ids: [s3-basic-write]
+  - id: task_assignment
+    assessment: tasks.max=2 时两个 Kafka 分区分别由 RUNNING Task 处理并产生对应 partition 路径。
+    scenario_ids: [s3-task-assignment]
+  - id: offset_recovery
+    assessment: Task 重启后已提交 offset 保持连续，重启前后记录各写入一次。
+    scenario_ids: [s3-offset-recovery]
+  - id: delivery_ordering
+    assessment: 同一 Kafka 分区内三条记录在对象中保持输入顺序。
+    scenario_ids: [s3-delivery-ordering]
+  - id: error_retry_dlq
+    assessment: null 值配置为 FAIL 且 errors.tolerance=all 时实际 Task FAILED，未观察到预期对象/DLQ，记录为原始失败。
+    scenario_ids: [s3-error-retry-dlq]
+  - id: batching_backpressure
+    assessment: flush.size=3 时两条记录在观察窗口内不提交，第三条到达后提交一个对象。
+    scenario_ids: [s3-batching-backpressure]
+  - id: schema_evolution
+    assessment: JSON schema version 1 到 version 2 的记录均写出，新增 label 字段保留。
+    scenario_ids: [s3-schema-evolution]
+  - id: observability_operations
+    assessment: Connector/Task REST 状态为 RUNNING，worker 日志包含 connector 名称并产生对象。
+    scenario_ids: [s3-observability-operations]
+  - id: external_system_recovery
+    assessment: 暂停 MinIO 后恢复，连接器重试并写出 after-minio-outage 对象。
+    scenario_ids: [s3-external-system-recovery]
+  - id: connect_worker_recovery
+    assessment: 重启 Connect worker 后 Connector/Task 恢复并继续写出第二个对象。
+    scenario_ids: [s3-connect-worker-recovery]
+  - id: kafka_recovery
+    assessment: 暂停并恢复 Kafka 后连接器继续消费并写出记录。
+    scenario_ids: [s3-kafka-recovery]

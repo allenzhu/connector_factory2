@@ -1,0 +1,51 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: magic-0001
+stage: magic
+status: SUCCEEDED
+started_at: '2026-10-01T05:07:59.174632Z'
+finished_at: '2026-10-01T07:44:51.870095Z'
+summary: 源码恢复、依赖收敛、包迁移、行为基线迁移和工程构建均已完成。
+outputs:
+- path: outputs/analysis/compatibility.yaml
+  sha256: cd484b5905a7220b8c8ae81b38d9c777f0d96d9e75016e9733c74d482574c3af
+- path: outputs/analysis/component-map.yaml
+  sha256: df49a1fb1c2c74b4e6ec18524b0ee1f53fd27d861519991e41c74ea7dffe0042
+- path: outputs/analysis/decompilation.yaml
+  sha256: b187d8ff8b2980af42685ffcc7bc9a67d235e37c1e679ebf9e3d841a8bb8c773
+- path: outputs/analysis/dependencies.yaml
+  sha256: 5bddacba95174e5372d697f42e9f7e4fa722a5535f9cf227d129b4a5a27489db
+- path: outputs/build-summary.yaml
+  sha256: e7815471dcb3990325a50adf74c6eb9b8557227327309b1000fb241a8bf8207f
+- path: outputs/e2e-migration.yaml
+  sha256: 82738d12664a1bf09167c9c92381c42cacf49d8f0db673f4acd6119f2e99fe07
+- path: outputs/magic-summary.yaml
+  sha256: 7835a9d36665708f86c499855ab9a8f07ccb0bbf159b13ca0c0d146dbc50ed7c
+- path: outputs/project-fingerprint.txt
+  sha256: 7350af59b84140c48bf4be7a9b2e83393176bc8b5fd72c4c5d06717672e79510
+- path: outputs/project-manifest.yaml
+  sha256: 8911c49d0e390c98e5d667692927f84c0b19d04b296a90c95e0941ad54b56eeb
+evidence:
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/maven.log
+- path: evidence/build/openrewrite.log
+- path: evidence/build/rewrite.yml
+- path: evidence/compatibility/dynamic-references.txt
+- path: evidence/decompilation/kafka-connect-s3.txt
+- path: evidence/decompilation/kafka-connect-storage-common.txt
+- path: evidence/decompilation/kafka-connect-storage-core.txt
+- path: evidence/decompilation/kafka-connect-storage-format.txt
+- path: evidence/decompilation/kafka-connect-storage-partitioner.txt
+- path: evidence/decompilation/recovery.txt
+- path: evidence/dependencies/common-utils-resolution.txt
+- path: evidence/dependencies/hadoop-shaded-guava-resolution.txt
+- path: evidence/dependencies/hadoop-shaded-guava-usage.txt
+- path: evidence/e2e/all-scenarios.txt
+- path: evidence/e2e/migration.txt
+- path: evidence/e2e/s3-basic-write.txt
+- path: evidence/source-verification.yaml
+- path: evidence/static/component-map.txt
+- path: evidence/static/package-migration.txt
+- path: evidence/static/public-resolution.txt
+issues: []
+project_fingerprint: 1797563cc436dd57a744e215f5aeae4c37fb045155ccad89d342afd6c9137fbd

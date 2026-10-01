@@ -1,0 +1,162 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-common:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-common:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-common/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-format:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-format:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-format/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-core:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-core/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-partitioner:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-partitioner:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-partitioner/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector                                           [pom]
+[INFO] kafka-connect-storage-common                                       [jar]
+[INFO] kafka-connect-storage-format                                       [jar]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] kafka-connect-storage-partitioner                                  [jar]
+[INFO] kafka-connect-s3                                                   [jar]
+[INFO] s3-sink-connector-distribution                                     [pom]
+[INFO] s3-sink-connector-e2e-tests                                        [jar]
+[INFO] 
+[INFO] ----------------< io.automq.connect:s3-sink-connector >-----------------
+[INFO] Building AutoMQ S3 Sink Connector 12.1.13                          [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ s3-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:s3-sink-connector:12.1.13
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-common >-----------
+[INFO] Building kafka-connect-storage-common 12.0.14                      [2/8]
+[INFO]   from kafka-connect-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-storage-common ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-storage-common:12.0.14
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-format >-----------
+[INFO] Building kafka-connect-storage-format 12.0.14                      [3/8]
+[INFO]   from kafka-connect-storage-format/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-storage-format ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-storage-format:12.0.14
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-storage-core >------------
+[INFO] Building kafka-connect-storage-core 12.0.14                        [4/8]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-storage-core ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-storage-core:12.0.14
+[INFO] 
+[INFO] --------< io.automq.connect:kafka-connect-storage-partitioner >---------
+[INFO] Building kafka-connect-storage-partitioner 12.0.14                 [5/8]
+[INFO]   from kafka-connect-storage-partitioner/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-storage-partitioner ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-storage-partitioner:12.0.14
+[INFO] 
+[INFO] -----------------< io.automq.connect:kafka-connect-s3 >-----------------
+[INFO] Building kafka-connect-s3 12.1.13                                  [6/8]
+[INFO]   from kafka-connect-s3/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-s3 ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-s3:12.1.13
+[INFO] 
+[INFO] ----------< io.automq.connect:s3-sink-connector-distribution >----------
+[INFO] Building s3-sink-connector-distribution 12.1.13                    [7/8]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ s3-sink-connector-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:s3-sink-connector-distribution:12.1.13
+[INFO] 
+[INFO] -----------< io.automq.connect:s3-sink-connector-e2e-tests >------------
+[INFO] Building s3-sink-connector-e2e-tests 12.1.13                       [8/8]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ s3-sink-connector-e2e-tests ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [AutoMQ S3 Sink Connector] Resolving Poms...
+[INFO] Project [AutoMQ S3 Sink Connector] Parsing source files
+[INFO] Project [kafka-connect-storage-common] Parsing source files
+[INFO] Project [kafka-connect-storage-format] Parsing source files
+[INFO] Project [kafka-connect-storage-core] Parsing source files
+[INFO] Project [kafka-connect-storage-partitioner] Parsing source files
+[INFO] Project [kafka-connect-s3] Parsing source files
+[INFO] Project [s3-sink-connector-distribution] Parsing source files
+[INFO] Project [s3-sink-connector-e2e-tests] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/StorageSinkConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/tools/SchemaSourceConnector.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/StorageSchemaCompatibility.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/SchemaProjector.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/StorageSinkTestBase.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-partitioner/src/main/java/io/automq/connect/storage/partitioner/PartitionerConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-partitioner/src/main/java/io/automq/connect/storage/partitioner/TimeBasedPartitioner.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/TopicPartitionWriter.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/util/S3FileUtils.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/auth/AwsAssumeRoleCredentialsProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/S3SinkConnectorValidator.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/storage/CompressionType.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/storage/S3Storage.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/storage/S3OutputStream.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/format/bytearray/ByteArrayRecordWriterProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/format/KeyValueHeaderRecordWriterProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/S3SinkConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-s3/src/main/java/io/automq/connect/s3/S3SinkTask.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 1h 35m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector 12.1.13 ................... SUCCESS [  0.401 s]
+[INFO] kafka-connect-storage-common 12.0.14 ............... SUCCESS [  0.016 s]
+[INFO] kafka-connect-storage-format 12.0.14 ............... SUCCESS [  0.151 s]
+[INFO] kafka-connect-storage-core 12.0.14 ................. SUCCESS [  0.056 s]
+[INFO] kafka-connect-storage-partitioner 12.0.14 .......... SUCCESS [  0.010 s]
+[INFO] kafka-connect-s3 12.1.13 ........................... SUCCESS [  0.358 s]
+[INFO] s3-sink-connector-distribution 12.1.13 ............. SUCCESS [  0.022 s]
+[INFO] s3-sink-connector-e2e-tests 12.1.13 ................ SUCCESS [  8.843 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.975 s
+[INFO] Finished at: 2026-10-01T15:27:19+08:00
+[INFO] ------------------------------------------------------------------------

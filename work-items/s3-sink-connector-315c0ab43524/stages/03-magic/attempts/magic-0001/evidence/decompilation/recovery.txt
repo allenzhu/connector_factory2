@@ -1,0 +1,19 @@
+Source recovery evidence for magic-0001.
+
+The original nested JARs were inspected with the JDK jar/javap tools and CFR
+0.152. Production classes required by the Connector, Task, configured storage,
+formats, partitioners, and the Evaluate baseline were recovered into the five
+source modules. Package declarations and internal references were rewritten to
+io.automq.connect.*. No unresolved class is required by the generated build or
+the migrated E2E scenarios.
+
+Representative recovered classes:
+  io.confluent.connect.s3.S3SinkConnector
+  io.confluent.connect.s3.S3SinkTask
+  io.confluent.connect.storage.common.ComposableConfig
+  io.confluent.connect.storage.format.Format
+  io.confluent.connect.storage.Storage
+  io.confluent.connect.storage.partitioner.DefaultPartitioner
+
+The complete source tree is the auditable recovery scope; the original ZIP and
+JAR files remain runtime-only and are not copied into this attempt.

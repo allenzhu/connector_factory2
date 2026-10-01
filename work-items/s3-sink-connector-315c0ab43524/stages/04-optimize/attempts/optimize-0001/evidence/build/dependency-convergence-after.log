@@ -1,0 +1,122 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector                                           [pom]
+[INFO] kafka-connect-storage-common                                       [jar]
+[INFO] kafka-connect-storage-format                                       [jar]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] kafka-connect-storage-partitioner                                  [jar]
+[INFO] kafka-connect-s3                                                   [jar]
+[INFO] s3-sink-connector-distribution                                     [pom]
+[INFO] s3-sink-connector-e2e-tests                                        [jar]
+[INFO] 
+[INFO] ----------------< io.automq.connect:s3-sink-connector >-----------------
+[INFO] Building AutoMQ S3 Sink Connector 12.1.13                          [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ s3-sink-connector ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-common >-----------
+[INFO] Building kafka-connect-storage-common 12.0.14                      [2/8]
+[INFO]   from kafka-connect-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-storage-common ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-format >-----------
+[INFO] Building kafka-connect-storage-format 12.0.14                      [3/8]
+[INFO]   from kafka-connect-storage-format/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-storage-format ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-storage-core >------------
+[INFO] Building kafka-connect-storage-core 12.0.14                        [4/8]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-storage-core ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector 12.1.13 ................... SUCCESS [  0.156 s]
+[INFO] kafka-connect-storage-common 12.0.14 ............... SUCCESS [  0.019 s]
+[INFO] kafka-connect-storage-format 12.0.14 ............... SUCCESS [  0.178 s]
+[INFO] kafka-connect-storage-core 12.0.14 ................. FAILURE [  0.067 s]
+[INFO] kafka-connect-storage-partitioner 12.0.14 .......... SKIPPED
+[INFO] kafka-connect-s3 12.1.13 ........................... SKIPPED
+[INFO] s3-sink-connector-distribution 12.1.13 ............. SKIPPED
+[INFO] s3-sink-connector-e2e-tests 12.1.13 ................ SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.534 s
+[INFO] Finished at: 2026-10-01T16:02:54+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (default-cli) on project kafka-connect-storage-core: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.protobuf:protobuf-java:jar:3.25.5 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-io.confluent:kafka-protobuf-provider:jar:7.7.11:compile
+[ERROR]       +-com.google.protobuf:protobuf-java:jar:3.25.5:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-io.confluent:kafka-protobuf-provider:jar:7.7.11:compile
+[ERROR]       +-com.google.api.grpc:proto-google-common-protos:jar:2.22.1:compile
+[ERROR]         +-com.google.protobuf:protobuf-java:jar:3.23.2:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-io.confluent:kafka-protobuf-types:jar:7.7.11:compile
+[ERROR]       +-com.google.protobuf:protobuf-java:jar:3.25.5:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-com.google.protobuf:protobuf-java:jar:3.25.5:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-com.google.protobuf:protobuf-java-util:jar:3.25.5:compile
+[ERROR]       +-com.google.protobuf:protobuf-java:jar:3.25.5:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.squareup.okio:okio-jvm:jar:3.7.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-io.confluent:kafka-protobuf-provider:jar:7.7.11:compile
+[ERROR]       +-com.squareup.wire:wire-runtime-jvm:jar:4.9.7:compile
+[ERROR]         +-com.squareup.okio:okio-jvm:jar:3.7.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-io.confluent:kafka-protobuf-provider:jar:7.7.11:compile
+[ERROR]       +-com.squareup.okio:okio-jvm:jar:3.4.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-com.squareup.wire:wire-schema-jvm:jar:4.9.7:compile
+[ERROR]       +-com.squareup.okio:okio-jvm:jar:3.7.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-protobuf-converter:jar:7.7.11:compile
+[ERROR]     +-com.squareup.okio:okio-jvm:jar:3.4.0:compile
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-storage-core
+exit_code=1
