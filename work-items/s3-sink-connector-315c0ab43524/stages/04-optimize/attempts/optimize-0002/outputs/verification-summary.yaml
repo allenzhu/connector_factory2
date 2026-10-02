@@ -1,0 +1,78 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipE2eTests=true
+    exit_code: 0
+    summary: 全部八个 Maven 模块完成干净构建与 verify，完整 E2E 按阶段边界跳过。
+    evidence:
+      - evidence/build/maven-clean-verify.log
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Denforcer.rules=dependencyConvergence
+    exit_code: 0
+    summary: Maven Enforcer dependencyConvergence 在全部八个模块通过，并保留完整依赖树。
+    evidence:
+      - evidence/build/dependency-convergence-final.log
+      - evidence/build/dependency-tree.log
+      - evidence/build/dependency-convergence.log
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 RemoveUnusedImports fail-on-change dry-run plus source/config whitespace and tab scan
+    exit_code: 0
+    summary: 84 个源码与配置文件无未使用导入改动、尾随空白或 Tab；唯一超 120 列为 Maven Assembly 标准 schemaLocation。
+    evidence:
+      - evidence/static/openrewrite-unused-imports-dry-run.log
+      - evidence/static/formatting-whitespace-check.log
+      - evidence/static/openrewrite-autoformat-dry-run.log
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B test -DskipE2eTests=true
+    exit_code: 0
+    summary: Maven 单元测试生命周期通过；五个生产源码模块当前没有可运行单元测试，E2E 按阶段边界跳过。
+    evidence:
+      - evidence/tests/unit-tests.log
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B -pl '!distribution,!e2e-tests' com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:check -Dspotbugs.threshold=High
+    exit_code: 0
+    summary: 五个生产模块的 SpotBugs High 严重度门禁通过；默认 Medium 扫描的 22 条继承告警另行保留，未被描述为全级别零告警。
+    evidence:
+      - evidence/static/spotbugs-high.log
+      - evidence/static/spotbugs.log
+  - id: dynamic_loading
+    status: PASSED
+    method: Extracted distribution jars plus Kafka Connect 3.9.1 worker-provided APIs, Java source launcher reflection and CodeSource assertions
+    exit_code: 0
+    summary: 新 Connector、Task、storage、format 和 partitioner 类均从解压 distribution 加载，版本为 12.1.13，旧插件入口不可加载。
+    evidence:
+      - evidence/compatibility/DynamicLoadingCheck.java
+      - evidence/compatibility/dynamic-loading.log
+      - evidence/compatibility/distribution-only-loading.log
+  - id: distribution
+    status: PASSED
+    method: unzip integrity/listing plus path, duplicate, symlink, required-JAR and exact-manifest validation
+    exit_code: 0
+    summary: ZIP 有 174 个条目、单一根目录，无不安全路径、重复项或符号链接，五个自有模块 JAR 与精确 manifest 均存在。
+    evidence:
+      - evidence/distribution/distribution-validation.log
+      - evidence/distribution/unzip-test.log
+      - evidence/distribution/zip-listing.txt
+      - evidence/distribution/zip-entries.txt
+      - evidence/distribution/zipinfo-long.txt
+      - evidence/distribution/manifest-validation.log
+      - evidence/distribution/sha256.txt
+      - evidence/distribution/validate-distribution.sh
+      - evidence/distribution/distribution-validation-locale-failure.log
+distribution:
+  path: distribution/target/s3-sink-connector-12.1.13.zip
+  sha256: affb5e54de056a6f8f4b30d0a76cf3979ebda74c3ee1b8c4e230a257bf6562c5
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/distribution-validation.log
+    - evidence/distribution/zip-listing.txt
+    - evidence/distribution/zip-entries.txt
+    - evidence/distribution/sha256.txt

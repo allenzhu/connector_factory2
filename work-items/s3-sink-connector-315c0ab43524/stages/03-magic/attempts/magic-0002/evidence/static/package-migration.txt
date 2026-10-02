@@ -1,0 +1,4 @@
+All plugin-owned io.confluent.connect implementations were migrated to io.automq.connect while preserving the suffix.
+Production source and runtime-resource scan found no references to the old io.confluent.connect.s3 or io.confluent.connect.storage implementation packages.
+References to public io.confluent.connect.avro, io.confluent.connect.protobuf and io.confluent.common APIs remain public dependency references.
+All selected Java header comments containing Confluent were removed before OpenRewrite and the clean build.

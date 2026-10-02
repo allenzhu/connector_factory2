@@ -1,0 +1,7 @@
+Retained source references:
+- S3SinkTask and TopicPartitionWriter use io.confluent.common.utils.Time/SystemTime.
+- AvroFormat, ParquetFormat and their writers use io.confluent.connect.avro.AvroData.
+- AvroRecordWriterProvider uses io.confluent.kafka.serializers.NonRecordContainer.
+- SchemaProjector uses io.confluent.connect.protobuf.ProtobufData.
+
+The rewritten POMs resolve public 7.7.11 artifacts and explicitly package kafka-connect-protobuf-converter for Apache Kafka Connect 3.9.1. Original plugin-owned or rewritten-private binary JARs are not reused.

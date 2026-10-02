@@ -1,0 +1,29 @@
+schema_version: 1
+status: SUCCEEDED
+command: mvn -B --log-file=/Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/03-magic/attempts/magic-0002/evidence/build/maven.log clean package -DskipTests -DskipE2eTests=true
+exit_code: 0
+cleaned: true
+source_normalization:
+  status: SUCCEEDED
+  tool: openrewrite
+  version: 6.46.1
+  recipes:
+    - org.openrewrite.java.RemoveUnusedImports
+    - org.openrewrite.java.format.AutoFormat
+  styles: [io.automq.magic.MagicFormatting]
+  command: mvn -B --log-file=/Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/03-magic/attempts/magic-0002/evidence/build/openrewrite.log org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork -Drewrite.configLocation=rewrite.yml -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,org.openrewrite.java.format.AutoFormat -Drewrite.activeStyles=io.automq.magic.MagicFormatting -Drewrite.checkstyleDetectionEnabled=false -Drewrite.failOnInvalidActiveRecipes=true -Drewrite.skip=false
+  exit_code: 0
+  parse_failures: 0
+  configuration_evidence: evidence/build/rewrite.yml
+  evidence: [evidence/build/openrewrite.log]
+distribution_zip:
+  path: distribution/target/s3-sink-connector-12.1.13.zip
+  retained: false
+  included_source_modules:
+    - kafka-connect-storage-common
+    - kafka-connect-storage-format
+    - kafka-connect-storage-core
+    - kafka-connect-storage-partitioner
+    - kafka-connect-s3
+  contents_evidence: [evidence/build/distribution-contents.txt]
+evidence: [evidence/build/maven.log]

@@ -1,0 +1,57 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: optimize-0002
+stage: optimize
+created_at: '2026-10-02T07:15:58.015894Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:s3-rewrite-20261002T143330p0800-df48a7e2-4fe2-4c94-bb12-b9a16c953e71
+  stage: optimize
+  attempt_id: optimize-0002
+skill:
+  name: connector-optimize
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/04-optimize/attempts/optimize-0002
+inputs:
+  mode: initial
+  magic_attempt: magic-0002
+  magic_result: stages/03-magic/attempts/magic-0002/result.yaml
+  magic_outputs:
+    project_manifest: stages/03-magic/attempts/magic-0002/outputs/project-manifest.yaml
+    compatibility: stages/03-magic/attempts/magic-0002/outputs/analysis/compatibility.yaml
+    dependencies: stages/03-magic/attempts/magic-0002/outputs/analysis/dependencies.yaml
+    e2e_migration: stages/03-magic/attempts/magic-0002/outputs/e2e-migration.yaml
+    build_summary: stages/03-magic/attempts/magic-0002/outputs/build-summary.yaml
+    project_fingerprint: stages/03-magic/attempts/magic-0002/outputs/project-fingerprint.txt
+  evaluate_attempt: evaluate-0002
+  evaluate_baseline: stages/02-evaluate/attempts/evaluate-0002/outputs/behavior-baseline.yaml
+  baseline_scenario_ids:
+  - s3-basic-write
+  - s3-batching-backpressure
+  - s3-connect-worker-recovery
+  - s3-delivery-ordering
+  - s3-external-system-recovery
+  - s3-kafka-recovery
+  - s3-observability-operations
+  - s3-offset-recovery
+  - s3-schema-evolution
+  - s3-task-assignment
+  project_root: project/s3-sink-connector
+  project_fingerprint_before: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437
+  e2e_tests_path: e2e-tests
+  distribution_path: distribution
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+prerequisites:
+- stage: magic
+  attempt_id: magic-0002
+  result: stages/03-magic/attempts/magic-0002/result.yaml
+runtime:
+  mode: initial
+  java_version: '17'
+  maven_required: true
+  project_writable: true
+  full_e2e_deferred: true

@@ -152,40 +152,66 @@ class S3SinkE2ETest {
 
     @AfterAll
     void stopEnvironment() throws Exception {
-        if (connect != null) {
-            if (!Files.exists(evidenceRoot.resolve("environment/connect-worker.log")))
-                writeText(
-                        evidenceRoot.resolve("environment/connect-worker.log"),
-                        redact(connect.getLogs()));
-            connect.stop();
-            cleanupEvents.add("connect: stopped and removed");
-        }
-        if (s3 != null) {
-            s3.close();
-            cleanupEvents.add("s3 client: closed");
-        }
-        if (minio != null) {
-            writeText(evidenceRoot.resolve("environment/minio.log"), redact(minio.getLogs()));
-            minio.stop();
-            cleanupEvents.add("minio: stopped and removed");
-        }
-        if (kafka != null) {
-            writeText(evidenceRoot.resolve("environment/kafka.log"), redact(kafka.getLogs()));
-            kafka.stop();
-            cleanupEvents.add("kafka: stopped and removed");
-        }
-        if (network != null) {
-            network.close();
-            cleanupEvents.add("network: removed");
-        }
-        if (extractionRoot != null) {
-            deleteRecursively(extractionRoot);
-            cleanupEvents.add("temporary plugin extraction: removed");
-        }
+        List<Throwable> failures = new ArrayList<>();
+        cleanup(
+                "connect: stopped and removed",
+                () -> {
+                    if (connect != null) {
+                        if (!Files.exists(evidenceRoot.resolve("environment/connect-worker.log")))
+                            writeText(
+                                    evidenceRoot.resolve("environment/connect-worker.log"),
+                                    redact(connect.getLogs()));
+                        connect.stop();
+                    }
+                },
+                failures);
+        cleanup("s3 client: closed", () -> {
+            if (s3 != null) s3.close();
+        }, failures);
+        cleanup(
+                "minio: stopped and removed",
+                () -> {
+                    if (minio != null) {
+                        writeText(
+                                evidenceRoot.resolve("environment/minio.log"),
+                                redact(minio.getLogs()));
+                        minio.stop();
+                    }
+                },
+                failures);
+        cleanup(
+                "kafka: stopped and removed",
+                () -> {
+                    if (kafka != null) {
+                        writeText(
+                                evidenceRoot.resolve("environment/kafka.log"),
+                                redact(kafka.getLogs()));
+                        kafka.stop();
+                    }
+                },
+                failures);
+        cleanup("network: removed", () -> {
+            if (network != null) network.close();
+        }, failures);
+        cleanup("temporary plugin extraction: removed", () -> {
+            if (extractionRoot != null) deleteRecursively(extractionRoot);
+        }, failures);
         if (evidenceRoot != null)
             writeJson(
                     evidenceRoot.resolve("environment/cleanup.json"),
-                    Map.of("completed_at", Instant.now().toString(), "events", cleanupEvents));
+                    Map.of(
+                            "completed_at",
+                            Instant.now().toString(),
+                            "events",
+                            cleanupEvents,
+                            "failure_count",
+                            failures.size()));
+        if (!failures.isEmpty()) {
+            Exception cleanupFailure =
+                    new Exception("One or more environment cleanup operations failed");
+            failures.forEach(cleanupFailure::addSuppressed);
+            throw cleanupFailure;
+        }
     }
 
     @Test
@@ -459,6 +485,9 @@ class S3SinkE2ETest {
             details.put("connect_status", getJsonQuietly("/connectors/" + id + "/status"));
             details.put("last_rest_failure", lastRestFailure);
             writeJson(scenarioPath(id, "failure.json"), details);
+            if (failure instanceof Exception exception) throw exception;
+            if (failure instanceof Error error) throw error;
+            throw new RuntimeException(failure);
         } finally {
             try {
                 deleteConnector(id);
@@ -736,14 +765,7 @@ class S3SinkE2ETest {
         r.put("connect_container_id", connect.getContainerId());
         r.put("minio_container_id", minio.getContainerId());
         writeJson(evidenceRoot.resolve("environment/runtime.json"), r);
-        GenericContainer.ExecResult version =
-                connect.execInContainer("bash", "-c", "connect-distributed --version 2>&1 || true");
-        writeText(
-                evidenceRoot.resolve("environment/connect-version.txt"),
-                "exit_code="
-                        + version.getExitCode()
-                        + "\n"
-                        + redact(version.getStdout() + version.getStderr()));
+        writeJson(evidenceRoot.resolve("environment/connect-version.json"), getJson("/"));
     }
 
     private synchronized void appendConnectLog(OutputFrame frame) {
@@ -874,6 +896,16 @@ class S3SinkE2ETest {
         try (Stream<Path> paths = Files.walk(root)) {
             for (Path path : paths.sorted(Comparator.reverseOrder()).toList())
                 Files.deleteIfExists(path);
+        }
+    }
+
+    private void cleanup(String successEvent, CheckedRunnable action, List<Throwable> failures) {
+        try {
+            action.run();
+            cleanupEvents.add(successEvent);
+        } catch (Throwable failure) {
+            failures.add(failure);
+            cleanupEvents.add(successEvent + " (failed: " + failure + ")");
         }
     }
 

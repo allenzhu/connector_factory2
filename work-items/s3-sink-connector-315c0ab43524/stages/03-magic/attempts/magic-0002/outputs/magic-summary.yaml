@@ -1,0 +1,13 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 源码恢复、依赖收敛、包迁移、行为基线迁移和工程构建均已完成。
+source_zip_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+evaluate_attempt: evaluate-0002
+project_root: project/s3-sink-connector
+project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437
+key_findings:
+  - 五个插件自有 JAR 已恢复为独立源码模块并迁移到 io.automq.connect 包。
+  - Confluent 构建后缀依赖已替换为验证可公开解析的 7.7.11 版本，Apache worker 缺失的 Protobuf API 已显式打包。
+  - Evaluate 的十个成功基线场景已迁移，测试异常会保留证据并重新抛出。
+  - OpenRewrite 归一化、干净 Maven 构建和 distribution 内容收集均成功。
+issues: []

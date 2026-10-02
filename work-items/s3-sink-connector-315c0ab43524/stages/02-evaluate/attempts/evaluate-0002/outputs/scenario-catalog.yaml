@@ -1,0 +1,101 @@
+schema_version: 1
+scenarios:
+  - id: s3-basic-write
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 原始 ZIP 使用 ByteArrayFormat 将三条 Kafka 记录写入单个分区对象。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: 一个 partition=0 的 txt 对象按 alpha、beta、gamma 顺序写入。
+    actual: 观察到单个对象，记录顺序为 alpha、beta、gamma。
+    evidence: [evidence/scenarios/s3-basic-write/result.json, evidence/scenarios/s3-basic-write/connect-status.json]
+  - id: s3-task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 两个分区和 tasks.max=2 的原始运行验证任务分配与路径隔离。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: 两个 Task RUNNING，分别产生 partition=0 和 partition=1 对象。
+    actual: REST 状态显示两个 RUNNING Task，两个对象路径分别含 partition=0/1。
+    evidence: [evidence/scenarios/s3-task-assignment/result.json, evidence/scenarios/s3-task-assignment/connect-status.json]
+  - id: s3-offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 重启 Task 后继续消费同一分区。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: 重启前后记录各写入一次，生成 offset 0 和 offset 1 对象。
+    actual: 两个对象记录为 before-restart、after-restart，无重复。
+    evidence: [evidence/scenarios/s3-offset-recovery/result.json, evidence/scenarios/s3-offset-recovery/connect-status.json]
+  - id: s3-delivery-ordering
+    dimension: delivery_ordering
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 单分区 flush batch 验证写入顺序。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: 对象内容为 first、second、third。
+    actual: 对象内容顺序与输入完全一致。
+    evidence: [evidence/scenarios/s3-delivery-ordering/result.json, evidence/scenarios/s3-delivery-ordering/connect-status.json]
+  - id: s3-error-retry-dlq
+    dimension: error_retry_dlq
+    status: ORIGINAL_FAILED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 候选场景实际发送 null 与有效记录，并配置 errors.tolerance=all、DLQ 和 behavior.on.null.values=FAIL。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: null 记录进入 DLQ，valid-after-tombstone 写入 S3，Task 保持可用。
+    actual: Task 进入 FAILED，REST trace 报告 null valued records not writeable，观察窗口内没有 S3 对象。
+    evidence: [evidence/scenarios/s3-error-retry-dlq/failure.json, evidence/scenarios/s3-error-retry-dlq/connect-status.json, evidence/environment/candidate-command-exit.txt, evidence/environment/candidate-maven.log]
+  - id: s3-batching-backpressure
+    dimension: batching_backpressure
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: flush.size=3 的阈值和部分批次观察均实际执行。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: 两条记录不提交，第三条到达后一个对象含三条记录。
+    actual: partial batch 为空，完整对象含 one、two、three。
+    evidence: [evidence/scenarios/s3-batching-backpressure/result.json, evidence/scenarios/s3-batching-backpressure/connect-status.json]
+  - id: s3-schema-evolution
+    dimension: schema_evolution
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: JSON converter/format 对两个 schema 版本均实际写出。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: 两个 JSON 对象，第二个保留新增 label 字段。
+    actual: 对象记录为 {"id":1} 与 {"id":2,"label":"new"}。
+    evidence: [evidence/scenarios/s3-schema-evolution/result.json, evidence/scenarios/s3-schema-evolution/connect-status.json]
+  - id: s3-observability-operations
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 同时检查 Connect REST、worker 日志和外部对象。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: Connector/Task RUNNING，日志含名称并产生对象。
+    actual: REST 状态均 RUNNING，日志断言通过并产生 observable 对象。
+    evidence: [evidence/scenarios/s3-observability-operations/result.json, evidence/scenarios/s3-observability-operations/connect-status.json]
+  - id: s3-external-system-recovery
+    dimension: external_system_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 暂停 MinIO 3 秒后恢复并观察重试。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: MinIO 恢复后 after-minio-outage 最终写入。
+    actual: 恢复后产生一个对象且内容为 after-minio-outage。
+    evidence: [evidence/scenarios/s3-external-system-recovery/result.json, evidence/scenarios/s3-external-system-recovery/connect-status.json]
+  - id: s3-connect-worker-recovery
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 重启原始 Connect worker 后继续投递。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: 重启前后各有一个对象，记录不重复。
+    actual: 两个对象记录为 before-worker-restart、after-worker-restart。
+    evidence: [evidence/scenarios/s3-connect-worker-recovery/result.json, evidence/scenarios/s3-connect-worker-recovery/connect-status.json]
+  - id: s3-kafka-recovery
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.S3SinkConnector
+    rationale: 暂停并恢复 Kafka 后继续消费。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    expected: Kafka 恢复后 after-kafka-outage 写入对象。
+    actual: 产生一个对象，内容为 after-kafka-outage。
+    evidence: [evidence/scenarios/s3-kafka-recovery/result.json, evidence/scenarios/s3-kafka-recovery/connect-status.json]

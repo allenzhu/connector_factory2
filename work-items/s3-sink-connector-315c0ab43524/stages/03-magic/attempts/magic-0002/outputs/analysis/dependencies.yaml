@@ -1,0 +1,45 @@
+schema_version: 1
+dependencies:
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/common-utils-7.7.11-34.jar
+    classification: public_dependency
+    coordinates: io.confluent:common-utils:7.7.11
+    usage:
+      evidence: [evidence/dependencies/retained-usage.txt]
+    public_resolution:
+      status: available
+      repositories: [confluent_public]
+      evidence: [evidence/dependencies/public-resolution.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-common-hadoop-shaded-guava-12.0.14.jar
+    classification: public_dependency
+    coordinates: org.apache.hadoop.thirdparty:hadoop-shaded-guava:1.4.0
+    usage:
+      evidence: [evidence/dependencies/retained-usage.txt]
+    public_resolution:
+      status: available
+      repositories: [maven_central]
+      evidence: [evidence/dependencies/public-resolution.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-avro-data-7.7.11-42.jar
+    classification: public_dependency
+    coordinates: io.confluent:kafka-connect-avro-data:7.7.11
+    usage:
+      evidence: [evidence/dependencies/retained-usage.txt]
+    public_resolution:
+      status: available
+      repositories: [confluent_public]
+      evidence: [evidence/dependencies/public-resolution.txt]
+  - archive_path: <rewritten-runtime>/kafka-connect-protobuf-converter
+    classification: public_dependency
+    coordinates: io.confluent:kafka-connect-protobuf-converter:7.7.11
+    usage:
+      evidence: [evidence/dependencies/retained-usage.txt]
+    public_resolution:
+      status: available
+      repositories: [confluent_public]
+      evidence: [evidence/dependencies/public-resolution.txt]
+  - archive_path: <worker-provided>/connect-api
+    classification: connect_provided
+    coordinates: org.apache.kafka:connect-api:3.9.1
+  - archive_path: <worker-provided>/kafka-clients
+    classification: connect_provided
+    coordinates: org.apache.kafka:kafka-clients:3.9.1
+unresolved: []

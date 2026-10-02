@@ -1,0 +1,25 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: publish-0003
+stage: publish
+status: NEEDS_HUMAN
+started_at: '2026-10-02T16:17:50.730719Z'
+finished_at: '2026-10-02T16:17:52.285855Z'
+summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+outputs:
+- path: outputs/release-summary.yaml
+  sha256: 0d42ee693204840869bba86d396c08b4e122199f30a0bce73c3f795eb214be4c
+evidence:
+- path: evidence/publish-verification.yaml
+issues:
+- id: PUBLISH-GITHUB-AUTHORIZATION-001
+  category: github_authorization
+  severity: high
+  summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+  expected: null
+  actual: github_write_authorized=false
+  reproducible: true
+  evidence:
+  - evidence/publish-verification.yaml
+  suggested_action: 确认要把该工作项发布到固定 GitHub 仓库后，使用 --confirm-github-write 重新运行 Publish。
+project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437

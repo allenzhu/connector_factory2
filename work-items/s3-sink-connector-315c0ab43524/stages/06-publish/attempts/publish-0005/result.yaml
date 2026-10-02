@@ -1,0 +1,25 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: publish-0005
+stage: publish
+status: NEEDS_HUMAN
+started_at: '2026-10-02T16:47:42.339427Z'
+finished_at: '2026-10-02T16:48:02.825172Z'
+summary: 本地 release 已写入，GitHub Pull Request 正在等待人工审批。
+outputs:
+- path: outputs/release-summary.yaml
+  sha256: 97ae8a2e24f807be229fc78f1779441a5f35d237b7f5bc9ceaa137d69f8ce6d6
+evidence:
+- path: evidence/publish-verification.yaml
+issues:
+- id: PUBLISH-GITHUB-APPROVAL-001
+  category: github_pull_request_approval
+  severity: medium
+  summary: GitHub Pull Request 需要人工审批并合并到 main。
+  expected: https://github.com/allenzhu/s3-sink-connector 的 main 包含当前项目指纹
+  actual: https://github.com/allenzhu/s3-sink-connector/pull/1
+  reproducible: true
+  evidence:
+  - evidence/publish-verification.yaml
+  suggested_action: 人工审查并合并该 PR，然后重新运行 Publish 完成远端 main 验证。
+project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437

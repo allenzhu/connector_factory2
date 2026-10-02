@@ -1,0 +1,77 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: e2e-0002
+stage: e2e
+status: SUCCEEDED
+started_at: '2026-10-02T07:32:56.001537Z'
+finished_at: '2026-10-02T07:40:01.738500Z'
+summary: 重写插件在 Apache Kafka 和 Kafka Connect 3.9.1 上通过全部十个行为基线场景。
+outputs:
+- path: outputs/issues.yaml
+  sha256: 8087a6f16b334ea7ec64ddada3eaf81bc4e31663998dc773c5ff0ecc7e4bef02
+- path: outputs/project-fingerprint.txt
+  sha256: 5d1f61902f5fae727afa9de2e57430a465d050197762a571d6d44ac64b424b3a
+- path: outputs/test-summary.yaml
+  sha256: 102ee687fe0e78e3bf9ec85ef06828cd3c1e21256701b71cd635a709cd5c6df2
+- path: outputs/tested-artifact.zip
+  sha256: d651d469e6e70c6574356ac6119ae2b3662dd275d3b8a256f12e89aafca1a5f0
+- path: outputs/tested-artifact.zip.sha256
+  sha256: 833cdf38d8aa0b920db3a5b92507f24ad7143ca3b4c0df4ee3a1ba4ece55f0a3
+evidence:
+- path: evidence/build/build-command.txt
+- path: evidence/build/maven.log
+- path: evidence/cleanup/cleanup-summary.yaml
+- path: evidence/cleanup/maven-clean.log
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/minio.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.json
+- path: evidence/project-before.yaml
+- path: evidence/runtime/maven-e2e.log
+- path: evidence/runtime/surefire-results.xml
+- path: evidence/runtime/surefire-summary.txt
+- path: evidence/scenarios/s3-basic-write/connect-status.json
+- path: evidence/scenarios/s3-basic-write/connector-create.json
+- path: evidence/scenarios/s3-basic-write/result.json
+- path: evidence/scenarios/s3-basic-write/timeline.json
+- path: evidence/scenarios/s3-batching-backpressure/connect-status.json
+- path: evidence/scenarios/s3-batching-backpressure/connector-create.json
+- path: evidence/scenarios/s3-batching-backpressure/result.json
+- path: evidence/scenarios/s3-batching-backpressure/timeline.json
+- path: evidence/scenarios/s3-connect-worker-recovery/connect-status.json
+- path: evidence/scenarios/s3-connect-worker-recovery/connector-create.json
+- path: evidence/scenarios/s3-connect-worker-recovery/result.json
+- path: evidence/scenarios/s3-connect-worker-recovery/timeline.json
+- path: evidence/scenarios/s3-delivery-ordering/connect-status.json
+- path: evidence/scenarios/s3-delivery-ordering/connector-create.json
+- path: evidence/scenarios/s3-delivery-ordering/result.json
+- path: evidence/scenarios/s3-delivery-ordering/timeline.json
+- path: evidence/scenarios/s3-external-system-recovery/connect-status.json
+- path: evidence/scenarios/s3-external-system-recovery/connector-create.json
+- path: evidence/scenarios/s3-external-system-recovery/result.json
+- path: evidence/scenarios/s3-external-system-recovery/timeline.json
+- path: evidence/scenarios/s3-kafka-recovery/connect-status.json
+- path: evidence/scenarios/s3-kafka-recovery/connector-create.json
+- path: evidence/scenarios/s3-kafka-recovery/result.json
+- path: evidence/scenarios/s3-kafka-recovery/timeline.json
+- path: evidence/scenarios/s3-observability-operations/connect-status.json
+- path: evidence/scenarios/s3-observability-operations/connector-create.json
+- path: evidence/scenarios/s3-observability-operations/result.json
+- path: evidence/scenarios/s3-observability-operations/timeline.json
+- path: evidence/scenarios/s3-offset-recovery/connect-status.json
+- path: evidence/scenarios/s3-offset-recovery/connector-create.json
+- path: evidence/scenarios/s3-offset-recovery/result.json
+- path: evidence/scenarios/s3-offset-recovery/timeline.json
+- path: evidence/scenarios/s3-schema-evolution/connect-status.json
+- path: evidence/scenarios/s3-schema-evolution/connector-create.json
+- path: evidence/scenarios/s3-schema-evolution/result.json
+- path: evidence/scenarios/s3-schema-evolution/timeline.json
+- path: evidence/scenarios/s3-task-assignment/connect-status.json
+- path: evidence/scenarios/s3-task-assignment/connector-create.json
+- path: evidence/scenarios/s3-task-assignment/result.json
+- path: evidence/scenarios/s3-task-assignment/timeline.json
+issues: []
+project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437

@@ -1,0 +1,26 @@
+Inspection timestamp: 2026-10-02T06:39:17Z
+Artifact: lib/kafka-connect-s3-12.1.13.jar
+Command: javap -classpath <jar> -p -constants io.confluent.connect.s3.S3SinkConnectorConfig
+
+Selected directly observed keys and defaults:
+- s3.bucket.name
+- s3.part.size = 26214400
+- s3.credentials.provider.class
+- aws.access.key.id = empty string
+- aws.secret.access.key = Password, empty default
+- s3.region (static default resolved at runtime)
+- s3.compression.type = none
+- s3.part.retries = 3
+- s3.retry.backoff.ms = 200
+- s3.path.style.access.enabled = true
+- format.bytearray.extension = .bin
+- format.bytearray.separator (static default resolved at runtime)
+- behavior.on.null.values (static default resolved at runtime)
+- report.null.values.to.dlq = true
+- keys.format.class
+- headers.format.class
+
+Inherited StorageSinkConnectorConfig keys exercised dynamically include topics,
+tasks.max, storage.class, format.class, partitioner.class, flush.size,
+rotate.interval.ms, rotate.schedule.interval.ms and schema.compatibility.
+Sensitive values are represented only by key name; no credentials are recorded.

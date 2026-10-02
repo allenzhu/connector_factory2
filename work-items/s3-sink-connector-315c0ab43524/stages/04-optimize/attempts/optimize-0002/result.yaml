@@ -1,0 +1,50 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: optimize-0002
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-02T07:15:58.015894Z'
+finished_at: '2026-10-02T07:31:23.014781Z'
+summary: 已在不修改项目内容的前提下完成构建、依赖、格式、测试、静态分析、动态加载和 distribution 验证。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: de88c2deccc6dc7521c60add0083969754f5fd1b8b7a6e8610733cbe396c9b3e
+- path: outputs/change-set.yaml
+  sha256: bee12a1fa685e3dac5a4dbef10b4083abe76c5eb59455d39da6b75f914085af4
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 857d1a8f32a953086a8b6aabdacaedc2cbece174f329c4c0597054e2c2c979ed
+- path: outputs/project-fingerprint-after.txt
+  sha256: 5d1f61902f5fae727afa9de2e57430a465d050197762a571d6d44ac64b424b3a
+- path: outputs/project-fingerprint-before.txt
+  sha256: 5d1f61902f5fae727afa9de2e57430a465d050197762a571d6d44ac64b424b3a
+- path: outputs/verification-summary.yaml
+  sha256: 2460b158308cb3ee56572a9285123b7e11a07c75e09dc4e5b811aa6f8ed28284
+evidence:
+- path: evidence/build/dependency-convergence-final.log
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/dependency-tree.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/compatibility/DynamicLoadingCheck.java
+- path: evidence/compatibility/distribution-only-loading.log
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/distribution/distribution-validation-locale-failure.log
+- path: evidence/distribution/distribution-validation.log
+- path: evidence/distribution/manifest-validation.log
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/unzip-test.log
+- path: evidence/distribution/validate-distribution.sh
+- path: evidence/distribution/zip-entries.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/distribution/zipinfo-long.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/formatting-whitespace-check.log
+- path: evidence/static/openrewrite-autoformat-dry-run.log
+- path: evidence/static/openrewrite-unused-imports-dry-run.log
+- path: evidence/static/spotbugs-high.log
+- path: evidence/static/spotbugs.log
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437

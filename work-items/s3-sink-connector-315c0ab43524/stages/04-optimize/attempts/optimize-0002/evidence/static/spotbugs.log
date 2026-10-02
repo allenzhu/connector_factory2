@@ -1,0 +1,140 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector                                           [pom]
+[INFO] kafka-connect-storage-common                                       [jar]
+[INFO] kafka-connect-storage-format                                       [jar]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] kafka-connect-storage-partitioner                                  [jar]
+[INFO] kafka-connect-s3                                                   [jar]
+[INFO] 
+[INFO] ----------------< io.automq.connect:s3-sink-connector >-----------------
+[INFO] Building AutoMQ S3 Sink Connector 12.1.13                          [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.9.8.3:check (default-cli) > :spotbugs @ s3-sink-connector >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.8.3:spotbugs (spotbugs) @ s3-sink-connector ---
+[INFO] No files found to run spotbugs; check compile phase has been run.
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.8.3:check (default-cli) < :spotbugs @ s3-sink-connector <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.8.3:check (default-cli) @ s3-sink-connector ---
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-common >-----------
+[INFO] Building kafka-connect-storage-common 12.0.14                      [2/6]
+[INFO]   from kafka-connect-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.9.8.3:check (default-cli) > :spotbugs @ kafka-connect-storage-common >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.8.3:spotbugs (spotbugs) @ kafka-connect-storage-common ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.8.3:check (default-cli) < :spotbugs @ kafka-connect-storage-common <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.8.3:check (default-cli) @ kafka-connect-storage-common ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-format >-----------
+[INFO] Building kafka-connect-storage-format 12.0.14                      [3/6]
+[INFO]   from kafka-connect-storage-format/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.9.8.3:check (default-cli) > :spotbugs @ kafka-connect-storage-format >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.8.3:spotbugs (spotbugs) @ kafka-connect-storage-format ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.8.3:check (default-cli) < :spotbugs @ kafka-connect-storage-format <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.8.3:check (default-cli) @ kafka-connect-storage-format ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-storage-core >------------
+[INFO] Building kafka-connect-storage-core 12.0.14                        [4/6]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.9.8.3:check (default-cli) > :spotbugs @ kafka-connect-storage-core >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.8.3:spotbugs (spotbugs) @ kafka-connect-storage-core ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.8.3:check (default-cli) < :spotbugs @ kafka-connect-storage-core <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.8.3:check (default-cli) @ kafka-connect-storage-core ---
+[INFO] BugInstance size is 22
+[INFO] Error size is 0
+[INFO] Total bugs: 22
+[ERROR] Medium: io.automq.connect.storage.StorageSinkConnectorConfig.AVRO_SUPPORTED_CODECS should be package protected [io.automq.connect.storage.StorageSinkConnectorConfig] At StorageSinkConnectorConfig.java:[line 106] MS_PKGPROTECT
+[ERROR] Medium: Unread public/protected field: io.automq.connect.storage.StorageSinkTestBase.context [io.automq.connect.storage.StorageSinkTestBase] At StorageSinkTestBase.java:[line 189] URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD
+[ERROR] Medium: Unread public/protected field: io.automq.connect.storage.StorageSinkTestBase.properties [io.automq.connect.storage.StorageSinkTestBase] At StorageSinkTestBase.java:[line 185] URF_UNREAD_PUBLIC_OR_PROTECTED_FIELD
+[ERROR] Medium: Unwritten public or protected field: io.automq.connect.storage.StorageSinkTestBase.url [io.automq.connect.storage.StorageSinkTestBase] At StorageSinkTestBase.java:[line 38] UWF_UNWRITTEN_PUBLIC_OR_PROTECTED_FIELD
+[ERROR] Medium: io.automq.connect.storage.StorageSinkTestBase$MockSinkTaskContext.assignment() may expose internal representation by returning StorageSinkTestBase$MockSinkTaskContext.assignment [io.automq.connect.storage.StorageSinkTestBase$MockSinkTaskContext] At StorageSinkTestBase.java:[line 248] EI_EXPOSE_REP
+[ERROR] Medium: io.automq.connect.storage.StorageSinkTestBase$MockSinkTaskContext.offsets() may expose internal representation by returning StorageSinkTestBase$MockSinkTaskContext.offsets [io.automq.connect.storage.StorageSinkTestBase$MockSinkTaskContext] At StorageSinkTestBase.java:[line 229] EI_EXPOSE_REP
+[ERROR] Medium: new io.automq.connect.storage.StorageSinkTestBase$MockSinkTaskContext(Set) may expose internal representation by storing an externally mutable object into StorageSinkTestBase$MockSinkTaskContext.assignment [io.automq.connect.storage.StorageSinkTestBase$MockSinkTaskContext] At StorageSinkTestBase.java:[line 205] EI_EXPOSE_REP2
+[ERROR] Medium: io.automq.connect.storage.StorageSinkTestBase$MockSinkTaskContext.setAssignment(Set) may expose internal representation by storing an externally mutable object into StorageSinkTestBase$MockSinkTaskContext.assignment [io.automq.connect.storage.StorageSinkTestBase$MockSinkTaskContext] At StorageSinkTestBase.java:[line 252] EI_EXPOSE_REP2
+[ERROR] Medium: io.automq.connect.storage.tools.SchemaSourceConnector.start(Map) may expose internal representation by storing an externally mutable object into SchemaSourceConnector.config [io.automq.connect.storage.tools.SchemaSourceConnector] At SchemaSourceConnector.java:[line 46] EI_EXPOSE_REP2
+[ERROR] Medium: Exception is caught when Exception is not thrown in io.automq.connect.storage.tools.SchemaSourceConnector.loadKafkaVersion() [io.automq.connect.storage.tools.SchemaSourceConnector] At SchemaSourceConnector.java:[line 38] REC_CATCH_EXCEPTION
+[ERROR] Medium: This write of the 64-bit primitive variable "count" may not be atomic [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 180] AT_NONATOMIC_64BIT_PRIMITIVE
+[ERROR] Medium: This write of the 64-bit primitive variable "intervalMs" may not be atomic [io.automq.connect.storage.tools.SchemaSourceTask, io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 162]Another occurrence at SchemaSourceTask.java:[line 165] AT_NONATOMIC_64BIT_PRIMITIVE
+[ERROR] Medium: This write of the 64-bit primitive variable "maxNumMsgs" may not be atomic [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 145] AT_NONATOMIC_64BIT_PRIMITIVE
+[ERROR] Medium: This write of the 64-bit primitive variable "seqno" may not be atomic [io.automq.connect.storage.tools.SchemaSourceTask, io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 175]Another occurrence at SchemaSourceTask.java:[line 177] AT_NONATOMIC_64BIT_PRIMITIVE
+[ERROR] Medium: Operation on the "seqno" shared variable in "SchemaSourceTask" class is not atomic [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 244] AT_NONATOMIC_OPERATIONS_ON_SHARED_VARIABLE
+[ERROR] Medium: Shared primitive variable "complexKeysHeaders" in one thread may not yield the value of the most recent write from another thread [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 147] AT_STALE_THREAD_WRITE_OF_PRIMITIVE
+[ERROR] Medium: Shared primitive variable "id" in one thread may not yield the value of the most recent write from another thread [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 143] AT_STALE_THREAD_WRITE_OF_PRIMITIVE
+[ERROR] Medium: Shared primitive variable "intervalNanos" in one thread may not yield the value of the most recent write from another thread [io.automq.connect.storage.tools.SchemaSourceTask, io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 163]Another occurrence at SchemaSourceTask.java:[line 166] AT_STALE_THREAD_WRITE_OF_PRIMITIVE
+[ERROR] Medium: Shared primitive variable "isOutputEnabled" in one thread may not yield the value of the most recent write from another thread [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 154] AT_STALE_THREAD_WRITE_OF_PRIMITIVE
+[ERROR] Medium: Shared primitive variable "multipleSchema" in one thread may not yield the value of the most recent write from another thread [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 146] AT_STALE_THREAD_WRITE_OF_PRIMITIVE
+[ERROR] Medium: Shared primitive variable "partitionCount" in one thread may not yield the value of the most recent write from another thread [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 149] AT_STALE_THREAD_WRITE_OF_PRIMITIVE
+[ERROR] Medium: Naked notify in io.automq.connect.storage.tools.SchemaSourceTask.stop() [io.automq.connect.storage.tools.SchemaSourceTask] At SchemaSourceTask.java:[line 258] NN_NAKED_NOTIFY
+[INFO] 
+
+
+To see bug detail using the Spotbugs GUI, use the following command "mvn spotbugs:gui"
+
+
+
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector 12.1.13 ................... SUCCESS [  0.847 s]
+[INFO] kafka-connect-storage-common 12.0.14 ............... SUCCESS [  2.480 s]
+[INFO] kafka-connect-storage-format 12.0.14 ............... SUCCESS [  1.536 s]
+[INFO] kafka-connect-storage-core 12.0.14 ................. FAILURE [  3.345 s]
+[INFO] kafka-connect-storage-partitioner 12.0.14 .......... SKIPPED
+[INFO] kafka-connect-s3 12.1.13 ........................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.327 s
+[INFO] Finished at: 2026-10-02T15:19:00+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:check (default-cli) on project kafka-connect-storage-core: failed with 22 bugs and 0 errors -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-storage-core

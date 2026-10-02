@@ -1,0 +1,27 @@
+Inspection timestamp: 2026-10-02T06:39:17Z
+Artifact: lib/kafka-connect-s3-12.1.13.jar
+Commands:
+  jar tf <jar> | rg 'S3Sink(Connector|Task|Config)'
+  javap -classpath <jar> -p -c io.confluent.connect.s3.S3SinkConnector io.confluent.connect.s3.S3SinkTask
+
+Observed classes:
+- io.confluent.connect.s3.S3SinkConnector extends org.apache.kafka.connect.sink.SinkConnector
+- io.confluent.connect.s3.S3SinkTask extends org.apache.kafka.connect.sink.SinkTask
+
+Observed connector methods:
+- taskClass() returns a Kafka Connect Task class.
+- taskConfigs(int) creates one configuration map per requested task.
+- config() delegates to S3SinkConnectorConfig.getConfig().
+
+Observed task behavior:
+- start(Map) constructs S3SinkConnectorConfig.
+- storage.class is read as a Class and passed to StorageFactory.createStorage.
+- format.class, keys.format.class and headers.format.class are instantiated through
+  Class.getConstructor(...).newInstance(...).
+- partitioner.class is instantiated through Class.newInstance().
+- the configured S3 bucket is checked before the task starts writing.
+- topic-partition writers are created for assigned Kafka TopicPartition values.
+- ErrantRecordReporter is requested from SinkTaskContext when supported.
+
+The main JAR also contains kafka-connect-s3-version.properties and Maven
+pom.properties identifying io.confluent:kafka-connect-s3:12.1.13.

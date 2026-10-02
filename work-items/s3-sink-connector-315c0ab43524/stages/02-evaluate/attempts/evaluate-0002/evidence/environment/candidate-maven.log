@@ -1,0 +1,70 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------< io.automq.connectorfactory.evaluate:s3-sink-e2e >-----------
+[INFO] Building Confluent S3 Sink behavior baseline 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ s3-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/02-evaluate/attempts/evaluate-0002/outputs/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ s3-sink-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ s3-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/02-evaluate/attempts/evaluate-0002/outputs/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ s3-sink-e2e ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ s3-sink-e2e ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [connector.runtime.profile], [connector.plugin.zip], [connector.evidence.dir] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.automq.connectorfactory.evaluate.S3SinkE2ETest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: Failed to load class "org.slf4j.impl.StaticMDCBinder".
+SLF4J: Defaulting to no-operation MDCAdapter implementation.
+SLF4J: See http://www.slf4j.org/codes.html#no_static_mdc_binder for further details.
+[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 139.4 s <<< FAILURE! -- in io.automq.connectorfactory.evaluate.S3SinkE2ETest
+[ERROR] io.automq.connectorfactory.evaluate.S3SinkE2ETest.errorRetryAndDlq -- Time elapsed: 57.60 s <<< FAILURE!
+java.lang.AssertionError: Timed out waiting for valid object; last value=[]
+	at io.automq.connectorfactory.evaluate.S3SinkE2ETest.awaitValue(S3SinkE2ETest.java:243)
+	at io.automq.connectorfactory.evaluate.S3SinkE2ETest.lambda$errorRetryAndDlq$24(S3SinkE2ETest.java:161)
+	at io.automq.connectorfactory.evaluate.S3SinkE2ETest.runScenario(S3SinkE2ETest.java:196)
+	at io.automq.connectorfactory.evaluate.S3SinkE2ETest.errorRetryAndDlq(S3SinkE2ETest.java:161)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   S3SinkE2ETest.errorRetryAndDlq:161->runScenario:196->lambda$errorRetryAndDlq$24:161->awaitValue:243 Timed out waiting for valid object; last value=[]
+[INFO] 
+[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:21 min
+[INFO] Finished at: 2026-10-02T14:49:35+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project s3-sink-e2e: There are test failures.
+[ERROR] 
+[ERROR] See /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/02-evaluate/attempts/evaluate-0002/outputs/e2e-tests/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
