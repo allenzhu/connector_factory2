@@ -2876,6 +2876,514 @@ def test_default_package_e2e_source_is_allowed(tmp_path: Path) -> None:
     assert _validate(attempt, project, baseline).status == "SUCCEEDED"
 
 
+@pytest.mark.parametrize(
+    "header",
+    [
+        "// Copyright 2020 Confluent Inc.\n",
+        "/* Confluent CCL */\n",
+        "/** Licensed under the Confluent Community License. */\n",
+        r"/* Confl\u0075ent Community License. */" "\n",
+        r"\u002f\u002a Copyright Confluent Inc. \u002a\u002f" "\n",
+        (
+            "/* Licensed under Apache-2.0.\n"
+            " * Copyright 2020 Confluent Inc.\n"
+            " */\n"
+        ),
+        (
+            "/* Licensed under Apache-2.0. */\n"
+            "/* See https://www.confluent.io/confluent-community-license. */\n"
+        ),
+    ],
+)
+def test_java_source_header_must_not_retain_confluent_comment(
+    tmp_path: Path, header: str
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        f"{header}package io.automq.demo;\nclass Demo {{}}\n", encoding="utf-8"
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(
+        MagicContractError, match="文件头不得保留包含 Confluent"
+    ):
+        _validate(attempt, project, baseline)
+
+
+def test_header_gate_only_applies_to_successful_magic_attempts(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "// Copyright Confluent Inc.\npackage io.automq.demo;\nclass Demo {}\n",
+        encoding="utf-8",
+    )
+    summary_path = attempt / "outputs/magic-summary.yaml"
+    summary = yaml.safe_load(summary_path.read_text(encoding="utf-8"))
+    summary["status"] = "NEEDS_HUMAN"
+    summary["issues"] = [
+        {"id": "MAGIC-HEADER-001", "category": "header", "summary": "待处理"}
+    ]
+    _write_yaml(summary_path, summary)
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "NEEDS_HUMAN"
+
+
+def test_xml_header_after_declaration_must_not_retain_confluent_comment(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    pom = project / "pom.xml"
+    pom.write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        "<!-- Licensed under Apache-2.0; Copyright Confluent Inc. -->\n"
+        + pom.read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(
+        MagicContractError, match="文件头不得保留包含 Confluent"
+    ):
+        _validate(attempt, project, baseline)
+
+
+@pytest.mark.parametrize(
+    ("relative", "content"),
+    [
+        (
+            "demo-plugin/src/main/resources/version.properties",
+            "# Copyright Confluent Inc.\nversion=1.0.0\n",
+        ),
+        (
+            "demo-plugin/src/main/resources/alternate.properties",
+            "! confluent community license\nversion=1.0.0\n",
+        ),
+        (
+            "demo-plugin/src/main/resources/config.yaml",
+            "# Confluent CCL\nname: demo\n",
+        ),
+        (
+            "demo-plugin/src/main/resources/config.yml",
+            "# confluent community license\nname: demo\n",
+        ),
+        (
+            "demo-plugin/src/main/resources/META-INF/services/com.example.Service",
+            "# Confluent CCL\ncom.example.Provider\n",
+        ),
+    ],
+)
+def test_config_header_must_not_retain_confluent_comment(
+    tmp_path: Path, relative: str, content: str
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    config = project / relative
+    config.parent.mkdir(parents=True, exist_ok=True)
+    config.write_text(content, encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(
+        MagicContractError, match="文件头不得保留包含 Confluent"
+    ):
+        _validate(attempt, project, baseline)
+
+
+def test_service_loader_properties_suffix_uses_service_comment_syntax(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    service_file = (
+        project / "demo-plugin/src/main/resources/META-INF/services/provider.properties"
+    )
+    service_file.parent.mkdir(parents=True, exist_ok=True)
+    service_file.write_text(
+        "! Confluent CCL\ncom.example.Provider\n", encoding="utf-8"
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_header_gate_scans_assembly_xml(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    descriptor = project / "distribution/src/assembly/distribution.xml"
+    descriptor.parent.mkdir(parents=True)
+    descriptor.write_text(
+        "<!-- Confluent Community License -->\n<assembly/>\n", encoding="utf-8"
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="文件头不得保留包含 Confluent"):
+        _validate(attempt, project, baseline)
+
+
+def test_header_gate_ignores_root_pom_default_resource_directory(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    config = project / "src/main/resources/unrelated.properties"
+    config.parent.mkdir(parents=True)
+    config.write_text("# Confluent CCL\nname=demo\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_header_gate_ignores_default_roots_of_pom_packaging_module(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    distribution_pom = project / "distribution/pom.xml"
+    distribution_pom.write_text(
+        distribution_pom.read_text(encoding="utf-8").replace(
+            "<version>1.0.0</version>",
+            "<version>1.0.0</version><packaging>pom</packaging>",
+            1,
+        ),
+        encoding="utf-8",
+    )
+    for relative, content in (
+        (
+            "distribution/src/main/resources/default.properties",
+            "# Confluent CCL\nname=demo\n",
+        ),
+        (
+            "distribution/src/test/resources/default.yaml",
+            "# Confluent Community License\nname: demo\n",
+        ),
+    ):
+        path = project / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_header_gate_scans_explicit_roots_of_pom_packaging_module(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    distribution_pom = project / "distribution/pom.xml"
+    distribution_pom.write_text(
+        distribution_pom.read_text(encoding="utf-8").replace(
+            "</project>",
+            """
+  <packaging>pom</packaging>
+  <build>
+    <sourceDirectory>generated-source</sourceDirectory>
+    <resources><resource><directory>runtime-resources</directory></resource></resources>
+    <testSourceDirectory>generated-test-source</testSourceDirectory>
+    <testResources><testResource><directory>runtime-test-resources</directory></testResource></testResources>
+  </build>
+</project>""",
+            1,
+        ),
+        encoding="utf-8",
+    )
+    resource = project / "distribution/runtime-resources/settings.properties"
+    resource.parent.mkdir(parents=True, exist_ok=True)
+    resource.write_text("# Copyright Confluent Inc.\nname=demo\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(
+        MagicContractError,
+        match="distribution/runtime-resources/settings.properties",
+    ):
+        _validate(attempt, project, baseline)
+
+    resource.write_text("name=demo\n", encoding="utf-8")
+    source = project / "distribution/generated-source/demo/Explicit.java"
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_text(
+        "// Confluent CCL\npackage demo;\nclass Explicit {}\n", encoding="utf-8"
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(
+        MagicContractError,
+        match="distribution/generated-source/demo/Explicit.java",
+    ):
+        _validate(attempt, project, baseline)
+
+
+def test_header_gate_scans_custom_maven_resource_root(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    module = project / "demo-plugin"
+    pom = module / "pom.xml"
+    pom.write_text(
+        pom.read_text(encoding="utf-8").replace(
+            "</project>",
+            "<build><resources><resource><directory>runtime-config</directory>"
+            "</resource></resources></build></project>",
+        ),
+        encoding="utf-8",
+    )
+    config = module / "runtime-config/settings.properties"
+    config.parent.mkdir(parents=True)
+    config.write_text("# Copyright Confluent Inc.\nname=demo\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="文件头不得保留包含 Confluent"):
+        _validate(attempt, project, baseline)
+
+
+def test_header_gate_scans_active_profile_resource_root(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    module = project / "demo-plugin"
+    pom = module / "pom.xml"
+    pom.write_text(
+        pom.read_text(encoding="utf-8").replace(
+            "</project>",
+            "<profiles><profile><id>header-resources</id><build><resources>"
+            "<resource><directory>profile-resources</directory></resource>"
+            "</resources></build></profile></profiles></project>",
+        ),
+        encoding="utf-8",
+    )
+    config = module / "profile-resources/settings.yaml"
+    config.parent.mkdir(parents=True)
+    config.write_text("# Confluent CCL\nname: demo\n", encoding="utf-8")
+    build_path = attempt / "outputs/build-summary.yaml"
+    build = yaml.safe_load(build_path.read_text(encoding="utf-8"))
+    build["command"] += " -P header-resources"
+    build["source_normalization"]["command"] += " -P header-resources"
+    _write_yaml(build_path, build)
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="文件头不得保留包含 Confluent"):
+        _validate(attempt, project, baseline)
+
+
+def test_header_gate_ignores_inactive_profile_resource_root(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    module = project / "demo-plugin"
+    pom = module / "pom.xml"
+    pom.write_text(
+        pom.read_text(encoding="utf-8").replace(
+            "</project>",
+            "<profiles><profile><id>header-resources</id><build><resources>"
+            "<resource><directory>profile-resources</directory></resource>"
+            "</resources></build></profile></profiles></project>",
+        ),
+        encoding="utf-8",
+    )
+    config = module / "profile-resources/settings.yaml"
+    config.parent.mkdir(parents=True)
+    config.write_text("# Confluent CCL\nname: demo\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_header_gate_uses_custom_e2e_contract_path(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    original = project / "e2e-tests/test-contract.yaml"
+    custom = project / "e2e-tests/config/test-contract.yaml"
+    custom.parent.mkdir(parents=True)
+    original.rename(custom)
+    migration_path = attempt / "outputs/e2e-migration.yaml"
+    migration = yaml.safe_load(migration_path.read_text(encoding="utf-8"))
+    migration["test_contract"] = "e2e-tests/config/test-contract.yaml"
+    _write_yaml(migration_path, migration)
+    custom.write_text(
+        "# Confluent Community License\n" + custom.read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="文件头不得保留包含 Confluent"):
+        _validate(attempt, project, baseline)
+
+
+def test_header_gate_does_not_scan_unconfigured_or_documentation_files(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    for relative, content in (
+        (
+            "demo-plugin/notes/Legacy.java",
+            "// Copyright Confluent Inc.\nclass Legacy {}\n",
+        ),
+        (
+            "demo-plugin/notes/descriptor.xml",
+            "<!-- Confluent CCL --><notes/>\n",
+        ),
+        (
+            "demo-plugin/docs/README.md",
+            "# Confluent Community License\n",
+        ),
+        (
+            "demo-plugin/src/main/resources/manifest.json",
+            '{"vendor":"Confluent"}\n',
+        ),
+    ):
+        path = project / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_xml_processing_instruction_ends_header_before_later_comment(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    pom = project / "pom.xml"
+    pom.write_text(
+        "<?xml-stylesheet type=\"text/xsl\" href=\"style.xsl\"?>\n"
+        "<!-- Confluent CCL -->\n"
+        + pom.read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_header_gate_handles_utf8_bom_and_utf16_resources(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    resources = project / "demo-plugin/src/main/resources"
+    resources.mkdir(parents=True, exist_ok=True)
+    (resources / "utf8.properties").write_bytes(
+        b"\xef\xbb\xbf# Confluent CCL\nname=demo\n"
+    )
+    (resources / "utf16.xml").write_bytes(
+        "<!-- Copyright Confluent Inc. -->\n<config/>\n".encode("utf-16")
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="文件头不得保留包含 Confluent"):
+        _validate(attempt, project, baseline)
+
+
+def test_yaml_header_comments_after_document_marker_are_checked(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    config = project / "demo-plugin/src/main/resources/config.yaml"
+    config.parent.mkdir(parents=True, exist_ok=True)
+    config.write_text(
+        "%YAML 1.2\n---\n# Confluent CCL\nname: demo\n", encoding="utf-8"
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="文件头不得保留包含 Confluent"):
+        _validate(attempt, project, baseline)
+
+
+@pytest.mark.parametrize("marker", ["--- # Confluent CCL", "%YAML 1.2 # Confluent CCL"])
+def test_yaml_header_comments_on_directive_lines_are_checked(
+    tmp_path: Path, marker: str
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    config = project / "demo-plugin/src/main/resources/config.yaml"
+    config.parent.mkdir(parents=True, exist_ok=True)
+    config.write_text(f"{marker}\nname: demo\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="文件头不得保留包含 Confluent"):
+        _validate(attempt, project, baseline)
+
+
+def test_e2e_yaml_header_comments_after_document_marker_are_checked(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    contract = project / "e2e-tests/test-contract.yaml"
+    contract.write_text(
+        "---\n# Confluent Community License\n"
+        + contract.read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="文件头不得保留包含 Confluent"):
+        _validate(attempt, project, baseline)
+
+
+def test_header_gate_skips_binary_files_with_known_text_suffix(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    binary = project / "demo-plugin/src/main/resources/opaque.properties"
+    binary.parent.mkdir(parents=True, exist_ok=True)
+    binary.write_bytes(b"\x00\x01Confluent\xff\xfe")
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_confluent_text_after_first_java_token_is_outside_header_gate(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
+    source.write_text(
+        "/* Licensed under Apache-2.0. */\n"
+        "package io.automq.demo;\n"
+        "// Confluent is part of this runtime note.\n"
+        'class Demo { String vendor = "Confluent"; }\n',
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_confluent_text_outside_supported_header_comments_is_allowed(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    resources = project / "demo-plugin/src/main/resources"
+    resources.mkdir(parents=True, exist_ok=True)
+    (resources / "runtime.properties").write_text(
+        "name=demo\n# confluent.optional.setting=true\n",
+        encoding="utf-8",
+    )
+    (resources / "runtime.yaml").write_text(
+        "image: confluentinc/cp-kafka-connect:7.9.6\n"
+        "# Confluent original runtime metadata.\n",
+        encoding="utf-8",
+    )
+    (resources / "manifest.json").write_text(
+        '{"vendor": "Confluent"}\n', encoding="utf-8"
+    )
+    (project / "README.md").write_text(
+        "# Confluent-compatible connector\n", encoding="utf-8"
+    )
+    idea_file = project / ".idea/header.xml"
+    idea_file.parent.mkdir()
+    idea_file.write_text(
+        "<!-- Copyright Confluent Inc. -->\n<project/>\n", encoding="utf-8"
+    )
+    pom = project / "pom.xml"
+    pom.write_text(
+        pom.read_text(encoding="utf-8").replace(
+            "</project>",
+            "<!-- Confluent dependency context. --></project>",
+        ),
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
+def test_pom_confluent_coordinates_are_not_header_comments(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    pom = project / "pom.xml"
+    pom.write_text(
+        pom.read_text(encoding="utf-8").replace(
+            "<groupId>io.automq.connectors</groupId>",
+            "<groupId>io.confluent.connectors</groupId>",
+            1,
+        ),
+        encoding="utf-8",
+    )
+    _refresh_fingerprint(attempt, project)
+
+    assert _validate(attempt, project, baseline).status == "SUCCEEDED"
+
+
 def test_java_source_line_must_not_exceed_120_columns(tmp_path: Path) -> None:
     attempt, project, baseline = _fixture(tmp_path)
     source = project / "demo-plugin/src/main/java/io/automq/demo/Demo.java"
@@ -4435,6 +4943,68 @@ def test_custom_production_resource_root_is_scanned(tmp_path: Path) -> None:
     )
 
     with pytest.raises(MagicContractError, match="迁移前的私有 package"):
+        _validate(attempt, project, baseline)
+
+
+def test_build_helper_production_resource_root_is_header_scanned(
+    tmp_path: Path,
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    source_pom = project / "demo-plugin/pom.xml"
+    source_pom.write_text(
+        source_pom.read_text(encoding="utf-8").replace(
+            "</project>",
+            """
+<build><plugins><plugin>
+  <artifactId>build-helper-maven-plugin</artifactId>
+  <executions><execution><goals><goal>add-resource</goal></goals>
+    <configuration><resources><resource><directory>generated-resources</directory>
+    </resource></resources></configuration>
+  </execution></executions>
+</plugin></plugins></build>
+</project>""",
+        ),
+        encoding="utf-8",
+    )
+    resource = project / "demo-plugin/generated-resources/settings.properties"
+    resource.parent.mkdir(parents=True)
+    resource.write_text("# Confluent CCL\nname=demo\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(
+        MagicContractError,
+        match="demo-plugin/generated-resources/settings.properties",
+    ):
+        _validate(attempt, project, baseline)
+
+
+def test_build_helper_test_resource_root_is_header_scanned(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    e2e_pom = project / "e2e-tests/pom.xml"
+    e2e_pom.write_text(
+        e2e_pom.read_text(encoding="utf-8").replace(
+            "</project>",
+            """
+<build><plugins><plugin>
+  <artifactId>build-helper-maven-plugin</artifactId>
+  <executions><execution><goals><goal>add-test-resource</goal></goals>
+    <configuration><resources><resource><directory>generated-test-resources</directory>
+    </resource></resources></configuration>
+  </execution></executions>
+</plugin></plugins></build>
+</project>""",
+        ),
+        encoding="utf-8",
+    )
+    resource = project / "e2e-tests/generated-test-resources/config.yaml"
+    resource.parent.mkdir(parents=True)
+    resource.write_text("# Confluent Community License\nname: demo\n", encoding="utf-8")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(
+        MagicContractError,
+        match="e2e-tests/generated-test-resources/config.yaml",
+    ):
         _validate(attempt, project, baseline)
 
 

@@ -64,6 +64,15 @@ description: 从已成功评估的 Kafka Connect 插件恢复可读源码，解�
   已迁移插件自有或私有实现的旧包名。
 - 生成的 Java 类注释只保留长期有用的语义或设计说明，不写反编译工具、源码恢复步骤、包迁移
   过程等执行信息；没有必要说明的内容时不写类注释。移除同包类型 import 和未使用 import。
+- 对改写工程实际参与 Maven 构建、运行或 E2E 的文件，按各自格式的注释语法检查文件头；删除
+  内容包含 `Confluent`（大小写不敏感）的完整头部注释，包括 Confluent copyright、Confluent
+  CCL 和 Confluent Community License 注释。门禁覆盖已解析的 source/test source root 中的 Java、
+  标准 Maven/build-helper resource/test-resource root 中的 XML、properties、YAML，以及 POM、assembly
+  XML、ServiceLoader 文件和 E2E `test-contract.yaml`。文件头到该格式的首个实际代码或配置内容为止；
+  XML declaration 不属于注释内容。若目标内容与 Apache-2.0 位于同一注释块，可以删除整个注释块，无需拆分保留
+  Apache-2.0。不要据此修改正文注释、代码、字符串、XML 元素、配置值或 original runtime 审计
+  元数据字段；文件头注释仍按本规则清理。具体门禁格式和路径范围见
+  [references/magic-contracts.md](references/magic-contracts.md)。
 - 源码工程生成完成后，对各 Maven module 的生产 Java 源和测试 Java 源执行一次 OpenRewrite
   源码归一化；按顺序启用 `org.openrewrite.java.RemoveUnusedImports` 和
   `org.openrewrite.java.format.AutoFormat`，先移除未使用 import，再做最终格式化。只使用固定
