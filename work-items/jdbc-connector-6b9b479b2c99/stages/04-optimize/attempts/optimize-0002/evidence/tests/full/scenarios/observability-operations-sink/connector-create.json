@@ -1,0 +1,25 @@
+{
+  "name" : "observability-operations-sink",
+  "config" : {
+    "connector.class" : "io.automq.connect.jdbc.JdbcSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "observability-operations",
+    "connection.url" : "jdbc:sqlite:/data/jdbc-e2e.db",
+    "table.name.format" : "observability_sink",
+    "auto.create" : "true",
+    "auto.evolve" : "true",
+    "insert.mode" : "insert",
+    "pk.mode" : "none",
+    "batch.size" : "1",
+    "max.retries" : "5",
+    "retry.backoff.ms" : "500",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable" : "true",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "observability-operations-sink"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

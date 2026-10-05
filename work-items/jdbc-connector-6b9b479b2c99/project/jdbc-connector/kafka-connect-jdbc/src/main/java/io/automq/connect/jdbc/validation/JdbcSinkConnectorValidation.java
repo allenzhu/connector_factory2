@@ -1,0 +1,96 @@
+package io.automq.connect.jdbc.validation;
+
+import io.automq.connect.jdbc.dialect.DatabaseDialect;
+import io.automq.connect.jdbc.dialect.DatabaseDialects;
+import io.automq.connect.jdbc.sink.JdbcSinkConfig;
+import org.apache.kafka.common.config.Config;
+import org.apache.kafka.common.config.ConfigValue;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+
+import static io.automq.connect.jdbc.sink.JdbcSinkConfig.DELETE_ENABLED;
+import static io.automq.connect.jdbc.sink.JdbcSinkConfig.PK_MODE;
+import static io.automq.connect.jdbc.sink.JdbcSinkConfig.CONNECTION_URL;
+import static io.automq.connect.jdbc.sink.JdbcSinkConfig.PrimaryKeyMode.RECORD_KEY;
+
+public class JdbcSinkConnectorValidation extends AbstractJdbcConnectorValidation {
+    private static final Logger log = LoggerFactory.getLogger(JdbcSinkConnectorValidation.class);
+    protected JdbcSinkConfig config;
+    private final Map<String, String> connectorConfigs;
+
+    public JdbcSinkConnectorValidation(JdbcSinkConfig config,
+                                       Config validationResult) {
+        this.config = config;
+        this.validationResult = validationResult;
+        this.connectorConfigs = null;
+    }
+
+    public JdbcSinkConnectorValidation(Map<String, String> connectorConfigs) {
+        this.connectorConfigs = connectorConfigs;
+    }
+
+    public Config validate() {
+        // First validate all configs to populate validationResult
+        validateAll();
+
+        // Always validate delete.enabled and pk.mode relationship
+        validateDeleteEnabledPkMode();
+
+        // Only try to connect if there are no errors so far
+        if (!hasErrors()) {
+            // Now we can safely create the config object
+            if (config == null && connectorConfigs != null) {
+                config = new JdbcSinkConfig(connectorConfigs);
+            }
+            validateConnection(CONNECTION_URL);
+        }
+
+        if (hasErrors()) {
+            log.info("Validation failed");
+        } else {
+            log.info("Validation succeeded");
+        }
+
+        return this.validationResult;
+    }
+
+    private void validateAll() {
+        if (validationResult == null && connectorConfigs != null) {
+            Map<String, ConfigValue> configValuesMap = JdbcSinkConfig.CONFIG_DEF
+            .validateAll(connectorConfigs);
+            List<ConfigValue> configValues = new ArrayList<>(configValuesMap.values());
+            validationResult = new Config(configValues);
+        }
+    }
+
+    private void validateDeleteEnabledPkMode() {
+        configValue(validationResult, DELETE_ENABLED)
+        .filter(deleteEnabled -> Boolean.TRUE.equals(deleteEnabled.value()))
+        .ifPresent(deleteEnabled -> configValue(validationResult, PK_MODE)
+        .ifPresent(pkMode -> {
+            if (!RECORD_KEY.name().toLowerCase(Locale.ROOT).equals(pkMode.value())
+            && !RECORD_KEY.name().toUpperCase(Locale.ROOT).equals(pkMode.value())) {
+                String conflictMsg = "Deletes are only supported for pk.mode record_key";
+                pkMode.addErrorMessage(conflictMsg);
+                deleteEnabled.addErrorMessage(conflictMsg);
+            }
+        }));
+    }
+
+    @Override
+    protected DatabaseDialect createDialect() {
+        return config.dialectName != null && !config.dialectName.trim().isEmpty()
+        ? DatabaseDialects.create(config.dialectName, config)
+        : DatabaseDialects.findBestFor(config.connectionUrl, config);
+    }
+
+    private boolean hasErrors() {
+        return validationResult.configValues().stream()
+        .anyMatch(configValue -> !configValue.errorMessages().isEmpty());
+    }
+}

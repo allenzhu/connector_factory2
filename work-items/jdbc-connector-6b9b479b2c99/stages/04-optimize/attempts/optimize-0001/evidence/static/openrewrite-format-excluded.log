@@ -1,0 +1,70 @@
+TEMP_PROJECT=/tmp/jdbc-format-exclude.HGGFNm/project
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< io.automq:kafka-connect-jdbc >--------------------
+[INFO] Building JDBC Connector implementation 10.9.9
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:dryRun (default-cli) > process-test-classes @ kafka-connect-jdbc >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-jdbc ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-jdbc ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 81 source files with javac [debug release 17] to target/classes
+[WARNING] /private/tmp/jdbc-format-exclude.HGGFNm/project/kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/dialect/DatabaseDialects.java:[61,9] java.security ?? java.security.AccessController ???, ???????
+[INFO] /private/tmp/jdbc-format-exclude.HGGFNm/project/kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/dialect/GenericDatabaseDialect.java: /private/tmp/jdbc-format-exclude.HGGFNm/project/kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/dialect/GenericDatabaseDialect.java?????????? API?
+[INFO] /private/tmp/jdbc-format-exclude.HGGFNm/project/kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/dialect/GenericDatabaseDialect.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-jdbc ---
+[INFO] skip non existing resourceDirectory /private/tmp/jdbc-format-exclude.HGGFNm/project/kafka-connect-jdbc/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-jdbc ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< rewrite:6.46.1:dryRun (default-cli) < process-test-classes @ kafka-connect-jdbc <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRun (default-cli) @ kafka-connect-jdbc ---
+[INFO] Using active recipe(s) [org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [JDBC Connector implementation] Resolving Poms...
+[INFO] Project [JDBC Connector implementation] Parsing source files
+[INFO] Running recipe(s)...
+[ERROR] The recipe produced an error. Please report this to the recipe author.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.079 s
+[INFO] Finished at: 2026-10-03T14:43:20+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.openrewrite.maven:rewrite-maven-plugin:6.46.1:dryRun (default-cli) on project kafka-connect-jdbc: Execution default-cli of goal org.openrewrite.maven:rewrite-maven-plugin:6.46.1:dryRun failed: Error while visiting kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/util/RecordDestination.java: java.lang.IllegalArgumentException: The child was not found in the sourceFile. Are you sure the passed in cursor's value contains the child and you are not searching for a mutated element in a non-mutated Cursor value?
+[ERROR]   org.openrewrite.java.service.SourcePositionService.positionOfChild(SourcePositionService.java:434)
+[ERROR]   org.openrewrite.java.service.SourcePositionService.columnsOf(SourcePositionService.java:90)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.shouldWrap(WrappingAndBracesVisitor.java:529)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.lambda$visitContainer$1(WrappingAndBracesVisitor.java:89)
+[ERROR]   org.openrewrite.internal.ListUtils.map(ListUtils.java:206)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.visitContainer(WrappingAndBracesVisitor.java:84)
+[ERROR]   org.openrewrite.java.JavaVisitor.visitMethodInvocation(JavaVisitor.java:917)
+[ERROR]   org.openrewrite.java.JavaIsoVisitor.visitMethodInvocation(JavaIsoVisitor.java:239)
+[ERROR]   org.openrewrite.java.JavaIsoVisitor.visitMethodInvocation(JavaIsoVisitor.java:30)
+[ERROR]   org.openrewrite.java.tree.J$MethodInvocation.acceptJava(J.java:4332)
+[ERROR]   org.openrewrite.java.tree.J.accept(J.java:55)
+[ERROR]   org.openrewrite.TreeVisitor.visit(TreeVisitor.java:242)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.visit(WrappingAndBracesVisitor.java:461)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.visit(WrappingAndBracesVisitor.java:48)
+[ERROR]   org.openrewrite.TreeVisitor.visit(TreeVisitor.java:154)
+[ERROR]   org.openrewrite.java.JavadocVisitor.javaVisitorVisit(JavadocVisitor.java:38)
+[ERROR]   ...
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginExecutionException
+
+EXIT_CODE=1

@@ -1,0 +1,7 @@
+Evaluate 的 9 个 BASELINE_PASSED 场景全部登记并迁移到同一个 JDBC contract test：
+source-basic-record、sink-auto-create、task-assignment、offset-recovery、
+batching-backpressure、schema-evolution、observability-operations、
+connect-worker-recovery、kafka-recovery。测试使用 Apache Kafka Connect 3.9.1
+rewritten profile；原始 Confluent profile 仅保留在 test-contract 审计元数据。
+E2E rewritten smoke: mvn -B verify -Dconnector.plugin.zip=/absolute/path/distribution/target/jdbc-connector-10.9.9.zip -Dconnector.runtime.profile=rewritten
+Result: BUILD SUCCESS; JdbcConnectorContractTest 2 tests, 0 failures/errors/skips.

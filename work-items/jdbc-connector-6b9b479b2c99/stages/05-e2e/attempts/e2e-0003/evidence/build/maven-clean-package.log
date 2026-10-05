@@ -1,0 +1,95 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ JDBC Connector                                              [pom]
+[INFO] JDBC Connector implementation                                      [jar]
+[INFO] jdbc-connector-distribution                                        [pom]
+[INFO] jdbc-connector-e2e                                                 [jar]
+[INFO] 
+[INFO] ----------------------< io.automq:jdbc-connector >----------------------
+[INFO] Building AutoMQ JDBC Connector 10.9.9                              [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jdbc-connector ---
+[INFO] 
+[INFO] --------------------< io.automq:kafka-connect-jdbc >--------------------
+[INFO] Building JDBC Connector implementation 10.9.9                      [2/4]
+[INFO]   from kafka-connect-jdbc/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-jdbc ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-jdbc ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-jdbc ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 81 source files with javac [debug release 17] to target/classes
+[WARNING] /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/dialect/DatabaseDialects.java:[61,9] java.security ?? java.security.AccessController ???, ???????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/dialect/GenericDatabaseDialect.java: /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/dialect/GenericDatabaseDialect.java?????????? API?
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/dialect/GenericDatabaseDialect.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-jdbc ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/kafka-connect-jdbc/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-jdbc ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.0:test (default-test) @ kafka-connect-jdbc ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-jdbc ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/kafka-connect-jdbc/target/kafka-connect-jdbc-10.9.9.jar
+[INFO] 
+[INFO] ---------------< io.automq:jdbc-connector-distribution >----------------
+[INFO] Building jdbc-connector-distribution 10.9.9                        [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jdbc-connector-distribution ---
+[INFO] 
+[INFO] --- assembly:3.7.1:single (distribution-zip) @ jdbc-connector-distribution ---
+[INFO] Reading assembly descriptor: src/assembly/distribution.xml
+[INFO] Building zip: /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/distribution/target/jdbc-connector-10.9.9.zip
+[INFO] 
+[INFO] --------------------< io.automq:jdbc-connector-e2e >--------------------
+[INFO] Building jdbc-connector-e2e 10.9.9                                 [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jdbc-connector-e2e ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ jdbc-connector-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ jdbc-connector-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ jdbc-connector-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ jdbc-connector-e2e ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.0:test (default-test) @ jdbc-connector-e2e ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ jdbc-connector-e2e ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/project/jdbc-connector/e2e-tests/target/jdbc-connector-e2e-10.9.9.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ JDBC Connector 10.9.9:
+[INFO] 
+[INFO] AutoMQ JDBC Connector .............................. SUCCESS [  0.084 s]
+[INFO] JDBC Connector implementation ...................... SUCCESS [  2.050 s]
+[INFO] jdbc-connector-distribution ........................ SUCCESS [  0.526 s]
+[INFO] jdbc-connector-e2e ................................. SUCCESS [  0.312 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.026 s
+[INFO] Finished at: 2026-10-03T18:46:19+08:00
+[INFO] ------------------------------------------------------------------------

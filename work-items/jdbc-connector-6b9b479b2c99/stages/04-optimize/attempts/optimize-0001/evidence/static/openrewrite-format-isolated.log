@@ -1,0 +1,94 @@
+TEMP_PROJECT=/tmp/jdbc-format-check.ZhgWru/project
+$ mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork -Drewrite.configLocation=/tmp/jdbc-format-check.ZhgWru/rewrite.yml ...
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ JDBC Connector                                              [pom]
+[INFO] JDBC Connector implementation                                      [jar]
+[INFO] jdbc-connector-distribution                                        [pom]
+[INFO] jdbc-connector-e2e                                                 [jar]
+[INFO] 
+[INFO] ----------------------< io.automq:jdbc-connector >----------------------
+[INFO] Building AutoMQ JDBC Connector 10.9.9                              [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ jdbc-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:jdbc-connector:10.9.9
+[INFO] 
+[INFO] --------------------< io.automq:kafka-connect-jdbc >--------------------
+[INFO] Building JDBC Connector implementation 10.9.9                      [2/4]
+[INFO]   from kafka-connect-jdbc/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-jdbc ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:kafka-connect-jdbc:10.9.9
+[INFO] 
+[INFO] ---------------< io.automq:jdbc-connector-distribution >----------------
+[INFO] Building jdbc-connector-distribution 10.9.9                        [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ jdbc-connector-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:jdbc-connector-distribution:10.9.9
+[INFO] 
+[INFO] --------------------< io.automq:jdbc-connector-e2e >--------------------
+[INFO] Building jdbc-connector-e2e 10.9.9                                 [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ jdbc-connector-e2e ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [AutoMQ JDBC Connector] Resolving Poms...
+[INFO] Project [AutoMQ JDBC Connector] Parsing source files
+[INFO] Project [JDBC Connector implementation] Parsing source files
+[INFO] Project [jdbc-connector-distribution] Parsing source files
+[INFO] Project [jdbc-connector-e2e] Parsing source files
+[INFO] Running recipe(s)...
+[ERROR] The recipe produced an error. Please report this to the recipe author.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ JDBC Connector 10.9.9:
+[INFO] 
+[INFO] AutoMQ JDBC Connector .............................. SUCCESS [  0.285 s]
+[INFO] JDBC Connector implementation ...................... SUCCESS [  0.030 s]
+[INFO] jdbc-connector-distribution ........................ SUCCESS [  0.004 s]
+[INFO] jdbc-connector-e2e ................................. FAILURE [  7.013 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.419 s
+[INFO] Finished at: 2026-10-03T14:37:40+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork (default-cli) on project jdbc-connector-e2e: Execution default-cli of goal org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork failed: Error while visiting kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/util/ExpressionBuilder.java: java.lang.IllegalArgumentException: The child was not found in the sourceFile. Are you sure the passed in cursor's value contains the child and you are not searching for a mutated element in a non-mutated Cursor value?
+[ERROR]   org.openrewrite.java.service.SourcePositionService.positionOfChild(SourcePositionService.java:434)
+[ERROR]   org.openrewrite.java.service.SourcePositionService.columnsOf(SourcePositionService.java:90)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.shouldWrap(WrappingAndBracesVisitor.java:529)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.lambda$visitContainer$1(WrappingAndBracesVisitor.java:89)
+[ERROR]   org.openrewrite.internal.ListUtils.map(ListUtils.java:206)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.visitContainer(WrappingAndBracesVisitor.java:84)
+[ERROR]   org.openrewrite.java.JavaVisitor.visitMethodInvocation(JavaVisitor.java:917)
+[ERROR]   org.openrewrite.java.JavaIsoVisitor.visitMethodInvocation(JavaIsoVisitor.java:239)
+[ERROR]   org.openrewrite.java.JavaIsoVisitor.visitMethodInvocation(JavaIsoVisitor.java:30)
+[ERROR]   org.openrewrite.java.tree.J$MethodInvocation.acceptJava(J.java:4332)
+[ERROR]   org.openrewrite.java.tree.J.accept(J.java:55)
+[ERROR]   org.openrewrite.TreeVisitor.visit(TreeVisitor.java:242)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.visit(WrappingAndBracesVisitor.java:461)
+[ERROR]   org.openrewrite.java.format.WrappingAndBracesVisitor.visit(WrappingAndBracesVisitor.java:48)
+[ERROR]   org.openrewrite.TreeVisitor.visit(TreeVisitor.java:154)
+[ERROR]   org.openrewrite.java.JavadocVisitor.javaVisitorVisit(JavadocVisitor.java:38)
+[ERROR]   ...
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/PluginExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :jdbc-connector-e2e
+
+EXIT_CODE=1

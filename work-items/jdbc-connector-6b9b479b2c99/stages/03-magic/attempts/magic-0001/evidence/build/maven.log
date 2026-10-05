@@ -1,0 +1,5 @@
+命令：mvn -B clean package -DskipTests
+结果：exit_code=0，四个 reactor 项目均 SUCCESS；kafka-connect-jdbc 编译 81 个生产类，
+distribution 生成 jdbc-connector-10.9.9.zip，e2e-tests 测试源码编译成功。最新构建确认
+JAR 中包含迁移后的 io.automq ServiceLoader 文件。
+构建后将清理所有 target、JAR、ZIP 和 class 临时产物。

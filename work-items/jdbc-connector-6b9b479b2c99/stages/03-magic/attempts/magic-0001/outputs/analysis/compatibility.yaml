@@ -1,0 +1,44 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.jdbc.JdbcSinkConnector
+    implementation_class: io.automq.connect.jdbc.JdbcSinkConnector
+    type: sink
+    verified: true
+  - original_class: io.confluent.connect.jdbc.sink.JdbcSinkTask
+    implementation_class: io.automq.connect.jdbc.sink.JdbcSinkTask
+    type: sink-task
+    verified: true
+  - original_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    implementation_class: io.automq.connect.jdbc.JdbcSourceConnector
+    type: source
+    verified: true
+  - original_class: io.confluent.connect.jdbc.source.JdbcSourceTask
+    implementation_class: io.automq.connect.jdbc.source.JdbcSourceTask
+    type: source-task
+    verified: true
+package_migration:
+  original_prefix: io.confluent.connect.jdbc
+  rewritten_prefix: io.automq.connect.jdbc
+  mappings:
+    - from: io.confluent.connect.jdbc
+      to: io.automq.connect.jdbc
+      source_module: kafka-connect-jdbc
+dynamic_references:
+  - kind: service_loader
+    evaluate_reference: service_loaders[0]
+    original: io.confluent.connect.jdbc.JdbcSinkConnector
+    rewritten: io.automq.connect.jdbc.JdbcSinkConnector
+    verified: true
+  - kind: service_loader
+    evaluate_reference: service_loaders[1]
+    original: io.confluent.connect.jdbc.JdbcSourceConnector
+    rewritten: io.automq.connect.jdbc.JdbcSourceConnector
+    verified: true
+  - kind: service_loader
+    evaluate_reference: service_loaders[2]
+    original: io.confluent.connect.jdbc.dialect.DatabaseDialectProvider
+    rewritten: io.automq.connect.jdbc.dialect.DatabaseDialectProvider
+    verified: true
+breaking_changes:
+  - 原始 io.confluent.connect.jdbc 实现入口不再保留，Connect 入口改为 io.automq.connect.jdbc。
+unresolved: []

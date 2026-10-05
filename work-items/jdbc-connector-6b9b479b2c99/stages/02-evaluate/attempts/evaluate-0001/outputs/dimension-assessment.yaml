@@ -1,0 +1,35 @@
+schema_version: 1
+dimensions:
+  - id: data_mapping
+    assessment: Source 产生了带 struct schema 的字段和 null 值，sink 按字段类型自动建表并写入 SQLite。
+    scenario_ids: [source-basic-record, sink-auto-create]
+  - id: task_assignment
+    assessment: REST 发现两个 connector，source 与 sink 各分配一个 task 并进入 RUNNING。
+    scenario_ids: [task-assignment]
+  - id: offset_recovery
+    assessment: Source task 重启后读取已保存 incrementing offset=4，仅继续读取新增 id=5。
+    scenario_ids: [offset-recovery]
+  - id: delivery_ordering
+    assessment: 记录在多个 Kafka 分区中的观察顺序不是全局 id 单调，保留为原插件失败场景。
+    scenario_ids: [delivery-ordering]
+  - id: error_retry_dlq
+    assessment: 只读 SQLite 目录触发重试并最终耗尽；未配置 DLQ，因此不纳入基线。
+    scenario_ids: [error-retry]
+  - id: batching_backpressure
+    assessment: batch.size=2 的 sink 批量处理了 source records，任务保持 RUNNING。
+    scenario_ids: [batching-backpressure]
+  - id: schema_evolution
+    assessment: source 新增 category 列后，sink auto.evolve 自动 ALTER 并写入 id=3..5。
+    scenario_ids: [schema-evolution]
+  - id: observability_operations
+    assessment: REST plugin discovery、connector/task status 和 worker logs 均可定位到版本与任务。
+    scenario_ids: [observability-operations]
+  - id: external_system_recovery
+    assessment: 本地 SQLite 无可重复的网络外部系统故障语义，明确标记不适用。
+    scenario_ids: [external-system-recovery]
+  - id: connect_worker_recovery
+    assessment: 重启 Connect worker 后配置从 Kafka config topic 恢复，source/sink task 均 RUNNING。
+    scenario_ids: [connect-worker-recovery]
+  - id: kafka_recovery
+    assessment: 重启单节点 Kafka broker 后 worker 重连并继续将新 id=5 写入 sink。
+    scenario_ids: [kafka-recovery]

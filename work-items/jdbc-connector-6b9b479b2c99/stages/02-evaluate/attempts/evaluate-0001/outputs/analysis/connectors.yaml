@@ -1,0 +1,26 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: >-
+    manifest.json identifies Confluent, Inc. as owner and support provider, names the
+    Confluent Community License, and declares both sink and source component types.
+  evidence:
+    - evidence/static/package-origin.txt
+    - evidence/static/package-origin.json
+connectors:
+  - class: io.confluent.connect.jdbc.JdbcSinkConnector
+    type: sink
+    task_class: io.confluent.connect.jdbc.sink.JdbcSinkTask
+    discovery:
+      mechanisms: [service_loader, connect_rest]
+      evidence:
+        - evidence/static/service-loader.txt
+        - evidence/environment/plugin-discovery.json
+  - class: io.confluent.connect.jdbc.JdbcSourceConnector
+    type: source
+    task_class: io.confluent.connect.jdbc.source.JdbcSourceTask
+    discovery:
+      mechanisms: [service_loader, connect_rest]
+      evidence:
+        - evidence/static/service-loader.txt
+        - evidence/environment/plugin-discovery.json

@@ -1,0 +1,55 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+attempt_id: optimize-0003
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-03T09:56:07.654036Z'
+finished_at: '2026-10-03T10:38:49.054484Z'
+summary: 修复 source task 重启时后台 querier 资源释放时序，offset-recovery 重启后仅继续发送新增 id=4，并完成全部工程检查。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: baf3601fc24148e36bad35e7915ba60e708f81f3460ccb05cb9a1208182769ec
+- path: outputs/change-set.yaml
+  sha256: 5b7087e1c4d84210c4e9089f2697f928badb4ecd223d299d879515d93897de44
+- path: outputs/issue-resolution.yaml
+  sha256: 0d2c941e1ca18c42975c6c0c095d96fc3b86f77a32be22521b5f3df5aad2fb54
+- path: outputs/optimize-summary.yaml
+  sha256: c43060109f31b691ea8e41c37c95c769fe7ce3ed6e42aeb15715a8da4b7bde97
+- path: outputs/project-fingerprint-after.txt
+  sha256: e107a2d2082c0bfd3003202bd91a8c447ff89d574c0392557e99ebf39cfb6223
+- path: outputs/project-fingerprint-before.txt
+  sha256: 9f1bdcf1a4ec890cfa4d46b6d87514412f1c1a557ce31e4f0390b9cda08c4aa7
+- path: outputs/verification-summary.yaml
+  sha256: c29914a4a65a3488dc27405a34c2ae16ff8deeea2358730926c527759d20f25f
+evidence:
+- path: evidence/build/cleanup-audit.txt
+- path: evidence/build/cleanup.log
+- path: evidence/build/dependency-analyze.log
+- path: evidence/build/dependency-convergence-module.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/changes/E2E-JDBC-OFFSET-001.md
+- path: evidence/compatibility/dependency-classpath.log
+- path: evidence/compatibility/dynamic-loading.jsh
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/distribution/distribution-audit.log
+- path: evidence/distribution/extracted-files.txt
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/distribution/zip-test.log
+- path: evidence/project-before.yaml
+- path: evidence/static/openrewrite-format.log
+- path: evidence/static/reference-audit.log
+- path: evidence/static/spotbugs-high.log
+- path: evidence/tests/maven-offset-recovery.log
+- path: evidence/tests/offset-recovery/environment/cleanup.json
+- path: evidence/tests/offset-recovery/environment/connect-version.json
+- path: evidence/tests/offset-recovery/environment/connect-worker.log
+- path: evidence/tests/offset-recovery/environment/plugin-discovery.json
+- path: evidence/tests/offset-recovery/environment/runtime.json
+- path: evidence/tests/offset-recovery/scenarios/offset-recovery/result.json
+- path: evidence/tests/offset-recovery/scenarios/offset-recovery/timeline.json
+- path: evidence/tests/offset-recovery/scenarios/offset-recovery-source/connect-status.json
+- path: evidence/tests/offset-recovery/scenarios/offset-recovery-source/connector-create.json
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: f1583baafec75dce045b2295b52032a76bea3a41c2facc8e9f6d7df7ccb4ec9c

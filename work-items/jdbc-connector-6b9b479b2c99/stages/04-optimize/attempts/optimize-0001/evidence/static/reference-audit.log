@@ -1,0 +1,25 @@
+$ rg old package/dynamic refs and exception-only logging
+
+[old package refs]
+none
+
+[exception logging candidates]
+none
+
+[service files]
+kafka-connect-jdbc/src/main/resources/META-INF/services/io.automq.connect.jdbc.dialect.DatabaseDialectProvider: io.automq.connect.jdbc.dialect.GenericDatabaseDialect$Provider io.automq.connect.jdbc.dialect.Db2DatabaseDialect$Provider io.automq.connect.jdbc.dialect.DerbyDatabaseDialect$Provider io.automq.connect.jdbc.dialect.OracleDatabaseDialect$Provider io.automq.connect.jdbc.dialect.SqliteDatabaseDialect$Provider io.automq.connect.jdbc.dialect.PostgreSqlDatabaseDialect$Provider io.automq.connect.jdbc.dialect.MySqlDatabaseDialect$Provider io.automq.connect.jdbc.dialect.SqlServerDatabaseDialect$Provider io.automq.connect.jdbc.dialect.SapHanaDatabaseDialect$Provider io.automq.connect.jdbc.dialect.SybaseDatabaseDialect$Provider io.automq.connect.jdbc.dialect.VerticaDatabaseDialect$Provider 
+kafka-connect-jdbc/src/main/resources/META-INF/services/org.apache.kafka.connect.sink.SinkConnector: io.automq.connect.jdbc.JdbcSinkConnector 
+kafka-connect-jdbc/src/main/resources/META-INF/services/org.apache.kafka.connect.source.SourceConnector: io.automq.connect.jdbc.JdbcSourceConnector 
+
+[connector class declarations]
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/validation/JdbcSourceConnectorValidation.java:30:public class JdbcSourceConnectorValidation extends AbstractJdbcConnectorValidation {
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/validation/JdbcSinkConnectorValidation.java:21:public class JdbcSinkConnectorValidation extends AbstractJdbcConnectorValidation {
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/JdbcSourceConnector.java:38:public class JdbcSourceConnector extends SourceConnector {
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/JdbcSinkConnector.java:19:public class JdbcSinkConnector extends SinkConnector {
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/sink/JdbcSinkTask.java:23:public class JdbcSinkTask extends SinkTask {
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/source/JdbcSourceConnectorConstants.java:3:public class JdbcSourceConnectorConstants {
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/source/JdbcSourceConnectorConfig.java:50:public class JdbcSourceConnectorConfig extends AbstractConfig {
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/source/JdbcSourceTaskConfig.java:13:public class JdbcSourceTaskConfig extends JdbcSourceConnectorConfig {
+kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/source/JdbcSourceTask.java:45:public class JdbcSourceTask extends SourceTask {
+
+EXIT_CODE=0

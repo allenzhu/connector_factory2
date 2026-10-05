@@ -1,0 +1,135 @@
+schema_version: 1
+scenarios:
+  - id: source-basic-record
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    rationale: 原始 source 在 incrementing 模式下从 SQLite 夹具产生两条带 schema 的 record。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: id、name、amount、active、note 字段及 nullable schema 与 SQLite 行一致。
+    actual: id=1/2 两条 JSON Converter record 与字段值和 null note 一致。
+    evidence:
+      - evidence/scenarios/source-basic-record/result.json
+      - evidence/scenarios/source-basic-record/connect-status.json
+  - id: sink-auto-create
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSinkConnector
+    rationale: 原始 sink 消费 source topic，auto.create 创建 sink_items 并写入所有字段。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: sink_items 自动创建且 id=1、2 行的类型和值匹配 source record。
+    actual: SQLite schema 和查询结果显示 INTEGER/REAL/TEXT 列以及两行正确值。
+    evidence:
+      - evidence/scenarios/sink-auto-create/database-result.txt
+      - evidence/scenarios/sink-auto-create/connect-status.json
+  - id: task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    rationale: Connect REST 为两个 connector 各创建一个 task，版本为 10.9.9。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: Connector 与 task 被发现并进入 RUNNING。
+    actual: source/sink status 的 connector 和 task state 均为 RUNNING。
+    evidence:
+      - evidence/scenarios/task-assignment/plugin-discovery.json
+      - evidence/scenarios/task-assignment/source-task-status.json
+      - evidence/scenarios/task-assignment/sink-task-status.json
+  - id: offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    rationale: incrementing source task 重启并读取持久化 source offset。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: 重启后不回放已提交 id，新增 id=4 只产生一条 record。
+    actual: 日志发现 offset=4，重启后 source status RUNNING；id=4 在新增输出中只出现一次。
+    evidence:
+      - evidence/scenarios/offset-recovery/restart-response.json
+      - evidence/scenarios/offset-recovery/status-after-restart.json
+      - evidence/scenarios/offset-recovery/records-after-restart.json
+  - id: delivery-ordering
+    dimension: delivery_ordering
+    status: ORIGINAL_FAILED
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    rationale: 单 task source 产生的无 key record 进入多个 Kafka 分区，跨分区读取顺序无法保持全局 id 单调。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: 若要求跨分区全局顺序，消费序列应按 id 递增。
+    actual: console consumer 观察到 3、4、5、1、2 的分区交错顺序；插件未声明跨分区全局顺序。
+    evidence:
+      - evidence/scenarios/delivery-ordering/records.json
+      - evidence/environment/connect-worker.log
+  - id: error-retry
+    dimension: error_retry_dlq
+    status: ORIGINAL_FAILED
+    connector_class: io.confluent.connect.jdbc.JdbcSinkConnector
+    rationale: 只读 SQLite 目录故障下 sink 进行了 retries，随后因 errors.tolerance=none 耗尽并停止 task，且未配置 DLQ。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: 故障应按配置重试；若配置 DLQ 则坏记录进入 DLQ，当前配置不启用 DLQ。
+    actual: SQLITE_READONLY_DIRECTORY、remainingRetries 递减至 0，task FAILED；修复目录权限后重启可恢复。
+    evidence:
+      - evidence/scenarios/error-retry/connect-readonly-retry.log
+      - evidence/scenarios/error-retry/observation.txt
+  - id: batching-backpressure
+    dimension: batching_backpressure
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSinkConnector
+    rationale: batch.size=2 的 sink 处理 source records 并保持 task RUNNING。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: 批量写入不丢失记录，任务在批处理后保持 RUNNING。
+    actual: sink_items 包含连续 id 行，Connect status 为 RUNNING，日志记录 sink writer 活动。
+    evidence:
+      - evidence/scenarios/batching-backpressure/batch-observation.txt
+      - evidence/scenarios/batching-backpressure/connect-log.txt
+  - id: schema-evolution
+    dimension: schema_evolution
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSinkConnector
+    rationale: SQLite source 增加 category 列后，sink auto.evolve 扩展目标表。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: 新字段以可空 TEXT 列加入 sink_items，新增记录保留 category 值。
+    actual: schema 含 category，id=3..5 查询值为 new/newer/recovered。
+    evidence:
+      - evidence/scenarios/schema-evolution/database-result.txt
+      - evidence/environment/final-database-state.txt
+  - id: observability-operations
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    rationale: REST 和 worker 日志提供插件版本、connector/task state、worker id 和异常上下文。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: 运维接口可发现两个 connector 并读取状态。
+    actual: '/connector-plugins 返回两个 JDBC 类及 10.9.9，状态接口返回 RUNNING。'
+    evidence:
+      - evidence/environment/plugin-discovery.json
+      - evidence/environment/source-final-status.json
+      - evidence/environment/sink-final-status.json
+  - id: external-system-recovery
+    dimension: external_system_recovery
+    status: NOT_APPLICABLE
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    rationale: 本地 SQLite 是文件数据库，无法提供可重复的网络分区、服务重启和连接池故障注入语义。
+    evidence:
+      - evidence/scenarios/external-system-recovery/observation.txt
+      - evidence/scenarios/external-system-recovery/connect-log.txt
+  - id: connect-worker-recovery
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    rationale: 删除并重建 Connect worker 后从 Kafka config topic 恢复 connector/task。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: worker 重启后 source/sink connector 和 task 恢复 RUNNING，source offset 保留。
+    actual: 两个 status 均为 RUNNING，worker 日志记录 offset=4 和 task instantiation。
+    evidence:
+      - evidence/scenarios/connect-worker-recovery/connect-status.json
+      - evidence/scenarios/connect-worker-recovery/sink-status.json
+      - evidence/scenarios/connect-worker-recovery/connect-restart.log
+  - id: kafka-recovery
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    rationale: 单节点 Kafka broker 重启后 Connect 重连并继续处理新增 source row。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    expected: broker 恢复后 worker/task RUNNING，新 id=5 最终写入 sink。
+    actual: broker logs 显示 RUNNING/rebalance，sink_items 查询包含 id=5 recovered 行。
+    evidence:
+      - evidence/scenarios/kafka-recovery/broker-restart.log
+      - evidence/scenarios/kafka-recovery/recovered-row.txt

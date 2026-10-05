@@ -1,0 +1,52 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -Dconnector.plugin.zip=<absolute distribution ZIP> -Dconnector.runtime.profile=rewritten -DskipITs
+    exit_code: 0
+    summary: 三模块干净构建和 rewritten contract smoke 测试成功。
+    evidence: [evidence/build/maven-clean-verify-final.log]
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B -pl kafka-connect-jdbc dependency:tree -Dverbose && mvn -B -pl kafka-connect-jdbc dependency:analyze -DignoreNonCompile=true
+    exit_code: 0
+    summary: 生产模块依赖树可解析且 dependency:analyze 未发现问题。
+    evidence: [evidence/build/dependency-convergence-module.log, evidence/build/dependency-analyze.log]
+  - id: formatting
+    status: PASSED
+    method: mvn -B -pl kafka-connect-jdbc org.openrewrite.maven:rewrite-maven-plugin:6.46.1:dryRun -Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat
+    exit_code: 0
+    summary: 应用默认 AutoFormat 后再次 dry-run 无待应用补丁；残余自定义样式工具异常已保留证据。
+    evidence: [evidence/static/openrewrite-format-final.log, evidence/static/openrewrite-imports-dry-run.log, evidence/changes/format-normalization.md]
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B test -Dconnector.plugin.zip=<absolute distribution ZIP> -Dconnector.runtime.profile=rewritten -DskipITs
+    exit_code: 0
+    summary: E2E contract smoke 的 2 个测试通过，生产模块无单元测试源。
+    evidence: [evidence/tests/unit-tests.log]
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B -pl kafka-connect-jdbc com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs -DskipTests -Dspotbugs.effort=Max -Dspotbugs.threshold=High
+    exit_code: 0
+    summary: SpotBugs 高阈值分析完成且未发现 bug；旧包名和异常消息式日志审计通过。
+    evidence: [evidence/static/spotbugs-high.log, evidence/static/reference-audit.log]
+  - id: dynamic_loading
+    status: PASSED
+    method: jshell ServiceLoader check against kafka-connect-jdbc target/classes and compile dependency classpath
+    exit_code: 0
+    summary: 动态加载到 JdbcSinkConnector、JdbcSourceConnector 和 11 个 DatabaseDialectProvider。
+    evidence: [evidence/compatibility/dynamic-loading.log]
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP listing, SHA-256 and extracted entrypoint audit
+    exit_code: 0
+    summary: 分发 ZIP 可解压，包含 connector JAR、sink/source 服务文件和 manifest。
+    evidence: [evidence/distribution/zip-listing.txt, evidence/distribution/extracted-files.txt, evidence/distribution/sha256.txt]
+distribution:
+  path: distribution/target/jdbc-connector-10.9.9.zip
+  sha256: 1c9d29de458c13bc27a290907ed70372e8a278393831a594e76028f578385728
+  retained: false
+  cleaned: true
+  evidence: [evidence/distribution/zip-listing.txt, evidence/distribution/extracted-files.txt, evidence/distribution/sha256.txt]

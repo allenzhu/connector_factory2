@@ -1,0 +1,176 @@
+schema_version: 1
+source_zip_sha256: 6b9b479b2c99f7dafa1053d4a3ffa19d7421d4322ead7071cabee1c55f923308
+scenarios:
+  - scenario_id: source-basic-record
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+      mode: incrementing
+      incrementing.column.name: id
+      table.whitelist: source_items
+      topic.prefix: jdbc-eval-
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/scenarios/source-basic-record/result.json
+    operations: [create SQLite fixture, start source, consume two records]
+    fault_injection: []
+    expected: Source record schema and payload match the two SQLite fixture rows.
+    normalization_rules: []
+    tolerance: exact deterministic fixture values
+    actual: BASELINE_PASSED; id=1 and id=2 records matched.
+    evidence: [evidence/scenarios/source-basic-record/result.json]
+  - scenario_id: sink-auto-create
+    connector_class: io.confluent.connect.jdbc.JdbcSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      auto.create: 'true'
+      auto.evolve: 'true'
+      table.name.format: sink_items
+      batch.size: '2'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/scenarios/sink-auto-create/database-result.txt
+    operations: [start sink, consume source topic, query SQLite]
+    fault_injection: []
+    expected: sink_items is auto-created and contains source fields and rows.
+    normalization_rules: []
+    tolerance: exact deterministic fixture values
+    actual: BASELINE_PASSED; schema and rows matched.
+    evidence: [evidence/scenarios/sink-auto-create/database-result.txt]
+  - scenario_id: task-assignment
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/scenarios/task-assignment/plugin-discovery.json
+    operations: [discover plugins, create source and sink, read status]
+    fault_injection: []
+    expected: Both connector classes and one task each are RUNNING.
+    normalization_rules: []
+    tolerance: state observed after startup stabilization
+    actual: BASELINE_PASSED; source and sink tasks RUNNING.
+    evidence: [evidence/scenarios/task-assignment/source-task-status.json, evidence/scenarios/task-assignment/sink-task-status.json]
+  - scenario_id: offset-recovery
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    fixed_configuration:
+      mode: incrementing
+      incrementing.column.name: id
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/scenarios/offset-recovery/records-after-restart.json
+    operations: [restart source task, insert id=4, consume topic]
+    fault_injection: [source task restart]
+    expected: Existing offset is reused and id=4 is emitted once.
+    normalization_rules: []
+    tolerance: duplicate check by id within captured post-restart output
+    actual: BASELINE_PASSED; status RUNNING and offset log showed incrementing=4.
+    evidence: [evidence/scenarios/offset-recovery/restart-response.json, evidence/scenarios/offset-recovery/records-after-restart.json]
+  - scenario_id: batching-backpressure
+    connector_class: io.confluent.connect.jdbc.JdbcSinkConnector
+    fixed_configuration:
+      batch.size: '2'
+      errors.tolerance: none
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/scenarios/batching-backpressure/batch-observation.txt
+    operations: [consume source records, flush sink batches, query table]
+    fault_injection: []
+    expected: Batches complete without loss and task remains RUNNING.
+    normalization_rules: []
+    tolerance: exact row count for ids 1-5
+    actual: BASELINE_PASSED; sink table contains all rows.
+    evidence: [evidence/scenarios/batching-backpressure/connect-log.txt, evidence/environment/final-database-state.txt]
+  - scenario_id: schema-evolution
+    connector_class: io.confluent.connect.jdbc.JdbcSinkConnector
+    fixed_configuration:
+      auto.create: 'true'
+      auto.evolve: 'true'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/scenarios/schema-evolution/database-result.txt
+    operations: [ALTER source_items ADD category, insert rows, query sink schema]
+    fault_injection: []
+    expected: New category field is added and persisted.
+    normalization_rules: []
+    tolerance: exact category strings
+    actual: BASELINE_PASSED; category column and values are present.
+    evidence: [evidence/scenarios/schema-evolution/database-result.txt]
+  - scenario_id: observability-operations
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    fixed_configuration:
+      connector.class: io.confluent.connect.jdbc.JdbcSourceConnector
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/environment/plugin-discovery.json
+    operations: [query plugin discovery and status endpoints, capture worker logs]
+    fault_injection: []
+    expected: Versioned plugin and task states are observable.
+    normalization_rules: []
+    tolerance: state remains RUNNING after stabilization
+    actual: BASELINE_PASSED; REST and logs provide required identifiers.
+    evidence: [evidence/environment/plugin-discovery.json, evidence/environment/connect-worker.log]
+  - scenario_id: connect-worker-recovery
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    fixed_configuration:
+      group.id: eval-jdbc-connect-group-2
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/scenarios/connect-worker-recovery/connect-status.json
+    operations: [restart Connect container, wait for group assignment, query status]
+    fault_injection: [Connect worker restart]
+    expected: Connector configurations and source offsets survive worker restart.
+    normalization_rules: []
+    tolerance: status RUNNING after rebalance
+    actual: BASELINE_PASSED; both tasks RUNNING and source offset restored.
+    evidence: [evidence/scenarios/connect-worker-recovery/connect-status.json, evidence/scenarios/connect-worker-recovery/connect-restart.log]
+  - scenario_id: kafka-recovery
+    connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+    fixed_configuration:
+      bootstrap.servers: eval-jdbc-kafka:9092
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+    initial_data: evidence/scenarios/kafka-recovery/recovered-row.txt
+    operations: [restart Kafka broker, wait for rebalance, insert id=5, query sink]
+    fault_injection: [Kafka broker restart]
+    expected: Worker reconnects and id=5 reaches sink after broker recovery.
+    normalization_rules: []
+    tolerance: eventual consistency within 20 seconds
+    actual: BASELINE_PASSED; broker and tasks recovered and sink row exists.
+    evidence: [evidence/scenarios/kafka-recovery/broker-restart.log, evidence/scenarios/kafka-recovery/recovered-row.txt]

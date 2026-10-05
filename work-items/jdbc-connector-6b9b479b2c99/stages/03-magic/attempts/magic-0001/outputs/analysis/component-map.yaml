@@ -1,0 +1,160 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/kafka-connect-jdbc-10.9.9.jar
+    classification: plugin_owned
+    source_module: kafka-connect-jdbc
+    rationale: 插件 JAR 的 pom.properties、类集合和入口 ServiceLoader 均表明它承载 JDBC source/sink 自有实现。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/sqlite-jdbc-3.41.2.2.jar
+    classification: public_dependency
+    coordinates: org.xerial:sqlite-jdbc:3.41.2.2
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: SQLite JDBC driver is used by the evaluated source and sink baseline and resolves from Maven Central.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/jsqlparser-4.9.jar
+    classification: public_dependency
+    coordinates: com.github.jsqlparser:jsqlparser:4.9
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: SQL parser classes are referenced by SqlParser and resolve from Maven Central.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/ucp-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.jdbc:ucp:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle UCP is packaged for Oracle JDBC runtime compatibility and has a public Central artifact.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/orai18n-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.nls:orai18n:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle globalization support is retained as a public runtime dependency.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/jtds-1.3.1.jar
+    classification: public_dependency
+    coordinates: net.sourceforge.jtds:jtds:1.3.1
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: jTDS is a packaged JDBC driver with a public Maven Central coordinate.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/slf4j-api-1.7.36.jar
+    classification: connect_provided
+    coordinates: org.slf4j:slf4j-api:1.7.36
+    rationale: The Connect worker supplies slf4j-api; it is compile-only and excluded from the distribution.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/postgresql-42.7.12.jar
+    classification: public_dependency
+    coordinates: org.postgresql:postgresql:42.7.12
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: PostgreSQL JDBC driver is retained as a public runtime dependency.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/oraclepki-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.security:oraclepki:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle PKI support is used with the Oracle driver family and resolves publicly.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/osdt_cert-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.security:osdt_cert:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle security certificate support is retained for Oracle runtime compatibility.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/osdt_core-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.security:osdt_core:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle security core support is retained for Oracle runtime compatibility.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/simplefan-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.ha:simplefan:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle HA support is retained as a public runtime dependency.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/ons-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.ha:ons:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle notification service support is retained as a public runtime dependency.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/xdb-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.xml:xdb:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle XML database support is retained as a public runtime dependency.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/xmlparserv2-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.xml:xmlparserv2:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle XML parser support is retained as a public runtime dependency.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/re2j-1.7.jar
+    classification: public_dependency
+    coordinates: com.google.re2j:re2j:1.7
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: RE2/J is directly used by dialect URL matching and resolves publicly.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/ojdbc8-19.7.0.0.jar
+    classification: public_dependency
+    coordinates: com.oracle.database.jdbc:ojdbc8:19.7.0.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Oracle JDBC API classes are referenced during compilation and the driver is publicly resolvable.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/mssql-jdbc-12.8.2.jre8.jar
+    classification: public_dependency
+    coordinates: com.microsoft.sqlserver:mssql-jdbc:12.8.2
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: SQL Server JDBC API classes are referenced during compilation and the driver is public.
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-jdbc-10.9.9/lib/common-utils-7.0.12.jar
+    classification: removed_unused
+    rationale: No production source, resource, ServiceLoader entry or runtime dependency references common-utils after package migration.
+    evidence: [evidence/dependencies/common-utils-unused.txt]

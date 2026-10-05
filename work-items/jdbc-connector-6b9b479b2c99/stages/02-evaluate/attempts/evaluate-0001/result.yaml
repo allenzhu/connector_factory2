@@ -1,0 +1,88 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-10-03T04:27:44.154724Z'
+finished_at: '2026-10-03T05:08:50.178410Z'
+summary: 原始 Confluent JDBC 10.9.9 已在匹配的 Confluent Connect runtime 中发现并启动 source/sink
+  Connector 与 Task；9 个场景通过基线，2 个场景保留原始失败观测， 1 个外部系统故障维度因本地 SQLite 语义限制标记为不适用。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: 789dcc449277d9d12d8d65cee6a1efee7cc743598b21d20efad78f2923ebaa8c
+- path: outputs/analysis/configuration.yaml
+  sha256: 43c46ecf7ea7b3c8a4a469f1520f1008b9abe0cd29ba5ec66ab77324844b8576
+- path: outputs/analysis/connectors.yaml
+  sha256: a3d3dda58fd20967f88bbef9ac63cea5ded2efdf97186d2e475f8bf6137be94e
+- path: outputs/analysis/dependencies.yaml
+  sha256: 5ce8a9be12acea2c76180e2a08c358b9f33d64a589cc3ef7748ba5b11c3533b3
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: 5c6d1a64be16c59be35781a8cbc8d05a5729a2a1dd63419613500f377a8f2905
+- path: outputs/behavior-baseline.yaml
+  sha256: 73c8c32477a166f83a952b93d8dc776062b6ac8c65f15732682e55dc3f0d8eb2
+- path: outputs/dimension-assessment.yaml
+  sha256: 51a0ed3d1120617b67f51b218bbf6a7d3362afc111d63f55cdfc0e275e3e42d9
+- path: outputs/e2e-tests/pom.xml
+  sha256: e6088ffa926669d2a5143c1d17b0d90ef970d53e32a54a4ebb9915092a222496
+- path: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+  sha256: 7b98e0eb9c476e1c66185c5df30af496a3d2daebeec5f81f8f41ab8d84c34f8e
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: aa1848997a4da4c82fa4e3fbdf91b118362cf19cc504b01232dd1c00c1968de2
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: 0a413414abe01213c6e002667be57a38bc5167d9c1623c7f2f408a87430400de
+- path: outputs/scenario-catalog.yaml
+  sha256: 892897df21ac20c184aee15e179d911bbc4d2d1992bcd259f721ffd7d0f3f4f4
+evidence:
+- path: evidence/environment/connect-root.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/connectors-list.json
+- path: evidence/environment/final-database-state.txt
+- path: evidence/environment/kafka-worker.log
+- path: evidence/environment/maven-test-exit.txt
+- path: evidence/environment/maven-test-summary.txt
+- path: evidence/environment/maven-test.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.yaml
+- path: evidence/environment/sink-final-status.json
+- path: evidence/environment/source-final-status.json
+- path: evidence/environment/test-commands.txt
+- path: evidence/scenarios/batching-backpressure/batch-observation.txt
+- path: evidence/scenarios/batching-backpressure/connect-log.txt
+- path: evidence/scenarios/connect-worker-recovery/connect-restart.log
+- path: evidence/scenarios/connect-worker-recovery/connect-status.json
+- path: evidence/scenarios/connect-worker-recovery/sink-status.json
+- path: evidence/scenarios/delivery-ordering/records.json
+- path: evidence/scenarios/error-retry/connect-readonly-retry.log
+- path: evidence/scenarios/error-retry/observation.txt
+- path: evidence/scenarios/external-system-recovery/connect-log.txt
+- path: evidence/scenarios/external-system-recovery/observation.txt
+- path: evidence/scenarios/kafka-recovery/broker-restart.log
+- path: evidence/scenarios/kafka-recovery/recovered-row.txt
+- path: evidence/scenarios/observability-operations/rest-observation.txt
+- path: evidence/scenarios/offset-recovery/records-after-restart.json
+- path: evidence/scenarios/offset-recovery/restart-response.json
+- path: evidence/scenarios/offset-recovery/status-after-restart.json
+- path: evidence/scenarios/schema-evolution/database-result.txt
+- path: evidence/scenarios/sink-auto-create/connect-status.json
+- path: evidence/scenarios/sink-auto-create/database-result.txt
+- path: evidence/scenarios/source-basic-record/connect-status.json
+- path: evidence/scenarios/source-basic-record/result.json
+- path: evidence/scenarios/task-assignment/plugin-discovery.json
+- path: evidence/scenarios/task-assignment/sink-task-status.json
+- path: evidence/scenarios/task-assignment/source-task-status.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/README.md
+- path: evidence/static/config-constants.txt
+- path: evidence/static/connector-bytecode.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/jar-classes.txt
+- path: evidence/static/package-origin.json
+- path: evidence/static/package-origin.txt
+- path: evidence/static/service-loader.txt
+- path: evidence/static/sink-quickstart.properties
+- path: evidence/static/source-quickstart.properties
+issues: []
+project_fingerprint: null

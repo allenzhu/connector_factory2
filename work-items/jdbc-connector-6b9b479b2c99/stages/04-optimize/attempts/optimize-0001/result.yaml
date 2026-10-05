@@ -1,0 +1,53 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-03T06:28:49.588103Z'
+finished_at: '2026-10-03T07:04:08.332939Z'
+summary: 已完成 JDBC 连接器初始工程收敛；源码格式归一化、构建、依赖、测试、静态分析、动态入口和分发检查均通过。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: 785e1b2da26216b309267104939404eb75f650787fb7e55eea6b817d1157f4bc
+- path: outputs/change-set.yaml
+  sha256: 7f5ab8830042e301381172d07eaf12aa2cd0d6d5a65a0ce01aaf22516e267f48
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 4590aac1d34ffd4807cec925f421870a45dd3309e3f36cc15616df9ea6e0ba9e
+- path: outputs/project-fingerprint-after.txt
+  sha256: 6139ecc0c2a6d6056ad2ad497fa3263b57c44fa393d44d58613ec92fa100b588
+- path: outputs/project-fingerprint-before.txt
+  sha256: 1cb23f45107ae33bd837b81a638fe946352047ba03d4fbe1ecb4f8f9e060181d
+- path: outputs/verification-summary.yaml
+  sha256: 290dd15fc2d0ba385e38a479c1ab99acdacdd0d2caaf8a4a1b7029206b696ee9
+evidence:
+- path: evidence/build/cleanup-audit.txt
+- path: evidence/build/cleanup.log
+- path: evidence/build/dependency-analyze.log
+- path: evidence/build/dependency-convergence-module.log
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/maven-clean-verify-final.log
+- path: evidence/build/maven-clean-verify-misconfigured.log
+- path: evidence/build/maven-clean-verify-pass.log
+- path: evidence/changes/format-normalization.md
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/distribution/extracted-files.txt
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/openrewrite-format-apply.log
+- path: evidence/static/openrewrite-format-autofmt-only.log
+- path: evidence/static/openrewrite-format-default-style.log
+- path: evidence/static/openrewrite-format-dry-run.log
+- path: evidence/static/openrewrite-format-excluded.log
+- path: evidence/static/openrewrite-format-final.log
+- path: evidence/static/openrewrite-format-isolated.log
+- path: evidence/static/openrewrite-format-module.log
+- path: evidence/static/openrewrite-format-probe.log
+- path: evidence/static/openrewrite-imports-dry-run.log
+- path: evidence/static/reference-audit.log
+- path: evidence/static/spotbugs-high.log
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: 17b6bcd7acd5327218871b35ce3e691155ef467287c8262a11e5edfc873cf8cb

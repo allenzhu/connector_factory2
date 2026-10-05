@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成 JDBC 连接器初始工程收敛；源码格式归一化、构建、依赖、测试、静态分析、动态入口和分发检查均通过。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/jdbc-connector
+before_project_fingerprint: 697f9d9c03706b8d85c0bf69aaa8c6c23a73c7621187dee8f2318c51f2b365a6
+after_project_fingerprint: 17b6bcd7acd5327218871b35ce3e691155ef467287c8262a11e5edfc873cf8cb
+changed_file_count: 66
+key_findings:
+  - 使用 OpenRewrite 默认 AutoFormat 修复 66 个 Java 文件中的残余缩进、Javadoc 和换行问题。
+  - 保留 sink/source Connector 入口、ServiceLoader 声明、依赖坐标和 Evaluate 基线测试不变。
+  - 干净 Maven 构建、SpotBugs、ServiceLoader 动态加载和 ZIP 完整性检查全部通过。
+issues: []

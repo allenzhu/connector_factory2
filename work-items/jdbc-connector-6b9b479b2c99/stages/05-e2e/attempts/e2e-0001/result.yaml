@@ -1,0 +1,175 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+attempt_id: e2e-0001
+stage: e2e
+status: FAILED
+started_at: '2026-10-03T07:07:39.415290Z'
+finished_at: '2026-10-03T07:44:44.030090Z'
+summary: 构建和 rewritten Apache Kafka Connect 3.9.1 运行时 smoke 检查成功，插件可发现且 source/sink
+  Connector 与 Task 均可启动；但迁移后的 e2e-tests 只包含两个 ZIP/manifest 合约测试，无法执行其余七个行为基线场景，因此本次
+  E2E 未达到完整门禁。
+outputs:
+- path: outputs/issues.yaml
+  sha256: b044637dd3e3929a2d5219dafd7685136614d690965540f43e7b1ed0f81e60a2
+- path: outputs/project-fingerprint.txt
+  sha256: 6139ecc0c2a6d6056ad2ad497fa3263b57c44fa393d44d58613ec92fa100b588
+- path: outputs/test-summary.yaml
+  sha256: 097fead5d5fdd40ab04658171ec774e39d7e851a847986dd13377f920e935a15
+- path: outputs/tested-artifact.zip
+  sha256: 4da9b6ead2df9ce8bc584fff3205cdf78df9f9b8fe845e8bd25de31dc9d4952a
+- path: outputs/tested-artifact.zip.sha256
+  sha256: 4ed01d1c395968761b1b4bdfb4a274c5b69571eff4e3bca430e08c4718c676db
+evidence:
+- path: evidence/build/artifact-copy.txt
+- path: evidence/build/artifact-source.txt
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/distribution-integrity.log
+- path: evidence/build/distribution-sha256.txt
+- path: evidence/build/exit-code.txt
+- path: evidence/build/maven-clean-package.log
+- path: evidence/cleanup/binary-scan.txt
+- path: evidence/cleanup/cleanup-summary.txt
+- path: evidence/cleanup/maven-clean-exit-code.txt
+- path: evidence/cleanup/maven-clean.log
+- path: evidence/cleanup/project-fingerprint-after.txt
+- path: evidence/cleanup/resources-after.txt
+- path: evidence/cleanup/resources-before.txt
+- path: evidence/cleanup/runtime-cleanup.json
+- path: evidence/cleanup/runtime-removed.txt
+- path: evidence/cleanup/symlink-scan.txt
+- path: evidence/cleanup/target-scan.txt
+- path: evidence/project-before.yaml
+- path: evidence/runtime/connect-root.json
+- path: evidence/runtime/connect-version.json
+- path: evidence/runtime/connect-version.yaml
+- path: evidence/runtime/connect-worker-final.log
+- path: evidence/runtime/connect-worker.log
+- path: evidence/runtime/container-inspect.json
+- path: evidence/runtime/exit-code.txt
+- path: evidence/runtime/kafka.log
+- path: evidence/runtime/maven-e2e.log
+- path: evidence/runtime/plugin-discovery.json
+- path: evidence/runtime/runtime.json
+- path: evidence/runtime/sink-create-response.json
+- path: evidence/runtime/sink-status-final.json
+- path: evidence/runtime/source-create-response.json
+- path: evidence/runtime/source-status-final.json
+- path: evidence/runtime/surefire/TEST-io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.xml
+- path: evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+- path: evidence/runtime/test-command.txt
+- path: evidence/scenarios/batching-backpressure/not-run.txt
+- path: evidence/scenarios/connect-worker-recovery/not-run.txt
+- path: evidence/scenarios/kafka-recovery/not-run.txt
+- path: evidence/scenarios/observability-operations/connect-root.json
+- path: evidence/scenarios/observability-operations/not-run.txt
+- path: evidence/scenarios/observability-operations/plugin-discovery.json
+- path: evidence/scenarios/offset-recovery/not-run.txt
+- path: evidence/scenarios/offset-recovery/records-after-restart.json
+- path: evidence/scenarios/offset-recovery/records-before-restart.json
+- path: evidence/scenarios/offset-recovery/restart-response.json
+- path: evidence/scenarios/offset-recovery/status-after-restart.json
+- path: evidence/scenarios/schema-evolution/not-run.txt
+- path: evidence/scenarios/sink-auto-create/connect-status.json
+- path: evidence/scenarios/sink-auto-create/database-result.txt
+- path: evidence/scenarios/sink-auto-create/database-schema.txt
+- path: evidence/scenarios/source-basic-record/connect-status.json
+- path: evidence/scenarios/source-basic-record/records.json
+- path: evidence/scenarios/task-assignment/not-run.txt
+- path: evidence/scenarios/task-assignment/plugin-discovery.json
+- path: evidence/scenarios/task-assignment/sink-task-status.json
+- path: evidence/scenarios/task-assignment/source-task-status.json
+issues:
+- id: E2E-JDBC-COVERAGE-001
+  category: test_coverage
+  severity: critical
+  summary: 迁移后的 E2E 工程没有执行 task-assignment 行为基线。
+  expected: 发现 source/sink 插件并验证每类 Connector 至少启动一个 RUNNING Task。
+  actual: Surefire 只执行两个 ZIP/manifest 合约测试，没有 task-assignment 场景断言。
+  reproducible: true
+  evidence:
+  - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+  - evidence/scenarios/task-assignment/not-run.txt
+  suggested_action: 将 Evaluate 的 task-assignment 操作和状态断言迁移到 rewritten Testcontainers
+    E2E 测试。
+  scenario: task-assignment
+- id: E2E-JDBC-COVERAGE-002
+  category: test_coverage
+  severity: critical
+  summary: 迁移后的 E2E 工程没有执行 offset-recovery 行为基线。
+  expected: 重启 source task 后复用 offset，并只发出新增 id=4。
+  actual: 没有执行该场景的固定配置、重启操作或重复记录断言。
+  reproducible: true
+  evidence:
+  - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+  - evidence/scenarios/offset-recovery/not-run.txt
+  suggested_action: 迁移 offset 持久化、task restart 和唯一 id=4 断言。
+  scenario: offset-recovery
+- id: E2E-JDBC-COVERAGE-003
+  category: test_coverage
+  severity: high
+  summary: 迁移后的 E2E 工程没有执行 batching-backpressure 行为基线。
+  expected: batch.size=2 的 sink 无丢失完成批处理且保持 RUNNING。
+  actual: 没有执行批量阈值、完整行数或 task 状态断言。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/batching-backpressure/not-run.txt
+  suggested_action: 增加 batch.size=2 的 source/sink 操作和行数检查。
+  scenario: batching-backpressure
+- id: E2E-JDBC-COVERAGE-004
+  category: test_coverage
+  severity: high
+  summary: 迁移后的 E2E 工程没有执行 schema-evolution 行为基线。
+  expected: source 增加 category 列后 sink auto.evolve 并保留新值。
+  actual: 没有执行 ALTER、增量记录或目标表 schema 断言。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/schema-evolution/not-run.txt
+  suggested_action: 迁移 category 列演进操作并检查目标 SQLite schema/values。
+  scenario: schema-evolution
+- id: E2E-JDBC-COVERAGE-005
+  category: test_coverage
+  severity: high
+  summary: 迁移后的 E2E 工程没有执行 observability-operations 行为基线。
+  expected: REST、Connector/Task 状态和 worker 日志提供版本化可观测信息。
+  actual: 没有执行完整运维接口和日志断言。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/observability-operations/not-run.txt
+  - evidence/runtime/plugin-discovery.json
+  suggested_action: 增加 REST discovery/status、worker log 和版本断言。
+  scenario: observability-operations
+- id: E2E-JDBC-COVERAGE-006
+  category: test_coverage
+  severity: high
+  summary: 迁移后的 E2E 工程没有执行 Connect worker recovery 行为基线。
+  expected: 重启 worker 后 Connector/Task 和 source offset 恢复。
+  actual: 没有执行 worker 容器重启、rebalance 或 offset 恢复断言。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/connect-worker-recovery/not-run.txt
+  suggested_action: 迁移 worker restart 操作并检查配置、状态和 offset。
+  scenario: connect-worker-recovery
+- id: E2E-JDBC-COVERAGE-007
+  category: test_coverage
+  severity: high
+  summary: 迁移后的 E2E 工程没有执行 Kafka recovery 行为基线。
+  expected: broker 重启后 worker 恢复并将 id=5 写入 sink。
+  actual: 没有执行 broker 故障注入、rebalance 或最终 sink 行断言。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/kafka-recovery/not-run.txt
+  suggested_action: 迁移 Kafka broker restart 操作并保留 20 秒 eventual consistency 容差。
+  scenario: kafka-recovery
+- id: E2E-JDBC-COVERAGE-008
+  category: test_coverage
+  severity: critical
+  summary: 九个行为基线中只有两个 ZIP/manifest smoke test 被迁移执行。
+  expected: e2e-tests 应覆盖 Evaluate 中全部 9 个 BASELINE_PASSED scenario_id。
+  actual: 'Maven/Surefire 报告仅为 Tests run: 2，且其余 7 个场景没有可执行测试方法。'
+  reproducible: true
+  evidence:
+  - evidence/runtime/maven-e2e.log
+  - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+  - evidence/runtime/connect-version.json
+  suggested_action: 补齐 7 个场景的 rewritten Testcontainers 测试后重跑完整 E2E。
+project_fingerprint: 17b6bcd7acd5327218871b35ce3e691155ef467287c8262a11e5edfc873cf8cb

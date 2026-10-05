@@ -1,0 +1,13 @@
+# Broker
+Docker image: apache/kafka:3.9.1 (KRaft single broker)
+# Original Connect runtime
+Docker image: confluentinc/cp-kafka-connect:7.9.6
+CONNECT_PLUGIN_PATH=/usr/share/java,/usr/share/confluent-hub-components,/opt/jdbc
+# Source
+POST /connectors jdbc-source-eval with connection.url=jdbc:sqlite:/data/jdbc-eval.db, mode=incrementing, incrementing.column.name=id, table.whitelist=source_items, topic.prefix=jdbc-eval-
+# Sink
+POST /connectors jdbc-sink-eval with topics=jdbc-eval-source_items, connection.url=jdbc:sqlite:/data/jdbc-eval.db, auto.create=true, auto.evolve=true, table.name.format=sink_items, batch.size=2
+# Recovery
+POST /connectors/jdbc-source-eval/restart?includeTasks=true&onlyFailed=false
+Docker restart eval-jdbc-kafka
+# Evidence commands use kafka-console-consumer.sh and sqlite3; no credentials or secret payloads.

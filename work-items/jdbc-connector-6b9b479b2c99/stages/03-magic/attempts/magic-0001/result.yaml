@@ -1,0 +1,42 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+attempt_id: magic-0001
+stage: magic
+status: SUCCEEDED
+started_at: '2026-10-03T05:16:05.728158Z'
+finished_at: '2026-10-03T06:26:27.946236Z'
+summary: 源码恢复、依赖收敛、包迁移、基线场景迁移和 Maven 分发构建均已完成。
+outputs:
+- path: outputs/analysis/compatibility.yaml
+  sha256: cda29c1347d20f3c3bdfb44baefb6737eacc7a7513463c2827c5ed6774b6ef94
+- path: outputs/analysis/component-map.yaml
+  sha256: f884f537a672343476c3c1cb0d786ba688a148f2891d3018f8ccf8b2f2c57d98
+- path: outputs/analysis/decompilation.yaml
+  sha256: 58de04b19f33dfe612ee9a459375b5d596c782b0dac5e354d3b8139da8787077
+- path: outputs/analysis/dependencies.yaml
+  sha256: 0ab8803ef504d8b8e54d70f227de1c34404fadfdb2bb17cf5fea2756632e36a2
+- path: outputs/build-summary.yaml
+  sha256: a9785f0bb3567660518d776555b32b14bdfdf6db2ee783c4ad771d1fdbe87f00
+- path: outputs/e2e-migration.yaml
+  sha256: f5c88082f1f3d664b692b96babc45888dc00eb62267e9c7cc6e41650b9c97824
+- path: outputs/magic-summary.yaml
+  sha256: 9ba7fd9aaac87944956c8d0eb84fbd0a01b0ce2520607b9ec1dc3da4182cfb35
+- path: outputs/project-fingerprint.txt
+  sha256: 1cb23f45107ae33bd837b81a638fe946352047ba03d4fbe1ecb4f8f9e060181d
+- path: outputs/project-manifest.yaml
+  sha256: 976f4340d23cf007d7a31718ccb0bdb82487fbffc132ef35b2101118f9675b30
+evidence:
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/maven.log
+- path: evidence/build/openrewrite.log
+- path: evidence/build/rewrite.yml
+- path: evidence/compatibility/package-migration.txt
+- path: evidence/decompilation/recovery.txt
+- path: evidence/dependencies/common-utils-unused.txt
+- path: evidence/dependencies/public-resolution.txt
+- path: evidence/e2e/migration.txt
+- path: evidence/source-verification.yaml
+- path: evidence/static/component-map.txt
+- path: evidence/static/source-recovery.txt
+issues: []
+project_fingerprint: 697f9d9c03706b8d85c0bf69aaa8c6c23a73c7621187dee8f2318c51f2b365a6

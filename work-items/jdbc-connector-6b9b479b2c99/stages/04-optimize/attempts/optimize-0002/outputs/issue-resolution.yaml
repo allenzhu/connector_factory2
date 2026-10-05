@@ -1,0 +1,69 @@
+schema_version: 1
+mode: repair
+source_e2e_attempt: e2e-0001
+source_issue_ids:
+  - E2E-JDBC-COVERAGE-001
+  - E2E-JDBC-COVERAGE-002
+  - E2E-JDBC-COVERAGE-003
+  - E2E-JDBC-COVERAGE-004
+  - E2E-JDBC-COVERAGE-005
+  - E2E-JDBC-COVERAGE-006
+  - E2E-JDBC-COVERAGE-007
+  - E2E-JDBC-COVERAGE-008
+resolutions:
+  - issue_id: E2E-JDBC-COVERAGE-001
+    status: RESOLVED
+    summary: task-assignment 场景发现 source/sink 插件并验证各自一个 RUNNING task。
+    changed_files: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    regression_tests: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    verification_checks: [clean_build, unit_tests, distribution]
+    evidence: [evidence/tests/repair1/scenarios/task-assignment/result.json, evidence/tests/maven-e2e-repair.log]
+  - issue_id: E2E-JDBC-COVERAGE-002
+    status: RESOLVED
+    summary: offset-recovery 重启 source task 后复用 offset，仅消费新增 id=4。
+    changed_files: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    regression_tests: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    verification_checks: [clean_build, unit_tests, distribution]
+    evidence: [evidence/tests/repair1/scenarios/offset-recovery/result.json, evidence/tests/maven-e2e-repair.log]
+  - issue_id: E2E-JDBC-COVERAGE-003
+    status: RESOLVED
+    summary: batching-backpressure 以 batch.size=2 完成五行 sink 写入并保持 task RUNNING。
+    changed_files: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    regression_tests: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    verification_checks: [clean_build, unit_tests, distribution]
+    evidence: [evidence/tests/repair1/scenarios/batching-backpressure/result.json, evidence/tests/maven-e2e-repair.log]
+  - issue_id: E2E-JDBC-COVERAGE-004
+    status: RESOLVED
+    summary: schema-evolution 增加 category 列并验证 sink schema 与新值持久化。
+    changed_files: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    regression_tests: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    verification_checks: [clean_build, unit_tests, distribution]
+    evidence: [evidence/tests/repair1/scenarios/schema-evolution/result.json, evidence/tests/maven-e2e-repair.log]
+  - issue_id: E2E-JDBC-COVERAGE-005
+    status: RESOLVED
+    summary: observability-operations 验证 REST 版本、插件发现、状态和 worker 日志。
+    changed_files: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    regression_tests: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    verification_checks: [clean_build, unit_tests, distribution]
+    evidence: [evidence/tests/repair1/scenarios/observability-operations/result.json, evidence/tests/repair1/environment/connect-version.json, evidence/tests/maven-e2e-repair.log]
+  - issue_id: E2E-JDBC-COVERAGE-006
+    status: RESOLVED
+    summary: connect-worker-recovery 重启 Connect worker 后验证状态恢复、既有两条记录和新增 id=4。
+    changed_files: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    regression_tests: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    verification_checks: [clean_build, unit_tests, distribution]
+    evidence: [evidence/tests/repair1/scenarios/connect-worker-recovery/result.json, evidence/tests/maven-e2e-repair.log]
+  - issue_id: E2E-JDBC-COVERAGE-007
+    status: RESOLVED
+    summary: kafka-recovery 注入 broker 暂停/恢复后验证 sink 最终写入 id=5 且 task RUNNING。
+    changed_files: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    regression_tests: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    verification_checks: [clean_build, unit_tests, distribution]
+    evidence: [evidence/tests/repair1/scenarios/kafka-recovery/result.json, evidence/tests/maven-e2e-repair.log]
+  - issue_id: E2E-JDBC-COVERAGE-008
+    status: RESOLVED
+    summary: rewritten E2E suite 实际执行全部九个 Evaluate baseline scenario_id，Surefire 9/9 通过。
+    changed_files: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    regression_tests: [e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java]
+    verification_checks: [clean_build, unit_tests, distribution]
+    evidence: [evidence/tests/e2e-repair-command.txt, evidence/tests/maven-e2e-repair.log, evidence/tests/repair1/environment/cleanup.json]

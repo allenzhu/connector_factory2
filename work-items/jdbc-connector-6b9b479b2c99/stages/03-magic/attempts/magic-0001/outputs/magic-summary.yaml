@@ -1,0 +1,12 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 源码恢复、依赖收敛、包迁移、基线场景迁移和 Maven 分发构建均已完成。
+source_zip_sha256: 6b9b479b2c99f7dafa1053d4a3ffa19d7421d4322ead7071cabee1c55f923308
+evaluate_attempt: evaluate-0001
+project_root: project/jdbc-connector
+project_fingerprint: 697f9d9c03706b8d85c0bf69aaa8c6c23a73c7621187dee8f2318c51f2b365a6
+key_findings:
+  - 已恢复 81 个 JDBC source/sink 生产类并迁移到 io.automq.connect.jdbc。
+  - Sink、Source、Task 和 dialect ServiceLoader 均已同步迁移并通过 ZIP contract smoke。
+  - common-utils 无静态或动态使用，未进入最终分发包；公开 JDBC 驱动依赖由 Maven Central 解析。
+issues: []
