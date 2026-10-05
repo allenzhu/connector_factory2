@@ -1,0 +1,36 @@
+{
+  "scenario_id" : "s3-source-error-retry-dlq",
+  "observed_at" : "2026-10-03T04:46:39.331848Z",
+  "valid_records" : [ {
+    "topic" : "s3-source-error-retry-dlq",
+    "partition" : 0,
+    "offset" : 0,
+    "key" : null,
+    "value" : "{\"ok\":true}",
+    "headers" : { }
+  } ],
+  "error_topic" : "error-s3-source-error-retry-dlq",
+  "status" : {
+    "name" : "s3-source-error-retry-dlq",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "source"
+  },
+  "error_records" : [ {
+    "topic" : "error-s3-source-error-retry-dlq",
+    "partition" : 0,
+    "offset" : 0,
+    "key" : null,
+    "value" : null,
+    "headers" : {
+      "Faced MalformedDataException while reading file topics/s3-source-error-retry-dlq/0001-bad.json, at offset 0" : "Could not initialize JSON reader for input stream and offset 0. Cause: com.fasterxml.jackson.core.JsonParseException"
+    }
+  } ]
+}

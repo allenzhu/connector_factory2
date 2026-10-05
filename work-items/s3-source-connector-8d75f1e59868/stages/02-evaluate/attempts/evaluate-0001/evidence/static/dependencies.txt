@@ -1,0 +1,71 @@
+Inspection recorded: 2026-10-03T04:53:02Z
+Source ZIP SHA-256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+
+Commands executed against JARs extracted only under the Evaluate runtime directory:
+  find <plugin>/lib -maxdepth 1 -name '*.jar' -print
+  jar tf <jar> | rg '^META-INF/maven/.+/pom.properties$'
+  unzip -p <jar> <pom.properties>
+  unzip -p <jar> META-INF/MANIFEST.MF
+  jar tf <jar> | sort
+  shasum -a 256 <extracted-class>
+
+Inventory counts (corroborated by Init component-inventory.yaml):
+- archive files: 244
+- bundled JARs: 240
+- JARs with at least one embedded pom.properties: 205
+- JARs without embedded pom.properties: 35
+- JARs with at least one META-INF/services entry: 27
+
+Plugin-owned artifacts:
+- kafka-connect-s3-source-3.1.9.jar -> io.confluent:kafka-connect-s3-source:3.1.9
+- cloud-storage-source-common-3.1.9.jar -> io.confluent:cloud-storage-source-common:3.1.9
+- kafka-connect-parquet-formatter-3.1.9.jar -> io.confluent:kafka-connect-parquet-formatter:3.1.9
+
+Confluent shared artifacts:
+- kafka-connect-storage-common-11.2.37.jar -> io.confluent:kafka-connect-storage-common:11.2.37
+- kafka-connect-storage-core-11.2.37.jar -> io.confluent:kafka-connect-storage-core:11.2.37
+- kafka-connect-storage-format-11.2.37.jar -> io.confluent:kafka-connect-storage-format:11.2.37
+- kafka-connect-storage-partitioner-11.2.37.jar -> io.confluent:kafka-connect-storage-partitioner:11.2.37
+- connect-utils-0.6.8.jar -> io.confluent:connect-utils:0.6.8
+
+License/non-public artifacts:
+- connect-licensing-extensions-0.9.54.jar -> io.confluent:connect-licensing-extensions:0.9.54
+- connect-ak-non-public-0.24.0.jar -> io.confluent:connect-ak-non-public:0.24.0
+- provider-integration-0.185.0.jar -> io.confluent:provider-integration:0.185.0;
+  treated as non-public until repository availability is established.
+
+Selected public dependency families with embedded coordinates:
+- AWS SDK v2 2.28.23: s3, sts, sdk-core, aws-core, auth, regions,
+  apache-client, netty-nio-client and protocol/support artifacts
+- AWS SDK v1 1.12.701: aws-java-sdk-core, aws-java-sdk-sts, jmespath-java
+- com.github.jcustenborder.kafka.connect:connect-utils:0.7.177
+- com.github.jcustenborder.kafka.connect:connect-utils-jackson:0.7.177
+- Jackson 2.22/2.22.1 family
+- Hadoop 3.4.3 family
+- Apache Parquet 1.15.2 family
+- Netty 4.1.137.Final family
+- SLF4J/reload4j 1.7.36/1.2.25
+
+Worker-provided dependencies:
+- No kafka-clients, connect-api or connect-runtime JAR is bundled.
+- Connector and Task bytecode reference Kafka Connect APIs supplied by the worker.
+- The original Confluent worker supplies kafka-clients 7.9.6-ccs; the rewritten
+  profile supplies Apache Kafka/Connect 3.9.1.
+
+Confirmed duplicate-class conflict:
+cloud-storage-source-common-3.1.9.jar and
+kafka-connect-storage-partitioner-11.2.37.jar contain different bytecode for all six
+of these identically named classes:
+- io.confluent.connect.storage.partitioner.DailyPartitioner
+- io.confluent.connect.storage.partitioner.DefaultPartitioner
+- io.confluent.connect.storage.partitioner.FieldPartitioner
+- io.confluent.connect.storage.partitioner.HourlyPartitioner
+- io.confluent.connect.storage.partitioner.Partitioner
+- io.confluent.connect.storage.partitioner.TimeBasedPartitioner
+
+This makes behavior dependent on plugin classpath order. Repackaging must retain the
+cloud-storage-source-common implementations used by this source connector and exclude,
+relocate or otherwise resolve the storage-partitioner copies.
+
+The complete per-JAR path, SHA-256, Manifest, pom.properties and ServiceLoader inventory
+is preserved at stages/01-init/attempts/init-0001/outputs/component-inventory.yaml.

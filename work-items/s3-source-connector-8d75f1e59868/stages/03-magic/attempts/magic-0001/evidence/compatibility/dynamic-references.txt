@@ -1,0 +1,13 @@
+Verified migrated runtime references:
+- io.confluent.connect.s3.source.S3SourceConnector -> io.automq.connect.s3.source.S3SourceConnector
+- io.confluent.connect.s3.source.GenericS3SourceTask -> io.automq.connect.s3.source.GenericS3SourceTask
+- io.confluent.connect.storage.tools.SchemaSourceConnector -> io.automq.connect.storage.tools.SchemaSourceConnector
+- io.confluent.connect.storage.tools.SchemaSourceTask -> io.automq.connect.storage.tools.SchemaSourceTask
+- io.confluent.connect.s3.format.bytearray.ByteArrayFormat -> io.automq.connect.s3.format.bytearray.ByteArrayFormat
+- io.confluent.connect.s3.format.json.JsonFormat -> io.automq.connect.s3.format.json.JsonFormat
+- io.confluent.connect.storage.partitioner.Partitioner -> io.automq.connect.storage.partitioner.Partitioner
+
+The final plugin JAR contains S3SourceConnector.class, GenericS3SourceTask.class, and io/automq/connect/s3/source/version.properties (version=3.1.9).
+The storage-core JAR contains SchemaSourceConnector.class and SchemaSourceTask.class.
+No production Java package remains under io.confluent; io.confluent.connect.avro remains intentionally as a public dependency API.
+Both original Kafka Utils.join call sites were replaced by JDK String.join; Apache kafka-clients 3.9.1 no longer receives those binary calls.

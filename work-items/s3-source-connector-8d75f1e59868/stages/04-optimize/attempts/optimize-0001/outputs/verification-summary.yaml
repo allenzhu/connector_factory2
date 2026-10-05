@@ -1,0 +1,80 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean package -DskipTests
+    exit_code: 0
+    summary: 八模块干净构建成功，生产源码和迁移后的 E2E 测试源码均完成编译；完整 E2E 未执行。
+    evidence:
+      - evidence/build/maven-clean-package.log
+      - evidence/changes/verification-command-index.md
+  - id: dependency_convergence
+    status: PASSED
+    method: Maven Enforcer 3.5.0 dependencyConvergence across the full reactor
+    exit_code: 0
+    summary: 八个 reactor 模块的 dependencyConvergence 规则全部通过。
+    evidence:
+      - evidence/static/dependency-convergence.log
+      - evidence/changes/dependency-convergence-review.md
+      - evidence/changes/verification-command-index.md
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 converged dry-run plus Java tab, trailing-whitespace, and 120-column gate
+    exit_code: 0
+    summary: 组合 OpenRewrite 最终无 patch；84 个 Java 文件无 tab、尾随空白或超过 120 列的行。
+    evidence:
+      - evidence/static/openrewrite-post-refactor-dry-run.log
+      - evidence/static/openrewrite-unused-imports-final.log
+      - evidence/static/formatting-core-check.log
+      - evidence/static/openrewrite-autoformat-first-pass.patch
+      - evidence/static/openrewrite-autoformat-second-pass.patch
+      - evidence/changes/formatting-review.md
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B -pl connect-utils,cloud-storage-source-common,kafka-connect-parquet-formatter,kafka-connect-s3-source,kafka-connect-storage-core -am test -DskipITs
+    exit_code: 0
+    summary: 五个生产源码模块的 test 生命周期通过；当前生产模块没有单元测试源码，E2E 模块未进入。
+    evidence:
+      - evidence/tests/unit-tests.log
+      - evidence/changes/verification-command-index.md
+  - id: static_analysis
+    status: PASSED
+    method: SpotBugs Maven Plugin 4.8.6.6 check with Max effort and High threshold
+    exit_code: 0
+    summary: 五个生产源码模块均为零 BugInstance、零分析错误。
+    evidence:
+      - evidence/static/spotbugs.log
+      - evidence/changes/verification-command-index.md
+  - id: dynamic_loading
+    status: PASSED
+    method: Fail-fast Java reflection harness against final ZIP plus Kafka Connect 3.9.1 host jars
+    exit_code: 0
+    summary: 三个配置类可加载、四个迁移 Connector/Task 入口可实例化，四个旧入口均不可加载。
+    evidence:
+      - evidence/compatibility/DynamicLoadingCheck.java
+      - evidence/compatibility/dynamic-loading-compile.log
+      - evidence/compatibility/dynamic-loading.log
+      - evidence/changes/verification-command-index.md
+  - id: distribution
+    status: PASSED
+    method: unzip integrity and listing checks plus SHA-256
+    exit_code: 0
+    summary: 最终 ZIP 共 168 个条目且压缩数据完整；记录清单和 SHA-256 后已由 Maven clean 删除。
+    evidence:
+      - evidence/distribution/zip-integrity.log
+      - evidence/distribution/zip-listing.txt
+      - evidence/distribution/sha256.txt
+      - evidence/build/maven-cleanup.log
+      - evidence/changes/verification-command-index.md
+distribution:
+  path: distribution/target/s3-source-connector-3.1.9.zip
+  sha256: dc6a57f9de72eabdff6cf706849a6504a4ab84f0d341cf94a54ab26c7c9386fa
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/zip-integrity.log
+    - evidence/distribution/zip-listing.txt
+    - evidence/distribution/sha256.txt
+    - evidence/build/maven-cleanup.log

@@ -1,0 +1,36 @@
+schema_version: 1
+project_root: project/s3-source-connector
+connector_name: s3-source-connector
+version: 3.1.9
+modules:
+  - name: connect-utils
+    path: connect-utils
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-source-3.1.9/lib/connect-utils-0.6.8.jar
+  - name: cloud-storage-source-common
+    path: cloud-storage-source-common
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-source-3.1.9/lib/cloud-storage-source-common-3.1.9.jar
+  - name: kafka-connect-parquet-formatter
+    path: kafka-connect-parquet-formatter
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-parquet-formatter-3.1.9.jar
+  - name: kafka-connect-s3-source
+    path: kafka-connect-s3-source
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-s3-source-3.1.9.jar
+  - name: kafka-connect-storage-core
+    path: kafka-connect-storage-core
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-storage-core-11.2.37.jar
+  - name: distribution
+    path: distribution
+    kind: distribution
+  - name: e2e-tests
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: s3-source-connector-3.1.9.zip
+e2e_tests:
+  path: e2e-tests

@@ -1,0 +1,58 @@
+schema_version: 1
+work_item_id: s3-source-connector-8d75f1e59868
+attempt_id: optimize-0001
+stage: optimize
+created_at: '2026-10-03T06:14:32.764041Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:run-s3-source-20261003T121256-CST
+  stage: optimize
+  attempt_id: optimize-0001
+skill:
+  name: connector-optimize
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/04-optimize/attempts/optimize-0001
+inputs:
+  mode: initial
+  magic_attempt: magic-0001
+  magic_result: stages/03-magic/attempts/magic-0001/result.yaml
+  magic_outputs:
+    project_manifest: stages/03-magic/attempts/magic-0001/outputs/project-manifest.yaml
+    compatibility: stages/03-magic/attempts/magic-0001/outputs/analysis/compatibility.yaml
+    dependencies: stages/03-magic/attempts/magic-0001/outputs/analysis/dependencies.yaml
+    e2e_migration: stages/03-magic/attempts/magic-0001/outputs/e2e-migration.yaml
+    build_summary: stages/03-magic/attempts/magic-0001/outputs/build-summary.yaml
+    project_fingerprint: stages/03-magic/attempts/magic-0001/outputs/project-fingerprint.txt
+  evaluate_attempt: evaluate-0001
+  evaluate_baseline: stages/02-evaluate/attempts/evaluate-0001/outputs/behavior-baseline.yaml
+  baseline_scenario_ids:
+  - s3-source-batching-backpressure
+  - s3-source-connect-worker-recovery
+  - s3-source-data-mapping
+  - s3-source-delivery-ordering
+  - s3-source-error-retry-dlq
+  - s3-source-external-system-recovery
+  - s3-source-kafka-recovery
+  - s3-source-observability-operations
+  - s3-source-offset-recovery
+  - s3-source-schema-evolution
+  - s3-source-task-assignment
+  project_root: project/s3-source-connector
+  project_fingerprint_before: 701d51398b5cdc642a84df96c74391ea260df0e83a74ac6d998a7339b0da767b
+  e2e_tests_path: e2e-tests
+  distribution_path: distribution
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+prerequisites:
+- stage: magic
+  attempt_id: magic-0001
+  result: stages/03-magic/attempts/magic-0001/result.yaml
+runtime:
+  mode: initial
+  java_version: '17'
+  maven_required: true
+  project_writable: true
+  full_e2e_deferred: true

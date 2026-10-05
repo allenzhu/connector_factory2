@@ -1,0 +1,25 @@
+Source archive SHA-256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+
+Source components:
+- kafka-connect-s3-source-3.1.9.jar -> plugin_owned -> kafka-connect-s3-source
+- cloud-storage-source-common-3.1.9.jar -> plugin_owned -> cloud-storage-source-common
+- kafka-connect-parquet-formatter-3.1.9.jar -> plugin_owned -> kafka-connect-parquet-formatter
+- connect-utils-0.6.8.jar -> private_rewritten -> connect-utils
+- kafka-connect-storage-core-11.2.37.jar -> private_rewritten -> kafka-connect-storage-core
+
+Removed components:
+- kafka-connect-storage-common-11.2.37.jar -> removed_unused
+- kafka-connect-storage-format-11.2.37.jar -> removed_unused
+- kafka-connect-storage-partitioner-11.2.37.jar -> removed_unused
+- connect-ak-non-public-0.24.0.jar -> removed_unused
+- provider-integration-0.185.0.jar -> removed_unused
+- connect-licensing-extensions-0.9.54.jar -> license
+
+The storage-partitioner JAR was not copied because cloud-storage-source-common carries
+the six variants used by the source connector. The original class hashes differ:
+- DailyPartitioner: source-common e53a589a9015cf84bcd0477f547351c281aad036d3f1a5d1b8a13d093d093529; storage-partitioner ae67c9d668abf013f1503a6e72209f33ec56d1f3a0eaf88b0f38faa76c5d1b6e
+- DefaultPartitioner: source-common e47c457807f5f880b4d0221ebdc28e412de0b5053ef50e978e1e2358d8e03bac; storage-partitioner cd77681c4eb6626c8d4946e9d34462eb3b4c85d18461d796e011bacc033219a8
+- FieldPartitioner: source-common b6fddc07ed4f7de82864fc9b71e8c6c567567f60174f853cb9c091734761d747; storage-partitioner 680c3f1cf1b201598bfaef5c433eebcd1dffa153f7b8ce2f4d84027d287d5d23
+- HourlyPartitioner: source-common 2d8c8f65496ba870f5f801825d4495246928b40c0867a1ed911d5f48db2907e5; storage-partitioner 8ee433280445169d88bc7ec159dbce71519ffad2c07032ca7327da92ede6f3e4
+- Partitioner: source-common 491690d4187f168d74105f69fba0400c47b750b9a1f0f3a27c27be8794ef4c15; storage-partitioner c9299cb02189fc3304f3a6a6d245bd918087ad5ed68720318dce21476adb4339
+- TimeBasedPartitioner: source-common c50df2a196d87297fb20f3faac03aacbefc985bd2621fd0eee3e85b033f2db7d; storage-partitioner 2a4e2ddfaeba1ec3b8946fd5537deefae1c0316ed07c045f6847cce322c9f197

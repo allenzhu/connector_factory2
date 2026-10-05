@@ -1,0 +1,134 @@
+schema_version: 1
+scenarios:
+  - id: s3-source-data-mapping
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 已在 Confluent Connect 7.9.6 上从固定 S3 对象生成预期 value 与文件元数据 headers。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: 生成一条 key 为 null、value 为 alpha 且包含 file.path、file.name、file.last.modified、file.size headers 的记录。
+    actual: 生成一条 value 为 alpha 的记录，四个文件元数据 header 均存在，Connector 与 task 均为 RUNNING。
+    evidence:
+      - evidence/scenarios/s3-source-data-mapping/result.json
+      - evidence/scenarios/s3-source-data-mapping/connect-status.json
+      - evidence/scenarios/s3-source-data-mapping/timeline.json
+  - id: s3-source-task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 已用两个 topic regex 和 tasks.max=2 动态验证 task 分配及各自数据路径。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: 两个 task 均为 RUNNING，a 与 b 目录的对象分别只进入对应 topic。
+    actual: REST 状态显示两个 RUNNING task；topic A 收到 from-a，topic B 收到 from-b，各一条。
+    evidence:
+      - evidence/scenarios/s3-source-task-assignment/result.json
+      - evidence/scenarios/s3-source-task-assignment/connect-status.json
+      - evidence/scenarios/s3-source-task-assignment/timeline.json
+  - id: s3-source-offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 的 task 重启后继续使用 Connect offset，测试同时检查重复计数。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: task 重启前后的两个对象按顺序各投递一次，duplicates=0。
+    actual: 观测到 before-restart 与 after-restart 两条记录，duplicates=0。
+    evidence:
+      - evidence/scenarios/s3-source-offset-recovery/result.json
+      - evidence/scenarios/s3-source-offset-recovery/connect-status.json
+      - evidence/scenarios/s3-source-offset-recovery/timeline.json
+  - id: s3-source-delivery-ordering
+    dimension: delivery_ordering
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 对固定多行 ByteArray 对象的实际输出已验证对象边界和内部顺序。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: 一个包含 first、second、third 三行的对象生成一条 value 为 first\nsecond\nthird 的记录。
+    actual: 实际只生成一条记录，value 完整保留三行及换行顺序。
+    evidence:
+      - evidence/scenarios/s3-source-delivery-ordering/result.json
+      - evidence/scenarios/s3-source-delivery-ordering/connect-status.json
+      - evidence/scenarios/s3-source-delivery-ordering/timeline.json
+  - id: s3-source-error-retry-dlq
+    dimension: error_retry_dlq
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 已在 malformed JSON 与有效 JSON 并存时验证 ignore/error-topic 行为。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: malformed JSON 产生一条带异常上下文 header 的 error-topic 记录，有效 JSON 仍在目标 topic 产生 ok=true 记录，Connector 保持 RUNNING。
+    actual: 目标 topic 收到 ok=true；error-s3-source-error-retry-dlq 收到一条包含 MalformedDataException/JsonParseException 上下文的记录，Connector 与 task 均为 RUNNING。
+    evidence:
+      - evidence/scenarios/s3-source-error-retry-dlq/result.json
+      - evidence/scenarios/s3-source-error-retry-dlq/connect-status.json
+      - evidence/scenarios/s3-source-error-retry-dlq/timeline.json
+  - id: s3-source-batching-backpressure
+    dimension: batching_backpressure
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 已在 record.batch.max.size=2 下跨多个 poll 消费五个对象。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: five 个对象按 one、two、three、four、five 顺序全部投递，最终 record_count=5。
+    actual: 在 batch max 2 配置下收到五条且值与顺序完全一致。
+    evidence:
+      - evidence/scenarios/s3-source-batching-backpressure/result.json
+      - evidence/scenarios/s3-source-batching-backpressure/connect-status.json
+      - evidence/scenarios/s3-source-batching-backpressure/timeline.json
+  - id: s3-source-schema-evolution
+    dimension: schema_evolution
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 已用同一对象中的两条嵌入式 schema JSON 动态验证版本演进。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: 顺序生成 schema version 1 与 2 两条记录，v2 payload 包含新增 label=new。
+    actual: 观测 schema_versions 为 [1, 2]，第二条记录包含可选字段 label 且值为 new。
+    evidence:
+      - evidence/scenarios/s3-source-schema-evolution/result.json
+      - evidence/scenarios/s3-source-schema-evolution/connect-status.json
+      - evidence/scenarios/s3-source-schema-evolution/timeline.json
+  - id: s3-source-observability-operations
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 的运行状态、日志可定位性和正常投递路径均已在同一运行中观测。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: REST 返回 Connector/task RUNNING，worker 日志包含 Connector 名称，并输出 observable 记录。
+    actual: 三项断言全部通过，result.json 记录 log_contains_connector=true。
+    evidence:
+      - evidence/scenarios/s3-source-observability-operations/result.json
+      - evidence/scenarios/s3-source-observability-operations/connect-status.json
+      - evidence/environment/connect-worker.log
+  - id: s3-source-external-system-recovery
+    dimension: external_system_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 已在 MinIO 实例暂停和恢复后动态验证 S3 重试恢复路径。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: 3500ms 对象存储不可达后，恢复前后的对象最终按顺序各投递一次。
+    actual: 收到 before-minio-outage 与 after-minio-outage 两条记录，测试在 75 秒门限内完成。
+    evidence:
+      - evidence/scenarios/s3-source-external-system-recovery/result.json
+      - evidence/scenarios/s3-source-external-system-recovery/connect-status.json
+      - evidence/scenarios/s3-source-external-system-recovery/timeline.json
+  - id: s3-source-connect-worker-recovery
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 已在 Connect worker 容器真实重启后验证配置与 offset 恢复。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: worker 重启后 Connector/task 恢复 RUNNING，重启前后对象各投递一次且无重复。
+    actual: 收到 before-worker-restart 与 after-worker-restart 两条记录，duplicates=0。
+    evidence:
+      - evidence/scenarios/s3-source-connect-worker-recovery/result.json
+      - evidence/scenarios/s3-source-connect-worker-recovery/connect-status.json
+      - evidence/scenarios/s3-source-connect-worker-recovery/timeline.json
+  - id: s3-source-kafka-recovery
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    rationale: 原 ZIP 已在 Kafka 容器暂停和恢复后验证 source record 继续提交。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    expected: Kafka 暂停 3500ms 后恢复，停机前后的对象最终按顺序各投递一次。
+    actual: 收到 before-kafka-outage 与 after-kafka-outage 两条记录，测试在 75 秒门限内完成。
+    evidence:
+      - evidence/scenarios/s3-source-kafka-recovery/result.json
+      - evidence/scenarios/s3-source-kafka-recovery/connect-status.json
+      - evidence/scenarios/s3-source-kafka-recovery/timeline.json

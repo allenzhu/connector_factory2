@@ -1,0 +1,78 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+baseline_scenario_ids:
+  - s3-source-data-mapping
+  - s3-source-task-assignment
+  - s3-source-offset-recovery
+  - s3-source-delivery-ordering
+  - s3-source-error-retry-dlq
+  - s3-source-batching-backpressure
+  - s3-source-schema-evolution
+  - s3-source-observability-operations
+  - s3-source-external-system-recovery
+  - s3-source-connect-worker-recovery
+  - s3-source-kafka-recovery
+scenario_migrations:
+  - scenario_id: s3-source-data-mapping
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [将 Connector 与 ByteArrayFormat 配置迁移到 io.automq.connect，并固定 rewritten Apache Kafka 3.9.1 runtime。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留双 topic regex 与 tasks.max=2 分配断言，更新 Connector 入口和插件装载布局。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留 task 重启、offset 延续和零重复断言，更新为改写后 Connector 入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-delivery-ordering
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留对象边界及多行值顺序断言，更新 ByteArrayFormat 类名。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-error-retry-dlq
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留 malformed JSON、error topic 和有效记录并行断言，更新 JsonFormat 类名。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-batching-backpressure
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留 record.batch.max.size=2 与五条有序记录断言，改用 rewritten 插件 ZIP。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-schema-evolution
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留嵌入式 JSON schema v1/v2 与新增字段断言，更新 JsonFormat 类名。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-observability-operations
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留 REST 状态、worker 日志和投递记录断言，更新 Connector 入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-external-system-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留 MinIO 暂停恢复及前后对象有序投递断言，使用 rewritten runtime。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-connect-worker-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留 Apache Connect worker 重启后的配置、offset 与零重复断言。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-source-kafka-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    adaptations: [保留 Kafka 暂停恢复及前后对象有序投递断言，更新 Connector 入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

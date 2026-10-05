@@ -1,0 +1,194 @@
+schema_version: 1
+inventory_reference: stages/01-init/attempts/init-0001/outputs/component-inventory.yaml
+inventory_summary: 归档包含 240 个 JAR；下列条目完整覆盖需恢复/解析的 Confluent 组件，并列出行为相关的主要公开依赖。
+classification_summary:
+  plugin_owned: 3
+  confluent_shared_dependency: 5
+  license_component: 1
+  non_public_dependency: 2
+  public_dependency_with_embedded_maven_coordinates: 194
+  unidentified_coordinates: 35
+dependencies:
+  - archive_path: lib/kafka-connect-s3-source-3.1.9.jar
+    classification: plugin_owned
+    coordinates: io.confluent:kafka-connect-s3-source:3.1.9
+    confidence: high
+    evidence: [evidence/static/package-origin.txt, evidence/static/dependencies.txt]
+  - archive_path: lib/cloud-storage-source-common-3.1.9.jar
+    classification: plugin_owned
+    coordinates: io.confluent:cloud-storage-source-common:3.1.9
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-parquet-formatter-3.1.9.jar
+    classification: plugin_owned
+    coordinates: io.confluent:kafka-connect-parquet-formatter:3.1.9
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-storage-common-11.2.37.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:kafka-connect-storage-common:11.2.37
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-storage-core-11.2.37.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:kafka-connect-storage-core:11.2.37
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-storage-format-11.2.37.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:kafka-connect-storage-format:11.2.37
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-connect-storage-partitioner-11.2.37.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:kafka-connect-storage-partitioner:11.2.37
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/connect-utils-0.6.8.jar
+    classification: confluent_shared_dependency
+    coordinates: io.confluent:connect-utils:0.6.8
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/connect-licensing-extensions-0.9.54.jar
+    classification: license_component
+    coordinates: io.confluent:connect-licensing-extensions:0.9.54
+    confidence: high
+    evidence: [evidence/static/package-origin.txt, evidence/static/dependencies.txt]
+  - archive_path: lib/connect-ak-non-public-0.24.0.jar
+    classification: non_public_dependency
+    coordinates: io.confluent:connect-ak-non-public:0.24.0
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/provider-integration-0.185.0.jar
+    classification: non_public_dependency
+    coordinates: io.confluent:provider-integration:0.185.0
+    confidence: medium
+    rationale: 在确认公开仓库可解析性前按非公开依赖处理。
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/s3-2.28.23.jar
+    classification: public_dependency
+    coordinates: software.amazon.awssdk:s3:2.28.23
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/sts-2.28.23.jar
+    classification: public_dependency
+    coordinates: software.amazon.awssdk:sts:2.28.23
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/sdk-core-2.28.23.jar
+    classification: public_dependency
+    coordinates: software.amazon.awssdk:sdk-core:2.28.23
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/apache-client-2.28.23.jar
+    classification: public_dependency
+    coordinates: software.amazon.awssdk:apache-client:2.28.23
+    confidence: high
+    evidence: [evidence/static/dependencies.txt, evidence/static/dynamic-loading.txt]
+  - archive_path: lib/aws-java-sdk-core-1.12.701.jar
+    classification: public_dependency
+    coordinates: com.amazonaws:aws-java-sdk-core:1.12.701
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/aws-java-sdk-sts-1.12.701.jar
+    classification: public_dependency
+    coordinates: com.amazonaws:aws-java-sdk-sts:1.12.701
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/connect-utils-0.7.177.jar
+    classification: public_dependency
+    coordinates: com.github.jcustenborder.kafka.connect:connect-utils:0.7.177
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/connect-utils-jackson-0.7.177.jar
+    classification: public_dependency
+    coordinates: com.github.jcustenborder.kafka.connect:connect-utils-jackson:0.7.177
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/jackson-databind-2.22.1.jar
+    classification: public_dependency
+    coordinates: com.fasterxml.jackson.core:jackson-databind:2.22.1
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/hadoop-common-3.4.3.jar
+    classification: public_dependency
+    coordinates: org.apache.hadoop:hadoop-common:3.4.3
+    confidence: high
+    evidence: [evidence/static/dependencies.txt, evidence/static/dynamic-loading.txt]
+  - archive_path: lib/parquet-avro-1.15.2.jar
+    classification: public_dependency
+    coordinates: org.apache.parquet:parquet-avro:1.15.2
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/netty-common-4.1.137.Final.jar
+    classification: public_dependency
+    coordinates: io.netty:netty-common:4.1.137.Final
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/slf4j-api-1.7.36.jar
+    classification: public_dependency
+    coordinates: org.slf4j:slf4j-api:1.7.36
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+provided_dependencies:
+  - name: Kafka Connect API and runtime
+    classification: worker_provided
+    coordinates: org.apache.kafka:connect-api:<worker-version>
+    rationale: lib 中没有 connect-api、connect-runtime 或 kafka-clients JAR；Connector 字节码引用这些 API。
+    evidence: [evidence/static/dependencies.txt, evidence/static/connector-bytecode.txt]
+class_conflicts:
+  - owners:
+      - lib/cloud-storage-source-common-3.1.9.jar
+      - lib/kafka-connect-storage-partitioner-11.2.37.jar
+    classes:
+      - io.confluent.connect.storage.partitioner.DailyPartitioner
+      - io.confluent.connect.storage.partitioner.DefaultPartitioner
+      - io.confluent.connect.storage.partitioner.FieldPartitioner
+      - io.confluent.connect.storage.partitioner.HourlyPartitioner
+      - io.confluent.connect.storage.partitioner.Partitioner
+      - io.confluent.connect.storage.partitioner.TimeBasedPartitioner
+    bytecode_identical: false
+    resolution_requirement: Preserve the cloud-storage-source-common implementation and remove, relocate, or otherwise resolve the storage-partitioner copies.
+    evidence: [evidence/static/dependencies.txt]
+unclassified_dependencies:
+  count: 35
+  rationale: >-
+    这些 JAR 没有嵌入 pom.properties，因此不根据文件名猜测精确坐标；其 Manifest、
+    checksum 和 ServiceLoader 清单保存在 Init component inventory 中。
+  archive_names:
+    - asm-9.3.jar
+    - checker-qual-3.21.4.jar
+    - snappy-java-1.1.10.5.jar
+    - value-2.8.2.jar
+    - reactive-streams-1.0.4.jar
+    - reactor-netty-http-1.2.8.jar
+    - okhttp-4.12.0.jar
+    - kotlin-stdlib-common-1.9.10.jar
+    - zstd-jni-1.5.5-1.jar
+    - opencensus-contrib-http-util-0.31.1.jar
+    - jna-5.13.0.jar
+    - kotlin-stdlib-jdk7-1.8.21.jar
+    - logging-interceptor-4.12.0.jar
+    - protobuf-java-3.25.5.jar
+    - bcutil-jdk18on-1.86.jar
+    - jsp-api-2.1.jar
+    - jaxb-impl-2.2.3-1.jar
+    - guice-servlet-4.2.3.jar
+    - javax.inject-1.jar
+    - aopalliance-1.0.jar
+    - grpc-context-1.75.0.jar
+    - grpc-api-1.75.0.jar
+    - jna-platform-5.13.0.jar
+    - okio-3.9.0.jar
+    - okio-jvm-3.6.0.jar
+    - kotlin-stdlib-jdk8-1.8.21.jar
+    - kotlin-stdlib-1.8.21.jar
+    - bcprov-jdk18on-1.86.jar
+    - opencensus-api-0.31.1.jar
+    - third-party-jackson-core-2.28.23.jar
+    - reactor-core-3.7.8.jar
+    - reactor-netty-core-1.2.8.jar
+    - bcpkix-jdk18on-1.86.jar
+    - protobuf-java-util-3.25.5.jar
+    - re2j-1.6.jar
+  evidence: [evidence/static/dependencies.txt]

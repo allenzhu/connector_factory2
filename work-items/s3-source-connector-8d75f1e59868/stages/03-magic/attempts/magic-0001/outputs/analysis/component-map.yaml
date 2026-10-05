@@ -1,0 +1,59 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-s3-source-3.1.9.jar
+    classification: plugin_owned
+    source_module: kafka-connect-s3-source
+    rationale: Connector 主入口、S3 存储实现和格式适配类均由该插件自有 JAR 提供，已完整恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt, evidence/decompilation/kafka-connect-s3-source.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/cloud-storage-source-common-3.1.9.jar
+    classification: plugin_owned
+    source_module: cloud-storage-source-common
+    rationale: 通用 Source 调度、offset、格式读取和本插件实际使用的六个 partitioner 实现均来自该 JAR，已完整恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt, evidence/decompilation/cloud-storage-source-common.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-parquet-formatter-3.1.9.jar
+    classification: plugin_owned
+    source_module: kafka-connect-parquet-formatter
+    rationale: Parquet Source 格式读取实现属于插件发行物，已完整恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt, evidence/decompilation/kafka-connect-parquet-formatter.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-storage-common-11.2.37.jar
+    classification: removed_unused
+    rationale: 恢复后的生产源码和运行时依赖树不再引用该共享 JAR，其原二进制未进入 distribution。
+    evidence: [evidence/static/component-map.txt, evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-storage-core-11.2.37.jar
+    classification: private_rewritten
+    source_module: kafka-connect-storage-core
+    rationale: Evaluate 识别的 SchemaSourceConnector 与 SchemaSourceTask 仍需保留，公共仓库均不可解析原坐标，因此仅恢复所需入口及支撑代码。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/kafka-connect-storage-core.txt
+      - evidence/dependencies/retained-usage.txt
+      - evidence/dependencies/private-resolution.txt
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-storage-format-11.2.37.jar
+    classification: removed_unused
+    rationale: 保留的格式读取路径由插件自有源码模块及公开 Avro/Parquet 依赖实现，不再引用该共享 JAR。
+    evidence: [evidence/static/component-map.txt, evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-storage-partitioner-11.2.37.jar
+    classification: removed_unused
+    rationale: 该 JAR 的六个同名 partitioner 与 source-common 字节码不同；已保留 source-common 版本并排除冲突副本。
+    evidence: [evidence/static/component-map.txt, evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/connect-utils-0.6.8.jar
+    classification: private_rewritten
+    source_module: connect-utils
+    rationale: 恢复后的 Connector 仍使用 Version、Validators、Recommenders、Strings 与 ConfigValidation API，公共仓库均不可解析原坐标，故按实际引用闭包源码化。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/connect-utils.txt
+      - evidence/dependencies/retained-usage.txt
+      - evidence/dependencies/private-resolution.txt
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/connect-ak-non-public-0.24.0.jar
+    classification: removed_unused
+    rationale: License 路径移除后，保留生产源码及最终运行时均无该私有组件引用。
+    evidence: [evidence/static/component-map.txt, evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/provider-integration-0.185.0.jar
+    classification: removed_unused
+    rationale: 保留生产源码及最终运行时均无 provider-integration 引用，其原二进制未进入 distribution。
+    evidence: [evidence/static/component-map.txt, evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/connect-licensing-extensions-0.9.54.jar
+    classification: license
+    rationale: 该组件仅服务于已删除的 Confluent License 路径，未进入恢复工程或最终 distribution。
+    evidence: [evidence/static/component-map.txt]

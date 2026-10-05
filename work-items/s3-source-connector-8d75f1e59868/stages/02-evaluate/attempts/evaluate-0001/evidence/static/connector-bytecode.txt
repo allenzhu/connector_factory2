@@ -1,0 +1,53 @@
+Inspection recorded: 2026-10-03T04:53:02Z
+Source ZIP SHA-256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+Primary artifact: lib/kafka-connect-s3-source-3.1.9.jar
+Shared implementation artifact: lib/cloud-storage-source-common-3.1.9.jar
+Tooling artifact: lib/kafka-connect-storage-core-11.2.37.jar
+
+Commands executed on JARs extracted only under the Evaluate runtime directory:
+  jar tf <jar> | rg '(Connector|Task|Config|META-INF/services)'
+  javap -classpath <plugin-classpath> -p -c -s io.confluent.connect.s3.source.S3SourceConnector
+  javap -classpath <plugin-classpath> -p -c -s io.confluent.connect.s3.source.GenericS3SourceConnector
+  javap -classpath <plugin-classpath> -p -c -s io.confluent.connect.s3.source.RestoreS3SourceConnector
+  javap -classpath <plugin-classpath> -p -c -s io.confluent.connect.s3.source.GenericS3SourceTask
+  javap -classpath <plugin-classpath> -p -c -s io.confluent.connect.s3.source.RestoreS3SourceTask
+  javap -classpath <plugin-classpath> -p -c -s io.confluent.connect.storage.tools.SchemaSourceConnector
+  javap -classpath <plugin-classpath> -p -c -s io.confluent.connect.storage.tools.SchemaSourceTask
+
+Observed public Connector facade:
+- io.confluent.connect.s3.source.S3SourceConnector extends SourceConnector.
+- It selects an internal Connector implementation from the case-insensitive mode value.
+- mode=GENERIC delegates to GenericS3SourceConnector.
+- mode=RESTORE_BACKUP, including the default, delegates to RestoreS3SourceConnector.
+- Connector config(), start(), taskClass() and taskConfigs(int) behavior follows the
+  selected delegate; the facade therefore has a mode-dependent Task class.
+
+Observed Task selection:
+- GENERIC: io.confluent.connect.s3.source.GenericS3SourceTask
+- RESTORE_BACKUP: io.confluent.connect.s3.source.RestoreS3SourceTask
+- Generic task configs additionally require earliest and files.
+- Generic connector taskConfigs injects task.id outside the published ConfigDef.
+- Restore task configuration receives a dynamically generated folders value.
+
+Observed additional concrete Connector in a shared dependency:
+- io.confluent.connect.storage.tools.SchemaSourceConnector extends SourceConnector.
+- io.confluent.connect.storage.tools.SchemaSourceTask extends SourceTask.
+- This class is not the advertised S3 Source entry point, but Connect class scanning
+  exposes it from kafka-connect-storage-core-11.2.37.jar.
+
+Discovery observations:
+- No META-INF/services/org.apache.kafka.connect.connector.Connector entry exists for
+  S3SourceConnector or SchemaSourceConnector.
+- Discovery depends on Kafka Connect plugin.path reflection/class scanning.
+- A worker configured with plugin.discovery=service_load alone cannot discover the
+  advertised connector from this ZIP.
+- Runtime GET /connector-plugins evidence confirms S3SourceConnector and the incidental
+  SchemaSourceConnector are visible; worker-bundled Mirror connectors are not attributed
+  to this ZIP.
+
+Binary-compatibility observation:
+- A configuration probe with Apache kafka-clients 3.9.1 reaches a binary call to
+  org.apache.kafka.common.utils.Utils.join(Object[], String), which is absent there,
+  and throws NoSuchMethodError.
+- The same probe succeeds with Confluent kafka-clients 7.9.6-ccs. The rewritten 3.9.1
+  runtime must replace or adapt this call; the original Confluent runtime is unaffected.

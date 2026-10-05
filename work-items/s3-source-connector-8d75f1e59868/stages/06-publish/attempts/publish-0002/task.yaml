@@ -1,0 +1,46 @@
+schema_version: 1
+work_item_id: s3-source-connector-8d75f1e59868
+attempt_id: publish-0002
+stage: publish
+created_at: '2026-10-03T08:09:42.072742Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:run-s3-source-publish-20261003T160803-CST
+  stage: publish
+  attempt_id: publish-0002
+skill:
+  name: connector-publish
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/06-publish/attempts/publish-0002
+inputs:
+  connector_name: s3-source-connector
+  version: 3.1.9
+  source_zip_sha256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+  evaluate_attempt: evaluate-0001
+  e2e_attempt: e2e-0001
+  e2e_task: stages/05-e2e/attempts/e2e-0001/task.yaml
+  e2e_result: stages/05-e2e/attempts/e2e-0001/result.yaml
+  tested_artifact: stages/05-e2e/attempts/e2e-0001/outputs/tested-artifact.zip
+  tested_artifact_checksum: stages/05-e2e/attempts/e2e-0001/outputs/tested-artifact.zip.sha256
+  project_root: project/s3-source-connector
+  e2e_project_fingerprint: 169b4c50d6c78ef6b5d5cac14d4ad170e6ee8643649fd5ee58c19604c1e4d9fa
+  release_directory: releases/s3-source-connector
+  github_owner: allenzhu
+  github_repository: allenzhu/s3-source-connector
+  github_base_branch: main
+  github_visibility: private
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+prerequisites:
+- stage: e2e
+  attempt_id: e2e-0001
+  result: stages/05-e2e/attempts/e2e-0001/result.yaml
+runtime:
+  project_writable: false
+  rebuild_performed: false
+  release_strategy: replace_with_latest_e2e_artifact
+  github_publish_requested: true
+  github_write_authorized: true

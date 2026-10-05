@@ -1,0 +1,24 @@
+schema_version: 1
+work_item_id: s3-source-connector-8d75f1e59868
+attempt_id: init-0001
+stage: init
+created_at: '2026-10-03T04:14:00.301325Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:run-s3-source-20261003T121256-CST
+  stage: init
+  attempt_id: init-0001
+skill:
+  name: connector-init
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/01-init/attempts/init-0001
+inputs:
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+prerequisites: []
+runtime:
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

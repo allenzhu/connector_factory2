@@ -1,0 +1,50 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: 0.152
+  command: java -jar /Users/jiezhu/.m2/repository/org/benf/cfr/0.152/cfr-0.152.jar <jar> --outputdir <temporary-dir> --silent true
+classes:
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-s3-source-3.1.9.jar
+    original_class: io.confluent.connect.s3.source.S3SourceConnector
+    source_module: kafka-connect-s3-source
+    source_path: kafka-connect-s3-source/src/main/java/io/automq/connect/s3/source/S3SourceConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-s3-source.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-s3-source-3.1.9.jar
+    original_class: io.confluent.connect.s3.source.GenericS3SourceTask
+    source_module: kafka-connect-s3-source
+    source_path: kafka-connect-s3-source/src/main/java/io/automq/connect/s3/source/GenericS3SourceTask.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-s3-source.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/cloud-storage-source-common-3.1.9.jar
+    original_class: io.confluent.connect.cloud.storage.source.GenericStorageSourceConnector
+    source_module: cloud-storage-source-common
+    source_path: cloud-storage-source-common/src/main/java/io/automq/connect/cloud/storage/source/GenericStorageSourceConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/cloud-storage-source-common.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-parquet-formatter-3.1.9.jar
+    original_class: io.confluent.connect.parquet.format.CloudStorageParquetFormat
+    source_module: kafka-connect-parquet-formatter
+    source_path: kafka-connect-parquet-formatter/src/main/java/io/automq/connect/parquet/format/CloudStorageParquetFormat.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-parquet-formatter.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/connect-utils-0.6.8.jar
+    original_class: io.confluent.connect.utils.Strings
+    source_module: connect-utils
+    source_path: connect-utils/src/main/java/io/automq/connect/utils/Strings.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-utils.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-storage-core-11.2.37.jar
+    original_class: io.confluent.connect.storage.tools.SchemaSourceConnector
+    source_module: kafka-connect-storage-core
+    source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/tools/SchemaSourceConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-storage-core.txt]
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-storage-core-11.2.37.jar
+    original_class: io.confluent.connect.storage.tools.SchemaSourceTask
+    source_module: kafka-connect-storage-core
+    source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/tools/SchemaSourceTask.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-storage-core.txt]
+source_recovery_complete: true
+unresolved_classes: []

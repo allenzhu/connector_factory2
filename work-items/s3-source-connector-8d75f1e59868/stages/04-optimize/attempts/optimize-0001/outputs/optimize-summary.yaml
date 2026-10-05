@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成依赖收敛、Magic 格式残余收敛、动态入口与 distribution 验证。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/s3-source-connector
+before_project_fingerprint: 701d51398b5cdc642a84df96c74391ea260df0e83a74ac6d998a7339b0da767b
+after_project_fingerprint: 169b4c50d6c78ef6b5d5cac14d4ad170e6ee8643649fd5ee58c19604c1e4d9fa
+changed_file_count: 45
+key_findings:
+  - 全 reactor 的 Maven dependencyConvergence 已通过，Netty 与公共传递依赖版本已集中锁定。
+  - Magic 留下的 OpenRewrite 格式残余已收敛，84 个 Java 文件满足无 tab、无尾随空白和 120 列门禁。
+  - 最终 ZIP 中迁移入口可加载和实例化，旧 Confluent Connector/Task 入口均不可加载。
+  - Evaluate 的 11 个场景全部保留，E2E 环境重排未改变断言、超时或容差。
+issues: []

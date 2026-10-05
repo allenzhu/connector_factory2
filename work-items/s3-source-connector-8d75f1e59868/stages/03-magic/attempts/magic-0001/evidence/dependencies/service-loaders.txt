@@ -1,0 +1,17 @@
+The assembly copies dependencies as intact JARs; it does not shade or unpack them.
+The following SHA-256 values match between the distribution ZIP entry and the local Maven JAR inspected for descriptors:
+- apache-client-2.28.23.jar: 1ccd128edaf70592cc9a1b02a291255365512666cd6672dad43bdcc9422976b1
+  - META-INF/services/software.amazon.awssdk.http.SdkHttpService
+- netty-nio-client-2.28.23.jar: fe425ed54b6fbc61b71790068f036fc71577318e1ad72386b8011b8472c3926e
+  - META-INF/services/software.amazon.awssdk.http.async.SdkAsyncHttpService
+- jackson-core-2.22.1.jar: 941ff029bcdb93e83d209ce516c1a7fb8bbac07d0a2fa122f5bf194b2cd7b4f4
+  - META-INF/services/com.fasterxml.jackson.core.JsonFactory
+- hadoop-common-3.4.3.jar: 73cc542694c25555b026a41c91f6192863afee18de947551f6225acfe23faf7a
+  - META-INF/services/org.apache.hadoop.fs.FileSystem
+  - META-INF/services/org.apache.hadoop.io.compress.CompressionCodec
+  - META-INF/services/org.apache.hadoop.security.token.TokenIdentifier
+  - META-INF/services/org.apache.hadoop.security.token.TokenRenewer
+- avro-1.12.0.jar: 1f5fbfff9b7427d6832cc3031a3c81413d3e21d9e2551847d9231c28493f9492
+  - META-INF/services/org.apache.avro.SchemaFormatterFactory
+
+The three plugin-owned original JARs contain no META-INF/services descriptor. Kafka Connect entrypoints remain discoverable through plugin.path class scanning, matching Evaluate.

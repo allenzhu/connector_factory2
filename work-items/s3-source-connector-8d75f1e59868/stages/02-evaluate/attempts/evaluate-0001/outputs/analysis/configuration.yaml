@@ -1,0 +1,603 @@
+schema_version: 1
+connector_class: io.confluent.connect.s3.source.S3SourceConnector
+configuration_count: 58
+configurations:
+  - name: mode
+    type: STRING
+    required: false
+    default: RESTORE_BACKUP
+    importance: HIGH
+    sensitive: false
+    validators: [case_insensitive_one_of_GENERIC_RESTORE_BACKUP]
+    recommended_values: [RESTORE_BACKUP, GENERIC]
+    evidence: [evidence/static/configdef.txt]
+  - name: store.url
+    type: STRING
+    required: false
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: topics.dir
+    type: STRING
+    required: false
+    default: topics
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: directory.delim
+    type: STRING
+    required: false
+    default: /
+    importance: HIGH
+    sensitive: false
+    validators: [non_empty_string]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: behavior.on.error
+    type: STRING
+    required: false
+    default: fail
+    importance: MEDIUM
+    sensitive: false
+    validators: [one_of_fail_log_ignore]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: format.bytearray.extension
+    type: STRING
+    required: false
+    default: .bin
+    importance: MEDIUM
+    sensitive: false
+    validators: [begins_with_dot]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: format.bytearray.separator
+    type: STRING
+    required: false
+    default: ''
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    effective_default_note: System.lineSeparator() when not explicitly configured
+    evidence: [evidence/static/configdef.txt]
+  - name: format.json.schema.enable
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: record.batch.max.size
+    type: INT
+    required: false
+    default: 200
+    importance: MEDIUM
+    sensitive: false
+    validators: [range_1_2147483647]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: schema.cache.size
+    type: INT
+    required: false
+    default: 50
+    importance: LOW
+    sensitive: false
+    validators: [range_1_2147483647]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: partitioner.class
+    type: CLASS
+    required: false
+    default: io.confluent.connect.storage.partitioner.DefaultPartitioner
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values:
+      - io.confluent.connect.storage.partitioner.DefaultPartitioner
+      - io.confluent.connect.storage.partitioner.FieldPartitioner
+      - io.confluent.connect.storage.partitioner.TimeBasedPartitioner
+      - io.confluent.connect.storage.partitioner.DailyPartitioner
+      - io.confluent.connect.storage.partitioner.HourlyPartitioner
+    evidence: [evidence/static/configdef.txt]
+  - name: partition.field.name
+    type: LIST
+    required: false
+    default: []
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: path.format
+    type: STRING
+    required: false
+    default: ''
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: topic.regex.list
+    type: LIST
+    required: false
+    default: []
+    importance: HIGH
+    sensitive: false
+    validators: [topic_regex_pairs_with_valid_kafka_topic_and_re2j_regex]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: task.batch.size
+    type: INT
+    required: false
+    default: 10
+    importance: MEDIUM
+    sensitive: false
+    validators: [range_1_2000]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: file.discovery.starting.timestamp
+    type: LONG
+    required: false
+    default: 0
+    importance: MEDIUM
+    sensitive: false
+    validators: [at_least_0]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: bucket.listing.max.objects.threshold
+    type: INT
+    required: false
+    default: -1
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: parse.error.topic.prefix
+    type: STRING
+    required: false
+    default: error
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: bucket.scan.executor.threads
+    type: INT
+    required: false
+    default: 5
+    importance: MEDIUM
+    sensitive: false
+    validators: [at_least_1]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: value.schema
+    type: STRING
+    required: false
+    default: ''
+    importance: MEDIUM
+    sensitive: false
+    validators: [valid_connect_schema_json_or_blank]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.skip.lines
+    type: INT
+    required: false
+    default: 0
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.separator.char
+    type: INT
+    required: false
+    default: 44
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.quote.char
+    type: INT
+    required: false
+    default: 34
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.escape.char
+    type: INT
+    required: false
+    default: 92
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.strict.quotes
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.ignore.leading.whitespace
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.ignore.quotations
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.keep.carriage.return
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.null.field.indicator
+    type: STRING
+    required: false
+    default: NEITHER
+    importance: LOW
+    sensitive: false
+    validators: [case_insensitive_one_of_NEITHER_EMPTY_SEPARATORS_EMPTY_QUOTES_BOTH]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.first.row.as.header
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.file.charset
+    type: STRING
+    required: false
+    default: UTF-8
+    importance: LOW
+    sensitive: false
+    validators: [java_charset_name]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.case.sensitive.field.names
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: csv.rfc.4180.parser.enabled
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: folders
+    type: LIST
+    required: false
+    default: []
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    visibility: hidden
+    evidence: [evidence/static/configdef.txt]
+  - name: filename.regex
+    type: STRING
+    required: false
+    default: '(.+)\+(\d+)\+.+$'
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    visibility: hidden
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.license
+    type: PASSWORD
+    required: false
+    default: ''
+    importance: HIGH
+    sensitive: true
+    validators: [confluent_platform_license]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.topic.bootstrap.servers
+    type: LIST
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.topic
+    type: STRING
+    required: false
+    default: _confluent-command
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.topic.replication.factor
+    type: INT
+    required: false
+    default: 3
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.poll.interval.ms
+    type: LONG
+    required: false
+    default: 60000
+    importance: LOW
+    sensitive: false
+    validators: [range_0_9223372036854775807]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: format.class
+    type: CLASS
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [instance_of_io.confluent.connect.cloud.storage.source.StorageObjectFormat]
+    recommended_values:
+      - io.confluent.connect.s3.format.avro.AvroFormat
+      - io.confluent.connect.s3.format.json.JsonFormat
+      - io.confluent.connect.s3.format.bytearray.ByteArrayFormat
+      - io.confluent.connect.s3.format.string.StringFormat
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.bucket.name
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [non_empty_string]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.region
+    type: STRING
+    required: false
+    default: us-west-2
+    importance: MEDIUM
+    sensitive: false
+    validators: [one_of_bundled_aws_sdk_regions]
+    recommended_values:
+      - ap-south-2
+      - ap-south-1
+      - eu-south-1
+      - eu-south-2
+      - us-gov-east-1
+      - me-central-1
+      - il-central-1
+      - ca-central-1
+      - eu-central-1
+      - us-iso-west-1
+      - eu-central-2
+      - eu-isoe-west-1
+      - us-west-1
+      - us-west-2
+      - af-south-1
+      - eu-north-1
+      - eu-west-3
+      - eu-west-2
+      - eu-west-1
+      - ap-northeast-3
+      - ap-northeast-2
+      - ap-northeast-1
+      - me-south-1
+      - sa-east-1
+      - ap-east-1
+      - cn-north-1
+      - ca-west-1
+      - us-gov-west-1
+      - ap-southeast-1
+      - ap-southeast-2
+      - us-iso-east-1
+      - ap-southeast-3
+      - ap-southeast-4
+      - ap-southeast-5
+      - us-east-1
+      - us-east-2
+      - cn-northwest-1
+      - us-isob-east-1
+      - aws-global
+      - aws-cn-global
+      - aws-us-gov-global
+      - aws-iso-global
+      - aws-iso-b-global
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.credentials.provider.class
+    type: CLASS
+    required: false
+    default: software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider
+    importance: LOW
+    sensitive: false
+    validators: [instance_of_software.amazon.awssdk.auth.credentials.AwsCredentialsProvider]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: aws.access.key.id
+    type: STRING
+    required: false
+    default: ''
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    handling_note: Treat credential identifiers as sensitive in logs despite STRING type.
+    evidence: [evidence/static/configdef.txt]
+  - name: aws.secret.access.key
+    type: PASSWORD
+    required: false
+    default: null
+    importance: MEDIUM
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.part.retries
+    type: INT
+    required: false
+    default: 3
+    importance: MEDIUM
+    sensitive: false
+    validators: [range_0_2147483647]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.retry.backoff.ms
+    type: INT
+    required: false
+    default: 200
+    importance: LOW
+    sensitive: false
+    validators: [range_0_86400000]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.wan.mode
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.path.style.access
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.http.send.expect.continue
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.ssea.name
+    type: STRING
+    required: false
+    default: ''
+    importance: LOW
+    sensitive: false
+    validators: [blank_or_case_insensitive_one_of_KMS_AES256]
+    recommended_values: [AES256, KMS]
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.sse.customer.key
+    type: PASSWORD
+    required: false
+    default: null
+    importance: LOW
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: bucket.scan.parallel.enabled
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.proxy.url
+    type: STRING
+    required: false
+    default: ''
+    importance: LOW
+    sensitive: false
+    validators: [blank_or_http_https_uri]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.proxy.username
+    type: STRING
+    required: false
+    default: null
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: s3.proxy.password
+    type: PASSWORD
+    required: false
+    default: null
+    importance: LOW
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: file.metadata.headers.enable
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+task_only_configurations:
+  - name: earliest
+    applies_to: io.confluent.connect.s3.source.GenericS3SourceTask
+    type: STRING
+    required: true
+    importance: HIGH
+    evidence: [evidence/static/configdef.txt]
+  - name: files
+    applies_to: io.confluent.connect.s3.source.GenericS3SourceTask
+    type: STRING
+    required: true
+    importance: HIGH
+    evidence: [evidence/static/configdef.txt]
+dynamic_properties:
+  - name: task.id
+    source: GenericS3SourceConnector taskConfigs injection
+    evidence: [evidence/static/configdef.txt]
+  - prefix: s3.credentials.provider.
+    excludes: [s3.credentials.provider.class]
+    destination: Configurable credentials provider
+    evidence: [evidence/static/configdef.txt]

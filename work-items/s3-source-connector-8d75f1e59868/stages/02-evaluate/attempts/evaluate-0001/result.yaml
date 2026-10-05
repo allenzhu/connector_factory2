@@ -1,0 +1,98 @@
+schema_version: 1
+work_item_id: s3-source-connector-8d75f1e59868
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-10-03T04:16:08.960743Z'
+finished_at: '2026-10-03T05:00:57.382293Z'
+summary: Confluent S3 Source 3.1.9 已在原始发行包运行时中被发现并启动；11 个行为维度各有一个真实通过的场景，完整测试为 11/11
+  通过且运行时清理无失败。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: 11ab10e69515f58730a4e431c49be6d7c6681bdbb5c18597da6cec3f41c93fb3
+- path: outputs/analysis/configuration.yaml
+  sha256: 2c6fc865a0e3ff558ff2c092225759edb9b8e7b95278a1bc2b3da86466b1dcd2
+- path: outputs/analysis/connectors.yaml
+  sha256: 88efd632654332b703466ca5983776af810bea714395569b7a7f0f4c26d0058b
+- path: outputs/analysis/dependencies.yaml
+  sha256: 0e53fc7da5d6b93432a9e210242c79ebb63d9d0829a221c51dab48f1891c2739
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: 1982780e51380a39382933bdb30b9f0222e75caa92e38a86fea5af94b93a5529
+- path: outputs/behavior-baseline.yaml
+  sha256: 967ef77ad795bad75ad6eae3133f5f4afc8d75f863f2bf70c0afc32f04928413
+- path: outputs/dimension-assessment.yaml
+  sha256: ab3f01337be656b46adeb83bfbbe0dbf3193fa4a77fb9a90f8bceb883225d410
+- path: outputs/e2e-tests/pom.xml
+  sha256: 4ce2d14a6c3d9d237fc9d43df58aaafd0bd43ac8fda3db5c33ca29c8bcde8b06
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+  sha256: d807827bea43ab2442148b9b994e69c757276219e114d041f7e0a6161a4ac480
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: aa939129f8625a8a31a5acdf6e0a6fa621cf419957a57ebab479376d42204bc6
+- path: outputs/normalization-rules.yaml
+  sha256: 8bd72fc16af6be6cf32833f092303b7c2e7f3c80f6c3b599388f57c14f205179
+- path: outputs/original-test-summary.yaml
+  sha256: fe24f605562a729a3453c37db232477a80a0017960c4d461a2bb705039754439
+- path: outputs/scenario-catalog.yaml
+  sha256: 8b7bb351e53dba2d7bb099ff8f01dd74011d8c9e2eaa64747cd296ab88634012
+evidence:
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/minio.log
+- path: evidence/environment/original-command-exit.txt
+- path: evidence/environment/original-maven.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.json
+- path: evidence/scenarios/s3-source-batching-backpressure/connect-status.json
+- path: evidence/scenarios/s3-source-batching-backpressure/connector-create.json
+- path: evidence/scenarios/s3-source-batching-backpressure/result.json
+- path: evidence/scenarios/s3-source-batching-backpressure/timeline.json
+- path: evidence/scenarios/s3-source-connect-worker-recovery/connect-status.json
+- path: evidence/scenarios/s3-source-connect-worker-recovery/connector-create.json
+- path: evidence/scenarios/s3-source-connect-worker-recovery/result.json
+- path: evidence/scenarios/s3-source-connect-worker-recovery/timeline.json
+- path: evidence/scenarios/s3-source-data-mapping/connect-status.json
+- path: evidence/scenarios/s3-source-data-mapping/connector-create.json
+- path: evidence/scenarios/s3-source-data-mapping/result.json
+- path: evidence/scenarios/s3-source-data-mapping/timeline.json
+- path: evidence/scenarios/s3-source-delivery-ordering/connect-status.json
+- path: evidence/scenarios/s3-source-delivery-ordering/connector-create.json
+- path: evidence/scenarios/s3-source-delivery-ordering/result.json
+- path: evidence/scenarios/s3-source-delivery-ordering/timeline.json
+- path: evidence/scenarios/s3-source-error-retry-dlq/connect-status.json
+- path: evidence/scenarios/s3-source-error-retry-dlq/connector-create.json
+- path: evidence/scenarios/s3-source-error-retry-dlq/result.json
+- path: evidence/scenarios/s3-source-error-retry-dlq/timeline.json
+- path: evidence/scenarios/s3-source-external-system-recovery/connect-status.json
+- path: evidence/scenarios/s3-source-external-system-recovery/connector-create.json
+- path: evidence/scenarios/s3-source-external-system-recovery/result.json
+- path: evidence/scenarios/s3-source-external-system-recovery/timeline.json
+- path: evidence/scenarios/s3-source-kafka-recovery/connect-status.json
+- path: evidence/scenarios/s3-source-kafka-recovery/connector-create.json
+- path: evidence/scenarios/s3-source-kafka-recovery/result.json
+- path: evidence/scenarios/s3-source-kafka-recovery/timeline.json
+- path: evidence/scenarios/s3-source-observability-operations/connect-status.json
+- path: evidence/scenarios/s3-source-observability-operations/connector-create.json
+- path: evidence/scenarios/s3-source-observability-operations/result.json
+- path: evidence/scenarios/s3-source-observability-operations/timeline.json
+- path: evidence/scenarios/s3-source-offset-recovery/connect-status.json
+- path: evidence/scenarios/s3-source-offset-recovery/connector-create.json
+- path: evidence/scenarios/s3-source-offset-recovery/result.json
+- path: evidence/scenarios/s3-source-offset-recovery/timeline.json
+- path: evidence/scenarios/s3-source-schema-evolution/connect-status.json
+- path: evidence/scenarios/s3-source-schema-evolution/connector-create.json
+- path: evidence/scenarios/s3-source-schema-evolution/result.json
+- path: evidence/scenarios/s3-source-schema-evolution/timeline.json
+- path: evidence/scenarios/s3-source-task-assignment/connect-status.json
+- path: evidence/scenarios/s3-source-task-assignment/connector-create.json
+- path: evidence/scenarios/s3-source-task-assignment/result.json
+- path: evidence/scenarios/s3-source-task-assignment/timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/configdef.txt
+- path: evidence/static/connector-bytecode.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+issues: []
+project_fingerprint: null

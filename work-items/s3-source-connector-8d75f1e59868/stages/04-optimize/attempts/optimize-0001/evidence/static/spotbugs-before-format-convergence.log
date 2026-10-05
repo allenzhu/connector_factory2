@@ -1,0 +1,216 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] s3-source-connector                                                [pom]
+[INFO] connect-utils                                                      [jar]
+[INFO] cloud-storage-source-common                                        [jar]
+[INFO] kafka-connect-parquet-formatter                                    [jar]
+[INFO] kafka-connect-s3-source                                            [jar]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs-maven-plugin/4.8.6.6/spotbugs-maven-plugin-4.8.6.6.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs-maven-plugin/4.8.6.6/spotbugs-maven-plugin-4.8.6.6.pom (43 kB at 76 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/hazendaz/base-parent/49/base-parent-49.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/hazendaz/base-parent/49/base-parent-49.pom (90 kB at 226 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/ow2/asm/asm-bom/9.7.1/asm-bom-9.7.1.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/ow2/asm/asm-bom/9.7.1/asm-bom-9.7.1.pom (3.3 kB at 9.1 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-bom/4.0.24/groovy-bom-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-bom/4.0.24/groovy-bom-4.0.24.pom (27 kB at 420 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs-maven-plugin/4.8.6.6/spotbugs-maven-plugin-4.8.6.6.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs-maven-plugin/4.8.6.6/spotbugs-maven-plugin-4.8.6.6.jar (169 kB at 518 kB/s)
+[INFO] 
+[INFO] ---------------< io.automq.connect:s3-source-connector >----------------
+[INFO] Building s3-source-connector 3.1.9                                 [1/6]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.8.6.6:check (default-cli) > :spotbugs @ s3-source-connector >>>
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:spotbugs (spotbugs) @ s3-source-connector ---
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs/4.8.6/spotbugs-4.8.6.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs/4.8.6/spotbugs-4.8.6.pom (6.7 kB at 67 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/bcel/bcel/6.9.0/bcel-6.9.0.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/bcel/bcel/6.9.0/bcel-6.9.0.pom (22 kB at 274 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs-annotations/4.8.6/spotbugs-annotations-4.8.6.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs-annotations/4.8.6/spotbugs-annotations-4.8.6.pom (3.3 kB at 12 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/net/sf/saxon/Saxon-HE/12.4/Saxon-HE-12.4.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/net/sf/saxon/Saxon-HE/12.4/Saxon-HE-12.4.pom (4.2 kB at 75 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j-to-slf4j/2.24.1/log4j-to-slf4j-2.24.1.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j-to-slf4j/2.24.1/log4j-to-slf4j-2.24.1.pom (5.0 kB at 21 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j/2.24.1/log4j-2.24.1.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j/2.24.1/log4j-2.24.1.pom (35 kB at 117 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j-api/2.24.1/log4j-api-2.24.1.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j-api/2.24.1/log4j-api-2.24.1.pom (4.4 kB at 16 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy/4.0.24/groovy-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy/4.0.24/groovy-4.0.24.pom (24 kB at 349 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-ant/4.0.24/groovy-ant-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-ant/4.0.24/groovy-ant-4.0.24.pom (24 kB at 74 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-groovydoc/4.0.24/groovy-groovydoc-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-groovydoc/4.0.24/groovy-groovydoc-4.0.24.pom (23 kB at 56 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-dateutil/4.0.24/groovy-dateutil-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-dateutil/4.0.24/groovy-dateutil-4.0.24.pom (23 kB at 60 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-docgenerator/4.0.24/groovy-docgenerator-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-docgenerator/4.0.24/groovy-docgenerator-4.0.24.pom (23 kB at 77 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-templates/4.0.24/groovy-templates-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-templates/4.0.24/groovy-templates-4.0.24.pom (23 kB at 41 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-xml/4.0.24/groovy-xml-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-xml/4.0.24/groovy-xml-4.0.24.pom (23 kB at 60 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-json/4.0.24/groovy-json-4.0.24.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-json/4.0.24/groovy-json-4.0.24.pom (23 kB at 43 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/javaparser/javaparser-core/3.26.2/javaparser-core-3.26.2.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/javaparser/javaparser-core/3.26.2/javaparser-core-3.26.2.pom (4.9 kB at 16 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/javaparser/javaparser-parent/3.26.2/javaparser-parent-3.26.2.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/javaparser/javaparser-parent/3.26.2/javaparser-parent-3.26.2.pom (24 kB at 86 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/maven/doxia/doxia-core/1.12.0/doxia-core-1.12.0.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/maven/doxia/doxia-core/1.12.0/doxia-core-1.12.0.pom (4.4 kB at 22 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/checkerframework/checker-qual/3.46.0/checker-qual-3.46.0.pom
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/checkerframework/checker-qual/3.46.0/checker-qual-3.46.0.pom (2.1 kB at 7.6 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs/4.8.6/spotbugs-4.8.6.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs/4.8.6/spotbugs-4.8.6.jar (3.8 MB at 10 MB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs-annotations/4.8.6/spotbugs-annotations-4.8.6.jar
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/net/sf/saxon/Saxon-HE/12.4/Saxon-HE-12.4.jar
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j-to-slf4j/2.24.1/log4j-to-slf4j-2.24.1.jar
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j-api/2.24.1/log4j-api-2.24.1.jar
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/spotbugs/spotbugs-annotations/4.8.6/spotbugs-annotations-4.8.6.jar (15 kB at 147 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy/4.0.24/groovy-4.0.24.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j-to-slf4j/2.24.1/log4j-to-slf4j-2.24.1.jar (24 kB at 213 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-ant/4.0.24/groovy-ant-4.0.24.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/logging/log4j/log4j-api/2.24.1/log4j-api-2.24.1.jar (348 kB at 1.2 MB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-groovydoc/4.0.24/groovy-groovydoc-4.0.24.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/google/errorprone/error_prone_annotations/2.27.0/error_prone_annotations-2.27.0.jar (19 kB at 59 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-dateutil/4.0.24/groovy-dateutil-4.0.24.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/net/sf/saxon/Saxon-HE/12.4/Saxon-HE-12.4.jar (5.6 MB at 9.1 MB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-docgenerator/4.0.24/groovy-docgenerator-4.0.24.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-groovydoc/4.0.24/groovy-groovydoc-4.0.24.jar (144 kB at 202 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-json/4.0.24/groovy-json-4.0.24.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-ant/4.0.24/groovy-ant-4.0.24.jar (71 kB at 88 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-templates/4.0.24/groovy-templates-4.0.24.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-dateutil/4.0.24/groovy-dateutil-4.0.24.jar (7.9 kB at 8.8 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-xml/4.0.24/groovy-xml-4.0.24.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-docgenerator/4.0.24/groovy-docgenerator-4.0.24.jar (114 kB at 119 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/javaparser/javaparser-core/3.26.2/javaparser-core-3.26.2.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-json/4.0.24/groovy-json-4.0.24.jar (130 kB at 124 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/maven/doxia/doxia-core/1.12.0/doxia-core-1.12.0.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/maven/doxia/doxia-core/1.12.0/doxia-core-1.12.0.jar (219 kB at 192 kB/s)
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/org/checkerframework/checker-qual/3.46.0/checker-qual-3.46.0.jar
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-xml/4.0.24/groovy-xml-4.0.24.jar (213 kB at 164 kB/s)
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/checkerframework/checker-qual/3.46.0/checker-qual-3.46.0.jar (236 kB at 169 kB/s)
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/com/github/javaparser/javaparser-core/3.26.2/javaparser-core-3.26.2.jar (1.4 MB at 1.0 MB/s)
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy-templates/4.0.24/groovy-templates-4.0.24.jar (92 kB at 65 kB/s)
+[INFO] Downloaded from aliyunmaven: https://maven.aliyun.com/repository/public/org/apache/groovy/groovy/4.0.24/groovy-4.0.24.jar (7.6 MB at 4.8 MB/s)
+[INFO] 
+[INFO] <<< spotbugs:4.8.6.6:check (default-cli) < :spotbugs @ s3-source-connector <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:check (default-cli) @ s3-source-connector ---
+[INFO] 
+[INFO] ------------------< io.automq.connect:connect-utils >-------------------
+[INFO] Building connect-utils 0.6.8                                       [2/6]
+[INFO]   from connect-utils/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.8.6.6:check (default-cli) > :spotbugs @ connect-utils >>>
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:spotbugs (spotbugs) @ connect-utils ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] 
+[INFO] <<< spotbugs:4.8.6.6:check (default-cli) < :spotbugs @ connect-utils <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:check (default-cli) @ connect-utils ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] -----------< io.automq.connect:cloud-storage-source-common >------------
+[INFO] Building cloud-storage-source-common 3.1.9                         [3/6]
+[INFO]   from cloud-storage-source-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.8.6.6:check (default-cli) > :spotbugs @ cloud-storage-source-common >>>
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:spotbugs (spotbugs) @ cloud-storage-source-common ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] 
+[INFO] <<< spotbugs:4.8.6.6:check (default-cli) < :spotbugs @ cloud-storage-source-common <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:check (default-cli) @ cloud-storage-source-common ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] ---------< io.automq.connect:kafka-connect-parquet-formatter >----------
+[INFO] Building kafka-connect-parquet-formatter 3.1.9                     [4/6]
+[INFO]   from kafka-connect-parquet-formatter/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.8.6.6:check (default-cli) > :spotbugs @ kafka-connect-parquet-formatter >>>
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:spotbugs (spotbugs) @ kafka-connect-parquet-formatter ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] 
+[INFO] <<< spotbugs:4.8.6.6:check (default-cli) < :spotbugs @ kafka-connect-parquet-formatter <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:check (default-cli) @ kafka-connect-parquet-formatter ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] -------------< io.automq.connect:kafka-connect-s3-source >--------------
+[INFO] Building kafka-connect-s3-source 3.1.9                             [5/6]
+[INFO]   from kafka-connect-s3-source/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.8.6.6:check (default-cli) > :spotbugs @ kafka-connect-s3-source >>>
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:spotbugs (spotbugs) @ kafka-connect-s3-source ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] 
+[INFO] <<< spotbugs:4.8.6.6:check (default-cli) < :spotbugs @ kafka-connect-s3-source <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:check (default-cli) @ kafka-connect-s3-source ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-storage-core >------------
+[INFO] Building kafka-connect-storage-core 11.2.37                        [6/6]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spotbugs:4.8.6.6:check (default-cli) > :spotbugs @ kafka-connect-storage-core >>>
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:spotbugs (spotbugs) @ kafka-connect-storage-core ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] 
+[INFO] <<< spotbugs:4.8.6.6:check (default-cli) < :spotbugs @ kafka-connect-storage-core <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.8.6.6:check (default-cli) @ kafka-connect-storage-core ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] s3-source-connector 3.1.9 .......................... SUCCESS [  8.277 s]
+[INFO] connect-utils 0.6.8 ................................ SUCCESS [  2.515 s]
+[INFO] cloud-storage-source-common 3.1.9 .................. SUCCESS [  3.962 s]
+[INFO] kafka-connect-parquet-formatter 3.1.9 .............. SUCCESS [  2.392 s]
+[INFO] kafka-connect-s3-source 3.1.9 ...................... SUCCESS [  3.998 s]
+[INFO] kafka-connect-storage-core 11.2.37 ................. SUCCESS [  2.004 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  25.106 s
+[INFO] Finished at: 2026-10-03T14:22:57+08:00
+[INFO] ------------------------------------------------------------------------

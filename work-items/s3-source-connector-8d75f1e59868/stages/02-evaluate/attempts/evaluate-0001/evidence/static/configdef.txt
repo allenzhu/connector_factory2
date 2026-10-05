@@ -1,0 +1,110 @@
+Inspection recorded: 2026-10-03T04:53:02Z
+Source ZIP SHA-256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+Inspected artifacts:
+- lib/kafka-connect-s3-source-3.1.9.jar
+- lib/cloud-storage-source-common-3.1.9.jar
+- lib/connect-licensing-extensions-0.9.54.jar
+
+Inspection commands:
+  jar tf <jar> | rg '(Config|Connector|Task)\.class$'
+  javap -classpath <plugin-classpath> -p -c -constants <config-class>
+  javap -classpath <plugin-classpath> -p -c <connector-and-task-classes>
+  java -cp <probe-and-plugin-classpath> ConfigDefProbe
+
+ConfigDef construction and hierarchy:
+- io.confluent.connect.s3.source.S3SourceConnector exposes one merged ConfigDef.
+- The final merged Connector ConfigDef has exactly 58 unique keys.
+- required=true below means Kafka ConfigDef.NO_DEFAULT_VALUE, not merely operationally
+  necessary in one mode. Exactly three keys meet that definition.
+- PASSWORD values were inspected only as definitions; no credential value is recorded.
+
+Final Connector ConfigDef entries (58):
+name | type | required | default | importance | sensitive | validator | recommended_values
+mode | STRING | false | RESTORE_BACKUP | HIGH | false | case-insensitive one-of [GENERIC, RESTORE_BACKUP] | [RESTORE_BACKUP, GENERIC]
+store.url | STRING | false | null | HIGH | false | none | []
+topics.dir | STRING | false | topics | HIGH | false | none | []
+directory.delim | STRING | false | / | HIGH | false | non-empty string | []
+behavior.on.error | STRING | false | fail | MEDIUM | false | one-of [fail, log, ignore] | []
+format.bytearray.extension | STRING | false | .bin | MEDIUM | false | begins with '.' | []
+format.bytearray.separator | STRING | false | empty string (effective accessor fallback: System.lineSeparator()) | MEDIUM | false | none | []
+format.json.schema.enable | BOOLEAN | false | false | MEDIUM | false | none | []
+record.batch.max.size | INT | false | 200 | MEDIUM | false | range [1, 2147483647] | []
+schema.cache.size | INT | false | 50 | LOW | false | range [1, 2147483647] | []
+partitioner.class | CLASS | false | io.confluent.connect.storage.partitioner.DefaultPartitioner | HIGH | false | none | [DefaultPartitioner, FieldPartitioner, TimeBasedPartitioner, DailyPartitioner, HourlyPartitioner]
+partition.field.name | LIST | false | [] | MEDIUM | false | none | []
+path.format | STRING | false | empty string | MEDIUM | false | none | []
+topic.regex.list | LIST | false | [] | HIGH | false | each entry <Kafka topic>:<RE2/J full-path regex>; validates both | []
+task.batch.size | INT | false | 10 | MEDIUM | false | range [1, 2000] | []
+file.discovery.starting.timestamp | LONG | false | 0 | MEDIUM | false | at least 0 | []
+bucket.listing.max.objects.threshold | INT | false | -1 | MEDIUM | false | none | []
+parse.error.topic.prefix | STRING | false | error | MEDIUM | false | none | []
+bucket.scan.executor.threads | INT | false | 5 | MEDIUM | false | at least 1 | []
+value.schema | STRING | false | empty string | MEDIUM | false | valid Connect schema JSON or blank | []
+csv.skip.lines | INT | false | 0 | LOW | false | none | []
+csv.separator.char | INT | false | 44 | LOW | false | none | []
+csv.quote.char | INT | false | 34 | LOW | false | none | []
+csv.escape.char | INT | false | 92 | LOW | false | none | []
+csv.strict.quotes | BOOLEAN | false | false | LOW | false | none | []
+csv.ignore.leading.whitespace | BOOLEAN | false | true | LOW | false | none | []
+csv.ignore.quotations | BOOLEAN | false | false | LOW | false | none | []
+csv.keep.carriage.return | BOOLEAN | false | false | LOW | false | none | []
+csv.null.field.indicator | STRING | false | NEITHER | LOW | false | case-insensitive one-of [NEITHER, EMPTY_SEPARATORS, EMPTY_QUOTES, BOTH] | []
+csv.first.row.as.header | BOOLEAN | false | true | MEDIUM | false | none | []
+csv.file.charset | STRING | false | UTF-8 | LOW | false | Charset.forName(value) succeeds | []
+csv.case.sensitive.field.names | BOOLEAN | false | false | LOW | false | none | []
+csv.rfc.4180.parser.enabled | BOOLEAN | false | true | LOW | false | none | []
+folders | LIST | false | [] | HIGH | false | none | []
+filename.regex | STRING | false | (.+)\+(\d+)\+.+$ | MEDIUM | false | none | []
+confluent.license | PASSWORD | false | empty password | HIGH | true | Confluent Platform license validator | []
+confluent.topic.bootstrap.servers | LIST | true | NO_DEFAULT_VALUE | HIGH | false | none | []
+confluent.topic | STRING | false | _confluent-command | LOW | false | none | []
+confluent.topic.replication.factor | INT | false | 3 | LOW | false | none | []
+s3.poll.interval.ms | LONG | false | 60000 | LOW | false | range [0, 9223372036854775807] | []
+format.class | CLASS | true | NO_DEFAULT_VALUE | HIGH | false | instance of io.confluent.connect.cloud.storage.source.StorageObjectFormat | [AvroFormat, JsonFormat, ByteArrayFormat, StringFormat]
+s3.bucket.name | STRING | true | NO_DEFAULT_VALUE | HIGH | false | non-empty string | []
+s3.region | STRING | false | us-west-2 | MEDIUM | false | one of bundled AWS SDK Region.regions() | [bundled Region.regions() values]
+s3.credentials.provider.class | CLASS | false | software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider | LOW | false | instance of software.amazon.awssdk.auth.credentials.AwsCredentialsProvider | []
+aws.access.key.id | STRING | false | empty string | MEDIUM | false | none | []
+aws.secret.access.key | PASSWORD | false | null password | MEDIUM | true | none | []
+s3.part.retries | INT | false | 3 | MEDIUM | false | range [0, 2147483647] | []
+s3.retry.backoff.ms | INT | false | 200 | LOW | false | range [0, 86400000] | []
+s3.wan.mode | BOOLEAN | false | false | MEDIUM | false | none | []
+s3.path.style.access | BOOLEAN | false | true | MEDIUM | false | none | []
+s3.http.send.expect.continue | BOOLEAN | false | true | LOW | false | none | []
+s3.ssea.name | STRING | false | empty string | LOW | false | blank/null or case-insensitive one-of [KMS, AES256] | [AES256, KMS]
+s3.sse.customer.key | PASSWORD | false | null | LOW | true | none | []
+bucket.scan.parallel.enabled | BOOLEAN | false | true | LOW | false | none | []
+s3.proxy.url | STRING | false | empty string | LOW | false | blank/null or URI scheme http/https | []
+s3.proxy.username | STRING | false | null | LOW | false | none | []
+s3.proxy.password | PASSWORD | false | null | LOW | true | none | []
+file.metadata.headers.enable | BOOLEAN | false | false | LOW | false | none | []
+
+Mode/format-dependent visibility:
+- RESTORE_BACKUP exposes format.bytearray.extension, partitioner.class,
+  partition.field.name and path.format.
+- GENERIC exposes topic.regex.list, task.batch.size,
+  file.discovery.starting.timestamp, bucket.listing.max.objects.threshold,
+  parse.error.topic.prefix, bucket.scan.executor.threads and
+  file.metadata.headers.enable.
+- CSV keys are visible only for a CloudStorageCsvFormat implementation.
+- folders and filename.regex are always hidden from recommender output.
+
+Task-only and dynamic properties not added to the 58-key Connector ConfigDef:
+- Generic task adds required HIGH STRING keys earliest and files.
+- Generic connector injects task.id and the task reads it from raw properties.
+- s3.credentials.provider.* values other than .class are stripped to the provider
+  sub-key and passed to providers implementing Configurable.
+- Restore task receives a dynamically generated folders value.
+
+Cross-field and operational validation observed in bytecode/probes:
+- GENERIC mode requires a non-empty topic.regex.list.
+- s3.bucket.name must not end with '/'.
+- s3.wan.mode=true and s3.path.style.access=true are mutually exclusive.
+- file metadata headers reject primitive header converters.
+- Connector validation creates an S3 client and reads the configured bucket; a
+  syntactically valid configuration can therefore fail validation on connectivity,
+  credentials, authorization or bucket existence.
+
+Caveat: format.bytearray.separator has an empty-string ConfigDef default. Its accessor
+uses System.lineSeparator() when the property is not explicitly configured; the YAML
+records the ConfigDef value and this evidence records the effective fallback.

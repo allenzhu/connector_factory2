@@ -1,0 +1,58 @@
+Inspection recorded: 2026-10-03T04:53:02Z
+Source ZIP SHA-256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+
+Inspection commands:
+  jar tf <each-lib-jar> | rg '^META-INF/services/'
+  javap -classpath <plugin-classpath> -p -c <connector-task-and-storage-classes>
+  rg 'class$|provider' <ConfigDefProbe-output>
+
+Connector discovery:
+- Neither advertised S3SourceConnector nor incidental SchemaSourceConnector has a
+  Connector ServiceLoader descriptor in the ZIP.
+- Both rely on Kafka Connect plugin.path reflection/class scanning.
+- The advertised connector is not discoverable when plugin.discovery is restricted
+  to service_load only.
+
+Mode-dependent Connector/Task loading:
+- S3SourceConnector selects GenericS3SourceConnector or RestoreS3SourceConnector from
+  mode and delegates Connector lifecycle methods.
+- The selected delegate exposes GenericS3SourceTask or RestoreS3SourceTask.
+
+Configured implementation loading:
+- format.class is validated as StorageObjectFormat and instantiated using the
+  constructor (StorageSourceConnectorConfig).
+- partitioner.class is instantiated using the constructor
+  (StorageSourceConnectorConfig, SourceStorage).
+- s3.credentials.provider.class is validated as AwsCredentialsProvider and loaded by
+  invoking its static no-argument create() method.
+- Arbitrary s3.credentials.provider.* sub-properties are passed to a provider that
+  implements org.apache.kafka.common.Configurable.
+
+Runtime-critical ServiceLoader resources include:
+- software.amazon.awssdk.http.SdkHttpService from apache-client-2.28.23.jar
+- software.amazon.awssdk.http.async.SdkAsyncHttpService from netty-nio-client-2.28.23.jar
+- software.amazon.awssdk.thirdparty.jackson.core.JsonFactory
+- com.fasterxml.jackson.core.JsonFactory and ObjectCodec
+- com.fasterxml.jackson.databind.Module
+- org.apache.hadoop.fs.FileSystem plus Hadoop codec/security/provider interfaces
+- com.azure.core.http.HttpClientProvider
+- java.security.Provider
+
+Other runtime resources:
+- confluentinc-kafka-connect-s3-source-3.1.9/manifest.json
+- META-INF/MANIFEST.MF in each component JAR
+- META-INF/maven/*/pom.properties
+- formatter and Hadoop configuration/resource files embedded in dependency JARs
+
+Repackaging risks:
+- Connector discovery fails under service_load-only discovery unless a correct Connector
+  service descriptor is added or discovery configuration retains class scanning.
+- Shading must merge, not overwrite, META-INF/services resources.
+- Relocation must preserve reflective constructor signatures and configured class names.
+- The six duplicate partitioner classes make classpath order observable.
+- Apache Kafka 3.9.1 lacks the Utils.join(Object[], String) binary target used by the
+  original configuration path; the rewritten build must adapt it.
+- Multiple Jackson, AWS SDK, Netty and Hadoop generations can produce linkage errors if
+  plugin isolation or dependency convergence changes.
+- Credentials and provider sub-properties are sensitive even when their ConfigDef type
+  is STRING; evidence and logs must never include their values.

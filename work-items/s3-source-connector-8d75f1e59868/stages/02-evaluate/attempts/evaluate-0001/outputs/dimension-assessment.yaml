@@ -1,0 +1,35 @@
+schema_version: 1
+dimensions:
+  - id: data_mapping
+    assessment: 原插件以 ByteArrayFormat 将单个 S3 对象映射为单条 Kafka record；key 为 null，value 保留对象原始字节，并可生成文件元数据 headers。
+    scenario_ids: [s3-source-data-mapping]
+  - id: task_assignment
+    assessment: tasks.max=2 时 Connector 启动两个 RUNNING task，并按 topic.regex.list 将两个对象分别投递到目标 topic。
+    scenario_ids: [s3-source-task-assignment]
+  - id: offset_recovery
+    assessment: 重启 task 后已处理对象未重复，新对象从持久化 offset 之后继续投递。
+    scenario_ids: [s3-source-offset-recovery]
+  - id: delivery_ordering
+    assessment: ByteArrayFormat 对一个多行对象产生一条 record，并保持对象内部字节顺序与换行。
+    scenario_ids: [s3-source-delivery-ordering]
+  - id: error_retry_dlq
+    assessment: JsonFormat 遇到 malformed JSON 时，在 behavior.on.error=ignore 下继续处理有效对象，并将错误上下文发送到配置的 error topic。
+    scenario_ids: [s3-source-error-retry-dlq]
+  - id: batching_backpressure
+    assessment: record.batch.max.size=2 时五个独立对象最终均只投递一次，验证轮询跨批次继续推进。
+    scenario_ids: [s3-source-batching-backpressure]
+  - id: schema_evolution
+    assessment: 启用嵌入式 JSON schema 后，原插件按顺序读取 schema version 1 和 2，并保留新增可选字段 label。
+    scenario_ids: [s3-source-schema-evolution]
+  - id: observability_operations
+    assessment: Connect REST 暴露 Connector 与 task 的 RUNNING 状态，worker 日志包含 Connector 名称，且数据路径保持可用。
+    scenario_ids: [s3-source-observability-operations]
+  - id: external_system_recovery
+    assessment: MinIO 暂停 3500ms 后恢复，Connector 在重试配置下继续发现并投递恢复后对象。
+    scenario_ids: [s3-source-external-system-recovery]
+  - id: connect_worker_recovery
+    assessment: Connect worker 容器重启后 Connector 与 task 恢复 RUNNING，offset 连续且没有重复记录。
+    scenario_ids: [s3-source-connect-worker-recovery]
+  - id: kafka_recovery
+    assessment: Kafka 暂停 3500ms 后恢复，Connector 随后投递停机期间出现的对象且保持先后顺序。
+    scenario_ids: [s3-source-kafka-recovery]

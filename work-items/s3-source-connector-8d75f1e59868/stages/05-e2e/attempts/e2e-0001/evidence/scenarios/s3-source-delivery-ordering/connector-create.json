@@ -1,0 +1,30 @@
+{
+  "name" : "s3-source-delivery-ordering",
+  "config" : {
+    "connector.class" : "io.automq.connect.s3.source.S3SourceConnector",
+    "tasks.max" : "1",
+    "mode" : "GENERIC",
+    "topic.regex.list" : "s3-source-delivery-ordering:topics/s3-source-delivery-ordering/.*\\.txt",
+    "s3.bucket.name" : "evaluate-source-bucket",
+    "s3.region" : "us-east-1",
+    "s3.path.style.access" : "true",
+    "aws.access.key.id" : "[REDACTED_SECRET]",
+    "aws.secret.access.key" : "[REDACTED_SECRET]",
+    "store.url" : "http://minio:9000",
+    "format.class" : "io.automq.connect.s3.format.bytearray.ByteArrayFormat",
+    "format.bytearray.extension" : ".txt",
+    "format.bytearray.separator" : "\\n",
+    "file.discovery.starting.timestamp" : "0",
+    "s3.poll.interval.ms" : "1000",
+    "poll.interval.ms" : "1000",
+    "record.batch.max.size" : "200",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "s3-source-delivery-ordering"
+  },
+  "tasks" : [ ],
+  "type" : "source"
+}

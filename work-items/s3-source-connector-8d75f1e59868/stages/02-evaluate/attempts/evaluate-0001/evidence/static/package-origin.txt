@@ -1,0 +1,38 @@
+Inspection recorded: 2026-10-03T04:53:02Z
+Source ZIP SHA-256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+Archive descriptor: confluentinc-kafka-connect-s3-source-3.1.9/manifest.json
+
+Commands executed against the Evaluate runtime copy of source.zip:
+  unzip -p <source.zip> '*/manifest.json'
+  unzip -l <source.zip>
+  jar xf <main-jar> META-INF/maven/io.confluent/kafka-connect-s3-source/pom.properties
+  unzip -p <main-jar> META-INF/MANIFEST.MF
+
+Observed distribution metadata:
+- requested/resolved URI host: hub-downloads.confluent.io
+- URI publisher path: confluentinc/kafka-connect-s3-source
+- descriptor version: 3.1.9
+- descriptor owner.username: confluentinc
+- descriptor owner.name: Confluent, Inc.
+- descriptor component type: source
+- descriptor commercial classification: Commercial Connector
+- descriptor license: Confluent Software Evaluation License
+- main Maven coordinate: io.confluent:kafka-connect-s3-source:3.1.9
+- main build plugin: io.confluent:kafka-connect-maven-plugin
+- main JAR Created-By: Apache Maven 3.9.4.1
+- main JAR Build-Jdk: 17.0.20.1
+- main class-file major version: 52 (Java 8 target)
+
+Related project artifacts carry matching version and Confluent vendor metadata:
+- io.confluent:cloud-storage-source-common:3.1.9
+- io.confluent:kafka-connect-parquet-formatter:3.1.9
+- both related JAR manifests record commit 6a2eb0bef51bebca4a8eeed942e4fe191b4bf80f
+
+Conclusion: the download host and publisher path, archive descriptor, commercial
+license declaration, vendor metadata, project coordinates and build metadata agree.
+The package origin is Confluent, not merely a package containing io.confluent classes.
+
+Corroborating immutable Init records:
+- stages/01-init/attempts/init-0001/outputs/source-resolution.yaml
+- stages/01-init/attempts/init-0001/outputs/version-detection.yaml
+- stages/01-init/attempts/init-0001/outputs/component-inventory.yaml

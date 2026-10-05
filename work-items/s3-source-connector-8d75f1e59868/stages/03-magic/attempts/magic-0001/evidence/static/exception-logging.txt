@@ -1,0 +1,8 @@
+Exception logging audit after source normalization:
+- FileListConverter passes JsonProcessingException as the final SLF4J argument in all three catch blocks.
+- GenericStorageSourceConnector passes the caught exception as the final argument for both exhausted-retry errors.
+- S3Storage passes S3Exception as the final argument for getObject failure logging.
+- Existing warning/error sites that log caught exceptions use the Throwable overload.
+- Control-flow catches that do not log remain unchanged.
+
+No catch-block logger call logs only Throwable.getMessage().
