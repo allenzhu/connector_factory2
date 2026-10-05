@@ -1,8 +1,8 @@
 ---
 name: connector-orchestrator
-description: 串行编排 Kafka Connect 插件改写流水线，为 Init、Evaluate、Magic、Optimize、E2E、Publish 的每次执行启动独立 subagent，并处理有界的 Optimize/E2E 修复闭环。用于从新插件输入运行完整流程、恢复现有工作项或运行到指定阶段；不实现阶段领域逻辑，也不自动批准或合并 Pull Request。
+description: 按连接器隔离地编排 Kafka Connect 插件改写流水线，为 Init、Evaluate、Magic、Optimize、E2E、Publish 的每次执行启动独立 subagent，在同一连接器内串行推进并处理有界的 Optimize/E2E 修复闭环，不同连接器可并行。用于从新插件输入运行完整流程、恢复现有工作项或运行到指定阶段；不实现阶段领域逻辑，也不自动批准或合并 Pull Request。
 metadata:
-  short-description: 串行驱动 Kafka Connect 插件改写流水线
+  short-description: 按连接器隔离驱动改写流水线
 ---
 
 # Kafka Connect 流程编排
@@ -35,48 +35,83 @@ Init -> Evaluate -> Magic -> Optimize(initial) -> E2E -> Publish
 连字符）并记录带时区的开始时间。整个运行，包括所有阶段 trigger、租约和最终汇总，都使用
 同一个 `run_id`；不得在恢复、重试或生成汇总时重新生成。
 
-已有工作项必须先获取工作项级编排租约，再做预检或启动阶段 agent：
+长生命周期编排租约在当前仓库 checkout 内共享，统一以 `connector.normalized_name` 为互斥键；
+`--work-root` 只选择工作项数据和旧版锁的位置，不改变连接器租约的互斥域。同一连接器在同一
+时刻只能有一次 Orchestrator 运行，即使不同源 ZIP 产生了不同 `work_item_id`，或工作项位于
+不同 `work_root` 也一样；不同 `normalized_name` 的 Orchestrator 可以并行。仓库级 guard 只
+保护租约的短时原子检查和更新，不得在 Init、阶段执行或汇总期间持有。
+
+已有工作项必须先通过工作项获取该连接器的编排租约，再做预检或启动阶段 agent：
 
 ```text
 uv run python skills/connector-orchestrator/scripts/orchestration_lock.py acquire \
   --work-item <工作项ID> [--work-root <目录>] --run-id <run_id>
 ```
 
-保存返回的不可伪造 `token`，不要传给阶段 agent。`LOCKED` 或锁文件损坏时不启动 agent、
-不写工作项汇总，也不删除或抢占现有锁；报告工作项或 Init blocker，交由人工确认陈旧运行。
+该入口从 `work-item.yaml` 读取 `connector.normalized_name`，因此不同工作项只要属于同一
+连接器就会互斥。保存返回的不可伪造 `token` 和 `connector_key`，不要传给阶段 agent。后续
+释放时显式传回 `connector_key`，即使运行中 `work-item.yaml` 被外部损坏也能释放原租约。`LOCKED` 或
+锁文件损坏时不启动 agent、不写工作项汇总，也不删除或抢占现有锁；报告连接器和 owner，
+交由人工确认陈旧运行。
 
-怀疑是崩溃遗留的工作项锁时，可先用 `orchestration_lock.py inspect` 只读查看。只有当前用户
-明确确认返回的 owner `run_id` 已陈旧时，才可用
-`break --expected-run-id <owner> --confirm-stale` 解除；不得根据时间长短自动过期或自动 break。
+怀疑是崩溃遗留的租约时，可先用 `orchestration_lock.py inspect --work-item <工作项ID>
+--connector-name <connector_key> [--work-root <目录>]` 只读查看。只有当前用户明确确认返回的
+owner `run_id` 已陈旧时，才可用 `break --work-item <工作项ID>
+--connector-name <connector_key> [--work-root <目录>] --expected-run-id <owner>
+--confirm-stale` 解除；不得根据时间长短自动过期或自动 break。
 
-新工作项尚无 ID。启动 Init agent 前先获取 work-root 全局 Init 租约：
+新工作项尚无 ID。启动 Init agent 前使用用户给出的连接器名称获取同一种长生命周期租约：
 
 ```text
 uv run python skills/connector-orchestrator/scripts/orchestration_lock.py acquire-init \
-  [--work-root <目录>] --run-id <run_id>
+  --connector-name <连接器名称> [--work-root <目录>] --run-id <run_id>
 ```
 
-该命令在任一工作项编排租约存在时也返回 `LOCKED`，避免新 Init 最终定位到一个正在推进的
-既有工作项。持有 Init 租约时才启动 Init agent。Init 返回 `work_item_id` 后，仍持有 Init
-租约并用相同 `run_id` 获取该工作项租约；只有同一运行允许完成这次无窗口交接。工作项租约
-获取成功后立即释放 Init 租约：
+命令会先将名称归一化；正常情况下只有同一 `normalized_name` 已被任一 Orchestrator 租约
+持有时才返回 `LOCKED`，其他连接器不构成 blocker。升级期间，命令还会检查本次指定
+`work_root` 中的旧版锁；旧版全局 Init 租约或无法确定连接器身份的旧版工作项租约会保守地
+阻塞获取。切换到本版本前，应先停止旧版 Orchestrator 的新任务，并清理所有已知自定义
+`work_root` 中仍在途的旧版租约。持有租约时才启动 Init agent。Init 返回
+`work_item_id` 后不再获取或交接另一份租约；继续持有 `acquire-init` 返回的连接器租约，
+直到预检、所有后续阶段和最终汇总完成。确认创建或复用的工作项其
+`connector.normalized_name` 与租约返回的归一化身份一致；不一致时停止。
+
+新工作项的预检、阶段执行和汇总必须与 Init 租约放在同一个 `try/finally` 生命周期内。
+汇总完成或任意提前退出后，在 `finally` 使用原 token 释放：
 
 ```text
 uv run python skills/connector-orchestrator/scripts/orchestration_lock.py release-init \
-  [--work-root <目录>] --run-id <run_id> --token <init_token>
+  --connector-name <连接器名称> [--work-root <目录>] \
+  --run-id <run_id> --token <init_token>
 ```
 
-Init 未产生工作项 ID、工作项租约获取失败或 Init 租约释放失败时，不启动后续 agent，也不在
-未持有工作项租约时写汇总。Init 租约必须置于自己的 `try/finally` 中，任何退出路径都用原
-`init_token` 尝试释放。怀疑 Init 租约陈旧时，先用 `inspect-init` 查看；只有当前用户明确确认
-owner 已陈旧，才使用 `break-init --expected-run-id <owner> --confirm-stale`。
+怀疑新工作项的租约已陈旧时，先按同一连接器名称只读查看：
 
-成功完成交接后，将预检、后续阶段和汇总放在工作项租约的同一个 `try/finally` 生命周期中，
-并在 `finally` 用原 token 释放：
+```text
+uv run python skills/connector-orchestrator/scripts/orchestration_lock.py inspect-init \
+  --connector-name <连接器名称> [--work-root <目录>]
+```
+
+只有当前用户明确确认 owner 已陈旧，才可解除：
+
+```text
+uv run python skills/connector-orchestrator/scripts/orchestration_lock.py break-init \
+  --connector-name <连接器名称> [--work-root <目录>] \
+  --expected-run-id <owner> --confirm-stale
+```
+
+若检查结果通过 `blocking_legacy_lease` 或 `blocking_legacy_leases` 指向旧版 blocker，按返回的
+`legacy_scope` 和 `work_item_id` 管理该旧租约：旧版全局 Init 租约使用不带
+`--connector-name` 的 `inspect-init`/`break-init`，旧版工作项租约使用其实际
+`work_item_id` 的 `inspect`/`break`。带 `--connector-name` 的 release/break 只管理连接器租约。
+
+已有工作项同样将预检、阶段执行和汇总放在 `acquire` 返回租约的同一个
+`try/finally` 生命周期中，并在 `finally` 用原 token 释放：
 
 ```text
 uv run python skills/connector-orchestrator/scripts/orchestration_lock.py release \
-  --work-item <工作项ID> [--work-root <目录>] --run-id <run_id> --token <token>
+  --work-item <工作项ID> --connector-name <connector_key> \
+  [--work-root <目录>] --run-id <run_id> --token <token>
 ```
 
 即使阶段、检查或汇总失败也必须尝试释放。释放失败时报告锁路径和错误，不得直接删除锁。
@@ -110,7 +145,8 @@ uv run python skills/connector-orchestrator/scripts/orchestration_lock.py releas
 每次阶段执行都必须通过 `spawn_agent` 创建一个**新的** subagent，包括每一轮 repair Optimize
 和重跑 E2E。不要通过 `followup_task` 复用完成过其他 attempt 的 agent。
 
-一次只允许一个阶段 agent 运行。等待它完成并验证磁盘结果后，才能启动下一个阶段。阶段
+每条连接器流水线内一次只允许一个阶段 agent 运行。等待它完成并验证磁盘结果后，才能启动
+该流水线的下一个阶段；持有不同 `normalized_name` 租约的其他 Orchestrator 可同时推进。阶段
 agent 内部可以按实际任务需要继续创建 subagent，但必须满足：
 
 - 不为形式而拆分；

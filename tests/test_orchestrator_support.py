@@ -698,7 +698,14 @@ def test_core_preserves_legacy_trigger_modes(tmp_path: Path) -> None:
     assert task.trigger.requested_by == "legacy-runner"
 
 
-def test_orchestration_lock_is_exclusive_and_requires_owner_token(tmp_path: Path) -> None:
+def test_orchestration_lock_is_exclusive_and_requires_owner_token(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv(
+        "_CONNECTOR_ORCHESTRATOR_TEST_LOCK_ROOT",
+        str(tmp_path / "repository-locks"),
+    )
     work_root, work_item_dir, pipeline = _work_item(tmp_path)
     _write_yaml(work_item_dir / "pipeline.yaml", pipeline)
 
