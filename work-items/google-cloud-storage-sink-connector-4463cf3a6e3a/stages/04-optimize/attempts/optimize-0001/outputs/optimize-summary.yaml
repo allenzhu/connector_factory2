@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成依赖收敛、格式残余修复、宿主日志隔离及全部强制工程检查。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/google-cloud-storage-sink-connector
+before_project_fingerprint: 8fcf4388e73906a30479256bec67d1f1c3f0228675f59227bfbd12e59b046e48
+after_project_fingerprint: 7f7886053df9216f46a66d14c7e0e928b3617ae45aa06c5cf12ef83481b92d92
+changed_file_count: 13
+key_findings:
+  - 初始工程可构建，但 Maven Enforcer 复现了 Google、Jackson、Hadoop 与 Confluent 依赖链的版本分叉。
+  - OpenRewrite 需要两轮才能收敛 10 个反编译 Java 文件；最终 dry-run 无待应用变化。
+  - distribution 不再携带 SLF4J API 或 reload4j binding，动态加载不再产生日志绑定警告。
+  - 外部 Confluent fat JAR 与 Parquet/Jackson 依赖存在重复类路径，但迁移后的 io/automq 类无重复，留待完整 E2E 验证。
+issues: []

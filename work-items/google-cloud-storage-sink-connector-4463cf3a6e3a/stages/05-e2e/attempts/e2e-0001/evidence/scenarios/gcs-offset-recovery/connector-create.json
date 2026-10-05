@@ -1,0 +1,25 @@
+{
+  "name" : "gcs-offset-recovery",
+  "config" : {
+    "connector.class" : "io.automq.connect.gcs.GcsSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "gcs-offset-recovery",
+    "gcs.bucket.name" : "evaluate-bucket",
+    "store.url" : "http://fake-gcs:4443",
+    "gcs.credentials.provider.class" : "com.google.api.gax.core.NoCredentialsProvider",
+    "gcs.part.size" : "5242880",
+    "flush.size" : "1",
+    "storage.class" : "io.automq.connectorfactory.evaluate.EmulatorGcsStorage",
+    "format.class" : "io.automq.connect.gcs.format.bytearray.ByteArrayFormat",
+    "partitioner.class" : "io.confluent.connect.storage.partitioner.DefaultPartitioner",
+    "format.bytearray.extension" : ".txt",
+    "format.bytearray.separator" : "\n",
+    "schema.compatibility" : "NONE",
+    "behavior.on.null.values" : "IGNORE",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "gcs-offset-recovery"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

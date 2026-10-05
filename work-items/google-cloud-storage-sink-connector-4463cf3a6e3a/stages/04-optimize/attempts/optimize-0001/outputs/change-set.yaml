@@ -1,0 +1,76 @@
+schema_version: 1
+before_project_fingerprint: 8fcf4388e73906a30479256bec67d1f1c3f0228675f59227bfbd12e59b046e48
+after_project_fingerprint: 7f7886053df9216f46a66d14c7e0e928b3617ae45aa06c5cf12ef83481b92d92
+changes:
+  - path: distribution/src/assembly/distribution.xml
+    action: modified
+    rationale: 排除应由 Kafka Connect 宿主提供的 SLF4J API 与 reload4j binding，消除动态加载警告。
+    issue_ids: []
+    evidence:
+      - evidence/compatibility/dynamic-loading.log
+      - evidence/compatibility/dynamic-loading-final.log
+      - evidence/distribution/package-audit.log
+  - path: kafka-connect-gcs/pom.xml
+    action: modified
+    rationale: 将 SLF4J API 标记为 provided，避免插件分发包覆盖宿主日志栈。
+    issue_ids: []
+    evidence:
+      - evidence/compatibility/dynamic-loading.log
+      - evidence/compatibility/dynamic-loading-final.log
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkTask.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/TopicPartitionWriter.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/auth/DefaultSinkCredentialsProvider.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/avro/AvroRecordWriterProvider.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/bytearray/ByteArrayRecordWriterProvider.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/json/JsonRecordWriterProvider.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/parquet/ParquetRecordWriterProvider.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/storage/CompressionType.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/storage/GcsOutputStream.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/storage/GcsStorage.java
+    action: modified
+    rationale: 应用 Magic 固定 OpenRewrite style 的残余格式归一化，不改变行为。
+    issue_ids: []
+    evidence: [evidence/static/openrewrite-format-pass.log]
+  - path: pom.xml
+    action: modified
+    rationale: 统一实际冲突的 Google、Jackson、Hadoop 与 Confluent 传递依赖版本，使 reactor 全模块依赖收敛。
+    issue_ids: []
+    evidence:
+      - evidence/build/dependency-convergence.log
+      - evidence/build/dependency-convergence-post-distribution.log

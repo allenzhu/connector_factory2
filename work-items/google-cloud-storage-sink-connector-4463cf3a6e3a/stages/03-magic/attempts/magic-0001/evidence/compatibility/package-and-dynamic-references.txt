@@ -1,0 +1,89 @@
+Package migration and dynamic-reference evidence
+================================================
+
+Evaluate entrypoints:
+  Connector: io.confluent.connect.gcs.GcsSinkConnector
+  Task:      io.confluent.connect.gcs.GcsSinkTask
+  Discovery: Kafka Connect plugin.path class scan
+
+Rewritten entrypoints:
+  Connector: io.automq.connect.gcs.GcsSinkConnector
+  Task:      io.automq.connect.gcs.GcsSinkTask
+
+Package mappings:
+  io.confluent.connect.gcs -> io.automq.connect.gcs
+  io.confluent.connect.ak.util -> io.automq.connect.ak.util
+  io.confluent.connect.utils.gcp -> io.automq.connect.utils.gcp
+  io.confluent.common.utils -> io.automq.common.utils
+
+Public dependency packages intentionally unchanged:
+  io.confluent.connect.storage.common
+  io.confluent.connect.storage
+  io.confluent.connect.storage.format
+  io.confluent.connect.storage.partitioner
+  io.confluent.connect.avro
+  io.confluent.kafka.serializers
+
+Dynamic-loading inputs from Evaluate:
+  reflection_sites[0]: GcsSinkTask constructs storage.class, format.class, and
+    partitioner.class.
+  reflection_sites[1]: GcsSinkConnectorConfig constructs
+    gcs.credentials.provider.class and invokes Configurable.configure when supported.
+  class_name_configs[0]: storage.class
+  class_name_configs[1]: format.class
+  class_name_configs[2]: partitioner.class
+  class_name_configs[3]: gcs.credentials.provider.class
+
+Required class-name adaptations:
+  storage.class:
+    io.confluent.connect.gcs.storage.GcsStorage
+    -> io.automq.connect.gcs.storage.GcsStorage
+  format.class supported values:
+    io.confluent.connect.gcs.format.bytearray.ByteArrayFormat
+    -> io.automq.connect.gcs.format.bytearray.ByteArrayFormat
+    io.confluent.connect.gcs.format.json.JsonFormat
+    -> io.automq.connect.gcs.format.json.JsonFormat
+    io.confluent.connect.gcs.format.avro.AvroFormat
+    -> io.automq.connect.gcs.format.avro.AvroFormat
+    io.confluent.connect.gcs.format.parquet.ParquetFormat
+    -> io.automq.connect.gcs.format.parquet.ParquetFormat
+  gcs.credentials.provider.class default:
+    io.confluent.connect.gcs.auth.DefaultSinkCredentialsProvider
+    -> io.automq.connect.gcs.auth.DefaultSinkCredentialsProvider
+
+Unchanged configured public class:
+  partitioner.class default remains
+  io.confluent.connect.storage.partitioner.DefaultPartitioner because that class is
+  supplied by a verified public dependency and is not plugin-owned/private source.
+
+ServiceLoader and Manifest checks:
+  - kafka-connect-gcs-11.0.20.jar has no META-INF/services entry.
+  - Kafka Connect discovers the Connector by plugin.path class scanning.
+  - No nested JAR ServiceLoader provider value names io.confluent.connect.gcs,
+    io.confluent.connect.ak, io.confluent.connect.utils.gcp, or
+    io.confluent.common.utils.
+  - No relevant Manifest entry contains one of those implementation prefixes.
+  - No recovered string literal contains an old plugin-owned/private FQCN.
+
+Resource migration:
+  kafka-connect-gcs-version.properties is required by the Version class and keeps
+  version=11.0.20. Its original header comment contains Confluent and must be removed
+  under the file-header gate.
+
+Final verification scans:
+  Production source and packaged runtime resources must have no references to:
+    io.confluent.connect.gcs
+    io.confluent.connect.ak
+    io.confluent.connect.utils.gcp
+    io.confluent.common.utils
+  Public io.confluent.connect.storage, io.confluent.connect.avro, and serializer
+  packages are expected and must not be treated as migration failures.
+
+Compatibility risks to verify in build/E2E:
+  - The original ZIP omits worker-provided Kafka Connect classes and Confluent Avro
+    classes; the rewritten distribution must resolve them explicitly for Apache
+    Kafka Connect 3.9.1.
+  - Custom storage, format, partitioner, and credentials-provider implementations
+    must remain classloader-compatible with their public interfaces.
+  - The rewritten E2E configuration must use the new Connector/storage/format class
+    names while preserving the public partitioner class name.

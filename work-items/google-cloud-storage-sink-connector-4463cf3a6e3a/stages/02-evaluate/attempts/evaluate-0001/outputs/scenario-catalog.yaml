@@ -1,0 +1,137 @@
+schema_version: 1
+scenarios:
+  - id: gcs-basic-write
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: 原插件将三条 ByteArray 记录按顺序写入具有确定 topic/partition/offset 路径的对象。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: 一个对象包含 alpha、beta、gamma 三行，路径编码 topic、partition 0 和起始 offset 0。
+    actual: 生成一个 .txt 对象，记录严格为 alpha、beta、gamma。
+    evidence:
+      - evidence/scenarios/gcs-basic-write/result.json
+      - evidence/scenarios/gcs-basic-write/connect-status.json
+      - evidence/scenarios/gcs-basic-write/timeline.json
+  - id: gcs-task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: 两分区和 tasks.max=2 的动态运行证明任务数及对象路径分配。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: 两个 RUNNING Task，partition 0 与 1 各写入一个对象。
+    actual: REST 返回两个 RUNNING Task，并观察到 partition=0 与 partition=1 对象。
+    evidence:
+      - evidence/scenarios/gcs-task-assignment/result.json
+      - evidence/scenarios/gcs-task-assignment/connect-status.json
+      - evidence/scenarios/gcs-task-assignment/timeline.json
+  - id: gcs-offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: Task 重启前后写入不同记录，用对象起始 offset 和内容验证恢复位置。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: 重启后继续写 offset 1，不重复 offset 0，两个对象内容分别为重启前后记录。
+    actual: 生成起始 offset 0 与 1 的两个对象，内容为 before-restart、after-restart。
+    evidence:
+      - evidence/scenarios/gcs-offset-recovery/result.json
+      - evidence/scenarios/gcs-offset-recovery/connect-status.json
+      - evidence/scenarios/gcs-offset-recovery/timeline.json
+  - id: gcs-delivery-ordering
+    dimension: delivery_ordering
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: 同一分区批内记录顺序通过读取最终对象直接验证。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: first、second、third 保持 Kafka 分区内顺序。
+    actual: 对象三行严格为 first、second、third。
+    evidence:
+      - evidence/scenarios/gcs-delivery-ordering/result.json
+      - evidence/scenarios/gcs-delivery-ordering/connect-status.json
+      - evidence/scenarios/gcs-delivery-ordering/timeline.json
+  - id: gcs-error-retry-dlq
+    dimension: error_retry_dlq
+    status: ORIGINAL_FAILED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: 已实际执行 tombstone FAIL 与 worker DLQ 配置，原 Task 仍因 DataException 失败。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: tombstone 进入 DLQ，随后有效记录继续写入 GCS 对象。
+    actual: Task 以 Null valued records DataException 进入 FAILED，70 秒内后续有效对象仍为空。
+    evidence:
+      - evidence/scenarios/gcs-error-retry-dlq/failure.json
+      - evidence/scenarios/gcs-error-retry-dlq/connect-status.json
+      - evidence/scenarios/gcs-error-retry-dlq/timeline.json
+      - evidence/environment/candidate-command-exit.txt
+      - evidence/environment/candidate-maven.log
+  - id: gcs-batching-backpressure
+    dimension: batching_backpressure
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: flush.size=3 的阈值前后分别观察对象列表与最终内容。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: 两条记录时无对象，第三条到达后一个对象包含三条记录。
+    actual: 2.5 秒观察窗口内列表为空，第三条后生成一个包含 one、two、three 的对象。
+    evidence:
+      - evidence/scenarios/gcs-batching-backpressure/result.json
+      - evidence/scenarios/gcs-batching-backpressure/connect-status.json
+      - evidence/scenarios/gcs-batching-backpressure/timeline.json
+  - id: gcs-schema-evolution
+    dimension: schema_evolution
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: JsonConverter schema v1 与新增可选字段的 v2 在原插件中实际写入并读取。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: 分别生成两个 JSON 对象，v1 含 id=1，v2 含 id=2 与 label=new。
+    actual: 两对象内容为 {id:1} 与 {id:2,label:new}。
+    evidence:
+      - evidence/scenarios/gcs-schema-evolution/result.json
+      - evidence/scenarios/gcs-schema-evolution/connect-status.json
+      - evidence/scenarios/gcs-schema-evolution/timeline.json
+  - id: gcs-observability-operations
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: REST 状态、worker 日志和最终对象共同覆盖运行可观测性。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: Connector 与 Task 为 RUNNING，worker 日志包含名称，记录写入对象。
+    actual: REST 状态均为 RUNNING、日志匹配名称且 observable 对象存在。
+    evidence:
+      - evidence/scenarios/gcs-observability-operations/result.json
+      - evidence/scenarios/gcs-observability-operations/connect-status.json
+      - evidence/scenarios/gcs-observability-operations/timeline.json
+      - evidence/environment/connect-worker.log
+  - id: gcs-external-system-recovery
+    dimension: external_system_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: 写入期间暂停 GCS emulator，再恢复并等待重试后的最终对象。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: 外部对象存储恢复后记录最终写入且内容不变。
+    actual: 恢复后生成一个对象，内容为 after-gcs-outage。
+    evidence:
+      - evidence/scenarios/gcs-external-system-recovery/result.json
+      - evidence/scenarios/gcs-external-system-recovery/connect-status.json
+      - evidence/scenarios/gcs-external-system-recovery/timeline.json
+  - id: gcs-connect-worker-recovery
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: 真实重启 Connect 容器后等待状态恢复并继续产生记录。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: worker 重启前后两条记录各写一次，Connector 与 Task 恢复 RUNNING。
+    actual: 生成 offset 0 与 1 两个对象，内容为 before-worker-restart、after-worker-restart。
+    evidence:
+      - evidence/scenarios/gcs-connect-worker-recovery/result.json
+      - evidence/scenarios/gcs-connect-worker-recovery/connect-status.json
+      - evidence/scenarios/gcs-connect-worker-recovery/timeline.json
+  - id: gcs-kafka-recovery
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    rationale: 暂停并恢复 Kafka 容器后再产生记录，观察 Connector 消费与对象写入。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    expected: Kafka 恢复后记录被消费并写入 GCS。
+    actual: 生成一个对象，内容为 after-kafka-outage。
+    evidence:
+      - evidence/scenarios/gcs-kafka-recovery/result.json
+      - evidence/scenarios/gcs-kafka-recovery/connect-status.json
+      - evidence/scenarios/gcs-kafka-recovery/timeline.json

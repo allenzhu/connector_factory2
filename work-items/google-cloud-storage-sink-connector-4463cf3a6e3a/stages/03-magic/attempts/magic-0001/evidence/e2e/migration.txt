@@ -1,0 +1,18 @@
+E2E migration audit
+===================
+
+Evaluate attempt: evaluate-0001
+Evaluate source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+Migrated source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+
+The migrated Java suite contains exactly the ten BASELINE_PASSED scenarios from the
+Evaluate scenario catalog. The ORIGINAL_FAILED gcs-error-retry-dlq scenario was not
+migrated. Rewritten execution uses apache/kafka:3.9.1, the io.automq GCS connector,
+task, storage, and format classes, and the public Confluent DefaultPartitioner.
+License configuration and executable original-runtime branches were removed. The
+original Confluent runtime remains only as audit metadata in test-contract.yaml.
+
+Static validation found ten @Test methods, no stale io.confluent.connect.gcs class
+references, no Confluent license settings, and no cp-kafka-connect reference outside
+the original audit profile. Maven test-compile completed successfully without running
+the E2E scenarios.

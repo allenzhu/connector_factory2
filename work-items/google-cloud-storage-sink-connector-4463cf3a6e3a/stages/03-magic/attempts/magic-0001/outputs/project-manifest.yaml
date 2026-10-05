@@ -1,0 +1,20 @@
+schema_version: 1
+project_root: project/google-cloud-storage-sink-connector
+connector_name: google-cloud-storage-sink-connector
+version: 11.0.20
+modules:
+  - name: kafka-connect-gcs
+    path: kafka-connect-gcs
+    kind: source
+    source_jar: lib/kafka-connect-gcs-11.0.20.jar
+  - name: distribution
+    path: distribution
+    kind: distribution
+  - name: e2e-tests
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: google-cloud-storage-sink-connector-11.0.20.zip
+e2e_tests:
+  path: e2e-tests

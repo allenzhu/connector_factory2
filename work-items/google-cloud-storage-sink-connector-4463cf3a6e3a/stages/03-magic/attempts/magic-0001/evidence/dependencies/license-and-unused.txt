@@ -1,0 +1,75 @@
+License-only and unused dependency evidence
+===========================================
+
+License component
+-----------------
+
+Archive:
+  confluentinc-kafka-connect-gcs-11.0.20/lib/connect-licensing-extensions-0.9.54.jar
+Coordinate:
+  io.confluent:connect-licensing-extensions:0.9.54
+Classes in the component:
+  io.confluent.connect.utils.licensing.LicenseConfigUtil
+  io.confluent.connect.utils.licensing.LicenseValidator
+  io.confluent.connect.utils.licensing.ConnectLicenseManager
+  io.confluent.connect.utils.licensing.LicenseValidator$Failure
+  io.confluent.connect.utils.licensing.ConnectLicenseManager$Builder
+
+Static references from the plugin-owned JAR:
+  GcsSinkConnector -> ConnectLicenseManager
+  GcsSinkConnector -> LicenseConfigUtil
+  GcsSinkConnectorConfig -> LicenseConfigUtil
+
+Observed license-only behavior:
+  GcsSinkConnector.start creates a license manager.
+  GcsSinkConnector.doStart calls registerOrValidateLicense.
+  GcsSinkConnectorConfig.newConfigDef calls LicenseConfigUtil.addToConfigDef.
+
+Removal basis:
+  These calls only register/validate the commercial license and add license-specific
+  configuration. They do not implement GCS writes, partitioning, record formatting,
+  credentials, retries, or offset behavior. The rewritten connector removes the
+  manager field/constructor and create/register calls, and returns the connector
+  ConfigDef directly instead of passing it through LicenseConfigUtil.
+
+Final verification required:
+  Search production source/resources and the built distribution for
+  io.confluent.connect.utils.licensing, ConnectLicenseManager, LicenseConfigUtil,
+  confluent.license, and license topic settings. No match may remain outside audit
+  evidence or original-runtime metadata.
+
+Removed unused component
+------------------------
+
+Archive:
+  confluentinc-kafka-connect-gcs-11.0.20/lib/provider-integration-0.185.0.jar
+Coordinate:
+  io.confluent:provider-integration:0.185.0
+
+Positive fact:
+  The embedded original kafka-connect-gcs POM declares provider-integration as a
+  normal dependency.
+
+Negative-use checks:
+  - jdeps on kafka-connect-gcs-11.0.20.jar reports no provider-integration target.
+  - No main-JAR constant or recovered import names a provider-integration class.
+  - provider-integration has no META-INF/services provider registration.
+  - No plugin Manifest class entry names a provider-integration class.
+  - gcs.credentials.provider.class defaults to the plugin-owned
+    io.confluent.connect.gcs.auth.DefaultSinkCredentialsProvider.
+  - Evaluate configuration has no provider-integration class in a default or
+    recommended value.
+  - Evaluate dynamic-loading identifies generic configured-class construction but
+    no provider-integration target class.
+  - The baseline uses com.google.api.gax.core.NoCredentialsProvider for the emulator.
+
+Conclusion:
+  Classify provider-integration as removed_unused. Do not package it or its unrelated
+  AWS, Azure, Kubernetes, and middleware transitives. The generic credentials-provider
+  extension point remains functional for user-supplied CredentialsProvider or
+  GoogleCredentials implementations on the plugin path.
+
+Final verification required:
+  Search retained production code/resources and the built distribution for
+  io.confluent.provider.integration. Confirm there are no matches and that the
+  Evaluate baseline does not rely on the removed component.

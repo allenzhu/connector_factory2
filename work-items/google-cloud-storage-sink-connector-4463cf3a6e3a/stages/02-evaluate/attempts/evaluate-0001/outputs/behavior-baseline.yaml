@@ -1,0 +1,214 @@
+schema_version: 1
+source_zip_sha256: 4463cf3a6e3aa12ae0e7a5466ee2e43b0a0384f8db85966002ab6a464b8199e8
+scenarios:
+  - scenario_id: gcs-basic-write
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '3'
+      format.class: io.confluent.connect.gcs.format.bytearray.ByteArrayFormat
+      partitioner.class: io.confluent.connect.storage.partitioner.DefaultPartitioner
+      format.bytearray.separator: '\n'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [alpha, beta, gamma]
+    operations: [创建单分区 topic, 启动 Connector 与 Task, 写入三条记录, 等待对象并读取内容]
+    fault_injection: []
+    expected: 一个对象按顺序包含 alpha、beta、gamma，路径编码 topic、partition 和 offset。
+    normalization_rules: []
+    tolerance: 不容忍内容、顺序、对象数量或 partition/offset 路径差异。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-basic-write/result.json, evidence/scenarios/gcs-basic-write/connect-status.json]
+  - scenario_id: gcs-task-assignment
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '2'
+      flush.size: '1'
+      partitioner.class: io.confluent.connect.storage.partitioner.DefaultPartitioner
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [partition-zero, partition-one]
+    operations: [创建双分区 topic, 启动两个 Task, 分别向两个分区写入, 比较 REST 状态与对象路径]
+    fault_injection: []
+    expected: 两个 RUNNING Task，partition 0 与 1 各生成一个对象。
+    normalization_rules: []
+    tolerance: worker_id 不固定；Task 数、状态、partition 路径必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-task-assignment/result.json, evidence/scenarios/gcs-task-assignment/connect-status.json]
+  - scenario_id: gcs-offset-recovery
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '1'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [before-restart, after-restart]
+    operations: [写入第一条并等待对象, 通过 REST 重启 Task, 等待 RUNNING, 写入第二条, 比较对象 offset 和内容]
+    fault_injection: [Kafka Connect Task REST restart]
+    expected: 重启后从 offset 1 继续，两个输入各写入一次且不重复。
+    normalization_rules: []
+    tolerance: REST 恢复时间和 worker_id 可变；offset、对象数与记录内容必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-offset-recovery/result.json, evidence/scenarios/gcs-offset-recovery/timeline.json]
+  - scenario_id: gcs-delivery-ordering
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '3'
+      format.bytearray.separator: '\n'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [first, second, third]
+    operations: [向同一分区连续写入三条记录, 等待一个对象, 按行读取并比较顺序]
+    fault_injection: []
+    expected: GCS 对象中的记录顺序与 Kafka 分区顺序一致。
+    normalization_rules: []
+    tolerance: 不容忍记录重排、丢失、重复或内容变化。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-delivery-ordering/result.json, evidence/scenarios/gcs-delivery-ordering/timeline.json]
+  - scenario_id: gcs-batching-backpressure
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '3'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [one, two, three]
+    operations: [写入两条记录, 在观察窗口列举对象, 写入第三条, 等待并读取提交对象]
+    fault_injection: []
+    expected: 达到 flush.size 前无对象，第三条到达后一次提交三条记录。
+    normalization_rules: []
+    tolerance: 阈值前观察窗口为 2500ms；最终对象数、内容与顺序必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-batching-backpressure/result.json, evidence/scenarios/gcs-batching-backpressure/timeline.json]
+  - scenario_id: gcs-schema-evolution
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '1'
+      format.class: io.confluent.connect.gcs.format.json.JsonFormat
+      value.converter: org.apache.kafka.connect.json.JsonConverter
+      value.converter.schemas.enable: 'true'
+      schema.compatibility: NONE
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [schema-v1-id-1, schema-v2-id-2-label-new]
+    operations: [写入 schema version 1, 写入新增可选 label 的 version 2, 读取两个 JSON 对象]
+    fault_injection: []
+    expected: v1 对象保留 id=1，v2 对象保留 id=2 和 label=new。
+    normalization_rules: []
+    tolerance: JSON 字段顺序不构成差异；对象数量、字段和值必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-schema-evolution/result.json, evidence/scenarios/gcs-schema-evolution/timeline.json]
+  - scenario_id: gcs-observability-operations
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '1'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [observable]
+    operations: [查询 Connector 与 Task 状态, 写入记录, 检查 worker 日志, 验证对象]
+    fault_injection: []
+    expected: REST 状态均为 RUNNING，日志含 connector 名称且对象写入成功。
+    normalization_rules: []
+    tolerance: worker_id、容器 ID 和日志时间戳可变；状态、名称和对象内容必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-observability-operations/result.json, evidence/environment/connect-worker.log]
+  - scenario_id: gcs-external-system-recovery
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '1'
+      gcs.part.retries: '10'
+      gcs.retry.backoff.ms: '500'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [after-gcs-outage]
+    operations: [启动 Connector, 暂停 GCS emulator, 产生记录, 恢复 emulator, 等待并读取对象]
+    fault_injection: [fake-gcs-server container pause/unpause]
+    expected: GCS 恢复后记录通过重试最终写入且内容不变。
+    normalization_rules: []
+    tolerance: 恢复完成时间可变；最终对象数量和内容必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-external-system-recovery/result.json, evidence/scenarios/gcs-external-system-recovery/timeline.json]
+  - scenario_id: gcs-connect-worker-recovery
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '1'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [before-worker-restart, after-worker-restart]
+    operations: [写入第一条并等待对象, 重启 Connect 容器, 等待 Task RUNNING, 写入第二条, 读取两个对象]
+    fault_injection: [Kafka Connect worker container restart]
+    expected: worker 重启前后记录各写入一次，offset 从 0 连续到 1。
+    normalization_rules: []
+    tolerance: worker/container ID 与恢复时间可变；对象数、offset 和内容必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-connect-worker-recovery/result.json, evidence/scenarios/gcs-connect-worker-recovery/timeline.json]
+  - scenario_id: gcs-kafka-recovery
+    connector_class: io.confluent.connect.gcs.GcsSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      flush.size: '1'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: fsouza/fake-gcs-server:1.52.3
+    initial_data: [after-kafka-outage]
+    operations: [启动 Connector, 暂停 Kafka, 恢复 Kafka, 产生记录, 等待并读取对象]
+    fault_injection: [Kafka container pause/unpause]
+    expected: Kafka 恢复后 Connector 继续消费并将记录写入 GCS。
+    normalization_rules: []
+    tolerance: Kafka 恢复时间可变；最终对象数量和内容必须一致。
+    actual: 已通过。
+    evidence: [evidence/scenarios/gcs-kafka-recovery/result.json, evidence/scenarios/gcs-kafka-recovery/timeline.json]

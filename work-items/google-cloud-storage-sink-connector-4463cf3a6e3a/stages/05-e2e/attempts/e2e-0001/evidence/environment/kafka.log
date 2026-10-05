@@ -1,0 +1,893 @@
+===> User
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+===> Setting default values of environment variables if not already set.
+===> Configuring ...
+Running in KRaft mode...
+===> Launching ... 
+===> Using provided cluster id 4L6g3nShT-eMCtK--X86sw ...
+[2026-10-03 06:46:46,887] INFO Registered kafka:type=kafka.Log4jController MBean (kafka.utils.Log4jControllerRegistration$)
+[2026-10-03 06:46:46,915] INFO Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation (org.apache.zookeeper.common.X509Util)
+[2026-10-03 06:46:46,964] INFO Registered signal handlers for TERM, INT, HUP (org.apache.kafka.common.utils.LoggingSignalHandler)
+[2026-10-03 06:46:46,965] INFO [ControllerServer id=1] Starting controller (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,061] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-03 06:46:47,076] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(CONTROLLER) (kafka.network.SocketServer)
+[2026-10-03 06:46:47,077] INFO CONTROLLER: resolved wildcard host to 20ec8e2ec5e1 (org.apache.kafka.metadata.ListenerInfo)
+[2026-10-03 06:46:47,080] INFO authorizerStart completed for endpoint CONTROLLER. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-03 06:46:47,080] INFO [SharedServer id=1] Starting SharedServer (kafka.server.SharedServer)
+[2026-10-03 06:46:47,127] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:47,127] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Reloading from producer snapshot and rebuilding producer state from offset 0 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:47,127] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Producer state recovery took 0ms for snapshot load and 0ms for segment recovery from offset 0 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:47,139] INFO Initialized snapshots with IDs SortedSet() from /tmp/kafka-logs/__cluster_metadata-0 (kafka.raft.KafkaMetadataLog$)
+[2026-10-03 06:46:47,147] INFO [raft-expiration-reaper]: Starting (kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)
+[2026-10-03 06:46:47,150] INFO [RaftManager id=1] Reading KRaft snapshot and log as part of the initialization (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-03 06:46:47,151] INFO [RaftManager id=1] Starting voters are VoterSet(voters={1=VoterNode(voterKey=ReplicaKey(id=1, directoryId=Optional.empty), listeners=Endpoints(endpoints={ListenerName(CONTROLLER)=localhost/127.0.0.1:9094}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:0])}) (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-03 06:46:47,151] INFO [RaftManager id=1] Starting request manager with static voters: [localhost:9094 (id: 1 rack: null)] (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-03 06:46:47,154] INFO [RaftManager id=1] Attempting durable transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1113, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+[2026-10-03 06:46:47,194] INFO [RaftManager id=1] Completed transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1113, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+[2026-10-03 06:46:47,196] INFO [RaftManager id=1] Attempting durable transition to CandidateState(localId=1, localDirectoryId=ctS7KTTDByc6nxIg-oen_w,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1477) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1113, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+[2026-10-03 06:46:47,204] INFO [RaftManager id=1] Completed transition to CandidateState(localId=1, localDirectoryId=ctS7KTTDByc6nxIg-oen_w,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1477) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1113, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+[2026-10-03 06:46:47,205] INFO [RaftManager id=1] Attempting durable transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[ctS7KTTDByc6nxIg-oen_w]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=ctS7KTTDByc6nxIg-oen_w,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1477) (org.apache.kafka.raft.QuorumState)
+[2026-10-03 06:46:47,215] INFO [RaftManager id=1] Completed transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[ctS7KTTDByc6nxIg-oen_w]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=ctS7KTTDByc6nxIg-oen_w,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1477) (org.apache.kafka.raft.QuorumState)
+[2026-10-03 06:46:47,239] INFO [kafka-1-raft-outbound-request-thread]: Starting (org.apache.kafka.raft.KafkaNetworkChannel$SendThread)
+[2026-10-03 06:46:47,240] INFO [kafka-1-raft-io-thread]: Starting (org.apache.kafka.raft.KafkaRaftClientDriver)
+[2026-10-03 06:46:47,245] INFO [MetadataLoader id=1] initializeNewPublishers: the loader is still catching up because we still don't know the high water mark yet. (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,247] INFO [ControllerServer id=1] Waiting for controller quorum voters future (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,247] INFO [ControllerServer id=1] Finished waiting for controller quorum voters future (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,250] INFO [RaftManager id=1] High watermark set to LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)]) for the first time for epoch 1 based on indexOfHw 0 and voters [ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional[LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)])], lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)] (org.apache.kafka.raft.LeaderState)
+[2026-10-03 06:46:47,257] INFO [controller-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-03 06:46:47,257] INFO [controller-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-03 06:46:47,258] INFO [controller-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-03 06:46:47,259] INFO [controller-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-03 06:46:47,262] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,264] INFO [RaftManager id=1] Registered the listener org.apache.kafka.image.loader.MetadataLoader@1348075907 (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-03 06:46:47,265] INFO [RaftManager id=1] Registered the listener org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@422997144 (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-03 06:46:47,265] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.image.loader.MetadataLoader@1348075907 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-03 06:46:47,268] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@422997144 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-03 06:46:47,268] INFO [ControllerServer id=1] Waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,268] INFO [MetadataLoader id=1] maybePublishMetadata(LOG_DELTA): The loader is still catching up because we have not loaded a controller record as of offset 0 and high water mark is 1 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,269] INFO [MetadataLoader id=1] initializeNewPublishers: The loader finished catching up to the current high water mark of 1 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,269] INFO [ControllerServer id=1] Finished waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,269] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+[2026-10-03 06:46:47,269] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing SnapshotGenerator with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,269] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing KRaftMetadataCachePublisher with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,269] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing FeaturesPublisher with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,269] INFO [ControllerServer id=1] Loaded new metadata Features(metadataVersion=3.0-IV1, finalizedFeatures={metadata.version=1}, finalizedFeaturesEpoch=0). (org.apache.kafka.metadata.publisher.FeaturesPublisher)
+[2026-10-03 06:46:47,269] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationsPublisher with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,270] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationManager with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,270] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicConfigPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,270] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicClientQuotaPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,271] INFO Awaiting socket connections on 0.0.0.0:9094. (kafka.network.DataPlaneAcceptor)
+[2026-10-03 06:46:47,271] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ScramPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,272] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DelegationTokenPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,274] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerMetadataMetricsPublisher with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,275] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing AclPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,278] INFO [controller-1-to-controller-registration-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,278] INFO [ControllerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,279] INFO [ControllerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,279] INFO [ControllerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,279] INFO [ControllerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+[2026-10-03 06:46:47,279] INFO [controller-1-to-controller-registration-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,278] INFO [ControllerRegistrationManager id=1 incarnation=ArtLs8abSvqcwJRZSSWr0g] initialized channel manager. (kafka.server.ControllerRegistrationManager)
+[2026-10-03 06:46:47,280] INFO [BrokerServer id=1] Transition from SHUTDOWN to STARTING (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,280] INFO [ControllerRegistrationManager id=1 incarnation=ArtLs8abSvqcwJRZSSWr0g] maybeSendControllerRegistration: cannot register yet because the metadata.version is still 3.0-IV1, which does not support KIP-919 controller registration. (kafka.server.ControllerRegistrationManager)
+[2026-10-03 06:46:47,280] INFO [BrokerServer id=1] Starting broker (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,284] INFO [broker-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-03 06:46:47,284] INFO [broker-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-03 06:46:47,285] INFO [broker-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-03 06:46:47,285] INFO [broker-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-03 06:46:47,293] INFO [BrokerServer id=1] Waiting for controller quorum voters future (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,303] INFO [BrokerServer id=1] Finished waiting for controller quorum voters future (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,304] INFO [broker-1-to-controller-forwarding-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,304] INFO [broker-1-to-controller-forwarding-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,305] INFO [ControllerServer id=1] Loaded new metadata Features(metadataVersion=3.9-IV0, finalizedFeatures={metadata.version=21}, finalizedFeaturesEpoch=4). (org.apache.kafka.metadata.publisher.FeaturesPublisher)
+[2026-10-03 06:46:47,305] INFO [ControllerRegistrationManager id=1 incarnation=ArtLs8abSvqcwJRZSSWr0g] sendControllerRegistration: attempting to send ControllerRegistrationRequestData(controllerId=1, incarnationId=ArtLs8abSvqcwJRZSSWr0g, zkMigrationReady=false, listeners=[Listener(name='CONTROLLER', host='20ec8e2ec5e1', port=9094, securityProtocol=0)], features=[Feature(name='kraft.version', minSupportedVersion=0, maxSupportedVersion=1), Feature(name='metadata.version', minSupportedVersion=1, maxSupportedVersion=21)]) (kafka.server.ControllerRegistrationManager)
+[2026-10-03 06:46:47,308] INFO [client-metrics-reaper]: Starting (org.apache.kafka.server.util.timer.SystemTimerReaper$Reaper)
+[2026-10-03 06:46:47,325] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-03 06:46:47,328] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(TC-0) (kafka.network.SocketServer)
+[2026-10-03 06:46:47,328] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-03 06:46:47,330] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(PLAINTEXT) (kafka.network.SocketServer)
+[2026-10-03 06:46:47,330] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-03 06:46:47,334] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(BROKER) (kafka.network.SocketServer)
+[2026-10-03 06:46:47,337] INFO [broker-1-to-controller-alter-partition-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,337] INFO [broker-1-to-controller-alter-partition-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,340] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,341] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,342] INFO [ExpirationReaper-1-Produce]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,342] INFO [ExpirationReaper-1-Fetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,343] INFO [ExpirationReaper-1-DeleteRecords]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,344] INFO [ExpirationReaper-1-ElectLeader]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,344] INFO [ExpirationReaper-1-RemoteFetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,348] INFO [ExpirationReaper-1-Heartbeat]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,348] INFO [ExpirationReaper-1-Rebalance]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,353] INFO Unable to read the broker epoch in /tmp/kafka-logs. (kafka.log.LogManager)
+[2026-10-03 06:46:47,354] INFO [broker-1-to-controller-heartbeat-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,354] INFO [broker-1-to-controller-heartbeat-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-03 06:46:47,356] INFO [BrokerLifecycleManager id=1] Incarnation 4CcjwufcT3uQZz9W-SHXrA of broker 1 in cluster 4L6g3nShT-eMCtK--X86sw is now STARTING. (kafka.server.BrokerLifecycleManager)
+[2026-10-03 06:46:47,357] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-03 06:46:47,363] INFO [ControllerRegistrationManager id=1 incarnation=ArtLs8abSvqcwJRZSSWr0g] Our registration has been persisted to the metadata log. (kafka.server.ControllerRegistrationManager)
+[2026-10-03 06:46:47,365] INFO [BrokerServer id=1] Waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,365] INFO [BrokerServer id=1] Finished waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,365] INFO [BrokerServer id=1] Waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,365] INFO [BrokerLifecycleManager id=1] Successfully registered broker 1 with broker epoch 6 (kafka.server.BrokerLifecycleManager)
+[2026-10-03 06:46:47,365] INFO [ControllerRegistrationManager id=1 incarnation=ArtLs8abSvqcwJRZSSWr0g] RegistrationResponseHandler: controller acknowledged ControllerRegistrationRequest. (kafka.server.ControllerRegistrationManager)
+[2026-10-03 06:46:47,365] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing MetadataVersionPublisher(id=1) with a snapshot at offset 6 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,366] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerMetadataPublisher with a snapshot at offset 6 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,366] INFO [BrokerMetadataPublisher id=1] Publishing initial metadata at offset OffsetAndEpoch(offset=6, epoch=1) with metadata.version 3.9-IV0. (kafka.server.metadata.BrokerMetadataPublisher)
+[2026-10-03 06:46:47,367] INFO Loading logs from log dirs ArrayBuffer(/tmp/kafka-logs) (kafka.log.LogManager)
+[2026-10-03 06:46:47,369] INFO No logs found to be loaded in /tmp/kafka-logs (kafka.log.LogManager)
+[2026-10-03 06:46:47,375] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (kafka.server.BrokerLifecycleManager)
+[2026-10-03 06:46:47,375] INFO [BrokerServer id=1] Finished waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,375] INFO [BrokerServer id=1] Waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,376] INFO Loaded 0 logs in 8ms (kafka.log.LogManager)
+[2026-10-03 06:46:47,376] INFO Starting log cleanup with a period of 300000 ms. (kafka.log.LogManager)
+[2026-10-03 06:46:47,376] INFO Starting log flusher with a default period of 9223372036854775807 ms. (kafka.log.LogManager)
+[2026-10-03 06:46:47,388] INFO [BrokerLifecycleManager id=1] The broker is in RECOVERY. (kafka.server.BrokerLifecycleManager)
+[2026-10-03 06:46:47,435] INFO [kafka-log-cleaner-thread-0]: Starting (kafka.log.LogCleaner$CleanerThread)
+[2026-10-03 06:46:47,437] INFO [LogDirFailureHandler]: Starting (kafka.server.ReplicaManager$LogDirFailureHandler)
+[2026-10-03 06:46:47,438] INFO [AddPartitionsToTxnSenderThread-1]: Starting (kafka.server.AddPartitionsToTxnManager)
+[2026-10-03 06:46:47,438] INFO [GroupCoordinator 1]: Starting up. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:47,439] INFO [GroupCoordinator 1]: Startup complete. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:47,440] INFO [TransactionCoordinator id=1] Starting up. (kafka.coordinator.transaction.TransactionCoordinator)
+[2026-10-03 06:46:47,440] INFO [TxnMarkerSenderThread-1]: Starting (kafka.coordinator.transaction.TransactionMarkerChannelManager)
+[2026-10-03 06:46:47,440] INFO [TransactionCoordinator id=1] Startup complete. (kafka.coordinator.transaction.TransactionCoordinator)
+[2026-10-03 06:46:47,442] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerRegistrationTracker(id=1) with a snapshot at offset 6 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-03 06:46:47,442] INFO [BrokerServer id=1] Finished waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,444] INFO KafkaConfig values: 
+	advertised.listeners = PLAINTEXT://localhost:32802,BROKER://20ec8e2ec5e1:9093,TC-0://kafka:19092
+	alter.config.policy.class.name = null
+	alter.log.dirs.replication.quota.window.num = 11
+	alter.log.dirs.replication.quota.window.size.seconds = 1
+	authorizer.class.name = 
+	auto.create.topics.enable = true
+	auto.include.jmx.reporter = true
+	auto.leader.rebalance.enable = true
+	background.threads = 10
+	broker.heartbeat.interval.ms = 2000
+	broker.id = 1
+	broker.id.generation.enable = true
+	broker.rack = null
+	broker.session.timeout.ms = 9000
+	client.quota.callback.class = null
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = producer
+	compression.zstd.level = 3
+	connection.failed.authentication.delay.ms = 100
+	connections.max.idle.ms = 600000
+	connections.max.reauth.ms = 0
+	control.plane.listener.name = null
+	controlled.shutdown.enable = true
+	controlled.shutdown.max.retries = 3
+	controlled.shutdown.retry.backoff.ms = 5000
+	controller.listener.names = CONTROLLER
+	controller.quorum.append.linger.ms = 25
+	controller.quorum.bootstrap.servers = []
+	controller.quorum.election.backoff.max.ms = 1000
+	controller.quorum.election.timeout.ms = 1000
+	controller.quorum.fetch.timeout.ms = 2000
+	controller.quorum.request.timeout.ms = 2000
+	controller.quorum.retry.backoff.ms = 20
+	controller.quorum.voters = [1@localhost:9094]
+	controller.quota.window.num = 11
+	controller.quota.window.size.seconds = 1
+	controller.socket.timeout.ms = 30000
+	create.topic.policy.class.name = null
+	default.replication.factor = 1
+	delegation.token.expiry.check.interval.ms = 3600000
+	delegation.token.expiry.time.ms = 86400000
+	delegation.token.master.key = null
+	delegation.token.max.lifetime.ms = 604800000
+	delegation.token.secret.key = null
+	delete.records.purgatory.purge.interval.requests = 1
+	delete.topic.enable = true
+	early.start.listeners = null
+	eligible.leader.replicas.enable = false
+	fetch.max.bytes = 57671680
+	fetch.purgatory.purge.interval.requests = 1000
+	group.consumer.assignors = [org.apache.kafka.coordinator.group.assignor.UniformAssignor, org.apache.kafka.coordinator.group.assignor.RangeAssignor]
+	group.consumer.heartbeat.interval.ms = 5000
+	group.consumer.max.heartbeat.interval.ms = 15000
+	group.consumer.max.session.timeout.ms = 60000
+	group.consumer.max.size = 2147483647
+	group.consumer.migration.policy = disabled
+	group.consumer.min.heartbeat.interval.ms = 5000
+	group.consumer.min.session.timeout.ms = 45000
+	group.consumer.session.timeout.ms = 45000
+	group.coordinator.append.linger.ms = 10
+	group.coordinator.new.enable = false
+	group.coordinator.rebalance.protocols = [classic]
+	group.coordinator.threads = 1
+	group.initial.rebalance.delay.ms = 0
+	group.max.session.timeout.ms = 1800000
+	group.max.size = 2147483647
+	group.min.session.timeout.ms = 6000
+	group.share.delivery.count.limit = 5
+	group.share.enable = false
+	group.share.heartbeat.interval.ms = 5000
+	group.share.max.groups = 10
+	group.share.max.heartbeat.interval.ms = 15000
+	group.share.max.record.lock.duration.ms = 60000
+	group.share.max.session.timeout.ms = 60000
+	group.share.max.size = 200
+	group.share.min.heartbeat.interval.ms = 5000
+	group.share.min.record.lock.duration.ms = 15000
+	group.share.min.session.timeout.ms = 45000
+	group.share.partition.max.record.locks = 200
+	group.share.record.lock.duration.ms = 30000
+	group.share.session.timeout.ms = 45000
+	initial.broker.registration.timeout.ms = 60000
+	inter.broker.listener.name = BROKER
+	inter.broker.protocol.version = 3.9-IV0
+	kafka.metrics.polling.interval.secs = 10
+	kafka.metrics.reporters = []
+	leader.imbalance.check.interval.seconds = 300
+	leader.imbalance.per.broker.percentage = 10
+	listener.security.protocol.map = BROKER:PLAINTEXT,PLAINTEXT:PLAINTEXT,TC-0:PLAINTEXT,CONTROLLER:PLAINTEXT
+	listeners = TC-0://kafka:19092,PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9094,BROKER://0.0.0.0:9093
+	log.cleaner.backoff.ms = 15000
+	log.cleaner.dedupe.buffer.size = 134217728
+	log.cleaner.delete.retention.ms = 86400000
+	log.cleaner.enable = true
+	log.cleaner.io.buffer.load.factor = 0.9
+	log.cleaner.io.buffer.size = 524288
+	log.cleaner.io.max.bytes.per.second = 1.7976931348623157E308
+	log.cleaner.max.compaction.lag.ms = 9223372036854775807
+	log.cleaner.min.cleanable.ratio = 0.5
+	log.cleaner.min.compaction.lag.ms = 0
+	log.cleaner.threads = 1
+	log.cleanup.policy = [delete]
+	log.dir = /tmp/kafka-logs
+	log.dir.failure.timeout.ms = 30000
+	log.dirs = null
+	log.flush.interval.messages = 9223372036854775807
+	log.flush.interval.ms = null
+	log.flush.offset.checkpoint.interval.ms = 60000
+	log.flush.scheduler.interval.ms = 9223372036854775807
+	log.flush.start.offset.checkpoint.interval.ms = 60000
+	log.index.interval.bytes = 4096
+	log.index.size.max.bytes = 10485760
+	log.initial.task.delay.ms = 30000
+	log.local.retention.bytes = -2
+	log.local.retention.ms = -2
+	log.message.downconversion.enable = true
+	log.message.format.version = 3.0-IV1
+	log.message.timestamp.after.max.ms = 9223372036854775807
+	log.message.timestamp.before.max.ms = 9223372036854775807
+	log.message.timestamp.difference.max.ms = 9223372036854775807
+	log.message.timestamp.type = CreateTime
+	log.preallocate = false
+	log.retention.bytes = -1
+	log.retention.check.interval.ms = 300000
+	log.retention.hours = 168
+	log.retention.minutes = null
+	log.retention.ms = null
+	log.roll.hours = 168
+	log.roll.jitter.hours = 0
+	log.roll.jitter.ms = null
+	log.roll.ms = null
+	log.segment.bytes = 1073741824
+	log.segment.delete.delay.ms = 60000
+	max.connection.creation.rate = 2147483647
+	max.connections = 2147483647
+	max.connections.per.ip = 2147483647
+	max.connections.per.ip.overrides = 
+	max.incremental.fetch.session.cache.slots = 1000
+	max.request.partition.size.limit = 2000
+	message.max.bytes = 1048588
+	metadata.log.dir = null
+	metadata.log.max.record.bytes.between.snapshots = 20971520
+	metadata.log.max.snapshot.interval.ms = 3600000
+	metadata.log.segment.bytes = 1073741824
+	metadata.log.segment.min.bytes = 8388608
+	metadata.log.segment.ms = 604800000
+	metadata.max.idle.interval.ms = 500
+	metadata.max.retention.bytes = 104857600
+	metadata.max.retention.ms = 604800000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	min.insync.replicas = 1
+	node.id = 1
+	num.io.threads = 8
+	num.network.threads = 3
+	num.partitions = 1
+	num.recovery.threads.per.data.dir = 1
+	num.replica.alter.log.dirs.threads = null
+	num.replica.fetchers = 1
+	offset.metadata.max.bytes = 4096
+	offsets.commit.required.acks = -1
+	offsets.commit.timeout.ms = 5000
+	offsets.load.buffer.size = 5242880
+	offsets.retention.check.interval.ms = 600000
+	offsets.retention.minutes = 10080
+	offsets.topic.compression.codec = 0
+	offsets.topic.num.partitions = 1
+	offsets.topic.replication.factor = 1
+	offsets.topic.segment.bytes = 104857600
+	password.encoder.cipher.algorithm = AES/CBC/PKCS5Padding
+	password.encoder.iterations = 4096
+	password.encoder.key.length = 128
+	password.encoder.keyfactory.algorithm = null
+	password.encoder.old.secret = [REDACTED]
+	password.encoder.secret = [REDACTED]
+	principal.builder.class = class org.apache.kafka.common.security.authenticator.DefaultKafkaPrincipalBuilder
+	process.roles = [broker, controller]
+	producer.id.expiration.check.interval.ms = 600000
+	producer.id.expiration.ms = 86400000
+	producer.purgatory.purge.interval.requests = 1000
+	queued.max.request.bytes = -1
+	queued.max.requests = 500
+	quota.window.num = 11
+	quota.window.size.seconds = 1
+	remote.fetch.max.wait.ms = 500
+	remote.log.index.file.cache.total.size.bytes = 1073741824
+	remote.log.manager.copier.thread.pool.size = -1
+	remote.log.manager.copy.max.bytes.per.second = 9223372036854775807
+	remote.log.manager.copy.quota.window.num = 11
+	remote.log.manager.copy.quota.window.size.seconds = 1
+	remote.log.manager.expiration.thread.pool.size = -1
+	remote.log.manager.fetch.max.bytes.per.second = 9223372036854775807
+	remote.log.manager.fetch.quota.window.num = 11
+	remote.log.manager.fetch.quota.window.size.seconds = 1
+	remote.log.manager.task.interval.ms = 30000
+	remote.log.manager.task.retry.backoff.max.ms = 30000
+	remote.log.manager.task.retry.backoff.ms = 500
+	remote.log.manager.task.retry.jitter = 0.2
+	remote.log.manager.thread.pool.size = 10
+	remote.log.metadata.custom.metadata.max.bytes = 128
+	remote.log.metadata.manager.class.name = org.apache.kafka.server.log.remote.metadata.storage.TopicBasedRemoteLogMetadataManager
+	remote.log.metadata.manager.class.path = null
+	remote.log.metadata.manager.impl.prefix = rlmm.config.
+	remote.log.metadata.manager.listener.name = null
+	remote.log.reader.max.pending.tasks = 100
+	remote.log.reader.threads = 10
+	remote.log.storage.manager.class.name = null
+	remote.log.storage.manager.class.path = null
+	remote.log.storage.manager.impl.prefix = rsm.config.
+	remote.log.storage.system.enable = false
+	replica.fetch.backoff.ms = 1000
+	replica.fetch.max.bytes = 1048576
+	replica.fetch.min.bytes = 1
+	replica.fetch.response.max.bytes = 10485760
+	replica.fetch.wait.max.ms = 500
+	replica.high.watermark.checkpoint.interval.ms = 5000
+	replica.lag.time.max.ms = 30000
+	replica.selector.class = null
+	replica.socket.receive.buffer.bytes = 65536
+	replica.socket.timeout.ms = 30000
+	replication.quota.window.num = 11
+	replication.quota.window.size.seconds = 1
+	request.timeout.ms = 30000
+	reserved.broker.max.id = 1000
+	sasl.client.callback.handler.class = null
+	sasl.enabled.mechanisms = [GSSAPI]
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.principal.to.local.rules = [DEFAULT]
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism.controller.protocol = GSSAPI
+	sasl.mechanism.inter.broker.protocol = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	sasl.server.callback.handler.class = null
+	sasl.server.max.receive.size = 524288
+	security.inter.broker.protocol = PLAINTEXT
+	security.providers = null
+	server.max.startup.time.ms = 9223372036854775807
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	socket.listen.backlog.size = 50
+	socket.receive.buffer.bytes = 102400
+	socket.request.max.bytes = 104857600
+	socket.send.buffer.bytes = 102400
+	ssl.allow.dn.changes = false
+	ssl.allow.san.changes = false
+	ssl.cipher.suites = []
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = [REDACTED]
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = [REDACTED]
+	ssl.keystore.type = JKS
+	ssl.principal.mapping.rules = DEFAULT
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = [REDACTED]
+	ssl.truststore.type = JKS
+	telemetry.max.bytes = 1048576
+	transaction.abort.timed.out.transaction.cleanup.interval.ms = 10000
+	transaction.max.timeout.ms = 900000
+	transaction.partition.verification.enable = true
+	transaction.remove.expired.transaction.cleanup.interval.ms = 3600000
+	transaction.state.log.load.buffer.size = 5242880
+	transaction.state.log.min.isr = 1
+	transaction.state.log.num.partitions = 50
+	transaction.state.log.replication.factor = 1
+	transaction.state.log.segment.bytes = 104857600
+	transactional.id.expiration.ms = 604800000
+	unclean.leader.election.enable = false
+	unclean.leader.election.interval.ms = 300000
+	unstable.api.versions.enable = false
+	unstable.feature.versions.enable = false
+	zookeeper.clientCnxnSocket = null
+	zookeeper.connect = null
+	zookeeper.connection.timeout.ms = null
+	zookeeper.max.in.flight.requests = 10
+	zookeeper.metadata.migration.enable = false
+	zookeeper.metadata.migration.min.batch.size = 200
+	zookeeper.session.timeout.ms = 18000
+	zookeeper.set.acl = false
+	zookeeper.ssl.cipher.suites = null
+	zookeeper.ssl.client.enable = false
+	zookeeper.ssl.crl.enable = false
+	zookeeper.ssl.enabled.protocols = null
+	zookeeper.ssl.endpoint.identification.algorithm = HTTPS
+	zookeeper.ssl.keystore.location = null
+	zookeeper.ssl.keystore.password = [REDACTED]
+	zookeeper.ssl.keystore.type = null
+	zookeeper.ssl.ocsp.enable = false
+	zookeeper.ssl.protocol = TLSv1.2
+	zookeeper.ssl.truststore.location = null
+	zookeeper.ssl.truststore.password = [REDACTED]
+	zookeeper.ssl.truststore.type = null
+ (kafka.server.KafkaConfig)
+[2026-10-03 06:46:47,448] INFO [BrokerServer id=1] Waiting for the broker to be unfenced (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,487] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (kafka.server.BrokerLifecycleManager)
+[2026-10-03 06:46:47,487] INFO [BrokerServer id=1] Finished waiting for the broker to be unfenced (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,488] INFO authorizerStart completed for endpoint PLAINTEXT. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-03 06:46:47,488] INFO authorizerStart completed for endpoint BROKER. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-03 06:46:47,489] INFO authorizerStart completed for endpoint TC-0. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-03 06:46:47,489] INFO [SocketServer listenerType=BROKER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+[2026-10-03 06:46:47,498] INFO Awaiting socket connections on kafka:19092. (kafka.network.DataPlaneAcceptor)
+[2026-10-03 06:46:47,501] INFO Awaiting socket connections on 0.0.0.0:9093. (kafka.network.DataPlaneAcceptor)
+[2026-10-03 06:46:47,503] INFO Awaiting socket connections on 0.0.0.0:9092. (kafka.network.DataPlaneAcceptor)
+[2026-10-03 06:46:47,504] INFO [BrokerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,504] INFO [BrokerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,504] INFO [BrokerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,504] INFO [BrokerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,504] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)
+[2026-10-03 06:46:47,505] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-03 06:46:47,505] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-03 06:46:47,505] INFO Kafka startTimeMs: 1791010007505 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-03 06:46:47,506] INFO [KafkaRaftServer nodeId=1] Kafka Server started (kafka.server.KafkaRaftServer)
+[2026-10-03 06:46:52,472] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-e2e-offsets-24, gcs-e2e-offsets-1, gcs-e2e-offsets-3, gcs-e2e-offsets-5, gcs-e2e-offsets-7, gcs-e2e-offsets-9, gcs-e2e-offsets-11, gcs-e2e-offsets-13, gcs-e2e-offsets-15, gcs-e2e-offsets-17, gcs-e2e-offsets-19, gcs-e2e-offsets-21, gcs-e2e-offsets-23, gcs-e2e-offsets-0, gcs-e2e-offsets-2, gcs-e2e-offsets-4, gcs-e2e-offsets-6, gcs-e2e-offsets-8, gcs-e2e-offsets-10, gcs-e2e-offsets-12, gcs-e2e-offsets-14, gcs-e2e-offsets-16, gcs-e2e-offsets-18, gcs-e2e-offsets-20, gcs-e2e-offsets-22) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:46:52,483] INFO [LogLoader partition=gcs-e2e-offsets-24, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,485] INFO Created log for partition gcs-e2e-offsets-24 in /tmp/kafka-logs/gcs-e2e-offsets-24 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,486] INFO [Partition gcs-e2e-offsets-24 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-24 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,487] INFO [Partition gcs-e2e-offsets-24 broker=1] Log loaded for partition gcs-e2e-offsets-24 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,501] INFO [LogLoader partition=gcs-e2e-offsets-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,502] INFO Created log for partition gcs-e2e-offsets-1 in /tmp/kafka-logs/gcs-e2e-offsets-1 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,502] INFO [Partition gcs-e2e-offsets-1 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-1 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,502] INFO [Partition gcs-e2e-offsets-1 broker=1] Log loaded for partition gcs-e2e-offsets-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,517] INFO [LogLoader partition=gcs-e2e-offsets-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,517] INFO Created log for partition gcs-e2e-offsets-3 in /tmp/kafka-logs/gcs-e2e-offsets-3 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,518] INFO [Partition gcs-e2e-offsets-3 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-3 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,518] INFO [Partition gcs-e2e-offsets-3 broker=1] Log loaded for partition gcs-e2e-offsets-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,528] INFO [LogLoader partition=gcs-e2e-offsets-5, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,528] INFO Created log for partition gcs-e2e-offsets-5 in /tmp/kafka-logs/gcs-e2e-offsets-5 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,528] INFO [Partition gcs-e2e-offsets-5 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-5 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,529] INFO [Partition gcs-e2e-offsets-5 broker=1] Log loaded for partition gcs-e2e-offsets-5 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,540] INFO [LogLoader partition=gcs-e2e-offsets-7, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,541] INFO Created log for partition gcs-e2e-offsets-7 in /tmp/kafka-logs/gcs-e2e-offsets-7 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,541] INFO [Partition gcs-e2e-offsets-7 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-7 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,542] INFO [Partition gcs-e2e-offsets-7 broker=1] Log loaded for partition gcs-e2e-offsets-7 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,556] INFO [LogLoader partition=gcs-e2e-offsets-9, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,557] INFO Created log for partition gcs-e2e-offsets-9 in /tmp/kafka-logs/gcs-e2e-offsets-9 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,557] INFO [Partition gcs-e2e-offsets-9 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-9 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,557] INFO [Partition gcs-e2e-offsets-9 broker=1] Log loaded for partition gcs-e2e-offsets-9 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,568] INFO [LogLoader partition=gcs-e2e-offsets-11, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,570] INFO Created log for partition gcs-e2e-offsets-11 in /tmp/kafka-logs/gcs-e2e-offsets-11 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,570] INFO [Partition gcs-e2e-offsets-11 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-11 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,570] INFO [Partition gcs-e2e-offsets-11 broker=1] Log loaded for partition gcs-e2e-offsets-11 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,580] INFO [LogLoader partition=gcs-e2e-offsets-13, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,580] INFO Created log for partition gcs-e2e-offsets-13 in /tmp/kafka-logs/gcs-e2e-offsets-13 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,581] INFO [Partition gcs-e2e-offsets-13 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-13 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,581] INFO [Partition gcs-e2e-offsets-13 broker=1] Log loaded for partition gcs-e2e-offsets-13 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,593] INFO [LogLoader partition=gcs-e2e-offsets-15, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,597] INFO Created log for partition gcs-e2e-offsets-15 in /tmp/kafka-logs/gcs-e2e-offsets-15 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,597] INFO [Partition gcs-e2e-offsets-15 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-15 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,597] INFO [Partition gcs-e2e-offsets-15 broker=1] Log loaded for partition gcs-e2e-offsets-15 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,605] INFO [LogLoader partition=gcs-e2e-offsets-17, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,606] INFO Created log for partition gcs-e2e-offsets-17 in /tmp/kafka-logs/gcs-e2e-offsets-17 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,606] INFO [Partition gcs-e2e-offsets-17 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-17 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,606] INFO [Partition gcs-e2e-offsets-17 broker=1] Log loaded for partition gcs-e2e-offsets-17 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,613] INFO [LogLoader partition=gcs-e2e-offsets-19, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,614] INFO Created log for partition gcs-e2e-offsets-19 in /tmp/kafka-logs/gcs-e2e-offsets-19 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,614] INFO [Partition gcs-e2e-offsets-19 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-19 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,614] INFO [Partition gcs-e2e-offsets-19 broker=1] Log loaded for partition gcs-e2e-offsets-19 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,621] INFO [LogLoader partition=gcs-e2e-offsets-21, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,622] INFO Created log for partition gcs-e2e-offsets-21 in /tmp/kafka-logs/gcs-e2e-offsets-21 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,622] INFO [Partition gcs-e2e-offsets-21 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-21 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,622] INFO [Partition gcs-e2e-offsets-21 broker=1] Log loaded for partition gcs-e2e-offsets-21 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,631] INFO [LogLoader partition=gcs-e2e-offsets-23, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,631] INFO Created log for partition gcs-e2e-offsets-23 in /tmp/kafka-logs/gcs-e2e-offsets-23 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,631] INFO [Partition gcs-e2e-offsets-23 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-23 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,631] INFO [Partition gcs-e2e-offsets-23 broker=1] Log loaded for partition gcs-e2e-offsets-23 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,638] INFO [LogLoader partition=gcs-e2e-offsets-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,639] INFO Created log for partition gcs-e2e-offsets-0 in /tmp/kafka-logs/gcs-e2e-offsets-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,639] INFO [Partition gcs-e2e-offsets-0 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,639] INFO [Partition gcs-e2e-offsets-0 broker=1] Log loaded for partition gcs-e2e-offsets-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,648] INFO [LogLoader partition=gcs-e2e-offsets-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,648] INFO Created log for partition gcs-e2e-offsets-2 in /tmp/kafka-logs/gcs-e2e-offsets-2 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,649] INFO [Partition gcs-e2e-offsets-2 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-2 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,649] INFO [Partition gcs-e2e-offsets-2 broker=1] Log loaded for partition gcs-e2e-offsets-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,656] INFO [LogLoader partition=gcs-e2e-offsets-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,656] INFO Created log for partition gcs-e2e-offsets-4 in /tmp/kafka-logs/gcs-e2e-offsets-4 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,656] INFO [Partition gcs-e2e-offsets-4 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-4 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,656] INFO [Partition gcs-e2e-offsets-4 broker=1] Log loaded for partition gcs-e2e-offsets-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,665] INFO [LogLoader partition=gcs-e2e-offsets-6, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,665] INFO Created log for partition gcs-e2e-offsets-6 in /tmp/kafka-logs/gcs-e2e-offsets-6 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,665] INFO [Partition gcs-e2e-offsets-6 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-6 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,665] INFO [Partition gcs-e2e-offsets-6 broker=1] Log loaded for partition gcs-e2e-offsets-6 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,672] INFO [LogLoader partition=gcs-e2e-offsets-8, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,673] INFO Created log for partition gcs-e2e-offsets-8 in /tmp/kafka-logs/gcs-e2e-offsets-8 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,673] INFO [Partition gcs-e2e-offsets-8 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-8 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,673] INFO [Partition gcs-e2e-offsets-8 broker=1] Log loaded for partition gcs-e2e-offsets-8 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,680] INFO [LogLoader partition=gcs-e2e-offsets-10, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,681] INFO Created log for partition gcs-e2e-offsets-10 in /tmp/kafka-logs/gcs-e2e-offsets-10 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,681] INFO [Partition gcs-e2e-offsets-10 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-10 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,681] INFO [Partition gcs-e2e-offsets-10 broker=1] Log loaded for partition gcs-e2e-offsets-10 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,689] INFO [LogLoader partition=gcs-e2e-offsets-12, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,690] INFO Created log for partition gcs-e2e-offsets-12 in /tmp/kafka-logs/gcs-e2e-offsets-12 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,690] INFO [Partition gcs-e2e-offsets-12 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-12 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,690] INFO [Partition gcs-e2e-offsets-12 broker=1] Log loaded for partition gcs-e2e-offsets-12 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,697] INFO [LogLoader partition=gcs-e2e-offsets-14, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,698] INFO Created log for partition gcs-e2e-offsets-14 in /tmp/kafka-logs/gcs-e2e-offsets-14 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,698] INFO [Partition gcs-e2e-offsets-14 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-14 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,698] INFO [Partition gcs-e2e-offsets-14 broker=1] Log loaded for partition gcs-e2e-offsets-14 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,706] INFO [LogLoader partition=gcs-e2e-offsets-16, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,707] INFO Created log for partition gcs-e2e-offsets-16 in /tmp/kafka-logs/gcs-e2e-offsets-16 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,707] INFO [Partition gcs-e2e-offsets-16 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-16 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,707] INFO [Partition gcs-e2e-offsets-16 broker=1] Log loaded for partition gcs-e2e-offsets-16 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,716] INFO [LogLoader partition=gcs-e2e-offsets-18, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,716] INFO Created log for partition gcs-e2e-offsets-18 in /tmp/kafka-logs/gcs-e2e-offsets-18 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,716] INFO [Partition gcs-e2e-offsets-18 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-18 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,716] INFO [Partition gcs-e2e-offsets-18 broker=1] Log loaded for partition gcs-e2e-offsets-18 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,723] INFO [LogLoader partition=gcs-e2e-offsets-20, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,724] INFO Created log for partition gcs-e2e-offsets-20 in /tmp/kafka-logs/gcs-e2e-offsets-20 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,724] INFO [Partition gcs-e2e-offsets-20 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-20 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,724] INFO [Partition gcs-e2e-offsets-20 broker=1] Log loaded for partition gcs-e2e-offsets-20 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,731] INFO [LogLoader partition=gcs-e2e-offsets-22, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,732] INFO Created log for partition gcs-e2e-offsets-22 in /tmp/kafka-logs/gcs-e2e-offsets-22 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,732] INFO [Partition gcs-e2e-offsets-22 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-offsets-22 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,732] INFO [Partition gcs-e2e-offsets-22 broker=1] Log loaded for partition gcs-e2e-offsets-22 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,738] INFO [DynamicConfigPublisher broker id=1] Updating topic gcs-e2e-offsets with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-03 06:46:52,951] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-e2e-status-2, gcs-e2e-status-1, gcs-e2e-status-0, gcs-e2e-status-4, gcs-e2e-status-3) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:46:52,956] INFO [LogLoader partition=gcs-e2e-status-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,956] INFO Created log for partition gcs-e2e-status-2 in /tmp/kafka-logs/gcs-e2e-status-2 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,956] INFO [Partition gcs-e2e-status-2 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-status-2 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,956] INFO [Partition gcs-e2e-status-2 broker=1] Log loaded for partition gcs-e2e-status-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,967] INFO [LogLoader partition=gcs-e2e-status-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,968] INFO Created log for partition gcs-e2e-status-1 in /tmp/kafka-logs/gcs-e2e-status-1 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,968] INFO [Partition gcs-e2e-status-1 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-status-1 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,968] INFO [Partition gcs-e2e-status-1 broker=1] Log loaded for partition gcs-e2e-status-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,979] INFO [LogLoader partition=gcs-e2e-status-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,980] INFO Created log for partition gcs-e2e-status-0 in /tmp/kafka-logs/gcs-e2e-status-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,980] INFO [Partition gcs-e2e-status-0 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-status-0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,980] INFO [Partition gcs-e2e-status-0 broker=1] Log loaded for partition gcs-e2e-status-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,991] INFO [LogLoader partition=gcs-e2e-status-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:52,991] INFO Created log for partition gcs-e2e-status-4 in /tmp/kafka-logs/gcs-e2e-status-4 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:52,991] INFO [Partition gcs-e2e-status-4 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-status-4 (kafka.cluster.Partition)
+[2026-10-03 06:46:52,991] INFO [Partition gcs-e2e-status-4 broker=1] Log loaded for partition gcs-e2e-status-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:53,000] INFO [LogLoader partition=gcs-e2e-status-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:53,001] INFO Created log for partition gcs-e2e-status-3 in /tmp/kafka-logs/gcs-e2e-status-3 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:53,001] INFO [Partition gcs-e2e-status-3 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-status-3 (kafka.cluster.Partition)
+[2026-10-03 06:46:53,001] INFO [Partition gcs-e2e-status-3 broker=1] Log loaded for partition gcs-e2e-status-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:53,006] INFO [DynamicConfigPublisher broker id=1] Updating topic gcs-e2e-status with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-03 06:46:53,126] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-e2e-configs-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:46:53,131] INFO [LogLoader partition=gcs-e2e-configs-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:53,131] INFO Created log for partition gcs-e2e-configs-0 in /tmp/kafka-logs/gcs-e2e-configs-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-03 06:46:53,131] INFO [Partition gcs-e2e-configs-0 broker=1] No checkpointed highwatermark is found for partition gcs-e2e-configs-0 (kafka.cluster.Partition)
+[2026-10-03 06:46:53,131] INFO [Partition gcs-e2e-configs-0 broker=1] Log loaded for partition gcs-e2e-configs-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:53,140] INFO [DynamicConfigPublisher broker id=1] Updating topic gcs-e2e-configs with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-03 06:46:53,155] INFO Sent auto-creation request for Set(__consumer_offsets) to the active controller. (kafka.server.DefaultAutoTopicCreationManager)
+[2026-10-03 06:46:53,188] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(__consumer_offsets-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:46:53,192] INFO [LogLoader partition=__consumer_offsets-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:53,193] INFO Created log for partition __consumer_offsets-0 in /tmp/kafka-logs/__consumer_offsets-0 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-03 06:46:53,193] INFO [Partition __consumer_offsets-0 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-0 (kafka.cluster.Partition)
+[2026-10-03 06:46:53,193] INFO [Partition __consumer_offsets-0 broker=1] Log loaded for partition __consumer_offsets-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:53,204] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 0 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:53,204] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-0 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-03 06:46:53,205] INFO [DynamicConfigPublisher broker id=1] Updating topic __consumer_offsets with new configuration : compression.type -> producer,cleanup.policy -> compact,segment.bytes -> 104857600 (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-03 06:46:53,206] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-0 in 2 milliseconds for epoch 0, of which 1 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-03 06:46:53,288] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group gcs-e2e-connect in Empty state. Created a new member id connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:53,293] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a with group instance id None; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:53,295] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:53,304] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,100] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-basic-write-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:46:54,104] INFO [LogLoader partition=gcs-basic-write-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:54,104] INFO Created log for partition gcs-basic-write-0 in /tmp/kafka-logs/gcs-basic-write-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:46:54,104] INFO [Partition gcs-basic-write-0 broker=1] No checkpointed highwatermark is found for partition gcs-basic-write-0 (kafka.cluster.Partition)
+[2026-10-03 06:46:54,104] INFO [Partition gcs-basic-write-0 broker=1] Log loaded for partition gcs-basic-write-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:54,162] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,163] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 2 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,166] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 2. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,198] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,198] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 3 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,202] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 3. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,335] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-basic-write in Empty state. Created a new member id connector-consumer-gcs-basic-write-0-4d86ff9d-50c7-4642-a965-e071825102dd and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,337] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-basic-write in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-basic-write-0-4d86ff9d-50c7-4642-a965-e071825102dd with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-basic-write-0-4d86ff9d-50c7-4642-a965-e071825102dd) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,338] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-basic-write generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:54,344] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-basic-write-0-4d86ff9d-50c7-4642-a965-e071825102dd for group connect-gcs-basic-write for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,440] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 3 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,440] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 4 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,443] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 4. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,453] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-basic-write in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-basic-write-0-4d86ff9d-50c7-4642-a965-e071825102dd on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,453] INFO [GroupCoordinator 1]: Group connect-gcs-basic-write with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,455] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-basic-write-0-4d86ff9d-50c7-4642-a965-e071825102dd, groupInstanceId=None, clientId=connector-consumer-gcs-basic-write-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-basic-write through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,489] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-task-assignment-1, gcs-task-assignment-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:46:56,493] INFO [LogLoader partition=gcs-task-assignment-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:56,494] INFO Created log for partition gcs-task-assignment-1 in /tmp/kafka-logs/gcs-task-assignment-1 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:46:56,494] INFO [Partition gcs-task-assignment-1 broker=1] No checkpointed highwatermark is found for partition gcs-task-assignment-1 (kafka.cluster.Partition)
+[2026-10-03 06:46:56,494] INFO [Partition gcs-task-assignment-1 broker=1] Log loaded for partition gcs-task-assignment-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:56,508] INFO [LogLoader partition=gcs-task-assignment-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:56,508] INFO Created log for partition gcs-task-assignment-0 in /tmp/kafka-logs/gcs-task-assignment-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:46:56,508] INFO [Partition gcs-task-assignment-0 broker=1] No checkpointed highwatermark is found for partition gcs-task-assignment-0 (kafka.cluster.Partition)
+[2026-10-03 06:46:56,508] INFO [Partition gcs-task-assignment-0 broker=1] Log loaded for partition gcs-task-assignment-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:56,940] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 4 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,941] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 5 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,955] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 5. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,965] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 5 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,965] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 6 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,967] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 6. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,987] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 6 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,987] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 7 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:56,989] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 7. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:57,013] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-task-assignment in Empty state. Created a new member id connector-consumer-gcs-task-assignment-0-438a9aca-e030-45db-86c3-39da0b02c266 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:57,014] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-task-assignment in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-task-assignment-0-438a9aca-e030-45db-86c3-39da0b02c266 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-task-assignment-0-438a9aca-e030-45db-86c3-39da0b02c266) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:57,015] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-task-assignment generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:57,015] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-task-assignment in CompletingRebalance state. Created a new member id connector-consumer-gcs-task-assignment-1-1f90ab36-5d65-4acc-9734-34165c2871d9 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:57,016] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-task-assignment-0-438a9aca-e030-45db-86c3-39da0b02c266 for group connect-gcs-task-assignment for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:57,020] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-task-assignment in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-task-assignment-1-1f90ab36-5d65-4acc-9734-34165c2871d9 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-task-assignment-1-1f90ab36-5d65-4acc-9734-34165c2871d9) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,064] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 7 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,064] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 8 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,067] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 8. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,072] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-task-assignment generation 2 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,072] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-task-assignment-0-438a9aca-e030-45db-86c3-39da0b02c266, groupInstanceId=None, clientId=connector-consumer-gcs-task-assignment-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-task-assignment through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,074] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-task-assignment in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-task-assignment-1-1f90ab36-5d65-4acc-9734-34165c2871d9 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,074] INFO [GroupCoordinator 1]: Group connect-gcs-task-assignment with generation 3 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,074] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-task-assignment-1-1f90ab36-5d65-4acc-9734-34165c2871d9, groupInstanceId=None, clientId=connector-consumer-gcs-task-assignment-1, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-task-assignment through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,112] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-offset-recovery-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:46:59,117] INFO [LogLoader partition=gcs-offset-recovery-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:46:59,118] INFO Created log for partition gcs-offset-recovery-0 in /tmp/kafka-logs/gcs-offset-recovery-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:46:59,118] INFO [Partition gcs-offset-recovery-0 broker=1] No checkpointed highwatermark is found for partition gcs-offset-recovery-0 (kafka.cluster.Partition)
+[2026-10-03 06:46:59,118] INFO [Partition gcs-offset-recovery-0 broker=1] Log loaded for partition gcs-offset-recovery-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:46:59,560] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 8 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,561] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 9 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,562] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 9. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,573] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 9 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,573] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 10 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,576] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 10. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,591] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 10 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,591] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 11 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,592] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 11. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,611] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-offset-recovery in Empty state. Created a new member id connector-consumer-gcs-offset-recovery-0-e70f495e-1941-4d9c-8e46-9aaa612e766c and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,612] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-offset-recovery in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-offset-recovery-0-e70f495e-1941-4d9c-8e46-9aaa612e766c with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-offset-recovery-0-e70f495e-1941-4d9c-8e46-9aaa612e766c) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,612] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-offset-recovery generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:46:59,613] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-offset-recovery-0-e70f495e-1941-4d9c-8e46-9aaa612e766c for group connect-gcs-offset-recovery for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:01,649] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-offset-recovery in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-offset-recovery-0-e70f495e-1941-4d9c-8e46-9aaa612e766c on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:01,649] INFO [GroupCoordinator 1]: Group connect-gcs-offset-recovery with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:01,650] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-offset-recovery-0-e70f495e-1941-4d9c-8e46-9aaa612e766c, groupInstanceId=None, clientId=connector-consumer-gcs-offset-recovery-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-offset-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:02,202] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-offset-recovery in Empty state. Created a new member id connector-consumer-gcs-offset-recovery-0-9b0458f9-c8a5-4d3e-9e83-63e7de13914b and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:02,204] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-offset-recovery in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-offset-recovery-0-9b0458f9-c8a5-4d3e-9e83-63e7de13914b with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-offset-recovery-0-9b0458f9-c8a5-4d3e-9e83-63e7de13914b) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:02,205] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-offset-recovery generation 3 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:02,207] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-offset-recovery-0-9b0458f9-c8a5-4d3e-9e83-63e7de13914b for group connect-gcs-offset-recovery for generation 3. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,271] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 11 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,272] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 12 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,287] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 12. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,292] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-offset-recovery in state PreparingRebalance with old generation 3 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-offset-recovery-0-9b0458f9-c8a5-4d3e-9e83-63e7de13914b on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,292] INFO [GroupCoordinator 1]: Group connect-gcs-offset-recovery with generation 4 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,293] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-offset-recovery-0-9b0458f9-c8a5-4d3e-9e83-63e7de13914b, groupInstanceId=None, clientId=connector-consumer-gcs-offset-recovery-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-offset-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,331] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-delivery-ordering-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:47:03,340] INFO [LogLoader partition=gcs-delivery-ordering-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:47:03,341] INFO Created log for partition gcs-delivery-ordering-0 in /tmp/kafka-logs/gcs-delivery-ordering-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:47:03,342] INFO [Partition gcs-delivery-ordering-0 broker=1] No checkpointed highwatermark is found for partition gcs-delivery-ordering-0 (kafka.cluster.Partition)
+[2026-10-03 06:47:03,342] INFO [Partition gcs-delivery-ordering-0 broker=1] Log loaded for partition gcs-delivery-ordering-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:47:03,758] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 12 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,758] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 13 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,760] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 13. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,772] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 13 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,772] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 14 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,774] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 14. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,798] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 14 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,799] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 15 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,800] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 15. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,829] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-delivery-ordering in Empty state. Created a new member id connector-consumer-gcs-delivery-ordering-0-14f49a99-7555-422c-8150-57da0540156f and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,830] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-delivery-ordering in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-delivery-ordering-0-14f49a99-7555-422c-8150-57da0540156f with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-delivery-ordering-0-14f49a99-7555-422c-8150-57da0540156f) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,831] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-delivery-ordering generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:03,832] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-delivery-ordering-0-14f49a99-7555-422c-8150-57da0540156f for group connect-gcs-delivery-ordering for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:05,862] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 15 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:05,862] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 16 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:05,864] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 16. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:05,869] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-delivery-ordering in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-delivery-ordering-0-14f49a99-7555-422c-8150-57da0540156f on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:05,869] INFO [GroupCoordinator 1]: Group connect-gcs-delivery-ordering with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:05,869] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-delivery-ordering-0-14f49a99-7555-422c-8150-57da0540156f, groupInstanceId=None, clientId=connector-consumer-gcs-delivery-ordering-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-delivery-ordering through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:05,908] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-batching-backpressure-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:47:05,921] INFO [LogLoader partition=gcs-batching-backpressure-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:47:05,922] INFO Created log for partition gcs-batching-backpressure-0 in /tmp/kafka-logs/gcs-batching-backpressure-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:47:05,923] INFO [Partition gcs-batching-backpressure-0 broker=1] No checkpointed highwatermark is found for partition gcs-batching-backpressure-0 (kafka.cluster.Partition)
+[2026-10-03 06:47:05,923] INFO [Partition gcs-batching-backpressure-0 broker=1] Log loaded for partition gcs-batching-backpressure-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:47:06,370] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 16 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,370] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 17 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,371] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 17. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,379] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 17 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,379] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 18 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,380] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 18. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,395] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 18 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,396] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 19 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,397] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 19. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,417] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-batching-backpressure in Empty state. Created a new member id connector-consumer-gcs-batching-backpressure-0-8ee425c2-7072-4cb3-b3ae-d910bc0e27d4 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,419] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-batching-backpressure in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-batching-backpressure-0-8ee425c2-7072-4cb3-b3ae-d910bc0e27d4 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-batching-backpressure-0-8ee425c2-7072-4cb3-b3ae-d910bc0e27d4) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,419] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-batching-backpressure generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:06,420] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-batching-backpressure-0-8ee425c2-7072-4cb3-b3ae-d910bc0e27d4 for group connect-gcs-batching-backpressure for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:10,958] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 19 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:10,959] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 20 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:10,961] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 20. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:10,964] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-batching-backpressure in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-batching-backpressure-0-8ee425c2-7072-4cb3-b3ae-d910bc0e27d4 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:10,964] INFO [GroupCoordinator 1]: Group connect-gcs-batching-backpressure with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:10,965] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-batching-backpressure-0-8ee425c2-7072-4cb3-b3ae-d910bc0e27d4, groupInstanceId=None, clientId=connector-consumer-gcs-batching-backpressure-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-batching-backpressure through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:10,993] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-schema-evolution-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:47:11,000] INFO [LogLoader partition=gcs-schema-evolution-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:47:11,001] INFO Created log for partition gcs-schema-evolution-0 in /tmp/kafka-logs/gcs-schema-evolution-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:47:11,002] INFO [Partition gcs-schema-evolution-0 broker=1] No checkpointed highwatermark is found for partition gcs-schema-evolution-0 (kafka.cluster.Partition)
+[2026-10-03 06:47:11,002] INFO [Partition gcs-schema-evolution-0 broker=1] Log loaded for partition gcs-schema-evolution-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:47:11,463] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 20 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,464] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 21 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,465] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 21. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,476] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 21 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,476] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 22 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,477] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 22. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,494] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 22 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,494] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 23 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,495] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 23. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,606] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-schema-evolution in Empty state. Created a new member id connector-consumer-gcs-schema-evolution-0-7847dde9-0ea5-490d-8368-345726899cbf and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,607] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-schema-evolution in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-schema-evolution-0-7847dde9-0ea5-490d-8368-345726899cbf with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-schema-evolution-0-7847dde9-0ea5-490d-8368-345726899cbf) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,607] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-schema-evolution generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:11,609] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-schema-evolution-0-7847dde9-0ea5-490d-8368-345726899cbf for group connect-gcs-schema-evolution for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:13,547] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 23 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:13,547] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 24 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:13,548] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 24. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:13,553] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-schema-evolution in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-schema-evolution-0-7847dde9-0ea5-490d-8368-345726899cbf on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:13,553] INFO [GroupCoordinator 1]: Group connect-gcs-schema-evolution with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:13,553] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-schema-evolution-0-7847dde9-0ea5-490d-8368-345726899cbf, groupInstanceId=None, clientId=connector-consumer-gcs-schema-evolution-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-schema-evolution through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:13,585] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-observability-operations-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:47:13,594] INFO [LogLoader partition=gcs-observability-operations-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:47:13,594] INFO Created log for partition gcs-observability-operations-0 in /tmp/kafka-logs/gcs-observability-operations-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:47:13,595] INFO [Partition gcs-observability-operations-0 broker=1] No checkpointed highwatermark is found for partition gcs-observability-operations-0 (kafka.cluster.Partition)
+[2026-10-03 06:47:13,595] INFO [Partition gcs-observability-operations-0 broker=1] Log loaded for partition gcs-observability-operations-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:47:14,060] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 24 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,061] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 25 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,063] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 25. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,073] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 25 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,073] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 26 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,074] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 26. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,093] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 26 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,093] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 27 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,094] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 27. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,107] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-observability-operations in Empty state. Created a new member id connector-consumer-gcs-observability-operations-0-73d114eb-67be-47d1-af49-bd19761f760d and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,108] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-observability-operations in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-observability-operations-0-73d114eb-67be-47d1-af49-bd19761f760d with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-observability-operations-0-73d114eb-67be-47d1-af49-bd19761f760d) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,109] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-observability-operations generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:14,110] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-observability-operations-0-73d114eb-67be-47d1-af49-bd19761f760d for group connect-gcs-observability-operations for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,184] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 27 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,184] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 28 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,186] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 28. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,189] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-observability-operations in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-observability-operations-0-73d114eb-67be-47d1-af49-bd19761f760d on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,189] INFO [GroupCoordinator 1]: Group connect-gcs-observability-operations with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,190] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-observability-operations-0-73d114eb-67be-47d1-af49-bd19761f760d, groupInstanceId=None, clientId=connector-consumer-gcs-observability-operations-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-observability-operations through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,220] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-external-system-recovery-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:47:16,232] INFO [LogLoader partition=gcs-external-system-recovery-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:47:16,233] INFO Created log for partition gcs-external-system-recovery-0 in /tmp/kafka-logs/gcs-external-system-recovery-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:47:16,233] INFO [Partition gcs-external-system-recovery-0 broker=1] No checkpointed highwatermark is found for partition gcs-external-system-recovery-0 (kafka.cluster.Partition)
+[2026-10-03 06:47:16,233] INFO [Partition gcs-external-system-recovery-0 broker=1] Log loaded for partition gcs-external-system-recovery-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:47:16,649] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 28 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,650] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 29 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,651] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 29. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,661] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 29 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,661] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 30 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,662] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 30. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,682] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 30 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,682] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 31 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,684] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 31. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,704] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-external-system-recovery in Empty state. Created a new member id connector-consumer-gcs-external-system-recovery-0-565fff6b-03f0-49d2-a19a-b61b2653f53f and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,706] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-external-system-recovery in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-external-system-recovery-0-565fff6b-03f0-49d2-a19a-b61b2653f53f with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-external-system-recovery-0-565fff6b-03f0-49d2-a19a-b61b2653f53f) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,706] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-external-system-recovery generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:16,709] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-external-system-recovery-0-565fff6b-03f0-49d2-a19a-b61b2653f53f for group connect-gcs-external-system-recovery for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:21,912] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 31 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:21,914] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 32 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:21,918] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 32. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:21,927] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-external-system-recovery in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-external-system-recovery-0-565fff6b-03f0-49d2-a19a-b61b2653f53f on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:21,928] INFO [GroupCoordinator 1]: Group connect-gcs-external-system-recovery with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:21,929] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-external-system-recovery-0-565fff6b-03f0-49d2-a19a-b61b2653f53f, groupInstanceId=None, clientId=connector-consumer-gcs-external-system-recovery-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-external-system-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:21,971] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-connect-worker-recovery-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:47:21,986] INFO [LogLoader partition=gcs-connect-worker-recovery-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:47:21,989] INFO Created log for partition gcs-connect-worker-recovery-0 in /tmp/kafka-logs/gcs-connect-worker-recovery-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:47:21,990] INFO [Partition gcs-connect-worker-recovery-0 broker=1] No checkpointed highwatermark is found for partition gcs-connect-worker-recovery-0 (kafka.cluster.Partition)
+[2026-10-03 06:47:21,990] INFO [Partition gcs-connect-worker-recovery-0 broker=1] Log loaded for partition gcs-connect-worker-recovery-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:47:22,427] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 32 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,428] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 33 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,429] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 33. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,440] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 33 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,440] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 34 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,442] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 34. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,456] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 34 (__consumer_offsets-0) (reason: Leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,456] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 35 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,457] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a for group gcs-e2e-connect for generation 35. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,490] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-connect-worker-recovery in Empty state. Created a new member id connector-consumer-gcs-connect-worker-recovery-0-e14401d3-f1e3-4309-b848-132a5a37508f and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,491] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-connect-worker-recovery in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-connect-worker-recovery-0-e14401d3-f1e3-4309-b848-132a5a37508f with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-connect-worker-recovery-0-e14401d3-f1e3-4309-b848-132a5a37508f) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,491] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-connect-worker-recovery generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:22,494] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-connect-worker-recovery-0-e14401d3-f1e3-4309-b848-132a5a37508f for group connect-gcs-connect-worker-recovery for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:24,555] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-connect-worker-recovery in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-connect-worker-recovery-0-e14401d3-f1e3-4309-b848-132a5a37508f on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:24,555] INFO [GroupCoordinator 1]: Group connect-gcs-connect-worker-recovery with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:24,556] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-connect-worker-recovery-0-e14401d3-f1e3-4309-b848-132a5a37508f, groupInstanceId=None, clientId=connector-consumer-gcs-connect-worker-recovery-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-connect-worker-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:25,907] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 35 (__consumer_offsets-0) (reason: Removing member connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:25,907] INFO [GroupCoordinator 1]: Group gcs-e2e-connect with generation 36 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:25,909] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connect-connect:8083-0396bac9-27e5-4711-8437-6a4fe886d47a, groupInstanceId=None, clientId=connect-connect:8083, clientHost=/192.168.164.4, sessionTimeoutMs=10000, rebalanceTimeoutMs=60000, supportedProtocols=List(sessioned, compatible, default)) has left group gcs-e2e-connect through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:29,879] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group gcs-e2e-connect in Empty state. Created a new member id connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:29,881] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 36 (__consumer_offsets-0) (reason: Adding new member connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e with group instance id None; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:29,881] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 37 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:29,891] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e for group gcs-e2e-connect for generation 37. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:30,023] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-connect-worker-recovery in Empty state. Created a new member id connector-consumer-gcs-connect-worker-recovery-0-e6244268-a18e-4151-aea8-be6e7ca39418 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:30,025] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-connect-worker-recovery in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-connect-worker-recovery-0-e6244268-a18e-4151-aea8-be6e7ca39418 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-connect-worker-recovery-0-e6244268-a18e-4151-aea8-be6e7ca39418) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:30,025] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-connect-worker-recovery generation 3 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:30,030] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-connect-worker-recovery-0-e6244268-a18e-4151-aea8-be6e7ca39418 for group connect-gcs-connect-worker-recovery for generation 3. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:31,964] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 37 (__consumer_offsets-0) (reason: Leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:31,965] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 38 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:31,969] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e for group gcs-e2e-connect for generation 38. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:31,983] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-connect-worker-recovery in state PreparingRebalance with old generation 3 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-connect-worker-recovery-0-e6244268-a18e-4151-aea8-be6e7ca39418 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:31,983] INFO [GroupCoordinator 1]: Group connect-gcs-connect-worker-recovery with generation 4 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:31,984] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-connect-worker-recovery-0-e6244268-a18e-4151-aea8-be6e7ca39418, groupInstanceId=None, clientId=connector-consumer-gcs-connect-worker-recovery-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-connect-worker-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,027] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(gcs-kafka-recovery-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-03 06:47:32,038] INFO [LogLoader partition=gcs-kafka-recovery-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-03 06:47:32,040] INFO Created log for partition gcs-kafka-recovery-0 in /tmp/kafka-logs/gcs-kafka-recovery-0 with properties {} (kafka.log.LogManager)
+[2026-10-03 06:47:32,040] INFO [Partition gcs-kafka-recovery-0 broker=1] No checkpointed highwatermark is found for partition gcs-kafka-recovery-0 (kafka.cluster.Partition)
+[2026-10-03 06:47:32,040] INFO [Partition gcs-kafka-recovery-0 broker=1] Log loaded for partition gcs-kafka-recovery-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-03 06:47:32,404] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 38 (__consumer_offsets-0) (reason: Leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,405] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 39 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,407] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e for group gcs-e2e-connect for generation 39. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,422] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 39 (__consumer_offsets-0) (reason: Leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,422] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 40 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,424] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e for group gcs-e2e-connect for generation 40. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,451] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 40 (__consumer_offsets-0) (reason: Leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,451] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 41 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,454] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e for group gcs-e2e-connect for generation 41. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,487] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-gcs-kafka-recovery in Empty state. Created a new member id connector-consumer-gcs-kafka-recovery-0-8631e12d-8ae0-408a-ab58-83b2df4928ee and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,491] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-kafka-recovery in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-gcs-kafka-recovery-0-8631e12d-8ae0-408a-ab58-83b2df4928ee with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-gcs-kafka-recovery-0-8631e12d-8ae0-408a-ab58-83b2df4928ee) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,492] INFO [GroupCoordinator 1]: Stabilized group connect-gcs-kafka-recovery generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:32,494] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-gcs-kafka-recovery-0-8631e12d-8ae0-408a-ab58-83b2df4928ee for group connect-gcs-kafka-recovery for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:37,637] INFO [GroupCoordinator 1]: Preparing to rebalance group gcs-e2e-connect in state PreparingRebalance with old generation 41 (__consumer_offsets-0) (reason: Leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:37,637] INFO [GroupCoordinator 1]: Stabilized group gcs-e2e-connect generation 42 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:37,639] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-fc95c531-7730-459d-a3f8-23dbfc2ba92e for group gcs-e2e-connect for generation 42. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:37,644] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-gcs-kafka-recovery in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-gcs-kafka-recovery-0-8631e12d-8ae0-408a-ab58-83b2df4928ee on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:37,645] INFO [GroupCoordinator 1]: Group connect-gcs-kafka-recovery with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-03 06:47:37,645] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-gcs-kafka-recovery-0-8631e12d-8ae0-408a-ab58-83b2df4928ee, groupInstanceId=None, clientId=connector-consumer-gcs-kafka-recovery-0, clientHost=/192.168.164.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-gcs-kafka-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)

@@ -1,0 +1,101 @@
+schema_version: 1
+work_item_id: google-cloud-storage-sink-connector-4463cf3a6e3a
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-10-03T04:37:03.914204Z'
+finished_at: '2026-10-03T05:00:40.221923Z'
+summary: 原始 Confluent ZIP 已在匹配发行来源的 Connect runtime 中被发现，Connector 与 Task 均成功启动；11
+  个行为维度完成分类，10 个场景通过并进入基线，1 个 tombstone/DLQ 场景记录为 ORIGINAL_FAILED，无 BLOCKED 场景。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: 7197b01e81bc3f11d185fddb99da05d2b4eb961a7b84fe8969a92a7fe015f082
+- path: outputs/analysis/configuration.yaml
+  sha256: 4cf431e876af07621332d607169499fc93043632e6fcbc2ff2f2e29fb32f2d20
+- path: outputs/analysis/connectors.yaml
+  sha256: 63fd2d5d8b62cb55b9f33581e1598e8af08b495cce89a690643480d17f91f590
+- path: outputs/analysis/dependencies.yaml
+  sha256: b1c3cba2ac0bc9c035d988d81a2306a56a0b82a2794ffbb6053a95ee45cebe37
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: 8e4c75ffd8e5898f829d19c75b07a56e57f91b960b70f71a6febb722313cb24e
+- path: outputs/behavior-baseline.yaml
+  sha256: 776562d577acb10b4fa5b925c8ed798d1226611beb49e37bbc250816f01d5676
+- path: outputs/dimension-assessment.yaml
+  sha256: 90e5a6e4a7d0781ed96d7121b1e66b5d429906668039170e8e4fefb9ef7b2b0f
+- path: outputs/e2e-tests/pom.xml
+  sha256: 03fbaf5fdfb9c62123809c5785c150053a0889b0a65075d5452fe85185bc3bd3
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+  sha256: 537ccef94b1ad5cf52a0ab0d46d7d3ae714014e280ef3f875566e266057eff2e
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: 69c3c6dec6f001a098e55244a4d097348e5761dcd9acad0eaa4309e10633186b
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: 5c433222004b72529a2b489e7800da235afb03fceda0038d8f17ec39c83d82fd
+- path: outputs/scenario-catalog.yaml
+  sha256: 1a0e7c544f12c7ba6db94521fcc4860b79bf19f88c7044e3be9aa9726b8998d0
+evidence:
+- path: evidence/environment/candidate-cleanup.json
+- path: evidence/environment/candidate-command-exit.txt
+- path: evidence/environment/candidate-maven.log
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/fake-gcs-server.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/original-command-exit.txt
+- path: evidence/environment/original-maven.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.json
+- path: evidence/scenarios/gcs-basic-write/connect-status.json
+- path: evidence/scenarios/gcs-basic-write/connector-create.json
+- path: evidence/scenarios/gcs-basic-write/result.json
+- path: evidence/scenarios/gcs-basic-write/timeline.json
+- path: evidence/scenarios/gcs-batching-backpressure/connect-status.json
+- path: evidence/scenarios/gcs-batching-backpressure/connector-create.json
+- path: evidence/scenarios/gcs-batching-backpressure/result.json
+- path: evidence/scenarios/gcs-batching-backpressure/timeline.json
+- path: evidence/scenarios/gcs-connect-worker-recovery/connect-status.json
+- path: evidence/scenarios/gcs-connect-worker-recovery/connector-create.json
+- path: evidence/scenarios/gcs-connect-worker-recovery/result.json
+- path: evidence/scenarios/gcs-connect-worker-recovery/timeline.json
+- path: evidence/scenarios/gcs-delivery-ordering/connect-status.json
+- path: evidence/scenarios/gcs-delivery-ordering/connector-create.json
+- path: evidence/scenarios/gcs-delivery-ordering/result.json
+- path: evidence/scenarios/gcs-delivery-ordering/timeline.json
+- path: evidence/scenarios/gcs-error-retry-dlq/connect-status.json
+- path: evidence/scenarios/gcs-error-retry-dlq/connector-create.json
+- path: evidence/scenarios/gcs-error-retry-dlq/failure.json
+- path: evidence/scenarios/gcs-error-retry-dlq/timeline.json
+- path: evidence/scenarios/gcs-external-system-recovery/connect-status.json
+- path: evidence/scenarios/gcs-external-system-recovery/connector-create.json
+- path: evidence/scenarios/gcs-external-system-recovery/result.json
+- path: evidence/scenarios/gcs-external-system-recovery/timeline.json
+- path: evidence/scenarios/gcs-kafka-recovery/connect-status.json
+- path: evidence/scenarios/gcs-kafka-recovery/connector-create.json
+- path: evidence/scenarios/gcs-kafka-recovery/result.json
+- path: evidence/scenarios/gcs-kafka-recovery/timeline.json
+- path: evidence/scenarios/gcs-observability-operations/connect-status.json
+- path: evidence/scenarios/gcs-observability-operations/connector-create.json
+- path: evidence/scenarios/gcs-observability-operations/result.json
+- path: evidence/scenarios/gcs-observability-operations/timeline.json
+- path: evidence/scenarios/gcs-offset-recovery/connect-status.json
+- path: evidence/scenarios/gcs-offset-recovery/connector-create.json
+- path: evidence/scenarios/gcs-offset-recovery/result.json
+- path: evidence/scenarios/gcs-offset-recovery/timeline.json
+- path: evidence/scenarios/gcs-schema-evolution/connect-status.json
+- path: evidence/scenarios/gcs-schema-evolution/connector-create.json
+- path: evidence/scenarios/gcs-schema-evolution/result.json
+- path: evidence/scenarios/gcs-schema-evolution/timeline.json
+- path: evidence/scenarios/gcs-task-assignment/connect-status.json
+- path: evidence/scenarios/gcs-task-assignment/connector-create.json
+- path: evidence/scenarios/gcs-task-assignment/result.json
+- path: evidence/scenarios/gcs-task-assignment/timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/configdef.txt
+- path: evidence/static/connector-bytecode.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+issues: []
+project_fingerprint: null

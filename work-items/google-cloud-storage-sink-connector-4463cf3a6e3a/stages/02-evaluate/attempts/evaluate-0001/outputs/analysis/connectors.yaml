@@ -1,0 +1,19 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: >-
+    归档 manifest 的 owner、support、商业许可证与 Confluent Hub 下载 URI 一致，
+    主组件 Maven 坐标为 io.confluent:kafka-connect-gcs:11.0.20，且匹配发行来源的
+    Confluent Connect runtime 动态发现了同版本 Connector。
+  evidence:
+    - evidence/static/package-origin.txt
+    - evidence/environment/plugin-discovery.json
+connectors:
+  - class: io.confluent.connect.gcs.GcsSinkConnector
+    type: sink
+    task_class: io.confluent.connect.gcs.GcsSinkTask
+    discovery:
+      mechanisms: [plugin_path_class_scan]
+      evidence:
+        - evidence/static/connector-bytecode.txt
+        - evidence/environment/plugin-discovery.json

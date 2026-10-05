@@ -1,0 +1,92 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: 4463cf3a6e3aa12ae0e7a5466ee2e43b0a0384f8db85966002ab6a464b8199e8
+baseline_scenario_ids:
+  - gcs-basic-write
+  - gcs-task-assignment
+  - gcs-offset-recovery
+  - gcs-delivery-ordering
+  - gcs-batching-backpressure
+  - gcs-schema-evolution
+  - gcs-observability-operations
+  - gcs-external-system-recovery
+  - gcs-connect-worker-recovery
+  - gcs-kafka-recovery
+scenario_migrations:
+  - scenario_id: gcs-basic-write
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - Connector、Storage 与 ByteArray Format 改为 io.automq 入口，并固定 Apache Kafka Connect 3.9.1。
+      - 保留三条记录、单一对象、topic/partition/offset 路径及精确顺序断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - 使用 rewritten Connector 与 Apache worker，公开 DefaultPartitioner 类名保持不变。
+      - 保留双分区、两个 RUNNING Task 与两个分区对象路径断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - Task 重启路径改为只执行 rewritten runtime，不保留 original Java 分支。
+      - 保留 offset 0/1、重启前后内容各出现一次且不重复的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-delivery-ordering
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - Connector 与 ByteArray Format 使用 io.automq 类名，worker 固定为 Apache 3.9.1。
+      - 保留 first、second、third 的单分区精确顺序、数量与内容断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-batching-backpressure
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - 使用 rewritten Connector、Format 和单一 Apache worker 执行路径。
+      - 保留 flush.size=3 阈值前无对象及第三条后一次提交三条记录的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-schema-evolution
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - Json Format 改为 io.automq 类名，并移除 original 与 License 配置分支。
+      - 保留两个 schema 版本、两个对象以及 id 和新增 label 字段的结构化断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-observability-operations
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - REST discovery 新增 Apache 3.9.1 与 io.automq Connector 入口断言。
+      - 保留 Connector/Task RUNNING、worker 日志名称及对象内容断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-external-system-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - 故障注入使用 rewritten Connector 和 Apache worker，GCS emulator 操作保持不变。
+      - 保留 emulator 暂停、恢复、重试后单一对象及内容不变断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-connect-worker-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - worker 重启固定使用 apache/kafka:3.9.1 与 connect-distributed.sh。
+      - 保留重启前后记录、连续 offset、对象数量和 REST 恢复状态断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: gcs-kafka-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+    adaptations:
+      - Connector 执行路径改为 rewritten-only，Kafka 仍固定为 Apache 3.9.1。
+      - 保留 Kafka 暂停、恢复、恢复后消费及单一对象内容断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

@@ -1,0 +1,19 @@
+Evaluate BASELINE_PASSED scenario -> migrated Java test
+======================================================
+
+gcs-basic-write -> basicByteArrayWrite
+gcs-task-assignment -> taskAssignmentAcrossPartitions
+gcs-offset-recovery -> offsetRecoveryAfterTaskRestart
+gcs-delivery-ordering -> deliveryOrderingWithinPartition
+gcs-batching-backpressure -> batchingBackpressure
+gcs-schema-evolution -> schemaEvolution
+gcs-observability-operations -> observabilityAndOperations
+gcs-external-system-recovery -> externalSystemRecovery
+gcs-connect-worker-recovery -> connectWorkerRecovery
+gcs-kafka-recovery -> kafkaRecovery
+
+All mappings target:
+e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/GcsSinkE2ETest.java
+
+Excluded because Evaluate status was ORIGINAL_FAILED:
+gcs-error-retry-dlq

@@ -1,0 +1,53 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent                         [pom]
+[INFO] kafka-connect-gcs                                                  [jar]
+[INFO] distribution                                                       [pom]
+[INFO] gcs-sink-e2e                                                       [jar]
+[INFO] 
+[INFO] ----< io.automq.connect:google-cloud-storage-sink-connector-parent >----
+[INFO] Building google-cloud-storage-sink-connector-parent 11.0.20        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ google-cloud-storage-sink-connector-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-gcs >-----------------
+[INFO] Building kafka-connect-gcs 11.0.20                                 [2/4]
+[INFO]   from kafka-connect-gcs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-gcs ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 11.0.20                                      [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ distribution ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -------------------< io.automq.connect:gcs-sink-e2e >-------------------
+[INFO] Building gcs-sink-e2e 11.0.20                                      [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ gcs-sink-e2e ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for google-cloud-storage-sink-connector-parent 11.0.20:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent ......... SUCCESS [  0.131 s]
+[INFO] kafka-connect-gcs .................................. SUCCESS [  0.547 s]
+[INFO] distribution ....................................... SUCCESS [  0.019 s]
+[INFO] gcs-sink-e2e ....................................... SUCCESS [  0.028 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.810 s
+[INFO] Finished at: 2026-10-03T14:21:10+08:00
+[INFO] ------------------------------------------------------------------------

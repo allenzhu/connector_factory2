@@ -1,0 +1,25 @@
+schema_version: 1
+work_item_id: google-cloud-storage-sink-connector-4463cf3a6e3a
+attempt_id: publish-0001
+stage: publish
+status: NEEDS_HUMAN
+started_at: '2026-10-03T06:56:51.822945Z'
+finished_at: '2026-10-03T06:56:53.034113Z'
+summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+outputs:
+- path: outputs/release-summary.yaml
+  sha256: 0c42a30af5f262f8e0869fa9f20e8f8ffbda02da90dac8b15093691bc261c143
+evidence:
+- path: evidence/publish-verification.yaml
+issues:
+- id: PUBLISH-GITHUB-AUTHORIZATION-001
+  category: github_authorization
+  severity: high
+  summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+  expected: null
+  actual: github_write_authorized=false
+  reproducible: true
+  evidence:
+  - evidence/publish-verification.yaml
+  suggested_action: 确认要把该工作项发布到固定 GitHub 仓库后，使用 --confirm-github-write 重新运行 Publish。
+project_fingerprint: 7f7886053df9216f46a66d14c7e0e928b3617ae45aa06c5cf12ef83481b92d92

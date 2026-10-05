@@ -1,0 +1,24 @@
+Final distribution audit
+========================
+
+Archive: distribution/target/google-cloud-storage-sink-connector-11.0.20.zip
+SHA-256: 4a6fedebb21a05f8e7b990ed27399bb7012309cdef56aee3bc6e1de66fd4d793
+Entries: 144
+Approximate size: 70 MiB
+
+Required artifacts present:
+- kafka-connect-gcs-11.0.20.jar
+- kafka-connect-storage-common-12.0.12.jar
+- kafka-connect-storage-core-12.0.12.jar
+- kafka-connect-storage-format-12.0.12.jar
+- kafka-connect-storage-partitioner-12.0.12.jar
+
+Forbidden artifact scan returned no matches for Kafka worker artifacts,
+connect-licensing, provider-integration, connect-ak-non-public-0.24.0,
+connect-utils-0.6.8, common-utils-7.5.17-2, AWS, Azure, or Kubernetes jars.
+
+The source module JAR contains:
+- io/automq/connect/gcs/GcsSinkConnector.class
+- io/automq/connect/gcs/GcsSinkTask.class
+
+It contains no io/confluent/connect/gcs entrypoint classes.

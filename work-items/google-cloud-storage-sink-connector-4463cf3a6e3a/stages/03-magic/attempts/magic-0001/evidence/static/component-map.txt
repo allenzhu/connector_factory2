@@ -1,0 +1,122 @@
+Component ownership and classification evidence
+===============================================
+
+Work item: google-cloud-storage-sink-connector-4463cf3a6e3a
+Source archive SHA-256:
+  4463cf3a6e3aa12ae0e7a5466ee2e43b0a0384f8db85966002ab6a464b8199e8
+
+Inputs inspected:
+  stages/01-init/attempts/init-0001/outputs/component-inventory.yaml
+  stages/02-evaluate/attempts/evaluate-0001/outputs/analysis/dependencies.yaml
+  stages/02-evaluate/attempts/evaluate-0001/outputs/analysis/connectors.yaml
+  stages/02-evaluate/attempts/evaluate-0001/outputs/analysis/dynamic-loading.yaml
+  runtime source.zip and its nested JAR metadata
+
+Inspection commands used:
+  openssl dgst -sha256 <runtime>/source.zip
+  unzip -Z1 <runtime>/source.zip
+  jar tf <nested-jar>
+  unzip -p <nested-jar> 'META-INF/maven/*/*/pom.properties'
+  unzip -p <nested-jar> META-INF/MANIFEST.MF
+  jdeps --multi-release base -verbose:class -filter:none -cp '<lib>/*' <nested-jar>
+
+Classified components
+---------------------
+
+1. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+   sha256: 1262f1f7d720eaf82c0de4aafa6f7191b9c23c4700d75fde176573c33f8d32e6
+   metadata: io.confluent:kafka-connect-gcs:11.0.20
+   classification: plugin_owned
+   source_module: kafka-connect-gcs
+   rationale: Owns the discovered Connector, Task, GCS storage, formats, and all
+     implementation classes under io.confluent.connect.gcs. It is unavailable
+     from both Maven Central and the Confluent public Maven repository.
+
+2. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-storage-common-12.0.12.jar
+   sha256: 92ed0974cfae0a7d7b8aed42b8faa9449d151a5f7ce2330e2684ff979ffa17e0
+   metadata: io.confluent:kafka-connect-storage-common:12.0.12
+   classification: public_dependency
+   rationale: Retained code uses StorageCommonConfig, ComposableConfig,
+     GenericRecommender, ParentValueRecommender, and StringUtils. The public
+     Confluent artifact has byte-identical extracted contents.
+
+3. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-storage-core-12.0.12.jar
+   sha256: 12c5344476aa4b9b10ec131621531491ef81c4100ff96301804514f20d843832
+   metadata: io.confluent:kafka-connect-storage-core:12.0.12
+   classification: public_dependency
+   rationale: Supplies Storage, StorageFactory, connector configuration, schema
+     compatibility, and date utilities. The public Confluent artifact has
+     byte-identical extracted contents.
+
+4. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-storage-format-12.0.12.jar
+   sha256: 20c38a10254a6b26832a485670cbc6d27bf2b2798d975451f4c06b1f0df30e96
+   metadata: io.confluent:kafka-connect-storage-format:12.0.12
+   classification: public_dependency
+   rationale: Supplies Format, RecordWriter, RecordWriterProvider, and
+     SchemaFileReader. Its shaded Jackson classes and resources are reproduced
+     exactly by the public Confluent artifact.
+
+5. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-storage-partitioner-12.0.12.jar
+   sha256: 3678c3893360893187fee8e3376365b6c4ecd8ec6df5a7978df558852a29b4cc
+   metadata: io.confluent:kafka-connect-storage-partitioner:12.0.12
+   classification: public_dependency
+   rationale: Supplies the configured partitioner API and default, field, and
+     time-based implementations. The public Confluent artifact has byte-identical
+     extracted contents.
+
+6. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/connect-ak-non-public-0.24.0.jar
+   sha256: 007caa684c04cd6f7485693976857f5a5a7b75cd1a904fb5cf41de706791303a
+   metadata: io.confluent:connect-ak-non-public:0.24.0
+   classification: private_rewritten
+   source_module: kafka-connect-gcs
+   rationale: Retained configuration code uses Utils.join; neither public
+     repository contains this coordinate.
+
+7. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/connect-utils-0.6.8.jar
+   sha256: 4f7eb79fd64a94eb0990f85f713fbcc873a628f09f1f7cb5284b190c3cae5f7f
+   metadata: io.confluent:connect-utils:0.6.8
+   classification: private_rewritten
+   source_module: kafka-connect-gcs
+   rationale: DefaultSinkCredentialsProvider uses GcpCredentials.fromFile and
+     fromJson; neither public repository contains this coordinate.
+
+8. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/common-utils-7.5.17-2.jar
+   sha256: 7873abb8f747ebc2ebe73ff035a2f8c71404bda28b4ed1ef84f4a51f114c8415
+   metadata: io.confluent:common-utils:7.5.17-2
+   classification: private_rewritten
+   source_module: kafka-connect-gcs
+   rationale: GcsSinkTask and TopicPartitionWriter use Time and SystemTime;
+     neither public repository contains this coordinate.
+
+9. archive_path:
+   confluentinc-kafka-connect-gcs-11.0.20/lib/connect-licensing-extensions-0.9.54.jar
+   sha256: ec03da9d84b95b67663a66e120e52517d4ab8840b8cd44860745f92495328e47
+   metadata: io.confluent:connect-licensing-extensions:0.9.54
+   classification: license
+   rationale: All static references are confined to license configuration and
+     registration/validation paths removed from the rewritten implementation.
+
+10. archive_path:
+    confluentinc-kafka-connect-gcs-11.0.20/lib/provider-integration-0.185.0.jar
+    sha256: 9ac4b25a353f9622bf05e8f27409010488eee35db995f86fb4ce754a87b984eb
+    metadata: io.confluent:provider-integration:0.185.0
+    classification: removed_unused
+    rationale: It is present as an original POM dependency but has no static
+      reference, ServiceLoader registration, Manifest class entry, configured
+      default/recommended class name, or Evaluate baseline use.
+
+Module conclusion
+-----------------
+
+Only kafka-connect-gcs-11.0.20.jar is plugin_owned. Its embedded artifactId and
+the JAR basename both support the version-free source module and Maven artifactId
+kafka-connect-gcs. The three small private rewrites are placed in that module;
+they do not justify independent modules.

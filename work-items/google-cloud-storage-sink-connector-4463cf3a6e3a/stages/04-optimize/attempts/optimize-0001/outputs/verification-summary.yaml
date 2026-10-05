@@ -1,0 +1,73 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipTests
+    exit_code: 0
+    summary: 四个 reactor 模块在 Java 17 上完成干净 verify；完整 E2E 按阶段契约延后。
+    evidence: [evidence/build/maven-clean-verify-pass.log]
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Denforcer.rules=dependencyConvergence -DskipTests
+    exit_code: 0
+    summary: 修复初次复现的版本分叉后，四个 reactor 模块全部通过 DependencyConvergence。
+    evidence:
+      - evidence/build/dependency-convergence.log
+      - evidence/build/dependency-convergence-post-distribution.log
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 dryRunNoFork with Magic RemoveUnusedImports and AutoFormat recipes, rejecting any would-make-changes result
+    exit_code: 0
+    summary: 两轮局部归一化后最终 dry-run 无待应用变化；Java diff 仅含格式调整。
+    evidence:
+      - evidence/static/openrewrite-format-dry-run.log
+      - evidence/static/openrewrite-format-apply.log
+      - evidence/static/openrewrite-format-apply-second.log
+      - evidence/static/openrewrite-format-pass.log
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B -pl kafka-connect-gcs -am test -DskipTests=false
+    exit_code: 0
+    summary: 生产模块测试生命周期执行成功；工程当前无生产模块单元测试源码，Surefire 明确报告 No tests to run。
+    evidence: [evidence/tests/unit-tests-final.log]
+  - id: static_analysis
+    status: PASSED
+    method: SpotBugs Maven plugin 4.8.6.6 check with Max effort and High threshold
+    exit_code: 0
+    summary: 生产模块静态分析报告 0 bug、0 error；异常日志扫描未发现只记录 getMessage 的 warn/error。
+    evidence:
+      - evidence/static/spotbugs-high-final.log
+      - evidence/changes/project-changes.md
+  - id: dynamic_loading
+    status: PASSED
+    method: Java 17 source launcher against the extracted distribution and Kafka Connect 3.9.1 host API
+    exit_code: 0
+    summary: Connector 与 Task 可实例化，版本一致、ConfigDef 含 42 项，且旧 io.confluent Connector 入口不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading.log
+      - evidence/compatibility/dynamic-loading-final.log
+  - id: distribution
+    status: PASSED
+    method: unzip integrity, entry audit, connector-owned duplicate-class bytecode audit, and SHA-256 verification
+    exit_code: 0
+    summary: ZIP 完整，迁移入口存在、旧入口和宿主日志库缺失、io/automq 类无重复；外部 fat-JAR 重复路径已留证供 E2E 验证。
+    evidence:
+      - evidence/distribution/sha256-final.txt
+      - evidence/distribution/zip-integrity.log
+      - evidence/distribution/zip-listing-final.txt
+      - evidence/distribution/connector-jar-listing.txt
+      - evidence/distribution/package-audit.log
+      - evidence/distribution/duplicate-class-bytecode-audit.log
+distribution:
+  path: distribution/target/google-cloud-storage-sink-connector-11.0.20.zip
+  sha256: 674d6cd7fdcb2a06fde4de8cb0cba1770acd4778fc6aef2bb98137036b63e765
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/sha256-final.txt
+    - evidence/distribution/zip-listing-final.txt
+    - evidence/distribution/zip-integrity.log
+    - evidence/build/cleanup.log
+    - evidence/build/post-cleanup-artifact-audit.txt

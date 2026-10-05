@@ -1,0 +1,60 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent                         [pom]
+[INFO] kafka-connect-gcs                                                  [jar]
+[INFO] distribution                                                       [pom]
+[INFO] gcs-sink-e2e                                                       [jar]
+[INFO] 
+[INFO] ----< io.automq.connect:google-cloud-storage-sink-connector-parent >----
+[INFO] Building google-cloud-storage-sink-connector-parent 11.0.20        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ google-cloud-storage-sink-connector-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-gcs >-----------------
+[INFO] Building kafka-connect-gcs 11.0.20                                 [2/4]
+[INFO]   from kafka-connect-gcs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-gcs ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for google-cloud-storage-sink-connector-parent 11.0.20:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent ......... SUCCESS [  0.123 s]
+[INFO] kafka-connect-gcs .................................. FAILURE [  0.487 s]
+[INFO] distribution ....................................... SKIPPED
+[INFO] gcs-sink-e2e ....................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.694 s
+[INFO] Finished at: 2026-10-03T14:20:39+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (default-cli) on project kafka-connect-gcs: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for com.fasterxml.jackson.core:jackson-annotations:jar:2.16.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-serializer:jar:7.9.6:compile
+[ERROR]       +-com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.16.0:compile
+[ERROR]         +-com.fasterxml.jackson.core:jackson-annotations:jar:2.16.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile
+[ERROR]     +-com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-gcs

@@ -1,0 +1,14 @@
+Final Java source audit
+=======================
+
+Production Java files: 26
+E2E Java files: 1
+Maximum physical line width: 120
+Leading indentation tabs: 0
+OpenRewrite parse failures: 0
+warn/error calls that log only exception.getMessage(): 0
+
+Catch-block exception logs were reviewed for full stack traces. Logged failures pass
+the Throwable as the final logger argument. The only catch warnings without a
+Throwable are expected Kafka API compatibility/control-flow probes where stack traces
+would be noise. No credentials, tokens, or credential payloads are logged.

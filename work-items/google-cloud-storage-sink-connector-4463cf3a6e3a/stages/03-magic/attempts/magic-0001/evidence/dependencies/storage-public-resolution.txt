@@ -1,0 +1,68 @@
+Storage framework public resolution evidence
+============================================
+
+Repositories checked on 2026-10-03:
+  Maven Central: https://repo1.maven.org/maven2
+  Confluent Public: https://packages.confluent.io/maven
+
+Request form:
+  curl -L --connect-timeout 10 --max-time 20 -sS -o /dev/null \
+    -w '%{http_code}' <repository>/<group-path>/<artifact>/<version>/<artifact>-<version>.pom
+
+Coordinate results:
+  io.confluent:kafka-connect-storage-common:12.0.12
+    Central POM: 404
+    Confluent Public POM: 200
+  io.confluent:kafka-connect-storage-core:12.0.12
+    Central POM: 404
+    Confluent Public POM: 200
+  io.confluent:kafka-connect-storage-format:12.0.12
+    Central POM: 404
+    Confluent Public POM: 200
+  io.confluent:kafka-connect-storage-partitioner:12.0.12
+    Central POM: 404
+    Confluent Public POM: 200
+
+Exact requests:
+  404 https://repo1.maven.org/maven2/io/confluent/kafka-connect-storage-common/12.0.12/kafka-connect-storage-common-12.0.12.pom
+  200 https://packages.confluent.io/maven/io/confluent/kafka-connect-storage-common/12.0.12/kafka-connect-storage-common-12.0.12.pom
+  404 https://repo1.maven.org/maven2/io/confluent/kafka-connect-storage-core/12.0.12/kafka-connect-storage-core-12.0.12.pom
+  200 https://packages.confluent.io/maven/io/confluent/kafka-connect-storage-core/12.0.12/kafka-connect-storage-core-12.0.12.pom
+  404 https://repo1.maven.org/maven2/io/confluent/kafka-connect-storage-format/12.0.12/kafka-connect-storage-format-12.0.12.pom
+  200 https://packages.confluent.io/maven/io/confluent/kafka-connect-storage-format/12.0.12/kafka-connect-storage-format-12.0.12.pom
+  404 https://repo1.maven.org/maven2/io/confluent/kafka-connect-storage-partitioner/12.0.12/kafka-connect-storage-partitioner-12.0.12.pom
+  200 https://packages.confluent.io/maven/io/confluent/kafka-connect-storage-partitioner/12.0.12/kafka-connect-storage-partitioner-12.0.12.pom
+
+JAR container hashes:
+  artifact                                   bundled SHA-256                    public SHA-256
+  kafka-connect-storage-common-12.0.12       92ed0974cfae0a7d7b8aed42b8faa944  c1bf7ea65525df2717d457fe9926f802
+  kafka-connect-storage-core-12.0.12         12c5344476aa4b9b10ec131621531491e  3e22aa96fb1b076b7ded752add6543b54
+  kafka-connect-storage-format-12.0.12       20c38a10254a6b26832a485670cbc6d27  acbe52bae555454d45f4620f6e783040
+  kafka-connect-storage-partitioner-12.0.12  3678c3893360893187fee8e3376365b6  d68d86d148a142900f35f6170d4fa58f
+
+Full hashes:
+  bundled common:      92ed0974cfae0a7d7b8aed42b8faa9449d151a5f7ce2330e2684ff979ffa17e0
+  public common:       c1bf7ea65525df2717d457fe9926f8021e22461ecde997bfeb7a05db6953571b
+  bundled core:        12c5344476aa4b9b10ec131621531491ef81c4100ff96301804514f20d843832
+  public core:         3e22aa96fb1b076b7ded752add6543b540c73e5076ff0633a8f7adfbe11f7fba
+  bundled format:      20c38a10254a6b26832a485670cbc6d27bf2b2798d975451f4c06b1f0df30e96
+  public format:       acbe52bae555454d45f4620f6e783040c4c61fe8f899b2c053b55c645f191684
+  bundled partitioner: 3678c3893360893187fee8e3376365b6c4ecd8ec6df5a7978df558852a29b4cc
+  public partitioner:  d68d86d148a142900f35f6170d4fa58fb46afb62a399b3aa31d9855e6d957ef2
+
+Content comparison procedure:
+  1. Download each public JAR from the exact coordinate above into a temporary
+     analysis directory.
+  2. Extract the bundled and public JAR into separate directories with unzip.
+  3. Run diff -qr <bundled-extracted> <public-extracted>.
+
+Content comparison result:
+  common:      diff exit 0, no differing extracted files
+  core:        diff exit 0, no differing extracted files
+  format:      diff exit 0, no differing extracted files
+  partitioner: diff exit 0, no differing extracted files
+
+The JAR container hashes differ because of ZIP container metadata, ordering, or
+compression. All extracted class files, POM metadata, service resources, and the
+storage-format relocated Jackson content are byte-identical. These four components
+are therefore public_dependency rather than plugin_owned source modules.

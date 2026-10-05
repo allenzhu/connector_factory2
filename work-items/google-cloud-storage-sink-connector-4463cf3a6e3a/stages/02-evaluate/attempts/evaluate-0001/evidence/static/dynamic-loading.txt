@@ -1,0 +1,39 @@
+Dynamic-loading inspection
+==========================
+
+Commands:
+  jar tf <plugin>/lib/kafka-connect-gcs-11.0.20.jar | rg '^META-INF/services/'
+  for jar in <plugin>/lib/*.jar; do jar tf "$jar" | rg '^META-INF/services/'; done
+  javap -classpath '<plugin>/lib/*' -p -c io.confluent.connect.gcs.GcsSinkTask
+
+Main connector JAR:
+  No Connector ServiceLoader descriptor was present. Kafka Connect found the connector
+  through plugin.path class scanning, confirmed by GET /connector-plugins.
+
+Relevant bundled SPI descriptors include:
+  com.fasterxml.jackson.core.JsonFactory
+  com.fasterxml.jackson.core.ObjectCodec
+  com.fasterxml.jackson.databind.Module
+  org.apache.hadoop.fs.FileSystem
+  org.apache.hadoop.io.compress.CompressionCodec
+  javax.xml.stream.XMLInputFactory
+  javax.xml.stream.XMLOutputFactory
+  java.security.Provider
+
+Configured/reflected class names:
+  storage.class
+  format.class
+  partitioner.class
+  gcs.credentials.provider.class
+
+Bytecode mechanisms:
+  StorageFactory.createStorage constructs storage.class with GcsSinkConnectorConfig and URL.
+  GcsSinkTask calls Class.getConstructor(...).newInstance(...) for format.class.
+  GcsSinkTask calls Class.newInstance() for partitioner.class.
+  GcsSinkConnectorConfig constructs the configured CredentialsProvider and optionally
+  invokes Configurable.configure on it.
+
+Risks:
+  Custom implementations must share compatible Connect/storage interfaces with the
+  isolated plugin classloader. Multiple Jackson, Google client, Hadoop, and logging
+  versions are bundled, so classloader isolation is behaviorally significant.

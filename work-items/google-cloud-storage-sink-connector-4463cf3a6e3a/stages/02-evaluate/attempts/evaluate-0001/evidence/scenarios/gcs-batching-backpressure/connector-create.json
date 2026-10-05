@@ -1,0 +1,28 @@
+{
+  "name" : "gcs-batching-backpressure",
+  "config" : {
+    "connector.class" : "io.confluent.connect.gcs.GcsSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "gcs-batching-backpressure",
+    "gcs.bucket.name" : "evaluate-bucket",
+    "store.url" : "http://fake-gcs:4443",
+    "gcs.credentials.provider.class" : "com.google.api.gax.core.NoCredentialsProvider",
+    "gcs.part.size" : "5242880",
+    "flush.size" : "3",
+    "storage.class" : "io.automq.connectorfactory.evaluate.EmulatorGcsStorage",
+    "format.class" : "io.confluent.connect.gcs.format.bytearray.ByteArrayFormat",
+    "partitioner.class" : "io.confluent.connect.storage.partitioner.DefaultPartitioner",
+    "format.bytearray.extension" : ".txt",
+    "format.bytearray.separator" : "\n",
+    "schema.compatibility" : "NONE",
+    "behavior.on.null.values" : "IGNORE",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "gcs-batching-backpressure"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

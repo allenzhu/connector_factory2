@@ -1,0 +1,223 @@
+schema_version: 1
+connector_class: io.confluent.connect.gcs.GcsSinkConnector
+configurations:
+  - name: connector.class
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [class_is_GcsSinkConnector]
+    recommended_values: [io.confluent.connect.gcs.GcsSinkConnector]
+    evidence: [evidence/static/connector-bytecode.txt]
+  - name: topics
+    type: LIST
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: tasks.max
+    type: INT
+    required: false
+    default: 1
+    importance: HIGH
+    sensitive: false
+    validators: [positive]
+    recommended_values: [1, 2]
+    evidence: [evidence/scenarios/gcs-task-assignment/connect-status.json]
+  - name: gcs.bucket.name
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [non_empty]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: gcs.part.size
+    type: INT
+    required: false
+    default: 26214400
+    importance: HIGH
+    sensitive: false
+    validators: [minimum_5242880]
+    recommended_values: [5242880, 26214400]
+    evidence: [evidence/static/configdef.txt]
+  - name: gcs.part.retries
+    type: INT
+    required: false
+    default: 3
+    importance: MEDIUM
+    sensitive: false
+    validators: [non_negative]
+    recommended_values: [3, 10]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-external-system-recovery/result.json]
+  - name: gcs.retry.backoff.ms
+    type: LONG
+    required: false
+    default: 200
+    importance: LOW
+    sensitive: false
+    validators: [non_negative]
+    recommended_values: [200, 500]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-external-system-recovery/result.json]
+  - name: gcs.credentials.path
+    type: STRING
+    required: false
+    default: ''
+    importance: LOW
+    sensitive: true
+    validators: [readable_credentials_file]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: gcs.credentials.json
+    type: PASSWORD
+    required: false
+    default: null
+    importance: HIGH
+    sensitive: true
+    validators: [service_account_json]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: gcs.credentials.provider.class
+    type: CLASS
+    required: false
+    default: io.confluent.connect.gcs.auth.DefaultSinkCredentialsProvider
+    importance: LOW
+    sensitive: false
+    validators: [credentials_provider]
+    recommended_values: [io.confluent.connect.gcs.auth.DefaultSinkCredentialsProvider]
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+  - name: storage.class
+    type: CLASS
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [storage_implementation]
+    recommended_values: [io.confluent.connect.gcs.storage.GcsStorage]
+    evidence: [evidence/static/configdef.txt, evidence/static/connector-bytecode.txt]
+  - name: store.url
+    type: STRING
+    required: false
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [uri]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: format.class
+    type: CLASS
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [format_implementation]
+    recommended_values:
+      - io.confluent.connect.gcs.format.bytearray.ByteArrayFormat
+      - io.confluent.connect.gcs.format.json.JsonFormat
+      - io.confluent.connect.gcs.format.avro.AvroFormat
+      - io.confluent.connect.gcs.format.parquet.ParquetFormat
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-schema-evolution/result.json]
+  - name: partitioner.class
+    type: CLASS
+    required: false
+    default: io.confluent.connect.storage.partitioner.DefaultPartitioner
+    importance: HIGH
+    sensitive: false
+    validators: [partitioner_implementation]
+    recommended_values: [io.confluent.connect.storage.partitioner.DefaultPartitioner]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-task-assignment/result.json]
+  - name: flush.size
+    type: INT
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [positive]
+    recommended_values: [1, 3]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-batching-backpressure/result.json]
+  - name: schema.compatibility
+    type: STRING
+    required: false
+    default: NONE
+    importance: HIGH
+    sensitive: false
+    validators: [NONE_BACKWARD_FORWARD_FULL]
+    recommended_values: [NONE, BACKWARD, FORWARD, FULL]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-schema-evolution/result.json]
+  - name: format.bytearray.extension
+    type: STRING
+    required: false
+    default: .bin
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [.txt]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-basic-write/result.json]
+  - name: format.bytearray.separator
+    type: STRING
+    required: false
+    default: platform_line_separator
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: ['\n']
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-delivery-ordering/result.json]
+  - name: gcs.compression.type
+    type: STRING
+    required: false
+    default: none
+    importance: LOW
+    sensitive: false
+    validators: [none_or_gzip]
+    recommended_values: [none, gzip]
+    evidence: [evidence/static/configdef.txt]
+  - name: behavior.on.null.values
+    type: STRING
+    required: false
+    default: fail
+    importance: LOW
+    sensitive: false
+    validators: [ignore_or_fail]
+    recommended_values: [ignore, fail]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/gcs-error-retry-dlq/failure.json]
+  - name: errors.tolerance
+    type: STRING
+    required: false
+    default: none
+    importance: HIGH
+    sensitive: false
+    validators: [none_or_all]
+    recommended_values: [none, all]
+    evidence: [evidence/scenarios/gcs-error-retry-dlq/connect-status.json]
+  - name: errors.deadletterqueue.topic.name
+    type: STRING
+    required: false
+    default: null
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/scenarios/gcs-error-retry-dlq/connect-status.json]
+  - name: max.write.duration.ms
+    type: LONG
+    required: false
+    default: 9223372036854775807
+    importance: LOW
+    sensitive: false
+    validators: [positive]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: enable.conditional.writes
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [true]
+    evidence: [evidence/static/configdef.txt]

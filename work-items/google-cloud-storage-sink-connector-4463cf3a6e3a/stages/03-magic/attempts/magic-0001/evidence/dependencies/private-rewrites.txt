@@ -1,0 +1,84 @@
+Private dependency usage and rewrite evidence
+=============================================
+
+Repository checks use both required public repositories:
+  https://repo1.maven.org/maven2
+  https://packages.confluent.io/maven
+
+1. connect-ak-non-public
+------------------------
+
+Archive:
+  confluentinc-kafka-connect-gcs-11.0.20/lib/connect-ak-non-public-0.24.0.jar
+Coordinate:
+  io.confluent:connect-ak-non-public:0.24.0
+Resolution:
+  Maven Central POM: 404
+  Confluent Public POM: 404
+Static usage found by jdeps:
+  GcsSinkConnectorConfig$CompressionTypeValidator -> io.confluent.connect.ak.util.Utils
+  GcsSinkConnectorConfig$ParquetCodecRecommender -> io.confluent.connect.ak.util.Utils
+Recovered call sites:
+  Utils.join(ALLOWED_VALUES, ", ")
+  Utils.join(names, ", ")
+Minimum rewrite:
+  io.automq.connect.ak.util.Utils
+  Only the array/collection join behavior and its small mkString support are
+  required by retained code. Unused close, byte-buffer, and sleep helpers are not
+  required.
+
+2. connect-utils
+----------------
+
+Archive:
+  confluentinc-kafka-connect-gcs-11.0.20/lib/connect-utils-0.6.8.jar
+Coordinate:
+  io.confluent:connect-utils:0.6.8
+Resolution:
+  Maven Central POM: 404
+  Confluent Public POM: 404
+Static usage found by jdeps:
+  DefaultSinkCredentialsProvider -> io.confluent.connect.utils.gcp.GcpCredentials
+Recovered call sites:
+  GcpCredentials.fromFile(pathToCredentials)
+  GcpCredentials.fromFile(GOOGLE_APPLICATION_CREDENTIALS)
+  GcpCredentials.fromJson(credentials)
+  GcpCredentials.fromJson(propertiesCredential)
+Minimum rewrite:
+  io.automq.connect.utils.gcp.GcpCredentials
+  Preserve fromJson, fromFile, and the internal stream parser that resets the
+  token server URI to https://oauth2.googleapis.com/token.
+
+3. common-utils
+---------------
+
+Archive:
+  confluentinc-kafka-connect-gcs-11.0.20/lib/common-utils-7.5.17-2.jar
+Coordinate:
+  io.confluent:common-utils:7.5.17-2
+Resolution:
+  Maven Central POM: 404
+  Confluent Public POM: 404
+Static usage found by jdeps:
+  GcsSinkTask -> io.confluent.common.utils.Time
+  GcsSinkTask -> io.confluent.common.utils.SystemTime
+  TopicPartitionWriter -> io.confluent.common.utils.Time
+  TopicPartitionWriter -> io.confluent.common.utils.SystemTime
+Retained behavior:
+  Default construction uses SystemTime.
+  Internal constructors accept Time for deterministic timing.
+  Runtime retry, write-deadline, rotation, and diagnostic paths call milliseconds().
+Minimum rewrite:
+  io.automq.common.utils.Time
+  io.automq.common.utils.SystemTime
+  Preserve milliseconds, nanoseconds, and sleep API shape; the implementation is
+  a direct wrapper around System.currentTimeMillis, System.nanoTime, and Thread.sleep.
+
+Conclusion
+----------
+
+All three components meet the private_rewritten rule: retained source has concrete
+static use, both approved public repositories return a stable 404 for the exact
+coordinate, and only a small, auditable subset is required. Their rewritten sources
+belong in the existing kafka-connect-gcs source module. Original binary JARs must not
+enter the Maven build or distribution.
