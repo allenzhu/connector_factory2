@@ -1,0 +1,27 @@
+{
+  "name" : "rabbitmq-source-kafka-recovery",
+  "config" : {
+    "connector.class" : "io.automq.connect.rabbitmq.RabbitMQSourceConnector",
+    "tasks.max" : "1",
+    "rabbitmq.host" : "rabbitmq",
+    "rabbitmq.port" : "5672",
+    "rabbitmq.username" : "[REDACTED_CREDENTIAL]",
+    "rabbitmq.password" : "[REDACTED_CREDENTIAL]",
+    "rabbitmq.virtual.host" : "/",
+    "rabbitmq.queue" : "evaluate.rabbitmq.source.kafka.recovery",
+    "kafka.topic" : "rabbitmq-source-kafka-recovery",
+    "batch.size" : "100",
+    "backoff.time.ms" : "100",
+    "rabbitmq.prefetch.count" : "100",
+    "rabbitmq.automatic.recovery.enabled" : "true",
+    "rabbitmq.topology.recovery.enabled" : "true",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "rabbitmq-source-kafka-recovery"
+  },
+  "tasks" : [ ],
+  "type" : "source"
+}

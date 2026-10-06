@@ -1,0 +1,14 @@
+schema_version: 1
+status: SUCCEEDED
+summary: RabbitMQ Source Connector 1.8.11 已完成源码恢复、依赖收敛、包迁移、基线测试迁移和干净构建。
+source_zip_sha256: 5521f7d056245c9e8b0a3adeee92ecc044d68b12f06349f78f523dbe87e2e855
+evaluate_attempt: evaluate-0001
+project_root: project/rabbitmq-source-connector
+project_fingerprint: 14a56b9bdc23548e04e6de8fb7b1a079cb59266b4bf24861108f131484cb8e0a
+key_findings:
+  - 两个插件自有 JAR 已分别恢复为 kafka-connect-rabbitmq 和 kafka-connect-rabbitmq-common source module。
+  - Connector、Task、转换器和 common 配置实现已从 io.confluent 迁移到 io.automq，并同步动态类名配置。
+  - Confluent License 辅助依赖已删除，本地 RecordBuffer 替代私有队列工具，最终 distribution 不含原始私有二进制。
+  - Evaluate 的 11 个行为基线场景已迁入 rewritten-only E2E 工程，等待后续 E2E 阶段执行。
+  - OpenRewrite 6.46.1 归一化和 Maven clean package 均成功，解析失败数为 0。
+issues: []

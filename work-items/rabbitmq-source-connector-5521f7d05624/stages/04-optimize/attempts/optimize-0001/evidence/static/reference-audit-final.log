@@ -1,0 +1,23 @@
+=== old package references in source/resources ===
+none
+=== legacy class entries in built jars ===
+none
+=== exception-message audit ===
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceConnectorConfig.java:69:                "Failed to parse as JSON object of string-to-string: " + exception.getMessage());
+The only getMessage() use is ConfigException construction, not logger output.
+=== logger catch audit ===
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:77:            } catch (IOException exception) {
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:78:                lastFailure = exception;
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:79:                LOG.warn("createChannel attempt {}/{} failed", attempt, maxCreateAttempts, exception);
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:135:        } catch (Exception exception) {
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:136:            LOG.debug("Failed to close RabbitMQ channel during cleanup", exception);
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:167:                } catch (IOException exception) {
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:168:                    LOG.warn("Pre-check skipped queue '{}'", queue, exception);
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:198:        } catch (IOException exception) {
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:199:            if (channelShutdown.get()) {
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:200:                LOG.warn("RabbitMQ channel is shut down; skipping acknowledgement", exception);
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:230:        } catch (IOException exception) {
+/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java:231:            LOG.error("Exception thrown while closing RabbitMQ connection", exception);
+All catch logger calls pass Throwable as final argument; no getMessage-only logger call found.
+
+COMMAND_EXIT_CODE=0

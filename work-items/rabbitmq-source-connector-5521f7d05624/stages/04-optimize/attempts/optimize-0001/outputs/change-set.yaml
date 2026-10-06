@@ -1,0 +1,16 @@
+schema_version: 1
+before_project_fingerprint: 14a56b9bdc23548e04e6de8fb7b1a079cb59266b4bf24861108f131484cb8e0a
+after_project_fingerprint: e470191b7013dd6aa46bbf39a4066b25f3b4acbe5cd39a6dac9b2f5ece5f505a
+changes:
+  - path: pom.xml
+    action: modified
+    rationale: 在根项目 dependencyManagement 中统一管理源码直接使用的 jackson-core 版本。
+    issue_ids: []
+    evidence:
+      - evidence/changes/dependency-convergence.md
+  - path: kafka-connect-rabbitmq/pom.xml
+    action: modified
+    rationale: 为 RabbitMQ source 模块直接导入的 Jackson TypeReference 显式声明 jackson-core。
+    issue_ids: []
+    evidence:
+      - evidence/changes/dependency-convergence.md

@@ -1,0 +1,27 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: >-
+    manifest.json names Confluent, Inc. as owner and provider, labels the artifact a
+    Confluent Commercial Connector, and declares the Confluent Software Evaluation License;
+    Maven coordinates and the source component declaration agree.
+  evidence:
+    - evidence/static/package-origin.txt
+connectors:
+  - class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    type: source
+    task_class: io.confluent.connect.rabbitmq.RabbitMQSourceTask
+    version: 1.8.11
+    discovery:
+      mechanisms:
+        - plugin_classpath_scan
+        - connector_class_configuration
+      evidence:
+        - evidence/static/service-loader.txt
+        - evidence/environment/plugin-discovery.json
+    related_classes:
+      - io.confluent.connect.rabbitmq.ConnectConsumer
+      - io.confluent.connect.rabbitmq.SourceRecordBuilder
+      - io.confluent.connect.rabbitmq.MessageConverter
+      - io.confluent.connect.rabbitmq.ExtractHeader$Key
+      - io.confluent.connect.rabbitmq.ExtractHeader$Value

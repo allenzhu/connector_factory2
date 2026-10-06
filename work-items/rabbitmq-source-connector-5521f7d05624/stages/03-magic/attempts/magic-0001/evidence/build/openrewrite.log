@@ -1,0 +1,72 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] RabbitMQ Source Connector                                          [pom]
+[INFO] RabbitMQ connector common                                          [jar]
+[INFO] RabbitMQ source connector implementation                           [jar]
+[INFO] RabbitMQ source connector distribution                             [pom]
+[INFO] RabbitMQ source connector E2E baseline                             [jar]
+[INFO] 
+[INFO] --------< io.automq.connect.rabbitmq:rabbitmq-source-connector >--------
+[INFO] Building RabbitMQ Source Connector 1.8.11                          [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ rabbitmq-source-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:rabbitmq-source-connector:1.8.11
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common >------
+[INFO] Building RabbitMQ connector common 1.8.11                          [2/5]
+[INFO]   from kafka-connect-rabbitmq-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-rabbitmq-common ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:1.8.11
+[INFO] 
+[INFO] ---------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq >----------
+[INFO] Building RabbitMQ source connector implementation 1.8.11           [3/5]
+[INFO]   from kafka-connect-rabbitmq/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-rabbitmq ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:kafka-connect-rabbitmq:1.8.11
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:rabbitmq-source-distribution >-------
+[INFO] Building RabbitMQ source connector distribution 1.8.11             [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ rabbitmq-source-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:rabbitmq-source-distribution:1.8.11
+[INFO] 
+[INFO] -----------< io.automq.connect.rabbitmq:rabbitmq-source-e2e >-----------
+[INFO] Building RabbitMQ source connector E2E baseline 1.8.11             [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ rabbitmq-source-e2e ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [RabbitMQ Source Connector] Resolving Poms...
+[INFO] Project [RabbitMQ Source Connector] Parsing source files
+[INFO] Project [RabbitMQ connector common] Parsing source files
+[INFO] Project [RabbitMQ source connector implementation] Parsing source files
+[INFO] Project [RabbitMQ source connector distribution] Parsing source files
+[INFO] Project [RabbitMQ source connector E2E baseline] Parsing source files
+[INFO] Running recipe(s)...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for RabbitMQ Source Connector 1.8.11:
+[INFO] 
+[INFO] RabbitMQ Source Connector .......................... SUCCESS [  0.440 s]
+[INFO] RabbitMQ connector common .......................... SUCCESS [  0.056 s]
+[INFO] RabbitMQ source connector implementation ........... SUCCESS [  0.021 s]
+[INFO] RabbitMQ source connector distribution ............. SUCCESS [  0.006 s]
+[INFO] RabbitMQ source connector E2E baseline ............. SUCCESS [  7.484 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.116 s
+[INFO] Finished at: 2026-10-06T02:55:02+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,93 @@
+schema_version: 1
+work_item_id: rabbitmq-source-connector-5521f7d05624
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-10-05T16:59:11.259618Z'
+finished_at: '2026-10-05T17:49:04.367049Z'
+summary: 原始 Confluent RabbitMQ source connector 已在匹配的 Confluent Connect runtime 中发现并启动；
+  9 个适用行为场景通过，2 个维度按连接器原生语义标记为不适用，无阻塞或原始失败。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: 1d2ad6f753385dee1f0bd14127fd2519c924a1c50b6f2789e80c741df76932ca
+- path: outputs/analysis/configuration.yaml
+  sha256: 11d6846eec312825b464db62797938dbb1e236b5824790cfabfd5452386fa54a
+- path: outputs/analysis/connectors.yaml
+  sha256: 9e83f39bdcf2be4f30e9ac1cc602f485ccd4ccc064bd7695ff92410cd635e500
+- path: outputs/analysis/dependencies.yaml
+  sha256: 695cd97c916d442733c0bda90a1bff793254a8ce4e18797a922398cc1f7325ff
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: cb41ae4ba03cb95ac6e2b0e7ae1b07489d5925de19ff20584dbb503f8087d944
+- path: outputs/behavior-baseline.yaml
+  sha256: cb970b02dfbedda9824b473199718de621e5c87ccfbbba99bea08c18b2a2d4b4
+- path: outputs/dimension-assessment.yaml
+  sha256: f2d462b548c329c263fce5dee79a0654bde5dae7375298a78d6577b5d9e344b4
+- path: outputs/e2e-tests/pom.xml
+  sha256: a4abc4ce214b003cd478e4c8876a6882e89f0e2d1d4b43dedc5293573039229b
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+  sha256: 09ecfa6892fbfcad30d49be2d8fc735258f8b6a9ab2230f1cad3fa5a29357cee
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: 0833bd159c3d366a6bc9cc47d8d6d46864c13aca8d8896d014487be85aad851e
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: 087871b4654d439e6b13aab6800604b66d6ab3825903617d3601553b90d2a85a
+- path: outputs/scenario-catalog.yaml
+  sha256: 6c3e1a08df64a13c3269864f806155a20cd7779b63087377d97b9dbc1db27e1a
+evidence:
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/original-test-command.txt
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/rabbitmq.log
+- path: evidence/environment/runtime.json
+- path: evidence/environment/runtime.yaml
+- path: evidence/scenarios/rabbitmq-source-batching-backpressure/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-batching-backpressure/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-batching-backpressure/result.json
+- path: evidence/scenarios/rabbitmq-source-batching-backpressure/timeline.json
+- path: evidence/scenarios/rabbitmq-source-connect-worker-recovery/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-connect-worker-recovery/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-connect-worker-recovery/result.json
+- path: evidence/scenarios/rabbitmq-source-connect-worker-recovery/timeline.json
+- path: evidence/scenarios/rabbitmq-source-data-mapping/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-data-mapping/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-data-mapping/result.json
+- path: evidence/scenarios/rabbitmq-source-data-mapping/timeline.json
+- path: evidence/scenarios/rabbitmq-source-delivery-ordering/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-delivery-ordering/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-delivery-ordering/result.json
+- path: evidence/scenarios/rabbitmq-source-delivery-ordering/timeline.json
+- path: evidence/scenarios/rabbitmq-source-error-retry-dlq/static-rationale.txt
+- path: evidence/scenarios/rabbitmq-source-external-system-recovery/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-external-system-recovery/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-external-system-recovery/result.json
+- path: evidence/scenarios/rabbitmq-source-external-system-recovery/timeline.json
+- path: evidence/scenarios/rabbitmq-source-kafka-recovery/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-kafka-recovery/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-kafka-recovery/result.json
+- path: evidence/scenarios/rabbitmq-source-kafka-recovery/timeline.json
+- path: evidence/scenarios/rabbitmq-source-observability-operations/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-observability-operations/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-observability-operations/result.json
+- path: evidence/scenarios/rabbitmq-source-observability-operations/timeline.json
+- path: evidence/scenarios/rabbitmq-source-offset-recovery/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-offset-recovery/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-offset-recovery/result.json
+- path: evidence/scenarios/rabbitmq-source-offset-recovery/timeline.json
+- path: evidence/scenarios/rabbitmq-source-schema-evolution/static-rationale.txt
+- path: evidence/scenarios/rabbitmq-source-task-assignment/connect-status.json
+- path: evidence/scenarios/rabbitmq-source-task-assignment/connector-create.json
+- path: evidence/scenarios/rabbitmq-source-task-assignment/result.json
+- path: evidence/scenarios/rabbitmq-source-task-assignment/timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/bytecode-observations.txt
+- path: evidence/static/configdef.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+- path: evidence/static/service-loader.txt
+issues: []
+project_fingerprint: null

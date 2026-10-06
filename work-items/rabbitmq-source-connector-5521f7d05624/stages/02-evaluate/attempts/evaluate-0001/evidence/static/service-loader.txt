@@ -1,0 +1,6 @@
+The ZIP has no META-INF/services entry for a Kafka Connector or Task in the
+connector JAR. Kafka Connect discovers the implementation by scanning the plugin
+class path and the configured connector.class value. The implementation class is
+io.confluent.connect.rabbitmq.RabbitMQSourceConnector and taskClass() returns
+io.confluent.connect.rabbitmq.RabbitMQSourceTask. The REST plugin-discovery result
+is recorded in evidence/environment/plugin-discovery.json.

@@ -1,0 +1,24 @@
+schema_version: 1
+project_root: project/rabbitmq-source-connector
+connector_name: rabbitmq-source-connector
+version: 1.8.11
+modules:
+  - name: kafka-connect-rabbitmq-common
+    path: kafka-connect-rabbitmq-common
+    kind: source
+    source_jar: lib/kafka-connect-rabbitmq-common-1.8.11.jar
+  - name: kafka-connect-rabbitmq
+    path: kafka-connect-rabbitmq
+    kind: source
+    source_jar: lib/kafka-connect-rabbitmq-1.8.11.jar
+  - name: rabbitmq-source-distribution
+    path: distribution
+    kind: distribution
+  - name: rabbitmq-source-e2e
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: rabbitmq-source-connector-1.8.11.zip
+e2e_tests:
+  path: e2e-tests

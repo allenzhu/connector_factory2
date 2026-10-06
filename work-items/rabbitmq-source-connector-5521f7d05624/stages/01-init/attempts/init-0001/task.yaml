@@ -1,0 +1,24 @@
+schema_version: 1
+work_item_id: rabbitmq-source-connector-5521f7d05624
+attempt_id: init-0001
+stage: init
+created_at: '2026-10-05T16:56:02.012495Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:rabbitmq-20261006T005411-0800
+  stage: init
+  attempt_id: init-0001
+skill:
+  name: connector-init
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/01-init/attempts/init-0001
+inputs:
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 5521f7d056245c9e8b0a3adeee92ecc044d68b12f06349f78f523dbe87e2e855
+prerequisites: []
+runtime:
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

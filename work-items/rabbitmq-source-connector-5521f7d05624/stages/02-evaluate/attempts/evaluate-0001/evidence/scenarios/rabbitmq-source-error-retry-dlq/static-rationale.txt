@@ -1,0 +1,6 @@
+RabbitMQSourceTask is a source task that manually acknowledges RabbitMQ deliveries
+after Kafka Connect commits SourceRecords. The archive contains no source-side DLQ,
+dead-letter topic, or error-routing configuration; Connect worker error handling is
+outside the connector and was not configured as a connector behavior baseline.
+The dimension is therefore NOT_APPLICABLE for this plugin. Static evidence:
+evidence/static/bytecode-observations.txt and evidence/static/configdef.txt.

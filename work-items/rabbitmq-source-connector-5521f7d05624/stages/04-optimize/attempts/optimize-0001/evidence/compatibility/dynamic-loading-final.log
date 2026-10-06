@@ -1,0 +1,40 @@
+|  ???? JShell -- ?? 17.0.14
+|  ????????, ???: /help intro
+
+jshell> 
+jshell> 
+jshell> var c = Class.forName("io.automq.connect.rabbitmq.RabbitMQSourceConnector")SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+c ==> class io.automq.connect.rabbitmq.RabbitMQSourceConnector
+
+jshell> var connector = (SourceConnector)c.getDeclaredConstructor().newInstance()connector ==> io.automq.connect.rabbitmq.RabbitMQSourceConnector@15d0c81b
+
+jshell> var settings = new HashMap<String,String>()settings ==> {}
+
+jshell> settings.put("kafka.topic", "dynamic-loading-topic")$6 ==> null
+
+jshell> settings.put("rabbitmq.queue", "dynamic-loading-queue")$7 ==> null
+
+jshell> connector.start(settings)
+jshell> if (!connector.version().equals("1.8.11")) throw new IllegalStateException("version mismatch")
+jshell> if (!connector.taskClass().getName().equals("io.automq.connect.rabbitmq.RabbitMQSourceTask")) throw new IllegalStateException("task class mismatch")
+jshell> if (connector.taskConfigs(1).size() != 1) throw new IllegalStateException("task config mismatch")
+jshell> Class.forName("io.automq.connect.rabbitmq.ExtractHeader$Key")$12 ==> class io.automq.connect.rabbitmq.ExtractHeader$Key
+
+jshell> Class.forName("io.automq.connect.rabbitmq.ExtractHeader$Value")$13 ==> class io.automq.connect.rabbitmq.ExtractHeader$Value
+
+jshell> try { Class.forName("io.confluent.connect.rabbitmq.RabbitMQSourceConnector"); throw new IllegalStateException("legacy class unexpectedly loadable"); }} catch (ClassNotFoundException expected) { System.out.println("legacy-class=absent"); }legacy-class=absent
+
+jshell> System.out.println("loaded=" + c.getName())loaded=io.automq.connect.rabbitmq.RabbitMQSourceConnector
+
+jshell> System.out.println("version=" + connector.version())version=1.8.11
+
+jshell> System.out.println("taskClass=" + connector.taskClass().getName())taskClass=io.automq.connect.rabbitmq.RabbitMQSourceTask
+
+jshell> System.out.println("taskConfigs=" + connector.taskConfigs(1).size())taskConfigs=1
+
+jshell> connector.stop()
+jshell> |  ??
+
+COMMAND_EXIT_CODE=0

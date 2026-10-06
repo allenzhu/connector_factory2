@@ -1,0 +1,461 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] RabbitMQ Source Connector                                          [pom]
+[INFO] RabbitMQ connector common                                          [jar]
+[INFO] RabbitMQ source connector implementation                           [jar]
+[INFO] RabbitMQ source connector distribution                             [pom]
+[INFO] RabbitMQ source connector E2E baseline                             [jar]
+[INFO] 
+[INFO] --------< io.automq.connect.rabbitmq:rabbitmq-source-connector >--------
+[INFO] Building RabbitMQ Source Connector 1.8.11                          [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:dryRun (default-cli) > process-test-classes @ rabbitmq-source-connector >>>
+[INFO] 
+[INFO] <<< rewrite:6.46.1:dryRun (default-cli) < process-test-classes @ rabbitmq-source-connector <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRun (default-cli) @ rabbitmq-source-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:rabbitmq-source-connector:1.8.11
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common >------
+[INFO] Building RabbitMQ connector common 1.8.11                          [2/5]
+[INFO]   from kafka-connect-rabbitmq-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:dryRun (default-cli) > process-test-classes @ kafka-connect-rabbitmq-common >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-rabbitmq-common ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq-common/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-rabbitmq-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-rabbitmq-common ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq-common/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-rabbitmq-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< rewrite:6.46.1:dryRun (default-cli) < process-test-classes @ kafka-connect-rabbitmq-common <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRun (default-cli) @ kafka-connect-rabbitmq-common ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:1.8.11
+[INFO] 
+[INFO] ---------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq >----------
+[INFO] Building RabbitMQ source connector implementation 1.8.11           [3/5]
+[INFO]   from kafka-connect-rabbitmq/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:dryRun (default-cli) > process-test-classes @ kafka-connect-rabbitmq >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-rabbitmq ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-rabbitmq ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-rabbitmq ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-rabbitmq ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] <<< rewrite:6.46.1:dryRun (default-cli) < process-test-classes @ kafka-connect-rabbitmq <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRun (default-cli) @ kafka-connect-rabbitmq ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:kafka-connect-rabbitmq:1.8.11
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:rabbitmq-source-distribution >-------
+[INFO] Building RabbitMQ source connector distribution 1.8.11             [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:dryRun (default-cli) > process-test-classes @ rabbitmq-source-distribution >>>
+[INFO] 
+[INFO] <<< rewrite:6.46.1:dryRun (default-cli) < process-test-classes @ rabbitmq-source-distribution <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRun (default-cli) @ rabbitmq-source-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:rabbitmq-source-distribution:1.8.11
+[INFO] 
+[INFO] -----------< io.automq.connect.rabbitmq:rabbitmq-source-e2e >-----------
+[INFO] Building RabbitMQ source connector E2E baseline 1.8.11             [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> rewrite:6.46.1:dryRun (default-cli) > process-test-classes @ rabbitmq-source-e2e >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ rabbitmq-source-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ rabbitmq-source-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ rabbitmq-source-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ rabbitmq-source-e2e ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< rewrite:6.46.1:dryRun (default-cli) < process-test-classes @ rabbitmq-source-e2e <<<
+[INFO] 
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRun (default-cli) @ rabbitmq-source-e2e ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [RabbitMQ Source Connector] Resolving Poms...
+[INFO] Project [RabbitMQ Source Connector] Parsing source files
+[INFO] Project [RabbitMQ connector common] Parsing source files
+[INFO] Project [RabbitMQ source connector implementation] Parsing source files
+[INFO] Project [RabbitMQ source connector distribution] Parsing source files
+[INFO] Project [RabbitMQ source connector E2E baseline] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] The recipe produced 3 warning(s). Please report this to the recipe author.
+[WARNING] Run with `--debug` or `-Drewrite.exportDatatables=true` to see all warnings.
+org.openrewrite.internal.RecipeRunException: java.lang.IllegalArgumentException: The child was not found in the sourceFile. Are you sure the passed in cursor's value contains the child and you are not searching for a mutated element in a non-mutated Cursor value?
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:269)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitForLoop (JavaVisitor.java:660)
+    at org.openrewrite.java.JavaIsoVisitor.visitForLoop (JavaIsoVisitor.java:169)
+    at org.openrewrite.java.JavaIsoVisitor.visitForLoop (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ForLoop.acceptJava (J.java:2442)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.visitIf (JavaVisitor.java:727)
+    at org.openrewrite.java.JavaIsoVisitor.visitIf (JavaIsoVisitor.java:184)
+    at org.openrewrite.java.JavaIsoVisitor.visitIf (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$If.acceptJava (J.java:2748)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitMethodDeclaration (JavaVisitor.java:879)
+    at org.openrewrite.java.JavaIsoVisitor.visitMethodDeclaration (JavaIsoVisitor.java:234)
+    at org.openrewrite.java.JavaIsoVisitor.visitMethodDeclaration (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$MethodDeclaration.acceptJava (J.java:4078)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitClassDeclaration (JavaVisitor.java:508)
+    at org.openrewrite.java.JavaIsoVisitor.visitClassDeclaration (JavaIsoVisitor.java:108)
+    at org.openrewrite.java.JavaIsoVisitor.visitClassDeclaration (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ClassDeclaration.acceptJava (J.java:1382)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.lambda$visitCompilationUnit$9 (JavaVisitor.java:520)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitCompilationUnit (JavaVisitor.java:520)
+    at org.openrewrite.java.JavaIsoVisitor.visitCompilationUnit (JavaIsoVisitor.java:113)
+    at org.openrewrite.java.JavaIsoVisitor.visitCompilationUnit (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$CompilationUnit.acceptJava (J.java:1664)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:154)
+    at org.openrewrite.TreeVisitor.visitNonNull (TreeVisitor.java:173)
+    at org.openrewrite.java.format.AutoFormatVisitor.visit (AutoFormatVisitor.java:67)
+    at org.openrewrite.java.format.AutoFormatVisitor.visit (AutoFormatVisitor.java:34)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSource$9 (RecipeRunCycle.java:454)
+    at org.openrewrite.table.RecipeRunStats$PhaseTimer.recordTimed (RecipeRunStats.java:141)
+    at org.openrewrite.table.RecipeRunStats$RecipeTimers.recordEdit (RecipeRunStats.java:129)
+    at org.openrewrite.table.RecipeRunStats.recordEdit (RecipeRunStats.java:60)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSource$10 (RecipeRunCycle.java:450)
+    at org.openrewrite.scheduling.RecipeStack.reduce (RecipeStack.java:73)
+    at org.openrewrite.scheduling.RecipeRunCycle.editSource (RecipeRunCycle.java:360)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSources$8 (RecipeRunCycle.java:332)
+    at org.openrewrite.internal.InMemoryLargeSourceSet.lambda$edit$0 (InMemoryLargeSourceSet.java:86)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.internal.InMemoryLargeSourceSet.edit (InMemoryLargeSourceSet.java:85)
+    at org.openrewrite.scheduling.RecipeRunCycle.editSources (RecipeRunCycle.java:332)
+    at org.openrewrite.RecipeScheduler.runRecipeCycles (RecipeScheduler.java:108)
+    at org.openrewrite.RecipeScheduler.scheduleRun (RecipeScheduler.java:63)
+    at org.openrewrite.Recipe.run (Recipe.java:516)
+    at org.openrewrite.Recipe.run (Recipe.java:512)
+    at org.openrewrite.Recipe.run (Recipe.java:508)
+    at org.openrewrite.maven.AbstractRewriteBaseRunMojo.runRecipe (AbstractRewriteBaseRunMojo.java:257)
+    at org.openrewrite.maven.AbstractRewriteBaseRunMojo.listResults (AbstractRewriteBaseRunMojo.java:158)
+    at org.openrewrite.maven.AbstractRewriteDryRunMojo.execute (AbstractRewriteDryRunMojo.java:74)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:77)
+    at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:568)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+Caused by: java.lang.IllegalArgumentException: The child was not found in the sourceFile. Are you sure the passed in cursor's value contains the child and you are not searching for a mutated element in a non-mutated Cursor value?
+    at org.openrewrite.java.service.SourcePositionService.positionOfChild (SourcePositionService.java:434)
+    at org.openrewrite.java.service.SourcePositionService.columnsOf (SourcePositionService.java:108)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.shouldWrap (WrappingAndBracesVisitor.java:565)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:183)
+    at org.openrewrite.java.JavaVisitor.lambda$visitForControl$12 (JavaVisitor.java:668)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitForControl (JavaVisitor.java:668)
+    at org.openrewrite.java.JavaIsoVisitor.visitForControl (JavaIsoVisitor.java:174)
+    at org.openrewrite.java.JavaIsoVisitor.visitForControl (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ForLoop$Control.acceptJava (J.java:2505)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitForLoop (JavaVisitor.java:660)
+    at org.openrewrite.java.JavaIsoVisitor.visitForLoop (JavaIsoVisitor.java:169)
+    at org.openrewrite.java.JavaIsoVisitor.visitForLoop (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ForLoop.acceptJava (J.java:2442)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.visitIf (JavaVisitor.java:727)
+    at org.openrewrite.java.JavaIsoVisitor.visitIf (JavaIsoVisitor.java:184)
+    at org.openrewrite.java.JavaIsoVisitor.visitIf (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$If.acceptJava (J.java:2748)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitMethodDeclaration (JavaVisitor.java:879)
+    at org.openrewrite.java.JavaIsoVisitor.visitMethodDeclaration (JavaIsoVisitor.java:234)
+    at org.openrewrite.java.JavaIsoVisitor.visitMethodDeclaration (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$MethodDeclaration.acceptJava (J.java:4078)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitClassDeclaration (JavaVisitor.java:508)
+    at org.openrewrite.java.JavaIsoVisitor.visitClassDeclaration (JavaIsoVisitor.java:108)
+    at org.openrewrite.java.JavaIsoVisitor.visitClassDeclaration (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ClassDeclaration.acceptJava (J.java:1382)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.lambda$visitCompilationUnit$9 (JavaVisitor.java:520)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitCompilationUnit (JavaVisitor.java:520)
+    at org.openrewrite.java.JavaIsoVisitor.visitCompilationUnit (JavaIsoVisitor.java:113)
+    at org.openrewrite.java.JavaIsoVisitor.visitCompilationUnit (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$CompilationUnit.acceptJava (J.java:1664)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:154)
+    at org.openrewrite.TreeVisitor.visitNonNull (TreeVisitor.java:173)
+    at org.openrewrite.java.format.AutoFormatVisitor.visit (AutoFormatVisitor.java:67)
+    at org.openrewrite.java.format.AutoFormatVisitor.visit (AutoFormatVisitor.java:34)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSource$9 (RecipeRunCycle.java:454)
+    at org.openrewrite.table.RecipeRunStats$PhaseTimer.recordTimed (RecipeRunStats.java:141)
+    at org.openrewrite.table.RecipeRunStats$RecipeTimers.recordEdit (RecipeRunStats.java:129)
+    at org.openrewrite.table.RecipeRunStats.recordEdit (RecipeRunStats.java:60)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSource$10 (RecipeRunCycle.java:450)
+    at org.openrewrite.scheduling.RecipeStack.reduce (RecipeStack.java:73)
+    at org.openrewrite.scheduling.RecipeRunCycle.editSource (RecipeRunCycle.java:360)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSources$8 (RecipeRunCycle.java:332)
+    at org.openrewrite.internal.InMemoryLargeSourceSet.lambda$edit$0 (InMemoryLargeSourceSet.java:86)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.internal.InMemoryLargeSourceSet.edit (InMemoryLargeSourceSet.java:85)
+    at org.openrewrite.scheduling.RecipeRunCycle.editSources (RecipeRunCycle.java:332)
+    at org.openrewrite.RecipeScheduler.runRecipeCycles (RecipeScheduler.java:108)
+    at org.openrewrite.RecipeScheduler.scheduleRun (RecipeScheduler.java:63)
+    at org.openrewrite.Recipe.run (Recipe.java:516)
+    at org.openrewrite.Recipe.run (Recipe.java:512)
+    at org.openrewrite.Recipe.run (Recipe.java:508)
+    at org.openrewrite.maven.AbstractRewriteBaseRunMojo.runRecipe (AbstractRewriteBaseRunMojo.java:257)
+    at org.openrewrite.maven.AbstractRewriteBaseRunMojo.listResults (AbstractRewriteBaseRunMojo.java:158)
+    at org.openrewrite.maven.AbstractRewriteDryRunMojo.execute (AbstractRewriteDryRunMojo.java:74)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:77)
+    at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:568)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+[WARNING] These recipes would make changes to work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq-common/src/main/java/io/automq/connect/rabbitmq/common/RabbitMQConnectorConfig.java:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] These recipes would make changes to work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/ExtractHeader.java:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] These recipes would make changes to work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceConnectorConfig.java:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Patch file available:
+[WARNING]     /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/target/rewrite/rewrite.patch
+[WARNING] Estimate time saved: 15m
+[WARNING] Run 'mvn rewrite:run' to apply the recipes.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for RabbitMQ Source Connector 1.8.11:
+[INFO] 
+[INFO] RabbitMQ Source Connector .......................... SUCCESS [  0.409 s]
+[INFO] RabbitMQ connector common .......................... SUCCESS [  0.217 s]
+[INFO] RabbitMQ source connector implementation ........... SUCCESS [  0.030 s]
+[INFO] RabbitMQ source connector distribution ............. SUCCESS [  0.005 s]
+[INFO] RabbitMQ source connector E2E baseline ............. SUCCESS [  5.881 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.643 s
+[INFO] Finished at: 2026-10-06T03:07:08+08:00
+[INFO] ------------------------------------------------------------------------
+
+COMMAND_EXIT_CODE=0

@@ -1,0 +1,23 @@
+Archive dependency inventory (coordinates from MANIFEST/pom.properties):
+
+Plugin-owned: io.confluent:kafka-connect-rabbitmq:1.8.11 and
+io.confluent:kafka-connect-rabbitmq-common:1.8.11.
+
+Public runtime dependencies: com.rabbitmq:amqp-client:5.34.0;
+io.netty netty-buffer/codec/common/handler/resolver/transport 4.1.137.Final;
+com.google.guava:guava:33.1.0-jre plus failureaccess, listenablefuture,
+j2objc-annotations, checker-qual, jsr305 and error-prone annotations;
+com.github.jcustenborder.kafka.connect:connect-utils:1.0.4;
+io.confluent:connect-utils:0.3.2; org.bitbucket.b_c:jose4j:0.9.6;
+com.google.code.gson:gson:2.9.0; org.freemarker:freemarker:2.3.35;
+com.google.protobuf:protobuf-java/protobuf-java-util:3.25.5; Jackson annotations
+2.21; org.apache.logging.log4j log4j-api/core 2.25.5 and slf4j bridge 2.25.3;
+org.slf4j:slf4j-api:1.7.15 and slf4j-reload4j/reload4j.
+
+Confluent worker/license components: io.confluent:connect-ak-non-public:0.73.0,
+io.confluent:connect-licensing-extensions:0.11.8,
+io.confluent:common-utils:7.9.6-143. Their license implementation/API is supplied
+by the Confluent Connect worker rather than the plugin ZIP; the original runtime
+therefore uses cp-kafka-connect:7.9.6. Kafka Connect API/client and Jackson core/
+databind are also worker-provided. No unknown binary was required to start the
+original plugin in the recorded runtime.

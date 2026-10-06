@@ -1,0 +1,17 @@
+Source recovery tool: CFR 0.152.
+Command: java -jar cfr-0.152.jar --outputdir <temporary-dir> <plugin-jar>
+Input: kafka-connect-rabbitmq-1.8.11.jar.
+
+Recovered production classes used by the connector:
+- io.confluent.connect.rabbitmq.ConnectConsumer -> io.automq.connect.rabbitmq.ConnectConsumer
+- io.confluent.connect.rabbitmq.ExtractHeader -> io.automq.connect.rabbitmq.ExtractHeader
+- io.confluent.connect.rabbitmq.ExtractHeaderConfig -> io.automq.connect.rabbitmq.ExtractHeaderConfig
+- io.confluent.connect.rabbitmq.MessageConverter -> io.automq.connect.rabbitmq.MessageConverter
+- io.confluent.connect.rabbitmq.RabbitMQSourceConnector -> io.automq.connect.rabbitmq.RabbitMQSourceConnector
+- io.confluent.connect.rabbitmq.RabbitMQSourceConnectorConfig -> io.automq.connect.rabbitmq.RabbitMQSourceConnectorConfig
+- io.confluent.connect.rabbitmq.RabbitMQSourceTask -> io.automq.connect.rabbitmq.RabbitMQSourceTask
+- io.confluent.connect.rabbitmq.SourceRecordBuilder -> io.automq.connect.rabbitmq.SourceRecordBuilder
+
+The original private queue helper was replaced with the equivalent local
+RecordBuffer implementation; no unresolved class is needed for build or
+runtime behavior.

@@ -1,0 +1,43 @@
+schema_version: 1
+dimensions:
+  - id: data_mapping
+    assessment: >-
+      已验证 messageId 作为 key、原始 bytes 作为 value，以及标准和自定义 RabbitMQ
+      headers 的映射。
+    scenario_ids: [rabbitmq-source-data-mapping]
+  - id: task_assignment
+    assessment: >-
+      tasks.max=2 且每个任务最多一个队列时，两个 dedicated task 均 RUNNING，并将
+      两个队列稳定路由到各自 Kafka topic。
+    scenario_ids: [rabbitmq-source-task-assignment]
+  - id: offset_recovery
+    assessment: >-
+      重启 task 后旧消息不会重复进入本次 Kafka 消费观察，且新消息继续投递；证据同时
+      记录 deliveryTag 在新 channel 中重新从 1 开始的 channel-local 特征。
+    scenario_ids: [rabbitmq-source-offset-recovery]
+  - id: delivery_ordering
+    assessment: 单队列连续发布的 first/second/third 按原顺序进入 Kafka。
+    scenario_ids: [rabbitmq-source-delivery-ordering]
+  - id: error_retry_dlq
+    assessment: >-
+      连接器本身没有 DLQ 或错误路由配置；该维度对原生 RabbitMQ source 语义不适用。
+    scenario_ids: [rabbitmq-source-error-retry-dlq]
+  - id: batching_backpressure
+    assessment: batch.size=2、prefetch=2 时五条消息均被消费，未观察到丢失。
+    scenario_ids: [rabbitmq-source-batching-backpressure]
+  - id: schema_evolution
+    assessment: >-
+      连接器固定输出 BYTES value，不创建或演进 Connect schema；该维度对原生映射不适用。
+    scenario_ids: [rabbitmq-source-schema-evolution]
+  - id: observability_operations
+    assessment: REST status 显示 connector/task RUNNING，worker 日志包含连接器实例名。
+    scenario_ids: [rabbitmq-source-observability-operations]
+  - id: external_system_recovery
+    assessment: RabbitMQ 暂停 5 秒并恢复后，连接器继续消费恢复后的消息。
+    scenario_ids: [rabbitmq-source-external-system-recovery]
+  - id: connect_worker_recovery
+    assessment: Connect worker 容器重启后 connector/task 恢复 RUNNING 并消费新消息。
+    scenario_ids: [rabbitmq-source-connect-worker-recovery]
+  - id: kafka_recovery
+    assessment: Kafka 暂停 5 秒并恢复后，未提交消息在恢复后继续进入目标 topic。
+    scenario_ids: [rabbitmq-source-kafka-recovery]

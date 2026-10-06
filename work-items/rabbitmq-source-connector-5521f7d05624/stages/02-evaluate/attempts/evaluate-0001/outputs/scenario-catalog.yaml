@@ -1,0 +1,121 @@
+schema_version: 1
+scenarios:
+  - id: rabbitmq-source-data-mapping
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: 原始 Connector 已将 AMQP 消息映射为预期 Kafka key、bytes value 和 headers。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: messageId、消息体和 RabbitMQ 标准/自定义 headers 均可回溯。
+    actual: 实际记录 key=message-1、value=hello-rabbit，headers 含 content.type、message.id 和 fixture。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-data-mapping/result.json
+      - evidence/scenarios/rabbitmq-source-data-mapping/connect-status.json
+  - id: rabbitmq-source-task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: dedicated 模式下两个队列由两个任务消费并按 map 路由。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: 两个 task RUNNING，队列 A/B 的消息分别进入 topic A/B。
+    actual: 两个 task 均 RUNNING，from-a/from-b 分别出现在对应 topic。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-task-assignment/result.json
+      - evidence/scenarios/rabbitmq-source-task-assignment/connect-status.json
+  - id: rabbitmq-source-offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: task 重启后新 delivery 继续投递，并捕获 channel-local delivery tag。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: 重启前后消息均可消费，重复数被记录。
+    actual: before-restart/after-restart 均出现，duplicates_after_restart=0；重启后 tag 重新从 1 开始。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-offset-recovery/result.json
+      - evidence/scenarios/rabbitmq-source-offset-recovery/connect-status.json
+  - id: rabbitmq-source-delivery-ordering
+    dimension: delivery_ordering
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: 单队列 dedicated 消费的顺序可由 Kafka offsets 定位。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: first、second、third 依次到达 Kafka。
+    actual: offsets 0/1/2 对应 first/second/third。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-delivery-ordering/result.json
+      - evidence/scenarios/rabbitmq-source-delivery-ordering/connect-status.json
+  - id: rabbitmq-source-error-retry-dlq
+    dimension: error_retry_dlq
+    status: NOT_APPLICABLE
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: source connector 没有自有 DLQ 或错误路由配置，错误处理由 Connect worker 提供。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-error-retry-dlq/static-rationale.txt
+      - evidence/static/configdef.txt
+  - id: rabbitmq-source-batching-backpressure
+    dimension: batching_backpressure
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: batch.size 和 RabbitMQ prefetch 限制下验证完整交付。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: 五条消息全部进入 Kafka，不丢失。
+    actual: batch-1 至 batch-5 全部观察到。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-batching-backpressure/result.json
+      - evidence/scenarios/rabbitmq-source-batching-backpressure/connect-status.json
+  - id: rabbitmq-source-schema-evolution
+    dimension: schema_evolution
+    status: NOT_APPLICABLE
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: 原生 value schema 固定为 BYTES_SCHEMA，不产生或演进业务 schema。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-schema-evolution/static-rationale.txt
+      - evidence/static/bytecode-observations.txt
+  - id: rabbitmq-source-observability-operations
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: REST 与 worker log 提供可定位的 connector/task 运行状态。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: connector/task RUNNING，日志包含连接器名称。
+    actual: status 与日志均满足预期，observable 消息正常消费。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-observability-operations/result.json
+      - evidence/scenarios/rabbitmq-source-observability-operations/connect-status.json
+      - evidence/environment/connect-worker.log
+  - id: rabbitmq-source-external-system-recovery
+    dimension: external_system_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: RabbitMQ 短暂不可用后验证自动恢复和拓扑重建。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: RabbitMQ 恢复后 after-rabbit-outage 消息进入 Kafka。
+    actual: pause 5 秒并恢复后消息成功投递。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-external-system-recovery/result.json
+      - evidence/scenarios/rabbitmq-source-external-system-recovery/connect-status.json
+      - evidence/environment/rabbitmq.log
+  - id: rabbitmq-source-connect-worker-recovery
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: Connect worker 重启后验证 connector/task 恢复。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: worker 重启后 connector/task RUNNING，after-worker-restart 到达 Kafka。
+    actual: worker 重启后消息成功投递。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-connect-worker-recovery/result.json
+      - evidence/scenarios/rabbitmq-source-connect-worker-recovery/connect-status.json
+      - evidence/environment/connect-worker.log
+  - id: rabbitmq-source-kafka-recovery
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rationale: Kafka 暂停期间保留 RabbitMQ delivery，恢复后验证继续投递。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    expected: Kafka 恢复后 after-kafka-outage 消息到达目标 topic。
+    actual: Kafka pause 5 秒并恢复后消息成功投递。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-kafka-recovery/result.json
+      - evidence/scenarios/rabbitmq-source-kafka-recovery/connect-status.json
+      - evidence/environment/kafka.log

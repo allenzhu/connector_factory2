@@ -1,0 +1,6 @@
+The source record value is always Schema.BYTES_SCHEMA and the key is a nullable
+STRING derived from AMQP messageId. No schema registry, schema generator, or schema
+evolution policy is present in the archive. Schema evolution is therefore
+NOT_APPLICABLE to the connector's native mapping; raw bytes are intentionally
+preserved. Static evidence: evidence/static/bytecode-observations.txt and the
+data-mapping result at evidence/scenarios/rabbitmq-source-data-mapping/result.json.

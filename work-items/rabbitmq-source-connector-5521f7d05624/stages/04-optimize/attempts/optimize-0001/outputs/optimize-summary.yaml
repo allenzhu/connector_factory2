@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: RabbitMQ Source Connector 1.8.11 已完成依赖收敛、干净构建、格式、静态、动态加载和 distribution 检查。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/rabbitmq-source-connector
+before_project_fingerprint: 14a56b9bdc23548e04e6de8fb7b1a079cb59266b4bf24861108f131484cb8e0a
+after_project_fingerprint: e470191b7013dd6aa46bbf39a4066b25f3b4acbe5cd39a6dac9b2f5ece5f505a
+changed_file_count: 2
+key_findings:
+  - 生产模块显式声明 jackson-core，并与 Jackson 2.18.2 版本管理保持一致。
+  - 干净 Maven 构建、生产依赖分析、SpotBugs、动态类加载和 distribution 校验均通过。
+  - Evaluate 的全部基线场景和 e2e-tests 文件未修改；完整 E2E 留给后续阶段。
+issues: []

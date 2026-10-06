@@ -1,0 +1,33 @@
+schema_version: 1
+status: SUCCEEDED
+summary: >-
+  原始 Confluent RabbitMQ source connector 已在匹配的 Confluent Connect runtime 中发现并启动；
+  9 个适用行为场景通过，2 个维度按连接器原生语义标记为不适用，无阻塞或原始失败。
+source_zip_sha256: 5521f7d056245c9e8b0a3adeee92ecc044d68b12f06349f78f523dbe87e2e855
+test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-5f9cmvwj/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/stages/02-evaluate/attempts/evaluate-0001/evidence
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: '3.9.1'
+  external_system: rabbitmq:4.1.8-management-alpine
+  evidence:
+    - evidence/environment/runtime.yaml
+    - evidence/environment/connect-version.json
+    - evidence/environment/original-test-command.txt
+    - evidence/environment/cleanup.json
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 9
+  NOT_APPLICABLE: 2
+  ORIGINAL_FAILED: 0
+  BLOCKED: 0
+issues: []

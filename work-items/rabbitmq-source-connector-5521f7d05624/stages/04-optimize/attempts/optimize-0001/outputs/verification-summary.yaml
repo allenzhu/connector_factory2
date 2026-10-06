@@ -1,0 +1,64 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipTests
+    exit_code: 0
+    summary: 五模块 reactor 干净构建成功。
+    evidence:
+      - evidence/build/maven-clean-verify-final.log
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B -pl kafka-connect-rabbitmq-common,kafka-connect-rabbitmq -am dependency:tree -Dverbose && dependency:analyze -DignoreNonCompile=true
+    exit_code: 0
+    summary: 生产模块依赖树解析成功，直接依赖分析无问题；E2E 传递测试依赖按阶段边界保留。
+    evidence:
+      - evidence/compatibility/dependency-convergence-final.log
+      - evidence/compatibility/dependency-analyze-final.log
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 default RemoveUnusedImports plus AutoFormat dry-run and Java whitespace scan
+    exit_code: 0
+    summary: 默认 OpenRewrite dry-run 无待应用补丁，Java whitespace/line-length 扫描通过；MagicFormatting 工具 warning 已保留证据。
+    evidence:
+      - evidence/static/openrewrite-format-final.log
+      - evidence/static/formatting-whitespace-check.log
+      - evidence/changes/formatting-review.md
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B test -pl kafka-connect-rabbitmq-common,kafka-connect-rabbitmq -am
+    exit_code: 0
+    summary: 生产模块测试阶段成功，当前两个生产模块均无单元测试源。
+    evidence:
+      - evidence/tests/unit-tests-final.log
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B -pl kafka-connect-rabbitmq-common,kafka-connect-rabbitmq -am com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs -DskipTests -Dspotbugs.effort=Max -Dspotbugs.threshold=High
+    exit_code: 0
+    summary: 两个生产模块 SpotBugs 高阈值分析无 bug，旧包名和异常日志审计通过。
+    evidence:
+      - evidence/static/spotbugs-final.log
+      - evidence/static/reference-audit-final.log
+  - id: dynamic_loading
+    status: PASSED
+    method: JShell 17 against distribution ZIP-only connector jars and Kafka Connect dependency classpath
+    exit_code: 0
+    summary: ZIP-only 动态加载确认迁移后的 Connector/Task、版本、taskClass 和 SMT 入口，旧 Confluent 类不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading-final.log
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP listing, SHA-256 and required entry audit
+    exit_code: 0
+    summary: distribution ZIP 完整可解压，包含两个迁移后的模块 JAR、依赖、manifest 和配置入口。
+    evidence:
+      - evidence/distribution/distribution-validation-final.log
+distribution:
+  path: distribution/target/rabbitmq-source-connector-1.8.11.zip
+  sha256: 29ef63038875118312a5a6fb5c1173700854ba8ca44a71749007e73005df5878
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/distribution-validation-final.log

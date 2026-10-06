@@ -1,0 +1,12 @@
+Magic component mapping evidence for rabbitmq-source-connector 1.8.11.
+
+The Init inventory identifies two plugin-owned implementation archives:
+- confluentinc-kafka-connect-rabbitmq-1.8.11/lib/kafka-connect-rabbitmq-1.8.11.jar
+- confluentinc-kafka-connect-rabbitmq-1.8.11/lib/kafka-connect-rabbitmq-common-1.8.11.jar
+
+Each archive is restored into its own source module. The remaining Confluent
+licensing archives are not referenced by production source after license calls
+were removed and are excluded from the rewritten distribution. The two
+connect-utils archives were inspected for references; the small queue helper
+used by the connector was replaced by RecordBuffer in the implementation
+module, so neither binary is retained.
