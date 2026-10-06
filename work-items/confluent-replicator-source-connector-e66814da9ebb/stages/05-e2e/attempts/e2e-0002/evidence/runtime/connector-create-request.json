@@ -1,0 +1,19 @@
+{
+  "name": "cf2-replicator-e2e-0002",
+  "config": {
+    "connector.class": "io.automq.connect.replicator.ReplicatorSourceConnector",
+    "tasks.max": "2",
+    "src.kafka.bootstrap.servers": "broker:9092",
+    "dest.kafka.bootstrap.servers": "broker:9092",
+    "topic.whitelist": "source.orders,source.ordered,source.batch",
+    "topic.rename.format": "replica.${topic}",
+    "topic.auto.create": "true",
+    "topic.preserve.partitions": "true",
+    "provenance.header.enable": "true",
+    "offset.start": "connect",
+    "consumer.poll.timeout.interval.ms": "1000",
+    "src.key.converter": "io.automq.connect.replicator.util.ByteArrayConverter",
+    "src.value.converter": "io.automq.connect.replicator.util.ByteArrayConverter",
+    "src.header.converter": "io.automq.connect.replicator.util.ByteArrayConverter"
+  }
+}

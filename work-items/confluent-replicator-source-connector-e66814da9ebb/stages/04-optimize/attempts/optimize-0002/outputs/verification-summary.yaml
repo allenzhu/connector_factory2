@@ -1,0 +1,75 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipTests -DskipITs
+    exit_code: 0
+    summary: 七个 reactor 项目完成干净编译、测试编译、打包与 distribution 生成。
+    evidence:
+      - evidence/build/maven-clean-verify.log
+  - id: dependency_convergence
+    status: PASSED
+    method: Maven Enforcer 3.5.0 dependencyConvergence
+    exit_code: 0
+    summary: 全部 reactor 模块通过依赖收敛规则。
+    evidence:
+      - evidence/build/dependency-convergence.log
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 dryRunNoFork with MagicFormatting plus source audit
+    exit_code: 0
+    summary: 新增源码无格式建议；两项既有 ConfigDef 极端缩进误报保留完整诊断且未写回。
+    evidence:
+      - evidence/static/openrewrite-format.log
+      - evidence/static/openrewrite-format-summary.md
+      - evidence/static/openrewrite.patch
+      - evidence/static/reference-audit.md
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B -pl e2e-tests -am test
+    exit_code: 0
+    summary: 两项既有基线测试与两项新增 repair 回归测试共四项全部通过。
+    evidence:
+      - evidence/tests/unit-tests.log
+  - id: static_analysis
+    status: PASSED
+    method: SpotBugs Maven Plugin 4.9.8.3 Max/High plus package and exception-log audit
+    exit_code: 0
+    summary: 四个生产模块为 0 BugInstance、0 Error，旧包名和异常消息日志审计通过。
+    evidence:
+      - evidence/static/spotbugs-high.log
+      - evidence/static/reference-audit.md
+  - id: dynamic_loading
+    status: PASSED
+    method: Java 17 JShell against distribution ZIP plugin jars and Kafka Connect 3.9.1 dependencies
+    exit_code: 0
+    summary: 迁移后的 Connector/Task 可加载且版本正确，旧 Confluent Connector 入口不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading.log
+      - evidence/compatibility/dynamic-loading.md
+      - evidence/compatibility/dependency-classpath.txt
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP entry safety, symlink, required-entry and SHA-256 audit
+    exit_code: 0
+    summary: ZIP 完整、单一根目录、无不安全路径或符号链接，必需条目齐全并已在验证后清理。
+    evidence:
+      - evidence/distribution/zip-integrity.log
+      - evidence/distribution/distribution-validation.log
+      - evidence/distribution/zip-listing.txt
+      - evidence/distribution/extracted-files.txt
+      - evidence/distribution/sha256.txt
+      - evidence/distribution/sha256-shasum-locale-failure.log
+distribution:
+  path: distribution/target/confluent-replicator-source-connector-8.3.2.zip
+  sha256: 82484cd092da94993764afa94486c5483c43f810e1d87f03b88bca68f5ef7248
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/zip-integrity.log
+    - evidence/distribution/distribution-validation.log
+    - evidence/distribution/zip-listing.txt
+    - evidence/distribution/extracted-files.txt
+    - evidence/distribution/sha256.txt

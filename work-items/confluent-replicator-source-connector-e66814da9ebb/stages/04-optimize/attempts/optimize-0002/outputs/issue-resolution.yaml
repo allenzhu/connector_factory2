@@ -1,0 +1,61 @@
+schema_version: 1
+mode: repair
+source_e2e_attempt: e2e-0001
+source_issue_ids:
+  - E2E-REPLICATOR-OFFSET-RECOVERY-001
+  - E2E-REPLICATOR-PARTITION-PRESERVATION-001
+  - E2E-REPLICATOR-TASK-STARVATION-001
+resolutions:
+  - issue_id: E2E-REPLICATOR-OFFSET-RECOVERY-001
+    status: RESOLVED
+    summary: Task 启动时读取 Kafka Connect 已提交 source offset，并从 offset+1 继续消费。
+    changed_files:
+      - connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnectorConfig.java
+      - connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceTask.java
+      - e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+    regression_tests:
+      - e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+    verification_checks:
+      - clean_build
+      - unit_tests
+      - static_analysis
+      - dynamic_loading
+    evidence:
+      - evidence/changes/E2E-REPLICATOR-OFFSET-RECOVERY-001.md
+      - evidence/tests/unit-tests.log
+  - issue_id: E2E-REPLICATOR-PARTITION-PRESERVATION-001
+    status: RESOLVED
+    summary: Connector 在 Task 启动前创建或扩展目标 topic，并验证分区数满足源 topic 要求。
+    changed_files:
+      - connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnector.java
+      - connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnectorConfig.java
+      - connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceTask.java
+      - e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+    regression_tests:
+      - e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+    verification_checks:
+      - clean_build
+      - unit_tests
+      - dynamic_loading
+      - distribution
+    evidence:
+      - evidence/changes/E2E-REPLICATOR-PARTITION-PRESERVATION-001.md
+      - evidence/tests/unit-tests.log
+      - evidence/distribution/distribution-validation.log
+  - issue_id: E2E-REPLICATOR-TASK-STARVATION-001
+    status: RESOLVED
+    summary: 缺失目标分区在 Task 启动前被补齐，避免 producer metadata 等待阻塞同 Task 其他分区。
+    changed_files:
+      - connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnector.java
+      - connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnectorConfig.java
+      - e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+    regression_tests:
+      - e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+    verification_checks:
+      - clean_build
+      - unit_tests
+      - static_analysis
+      - distribution
+    evidence:
+      - evidence/changes/E2E-REPLICATOR-TASK-STARVATION-001.md
+      - evidence/tests/unit-tests.log

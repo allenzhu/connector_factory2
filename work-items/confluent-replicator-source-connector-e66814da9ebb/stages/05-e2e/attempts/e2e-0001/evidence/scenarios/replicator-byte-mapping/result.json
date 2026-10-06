@@ -1,0 +1,15 @@
+{
+  "scenario_id": "replicator-byte-mapping",
+  "status": "FAILED",
+  "expected": "两条记录的 key/value/header 保留，目标 topic 重命名并新增 provenance header。",
+  "actual": "源 topic 收到两条记录，但目标 topic 只有 partition 0；order-2 位于源 partition 1，未能交付。order-1 的 key/value/header/provenance 保留。",
+  "source_records": 2,
+  "target_records": 1,
+  "target_partitions": 1,
+  "evidence": [
+    "input.txt",
+    "source-output.txt",
+    "output.txt",
+    "connect-status.json"
+  ]
+}

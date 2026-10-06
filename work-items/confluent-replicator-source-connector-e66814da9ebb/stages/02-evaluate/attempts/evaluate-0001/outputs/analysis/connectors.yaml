@@ -1,0 +1,26 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: >-
+    ZIP 根目录 manifest.json 明确声明 owner 为 Confluent, Inc.、发行名称为
+    Confluent Kafka Replicator、许可证为 Confluent Software Evaluation License，
+    下载 URI 也位于 Confluent Hub 官方域名；因此这是 Confluent 发行包，而非仅仅
+    依赖 io.confluent.* 的开源包。
+  evidence:
+    - evidence/static/package-manifest.json
+    - evidence/source-verification.yaml
+connectors:
+  - class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    type: source
+    task_class: io.confluent.connect.replicator.ReplicatorSourceTask
+    version: 8.3.2
+    discovery:
+      mechanisms:
+        - reflection_scan
+        - connect_rest_plugin_listing
+      service_loader_manifest_present: false
+      evidence:
+        - evidence/static/classes.txt
+        - evidence/static/service-loader.txt
+        - evidence/environment/connector-plugins.json
+        - evidence/static/public-api.txt

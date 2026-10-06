@@ -1,0 +1,104 @@
+diff --git a/work-items/confluent-replicator-source-connector-e66814da9ebb/project/confluent-replicator-source-connector/connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnectorConfig.java b/work-items/confluent-replicator-source-connector-e66814da9ebb/project/confluent-replicator-source-connector/connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnectorConfig.java
+index 1fefd15..9376413 100644
+--- a/work-items/confluent-replicator-source-connector-e66814da9ebb/project/confluent-replicator-source-connector/connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnectorConfig.java
++++ b/work-items/confluent-replicator-source-connector-e66814da9ebb/project/confluent-replicator-source-connector/connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnectorConfig.java
+@@ -31,42 +31,42 @@ org.openrewrite.config.CompositeRecipe
+     public static final String TASKS_MAX = "tasks.max";
+ 
+     public static final ConfigDef CONFIG_DEF = new ConfigDef()
+-        .define(SOURCE_BOOTSTRAP_SERVERS, ConfigDef.Type.STRING, ConfigDef.Importance.HIGH,
+-            "Source Kafka bootstrap servers")
+-        .define(DESTINATION_BOOTSTRAP_SERVERS, ConfigDef.Type.STRING, ConfigDef.Importance.HIGH,
+-            "Destination Kafka bootstrap servers")
+-        .define(TOPIC_WHITELIST, ConfigDef.Type.LIST, "", ConfigDef.Importance.MEDIUM,
+-            "Topics to replicate")
+-        .define(TOPIC_BLACKLIST, ConfigDef.Type.LIST, "", ConfigDef.Importance.LOW,
+-            "Topics to exclude")
+-        .define(TOPIC_REGEX, ConfigDef.Type.STRING, null, ConfigDef.Importance.LOW,
+-            "Topic selection regular expression")
+-        .define(TOPIC_RENAME_FORMAT, ConfigDef.Type.STRING, "${topic}", ConfigDef.Importance.MEDIUM,
+-            "Destination topic format")
+-        .define(TOPIC_AUTO_CREATE, ConfigDef.Type.BOOLEAN, true, ConfigDef.Importance.LOW,
+-            "Create destination topics")
+-        .define(TOPIC_PRESERVE_PARTITIONS, ConfigDef.Type.BOOLEAN, true, ConfigDef.Importance.LOW,
+-            "Preserve source partitions")
+-        .define(TOPIC_POLL_INTERVAL_MS, ConfigDef.Type.INT, 30000, ConfigDef.Importance.LOW,
+-            "Topic metadata refresh interval")
+-        .define(CONSUMER_POLL_TIMEOUT_MS, ConfigDef.Type.INT, 1000, ConfigDef.Importance.LOW,
+-            "Consumer poll timeout")
+-        .define(PROVENANCE_HEADER_ENABLE, ConfigDef.Type.BOOLEAN, false, ConfigDef.Importance.LOW,
+-            "Add a provenance header")
+-        .define(OFFSET_START, ConfigDef.Type.STRING, "connect", ConfigDef.Importance.LOW,
+-            "Offset start policy")
+-        .define(SOURCE_KEY_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
+-            ConfigDef.Importance.LOW, "Source key converter")
+-        .define(SOURCE_VALUE_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
+-            ConfigDef.Importance.LOW, "Source value converter")
+-        .define(SOURCE_HEADER_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
+-            ConfigDef.Importance.LOW, "Source header converter")
+-        .define(KEY_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
+-            ConfigDef.Importance.LOW, "Destination key converter")
+-        .define(VALUE_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
+-            ConfigDef.Importance.LOW, "Destination value converter")
+-        .define(HEADER_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
+-            ConfigDef.Importance.LOW, "Destination header converter");
++                                                              .define(SOURCE_BOOTSTRAP_SERVERS, ConfigDef.Type.STRING, ConfigDef.Importance.HIGH,
++                                                                  "Source Kafka bootstrap servers")
++                                                              .define(DESTINATION_BOOTSTRAP_SERVERS, ConfigDef.Type.STRING, ConfigDef.Importance.HIGH,
++                                                                  "Destination Kafka bootstrap servers")
++                                                              .define(TOPIC_WHITELIST, ConfigDef.Type.LIST, "", ConfigDef.Importance.MEDIUM,
++                                                                  "Topics to replicate")
++                                                              .define(TOPIC_BLACKLIST, ConfigDef.Type.LIST, "", ConfigDef.Importance.LOW,
++                                                                  "Topics to exclude")
++                                                              .define(TOPIC_REGEX, ConfigDef.Type.STRING, null, ConfigDef.Importance.LOW,
++                                                                  "Topic selection regular expression")
++                                                              .define(TOPIC_RENAME_FORMAT, ConfigDef.Type.STRING, "${topic}", ConfigDef.Importance.MEDIUM,
++                                                                  "Destination topic format")
++                                                              .define(TOPIC_AUTO_CREATE, ConfigDef.Type.BOOLEAN, true, ConfigDef.Importance.LOW,
++                                                                  "Create destination topics")
++                                                              .define(TOPIC_PRESERVE_PARTITIONS, ConfigDef.Type.BOOLEAN, true, ConfigDef.Importance.LOW,
++                                                                  "Preserve source partitions")
++                                                              .define(TOPIC_POLL_INTERVAL_MS, ConfigDef.Type.INT, 30000, ConfigDef.Importance.LOW,
++                                                                  "Topic metadata refresh interval")
++                                                              .define(CONSUMER_POLL_TIMEOUT_MS, ConfigDef.Type.INT, 1000, ConfigDef.Importance.LOW,
++                                                                  "Consumer poll timeout")
++                                                              .define(PROVENANCE_HEADER_ENABLE, ConfigDef.Type.BOOLEAN, false, ConfigDef.Importance.LOW,
++                                                                  "Add a provenance header")
++                                                              .define(OFFSET_START, ConfigDef.Type.STRING, "connect", ConfigDef.Importance.LOW,
++                                                                  "Offset start policy")
++                                                              .define(SOURCE_KEY_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
++                                                                  ConfigDef.Importance.LOW, "Source key converter")
++                                                              .define(SOURCE_VALUE_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
++                                                                  ConfigDef.Importance.LOW, "Source value converter")
++                                                              .define(SOURCE_HEADER_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
++                                                                  ConfigDef.Importance.LOW, "Source header converter")
++                                                              .define(KEY_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
++                                                                  ConfigDef.Importance.LOW, "Destination key converter")
++                                                              .define(VALUE_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
++                                                                  ConfigDef.Importance.LOW, "Destination value converter")
++                                                              .define(HEADER_CONVERTER, ConfigDef.Type.CLASS, ByteArrayConverter.class,
++                                                                  ConfigDef.Importance.LOW, "Destination header converter");
+ 
+     public ReplicatorSourceConnectorConfig(Map<String, ?> values) {
+         super(CONFIG_DEF, values);
+
+diff --git a/work-items/confluent-replicator-source-connector-e66814da9ebb/project/confluent-replicator-source-connector/connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceTaskConfig.java b/work-items/confluent-replicator-source-connector-e66814da9ebb/project/confluent-replicator-source-connector/connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceTaskConfig.java
+index c13b2a4..a98e95d 100644
+--- a/work-items/confluent-replicator-source-connector-e66814da9ebb/project/confluent-replicator-source-connector/connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceTaskConfig.java
++++ b/work-items/confluent-replicator-source-connector-e66814da9ebb/project/confluent-replicator-source-connector/connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceTaskConfig.java
+@@ -8,10 +8,10 @@ org.openrewrite.config.CompositeRecipe
+     public static final String ASSIGNED_PARTITIONS = "assigned.partitions";
+ 
+     private static final ConfigDef TASK_CONFIG_DEF = new ConfigDef(ReplicatorSourceConnectorConfig.CONFIG_DEF)
+-        .define(TASK_ID, ConfigDef.Type.STRING, "0", ConfigDef.Importance.HIGH,
+-            "Stable task identifier")
+-        .define(ASSIGNED_PARTITIONS, ConfigDef.Type.STRING, "", ConfigDef.Importance.HIGH,
+-            "Topic partitions assigned to this task");
++                                                                                                              .define(TASK_ID, ConfigDef.Type.STRING, "0", ConfigDef.Importance.HIGH,
++                                                                                                                  "Stable task identifier")
++                                                                                                              .define(ASSIGNED_PARTITIONS, ConfigDef.Type.STRING, "", ConfigDef.Importance.HIGH,
++                                                                                                                  "Topic partitions assigned to this task");
+ 
+     public ReplicatorSourceTaskConfig(Map<String, ?> values) {
+         super(TASK_CONFIG_DEF, values);
+

@@ -1,0 +1,22 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/connect-replicator-8.3.2.jar
+    classification: plugin_owned
+    source_module: connect-replicator
+    rationale: 该 JAR 包含 Evaluate 识别的 Connector、Task 及其核心实现，已恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/replicator-common-8.3.2.jar
+    classification: plugin_owned
+    source_module: replicator-common
+    rationale: 该 JAR 的 Maven 元数据和 Replicator 工具类表明它是插件自有组件，已恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/replicator-rest-extension-8.3.2.jar
+    classification: plugin_owned
+    source_module: replicator-rest-extension
+    rationale: 该 JAR 包含 Replicator REST 监控实体，已恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/timestamp-interceptor-8.3.2.jar
+    classification: plugin_owned
+    source_module: timestamp-interceptor
+    rationale: 该 JAR 的时间戳偏移模型属于插件自有实现，已恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt]

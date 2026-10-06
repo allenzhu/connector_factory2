@@ -1,0 +1,10 @@
+{
+  "scenario_id": "replicator-task-assignment",
+  "status": "PASSED",
+  "expected": "两个源 partition 分别且只分配给 task 0 和 task 1，两个 Task 为 RUNNING。",
+  "actual": "task 0 分配 source.orders-0/source.ordered-0，task 1 分配 source.orders-1/source.batch-0；两个 Task 均为 RUNNING。",
+  "evidence": [
+    "task-assignment.log",
+    "connect-status.json"
+  ]
+}

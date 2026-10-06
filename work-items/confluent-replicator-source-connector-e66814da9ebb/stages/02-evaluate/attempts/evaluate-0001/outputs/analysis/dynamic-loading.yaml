@@ -1,0 +1,64 @@
+schema_version: 1
+service_loaders:
+  - service: org.apache.kafka.connect.transforms.Transformation
+    providers_source: lib/connect-transforms-8.3.2-ce.jar
+    behavior: >-
+      worker 扫描 bundled SMT 时尝试 ServiceLoader 实例化；固定 7.9.6 runtime 中部分
+      provider 因 Kafka API 二进制不兼容失败。
+    evidence: [evidence/environment/connect-worker.log]
+reflection_sites:
+  - owner: Kafka Connect plugin scanner
+    target: io.confluent.connect.replicator.ReplicatorSourceConnector
+    behavior: >-
+      Connector JAR 没有 Connector ServiceLoader 描述符，worker 通过反射扫描发现并注册
+      ReplicatorSource/ReplicatorSourceConnector alias。
+    evidence:
+      - evidence/static/service-loader.txt
+      - evidence/environment/connect-worker.log
+class_name_configs:
+  - name: src.key.converter
+    default: io.confluent.connect.replicator.util.ByteArrayConverter
+  - name: src.value.converter
+    default: io.confluent.connect.replicator.util.ByteArrayConverter
+  - name: src.header.converter
+    default: io.confluent.connect.replicator.util.ByteArrayConverter
+  - name: key.converter
+    default: io.confluent.connect.replicator.util.ByteArrayConverter
+  - name: value.converter
+    default: io.confluent.connect.replicator.util.ByteArrayConverter
+  - name: header.converter
+    default: io.confluent.connect.replicator.util.ByteArrayConverter
+  - name: schema.subject.translator.class
+    default: null
+manifest_entries:
+  - source: manifest.json
+    name: kafka-connect-replicator
+    version: 8.3.2
+    component_types: [source]
+  - source: lib/connect-replicator-8.3.2.jar!/META-INF/MANIFEST.MF
+    build_jdk: 17.0.20
+resources:
+  - etc/quickstart-replicator.properties
+  - manifest.json
+risks:
+  - id: bundled-connect-api-skew
+    severity: high
+    summary: >-
+      8.3.2 ZIP 内置 Connect transforms 与固定原始 runtime 7.9.6 API 不兼容，
+      插件扫描记录完整 NoSuchMethodError；启用这些 SMT 会失败。
+    evidence: [evidence/environment/connect-worker.log]
+  - id: reflection-only-connector-discovery
+    severity: medium
+    summary: >-
+      Connector 未提供 org.apache.kafka.connect.connector.Connector ServiceLoader 文件；
+      若未来 worker 仅允许 service_load discovery，该类不会被发现。
+    evidence:
+      - evidence/static/service-loader.txt
+      - evidence/environment/connect-worker.log
+inspection_evidence:
+  - evidence/static/package-manifest.json
+  - evidence/static/connect-replicator-manifest.txt
+  - evidence/static/classes.txt
+  - evidence/static/public-api.txt
+  - evidence/environment/config-validation.json
+  - evidence/environment/connect-worker.log

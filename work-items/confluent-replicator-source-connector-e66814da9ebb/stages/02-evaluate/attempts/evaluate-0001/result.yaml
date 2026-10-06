@@ -1,0 +1,98 @@
+schema_version: 1
+work_item_id: confluent-replicator-source-connector-e66814da9ebb
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-10-06T05:56:09.947679Z'
+finished_at: '2026-10-06T06:45:21.764383Z'
+summary: Confluent Replicator 8.3.2 原始 ZIP 已在匹配的 Confluent Kafka Connect 7.9.6 runtime
+  中被发现，Connector 与两个 Task 均成功启动；固定原始 runtime 的手工 动态场景完成 8 个基线通过、3 个不适用和 1 个原始兼容性失败，无
+  BLOCKED 场景。 可复用 Maven harness 已执行并保存证据；其在 Connect 容器重启后的状态轮询处超时， 不改变已由独立原始 runtime
+  证实的 Replicator 行为结论。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: 46f51c3a614510984f0875f1dbb043c1e73fd4363b1f22a9f24f03bb94d9f9f1
+- path: outputs/analysis/configuration.yaml
+  sha256: 4e817ffd0614129207a37c4a945ccebf3a62369eff3e42465a614555b355511f
+- path: outputs/analysis/connectors.yaml
+  sha256: 1ce32220ae6b33ec2a737ce1d3a67a0aaa06167343ec2a62a52e7a70b771bc0b
+- path: outputs/analysis/dependencies.yaml
+  sha256: 7d5615a76b968fab4a653fda97245726a20a81f12cb2ff14d1fbce8c9408c489
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: 03ac0ca2cc9dfb9983332eb5946079ab65aaebfa42d2443d170cf1dce4427c37
+- path: outputs/behavior-baseline.yaml
+  sha256: 5a0fab68378f604328b7b7ac75d51e44a299cba744a2a90c5d6d38202f214f33
+- path: outputs/dimension-assessment.yaml
+  sha256: 41d4a7057df612f2e118fb521e20363401971db06a7943fc02f007cd5e8b1fa5
+- path: outputs/e2e-tests/pom.xml
+  sha256: d6c23d2b7c0afa14941b4c8bfd7de2869edbcc2fc0d6d7977f6fb057348cde75
+- path: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+  sha256: 813a4f692646f3bc73ff5874517f97203aaff0e48f32a8d44d5cc21cdd2605cb
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: c502fcbec0623766d4230527ed091192a4b9a813534f2b80487d7ae647964b32
+- path: outputs/normalization-rules.yaml
+  sha256: d444b49bb5b5dd79c5126c462fac92a4f004ef1f6721cf8786ef962f15b861d8
+- path: outputs/original-test-summary.yaml
+  sha256: 83c2b153e7e50ebdf4b83e4d8547c5b39321ae6e484dfddab9c1f297842768f9
+- path: outputs/scenario-catalog.yaml
+  sha256: 35e891dc335caaee959a767d2b32999cc7409e9b8f6f0d62b287a577aa51a29b
+evidence:
+- path: evidence/environment/config-validation.json
+- path: evidence/environment/connect-env.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/connector-plugins.json
+- path: evidence/environment/docker-version.txt
+- path: evidence/environment/images.txt
+- path: evidence/environment/kafka-broker.log
+- path: evidence/environment/kafka-env.json
+- path: evidence/environment/manual-commands.txt
+- path: evidence/scenarios/batching-config.json
+- path: evidence/scenarios/batching-consume.log
+- path: evidence/scenarios/batching-status.json
+- path: evidence/scenarios/batching-topic-create.log
+- path: evidence/scenarios/connect-worker-recovery-consume.log
+- path: evidence/scenarios/connect-worker-recovery-status.json
+- path: evidence/scenarios/connect-worker-recovery.log
+- path: evidence/scenarios/data-mapping-consume.log
+- path: evidence/scenarios/data-mapping-status.json
+- path: evidence/scenarios/data-mapping-topic.txt
+- path: evidence/scenarios/delivery-ordering-config.json
+- path: evidence/scenarios/delivery-ordering-consume.log
+- path: evidence/scenarios/delivery-ordering-status.json
+- path: evidence/scenarios/delivery-ordering-topic-create.log
+- path: evidence/scenarios/external-system-alter.log
+- path: evidence/scenarios/external-system-dest-config.txt
+- path: evidence/scenarios/external-system-source-config.txt
+- path: evidence/scenarios/external-system-status.json
+- path: evidence/scenarios/kafka-recovery-broker.log
+- path: evidence/scenarios/kafka-recovery-connect.log
+- path: evidence/scenarios/kafka-recovery-consume.log
+- path: evidence/scenarios/kafka-recovery-start.log
+- path: evidence/scenarios/kafka-recovery-status.json
+- path: evidence/scenarios/kafka-recovery-stop.log
+- path: evidence/scenarios/offset-recovery-after.log
+- path: evidence/scenarios/offset-recovery-before.log
+- path: evidence/scenarios/offset-recovery-restart.json
+- path: evidence/scenarios/offset-recovery-status.json
+- path: evidence/scenarios/task-assignment-status.json
+- path: evidence/scenarios/task-assignment.log
+- path: evidence/source-verification.yaml
+- path: evidence/static/classes.txt
+- path: evidence/static/connect-replicator-manifest.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/package-manifest.json
+- path: evidence/static/pom.properties
+- path: evidence/static/public-api.txt
+- path: evidence/static/quickstart.properties
+- path: evidence/static/service-loader.txt
+- path: evidence/test-run/batching.log
+- path: evidence/test-run/connector-plugins.json
+- path: evidence/test-run/data-mapping.log
+- path: evidence/test-run/delivery-ordering.log
+- path: evidence/test-run/exit-code.txt
+- path: evidence/test-run/initial-status.json
+- path: evidence/test-run/maven.log
+- path: evidence/test-run/offset-recovery.log
+- path: evidence/test-run/task-assignment.log
+issues: []
+project_fingerprint: null

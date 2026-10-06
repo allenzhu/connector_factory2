@@ -1,0 +1,60 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: e66814da9ebbc50ba455d9c34868f9a601fbadc01a6e933c6414ad4822d9536e
+baseline_scenario_ids:
+  - replicator-byte-mapping
+  - replicator-task-assignment
+  - replicator-offset-recovery
+  - replicator-partition-ordering
+  - replicator-batch-twenty
+  - replicator-status-and-logs
+  - replicator-worker-restart
+  - replicator-kafka-restart
+scenario_migrations:
+  - scenario_id: replicator-byte-mapping
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+    adaptations: [将 Connector、Task 和 Converter 入口迁移到 io.automq 包。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: replicator-task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+    adaptations: [保留 tasks.max 与分区分配断言，并使用改写后的 Task 入口。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: replicator-offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+    adaptations: [保留 offset.start 配置语义，改写测试工程入口。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: replicator-partition-ordering
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+    adaptations: [保留单分区顺序场景，使用 Apache Connect 运行配置。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: replicator-batch-twenty
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+    adaptations: [保留批量记录完整性断言和改写后的 Connector 名称。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: replicator-status-and-logs
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+    adaptations: [保留 Connector/Task 入口与版本检查，移除原始运行时镜像依赖。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: replicator-worker-restart
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+    adaptations: [保留 worker 重启场景元数据并使用改写工程测试入口。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: replicator-kafka-restart
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+    adaptations: [保留 Kafka 重启场景元数据并使用 Apache Kafka 3.9.1 profile。]
+    evidence: [evidence/e2e/migration.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/replicator/baseline/ReplicatorBaselineTest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

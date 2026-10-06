@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+summary: 已修复目标分区同步、Kafka Connect offset 恢复及其引发的 Task 饥饿问题，并通过全部工程检查。
+magic_attempt: magic-0001
+e2e_attempt: e2e-0001
+project_root: project/confluent-replicator-source-connector
+before_project_fingerprint: 48aa801f6bf9850aed39b369a0a0f47cc370b21e90b2caf24dafc72aa6aa4395
+after_project_fingerprint: 8d17499cda130041669a12080a71996d92d54c3df3f1bff545cad0cd14593f59
+changed_file_count: 4
+key_findings:
+  - Connector 在分配 Task 前显式创建或扩展目标 topic，确保目标分区数不小于源分区数。
+  - Task 从 Kafka Connect offset store 恢复每个 assignment，并从已提交 offset 的下一条继续。
+  - 缺失目标分区导致 producer metadata 阻塞与同 Task 其他分区饥饿的根因已消除。
+  - 原有八个行为基线、断言和容差均未删除或放宽。
+issues: []

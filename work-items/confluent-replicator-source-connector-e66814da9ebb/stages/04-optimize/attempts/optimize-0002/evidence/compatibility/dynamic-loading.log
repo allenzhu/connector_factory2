@@ -1,0 +1,25 @@
+|  ???? JShell -- ?? 17.0.14
+|  ????????, ???: /help intro
+
+jshell> 
+jshell> Class.forName("io.automq.connect.replicator.ReplicatorSourceConnector")SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+$2 ==> class io.automq.connect.replicator.ReplicatorSourceConnector
+
+jshell> Class.forName("io.automq.connect.replicator.ReplicatorSourceTask")$3 ==> class io.automq.connect.replicator.ReplicatorSourceTask
+
+jshell> var connector = new ReplicatorSourceConnector()connector ==> io.automq.connect.replicator.ReplicatorSourceConnector@4bf558aa
+
+jshell> System.out.println("connector.version=" + connector.version())connector.version=8.3.2
+
+jshell> System.out.println("connector.taskClass=" + connector.taskClass().getName())connector.taskClass=io.automq.connect.replicator.ReplicatorSourceTask
+
+jshell> try {
+   ...>       Class.forName("io.confluent.connect.replicator.ReplicatorSourceConnector");
+   ...>       System.out.println("legacy.entrypoint=unexpectedly-loadable");
+   ...>     }} catch (ClassNotFoundException expected) {
+   ...>       System.out.println("legacy.entrypoint=not-loadable");
+   ...>     }legacy.entrypoint=not-loadable
+
+jshell> |  ??

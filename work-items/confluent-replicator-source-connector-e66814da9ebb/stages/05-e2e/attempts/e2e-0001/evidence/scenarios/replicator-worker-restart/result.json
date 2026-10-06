@@ -1,0 +1,13 @@
+{
+  "scenario_id": "replicator-worker-restart",
+  "status": "FAILED",
+  "expected": "Connect worker 重启后 seq-1..seq-6 各出现一次。",
+  "actual": "worker 重启后 Connector/Task 状态恢复 RUNNING，但 seq-1..seq-5 被重复发送三轮，seq-6 仅出现一次。",
+  "duplicates": ["seq-1", "seq-2", "seq-3", "seq-4", "seq-5"],
+  "evidence": [
+    "input.txt",
+    "output.txt",
+    "connect-status.json",
+    "worker.log"
+  ]
+}

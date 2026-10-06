@@ -1,0 +1,47 @@
+schema_version: 1
+work_item_id: confluent-replicator-source-connector-e66814da9ebb
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-06T07:14:30.884255Z'
+finished_at: '2026-10-06T07:25:47.053988Z'
+summary: 已完成 Replicator Source Connector 初始工程验证；依赖收敛、构建、格式诊断、单元测试、静态分析、动态加载和 distribution
+  检查均通过，未发现需要安全修改的残余问题。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: fefdb08e0792ea3ebd24214fcd02e5f0426c04d599518c8e47964f5ab242f5ec
+- path: outputs/change-set.yaml
+  sha256: 86612e49b3479c65396dc5783f5319330ceaa603900cf0928813ede4ccb9b0f6
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: b9c7b6e22aca863eec36e379b1aa92016b58a986f77d38f1af0169f0ae5ce510
+- path: outputs/project-fingerprint-after.txt
+  sha256: b1b40cc9392c1d5984306f53ba90f137c82f43c0c227f89a4fc758f4210dab90
+- path: outputs/project-fingerprint-before.txt
+  sha256: b1b40cc9392c1d5984306f53ba90f137c82f43c0c227f89a4fc758f4210dab90
+- path: outputs/verification-summary.yaml
+  sha256: 780b64ebd7c621a128ea52e00126280048d463a22075cab146525800e360f845
+evidence:
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/changes/baseline-review.md
+- path: evidence/changes/verification-command-index.md
+- path: evidence/compatibility/dependency-classpath-command.log
+- path: evidence/compatibility/dependency-classpath.txt
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/compatibility/dynamic-loading.md
+- path: evidence/distribution/distribution-validation.log
+- path: evidence/distribution/extracted-files.txt
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-integrity.log
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/openrewrite-format-summary.md
+- path: evidence/static/openrewrite-format.log
+- path: evidence/static/reference-audit.md
+- path: evidence/static/spotbugs-high.log
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: 48aa801f6bf9850aed39b369a0a0f47cc370b21e90b2caf24dafc72aa6aa4395

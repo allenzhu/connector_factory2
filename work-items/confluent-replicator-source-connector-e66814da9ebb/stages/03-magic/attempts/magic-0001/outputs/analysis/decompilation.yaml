@@ -1,0 +1,38 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: '0.152'
+  command: cfr --outputdir <temporary-dir> <jar> --silent true --comments false
+classes:
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/connect-replicator-8.3.2.jar
+    original_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    source_module: connect-replicator
+    source_path: connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-replicator.txt]
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/connect-replicator-8.3.2.jar
+    original_class: io.confluent.connect.replicator.ReplicatorSourceTask
+    source_module: connect-replicator
+    source_path: connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceTask.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-replicator.txt]
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/replicator-common-8.3.2.jar
+    original_class: io.confluent.connect.replicator.util.RegexValidator
+    source_module: replicator-common
+    source_path: replicator-common/src/main/java/io/automq/connect/replicator/util/RegexValidator.java
+    status: recovered
+    evidence: [evidence/decompilation/replicator-common.txt]
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/replicator-rest-extension-8.3.2.jar
+    original_class: io.confluent.connect.replicator.monitoring.entities.Metric
+    source_module: replicator-rest-extension
+    source_path: replicator-rest-extension/src/main/java/io/automq/connect/replicator/monitoring/entities/Metric.java
+    status: recovered
+    evidence: [evidence/decompilation/replicator-rest-extension.txt]
+  - archive_path: confluentinc-kafka-connect-replicator-8.3.2/lib/timestamp-interceptor-8.3.2.jar
+    original_class: io.confluent.connect.replicator.offsets.TimestampAndDelta
+    source_module: timestamp-interceptor
+    source_path: timestamp-interceptor/src/main/java/io/automq/connect/replicator/offsets/TimestampAndDelta.java
+    status: recovered
+    evidence: [evidence/decompilation/timestamp-interceptor.txt]
+source_recovery_complete: true
+unresolved_classes: []

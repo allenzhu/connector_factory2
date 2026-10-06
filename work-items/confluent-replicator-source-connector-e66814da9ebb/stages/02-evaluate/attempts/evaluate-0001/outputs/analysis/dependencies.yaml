@@ -1,0 +1,83 @@
+schema_version: 1
+inventory:
+  total_jars: 423
+  evidence:
+    - evidence/static/dependencies.txt
+dependencies:
+  - archive_path: lib/connect-replicator-8.3.2.jar
+    classification: plugin_component
+    coordinates: io.confluent:connect-replicator:8.3.2
+    confidence: high
+    evidence:
+      - evidence/static/pom.properties
+      - evidence/static/classes.txt
+  - archive_path: lib/replicator-common-8.3.2.jar
+    classification: plugin_component
+    coordinates: io.confluent:replicator-common:8.3.2
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/replicator-rest-extension-8.3.2.jar
+    classification: plugin_component
+    coordinates: io.confluent:replicator-rest-extension:8.3.2
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/timestamp-interceptor-8.3.2.jar
+    classification: plugin_component
+    coordinates: io.confluent:timestamp-interceptor:8.3.2
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/connect-transforms-8.3.2-ce.jar
+    classification: kafka_connect_provided_dependency
+    coordinates: org.apache.kafka:connect-transforms:8.3.2-ce
+    confidence: high
+    evidence:
+      - evidence/static/dependencies.txt
+      - evidence/environment/connect-worker.log
+    compatibility_note: >-
+      固定的 Confluent 7.9.6 worker 扫描该 8.3.2 组件时触发
+      ConfigDef.ValidList.anyNonDuplicateValues NoSuchMethodError；核心 Replicator
+      Connector 与 Task 仍能加载并运行，但这些 bundled SMT 无法使用。
+  - archive_path: lib/kafka_2.13-8.3.2-ce.jar
+    classification: kafka_connect_provided_dependency
+    coordinates: org.apache.kafka:kafka_2.13:8.3.2-ce
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/kafka-schema-registry-client-8.3.2.jar
+    classification: confluent_public_dependency
+    coordinates: io.confluent:kafka-schema-registry-client:8.3.2
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/confluent-licensing-new-8.3.2-ce.jar
+    classification: license_component
+    coordinates: io.confluent:confluent-licensing-new:8.3.2-ce
+    confidence: high
+    evidence:
+      - evidence/static/dependencies.txt
+      - evidence/static/package-manifest.json
+  - archive_path: lib/guava-32.0.1-jre.jar
+    classification: public_dependency
+    coordinates: com.google.guava:guava:32.0.1-jre
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/jackson-databind-2.22.1.jar
+    classification: public_dependency
+    coordinates: com.fasterxml.jackson.core:jackson-databind:2.22.1
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/netty-common-4.1.136.Final.jar
+    classification: public_dependency
+    coordinates: io.netty:netty-common:4.1.136.Final
+    confidence: high
+    evidence: [evidence/static/dependencies.txt]
+  - archive_path: lib/telemetry-client-3.2506.0.jar
+    classification: unrecognized_dependency
+    coordinates: unknown:telemetry-client:3.2506.0
+    confidence: low
+    evidence: [evidence/static/dependencies.txt]
+classification_notes:
+  kafka_connect_provided_dependency: >-
+    发行 ZIP 内包含完整 Kafka/Connect 8.3.2 组件；改写工程不应盲目把这些组件当作
+    插件私有代码，应优先依赖 Kafka Connect 3.9.1 提供的 API，并显式处理版本差异。
+  unresolved_scope: >-
+    全量 423 个 JAR 名称保存在 evidence/static/dependencies.txt；此处列出影响源码恢复、
+    运行时兼容和许可证判断的代表性组件。Magic 阶段需要继续解析其完整 Maven 图。

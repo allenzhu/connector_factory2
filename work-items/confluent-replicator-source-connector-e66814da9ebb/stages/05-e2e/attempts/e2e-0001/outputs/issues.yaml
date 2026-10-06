@@ -1,0 +1,47 @@
+schema_version: 1
+issues:
+  - id: E2E-REPLICATOR-PARTITION-PRESERVATION-001
+    category: data_mapping
+    severity: critical
+    scenario: replicator-byte-mapping
+    summary: 目标 topic 未保留源 topic 分区，源 partition 1 的记录无法交付。
+    expected: source.orders 的两个 partition 应映射到 replica.source.orders 的相同 partition，order-1 和 order-2 都应保留 key/value/header。
+    actual: replica.source.orders 自动创建为单 partition；order-1 从源 partition 0 交付，order-2 位于源 partition 1 且未交付。
+    reproducible: true
+    evidence:
+      - evidence/scenarios/replicator-byte-mapping/result.json
+      - evidence/scenarios/replicator-byte-mapping/source-output.txt
+      - evidence/scenarios/replicator-byte-mapping/output.txt
+      - evidence/environment/connect-worker.log
+    suggested_action: 在 Connector 建立/同步目标 topic 时按源 topic partition 数显式创建或扩展目标 topic，并在投递前保证目标 partition 可用。
+  - id: E2E-REPLICATOR-OFFSET-RECOVERY-001
+    category: offset_recovery
+    severity: critical
+    scenario: replicator-offset-recovery
+    summary: Connector、Worker 或 Broker 重启后会从 earliest 重新消费并重复投递历史记录。
+    expected: 已成功交付的 source offset 应由 Kafka Connect 管理；重启后只继续新增记录。
+    actual: Connector 重启后 order-1 重复；Worker/Broker 恢复后 seq-1..seq-6 出现多轮重复。
+    reproducible: true
+    evidence:
+      - evidence/scenarios/replicator-offset-recovery/result.json
+      - evidence/scenarios/replicator-offset-recovery/target-output.txt
+      - evidence/scenarios/replicator-worker-restart/result.json
+      - evidence/scenarios/replicator-worker-restart/output.txt
+      - evidence/scenarios/replicator-kafka-restart/result.json
+      - evidence/scenarios/replicator-kafka-restart/output.txt
+    suggested_action: 在 Task 启动时读取 SourceTaskContext 的已提交 source offset，并 seek 到 offset+1；不要仅依赖独立 KafkaConsumer group 的 auto.offset.reset。
+  - id: E2E-REPLICATOR-TASK-STARVATION-001
+    category: batching
+    severity: critical
+    scenario: replicator-batch-twenty
+    summary: 同一 Task 的一个不可投递 partition 阻塞了另一个有效 partition 的批量复制。
+    expected: source.batch 的 batch-1..batch-20 应全部交付且各出现一次。
+    actual: source.batch 有 20 条输入，replica.source.batch 为 0 条；task 1 同时负责 source.orders-1 和 source.batch-0，前者无法写入缺失目标 partition 后后者没有推进。
+    reproducible: true
+    evidence:
+      - evidence/scenarios/replicator-batch-twenty/result.json
+      - evidence/scenarios/replicator-batch-twenty/source-output.txt
+      - evidence/scenarios/replicator-batch-twenty/output.txt
+      - evidence/scenarios/replicator-task-assignment/task-assignment.log
+      - evidence/environment/connect-worker.log
+    suggested_action: 先修复目标 partition 建立；同时确保单条/单 partition 的异步发送阻塞不会长期饿死同一 poll 批次中的其他 partition。

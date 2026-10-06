@@ -1,0 +1,25 @@
+schema_version: 1
+mode: repair
+evaluate_attempt: evaluate-0001
+baseline_scenario_ids:
+  - replicator-batch-twenty
+  - replicator-byte-mapping
+  - replicator-kafka-restart
+  - replicator-offset-recovery
+  - replicator-partition-ordering
+  - replicator-status-and-logs
+  - replicator-task-assignment
+  - replicator-worker-restart
+changed_test_paths:
+  - e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+reviews:
+  - path: e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+    kind: regression_test
+    effect: REGRESSION_COVERAGE
+    rationale: 新增目标分区规划和 offset 恢复的定向回归覆盖；既有测试、场景、断言和容差未修改。
+    evidence:
+      - evidence/tests/unit-tests.log
+removed_scenario_ids: []
+weakened_assertions: []
+expanded_tolerances: []
+baseline_revalidation_required: false

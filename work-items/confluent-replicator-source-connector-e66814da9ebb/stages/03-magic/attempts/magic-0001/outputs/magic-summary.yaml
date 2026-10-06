@@ -1,0 +1,13 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 源码恢复、包迁移、依赖收敛、基线迁移和干净 Maven 构建均已完成。
+source_zip_sha256: e66814da9ebbc50ba455d9c34868f9a601fbadc01a6e933c6414ad4822d9536e
+evaluate_attempt: evaluate-0001
+project_root: project/confluent-replicator-source-connector
+project_fingerprint: 48aa801f6bf9850aed39b369a0a0f47cc370b21e90b2caf24dafc72aa6aa4395
+key_findings:
+  - 四个插件自有 JAR 已恢复为独立 Maven source module。
+  - Connector、Task、Converter 和动态类名已从 io.confluent 迁移到 io.automq。
+  - 许可证专用校验路径已移除，工程仅依赖公开 Kafka Connect 3.9.1 API。
+  - 八个 BASELINE_PASSED 场景已迁移；ORIGINAL_FAILED bundled SMT 未伪装为基线。
+issues: []

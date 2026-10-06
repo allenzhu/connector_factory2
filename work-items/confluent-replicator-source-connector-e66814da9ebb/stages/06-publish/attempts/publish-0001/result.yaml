@@ -1,0 +1,25 @@
+schema_version: 1
+work_item_id: confluent-replicator-source-connector-e66814da9ebb
+attempt_id: publish-0001
+stage: publish
+status: NEEDS_HUMAN
+started_at: '2026-10-06T08:48:36.270513Z'
+finished_at: '2026-10-06T08:48:36.303933Z'
+summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+outputs:
+- path: outputs/release-summary.yaml
+  sha256: 0367175e97ef8518525b4b5fb3961e3aad769c9d28262e8c40fd3df9e0879f29
+evidence:
+- path: evidence/publish-verification.yaml
+issues:
+- id: PUBLISH-GITHUB-AUTHORIZATION-001
+  category: github_authorization
+  severity: high
+  summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+  expected: null
+  actual: github_write_authorized=false
+  reproducible: true
+  evidence:
+  - evidence/publish-verification.yaml
+  suggested_action: 确认要把该工作项发布到固定 GitHub 仓库后，使用 --confirm-github-write 重新运行 Publish。
+project_fingerprint: 8d17499cda130041669a12080a71996d92d54c3df3f1bff545cad0cd14593f59

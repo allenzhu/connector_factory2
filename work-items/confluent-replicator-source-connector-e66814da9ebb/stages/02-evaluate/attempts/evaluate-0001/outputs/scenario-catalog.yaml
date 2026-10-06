@@ -1,0 +1,143 @@
+schema_version: 1
+scenarios:
+  - id: replicator-byte-mapping
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: 原插件在固定 runtime 中实际复制两条带 key、value、header 的记录。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: >-
+      目标 replica.source.orders 保留 order key、JSON bytes 和 trace header，并新增包含源 cluster/topic 的 provenance header。
+    actual: 两条记录全部匹配；Connector 与 Task 同时保持 RUNNING。
+    evidence:
+      - evidence/scenarios/data-mapping-consume.log
+      - evidence/scenarios/data-mapping-status.json
+      - evidence/scenarios/data-mapping-topic.txt
+  - id: bundled-smt-discovery
+    dimension: data_mapping
+    status: ORIGINAL_FAILED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: >-
+      ZIP 内 bundled Connect 8.3.2 SMT 是 manifest 声明功能的一部分，但与固定 Confluent
+      7.9.6 worker 的 ConfigDef API 不兼容；核心 Replicator 仍可运行。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: worker 扫描插件目录时所有 bundled SMT 均可实例化。
+    actual: >-
+      DropHeaders、MaskField、ReplaceField、ValueToKey 等实例化触发完整
+      NoSuchMethodError: ConfigDef.ValidList.anyNonDuplicateValues(boolean, boolean)。
+    evidence:
+      - evidence/environment/connect-worker.log
+  - id: replicator-task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: 使用两分区和 tasks.max=2 观察真实 taskConfigs 结果。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: 两个源分区各分配给一个 Task，两个 Task 均为 RUNNING。
+    actual: source.orders-0 与 source.orders-1 分别分配给 task 0/1。
+    evidence:
+      - evidence/scenarios/task-assignment.log
+      - evidence/scenarios/task-assignment-status.json
+  - id: replicator-offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: 在已有三条复制记录后重启 connector/task 并继续写入。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: restart 后已有记录不重复，新记录从持久化 offset 后继续。
+    actual: restart 前三条、restart 后共四条，order-1..order-4 各出现一次。
+    evidence:
+      - evidence/scenarios/offset-recovery-before.log
+      - evidence/scenarios/offset-recovery-after.log
+      - evidence/scenarios/offset-recovery-restart.json
+      - evidence/scenarios/offset-recovery-status.json
+  - id: replicator-partition-ordering
+    dimension: delivery_ordering
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: 用单分区 source.ordered 排除跨分区顺序歧义。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: seq-1 到 seq-5 在目标 topic 中严格按输入顺序出现。
+    actual: 消费结果依次为 seq-1、seq-2、seq-3、seq-4、seq-5。
+    evidence:
+      - evidence/scenarios/delivery-ordering-consume.log
+      - evidence/scenarios/delivery-ordering-status.json
+      - evidence/scenarios/delivery-ordering-topic-create.log
+  - id: replicator-dlq-not-applicable
+    dimension: error_retry_dlq
+    status: NOT_APPLICABLE
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: >-
+      固定基线使用 ByteArrayConverter，不执行可能产生转换错误的解析；errors.* 与 DLQ 是
+      Kafka Connect 通用能力，不是 Replicator Connector 自身的错误语义。
+    evidence:
+      - evidence/environment/config-validation.json
+      - evidence/static/quickstart.properties
+  - id: replicator-batch-twenty
+    dimension: batching_backpressure
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: 连续发送 20 条有序记录，观察完整性和 Task 状态。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: batch-1..batch-20 各复制一次，Task 不失败。
+    actual: 目标 topic 收到全部 20 条，Connector 和两个 Task 维持 RUNNING。
+    evidence:
+      - evidence/scenarios/batching-consume.log
+      - evidence/scenarios/batching-status.json
+  - id: replicator-schema-not-applicable
+    dimension: schema_evolution
+    status: NOT_APPLICABLE
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: >-
+      固定场景使用 ByteArrayConverter 且 schema.registry.topic/url 未设置，记录没有 Connect
+      schema；Schema Registry translation 是另一个可选运行模式。
+    evidence:
+      - evidence/environment/config-validation.json
+      - evidence/static/quickstart.properties
+  - id: replicator-status-and-logs
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: 通过 Connect REST 和完整 worker 日志观测真实状态及内部动作。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: REST 返回 Connector/Task RUNNING；日志记录版本、分配、启动和恢复。
+    actual: REST 返回 8.3.2 Connector 及两个 RUNNING Task，日志含所有关键转换。
+    evidence:
+      - evidence/environment/connector-plugins.json
+      - evidence/environment/connect-worker.log
+      - evidence/scenarios/task-assignment-status.json
+  - id: replicator-non-kafka-system-not-applicable
+    dimension: external_system_recovery
+    status: NOT_APPLICABLE
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: >-
+      Replicator 的源和目标都是 Kafka，没有数据库、对象存储或 SaaS 等非 Kafka 外部系统；
+      Kafka 中断恢复由 replicator-kafka-restart 场景覆盖。
+    evidence:
+      - evidence/static/package-manifest.json
+      - evidence/static/quickstart.properties
+  - id: replicator-worker-restart
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: 直接重启固定 runtime 的 Connect 容器并检查持久化状态恢复。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: worker restart 后 Connector/两个 Task 恢复 RUNNING，seq-6 继续复制且历史无重复。
+    actual: worker 重启后状态恢复，目标 topic 依次包含 seq-1..seq-6 各一次。
+    evidence:
+      - evidence/scenarios/connect-worker-recovery-status.json
+      - evidence/scenarios/connect-worker-recovery-consume.log
+      - evidence/scenarios/connect-worker-recovery.log
+  - id: replicator-kafka-restart
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rationale: 停止并重启承载 source/destination 的 Kafka broker，观察重连与继续复制。
+    test_source: outputs/e2e-tests/src/test/java/io/confluent/replicator/baseline/ReplicatorBaselineTest.java
+    expected: broker 恢复后 Connector/Task 恢复 RUNNING，seq-7 继续复制且历史无重复。
+    actual: 日志记录断连、撤销任务、重新加入和 Task 启动；目标 topic 含 seq-1..seq-7 各一次。
+    evidence:
+      - evidence/scenarios/kafka-recovery-status.json
+      - evidence/scenarios/kafka-recovery-consume.log
+      - evidence/scenarios/kafka-recovery-connect.log
+      - evidence/scenarios/kafka-recovery-broker.log

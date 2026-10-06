@@ -1,0 +1,24 @@
+schema_version: 1
+work_item_id: confluent-replicator-source-connector-e66814da9ebb
+attempt_id: init-0001
+stage: init
+created_at: '2026-10-06T05:50:48.487121Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:replicator-orch-20261006T134926p0800-1A9AC5A9CF20
+  stage: init
+  attempt_id: init-0001
+skill:
+  name: connector-init
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/01-init/attempts/init-0001
+inputs:
+  source:
+    metadata: work-item.yaml
+    expected_sha256: e66814da9ebbc50ba455d9c34868f9a601fbadc01a6e933c6414ad4822d9536e
+prerequisites: []
+runtime:
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

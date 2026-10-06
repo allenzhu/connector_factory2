@@ -1,0 +1,7 @@
+schema_version: 1
+rules:
+  - id: provenance-runtime-timestamp
+    applies_to: replicator-byte-mapping
+    field: headers.__replicator_id.timestamp
+    operation: assert_numeric_ignore_exact_value
+    rationale: provenance header 的第三段由原插件在复制时读取运行时钟生成，绝对值不可固定。
