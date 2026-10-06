@@ -1,0 +1,44 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: 0.152
+  command: java -jar /Users/jiezhu/.m2/repository/org/benf/cfr/0.152/cfr-0.152.jar <jar> --outputdir <temporary-dir> --silent true
+classes:
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/kafka-connect-http-source-1.0.5.jar
+    original_class: io.confluent.connect.http.HttpSourceConnector
+    source_module: kafka-connect-http-source
+    source_path: kafka-connect-http-source/src/main/java/io/automq/connect/http/HttpSourceConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/kafka-connect-http-source-1.0.5.jar
+    original_class: io.confluent.connect.http.HttpSourceTask
+    source_module: kafka-connect-http-source
+    source_path: kafka-connect-http-source/src/main/java/io/automq/connect/http/HttpSourceTask.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-core-2.5.2.jar
+    original_class: io.confluent.connect.operations.Operation
+    source_module: kafka-connect-http-source
+    source_path: kafka-connect-http-source/src/main/java/io/automq/connect/operations/Operation.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-http-2.5.2.jar
+    original_class: io.confluent.connect.operations.http.operation.HttpOperation
+    source_module: kafka-connect-http-source
+    source_path: kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/HttpOperation.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-rest-2.5.2.jar
+    original_class: io.confluent.connect.operations.rest.RestServiceSourceConnector
+    source_module: kafka-connect-http-source
+    source_path: kafka-connect-http-source/src/main/java/io/automq/connect/operations/rest/RestServiceSourceConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-utils-0.6.3.jar
+    original_class: io.confluent.connect.utils.ConfigKeys
+    source_module: kafka-connect-http-source
+    source_path: kafka-connect-http-source/src/main/java/io/automq/connect/utils/ConfigKeys.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+source_recovery_complete: true
+unresolved_classes: []

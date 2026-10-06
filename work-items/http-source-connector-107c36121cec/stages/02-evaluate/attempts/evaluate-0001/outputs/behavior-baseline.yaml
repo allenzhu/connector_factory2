@@ -1,0 +1,142 @@
+schema_version: 1
+source_zip_sha256: 107c36121cec7e445722c5a3e1817f8fc2e2e36e89d189404cbd6dcc56e66ff8
+x-environment: &environment
+  kafka_version: 3.9.1
+  runtime_profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  external_system: python:3.13-alpine deterministic HTTP/1.1 fixture
+scenarios:
+- scenario_id: http-data-mapping
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', http.offset.mode: SIMPLE_INCREMENTING, http.response.data.json.pointer: /data}
+  environment: *environment
+  initial_data: JSON array containing id=1, name=alpha, active=true
+  operations: [configure HTTP fixture, start Connector, consume one Kafka record]
+  fault_injection: []
+  expected: Record fields equal the HTTP JSON object.
+  normalization_rules: []
+  tolerance: Exact field equality; Kafka metadata is recorded but not normalized.
+  actual: Passed with one matching record.
+  evidence: [evidence/scenarios/http-data-mapping/result.json]
+- scenario_id: http-task-assignment
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '2', entity.names: 'alpha,beta', topic.name.pattern: 'http-task-assignment-${entityName}'}
+  environment: *environment
+  initial_data: One JSON record for each alpha and beta entity.
+  operations: [start Connector with two entities, wait for two Tasks, consume both topics]
+  fault_injection: []
+  expected: Two RUNNING Tasks and one correctly routed record per entity.
+  normalization_rules: []
+  tolerance: Exact entity and topic equality.
+  actual: Passed with two Tasks and both routed records.
+  evidence: [evidence/scenarios/http-task-assignment/result.json]
+- scenario_id: http-offset-recovery
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', http.offset.mode: CHAINING, http.offset.json.pointer: /id}
+  environment: *environment
+  initial_data: id=1 before recreation and id=2 after recreation.
+  operations: [consume id=1, delete Connector, recreate same Connector, consume from earliest for audit]
+  fault_injection: [Connector deletion and recreation]
+  expected: Restored request offset is 1 and topic contains id 1 then 2 without duplicates.
+  normalization_rules: []
+  tolerance: Exact ids and zero duplicates after a 2.5 second offset flush window.
+  actual: Passed with resumed_offset=1 and duplicates=0.
+  evidence: [evidence/scenarios/http-offset-recovery/result.json]
+- scenario_id: http-delivery-ordering
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', http.offset.mode: SIMPLE_INCREMENTING}
+  environment: *environment
+  initial_data: A single response array ordered id 1, 2, 3.
+  operations: [start Connector, consume three records from one topic partition]
+  fault_injection: []
+  expected: Kafka value order remains 1, 2, 3.
+  normalization_rules: []
+  tolerance: Exact order within the single response and partition.
+  actual: Passed with observed_order 1, 2, 3.
+  evidence: [evidence/scenarios/http-delivery-ordering/result.json]
+- scenario_id: http-error-retry-dlq
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', retry.on.status.codes: '500', max.retries: '5', retry.backoff.ms: '250'}
+  environment: *environment
+  initial_data: First offset=0 response is HTTP 500 with JSON body; second is a successful record.
+  operations: [start Connector, count fixture requests, consume recovered record]
+  fault_injection: [Inject one retriable HTTP 500]
+  expected: The offset=0 request is retried and recovered=true is published.
+  normalization_rules: []
+  tolerance: At least two offset=0 requests; exact recovered flag.
+  actual: Passed; the connector has retry behavior but no connector-specific DLQ.
+  evidence: [evidence/scenarios/http-error-retry-dlq/result.json]
+- scenario_id: http-batching-backpressure
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', max.batch.size: '2'}
+  environment: *environment
+  initial_data: One HTTP response containing five ordered JSON objects.
+  operations: [start Connector, drain records across poll batches]
+  fault_injection: []
+  expected: All five records arrive in order despite the two-record poll batch.
+  normalization_rules: []
+  tolerance: Exact count and id ordering.
+  actual: Passed with record_count=5 and ids 1..5.
+  evidence: [evidence/scenarios/http-batching-backpressure/result.json]
+- scenario_id: http-schema-evolution
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', value.converter: org.apache.kafka.connect.json.JsonConverter, value.converter.schemas.enable: 'true'}
+  environment: *environment
+  initial_data: First object has id; second object has id and label.
+  operations: [start Connector, consume two schemaful JSON records, compare schemas]
+  fault_injection: []
+  expected: Second schema contains the added label field and payload label=new.
+  normalization_rules: []
+  tolerance: Exact evolved field and payload value; generated schema names need not be fixed.
+  actual: Passed with a larger second schema and label=new.
+  evidence: [evidence/scenarios/http-schema-evolution/result.json]
+- scenario_id: http-observability-operations
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', errors.log.enable: 'true', errors.log.include.messages: 'false'}
+  environment: *environment
+  initial_data: One observable JSON record.
+  operations: [inspect Connect status, inspect fixture requests, inspect worker log]
+  fault_injection: []
+  expected: Connector and Task are RUNNING and both request and log evidence are attributable.
+  normalization_rules: []
+  tolerance: At least one request and connector-name presence in the log.
+  actual: Passed with RUNNING status, request trace and named log entry.
+  evidence: [evidence/scenarios/http-observability-operations/result.json]
+- scenario_id: http-external-system-recovery
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', max.retries: '30', retry.backoff.ms: '250', request.interval.ms: '2000'}
+  environment: *environment
+  initial_data: id=1 before outage and id=2 after endpoint recovery.
+  operations: [consume id=1, pause HTTP fixture, resume fixture, expose id=2, consume records]
+  fault_injection: [Pause HTTP fixture container for 3500ms]
+  expected: Task recovers and publishes id=2.
+  normalization_rules: []
+  tolerance: Delivery within the 90 second scenario timeout.
+  actual: Passed with ids 1,2 and recovered=true.
+  evidence: [evidence/scenarios/http-external-system-recovery/result.json]
+- scenario_id: http-connect-worker-recovery
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', http.offset.mode: CHAINING, http.offset.json.pointer: /id}
+  environment: *environment
+  initial_data: id=1 before worker restart and id=2 afterward.
+  operations: [consume id=1, restart Connect container, await RUNNING, expose id=2, consume from earliest]
+  fault_injection: [Restart Confluent Connect container]
+  expected: Connector resumes from offset 1 and publishes id=2 without duplicate id=1.
+  normalization_rules: []
+  tolerance: Delivery within 90 seconds and zero duplicates.
+  actual: Passed with RUNNING status, ids 1,2 and duplicates=0.
+  evidence: [evidence/scenarios/http-connect-worker-recovery/result.json]
+- scenario_id: http-kafka-recovery
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  fixed_configuration: {tasks.max: '1', http.offset.mode: CHAINING, http.offset.json.pointer: /id}
+  environment: *environment
+  initial_data: id=1 before Kafka outage and id=2 during the outage.
+  operations: [consume id=1, pause Kafka, expose id=2, resume Kafka, consume from earliest]
+  fault_injection: [Pause Kafka container for 3500ms]
+  expected: id=2 is eventually delivered after Kafka recovery with no duplicate.
+  normalization_rules: []
+  tolerance: Delivery within 90 seconds and zero duplicates.
+  actual: Passed with ids 1,2 and duplicates=0.
+  evidence: [evidence/scenarios/http-kafka-recovery/result.json]

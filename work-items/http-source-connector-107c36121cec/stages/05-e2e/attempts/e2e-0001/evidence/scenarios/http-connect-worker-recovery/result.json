@@ -1,0 +1,33 @@
+{
+  "scenario_id" : "http-connect-worker-recovery",
+  "observed_at" : "2026-10-05T18:51:38.220161Z",
+  "records" : [ {
+    "topic" : "http-connect-worker-recovery",
+    "partition" : 0,
+    "offset" : 0,
+    "key" : null,
+    "value" : "{\"id\":1,\"phase\":\"before-worker-restart\"}",
+    "headers" : { }
+  }, {
+    "topic" : "http-connect-worker-recovery",
+    "partition" : 0,
+    "offset" : 1,
+    "key" : null,
+    "value" : "{\"id\":2,\"phase\":\"after-worker-restart\"}",
+    "headers" : { }
+  } ],
+  "status" : {
+    "name" : "http-connect-worker-recovery",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "source"
+  },
+  "duplicates" : 0
+}

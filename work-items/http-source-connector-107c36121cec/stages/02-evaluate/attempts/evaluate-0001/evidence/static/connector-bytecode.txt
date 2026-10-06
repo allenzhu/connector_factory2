@@ -1,0 +1,16 @@
+Commands:
+  jar tf <runtime>/unpacked/confluentinc-kafka-connect-http-source-1.0.5/lib/kafka-connect-http-source-1.0.5.jar
+  javap -classpath '<runtime>/unpacked/confluentinc-kafka-connect-http-source-1.0.5/lib/*' -p -constants io.confluent.connect.http.HttpSourceConnector io.confluent.connect.http.HttpSourceTask
+
+Observed classes:
+  io.confluent.connect.http.HttpSourceConnector
+    extends io.confluent.connect.operations.rest.RestServiceSourceConnector
+    taskClass() -> io.confluent.connect.http.HttpSourceTask
+  io.confluent.connect.http.HttpSourceTask
+    extends io.confluent.connect.operations.rest.RestServiceSourceTask
+    partition key: entity
+    offset keys: offset, last_page_record_count
+
+The bundled etc/http-source-quickstart.properties names io.confluent.HttpSourceConnector, but that
+class does not exist in any bundled JAR. Runtime discovery proved the actual class above is loadable.
+The plugin JAR has Java class major version 52 (Java 8).

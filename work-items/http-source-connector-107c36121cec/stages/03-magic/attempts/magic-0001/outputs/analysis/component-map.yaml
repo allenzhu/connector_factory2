@@ -1,0 +1,51 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/kafka-connect-http-source-1.0.5.jar
+    classification: plugin_owned
+    source_module: kafka-connect-http-source
+    rationale: Connector、Task 和 HTTP Source 业务实现均由该 JAR 提供，已恢复为独立源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-core-2.5.2.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http-source
+    rationale: REST Source 的调度、offset、批处理和生命周期仍依赖该组件，两个公共仓库均不可解析，已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+      - evidence/dependencies/private-usage.txt
+      - evidence/dependencies/private-resolution.txt
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-http-2.5.2.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http-source
+    rationale: HTTP 请求、认证、解析和 client 实现仍在运行路径中，两个公共仓库均不可解析，已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+      - evidence/dependencies/private-usage.txt
+      - evidence/dependencies/private-resolution.txt
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-rest-2.5.2.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http-source
+    rationale: Connector 与 Task 直接继承该 REST Source 层，两个公共仓库均不可解析，已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+      - evidence/dependencies/private-usage.txt
+      - evidence/dependencies/private-resolution.txt
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-utils-0.6.3.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http-source
+    rationale: 配置、校验、重试、schema 和网络工具仍被保留代码使用，两个公共仓库均不可解析，已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+      - evidence/dependencies/private-usage.txt
+      - evidence/dependencies/private-resolution.txt
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-licensing-extensions-0.9.52.jar
+    classification: license
+    rationale: 该组件只服务于已删除的 License manager/configuration 路径，未进入源码工程或最终 distribution。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/license-removal.txt

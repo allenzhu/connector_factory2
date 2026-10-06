@@ -1,0 +1,122 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 全部 11 个 Evaluate 行为基线场景通过；插件发现、Connector 启动、Task 启动、构建和运行时清理均成功。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0001
+evaluate_attempt: evaluate-0001
+project_root: project/http-source-connector
+project_fingerprint: e71d24bfb792e97f368ad7544b398bc35eae592ea6d55772c1b085ff49f866c6
+test_command: >-
+  mvn -B -pl e2e-tests -am verify
+  -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/distribution/target/http-source-connector-1.0.5.zip
+  -Dconnector.runtime.profile=rewritten
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/stages/05-e2e/attempts/e2e-0001/evidence
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1
+  evidence:
+    - evidence/environment/runtime.json
+    - evidence/environment/connect-version.json
+build:
+  status: SUCCEEDED
+  command: >-
+    mvn -B --log-file=/Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/stages/05-e2e/attempts/e2e-0001/evidence/build/maven-clean-verify.log
+    clean verify -DskipTests
+  exit_code: 0
+  evidence:
+    - evidence/build/maven-clean-verify.log
+    - evidence/build/zip-listing.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 11
+  FAILED: 0
+  BLOCKED: 0
+  NOT_RUN: 0
+scenarios:
+  - scenario_id: http-data-mapping
+    status: PASSED
+    expected: HTTP JSON 对象字段应完整映射为 Kafka record。
+    actual: 收到 id=1、name=alpha、active=true，字段和值完全匹配。
+    evidence:
+      - evidence/scenarios/http-data-mapping/result.json
+      - evidence/scenarios/http-data-mapping/connect-status.json
+  - scenario_id: http-task-assignment
+    status: PASSED
+    expected: 两个 RUNNING Task 应按 entity 路由到各自 topic。
+    actual: 两个 Task 均为 RUNNING，alpha 和 beta topic 各收到正确 record。
+    evidence:
+      - evidence/scenarios/http-task-assignment/result.json
+      - evidence/scenarios/http-task-assignment/connect-status.json
+  - scenario_id: http-offset-recovery
+    status: PASSED
+    expected: 重建 Connector 后应从 offset=1 继续且不重复 id=1。
+    actual: resumed_offset=1，记录为 id=[1,2]，duplicates=0。
+    evidence:
+      - evidence/scenarios/http-offset-recovery/result.json
+      - evidence/scenarios/http-offset-recovery/fixture-requests.json
+  - scenario_id: http-delivery-ordering
+    status: PASSED
+    expected: 单响应中的记录顺序应保持 1、2、3。
+    actual: observed_order=[1,2,3]。
+    evidence:
+      - evidence/scenarios/http-delivery-ordering/result.json
+      - evidence/scenarios/http-delivery-ordering/fixture-requests.json
+  - scenario_id: http-error-retry-dlq
+    status: PASSED
+    expected: HTTP 500 后应重试 offset=0 并发布 recovered=true record。
+    actual: offset=0 请求次数为 2，最终 record 包含 recovered=true。
+    evidence:
+      - evidence/scenarios/http-error-retry-dlq/result.json
+      - evidence/scenarios/http-error-retry-dlq/fixture-requests.json
+  - scenario_id: http-batching-backpressure
+    status: PASSED
+    expected: max.batch.size=2 时仍应按顺序排空五条记录。
+    actual: record_count=5，id 顺序为 1、2、3、4、5。
+    evidence:
+      - evidence/scenarios/http-batching-backpressure/result.json
+      - evidence/scenarios/http-batching-backpressure/fixture-requests.json
+  - scenario_id: http-schema-evolution
+    status: PASSED
+    expected: 第二条 schema 应增加 label 字段且 payload.label=new。
+    actual: 第二条 schema 字段数增加，payload.label=new。
+    evidence:
+      - evidence/scenarios/http-schema-evolution/result.json
+      - evidence/scenarios/http-schema-evolution/fixture-requests.json
+  - scenario_id: http-observability-operations
+    status: PASSED
+    expected: Connector/Task 应为 RUNNING，并有请求轨迹和可归因 worker 日志。
+    actual: Connector/Task 为 RUNNING，请求数为 6，worker 日志包含 connector 名称。
+    evidence:
+      - evidence/scenarios/http-observability-operations/result.json
+      - evidence/scenarios/http-observability-operations/connect-status.json
+  - scenario_id: http-external-system-recovery
+    status: PASSED
+    expected: HTTP fixture 中断恢复后应发布 id=2。
+    actual: 3500ms outage 后记录 id=[1,2]，recovered=true。
+    evidence:
+      - evidence/scenarios/http-external-system-recovery/result.json
+      - evidence/scenarios/http-external-system-recovery/timeline.json
+  - scenario_id: http-connect-worker-recovery
+    status: PASSED
+    expected: Connect worker 重启后应从 offset=1 恢复且不重复 id=1。
+    actual: Worker 重启后状态恢复 RUNNING，记录 id=[1,2]，duplicates=0。
+    evidence:
+      - evidence/scenarios/http-connect-worker-recovery/result.json
+      - evidence/scenarios/http-connect-worker-recovery/connect-status.json
+  - scenario_id: http-kafka-recovery
+    status: PASSED
+    expected: Kafka 恢复后应最终交付 id=2 且无重复。
+    actual: 3500ms Kafka outage 后记录 id=[1,2]，duplicates=0。
+    evidence:
+      - evidence/scenarios/http-kafka-recovery/result.json
+      - evidence/scenarios/http-kafka-recovery/timeline.json
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: 98a0745002807de2d7faedd6d7def9b95481c9320960bd7efc087b831da2123c
+  available: true
+issues: []

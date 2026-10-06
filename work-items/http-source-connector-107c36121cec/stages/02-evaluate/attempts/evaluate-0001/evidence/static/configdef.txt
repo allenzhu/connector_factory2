@@ -1,0 +1,33 @@
+Commands:
+  javap -classpath '<runtime>/unpacked/confluentinc-kafka-connect-http-source-1.0.5/lib/*' -p -constants io.confluent.connect.http.config.HttpSourceConnectorConfig io.confluent.connect.operations.OperationConfig io.confluent.connect.operations.http.operation.HttpOperationConfig io.confluent.connect.operations.rest.RestServiceSourceConnectorConfig
+  PUT /connector-plugins/io.confluent.connect.http.HttpSourceConnector/config/validate
+
+The full raw ConfigDef response is preserved at evidence/environment/config-validation.json.
+
+Key observed definitions:
+  topic.name.pattern STRING required HIGH
+  url STRING required HIGH; http/https URI validator
+  entity.names LIST default empty HIGH
+  http.request.method STRING default get HIGH; recommended get/post
+  http.request.headers STRING default empty MEDIUM
+  http.request.sensitive.headers PASSWORD default hidden MEDIUM
+  http.request.parameters STRING default empty MEDIUM
+  http.request.body STRING default empty MEDIUM
+  http.initial.offset STRING default empty HIGH
+  http.offset.mode STRING default simple_incrementing HIGH; recommended simple_incrementing/chaining/cursor_pagination
+  http.response.data.json.pointer STRING default empty HIGH
+  http.offset.json.pointer STRING default empty HIGH
+  use.http.offset.json.pointer.as.string BOOLEAN default true HIGH
+  http.next.page.json.pointer STRING default empty HIGH
+  max.retries INT default 10 MEDIUM; range 0..2147483647
+  retry.backoff.ms INT default 3000 MEDIUM; range 0..2147483647
+  retry.on.status.codes STRING default 400- MEDIUM
+  max.in.flight.requests INT default 10 HIGH; range 1..200
+  request.interval.ms LONG default null MEDIUM; range 1..2147483647
+  auth.type STRING default none HIGH; none/basic/bearer/oauth2
+  connection.password, bearer.token, oauth2.client.secret, http.proxy.password PASSWORD
+  https.ssl.* standard SSL client configuration
+  confluent.license PASSWORD; confluent.topic.bootstrap.servers LIST required
+
+Config validation against the deterministic HTTP fixture completed with HTTP 200. Sensitive values
+are represented by [hidden] and no credential value is persisted.

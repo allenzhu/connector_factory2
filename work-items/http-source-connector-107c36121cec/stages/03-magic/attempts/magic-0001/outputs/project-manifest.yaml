@@ -1,0 +1,20 @@
+schema_version: 1
+project_root: project/http-source-connector
+connector_name: http-source-connector
+version: 1.0.5
+modules:
+  - name: kafka-connect-http-source
+    path: kafka-connect-http-source
+    kind: source
+    source_jar: confluentinc-kafka-connect-http-source-1.0.5/lib/kafka-connect-http-source-1.0.5.jar
+  - name: distribution
+    path: distribution
+    kind: distribution
+  - name: e2e-tests
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: http-source-connector-1.0.5.zip
+e2e_tests:
+  path: e2e-tests

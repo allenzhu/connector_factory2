@@ -1,0 +1,21 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.http.HttpSourceConnector
+    implementation_class: io.automq.connect.http.HttpSourceConnector
+    type: source
+    verified: true
+  - original_class: io.confluent.connect.http.HttpSourceTask
+    implementation_class: io.automq.connect.http.HttpSourceTask
+    type: source
+    verified: true
+package_migration:
+  original_prefix: io.confluent
+  rewritten_prefix: io.automq
+  mappings:
+    - from: io.confluent
+      to: io.automq
+      source_module: kafka-connect-http-source
+dynamic_references: []
+breaking_changes:
+  - 原 io.confluent.connect.http Connector 与 Task 入口不再保留，部署配置和测试必须使用 io.automq 入口。
+unresolved: []

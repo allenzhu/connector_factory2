@@ -1,0 +1,61 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ HTTP Source Connector                                       [pom]
+[INFO] AutoMQ Kafka Connect HTTP Source                                   [jar]
+[INFO] http-source-connector-distribution                                 [pom]
+[INFO] http-source-connector-e2e                                          [jar]
+[INFO] 
+[INFO] ------------------< io.automq:http-source-connector >-------------------
+[INFO] Building AutoMQ HTTP Source Connector 1.0.5                        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ http-source-connector ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ----------------< io.automq:kafka-connect-http-source >-----------------
+[INFO] Building AutoMQ Kafka Connect HTTP Source 1.0.5                    [2/4]
+[INFO]   from kafka-connect-http-source/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-http-source ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------------< io.automq:http-source-connector-distribution >------------
+[INFO] Building http-source-connector-distribution 1.0.5                  [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ http-source-connector-distribution ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ----------------< io.automq:http-source-connector-e2e >-----------------
+[INFO] Building http-source-connector-e2e 1.0.5                           [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ http-source-connector-e2e ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ HTTP Source Connector 1.0.5:
+[INFO] 
+[INFO] AutoMQ HTTP Source Connector ....................... SUCCESS [  0.142 s]
+[INFO] AutoMQ Kafka Connect HTTP Source ................... SUCCESS [  0.094 s]
+[INFO] http-source-connector-distribution ................. SUCCESS [  0.005 s]
+[INFO] http-source-connector-e2e .......................... SUCCESS [  0.048 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.382 s
+[INFO] Finished at: 2026-10-06T02:35:02+08:00
+[INFO] ------------------------------------------------------------------------

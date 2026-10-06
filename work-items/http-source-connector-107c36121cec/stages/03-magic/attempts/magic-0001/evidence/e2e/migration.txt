@@ -1,0 +1,15 @@
+Evaluate baseline migration
+
+Source: evaluate-0001 outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+Destination: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/HttpSourceE2ETest.java
+
+All 11 BASELINE_PASSED scenarios were preserved:
+http-data-mapping, http-task-assignment, http-offset-recovery, http-delivery-ordering,
+http-error-retry-dlq, http-batching-backpressure, http-schema-evolution,
+http-observability-operations, http-external-system-recovery,
+http-connect-worker-recovery, and http-kafka-recovery.
+
+Adaptations are limited to the io.automq Connector entrypoint, a rewritten-only runtime profile,
+apache/kafka:3.9.1, and the generated distribution layout. Fixture inputs, operations, fault injection,
+normalization, and assertions remain intact. The original cp-kafka-connect profile remains only in
+test-contract.yaml as required audit metadata. The final Maven build compiled the migrated test source.

@@ -1,0 +1,11 @@
+Package and entrypoint migration audit
+
+- io.confluent.connect.http.HttpSourceConnector -> io.automq.connect.http.HttpSourceConnector
+- io.confluent.connect.http.HttpSourceTask -> io.automq.connect.http.HttpSourceTask
+- All retained io.confluent.connect.operations.* implementations -> io.automq.connect.operations.*
+- All retained io.confluent.connect.utils.* implementations -> io.automq.connect.utils.*
+
+The original distribution exposes Connector discovery through classpath scanning; Evaluate found no Connector
+ServiceLoader, reflection target, class-name configuration, or manifest entry requiring a migrated runtime string.
+Production source/resources and E2E Java contain zero io.confluent implementation references. The original class
+names remain only in Magic audit metadata and the Evaluate baseline.

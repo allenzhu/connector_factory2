@@ -1,0 +1,14 @@
+schema_version: 1
+status: SUCCEEDED
+summary: HTTP Source Connector 1.0.5 的源码恢复、私有依赖改写、包迁移、基线测试迁移与干净构建均已完成。
+source_zip_sha256: 107c36121cec7e445722c5a3e1817f8fc2e2e36e89d189404cbd6dcc56e66ff8
+evaluate_attempt: evaluate-0001
+project_root: project/http-source-connector
+project_fingerprint: d2dffcaedd7e0b84dac2e0e9d15a2ec76809af361f9f9712537e763747018518
+key_findings:
+  - 插件自有 JAR 已恢复为 kafka-connect-http-source 源码模块，四个仍被使用的私有组件已按实际依赖闭包并入该模块。
+  - Connector、Task、operation 与 connect-utils 实现均迁移到 io.automq，原 License manager/configuration 路径已删除。
+  - OpenRewrite 6.46.1 完成保守源码归一化，最终 104 个生产源码和 1 个 E2E 测试源码通过 JDK 17 编译。
+  - distribution ZIP 仅包含改写后的源码模块产物和公开 Maven 依赖，不含原始私有或 License JAR。
+  - Evaluate 的 11 个行为基线场景已完整迁入 rewritten-only Apache Kafka 3.9.1 E2E 工程，等待后续 E2E 阶段执行。
+issues: []

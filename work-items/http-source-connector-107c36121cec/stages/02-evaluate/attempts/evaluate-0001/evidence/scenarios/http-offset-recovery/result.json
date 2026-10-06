@@ -1,0 +1,34 @@
+{
+  "scenario_id" : "http-offset-recovery",
+  "observed_at" : "2026-10-05T17:39:19.332730Z",
+  "resumed_offset" : "1",
+  "records" : [ {
+    "topic" : "http-offset-recovery",
+    "partition" : 0,
+    "offset" : 0,
+    "key" : null,
+    "value" : "{\"value\":\"before-restart\",\"id\":1}",
+    "headers" : { }
+  }, {
+    "topic" : "http-offset-recovery",
+    "partition" : 0,
+    "offset" : 1,
+    "key" : null,
+    "value" : "{\"value\":\"after-restart\",\"id\":2}",
+    "headers" : { }
+  } ],
+  "status" : {
+    "name" : "http-offset-recovery",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "source"
+  },
+  "duplicates" : 0
+}

@@ -1,0 +1,101 @@
+schema_version: 1
+scenarios:
+- id: http-data-mapping
+  dimension: data_mapping
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 原插件实际把 fixture 的 JSON 数组元素映射为 Kafka JSON record。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: Kafka record 保留 id=1、name=alpha、active=true。
+  actual: 观察到一条字段和值完全一致的 record。
+  evidence: [evidence/scenarios/http-data-mapping/result.json, evidence/scenarios/http-data-mapping/connect-status.json, evidence/scenarios/http-data-mapping/fixture-requests.json]
+- id: http-task-assignment
+  dimension: task_assignment
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 原插件实际以两个 Task 处理 alpha 和 beta entity。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: Task 数为 2，两个 topic 各收到对应 entity 的一条记录。
+  actual: REST 显示两个 RUNNING Task，alpha/beta topic 各收到正确 record。
+  evidence: [evidence/scenarios/http-task-assignment/result.json, evidence/scenarios/http-task-assignment/connect-status.json, evidence/scenarios/http-task-assignment/fixture-requests.json]
+- id: http-offset-recovery
+  dimension: offset_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 原插件删除重建后使用 Kafka Connect offset 恢复 CHAINING 拉取位置。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: 重建后请求 offset=1 并只追加 id=2，不重复 id=1。
+  actual: 观察到 id=[1,2]、duplicates=0 和 resumed_offset=1。
+  evidence: [evidence/scenarios/http-offset-recovery/result.json, evidence/scenarios/http-offset-recovery/fixture-requests.json, evidence/scenarios/http-offset-recovery/timeline.json]
+- id: http-delivery-ordering
+  dimension: delivery_ordering
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 原插件实际解析一个含三项的响应数组。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: 同一 topic/partition 的记录顺序为 1、2、3。
+  actual: observed_order 为 [1,2,3]。
+  evidence: [evidence/scenarios/http-delivery-ordering/result.json, evidence/scenarios/http-delivery-ordering/fixture-requests.json]
+- id: http-error-retry-dlq
+  dimension: error_retry_dlq
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: fixture 对 offset=0 先返回带 JSON body 的 500，再返回成功响应；原插件完成重试。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: 至少请求 offset=0 两次，最终发布 recovered=true 的一条记录。
+  actual: 观察到两次 offset=0 请求和一条 recovered=true record；插件无专属 DLQ。
+  evidence: [evidence/scenarios/http-error-retry-dlq/result.json, evidence/scenarios/http-error-retry-dlq/fixture-requests.json, evidence/scenarios/http-error-retry-dlq/connect-status.json]
+- id: http-batching-backpressure
+  dimension: batching_backpressure
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 响应含五条记录，超过配置的 max.batch.size=2。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: 多次 poll 排空全部五条且顺序不变。
+  actual: record_count=5，id 顺序为 1..5。
+  evidence: [evidence/scenarios/http-batching-backpressure/result.json, evidence/scenarios/http-batching-backpressure/fixture-requests.json]
+- id: http-schema-evolution
+  dimension: schema_evolution
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: fixture 连续返回仅 id 和 id+label 两种对象结构。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: 第二条 schema 增加 label，payload 保留 label=new。
+  actual: 两条 schemaful JSON record 的 schema 字段数增加，第二条 payload.label=new。
+  evidence: [evidence/scenarios/http-schema-evolution/result.json, evidence/scenarios/http-schema-evolution/fixture-requests.json]
+- id: http-observability-operations
+  dimension: observability_operations
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 运行时 REST、HTTP 请求轨迹和 worker 日志均被实际读取。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: Connector/Task 为 RUNNING，至少一个 HTTP 请求，worker 日志含 connector name。
+  actual: 三项观测均成立并生成一条 record。
+  evidence: [evidence/scenarios/http-observability-operations/result.json, evidence/scenarios/http-observability-operations/connect-status.json, evidence/environment/connect-worker.log]
+- id: http-external-system-recovery
+  dimension: external_system_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 测试实际暂停 HTTP fixture 容器 3.5 秒再恢复。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: endpoint 恢复后最终拉取 id=2。
+  actual: id=[1,2] 且 recovered=true。
+  evidence: [evidence/scenarios/http-external-system-recovery/result.json, evidence/scenarios/http-external-system-recovery/fixture-requests.json, evidence/scenarios/http-external-system-recovery/timeline.json]
+- id: http-connect-worker-recovery
+  dimension: connect_worker_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 测试实际重启 Connect 容器并等待 Connector/Task 回到 RUNNING。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: worker 重启后从 offset=1 拉取 id=2，无重复。
+  actual: id=[1,2]、duplicates=0，状态恢复 RUNNING。
+  evidence: [evidence/scenarios/http-connect-worker-recovery/result.json, evidence/scenarios/http-connect-worker-recovery/connect-status.json, evidence/scenarios/http-connect-worker-recovery/timeline.json]
+- id: http-kafka-recovery
+  dimension: kafka_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.http.HttpSourceConnector
+  rationale: 测试实际暂停 Kafka 容器 3.5 秒后恢复。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  expected: Kafka 恢复后 id=2 最终送达且无重复。
+  actual: id=[1,2]、duplicates=0。
+  evidence: [evidence/scenarios/http-kafka-recovery/result.json, evidence/scenarios/http-kafka-recovery/fixture-requests.json, evidence/scenarios/http-kafka-recovery/timeline.json]

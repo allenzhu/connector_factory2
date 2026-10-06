@@ -1,0 +1,25 @@
+schema_version: 1
+work_item_id: http-source-connector-107c36121cec
+attempt_id: publish-0001
+stage: publish
+status: NEEDS_HUMAN
+started_at: '2026-10-05T18:57:11.614788Z'
+finished_at: '2026-10-05T18:57:11.800877Z'
+summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+outputs:
+- path: outputs/release-summary.yaml
+  sha256: 649160f3d167122b0274fdee738d57bfbf0df564812f39647bc896483805d3c0
+evidence:
+- path: evidence/publish-verification.yaml
+issues:
+- id: PUBLISH-GITHUB-AUTHORIZATION-001
+  category: github_authorization
+  severity: high
+  summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+  expected: null
+  actual: github_write_authorized=false
+  reproducible: true
+  evidence:
+  - evidence/publish-verification.yaml
+  suggested_action: 确认要把该工作项发布到固定 GitHub 仓库后，使用 --confirm-github-write 重新运行 Publish。
+project_fingerprint: e71d24bfb792e97f368ad7544b398bc35eae592ea6d55772c1b085ff49f866c6

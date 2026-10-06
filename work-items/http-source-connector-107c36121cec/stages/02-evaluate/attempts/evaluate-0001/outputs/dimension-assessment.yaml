@@ -1,0 +1,35 @@
+schema_version: 1
+dimensions:
+- id: data_mapping
+  assessment: 原插件从 /data 数组生成 schemaful JSON record，字段值与固定响应一致。
+  scenario_ids: [http-data-mapping]
+- id: task_assignment
+  assessment: 两个 entity 在 tasks.max=2 时由两个 RUNNING Task 拉取并写入各自 topic。
+  scenario_ids: [http-task-assignment]
+- id: offset_recovery
+  assessment: CHAINING offset 在 Connector 删除重建后从 1 恢复，只新增 id=2 且无重复。
+  scenario_ids: [http-offset-recovery]
+- id: delivery_ordering
+  assessment: 单次 JSON 数组中的 id 1、2、3 按原顺序写入同一 Kafka partition。
+  scenario_ids: [http-delivery-ordering]
+- id: error_retry_dlq
+  assessment: 配置为 retry.on.status.codes=500 后，原插件对一次 HTTP 500 重试并成功发布；插件无专属 DLQ。
+  scenario_ids: [http-error-retry-dlq]
+- id: batching_backpressure
+  assessment: 五条响应记录跨 max.batch.size=2 的 poll 边界全部按序排空，无丢失。
+  scenario_ids: [http-batching-backpressure]
+- id: schema_evolution
+  assessment: 连续响应从仅 id 演进为 id+label，JsonConverter 输出的第二版 schema 包含新增字段。
+  scenario_ids: [http-schema-evolution]
+- id: observability_operations
+  assessment: REST 显示 Connector/Task RUNNING，fixture 请求轨迹和 worker 日志均可按 connector name 定位。
+  scenario_ids: [http-observability-operations]
+- id: external_system_recovery
+  assessment: HTTP endpoint 暂停 3.5 秒后恢复，Task 后续拉取 id=2。
+  scenario_ids: [http-external-system-recovery]
+- id: connect_worker_recovery
+  assessment: Connect 容器重启后 Connector/Task 恢复 RUNNING，并从持久 offset 拉取 id=2，无重复。
+  scenario_ids: [http-connect-worker-recovery]
+- id: kafka_recovery
+  assessment: Kafka 暂停 3.5 秒再恢复后，source record 最终写入且无重复。
+  scenario_ids: [http-kafka-recovery]

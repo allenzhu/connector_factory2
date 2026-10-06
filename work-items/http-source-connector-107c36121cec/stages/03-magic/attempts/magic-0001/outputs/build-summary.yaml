@@ -1,0 +1,36 @@
+schema_version: 1
+status: SUCCEEDED
+command: mvn -B --log-file=/Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/stages/03-magic/attempts/magic-0001/evidence/build/maven.log clean package -DskipTests
+exit_code: 0
+cleaned: true
+source_normalization:
+  status: SUCCEEDED
+  tool: openrewrite
+  version: 6.46.1
+  recipes:
+    - org.openrewrite.java.RemoveUnusedImports
+    - org.openrewrite.java.format.AutoFormat
+  styles: [io.automq.magic.MagicFormatting]
+  command: >-
+    mvn -B --log-file=/Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/stages/03-magic/attempts/magic-0001/evidence/build/openrewrite.log
+    org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork
+    -Drewrite.configLocation=rewrite.yml
+    -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,org.openrewrite.java.format.AutoFormat
+    -Drewrite.activeStyles=io.automq.magic.MagicFormatting
+    -Drewrite.checkstyleDetectionEnabled=false
+    -Drewrite.failOnInvalidActiveRecipes=true
+    -Drewrite.skip=false
+  exit_code: 0
+  parse_failures: 0
+  configuration_evidence: evidence/build/rewrite.yml
+  evidence:
+    - evidence/build/openrewrite.log
+    - evidence/build/java-source-audit.txt
+distribution_zip:
+  path: distribution/target/http-source-connector-1.0.5.zip
+  retained: false
+  included_source_modules: [kafka-connect-http-source]
+  contents_evidence: [evidence/build/distribution-contents.txt]
+evidence:
+  - evidence/build/maven.log
+  - evidence/build/distribution-contents.txt

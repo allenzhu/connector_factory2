@@ -1,0 +1,10 @@
+Final Java source audit
+
+- Required OpenRewrite 6.46.1 run completed with RemoveUnusedImports followed by AutoFormat.
+- OpenRewrite log contains no parse-failure diagnostics and the reactor reported BUILD SUCCESS.
+- A fixed google-java-format 1.28.0 AOSP pass supplied mechanical wrapping for CFR one-line expressions.
+- Two deeply nested detector builder expressions were split into typed local builder variables without changing call order.
+- The repository Magic validator reported JAVA_FORMAT_GATES_OK after final edits.
+- All Java lines are at most 120 columns; indentation has no tabs and satisfies four-space lexical checks.
+- All short extends/implements declarations are single-line; no empty package declaration/directory remains.
+- Production source/resources contain no old io.confluent implementation references or decompiler headers.

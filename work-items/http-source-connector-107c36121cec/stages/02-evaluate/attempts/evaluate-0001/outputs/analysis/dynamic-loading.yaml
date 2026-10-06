@@ -1,0 +1,18 @@
+schema_version: 1
+service_loaders:
+- {resource: 'META-INF/services/com.fasterxml.jackson.core.JsonFactory', provider: com.fasterxml.jackson.core.JsonFactory, owner: jackson-core-2.22.1.jar}
+- {resource: 'META-INF/services/com.fasterxml.jackson.core.ObjectCodec', provider: com.fasterxml.jackson.databind.ObjectMapper, owner: jackson-databind-2.22.1.jar}
+reflection_sites: []
+class_name_configs: []
+manifest_entries: []
+resources:
+- manifest.json
+- io/confluent/version.properties
+risks:
+- id: connector-scan-required
+  summary: 不存在 Kafka Connector ServiceLoader 注册，部署运行时必须启用 classpath/reflective scan 或 hybrid discovery。
+- id: third-party-reflection-surface
+  summary: 第三方日志、JSON 和 protobuf 库保留通用反射路径，但未发现由 Connector 配置驱动的实现类加载。
+inspection_evidence:
+- evidence/static/dynamic-loading.txt
+- evidence/environment/plugin-discovery.json

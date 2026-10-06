@@ -1,0 +1,11 @@
+Distribution ZIP extraction and entrypoint audit:
+
+- archive: http-source-connector-1.0.5.zip
+- connector artifact: lib/kafka-connect-http-source-1.0.5.jar
+- required classes: io/automq/connect/http/HttpSourceConnector.class,
+  io/automq/connect/http/HttpSourceTask.class
+- dependency convergence entries: httpcore-4.4.15.jar,
+  httpcore-nio-4.4.15.jar
+- old package prefix `io/confluent` absent
+- extraction and `unzip -t` succeeded
+

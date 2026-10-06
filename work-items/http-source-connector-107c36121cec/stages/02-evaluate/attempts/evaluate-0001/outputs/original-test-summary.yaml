@@ -1,0 +1,31 @@
+schema_version: 1
+status: SUCCEEDED
+summary: Confluent HTTP Source 1.0.5 已在 Confluent Connect 7.9.6 中被发现，Connector 和 Task 均成功启动；11 个行为维度的原包场景全部通过，测试与资源清理无失败。
+source_zip_sha256: 107c36121cec7e445722c5a3e1817f8fc2e2e36e89d189404cbd6dcc56e66ff8
+test_command: >-
+  mvn -B clean verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-63bjem94/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/stages/02-evaluate/attempts/evaluate-0001/evidence
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: 3.9.1
+  external_system: python:3.13-alpine deterministic HTTP/1.1 fixture
+  evidence:
+  - evidence/environment/runtime.json
+  - evidence/environment/connect-version.json
+  - evidence/environment/original-maven.log
+  - evidence/environment/cleanup.json
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 11
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 0
+  BLOCKED: 0
+issues: []

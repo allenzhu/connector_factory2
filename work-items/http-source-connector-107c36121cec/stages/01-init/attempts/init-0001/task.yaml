@@ -1,0 +1,24 @@
+schema_version: 1
+work_item_id: http-source-connector-107c36121cec
+attempt_id: init-0001
+stage: init
+created_at: '2026-10-05T17:01:24.388894Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:http-source-20261006T005744-55e802a4a1334514b6ddc27aab1f53f3
+  stage: init
+  attempt_id: init-0001
+skill:
+  name: connector-init
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/01-init/attempts/init-0001
+inputs:
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 107c36121cec7e445722c5a3e1817f8fc2e2e36e89d189404cbd6dcc56e66ff8
+prerequisites: []
+runtime:
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

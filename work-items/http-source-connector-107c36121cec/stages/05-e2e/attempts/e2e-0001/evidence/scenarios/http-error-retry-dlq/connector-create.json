@@ -1,0 +1,29 @@
+{
+  "name" : "http-error-retry-dlq",
+  "config" : {
+    "connector.class" : "io.automq.connect.http.HttpSourceConnector",
+    "tasks.max" : "1",
+    "url" : "http://http-fixture:8080/data/http-error-retry-dlq?offset=${offset}",
+    "topic.name.pattern" : "http-error-retry-dlq",
+    "http.request.method" : "GET",
+    "http.initial.offset" : "0",
+    "http.offset.mode" : "SIMPLE_INCREMENTING",
+    "http.response.data.json.pointer" : "/data",
+    "max.batch.size" : "100",
+    "max.in.flight.requests" : "1",
+    "max.poll.interval.ms" : "100",
+    "request.interval.ms" : "500",
+    "max.retries" : "5",
+    "retry.backoff.ms" : "250",
+    "retry.on.status.codes" : "500",
+    "key.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable" : "false",
+    "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable" : "false",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "http-error-retry-dlq"
+  },
+  "tasks" : [ ],
+  "type" : "source"
+}

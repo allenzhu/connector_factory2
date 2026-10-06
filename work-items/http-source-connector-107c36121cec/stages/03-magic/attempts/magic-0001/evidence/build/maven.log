@@ -1,0 +1,97 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ HTTP Source Connector                                       [pom]
+[INFO] AutoMQ Kafka Connect HTTP Source                                   [jar]
+[INFO] http-source-connector-distribution                                 [pom]
+[INFO] http-source-connector-e2e                                          [jar]
+[INFO] 
+[INFO] ------------------< io.automq:http-source-connector >-------------------
+[INFO] Building AutoMQ HTTP Source Connector 1.0.5                        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ http-source-connector ---
+[INFO] 
+[INFO] ----------------< io.automq:kafka-connect-http-source >-----------------
+[INFO] Building AutoMQ Kafka Connect HTTP Source 1.0.5                    [2/4]
+[INFO]   from kafka-connect-http-source/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-http-source ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-http-source ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-http-source ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 104 source files with javac [debug release 17] to target/classes
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/HttpOperationConfig.java: ?????????????????????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/HttpOperationConfig.java: ??????, ??? -Xlint:unchecked ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-http-source ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-http-source ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ kafka-connect-http-source ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ kafka-connect-http-source ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/target/kafka-connect-http-source-1.0.5.jar
+[INFO] 
+[INFO] ------------< io.automq:http-source-connector-distribution >------------
+[INFO] Building http-source-connector-distribution 1.0.5                  [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ http-source-connector-distribution ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/distribution/target
+[INFO] 
+[INFO] --- assembly:3.7.1:single (distribution-zip) @ http-source-connector-distribution ---
+[INFO] Reading assembly descriptor: src/assembly/distribution.xml
+[INFO] Building zip: /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/distribution/target/http-source-connector-1.0.5.zip
+[INFO] 
+[INFO] ----------------< io.automq:http-source-connector-e2e >-----------------
+[INFO] Building http-source-connector-e2e 1.0.5                           [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ http-source-connector-e2e ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/e2e-tests/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ http-source-connector-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ http-source-connector-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ http-source-connector-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ http-source-connector-e2e ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ http-source-connector-e2e ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ http-source-connector-e2e ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/http-source-connector-107c36121cec/project/http-source-connector/e2e-tests/target/http-source-connector-e2e-1.0.5.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ HTTP Source Connector 1.0.5:
+[INFO] 
+[INFO] AutoMQ HTTP Source Connector ....................... SUCCESS [  0.089 s]
+[INFO] AutoMQ Kafka Connect HTTP Source ................... SUCCESS [  2.001 s]
+[INFO] http-source-connector-distribution ................. SUCCESS [  0.423 s]
+[INFO] http-source-connector-e2e .......................... SUCCESS [  0.546 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.113 s
+[INFO] Finished at: 2026-10-06T02:22:19+08:00
+[INFO] ------------------------------------------------------------------------

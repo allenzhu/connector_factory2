@@ -1,0 +1,23 @@
+Commands:
+  unzip -Z1 <each bundled jar> | rg '^META-INF/services/'
+  javap -classpath '<runtime>/unpacked/confluentinc-kafka-connect-http-source-1.0.5/lib/*' -c -p <plugin and Confluent support classes>
+
+ServiceLoader resources:
+  jackson-core-2.22.1.jar:META-INF/services/com.fasterxml.jackson.core.JsonFactory
+  jackson-databind-2.22.1.jar:META-INF/services/com.fasterxml.jackson.core.ObjectCodec
+
+No META-INF/services/org.apache.kafka.connect.connector.Connector is present. The connector therefore
+depends on Kafka Connect classpath/reflection scanning and was dynamically discovered by CP Connect
+7.9.6. No plugin configuration of ConfigDef.Type.CLASS was found. The plugin-owned and Confluent
+support bytecode did not contain Class.forName, ClassLoader.loadClass, ServiceLoader.load,
+Constructor.newInstance, Method.invoke, or Proxy.newProxyInstance call sites.
+
+Third-party libraries retain generic reflection surfaces (logging discovery, Jackson POJO binding,
+Gson, Guava compatibility probes, protobuf Unsafe probes), but none is selected by a connector class
+name configuration. These are dependency risks, not observed connector behavior.
+
+Static risk requiring future negative-path testing:
+  - A non-2xx HTTP response with a null entity may return before status checking, so retry/error handling
+    may be bypassed.
+  - Runtime JSON/offset parse exceptions can escape the async callback before its completion flag is set,
+    potentially retaining an in-flight slot. This was not used as pass evidence in this Evaluate attempt.
