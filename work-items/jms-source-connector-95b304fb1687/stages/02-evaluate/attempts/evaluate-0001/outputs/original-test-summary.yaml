@@ -1,0 +1,34 @@
+schema_version: 1
+status: SUCCEEDED
+summary: >-
+  原始 Confluent JMS Source Connector 已在匹配的 Confluent Connect 7.9.6 runtime 中发现，
+  Connector 和 Task 成功启动；10 个适用场景全部通过，1 个 connector-owned DLQ 维度不适用，
+  无 BLOCKED 或 ORIGINAL_FAILED 场景。
+source_zip_sha256: 95b304fb1687b9aceacafede14d2ee7e369b944cdebc819ac25e541adf5829ae
+test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-b93qo2o4/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/stages/02-evaluate/attempts/evaluate-0001/evidence
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: "3.9.1"
+  external_system: apache/activemq-classic:5.18.7
+  evidence:
+    - evidence/environment/runtime.yaml
+    - evidence/environment/connect-version.json
+    - evidence/environment/maven-output.log
+    - evidence/environment/cleanup.json
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 10
+  NOT_APPLICABLE: 1
+  ORIGINAL_FAILED: 0
+  BLOCKED: 0
+issues: []

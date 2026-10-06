@@ -1,0 +1,48 @@
+schema_version: 1
+work_item_id: jms-source-connector-95b304fb1687
+attempt_id: magic-0001
+stage: magic
+status: SUCCEEDED
+started_at: '2026-10-06T06:22:31.869978Z'
+finished_at: '2026-10-06T07:09:22.208585Z'
+summary: JMS Source Connector 13.0.12 的源码恢复、私有工具改写、License 路径移除、包迁移、基线测试迁移与干净构建均已完成。
+outputs:
+- path: outputs/analysis/compatibility.yaml
+  sha256: afce13f0eea07b9902350d8c412c5f7e6464559accea415a16879ccbc451f3cb
+- path: outputs/analysis/component-map.yaml
+  sha256: d86de32d7bd10d4becbc65566238f582d5c8e71ff477b6d18b5531fb4d3385f9
+- path: outputs/analysis/decompilation.yaml
+  sha256: b1d78e1a6e24d340df8c63c4d78e72211ee93f6b1004d390c558a99b313dbdf1
+- path: outputs/analysis/dependencies.yaml
+  sha256: 6d403546fea46704a2df3769315557144f18243c2ad7186007c11602a9729002
+- path: outputs/build-summary.yaml
+  sha256: ecb378ac9e9c9fb145e02e1d2382412ef1f864407c80cf6c2dfc5e46f08c421d
+- path: outputs/e2e-migration.yaml
+  sha256: d1606c88a8eff0b7610aa14874ade47200e64e4fbe958c5e7c3304b4d33102cc
+- path: outputs/magic-summary.yaml
+  sha256: b04d510ef84c22066ed5c06371cdf55e5bffcd27651029963a1f8e5190af6a45
+- path: outputs/project-fingerprint.txt
+  sha256: 8b38ddf502be1837129ef5a58ca4860f9e309898085fb9239a26bcb997187ba3
+- path: outputs/project-manifest.yaml
+  sha256: a5ef572fbd87498133fe4f30ee36dd2bd596e1b727a74259ca6b56521d20274f
+evidence:
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/maven.log
+- path: evidence/build/openrewrite-initial-failure.log
+- path: evidence/build/openrewrite.log
+- path: evidence/build/rewrite.yml
+- path: evidence/compatibility/package-migration.txt
+- path: evidence/decompilation/connect-utils.txt
+- path: evidence/decompilation/kafka-connect-jms-source-base.txt
+- path: evidence/decompilation/kafka-connect-jms.txt
+- path: evidence/dependencies/connect-utils-resolution.txt
+- path: evidence/dependencies/connect-utils-usage.txt
+- path: evidence/dependencies/maven-dependency-tree.txt
+- path: evidence/dependencies/public-resolution.txt
+- path: evidence/e2e/migration.txt
+- path: evidence/source-verification.yaml
+- path: evidence/static/component-map.txt
+- path: evidence/static/license-removal.txt
+- path: evidence/static/removed-dependencies.txt
+issues: []
+project_fingerprint: 46dcddc615e1ead0af32ee58cb15ff02a507002e3d3893e7d501c102de0835e5

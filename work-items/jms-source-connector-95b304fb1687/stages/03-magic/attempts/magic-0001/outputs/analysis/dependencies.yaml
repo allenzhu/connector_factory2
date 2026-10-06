@@ -1,0 +1,14 @@
+schema_version: 1
+dependencies:
+  - archive_path: lib/connect-utils-0.3.1.jar
+    classification: private_rewritten
+    source_module: kafka-connect-jms-source-base
+    usage:
+      evidence: [evidence/dependencies/connect-utils-usage.txt]
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence: [evidence/dependencies/connect-utils-resolution.txt]
+    rationale: 保留连接器逻辑仍依赖其中八个工具/重试类，两个公共仓库均明确返回 404，已在现有源码模块中改写所需最小范围。
+    evidence: [evidence/decompilation/connect-utils.txt]
+unresolved: []

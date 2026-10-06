@@ -1,0 +1,33 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.jms.JmsSourceConnector
+    implementation_class: io.automq.connect.jms.JmsSourceConnector
+    type: source_connector
+    verified: true
+  - original_class: io.confluent.connect.jms.JmsSourceTask
+    implementation_class: io.automq.connect.jms.JmsSourceTask
+    type: source_task
+    verified: true
+package_migration:
+  original_prefix: io.confluent.connect
+  rewritten_prefix: io.automq.connect
+  mappings:
+    - from: io.confluent.connect.jms.core.source
+      to: io.automq.connect.jms.core.source
+      source_module: kafka-connect-jms-source-base
+      classification: plugin_owned
+      verified: true
+    - from: io.confluent.connect.jms
+      to: io.automq.connect.jms
+      source_module: kafka-connect-jms
+      classification: plugin_owned
+      verified: true
+    - from: io.confluent.connect.utils
+      to: io.automq.connect.utils
+      source_module: kafka-connect-jms-source-base
+      classification: private_rewritten
+      verified: true
+dynamic_references: []
+breaking_changes:
+  - 原 io.confluent.connect.jms Connector/Task 入口不再保留，配置必须改用 io.automq.connect.jms.JmsSourceConnector。
+unresolved: []

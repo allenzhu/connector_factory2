@@ -1,0 +1,20 @@
+Entrypoint source verification:
+kafka-connect-jms/src/main/java/io/automq/connect/jms/JmsSourceConnectorConfig.java:21:public class JmsSourceConnectorConfig extends BaseJmsSourceConnectorConfig {
+kafka-connect-jms/src/main/java/io/automq/connect/jms/JmsSourceConnector.java:10:public class JmsSourceConnector extends BaseJmsSourceConnector<JmsSourceConnectorConfig> {
+kafka-connect-jms/src/main/java/io/automq/connect/jms/JmsSourceTask.java:22:public class JmsSourceTask extends BaseJmsSourceTask<JmsSourceConnectorConfig> {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceConnector.java:13:public abstract class BaseJmsSourceConnector<C extends BaseJmsSourceConnectorConfig>
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsClientHelper.java:25:public class JmsClientHelper<C extends BaseJmsSourceConnectorConfig> implements Closeable {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsAsyncSourceConnectorConfig.java:11:public class BaseJmsAsyncSourceConnectorConfig extends BaseJmsSourceConnectorConfig {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:36:public abstract class BaseJmsSourceTask<C extends BaseJmsSourceConnectorConfig>
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/AbstractJmsSourceTask.java:9:public abstract class AbstractJmsSourceTask<C extends BaseJmsSourceConnectorConfig>
+
+Searches of production source and runtime resources for these old implementation prefixes returned no matches:
+- io.confluent.connect.jms
+- io.confluent.connect.utils
+
+The rewritten entrypoints are:
+- io.automq.connect.jms.JmsSourceConnector
+- io.automq.connect.jms.JmsSourceTask
+
+JNDI factory class loading and ActiveMQ transport ServiceLoader resources target public broker classes and
+were not package-migrated. The removed LicenseValidator provider is not present in the final ZIP.

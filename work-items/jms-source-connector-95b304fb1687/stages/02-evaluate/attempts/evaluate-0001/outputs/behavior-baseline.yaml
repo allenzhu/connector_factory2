@@ -1,0 +1,213 @@
+schema_version: 1
+source_zip_sha256: 95b304fb1687b9aceacafede14d2ee7e369b944cdebc819ac25e541adf5829ae
+scenarios:
+  - scenario_id: jms-source-data-mapping
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      jms.destination.type: queue
+      kafka.topic: jms-source-data-mapping
+      use.permissive.schema: "false"
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: TextMessage hello-jms with correlation ID, JMSType and string property
+    operations: [send JMS message, start Connector, consume one Kafka record]
+    fault_injection: []
+    expected: JMS identifier, body, destination and typed metadata map into the fixed Connect schemas
+    normalization_rules: []
+    tolerance: broker-generated message ID and timestamp vary; relational equality and fixed fixture fields are exact
+    actual: 已通过；key/value ID 一致，text、correlation ID、type、destination 和 property 均匹配。
+    evidence: [evidence/scenarios/jms-source-data-mapping/result.json]
+  - scenario_id: jms-source-task-assignment
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "2"
+      jms.destination.type: queue
+      kafka.topic: jms-source-task-assignment
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: six ordered TextMessages in one queue
+    operations: [send six messages, start two tasks, inspect REST status, consume six Kafka records]
+    fault_injection: []
+    expected: two competing consumer tasks run and jointly deliver all six messages
+    normalization_rules: []
+    tolerance: assignment of individual messages to task 0 or 1 is intentionally nondeterministic
+    actual: 已通过；task 0/1 均 RUNNING，六条消息完整到达 offset 0..5。
+    evidence: [evidence/scenarios/jms-source-task-assignment/result.json]
+  - scenario_id: jms-source-offset-recovery
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      jms.destination.type: queue
+      kafka.topic: jms-source-offset-recovery
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: before-restart followed by after-restart TextMessage
+    operations: [consume first record, restart task 0, await RUNNING, send second record, consume from earliest]
+    fault_injection: [Connect REST task restart]
+    expected: post-restart message is delivered and the committed first message is not observed twice
+    normalization_rules: []
+    tolerance: at-least-once semantics permit duplicates generally; this run records the observed duplicate count
+    actual: 已通过；offset 0/1 分别为 before/after，duplicates_after_restart=0。
+    evidence: [evidence/scenarios/jms-source-offset-recovery/result.json]
+  - scenario_id: jms-source-delivery-ordering
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      jms.destination.type: queue
+      kafka.topic: jms-source-delivery-ordering
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: first, second and third sent in one JMS producer session
+    operations: [send ordered messages, start one task, consume three Kafka records]
+    fault_injection: []
+    expected: one queue and one task preserve publication order
+    normalization_rules: []
+    tolerance: exact text order and Kafka offsets; generated JMS metadata is not compared literally
+    actual: 已通过；first/second/third 对应 Kafka offset 0/1/2。
+    evidence: [evidence/scenarios/jms-source-delivery-ordering/result.json]
+  - scenario_id: jms-source-batching-backpressure
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      batch.size: "2"
+      max.pending.messages: "2"
+      max.poll.duration: "1000"
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: five TextMessages batch-1 through batch-5
+    operations: [send five messages, start Connector with bounded pending window, consume five records]
+    fault_injection: []
+    expected: multiple polls deliver all messages without loss
+    normalization_rules: []
+    tolerance: exact payload set and record count; internal poll boundaries are not externally observable
+    actual: 已通过；五条 payload 全部到达，offset 连续为 0..4。
+    evidence: [evidence/scenarios/jms-source-batching-backpressure/result.json]
+  - scenario_id: jms-source-schema-evolution
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      use.permissive.schema: "false"
+      kafka.topic: jms-source-schema-evolution
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: one TextMessage and one BytesMessage
+    operations: [send both JMS subtypes, start Connector, compare serialized Connect schemas and payload branches]
+    fault_injection: []
+    expected: one stable value schema represents both subtypes using messageType and optional subtype fields
+    normalization_rules: []
+    tolerance: schema JSON must be exactly equal; text and bytes payloads are exact
+    actual: 已通过；schema_equal=true，messageType 为 text/bytes，bytes 内容匹配。
+    evidence: [evidence/scenarios/jms-source-schema-evolution/result.json]
+  - scenario_id: jms-source-observability-operations
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      kafka.topic: jms-source-observability-operations
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: one observable TextMessage
+    operations: [create Connector, inspect REST status, consume record, inspect worker log]
+    fault_injection: []
+    expected: Connector and Task are RUNNING and logs identify the connector instance
+    normalization_rules: []
+    tolerance: worker ID and timestamps are runtime-assigned
+    actual: 已通过；REST 状态为 RUNNING，记录到达且 log_contains_connector=true。
+    evidence: [evidence/scenarios/jms-source-observability-operations/result.json, evidence/environment/connect-worker.log]
+  - scenario_id: jms-source-external-system-recovery
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      max.retry.time: "30000"
+      java.naming.provider.url: failover ActiveMQ URI with unlimited reconnect attempts
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: before-broker-outage and after-broker-outage TextMessages
+    operations: [consume first, pause ActiveMQ 5s, unpause, send second, consume both]
+    fault_injection: [Docker pause/unpause ActiveMQ]
+    expected: JMS failover connection resumes and delivers the post-outage message
+    normalization_rules: []
+    tolerance: recovery timing may vary within the 100 second scenario deadline
+    actual: 已通过；暂停 5 秒后 after-broker-outage 成功进入 offset 1。
+    evidence: [evidence/scenarios/jms-source-external-system-recovery/result.json, evidence/environment/activemq.log]
+  - scenario_id: jms-source-connect-worker-recovery
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      kafka.topic: jms-source-connect-worker-recovery
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: before-worker-restart and after-worker-restart TextMessages
+    operations: [consume first, restart Connect container, await REST and task RUNNING, send second, consume both]
+    fault_injection: [Docker restart Connect worker]
+    expected: distributed state restores Connector/Task and the JMS consumer resumes
+    normalization_rules: []
+    tolerance: worker identity and restart duration may vary
+    actual: 已通过；worker 重启后 after-worker-restart 成功进入 offset 1。
+    evidence: [evidence/scenarios/jms-source-connect-worker-recovery/result.json, evidence/environment/connect-worker.log]
+  - scenario_id: jms-source-kafka-recovery
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    fixed_configuration:
+      tasks.max: "1"
+      max.pending.messages: "100"
+      kafka.topic: jms-source-kafka-recovery
+    environment:
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: apache/activemq-classic:5.18.7
+    initial_data: before-kafka-outage and after-kafka-outage TextMessages
+    operations: [consume first, pause Kafka, send second, wait 5s, unpause Kafka, consume both]
+    fault_injection: [Docker pause/unpause Kafka]
+    expected: pending JMS record reaches Kafka after broker recovery
+    normalization_rules: []
+    tolerance: Kafka reconnect timing may vary within the 100 second scenario deadline
+    actual: 已通过；Kafka 恢复后 after-kafka-outage 成功进入 offset 1。
+    evidence: [evidence/scenarios/jms-source-kafka-recovery/result.json, evidence/environment/kafka.log]

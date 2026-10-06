@@ -1,0 +1,17 @@
+tool=CFR
+version=0.152
+command=java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+archive_path=lib/kafka-connect-jms-source-base-13.0.12.jar
+source_module=kafka-connect-jms-source-base
+
+Recovered runtime scope:
+- 21 io.confluent.connect.jms.core.source top-level classes were migrated to io.automq.connect.jms.core.source.
+- 6 plugin-owned io.confluent.connect.utils support classes were migrated to io.automq.connect.utils.
+- JmsConnection.close() was manually reconstructed after CFR reported a loose catch block.
+- RecordConverter JMS public types and decompiler-generated raw generic sites were corrected for Java 17 compilation.
+
+Intentionally omitted:
+- 2 licensing classes, because the License path was removed.
+- 4 documentation-only classes and 1 unused legacy Supplier interface, because retained runtime code has no references.
+
+Final source paths are under kafka-connect-jms-source-base/src/main/java.

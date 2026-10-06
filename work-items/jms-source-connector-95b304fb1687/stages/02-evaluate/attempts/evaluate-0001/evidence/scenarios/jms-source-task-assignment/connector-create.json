@@ -1,0 +1,27 @@
+{
+  "name" : "jms-source-task-assignment",
+  "config" : {
+    "connector.class" : "io.confluent.connect.jms.JmsSourceConnector",
+    "tasks.max" : "2",
+    "java.naming.factory.initial" : "org.apache.activemq.jndi.ActiveMQInitialContextFactory",
+    "java.naming.provider.url" : "failover:(tcp://activemq:61616)?initialReconnectDelay=1000&maxReconnectAttempts=-1&useExponentialBackOff=false",
+    "connection.factory.name" : "ConnectionFactory",
+    "jms.destination.name" : "evaluate.jms.source.task.assignment",
+    "jms.destination.type" : "queue",
+    "kafka.topic" : "jms-source-task-assignment",
+    "batch.size" : "100",
+    "max.pending.messages" : "100",
+    "max.poll.duration" : "1000",
+    "max.retry.time" : "30000",
+    "jms.receive.block.duration" : "100",
+    "initial.poll.wait.time.ms" : "100",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "jms-source-task-assignment"
+  },
+  "tasks" : [ ],
+  "type" : "source"
+}

@@ -1,0 +1,46 @@
+schema_version: 1
+work_item_id: jms-source-connector-95b304fb1687
+attempt_id: magic-0001
+stage: magic
+created_at: '2026-10-06T06:22:31.869978Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:jms-6b43ab20-5325-4c05-b998-9f7c218b092c
+  stage: magic
+  attempt_id: magic-0001
+skill:
+  name: connector-magic
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/03-magic/attempts/magic-0001
+inputs:
+  evaluate_attempt: evaluate-0001
+  evaluate_result: stages/02-evaluate/attempts/evaluate-0001/result.yaml
+  evaluate_outputs:
+    analysis_connectors: stages/02-evaluate/attempts/evaluate-0001/outputs/analysis/connectors.yaml
+    analysis_configuration: stages/02-evaluate/attempts/evaluate-0001/outputs/analysis/configuration.yaml
+    analysis_dependencies: stages/02-evaluate/attempts/evaluate-0001/outputs/analysis/dependencies.yaml
+    analysis_dynamic_loading: stages/02-evaluate/attempts/evaluate-0001/outputs/analysis/dynamic-loading.yaml
+    analysis_behavior: stages/02-evaluate/attempts/evaluate-0001/outputs/analysis/behavior-analysis.md
+    dimension_assessment: stages/02-evaluate/attempts/evaluate-0001/outputs/dimension-assessment.yaml
+    behavior_baseline: stages/02-evaluate/attempts/evaluate-0001/outputs/behavior-baseline.yaml
+    normalization_rules: stages/02-evaluate/attempts/evaluate-0001/outputs/normalization-rules.yaml
+    scenario_catalog: stages/02-evaluate/attempts/evaluate-0001/outputs/scenario-catalog.yaml
+    original_test_summary: stages/02-evaluate/attempts/evaluate-0001/outputs/original-test-summary.yaml
+    e2e_tests: stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests
+  component_inventory: stages/01-init/attempts/init-0001/outputs/component-inventory.yaml
+  project_root: project/jms-source-connector
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 95b304fb1687b9aceacafede14d2ee7e369b944cdebc819ac25e541adf5829ae
+prerequisites:
+- stage: evaluate
+  attempt_id: evaluate-0001
+  result: stages/02-evaluate/attempts/evaluate-0001/result.yaml
+runtime:
+  java_version: '17'
+  maven_required: true
+  source_recovery:
+    source_zip_in_runtime_only: true
+    project_writable: true

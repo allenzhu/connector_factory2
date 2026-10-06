@@ -1,0 +1,32 @@
+schema_version: 1
+mode: initial
+evaluate_attempt: evaluate-0001
+baseline_scenario_ids:
+  - jms-source-batching-backpressure
+  - jms-source-connect-worker-recovery
+  - jms-source-data-mapping
+  - jms-source-delivery-ordering
+  - jms-source-external-system-recovery
+  - jms-source-kafka-recovery
+  - jms-source-observability-operations
+  - jms-source-offset-recovery
+  - jms-source-schema-evolution
+  - jms-source-task-assignment
+changed_test_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+reviews:
+  - path: e2e-tests/pom.xml
+    kind: test_environment
+    effect: ENVIRONMENT_ONLY
+    rationale: 默认隔离完整容器 E2E 并对齐测试日志绑定；未删除或跳过场景，也未修改断言、容差或 test-contract。
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    kind: formatting_only
+    effect: UNCHANGED
+    rationale: OpenRewrite 仅调整三处 try-with-resources 续行缩进，场景、断言、容差和运行逻辑均未变化。
+    evidence: [evidence/changes/openrewrite-apply.log, evidence/static/openrewrite-final-dry-run.log]
+removed_scenario_ids: []
+weakened_assertions: []
+expanded_tolerances: []
+baseline_revalidation_required: false

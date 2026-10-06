@@ -1,0 +1,52 @@
+schema_version: 1
+work_item_id: jms-source-connector-95b304fb1687
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-06T07:13:10.721761Z'
+finished_at: '2026-10-06T07:41:24.545732Z'
+summary: 已完成 JMS Source Connector 初始工程收敛；构建、依赖、格式、单测、静态分析、动态加载和分发检查均通过。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: af56cbbbeb41c52a35e7e1221264d0183058195a75b9ed47b1a80974f36d267a
+- path: outputs/change-set.yaml
+  sha256: d0b7b79e3600e37df54cf808f9a6bfac9cdafb714d8da55b4fd1b5b0ce8cea77
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 44a0c6a7df4fba317a8d759378d7bcc97bbef5bc6fd74fa9a1bd7ab993737cfc
+- path: outputs/project-fingerprint-after.txt
+  sha256: 06dcc9e47b93c8618bea0669a8e88a1af0cb0b306511cd0412c09c12118da3f1
+- path: outputs/project-fingerprint-before.txt
+  sha256: 8b38ddf502be1837129ef5a58ca4860f9e309898085fb9239a26bcb997187ba3
+- path: outputs/verification-summary.yaml
+  sha256: 4e796096fc7333984f21c9895ce5796d7c0ab00b4e78f4092da71e5abc759238
+evidence:
+- path: evidence/build/dependency-convergence-final.log
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/maven-clean-verify-final.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/changes/change-review.md
+- path: evidence/changes/openrewrite-apply-after-fixes.log
+- path: evidence/changes/openrewrite-apply-final.log
+- path: evidence/changes/openrewrite-apply.log
+- path: evidence/compatibility/DynamicLoadingSmoke.java
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/distribution/zip-integrity.log
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/distribution/zip-sha256.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/javac-xlint-detailed.log
+- path: evidence/static/javac-xlint.log
+- path: evidence/static/maven-pmd.log
+- path: evidence/static/openrewrite-dry-run.log
+- path: evidence/static/openrewrite-final-dry-run.log
+- path: evidence/static/pmd-connector.xml
+- path: evidence/static/pmd-priority-2-check.log
+- path: evidence/static/pmd-source-base.xml
+- path: evidence/static/static-review.md
+- path: evidence/tests/unit-tests-final.log
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: 4c55bb7eff3230611bbcd30038ed4e3bd831c440eb7dedb0a87b7ebb372655b6

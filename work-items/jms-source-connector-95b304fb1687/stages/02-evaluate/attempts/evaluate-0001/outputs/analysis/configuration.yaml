@@ -1,0 +1,228 @@
+schema_version: 1
+connector_class: io.confluent.connect.jms.JmsSourceConnector
+configurations:
+  - name: java.naming.provider.url
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: ["failover:(tcp://broker:61616)?maxReconnectAttempts=-1"]
+    evidence: [evidence/static/configdef.txt]
+  - name: java.naming.factory.initial
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [loadable JNDI InitialContextFactory class]
+    recommended_values: [org.apache.activemq.jndi.ActiveMQInitialContextFactory]
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+  - name: connection.factory.name
+    type: STRING
+    required: false
+    default: ConnectionFactory
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: [ConnectionFactory]
+    evidence: [evidence/static/configdef.txt]
+  - name: java.naming.security.principal
+    type: STRING
+    required: false
+    default: ""
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: java.naming.security.credentials
+    type: PASSWORD
+    required: false
+    default: ""
+    importance: HIGH
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: jms.destination.name
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: [broker-specific physical queue or topic name]
+    evidence: [evidence/static/configdef.txt]
+  - name: jms.destination.type
+    type: STRING
+    required: false
+    default: QUEUE
+    importance: HIGH
+    sensitive: false
+    validators: [one of TOPIC or QUEUE]
+    recommended_values: [QUEUE, TOPIC]
+    evidence: [evidence/static/configdef.txt]
+  - name: batch.size
+    type: INT
+    required: false
+    default: 1024
+    importance: LOW
+    sensitive: false
+    validators: [at least 1]
+    recommended_values: [2 for the bounded baseline fixture]
+    evidence: [evidence/static/configdef.txt]
+  - name: max.pending.messages
+    type: INT
+    required: false
+    default: 4096
+    importance: LOW
+    sensitive: false
+    validators: [at least 1]
+    recommended_values: [at least batch.size]
+    evidence: [evidence/static/configdef.txt]
+  - name: max.poll.duration
+    type: INT
+    required: false
+    default: 60000
+    importance: LOW
+    sensitive: false
+    validators: [at least 1]
+    recommended_values: [1000 for the bounded baseline fixture]
+    evidence: [evidence/static/configdef.txt]
+  - name: jms.receive.block.duration
+    type: LONG
+    required: false
+    default: 5000
+    importance: LOW
+    sensitive: false
+    validators: [range 10 through 1800000]
+    recommended_values: [100 for the bounded baseline fixture]
+    evidence: [evidence/static/configdef.txt]
+  - name: initial.poll.wait.time.ms
+    type: INT
+    required: false
+    default: 5000
+    importance: LOW
+    sensitive: false
+    validators: [at least 1]
+    recommended_values: [100 for the bounded baseline fixture]
+    evidence: [evidence/static/configdef.txt]
+  - name: max.record.commit.timeout
+    type: INT
+    required: false
+    default: 10
+    importance: LOW
+    sensitive: false
+    validators: [at least 1]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: character.encoding
+    type: STRING
+    required: false
+    default: UTF-8
+    importance: LOW
+    sensitive: false
+    validators: [one of ISO-8859-1, UTF-8, UTF-16, UTF-16LE, UTF-16BE, US-ASCII]
+    recommended_values: [UTF-8]
+    evidence: [evidence/static/configdef.txt]
+  - name: jms.subscription.durable
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: jms.subscription.name
+    type: STRING
+    required: false
+    default: ""
+    importance: MEDIUM
+    sensitive: false
+    validators: [required by durable or shared topic subscriptions]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: jms.message.selector
+    type: STRING
+    required: false
+    default: ""
+    importance: HIGH
+    sensitive: false
+    validators: [JMS provider selector syntax]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: max.retry.time
+    type: LONG
+    required: false
+    default: 3600000
+    importance: LOW
+    sensitive: false
+    validators: [values below 100 disable retries]
+    recommended_values: [30000 for the bounded baseline fixture]
+    evidence: [evidence/static/configdef.txt]
+  - name: kafka.topic
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: [one isolated topic per connector fixture]
+    evidence: [evidence/static/configdef.txt]
+  - name: use.permissive.schema
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [false]
+    evidence: [evidence/static/configdef.txt]
+  - name: behavior.on.error
+    type: STRING
+    required: false
+    default: FAIL
+    importance: MEDIUM
+    sensitive: false
+    validators: [one of IGNORE or FAIL]
+    recommended_values: [FAIL]
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.license
+    type: PASSWORD
+    required: false
+    default: ""
+    importance: HIGH
+    sensitive: true
+    validators: [Confluent Platform license]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.topic.bootstrap.servers
+    type: LIST
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [Kafka bootstrap server list]
+    recommended_values: [same Kafka cluster used by the Connect worker]
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.topic
+    type: STRING
+    required: false
+    default: _confluent-command
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [_confluent-command]
+    evidence: [evidence/static/configdef.txt]
+  - name: confluent.topic.replication.factor
+    type: INT
+    required: false
+    default: 3
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [1 for a single-broker test cluster]
+    evidence: [evidence/static/configdef.txt]

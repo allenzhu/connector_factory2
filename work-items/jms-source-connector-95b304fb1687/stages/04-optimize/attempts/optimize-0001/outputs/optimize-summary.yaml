@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成 JMS Source Connector 初始工程收敛；构建、依赖、格式、单测、静态分析、动态加载和分发检查均通过。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/jms-source-connector
+before_project_fingerprint: 46dcddc615e1ead0af32ee58cb15ff02a507002e3d3893e7d501c102de0835e5
+after_project_fingerprint: 4c55bb7eff3230611bbcd30038ed4e3bd831c440eb7dedb0a87b7ebb372655b6
+changed_file_count: 19
+key_findings:
+  - 新增 Kafka ServiceLoader provider，并从实际 distribution ZIP 成功加载迁移后的 Connector/Task 入口。
+  - 修复有界消息通道背压、中断恢复、BytesMessage partial read、Task 初始化失败关闭和 JNDI Context 清理问题。
+  - 新增 6 个非容器单测，且全 reactor 干净构建与五模块依赖收敛通过。
+  - 保留全部 10 个 Evaluate 基线场景；唯一 E2E 源码变化为格式缩进。
+issues: []

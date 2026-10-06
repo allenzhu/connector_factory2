@@ -1,0 +1,44 @@
+schema_version: 1
+dimensions:
+  - id: data_mapping
+    assessment: >-
+      已验证 JMS message ID 同时进入 key/value，TextMessage 正文、correlation ID、
+      JMSType、destination 与 typed property 均按固定 Connect schema 映射。
+    scenario_ids: [jms-source-data-mapping]
+  - id: task_assignment
+    assessment: >-
+      tasks.max=2 时两个 task 均为 RUNNING，并以 queue 竞争消费者方式完整消费六条消息。
+    scenario_ids: [jms-source-task-assignment]
+  - id: offset_recovery
+    assessment: >-
+      task 0 重启后继续消费新 JMS 消息，本次 Kafka 观察中重启前消息没有重复。
+    scenario_ids: [jms-source-offset-recovery]
+  - id: delivery_ordering
+    assessment: 单 queue、单 task 下 first/second/third 按 Kafka offset 0/1/2 保序。
+    scenario_ids: [jms-source-delivery-ordering]
+  - id: error_retry_dlq
+    assessment: >-
+      Connector 仅提供 IGNORE/FAIL 与 JMS retry budget，没有自有 DLQ 配置或路由语义；
+      Connect worker 通用 DLQ 不计为该插件行为，因此本维度不适用。
+    scenario_ids: [jms-source-error-retry-dlq]
+  - id: batching_backpressure
+    assessment: >-
+      batch.size=2 且 max.pending.messages=2 时，五条消息全部进入 Kafka，offset 连续且无丢失。
+    scenario_ids: [jms-source-batching-backpressure]
+  - id: schema_evolution
+    assessment: >-
+      TextMessage 与 BytesMessage 使用完全相同的 io.confluent.connect.jms.Value schema，
+      通过 messageType 与对应可选 payload 字段区分消息类型。
+    scenario_ids: [jms-source-schema-evolution]
+  - id: observability_operations
+    assessment: REST 显示 Connector/Task RUNNING，worker 日志包含连接器实例名且记录启动流程。
+    scenario_ids: [jms-source-observability-operations]
+  - id: external_system_recovery
+    assessment: ActiveMQ 暂停 5 秒并恢复后，failover JMS connection 继续消费恢复后的消息。
+    scenario_ids: [jms-source-external-system-recovery]
+  - id: connect_worker_recovery
+    assessment: Connect worker 容器重启后 Connector/Task 恢复 RUNNING，并消费新的 JMS 消息。
+    scenario_ids: [jms-source-connect-worker-recovery]
+  - id: kafka_recovery
+    assessment: Kafka 暂停 5 秒并恢复后，暂停期间接收的 JMS 消息继续写入目标 topic。
+    scenario_ids: [jms-source-kafka-recovery]

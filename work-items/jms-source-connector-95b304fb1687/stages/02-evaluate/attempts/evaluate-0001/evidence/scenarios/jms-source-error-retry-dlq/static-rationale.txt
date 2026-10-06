@@ -1,0 +1,13 @@
+Inspection command:
+  java ... io.confluent.connect.jms.JmsSourceConnectorConfig
+  javap -p -c io.confluent.connect.jms.core.source.BaseJmsSourceConnectorConfig
+
+Observed connector-owned controls:
+  behavior.on.error = one of IGNORE or FAIL (default FAIL)
+  max.retry.time = retry budget for retriable JMS receive/connection exceptions
+
+No connector-owned DLQ destination, DLQ topic, routing policy, or DLQ record schema is
+declared by ConfigDef or the inspected task/converter bytecode. Kafka Connect worker-level
+errors/DLQ settings are generic worker behavior, not JMS Source connector semantics.
+The retryable external-connection path is exercised separately by
+jms-source-external-system-recovery.

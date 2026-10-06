@@ -1,0 +1,70 @@
+Retained source references to the private connect-utils API follow.
+
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:3:import io.automq.connect.utils.retry.BackoffPolicies;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:4:import io.automq.connect.utils.retry.BackoffPolicy;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:5:import io.automq.connect.utils.retry.RetryBackoffInterrupted;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:6:import io.automq.connect.utils.retry.RetryCondition;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:7:import io.automq.connect.utils.retry.RetryPolicy;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:46:    private final RetryPolicy retryPolicy;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:71:        RetryCondition retryCondition =
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:72:                RetryCondition.retryOnConnectRetriable().or(isRecoverable::test);
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:74:            this.retryPolicy = RetryPolicy.builder().withNoRetries().build();
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:76:            BackoffPolicy backoffPolicy =
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:77:                    BackoffPolicies.exponentialJitter(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:80:                    RetryPolicy.builder()
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:137:        } catch (RetryBackoffInterrupted e) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java:139:                    "RetryBackoffInterrupted (re)establishing connection with {}",
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsAsyncSourceConnectorConfig.java:86:        return !Strings.isNullOrEmpty((String) this.getStateTopicName());
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:3:import io.automq.connect.utils.retry.BackoffPolicies;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:4:import io.automq.connect.utils.retry.RetryCondition;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:5:import io.automq.connect.utils.retry.RetryPolicy;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:51:    private RetryPolicy retryPolicy;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:52:    private RetryCondition retryCondition;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:84:        this.retryCondition = RetryCondition.retryOnConnectRetriable();
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:87:                        ? RetryPolicy.builder().withNoRetries().build()
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:88:                        : RetryPolicy.builder()
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java:94:                                BackoffPolicies.exponentialJitter(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsConnection.java:150:                if (Strings.isNullOrBlank((String) this.config.username())) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsConnection.java:318:        if (Strings.isNotBlank((String) this.clientId)) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsConnection.java:345:                || Strings.isNotBlank((String) this.config.getStateTopicName())
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsClientHelper.java:49:        if (Strings.isNullOrBlank(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsClientHelper.java:100:        if (Strings.isNotBlank((String) this.clientId)) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsClientHelper.java:148:                return Strings.isNullOrBlank(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsClientHelper.java:166:                return Strings.isNullOrBlank(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsClientHelper.java:185:                return Strings.isNullOrBlank(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsClientHelper.java:201:        return Strings.isNotBlank(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsConnectorConfig.java:132:                        Validators.oneStringOf(DestinationType.getNames(), (boolean) false),
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsConnectorConfig.java:139:                Recommenders.anyOf(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceConnectorConfig.java:99:                        Validators.oneOf(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceConnectorConfig.java:133:                        Validators.oneOf(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceConnectorConfig.java:230:                        Strings.isNullOrBlank((String) this.getString(SUBSCRIPTION_NAME_CONFIG))
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceConnectorConfig.java:233:        if (Strings.isNotBlank((String) this.subscriptionName)
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceConnectorConfig.java:243:                && Strings.isNullOrBlank((String) this.subscriptionName)) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryBackoffInterrupted.java:7:public class RetryBackoffInterrupted extends ConnectException {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryBackoffInterrupted.java:10:    public RetryBackoffInterrupted(String message, Duration elapsed, Throwable cause) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:11:public final class RetryPolicy {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:12:    private static final Logger log = LoggerFactory.getLogger(RetryPolicy.class);
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:15:    private final RetryCondition condition;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:16:    private final BackoffPolicy backoffPolicy;
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:19:    private RetryPolicy(Builder builder) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:71:                    throw new RetryBackoffInterrupted(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:93:        private RetryCondition condition = RetryCondition.never();
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:94:        private BackoffPolicy backoffPolicy = BackoffPolicies.noBackoff();
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:115:        public Builder backoffPolicy(BackoffPolicy backoffPolicy) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:120:        public Builder when(RetryCondition condition) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:125:        public RetryPolicy build() {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java:126:            return new RetryPolicy(this);
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/BackoffPolicy.java:6:public interface BackoffPolicy {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/BackoffPolicies.java:7:public final class BackoffPolicies {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/BackoffPolicies.java:8:    private BackoffPolicies() {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/BackoffPolicies.java:11:    public static BackoffPolicy noBackoff() {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/BackoffPolicies.java:15:    public static BackoffPolicy exponentialJitter(
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryCondition.java:6:public interface RetryCondition {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryCondition.java:9:    default RetryCondition or(RetryCondition other) {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryCondition.java:14:    static RetryCondition never() {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryCondition.java:18:    static RetryCondition retryOnConnectRetriable() {
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsSession.java:53:            return Strings.isNullOrBlank((String) config.getMessageSelector())
+kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsSession.java:62:        return Strings.isNotBlank((String) config.getMessageSelector())
+
+These references require the local source rewrite. The final Maven dependency tree and ZIP contain no
+io.confluent:connect-utils binary.

@@ -1,0 +1,604 @@
+schema_version: 1
+archive_sha256: 95b304fb1687b9aceacafede14d2ee7e369b944cdebc819ac25e541adf5829ae
+components:
+- path: <archive>
+  kind: archive
+  size_bytes: 6548597
+  sha256: 95b304fb1687b9aceacafede14d2ee7e369b944cdebc819ac25e541adf5829ae
+  manifest: {}
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files:
+  - confluentinc-kafka-connect-jms-13.0.12/manifest.json
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/confluent-licensing-new-8.0.0-170-ce.jar
+  kind: nested-jar
+  size_bytes: 60292
+  sha256: eb74629310b3dacdd40e48d135a85383d1f5edf095aea593dfe6746c51314c34
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: mergejars
+  pom_properties: []
+  service_loader_files:
+  - META-INF/services/org.apache.kafka.server.license.LicenseValidator
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/confluent-serializers-new-8.0.0-170-ce.jar
+  kind: nested-jar
+  size_bytes: 1144430
+  sha256: 6a5cc99ada4baf9a82f83ae115653798ef6373c783c1ae08edee64ed904f3441
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: mergejars
+    Injecting-Rule-Kind: java_proto_library
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/jakarta.jms-api-2.0.3.jar
+  kind: nested-jar
+  size_bytes: 57220
+  sha256: 5940937cb1095764a0039dae147395e37528a0575e2366f4dd20713b7785044a
+  manifest:
+    Manifest-Version: '1.0'
+    Bundle-Description: Jakarta Messaging 2.0 Specification
+    Bundle-License: https://projects.eclipse.org/license/epl-2.0, https://projects.eclipse.org/license/secondary-gpl-2.0-cp
+    Bundle-SymbolicName: jakarta.jms-api
+    Implementation-Version: 2.0.3
+    Built-By: default
+    Bnd-LastModified: '1565691516374'
+    Bundle-ManifestVersion: '2'
+    Specification-Vendor: Eclipse Foundation
+    Implementation-Vendor-Id: org.eclipse.ee4j.jms
+    Bundle-DocURL: https://www.eclipse.org
+    Bundle-Vendor: Eclipse Foundation
+    Import-Package: javax.transaction.xa
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-3.5.0.201709291849
+    Export-Package: javax.jms;uses:="javax.transaction.xa";version="2.0.3"
+    Bundle-Name: Jakarta Messaging API
+    Bundle-Version: 2.0.3
+    Extension-Name: javax.jms
+    Created-By: Apache Maven Bundle Plugin
+    Build-Jdk: 1.8.0_202
+    Specification-Version: '2.0'
+  pom_properties:
+  - version: 2.0.3
+    groupId: jakarta.jms
+    artifactId: jakarta.jms-api
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/hawtbuf-1.11.jar
+  kind: nested-jar
+  size_bytes: 50155
+  sha256: c6b45db967f3b2b3e28fd2f0724b1730a89d3f5aa9eef3664de29caba219593e
+  manifest:
+    Manifest-Version: '1.0'
+    Export-Package: org.fusesource.hawtbuf;version="1.11",org.fusesource.hawtbuf.codec;uses:="org.fusesource.hawtbuf";version="1.11"
+    Implementation-Title: hawtbuf
+    Implementation-Version: '1.11'
+    Built-By: chirino
+    Specification-Vendor: FuseSource, Corp.
+    Tool: Bnd-1.15.0
+    Bundle-Name: hawtbuf
+    Created-By: Apache Maven Bundle Plugin
+    Implementation-Vendor: FuseSource, Corp.
+    Bundle-Vendor: FuseSource, Corp.
+    DynamicImport-Package: '*'
+    Implementation-Vendor-Id: org.fusesource.hawtbuf
+    Bundle-Version: 1.11.0
+    Build-Jdk: 1.7.0_45
+    Bnd-LastModified: '1403278358253'
+    Bundle-ManifestVersion: '2'
+    Specification-Title: hawtbuf
+    Bundle-Description: 'HawtBuf: a rich byte buffer library'
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-DocURL: http://fusesource.com/
+    Bundle-SymbolicName: org.fusesource.hawtbuf.hawtbuf
+    Specification-Version: '1.11'
+  pom_properties:
+  - version: '1.11'
+    groupId: org.fusesource.hawtbuf
+    artifactId: hawtbuf
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/kafka-connect-jms-13.0.12.jar
+  kind: nested-jar
+  size_bytes: 13844
+  sha256: 5a909f2853502fa195da0a1c21042ee38272fc5b26faf927f77b06ca88b9b154
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Created-By: Apache Maven 3.9.4.1
+    Built-By: semaphore
+    Build-Jdk: 11.0.32.1
+  pom_properties:
+  - artifactId: kafka-connect-jms
+    groupId: io.confluent
+    version: 13.0.12
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/slf4j-api-1.7.36.jar
+  kind: nested-jar
+  size_bytes: 41125
+  sha256: d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0
+  manifest:
+    Manifest-Version: '1.0'
+    Bundle-Description: The slf4j API
+    Implementation-Title: slf4j-api
+    Automatic-Module-Name: org.slf4j
+    Bundle-SymbolicName: slf4j.api
+    Implementation-Version: 1.7.36
+    Bundle-ManifestVersion: '2'
+    Bundle-RequiredExecutionEnvironment: J2SE-1.5
+    Bundle-Vendor: SLF4J.ORG
+    Import-Package: org.slf4j.impl;version=1.6.0
+    Export-Package: org.slf4j;version=1.7.36, org.slf4j.spi;version=1.7.36, org.slf4j.helpers;version=1.7.36,
+      org.slf4j.event;version=1.7.36
+    Bundle-Version: 1.7.36
+    Bundle-Name: slf4j-api
+    X-Compile-Target-JDK: '1.5'
+    X-Compile-Source-JDK: '1.5'
+    Build-Jdk-Spec: '1.8'
+    Created-By: Maven Jar Plugin 3.2.0
+  pom_properties:
+  - artifactId: slf4j-api
+    groupId: org.slf4j
+    version: 1.7.36
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/jsr305-3.0.2.jar
+  kind: nested-jar
+  size_bytes: 19936
+  sha256: 766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7
+  manifest:
+    Manifest-Version: '1.0'
+    Bundle-Description: JSR305 Annotations for Findbugs
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-SymbolicName: org.jsr-305
+    Archiver-Version: Plexus Archiver
+    Built-By: lan
+    Bnd-LastModified: '1490936130302'
+    Bundle-ManifestVersion: '2'
+    Tool: Bnd-2.1.0.20130426-122213
+    Export-Package: javax.annotation;uses:="javax.annotation.meta";version="3.0.2",javax.annotation.concurrent;version="3.0.2",javax.annotation.meta;uses:="javax.annotation";version="3.0.2"
+    Bundle-Name: FindBugs-jsr305
+    Bundle-Version: 3.0.2
+    Created-By: Apache Maven Bundle Plugin
+    Build-Jdk: 1.8.0_101
+  pom_properties:
+  - version: 3.0.2
+    groupId: com.google.code.findbugs
+    artifactId: jsr305
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/error_prone_annotations-2.18.0.jar
+  kind: nested-jar
+  size_bytes: 16017
+  sha256: 9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Maven JAR Plugin 3.2.2
+    Build-Jdk-Spec: '11'
+    Automatic-Module-Name: com.google.errorprone.annotations
+  pom_properties:
+  - artifactId: error_prone_annotations
+    groupId: com.google.errorprone
+    version: 2.18.0
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/j2objc-annotations-2.8.jar
+  kind: nested-jar
+  size_bytes: 9301
+  sha256: f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Created-By: Apache Maven 3.8.5
+    Built-By: tball
+    Build-Jdk: 11.0.16.1
+  pom_properties:
+  - groupId: com.google.j2objc
+    artifactId: j2objc-annotations
+    version: '2.8'
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/protobuf-java-util-3.25.6.jar
+  kind: nested-jar
+  size_bytes: 73140
+  sha256: 68109e9e2f99d04b261428ecce3d9b42d5390085b338ce3aaa31a964475be517
+  manifest:
+    Manifest-Version: '1.0'
+    Automatic-Module-Name: com.google.protobuf.util
+    Bnd-LastModified: '1737746220045'
+    Bundle-Description: Utilities for Protocol Buffers
+    Bundle-DocURL: https://developers.google.com/protocol-buffers/
+    Bundle-License: https://opensource.org/licenses/BSD-3-Clause
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Protocol Buffers [Util]
+    Bundle-SymbolicName: com.google.protobuf.util
+    Bundle-Version: 3.25.6
+    Export-Package: com.google.protobuf.util;version="3.25.6";uses:="com.google.protobuf,javax.annotation"
+    Import-Package: com.google.common.base;version="[32.0,33)",com.google.common.io;version="[32.0,33)",com.google.common.math;version="[32.0,33)",com.google.common.primitives;version="[32.0,33)",com.google.gson;version="[2.8,3)",com.google.gson.stream;version="[2.8,3)",com.google.protobuf,javax.annotation;version="[3.0,4)",sun.misc;resolution:=optional
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.4.0.202211291949
+    Created-By: mergejars
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/protobuf-java-3.25.6.jar
+  kind: nested-jar
+  size_bytes: 1876053
+  sha256: 54943917af39f58303cab7d05f6cdf60d937c8304f49560b596bc1491ec83e8b
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: mergejars
+    Automatic-Module-Name: com.google.protobuf
+    Bnd-LastModified: '1737746241500'
+    Bundle-Description: Core Protocol Buffers library. Protocol Buffers are a way
+      of encoding structured data in an efficient yet extensible format.
+    Bundle-DocURL: https://developers.google.com/protocol-buffers/
+    Bundle-License: https://opensource.org/licenses/BSD-3-Clause
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Protocol Buffers [Core]
+    Bundle-SymbolicName: com.google.protobuf
+    Bundle-Version: 3.25.6
+    Export-Package: com.google.protobuf;version="3.25.6",com.google.protobuf.compiler;version="3.25.6";uses:="com.google.protobuf"
+    Import-Package: com.google.protobuf;version="[3.25,4)",sun.misc;resolution:=optional
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.4.0.202211291949
+    Target-Label: //java/core:lite_runtime_only
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/gson-2.8.9.jar
+  kind: nested-jar
+  size_bytes: 258075
+  sha256: d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: 11.0.11 (Azul Systems, Inc.)
+    Build-Jdk-Spec: '11'
+    Bnd-LastModified: '1635537586812'
+    Bundle-ContactAddress: https://github.com/google/gson
+    Bundle-Description: Gson JSON library
+    Bundle-DocURL: https://github.com/google/gson/gson
+    Bundle-License: '"Apache-2.0";link="https://www.apache.org/licenses/LICENSE-2.0.txt"'
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Gson
+    Bundle-RequiredExecutionEnvironment: JavaSE-1.6, JavaSE-1.7, JavaSE-1.8
+    Bundle-SCM: url="https://github.com/google/gson/gson/",connection="scm:git:https://github.com/google/gson.git/gson",developer-connection="scm:git:git@github.com:google/gson.git/gson",tag="gson-parent-2.8.9"
+    Bundle-SymbolicName: com.google.gson
+    Bundle-Vendor: Google Gson Project
+    Bundle-Version: 2.8.9
+    Export-Package: com.google.gson;uses:="com.google.gson.reflect,com.google.gson.stream";version="2.8.9",com.google.gson.annotations;version="2.8.9",com.google.gson.reflect;version="2.8.9",com.google.gson.stream;version="2.8.9"
+    Import-Package: sun.misc;resolution:=optional,com.google.gson.annotations
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.6))"
+    Tool: Bnd-6.0.0.202110041835
+  pom_properties:
+  - artifactId: gson
+    groupId: com.google.code.gson
+    version: 2.8.9
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/slf4j-reload4j-2.0.3.jar
+  kind: nested-jar
+  size_bytes: 9547
+  sha256: bfeab83cbeec8eaf0c8de254f6d333c1b2e691a472e02e708892a049b357c4bf
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Maven Jar Plugin 3.2.0
+    Build-Jdk-Spec: '19'
+    Bundle-Description: SLF4J Reload4j Binding
+    Bundle-Version: 2.0.3
+    Implementation-Version: 2.0.3
+    Multi-Release: 'true'
+    X-Compile-Source-JDK: '8'
+    X-Compile-Target-JDK: '8'
+    Implementation-Title: slf4j-reload4j
+    Bundle-ManifestVersion: '2'
+    Bundle-SymbolicName: slf4j.reload4j
+    Bundle-Name: slf4j-reload4j
+    Bundle-Vendor: SLF4J.ORG
+    Bundle-RequiredExecutionEnvironment: JavaSE-1.8
+    Export-Package: org.slf4j.reload4j;version=2.0.3
+    Import-Package: org.slf4j;version=2.0.3,org.slf4j.spi;version=2.0.3,org.slf4j.helpers;version=2.0.3,org.slf4j.event;version=2.0.3,org.apache.log4j
+  pom_properties:
+  - artifactId: slf4j-reload4j
+    groupId: org.slf4j
+    version: 2.0.3
+  service_loader_files:
+  - META-INF/services/org.slf4j.spi.SLF4JServiceProvider
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/reload4j-1.2.25.jar
+  kind: nested-jar
+  size_bytes: 333325
+  sha256: e71115175c4b080cf51dd72097165ea001ff9fafdc4f79d88049d0b1ecca979c
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: reload4j
+    Bundle-Description: Reload4j revives EOLed log4j 1.x
+    Automatic-Module-Name: ch.qos.reload4j
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-SymbolicName: org.apache.log4j
+    Implementation-Version: 1.2.25
+    Bundle-ManifestVersion: '2'
+    Bundle-DocURL: https://reload4j.qos.ch/
+    Bundle-Vendor: QOS.CH Sarl (Switzerland)
+    Import-Package: javax.jmdns;resolution:=optional,javax.jms;resolution:=optional,javax.mail;version="[1.4,2)";resolution:=optional,javax.mail.internet;version="[1.4,2)";resolution:=optional,javax.naming,javax.xml.parsers,org.w3c.dom,org.xml.sax,org.xml.sax.helpers
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.5))"
+    Tool: Bnd-5.1.1.202006162103
+    Implementation-Vendor: QOS.CH Sarl (Switzerland)
+    Originally-Created-By: Apache Maven Bundle Plugin 5.1.4
+    Export-Package: org.apache.log4j;version="1.2.25";uses:="org.apache.log4j.helpers,org.apache.log4j.or,org.apache.log4j.spi",org.apache.log4j.config;version="1.2.25";uses:="org.apache.log4j",org.apache.log4j.helpers;version="1.2.25";uses:="org.apache.log4j,org.apache.log4j.spi",org.apache.log4j.jdbc;version="1.2.25";uses:="org.apache.log4j,org.apache.log4j.spi",org.apache.log4j.net;version="1.2.25";uses:="javax.jms,javax.mail,javax.naming,org.apache.log4j,org.apache.log4j.helpers,org.apache.log4j.spi,org.apache.log4j.xml,org.w3c.dom",org.apache.log4j.or;version="1.2.25";uses:="org.apache.log4j.spi",org.apache.log4j.or.jms;version="1.2.25";uses:="org.apache.log4j.or",org.apache.log4j.or.sax;version="1.2.25";uses:="org.apache.log4j.or",org.apache.log4j.pattern;version="1.2.25";uses:="org.apache.log4j,org.apache.log4j.helpers,org.apache.log4j.spi",org.apache.log4j.rewrite;version="1.2.25";uses:="org.apache.log4j,org.apache.log4j.spi,org.apache.log4j.xml,org.w3c.dom",org.apache.log4j.spi;version="1.2.25";uses:="org.apache.log4j,org.apache.log4j.or",org.apache.log4j.varia;version="1.2.25";uses:="org.apache.log4j,org.apache.log4j.spi",org.apache.log4j.xml;version="1.2.25";uses:="javax.xml.parsers,org.apache.log4j,org.apache.log4j.config,org.apache.log4j.spi,org.w3c.dom,org.xml.sax"
+    Bundle-Name: reload4j
+    Bundle-Version: 1.2.25
+    X-Compile-Target-JDK: '1.5'
+    X-Compile-Source-JDK: '1.5'
+    Build-Jdk-Spec: '1.8'
+    Created-By: Apache Maven Bundle Plugin 5.1.4
+  pom_properties:
+  - artifactId: reload4j
+    groupId: ch.qos.reload4j
+    version: 1.2.25
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/kafka-connect-jms-source-base-13.0.12.jar
+  kind: nested-jar
+  size_bytes: 139203
+  sha256: 815b7fb3f67c34c4e857f6712f6a92a38fe9ac4172f56437b633052015aa0b81
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Maven Jar Plugin 3.2.0
+    Build-Jdk-Spec: '11'
+    Commit-ID: 67b4d968175b1c5646bf6f5cb29f430b82b7ad0f
+  pom_properties:
+  - artifactId: kafka-connect-jms-source-base
+    groupId: io.confluent
+    version: 13.0.12
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/javax.jms-api-2.0.1.jar
+  kind: nested-jar
+  size_bytes: 64009
+  sha256: aa4a16fac46d949b17b32091036e4d1e3c812ef3b4bd184ec838efffb53ba4f8
+  manifest:
+    Manifest-Version: '1.0'
+    Export-Package: javax.jms;uses:="javax.transaction.xa";version="2.0",javax.jms.doc-files;version="2.0"
+    Implementation-Version: 2.0.1
+    Built-By: java_re
+    Specification-Vendor: Oracle Corporation
+    Tool: Bnd-1.15.0
+    Bundle-Name: JMS API
+    Created-By: Apache Maven Bundle Plugin
+    Implementation-Vendor-Id: org.glassfish.mq
+    Build-Jdk: 1.7.0_67
+    Bundle-Version: 2.0.1
+    Bnd-LastModified: '1426083897884'
+    Bundle-ManifestVersion: '2'
+    Bundle-Description: Java(TM) Message Service Specification
+    Bundle-License: https://glassfish.java.net/nonav/public/CDDL+GPL_1_1.html
+    Specification-Version: '2.0'
+    Import-Package: javax.transaction.xa
+    Bundle-SymbolicName: javax.jms-api
+    Extension-Name: javax.jms
+    Archiver-Version: Plexus Archiver
+  pom_properties:
+  - version: 2.0.1
+    groupId: javax.jms
+    artifactId: javax.jms-api
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/connect-utils-0.3.1.jar
+  kind: nested-jar
+  size_bytes: 175045
+  sha256: a60e9461a3b1a5325b13a0b6ccee2ddac77a5c83b70e6bbde7c46fe17b2138ba
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-utils
+    Implementation-Version: 0.3.1
+    Built-By: jenkins
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-utils
+    Implementation-Vendor-Id: io.confluent
+    Created-By: Apache Maven 3.5.2
+    Build-Jdk: 1.8.0_202
+    Specification-Version: '0.3'
+    Implementation-URL: https://github.com/confluentinc/connect-utils
+    Implementation-Vendor: Confluent, Inc.
+  pom_properties:
+  - version: 0.3.1
+    groupId: io.confluent
+    artifactId: connect-utils
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/activemq-client-5.19.4.jar
+  kind: nested-jar
+  size_bytes: 1482900
+  sha256: 3b093acbe8381446629a17c6b993b6c998b96c34dbbec19c6b544ea7d43008db
+  manifest:
+    Manifest-Version: '1.0'
+    Build-Jdk-Spec: '11'
+    Bundle-Description: The ActiveMQ Client implementation
+    Bundle-DocURL: https://www.apache.org/
+    Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: 'ActiveMQ :: Client'
+    Bundle-SymbolicName: org.apache.activemq.client
+    Bundle-Vendor: The Apache Software Foundation
+    Bundle-Version: 5.19.4
+    Created-By: Apache Maven Bundle Plugin 5.1.9
+    Export-Package: org.apache.activemq;uses:="javax.jms,javax.net.ssl,javax.transaction.xa,org.apache.activemq.advisory,org.apache.activemq.blob,org.apache.activemq.broker.region,org.apache.activemq.broker.region.policy,org.apache.activemq.command,org.apache.activemq.filter,org.apache.activemq.jndi,org.apache.activemq.management,org.apache.activemq.thread,org.apache.activemq.transaction,org.apache.activemq.transport,org.apache.activemq.usage,org.apache.activemq.util";version="5.19.4",org.apache.activemq.advisory;uses:="javax.jms,org.apache.activemq,org.apache.activemq.command";version="5.19.4",org.apache.activemq.blob;uses:="javax.jms,org.apache.activemq.command";version="5.19.4",org.apache.activemq.broker;uses:="javax.net.ssl";version="5.19.4",org.apache.activemq.broker.region;uses:="org.apache.activemq.command";version="5.19.4",org.apache.activemq.broker.region.policy;uses:="org.apache.activemq,org.apache.activemq.command,org.apache.activemq.filter";version="5.19.4",org.apache.activemq.broker.scheduler;uses:="javax.jms";version="5.19.4",org.apache.activemq.command;uses:="javax.jms,javax.transaction.xa,org.apache.activemq,org.apache.activemq.blob,org.apache.activemq.broker.region,org.apache.activemq.filter,org.apache.activemq.jndi,org.apache.activemq.state,org.apache.activemq.transport,org.apache.activemq.usage,org.apache.activemq.util,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.filter;uses:="javax.jms,javax.xml.parsers,org.apache.activemq.broker.region,org.apache.activemq.command,org.apache.activemq.filter.function";version="5.19.4",org.apache.activemq.filter.function;uses:="javax.jms,org.apache.activemq.filter,org.apache.activemq.util";version="5.19.4",org.apache.activemq.jndi;uses:="javax.jms,javax.naming,javax.naming.spi,org.apache.activemq";version="5.19.4",org.apache.activemq.management;uses:="javax.jms,org.apache.activemq,org.apache.activemq.util";version="5.19.4",org.apache.activemq.openwire;uses:="org.apache.activemq.command,org.apache.activemq.util,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.openwire.v1;uses:="org.apache.activemq.command,org.apache.activemq.openwire,org.apache.activemq.util";version="5.19.4",org.apache.activemq.openwire.v10;uses:="org.apache.activemq.command,org.apache.activemq.openwire,org.apache.activemq.util";version="5.19.4",org.apache.activemq.openwire.v11;uses:="org.apache.activemq.command,org.apache.activemq.openwire,org.apache.activemq.util";version="5.19.4",org.apache.activemq.openwire.v12;uses:="org.apache.activemq.command,org.apache.activemq.openwire,org.apache.activemq.util";version="5.19.4",org.apache.activemq.openwire.v9;uses:="org.apache.activemq.command,org.apache.activemq.openwire,org.apache.activemq.util";version="5.19.4",org.apache.activemq.selector;uses:="javax.jms,org.apache.activemq.filter";version="5.19.4",org.apache.activemq.state;uses:="org.apache.activemq.command,org.apache.activemq.transport";version="5.19.4",org.apache.activemq.thread;uses:="org.apache.activemq.util";version="5.19.4",org.apache.activemq.transaction;version="5.19.4",org.apache.activemq.transport;uses:="org.apache.activemq,org.apache.activemq.command,org.apache.activemq.openwire,org.apache.activemq.transport.tcp,org.apache.activemq.util,org.apache.activemq.wireformat,org.slf4j";version="5.19.4",org.apache.activemq.transport.discovery;uses:="org.apache.activemq,org.apache.activemq.command,org.apache.activemq.transport,org.apache.activemq.transport.failover,org.apache.activemq.util";version="5.19.4",org.apache.activemq.transport.discovery.masterslave;uses:="org.apache.activemq.transport.discovery,org.apache.activemq.transport.discovery.simple";version="5.19.4",org.apache.activemq.transport.discovery.multicast;uses:="org.apache.activemq.command,org.apache.activemq.transport.discovery";version="5.19.4",org.apache.activemq.transport.discovery.simple;uses:="org.apache.activemq.command,org.apache.activemq.transport.discovery";version="5.19.4",org.apache.activemq.transport.discovery.zeroconf;uses:="javax.jmdns,org.apache.activemq.command,org.apache.activemq.transport.discovery";version="5.19.4",org.apache.activemq.transport.failover;uses:="org.apache.activemq.command,org.apache.activemq.state,org.apache.activemq.transport,org.apache.activemq.util,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.transport.fanout;uses:="org.apache.activemq.command,org.apache.activemq.transport,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.transport.mock;uses:="org.apache.activemq.transport,org.apache.activemq.util,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.transport.multicast;uses:="org.apache.activemq.command,org.apache.activemq.openwire,org.apache.activemq.transport,org.apache.activemq.transport.udp,org.apache.activemq.util,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.transport.nio;uses:="javax.net,javax.net.ssl,org.apache.activemq.thread,org.apache.activemq.transport,org.apache.activemq.transport.tcp,org.apache.activemq.util,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.transport.reliable;uses:="org.apache.activemq.command,org.apache.activemq.transport,org.apache.activemq.transport.udp";version="5.19.4",org.apache.activemq.transport.tcp;uses:="javax.net,javax.net.ssl,org.apache.activemq,org.apache.activemq.command,org.apache.activemq.transport,org.apache.activemq.util,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.transport.udp;uses:="org.apache.activemq,org.apache.activemq.command,org.apache.activemq.openwire,org.apache.activemq.transport,org.apache.activemq.transport.reliable,org.apache.activemq.util,org.apache.activemq.wireformat";version="5.19.4",org.apache.activemq.transport.ws;uses:="org.apache.activemq.transport";version="5.19.4",org.apache.activemq.usage;uses:="org.apache.activemq";version="5.19.4",org.apache.activemq.util;uses:="com.thoughtworks.xstream,javax.jms,org.apache.activemq,org.apache.activemq.command,org.fusesource.hawtbuf";version="5.19.4",org.apache.activemq.wireformat;uses:="org.apache.activemq.util";version="5.19.4"
+    Implementation-Title: 'ActiveMQ :: Client'
+    Implementation-Vendor: The Apache Software Foundation
+    Implementation-Version: 5.19.4
+    Import-Package: com.thoughtworks.xstream;resolution:=optional;version="[1.4,2)",com.thoughtworks.xstream.security;resolution:=optional;version="[1.4,2)",java.beans,java.io,java.lang,java.lang.invoke,java.lang.reflect,java.math,java.net,java.nio,java.nio.channels,java.nio.channels.spi,java.nio.file,java.security,java.security.cert,java.text,java.util,java.util.concurrent,java.util.concurrent.atomic,java.util.concurrent.locks,java.util.function,java.util.regex,java.util.stream,java.util.zip,javax.jmdns;version="[3.6,4)";resolution:=optional,javax.jms;version="[2.0,3)",javax.naming,javax.naming.spi,javax.net,javax.net.ssl,javax.transaction.xa,javax.xml.parsers,org.apache.activemq,org.apache.activemq.advisory,org.apache.activemq.blob,org.apache.activemq.broker,org.apache.activemq.broker.region,org.apache.activemq.broker.region.policy,org.apache.activemq.broker.scheduler,org.apache.activemq.command,org.apache.activemq.filter,org.apache.activemq.filter.function,org.apache.activemq.jndi,org.apache.activemq.management,org.apache.activemq.openwire,org.apache.activemq.selector,org.apache.activemq.state,org.apache.activemq.thread,org.apache.activemq.transaction,org.apache.activemq.transport,org.apache.activemq.transport.discovery,org.apache.activemq.transport.discovery.simple,org.apache.activemq.transport.failover,org.apache.activemq.transport.reliable,org.apache.activemq.transport.tcp,org.apache.activemq.transport.udp,org.apache.activemq.usage,org.apache.activemq.util,org.apache.activemq.wireformat,org.fusesource.hawtbuf;version="[1.11,2)",org.slf4j;version="[2.0,3)"
+    Specification-Title: 'ActiveMQ :: Client'
+    Specification-Vendor: The Apache Software Foundation
+    Specification-Version: '5.19'
+    Tool: Bnd-6.3.1.202206071316
+  pom_properties:
+  - groupId: org.apache.activemq
+    artifactId: activemq-client
+    version: 5.19.4
+  service_loader_files:
+  - META-INF/services/org/apache/activemq/transport/discovery
+  - META-INF/services/org/apache/activemq/transport/discoveryagent/masterslave
+  - META-INF/services/org/apache/activemq/transport/discoveryagent/multicast
+  - META-INF/services/org/apache/activemq/transport/discoveryagent/simple
+  - META-INF/services/org/apache/activemq/transport/discoveryagent/static
+  - META-INF/services/org/apache/activemq/transport/discoveryagent/zeroconf
+  - META-INF/services/org/apache/activemq/transport/failover
+  - META-INF/services/org/apache/activemq/transport/fanout
+  - META-INF/services/org/apache/activemq/transport/mock
+  - META-INF/services/org/apache/activemq/transport/multicast
+  - META-INF/services/org/apache/activemq/transport/nio
+  - META-INF/services/org/apache/activemq/transport/nio+ssl
+  - META-INF/services/org/apache/activemq/transport/ssl
+  - META-INF/services/org/apache/activemq/transport/tcp
+  - META-INF/services/org/apache/activemq/transport/udp
+  - META-INF/services/org/apache/activemq/wireformat/default
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/metrics-core-2.2.0.jar
+  kind: nested-jar
+  size_bytes: 82123
+  sha256: 6b7a14a6f34c10f8683f7b5e2f39df0f07b58c7dff0e468ebbc713905c46979c
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Created-By: Apache Maven
+    Built-By: coda
+    Build-Jdk: 1.7.0_09
+  pom_properties:
+  - version: 2.2.0
+    groupId: com.yammer.metrics
+    artifactId: metrics-core
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/jakarta.xml.bind-api-2.3.3.jar
+  kind: nested-jar
+  size_bytes: 115638
+  sha256: c04539f472e9a6dd0c7685ea82d677282269ab8e7baca2e14500e381e0c6cec5
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Apache Maven Bundle Plugin
+    Build-Jdk-Spec: '11'
+    Build-Jdk: 11.0.4
+    Bundle-Description: Jakarta XML Binding API 2.3 Design Specification
+    Bundle-DocURL: https://www.eclipse.org
+    Bundle-License: http://www.eclipse.org/org/documents/edl-v10.php
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Jakarta XML Binding API
+    Bundle-SymbolicName: jakarta.xml.bind-api
+    Bundle-Vendor: Eclipse Foundation
+    Bundle-Version: 2.3.3
+    DynamicImport-Package: org.glassfish.hk2.osgiresourcelocator
+    Export-Package: javax.xml.bind;version="2.3.3";uses:="javax.xml.bind.annotation.adapters,javax.xml.bind.attachment,javax.xml.namespace,javax.xml.stream,javax.xml.transform,javax.xml.validation,org.w3c.dom,org.xml.sax",javax.xml.bind.annotation;version="2.3.3";uses:="javax.xml.bind,javax.xml.parsers,javax.xml.transform,javax.xml.transform.dom,org.w3c.dom",javax.xml.bind.annotation.adapters;version="2.3.3",javax.xml.bind.attachment;version="2.3.3";uses:="javax.activation",javax.xml.bind.helpers;version="2.3.3";uses:="javax.xml.bind,javax.xml.bind.annotation.adapters,javax.xml.bind.attachment,javax.xml.stream,javax.xml.transform,javax.xml.validation,org.w3c.dom,org.xml.sax",javax.xml.bind.util;version="2.3.3";uses:="javax.xml.bind,javax.xml.transform.sax"
+    Extension-Name: jakarta.xml.bind
+    Implementation-Build-Id: 2.3.3-RELEASE-fd06b2b
+    Implementation-Version: 2.3.3
+    Import-Package: javax.activation,javax.xml.bind;version="[2.3,3)",javax.xml.bind.annotation;version="[2.3,3)",javax.xml.bind.annotation.adapters;version="[2.3,3)",javax.xml.bind.attachment;version="[2.3,3)",javax.xml.datatype,javax.xml.namespace,javax.xml.parsers,javax.xml.stream,javax.xml.transform,javax.xml.transform.dom,javax.xml.transform.sax,javax.xml.transform.stream,javax.xml.validation,org.w3c.dom,org.xml.sax,org.xml.sax.ext,org.xml.sax.helpers
+    Multi-Release: 'true'
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Specification-Vendor: Eclipse Foundation
+    Specification-Version: '2.3'
+    Tool: Bnd-4.2.0.201903051501
+  pom_properties:
+  - artifactId: jakarta.xml.bind-api
+    groupId: jakarta.xml.bind
+    version: 2.3.3
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/jakarta.activation-api-1.2.2.jar
+  kind: nested-jar
+  size_bytes: 46613
+  sha256: a187a939103aef5849a7af84bd7e27be2d120c410af291437375ffe061f4f09d
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Created-By: Apache Maven Bundle Plugin
+    Built-By: default
+    Build-Jdk: 11.0.4
+    Extension-Name: jakarta.activation
+    Implementation-Title: jakarta.activation.jakarta.activation-api
+    Implementation-Vendor: Eclipse Foundation
+    Implementation-Vendor-Id: com.sun
+    Implementation-Version: 1.2.2
+    Specification-Title: jakarta.activation.jakarta.activation-api
+    Specification-Vendor: Eclipse Foundation
+    Specification-Version: '1.2'
+    Bnd-LastModified: '1582223848638'
+    Bundle-Description: Jakarta Activation API jar
+    Bundle-DocURL: https://www.eclipse.org
+    Bundle-License: http://www.eclipse.org/org/documents/edl-v10.php
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Jakarta Activation API jar
+    Bundle-SymbolicName: jakarta.activation-api
+    Bundle-Vendor: Eclipse Foundation
+    Bundle-Version: 1.2.2
+    DynamicImport-Package: '*'
+    Export-Package: javax.activation;version="1.2"
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=9.0))"
+    Tool: Bnd-3.5.0.201709291849
+  pom_properties:
+  - groupId: jakarta.activation
+    artifactId: jakarta.activation-api
+    version: 1.2.2
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/jose4j-0.9.6.jar
+  kind: nested-jar
+  size_bytes: 299502
+  sha256: 7314af50cde9c99e8eaf43eee617a23edcc6bb43036221064355094999d837ef
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Created-By: Apache Maven Bundle Plugin
+    Built-By: briancampbell
+    Build-Jdk: 17.0.3
+    Automatic-Module-Name: org.jose4j
+    Bundle-ManifestVersion: '2'
+    Tool: Bnd-1.43.0
+    Bnd-LastModified: '1709750890420'
+    Export-Package: org.jose4j.jws;uses:="org.jose4j.jwa,org.slf4j,org.jose4j.keys,org.jose4j.lang,org.jose4j.jca,org.jose4j.jwk,org.jose4j.jwx,org.jose4j.mac,javax.crypto,org.jose4j.base64url";version="0.9.6",org.jose4j.jwt;uses:="org.jose4j.jwt.consumer,org.jose4j.json,org.jose4j.lang,org.jose4j.base64url";version="0.9.6",org.jose4j.jwt.consumer;uses:="org.jose4j.jwt,org.jose4j.jws,org.jose4j.jwx,org.jose4j.jwe,org.jose4j.keys,org.jose4j.lang,org.jose4j.keys.resolvers,org.jose4j.jwa,org.jose4j.jca";version="0.9.6",org.jose4j.jwa;uses:="org.jose4j.keys,org.slf4j,org.jose4j.jws,org.jose4j.lang,org.jose4j.zip,org.jose4j.jwx,org.jose4j.jwe,javax.crypto";version="0.9.6",org.jose4j.base64url;uses:="org.jose4j.lang";version="0.9.6",org.jose4j.jwk;uses:="org.slf4j,org.jose4j.lang,org.jose4j.jwe,org.jose4j.keys,org.jose4j.http,org.jose4j.json,org.jose4j.base64url,javax.crypto.spec,org.jose4j.jws,org.jose4j.jwa,org.jose4j.jwx";version="0.9.6",org.jose4j.jwe;uses:="org.jose4j.mac,javax.crypto,org.jose4j.keys,javax.crypto.spec,org.jose4j.lang,org.jose4j.jwa,org.jose4j.jwx,org.jose4j.base64url,org.jose4j.jca,org.slf4j,org.jose4j.jwk,org.jose4j.jwe.kdf,org.jose4j.zip";version="0.9.6",org.jose4j.jwe.kdf;uses:="org.slf4j,org.jose4j.lang,org.jose4j.base64url,javax.crypto,org.jose4j.keys,org.jose4j.mac";version="0.9.6",org.jose4j.lang;uses:="org.jose4j.base64url,org.jose4j.jwt";version="0.9.6",org.jose4j.mac;uses:="javax.crypto,org.jose4j.lang";version="0.9.6",org.jose4j.zip;uses:="org.jose4j.jwa,org.jose4j.lang,org.jose4j.keys,org.slf4j";version="0.9.6",org.jose4j.json;uses:="org.jose4j.lang";version="0.9.6",org.jose4j.jwx;uses:="org.jose4j.lang,org.jose4j.json,org.jose4j.jwk,org.jose4j.base64url,org.jose4j.jws,org.jose4j.keys,org.jose4j.jwe,org.jose4j.jwa,org.jose4j.jca";version="0.9.6",org.jose4j.jca;version="0.9.6",org.jose4j.http;uses:="org.slf4j,javax.net.ssl,org.jose4j.lang";version="0.9.6",org.jose4j.keys;uses:="javax.crypto.spec,org.jose4j.lang,org.jose4j.base64url,org.jose4j.jwk";version="0.9.6",org.jose4j.keys.resolvers;uses:="org.jose4j.jwx,org.jose4j.lang,org.jose4j.jwe,org.jose4j.jws,org.jose4j.jwk,org.slf4j,org.jose4j.keys";version="0.9.6"
+    Import-Package: javax.crypto,javax.crypto.spec,javax.net.ssl,org.jose4j.lang,org.slf4j;version="[1.7,2)"
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-Description: The jose.4.j library is a robust and easy to use open source
+      implementation of JSON Web Token (JWT) and the JOSE specification suite (JWS,
+      JWE, and JWK).     It is written in Java and relies solely on the JCA APIs for
+      cryptography.     Please see https://bitbucket.org/b_c/jose4j/wiki/Home for
+      more info, examples, etc..
+    Bundle-SymbolicName: org.bitbucket.b_c.jose4j
+    Bundle-Version: 0.9.6
+    Bundle-Name: jose4j
+  pom_properties:
+  - groupId: org.bitbucket.b_c
+    artifactId: jose4j
+    version: 0.9.6
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-jms-13.0.12/lib/proton-j-0.33.8.jar
+  kind: nested-jar
+  size_bytes: 742477
+  sha256: 2181e51532fcd1d5fcc7bddea8bf1b4e69cc028346777780011b30faea8d70cb
+  manifest:
+    Manifest-Version: '1.0'
+    Automatic-Module-Name: org.apache.qpid.proton.j
+    Bnd-LastModified: '1605289283746'
+    Build-Jdk-Spec: '1.8'
+    Bundle-Description: Proton is a library for speaking AMQP.
+    Bundle-DocURL: https://www.apache.org/
+    Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Proton-J
+    Bundle-SymbolicName: org.apache.qpid.proton-j
+    Bundle-Vendor: The Apache Software Foundation
+    Bundle-Version: 0.33.8
+    Created-By: Apache Maven Bundle Plugin
+    Export-Package: org.apache.qpid.proton;uses:="org.apache.qpid.proton.amqp.messaging,org.apache.qpid.proton.codec,org.apache.qpid.proton.engine,org.apache.qpid.proton.message,org.apache.qpid.proton.reactor";version="0.33.8",org.apache.qpid.proton.amqp;uses:="org.apache.qpid.proton.codec";version="0.33.8",org.apache.qpid.proton.amqp.messaging;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.transport";version="0.33.8",org.apache.qpid.proton.amqp.security;uses:="org.apache.qpid.proton.amqp";version="0.33.8",org.apache.qpid.proton.amqp.transaction;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.messaging,org.apache.qpid.proton.amqp.transport";version="0.33.8",org.apache.qpid.proton.amqp.transport;uses:="org.apache.qpid.proton.amqp";version="0.33.8",org.apache.qpid.proton.codec;uses:="org.apache.qpid.proton.amqp";version="0.33.8",org.apache.qpid.proton.codec.impl;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.codec";version="0.33.8",org.apache.qpid.proton.codec.messaging;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.messaging,org.apache.qpid.proton.codec";version="0.33.8",org.apache.qpid.proton.codec.security;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.security,org.apache.qpid.proton.codec";version="0.33.8",org.apache.qpid.proton.codec.transaction;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.transaction,org.apache.qpid.proton.codec";version="0.33.8",org.apache.qpid.proton.codec.transport;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.transport,org.apache.qpid.proton.codec";version="0.33.8",org.apache.qpid.proton.engine;uses:="javax.net.ssl,org.apache.qpid.proton,org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.transport,org.apache.qpid.proton.codec,org.apache.qpid.proton.engine.impl,org.apache.qpid.proton.reactor";version="0.33.8",org.apache.qpid.proton.engine.impl;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.security,org.apache.qpid.proton.amqp.transport,org.apache.qpid.proton.codec,org.apache.qpid.proton.engine,org.apache.qpid.proton.framing,org.apache.qpid.proton.reactor";version="0.33.8",org.apache.qpid.proton.engine.impl.ssl;uses:="javax.net.ssl,org.apache.qpid.proton.engine,org.apache.qpid.proton.engine.impl";version="0.33.8",org.apache.qpid.proton.framing;uses:="org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.transport";version="0.33.8",org.apache.qpid.proton.logging;uses:="org.apache.qpid.proton.engine.impl,org.apache.qpid.proton.framing";version="0.33.8",org.apache.qpid.proton.message;uses:="org.apache.qpid.proton.amqp.messaging,org.apache.qpid.proton.codec";version="0.33.8",org.apache.qpid.proton.message.impl;uses:="org.apache.qpid.proton.amqp.messaging,org.apache.qpid.proton.codec,org.apache.qpid.proton.message";version="0.33.8",org.apache.qpid.proton.reactor;uses:="org.apache.qpid.proton.engine";version="0.33.8",org.apache.qpid.proton.reactor.impl;uses:="org.apache.qpid.proton.engine,org.apache.qpid.proton.reactor";version="0.33.8"
+    Import-Package: javax.net.ssl;resolution:=optional,org.apache.qpid.proton,org.apache.qpid.proton.amqp,org.apache.qpid.proton.amqp.messaging,org.apache.qpid.proton.amqp.security,org.apache.qpid.proton.amqp.transaction,org.apache.qpid.proton.amqp.transport,org.apache.qpid.proton.codec,org.apache.qpid.proton.codec.impl,org.apache.qpid.proton.codec.messaging,org.apache.qpid.proton.codec.security,org.apache.qpid.proton.codec.transaction,org.apache.qpid.proton.codec.transport,org.apache.qpid.proton.engine,org.apache.qpid.proton.engine.impl,org.apache.qpid.proton.engine.impl.ssl,org.apache.qpid.proton.framing,org.apache.qpid.proton.message,org.apache.qpid.proton.message.impl,org.apache.qpid.proton.reactor,org.apache.qpid.proton.reactor.impl
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-5.1.1.202006162103
+  pom_properties:
+  - version: 0.33.8
+    groupId: org.apache.qpid
+    artifactId: proton-j
+  service_loader_files: []
+  descriptor_files: []

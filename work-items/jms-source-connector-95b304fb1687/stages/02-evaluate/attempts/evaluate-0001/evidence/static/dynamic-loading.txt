@@ -1,0 +1,1297 @@
+Compiled from "JmsSourceConnectorConfig.java"
+public class io.confluent.connect.jms.JmsSourceConnectorConfig extends io.confluent.connect.jms.core.source.BaseJmsSourceConnectorConfig {
+  private static final org.slf4j.Logger LOG;
+
+  public static final java.lang.String PROVIDER_URL_CONFIG;
+
+  private static final java.lang.String PROVIDER_URL_DOC;
+
+  private static final java.lang.String PROVIDER_URL_DISPLAY;
+
+  public static final java.lang.String INITIAL_CONTEXT_FACTORY_CLASS_CONFIG;
+
+  protected static final java.lang.String INITIAL_CONTEXT_FACTORY_CLASS_DOC;
+
+  public static final java.lang.String INITIAL_CONTEXT_FACTORY_CLASS_DISPLAY;
+
+  public static final java.lang.String CONNECTION_FACTORY_NAME_CONFIG;
+
+  protected static final java.lang.String CONNECTION_FACTORY_DEFAULT;
+
+  protected static final java.lang.String CONNECTION_FACTORY_NAME_DOC;
+
+  protected static final java.lang.String CONNECTION_FACTORY_DISPLAY;
+
+  private static final java.util.Set<java.lang.String> skip;
+
+  public final java.lang.String initialContextFactoryClass;
+
+  public final java.lang.String providerUrl;
+
+  public final java.lang.String connectionFactoryName;
+
+  public static org.apache.kafka.common.config.ConfigDef newConfigDef();
+    Code:
+       0: iconst_0
+       1: istore_0
+       2: new           #3                  // class org/apache/kafka/common/config/ConfigDef
+       5: dup
+       6: invokespecial #4                  // Method org/apache/kafka/common/config/ConfigDef."<init>":()V
+       9: astore_1
+      10: aload_1
+      11: ldc           #5                  // String java.naming.provider.url
+      13: getstatic     #6                  // Field org/apache/kafka/common/config/ConfigDef$Type.STRING:Lorg/apache/kafka/common/config/ConfigDef$Type;
+      16: getstatic     #7                  // Field org/apache/kafka/common/config/ConfigDef$Importance.HIGH:Lorg/apache/kafka/common/config/ConfigDef$Importance;
+      19: ldc           #8                  // String The url to connect to.
+      21: ldc           #10                 // String JMS Connection
+      23: iinc          0, 1
+      26: iload_0
+      27: getstatic     #11                 // Field org/apache/kafka/common/config/ConfigDef$Width.LONG:Lorg/apache/kafka/common/config/ConfigDef$Width;
+      30: ldc           #12                 // String Provider URL
+      32: invokevirtual #13                 // Method org/apache/kafka/common/config/ConfigDef.define:(Ljava/lang/String;Lorg/apache/kafka/common/config/ConfigDef$Type;Lorg/apache/kafka/common/config/ConfigDef$Importance;Ljava/lang/String;Ljava/lang/String;ILorg/apache/kafka/common/config/ConfigDef$Width;Ljava/lang/String;)Lorg/apache/kafka/common/config/ConfigDef;
+      35: pop
+      36: aload_1
+      37: ldc           #14                 // String java.naming.factory.initial
+      39: getstatic     #6                  // Field org/apache/kafka/common/config/ConfigDef$Type.STRING:Lorg/apache/kafka/common/config/ConfigDef$Type;
+      42: getstatic     #7                  // Field org/apache/kafka/common/config/ConfigDef$Importance.HIGH:Lorg/apache/kafka/common/config/ConfigDef$Importance;
+      45: ldc           #15                 // String The initial context for the JMS Provider See `Context.INITIAL_CONTEXT_FACTORY <https://docs.oracle.com/javase/7/docs/api/javax/naming/Context.html#INITIAL_CONTEXT_FACTORY>`_ for more details.
+      47: ldc           #10                 // String JMS Connection
+      49: iinc          0, 1
+      52: iload_0
+      53: getstatic     #11                 // Field org/apache/kafka/common/config/ConfigDef$Width.LONG:Lorg/apache/kafka/common/config/ConfigDef$Width;
+      56: ldc           #16                 // String InitialContextFactory Class
+      58: invokevirtual #13                 // Method org/apache/kafka/common/config/ConfigDef.define:(Ljava/lang/String;Lorg/apache/kafka/common/config/ConfigDef$Type;Lorg/apache/kafka/common/config/ConfigDef$Importance;Ljava/lang/String;Ljava/lang/String;ILorg/apache/kafka/common/config/ConfigDef$Width;Ljava/lang/String;)Lorg/apache/kafka/common/config/ConfigDef;
+      61: pop
+      62: aload_1
+      63: ldc           #17                 // String connection.factory.name
+      65: getstatic     #6                  // Field org/apache/kafka/common/config/ConfigDef$Type.STRING:Lorg/apache/kafka/common/config/ConfigDef$Type;
+      68: ldc           #18                 // String ConnectionFactory
+      70: getstatic     #7                  // Field org/apache/kafka/common/config/ConfigDef$Importance.HIGH:Lorg/apache/kafka/common/config/ConfigDef$Importance;
+      73: ldc           #19                 // String The name that is passed to the `Context.lookup <https://docs.oracle.com/javase/7/docs/api/javax/naming/Context.html#lookup(java.lang.String)>`_ of the InitialContext specified in ``java.naming.factory.initial``. This should return the `ConnectionFactory <http://docs.oracle.com/javaee/6/api/javax/jms/ConnectionFactory.html>`_ for the JMS provider.
+      75: ldc           #10                 // String JMS Connection
+      77: iinc          0, 1
+      80: iload_0
+      81: getstatic     #11                 // Field org/apache/kafka/common/config/ConfigDef$Width.LONG:Lorg/apache/kafka/common/config/ConfigDef$Width;
+      84: ldc           #20                 // String ConnectionFactory Name
+      86: invokevirtual #21                 // Method org/apache/kafka/common/config/ConfigDef.define:(Ljava/lang/String;Lorg/apache/kafka/common/config/ConfigDef$Type;Ljava/lang/Object;Lorg/apache/kafka/common/config/ConfigDef$Importance;Ljava/lang/String;Ljava/lang/String;ILorg/apache/kafka/common/config/ConfigDef$Width;Ljava/lang/String;)Lorg/apache/kafka/common/config/ConfigDef;
+      89: pop
+      90: aload_1
+      91: ldc           #10                 // String JMS Connection
+      93: invokestatic  #22                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.addCredentialsConfigs:(Lorg/apache/kafka/common/config/ConfigDef;Ljava/lang/String;)Lorg/apache/kafka/common/config/ConfigDef;
+      96: pop
+      97: aload_1
+      98: ldc           #23                 // String JMS Session
+     100: invokestatic  #24                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.addJmsTopicConfigs:(Lorg/apache/kafka/common/config/ConfigDef;Ljava/lang/String;)Lorg/apache/kafka/common/config/ConfigDef;
+     103: pop
+     104: aload_1
+     105: ldc           #23                 // String JMS Session
+     107: invokestatic  #25                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.addSessionConfigs:(Lorg/apache/kafka/common/config/ConfigDef;Ljava/lang/String;)Lorg/apache/kafka/common/config/ConfigDef;
+     110: pop
+     111: aload_1
+     112: ldc           #27                 // String Kafka
+     114: invokestatic  #28                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.addKafkaConfigs:(Lorg/apache/kafka/common/config/ConfigDef;Ljava/lang/String;)Lorg/apache/kafka/common/config/ConfigDef;
+     117: pop
+     118: aload_1
+     119: invokestatic  #29                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.addLicenseConfigs:(Lorg/apache/kafka/common/config/ConfigDef;)Lorg/apache/kafka/common/config/ConfigDef;
+     122: pop
+     123: aload_1
+     124: areturn
+
+  public io.confluent.connect.jms.JmsSourceConnectorConfig(java.util.Map<java.lang.String, java.lang.String>);
+    Code:
+       0: aload_0
+       1: invokestatic  #30                 // Method newConfigDef:()Lorg/apache/kafka/common/config/ConfigDef;
+       4: aload_1
+       5: invokespecial #31                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig."<init>":(Lorg/apache/kafka/common/config/ConfigDef;Ljava/util/Map;)V
+       8: aload_0
+       9: aload_0
+      10: ldc           #14                 // String java.naming.factory.initial
+      12: invokevirtual #32                 // Method getString:(Ljava/lang/String;)Ljava/lang/String;
+      15: putfield      #33                 // Field initialContextFactoryClass:Ljava/lang/String;
+      18: aload_0
+      19: aload_0
+      20: ldc           #5                  // String java.naming.provider.url
+      22: invokevirtual #32                 // Method getString:(Ljava/lang/String;)Ljava/lang/String;
+      25: putfield      #34                 // Field providerUrl:Ljava/lang/String;
+      28: aload_0
+      29: aload_0
+      30: ldc           #17                 // String connection.factory.name
+      32: invokevirtual #32                 // Method getString:(Ljava/lang/String;)Ljava/lang/String;
+      35: putfield      #35                 // Field connectionFactoryName:Ljava/lang/String;
+      38: return
+
+  public javax.naming.Context initialContext();
+    Code:
+       0: new           #36                 // class java/util/Hashtable
+       3: dup
+       4: invokespecial #37                 // Method java/util/Hashtable."<init>":()V
+       7: astore_1
+       8: aload_0
+       9: invokevirtual #38                 // Method originalsStrings:()Ljava/util/Map;
+      12: astore_2
+      13: aload_0
+      14: invokevirtual #39                 // Method unused:()Ljava/util/Set;
+      17: invokeinterface #40,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+      22: astore_3
+      23: aload_3
+      24: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+      29: ifeq          93
+      32: aload_3
+      33: invokeinterface #42,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+      38: checkcast     #43                 // class java/lang/String
+      41: astore        4
+      43: getstatic     #44                 // Field skip:Ljava/util/Set;
+      46: aload         4
+      48: invokeinterface #45,  2           // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+      53: ifeq          59
+      56: goto          23
+      59: getstatic     #46                 // Field LOG:Lorg/slf4j/Logger;
+      62: ldc           #47                 // String initialContext() - Copying \'{}\' to settings for InitialContext.
+      64: aload         4
+      66: invokeinterface #48,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      71: aload_2
+      72: aload         4
+      74: invokeinterface #49,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+      79: astore        5
+      81: aload_1
+      82: aload         4
+      84: aload         5
+      86: invokevirtual #50                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      89: pop
+      90: goto          23
+      93: getstatic     #46                 // Field LOG:Lorg/slf4j/Logger;
+      96: ldc           #51                 // String initialContext() - Setting \'{}\' to \'{}\'
+      98: ldc           #14                 // String java.naming.factory.initial
+     100: aload_0
+     101: getfield      #33                 // Field initialContextFactoryClass:Ljava/lang/String;
+     104: invokeinterface #52,  4           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     109: aload_1
+     110: ldc           #14                 // String java.naming.factory.initial
+     112: aload_0
+     113: getfield      #33                 // Field initialContextFactoryClass:Ljava/lang/String;
+     116: invokevirtual #50                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     119: pop
+     120: aload_1
+     121: ldc           #5                  // String java.naming.provider.url
+     123: aload_0
+     124: getfield      #34                 // Field providerUrl:Ljava/lang/String;
+     127: invokevirtual #50                 // Method java/util/Hashtable.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     130: pop
+     131: new           #53                 // class javax/naming/InitialContext
+     134: dup
+     135: aload_1
+     136: invokespecial #54                 // Method javax/naming/InitialContext."<init>":(Ljava/util/Hashtable;)V
+     139: areturn
+     140: astore_3
+     141: new           #56                 // class org/apache/kafka/connect/errors/ConnectException
+     144: dup
+     145: ldc           #57                 // String Exception thrown while creating InitialContext
+     147: aload_3
+     148: invokespecial #58                 // Method org/apache/kafka/connect/errors/ConnectException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     151: athrow
+    Exception table:
+       from    to  target type
+         131   139   140   Class javax/naming/NamingException
+
+  protected java.lang.String username();
+    Code:
+       0: aload_0
+       1: invokespecial #59                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.username:()Ljava/lang/String;
+       4: areturn
+
+  protected java.lang.String password();
+    Code:
+       0: aload_0
+       1: invokespecial #60                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.password:()Ljava/lang/String;
+       4: areturn
+
+  public static void main(java.lang.String[]);
+    Code:
+       0: getstatic     #61                 // Field java/lang/System.out:Ljava/io/PrintStream;
+       3: invokestatic  #30                 // Method newConfigDef:()Lorg/apache/kafka/common/config/ConfigDef;
+       6: invokevirtual #62                 // Method org/apache/kafka/common/config/ConfigDef.toEnrichedRst:()Ljava/lang/String;
+       9: invokevirtual #63                 // Method java/io/PrintStream.println:(Ljava/lang/String;)V
+      12: return
+
+  static {};
+    Code:
+       0: ldc           #2                  // class io/confluent/connect/jms/JmsSourceConnectorConfig
+       2: invokestatic  #64                 // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #46                 // Field LOG:Lorg/slf4j/Logger;
+       8: new           #65                 // class java/util/HashSet
+      11: dup
+      12: iconst_4
+      13: anewarray     #43                 // class java/lang/String
+      16: dup
+      17: iconst_0
+      18: ldc           #66                 // String connector.class
+      20: aastore
+      21: dup
+      22: iconst_1
+      23: ldc           #67                 // String task.class
+      25: aastore
+      26: dup
+      27: iconst_2
+      28: ldc           #68                 // String tasks.max
+      30: aastore
+      31: dup
+      32: iconst_3
+      33: ldc           #69                 // String name
+      35: aastore
+      36: invokestatic  #70                 // Method java/util/Arrays.asList:([Ljava/lang/Object;)Ljava/util/List;
+      39: invokespecial #71                 // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+      42: invokestatic  #72                 // Method java/util/Collections.unmodifiableSet:(Ljava/util/Set;)Ljava/util/Set;
+      45: putstatic     #44                 // Field skip:Ljava/util/Set;
+      48: return
+}
+Compiled from "JmsSourceTask.java"
+public class io.confluent.connect.jms.JmsSourceTask extends io.confluent.connect.jms.core.source.BaseJmsSourceTask<io.confluent.connect.jms.JmsSourceConnectorConfig> {
+  static final org.slf4j.Logger log;
+
+  public io.confluent.connect.jms.JmsSourceTask();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method io/confluent/connect/jms/core/source/BaseJmsSourceTask."<init>":()V
+       4: return
+
+  protected synchronized javax.jms.ConnectionFactory connectionFactory();
+    Code:
+       0: aload_0
+       1: getfield      #2                  // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+       4: checkcast     #3                  // class io/confluent/connect/jms/JmsSourceConnectorConfig
+       7: invokevirtual #4                  // Method io/confluent/connect/jms/JmsSourceConnectorConfig.initialContext:()Ljavax/naming/Context;
+      10: astore_1
+      11: getstatic     #5                  // Field log:Lorg/slf4j/Logger;
+      14: ldc           #6                  // String Looking up ConnectionFactory \'{}\'
+      16: aload_0
+      17: getfield      #2                  // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      20: checkcast     #3                  // class io/confluent/connect/jms/JmsSourceConnectorConfig
+      23: getfield      #7                  // Field io/confluent/connect/jms/JmsSourceConnectorConfig.connectionFactoryName:Ljava/lang/String;
+      26: invokeinterface #8,  3            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      31: aload_1
+      32: aload_0
+      33: getfield      #2                  // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      36: checkcast     #3                  // class io/confluent/connect/jms/JmsSourceConnectorConfig
+      39: getfield      #7                  // Field io/confluent/connect/jms/JmsSourceConnectorConfig.connectionFactoryName:Ljava/lang/String;
+      42: invokeinterface #9,  2            // InterfaceMethod javax/naming/Context.lookup:(Ljava/lang/String;)Ljava/lang/Object;
+      47: checkcast     #10                 // class javax/jms/ConnectionFactory
+      50: areturn
+      51: astore_2
+      52: new           #12                 // class org/apache/kafka/connect/errors/ConnectException
+      55: dup
+      56: new           #13                 // class java/lang/StringBuilder
+      59: dup
+      60: invokespecial #14                 // Method java/lang/StringBuilder."<init>":()V
+      63: ldc           #15                 // String Exception thrown while looking up \'
+      65: invokevirtual #16                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      68: aload_0
+      69: getfield      #2                  // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      72: checkcast     #3                  // class io/confluent/connect/jms/JmsSourceConnectorConfig
+      75: getfield      #7                  // Field io/confluent/connect/jms/JmsSourceConnectorConfig.connectionFactoryName:Ljava/lang/String;
+      78: invokevirtual #16                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      81: ldc           #17                 // String \'.
+      83: invokevirtual #16                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      86: invokevirtual #18                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      89: aload_2
+      90: invokespecial #19                 // Method org/apache/kafka/connect/errors/ConnectException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      93: athrow
+    Exception table:
+       from    to  target type
+          11    50    51   Class javax/naming/NamingException
+
+  protected io.confluent.connect.jms.JmsSourceConnectorConfig config(java.util.Map<java.lang.String, java.lang.String>);
+    Code:
+       0: new           #3                  // class io/confluent/connect/jms/JmsSourceConnectorConfig
+       3: dup
+       4: aload_1
+       5: invokespecial #20                 // Method io/confluent/connect/jms/JmsSourceConnectorConfig."<init>":(Ljava/util/Map;)V
+       8: areturn
+
+  protected io.confluent.connect.jms.core.source.RecordConverter converter();
+    Code:
+       0: new           #21                 // class io/confluent/connect/jms/GenericRecordConverter
+       3: dup
+       4: aload_0
+       5: getfield      #2                  // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+       8: invokespecial #22                 // Method io/confluent/connect/jms/GenericRecordConverter."<init>":(Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;)V
+      11: areturn
+
+  public java.lang.String version();
+    Code:
+       0: invokestatic  #23                 // Method io/confluent/connect/jms/Version.getVersion:()Ljava/lang/String;
+       3: areturn
+
+  java.util.concurrent.ConcurrentMap<java.lang.String, io.confluent.connect.jms.core.source.JmsSourceRecord> getPendingMessages();
+    Code:
+       0: aload_0
+       1: getfield      #24                 // Field pendingMessages:Ljava/util/concurrent/ConcurrentMap;
+       4: areturn
+
+  boolean isConfigurationError(java.lang.Throwable);
+    Code:
+       0: aload_1
+       1: instanceof    #25                 // class javax/jms/InvalidDestinationException
+       4: ifne          21
+       7: aload_1
+       8: instanceof    #26                 // class javax/jms/InvalidSelectorException
+      11: ifne          21
+      14: aload_1
+      15: instanceof    #27                 // class javax/jms/InvalidClientIDException
+      18: ifeq          25
+      21: iconst_1
+      22: goto          26
+      25: iconst_0
+      26: ireturn
+
+  protected boolean closeConnectionBeforeRetry(java.lang.Throwable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #28                 // Method isConfigurationError:(Ljava/lang/Throwable;)Z
+       5: ifeq          10
+       8: iconst_1
+       9: ireturn
+      10: aload_1
+      11: instanceof    #29                 // class javax/jms/JMSException
+      14: ireturn
+
+  protected boolean isRetriable(java.lang.Throwable);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #28                 // Method isConfigurationError:(Ljava/lang/Throwable;)Z
+       5: ifeq          10
+       8: iconst_0
+       9: ireturn
+      10: aload_1
+      11: instanceof    #29                 // class javax/jms/JMSException
+      14: ireturn
+
+  long numProduced();
+    Code:
+       0: aload_0
+       1: getfield      #30                 // Field numProduced:Ljava/util/concurrent/atomic/AtomicLong;
+       4: invokevirtual #31                 // Method java/util/concurrent/atomic/AtomicLong.get:()J
+       7: lreturn
+
+  boolean isWaitingForPendingToCommit();
+    Code:
+       0: aload_0
+       1: getfield      #32                 // Field waitForAllPendingToCommit:Ljava/util/concurrent/atomic/AtomicBoolean;
+       4: invokevirtual #33                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+       7: ireturn
+
+  protected io.confluent.connect.jms.core.source.BaseJmsSourceConnectorConfig config(java.util.Map);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokevirtual #34                 // Method config:(Ljava/util/Map;)Lio/confluent/connect/jms/JmsSourceConnectorConfig;
+       5: areturn
+
+  static {};
+    Code:
+       0: ldc           #35                 // class io/confluent/connect/jms/JmsSourceTask
+       2: invokestatic  #36                 // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #5                  // Field log:Lorg/slf4j/Logger;
+       8: return
+}
+Compiled from "JmsClientHelper.java"
+public class io.confluent.connect.jms.core.source.JmsClientHelper<C extends io.confluent.connect.jms.core.source.BaseJmsSourceConnectorConfig> implements java.io.Closeable {
+  protected static final org.slf4j.Logger log;
+
+  private static final boolean TRANSACTION_MODE;
+
+  private static final int ACKNOWLEDGE_MODE;
+
+  private final javax.jms.ConnectionFactory connectionFactory;
+
+  protected java.lang.String clientId;
+
+  protected final C config;
+
+  protected javax.jms.Connection connection;
+
+  private javax.jms.Session session;
+
+  private javax.jms.MessageConsumer messageConsumer;
+
+  private java.lang.String connectorNameAndTaskId;
+
+  private final java.util.concurrent.locks.ReadWriteLock lock;
+
+  private final java.util.concurrent.atomic.AtomicBoolean isActive;
+
+  private final java.util.concurrent.atomic.AtomicBoolean isOpen;
+
+  private final org.apache.kafka.common.utils.Time clock;
+
+  public io.confluent.connect.jms.core.source.JmsClientHelper(C, javax.jms.ConnectionFactory, java.lang.String);
+    Code:
+       0: aload_0
+       1: invokespecial #2                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: new           #3                  // class java/util/concurrent/locks/ReentrantReadWriteLock
+       8: dup
+       9: invokespecial #4                  // Method java/util/concurrent/locks/ReentrantReadWriteLock."<init>":()V
+      12: putfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+      15: aload_0
+      16: new           #6                  // class java/util/concurrent/atomic/AtomicBoolean
+      19: dup
+      20: iconst_1
+      21: invokespecial #7                  // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+      24: putfield      #8                  // Field isActive:Ljava/util/concurrent/atomic/AtomicBoolean;
+      27: aload_0
+      28: new           #6                  // class java/util/concurrent/atomic/AtomicBoolean
+      31: dup
+      32: iconst_0
+      33: invokespecial #7                  // Method java/util/concurrent/atomic/AtomicBoolean."<init>":(Z)V
+      36: putfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+      39: aload_0
+      40: getstatic     #10                 // Field org/apache/kafka/common/utils/Time.SYSTEM:Lorg/apache/kafka/common/utils/Time;
+      43: putfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+      46: aload_0
+      47: aload_1
+      48: putfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      51: aload_0
+      52: aload_2
+      53: putfield      #13                 // Field connectionFactory:Ljavax/jms/ConnectionFactory;
+      56: aload_0
+      57: aload_3
+      58: putfield      #14                 // Field connectorNameAndTaskId:Ljava/lang/String;
+      61: return
+
+  private javax.jms.Connection createConnection() throws javax.jms.JMSException;
+    Code:
+       0: aload_0
+       1: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+       4: invokevirtual #15                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.username:()Ljava/lang/String;
+       7: invokestatic  #16                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+      10: ifeq          34
+      13: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      16: ldc           #18                 // String {} Connecting with no username/password
+      18: aload_0
+      19: invokeinterface #19,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+      24: aload_0
+      25: getfield      #13                 // Field connectionFactory:Ljavax/jms/ConnectionFactory;
+      28: invokeinterface #20,  1           // InterfaceMethod javax/jms/ConnectionFactory.createConnection:()Ljavax/jms/Connection;
+      33: areturn
+      34: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      37: ldc           #21                 // String {} Connecting with username/password
+      39: aload_0
+      40: invokeinterface #19,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+      45: aload_0
+      46: getfield      #13                 // Field connectionFactory:Ljavax/jms/ConnectionFactory;
+      49: aload_0
+      50: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      53: invokevirtual #15                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.username:()Ljava/lang/String;
+      56: aload_0
+      57: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      60: invokevirtual #22                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.password:()Ljava/lang/String;
+      63: invokeinterface #23,  3           // InterfaceMethod javax/jms/ConnectionFactory.createConnection:(Ljava/lang/String;Ljava/lang/String;)Ljavax/jms/Connection;
+      68: areturn
+
+  public void connect() throws javax.jms.JMSException;
+    Code:
+       0: aload_0
+       1: getfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+       4: invokevirtual #24                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+       7: ifne          20
+      10: aload_0
+      11: getfield      #8                  // Field isActive:Ljava/util/concurrent/atomic/AtomicBoolean;
+      14: invokevirtual #24                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+      17: ifne          21
+      20: return
+      21: aload_0
+      22: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+      25: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+      30: invokeinterface #26,  1           // InterfaceMethod java/util/concurrent/locks/Lock.lock:()V
+      35: aload_0
+      36: getfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+      39: invokevirtual #24                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+      42: ifne          55
+      45: aload_0
+      46: getfield      #8                  // Field isActive:Ljava/util/concurrent/atomic/AtomicBoolean;
+      49: invokevirtual #24                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+      52: ifne          70
+      55: aload_0
+      56: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+      59: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+      64: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+      69: return
+      70: aload_0
+      71: aload_0
+      72: invokespecial #28                 // Method createConnection:()Ljavax/jms/Connection;
+      75: putfield      #29                 // Field connection:Ljavax/jms/Connection;
+      78: aload_0
+      79: invokevirtual #30                 // Method setClientId:()V
+      82: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      85: ldc           #31                 // String {} Starting connection
+      87: aload_0
+      88: invokeinterface #32,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      93: aload_0
+      94: getfield      #29                 // Field connection:Ljavax/jms/Connection;
+      97: invokeinterface #33,  1           // InterfaceMethod javax/jms/Connection.start:()V
+     102: aload_0
+     103: getfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+     106: invokeinterface #34,  1           // InterfaceMethod org/apache/kafka/common/utils/Time.milliseconds:()J
+     111: lstore_1
+     112: aload_0
+     113: aload_0
+     114: getfield      #29                 // Field connection:Ljavax/jms/Connection;
+     117: iconst_0
+     118: iconst_2
+     119: invokeinterface #36,  3           // InterfaceMethod javax/jms/Connection.createSession:(ZI)Ljavax/jms/Session;
+     124: putfield      #37                 // Field session:Ljavax/jms/Session;
+     127: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     130: ldc           #38                 // String {} Created session in {} ms
+     132: aload_0
+     133: aload_0
+     134: getfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+     137: invokeinterface #34,  1           // InterfaceMethod org/apache/kafka/common/utils/Time.milliseconds:()J
+     142: lload_1
+     143: lsub
+     144: invokestatic  #39                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     147: invokeinterface #40,  4           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     152: aload_0
+     153: aload_0
+     154: aload_0
+     155: invokespecial #41                 // Method createDestination:()Ljavax/jms/Destination;
+     158: invokespecial #42                 // Method createConsumer:(Ljavax/jms/Destination;)Ljavax/jms/MessageConsumer;
+     161: putfield      #43                 // Field messageConsumer:Ljavax/jms/MessageConsumer;
+     164: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     167: ldc           #44                 // String {} Created consumer.
+     169: aload_0
+     170: invokeinterface #32,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+     175: aload_0
+     176: getfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+     179: iconst_0
+     180: iconst_1
+     181: invokevirtual #45                 // Method java/util/concurrent/atomic/AtomicBoolean.compareAndSet:(ZZ)Z
+     184: pop
+     185: aload_0
+     186: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+     189: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+     194: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+     199: goto          255
+     202: astore_1
+     203: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     206: ldc           #47                 // String {} could not connect to jms: {}
+     208: iconst_3
+     209: anewarray     #48                 // class java/lang/Object
+     212: dup
+     213: iconst_0
+     214: aload_0
+     215: aastore
+     216: dup
+     217: iconst_1
+     218: aload_1
+     219: invokevirtual #49                 // Method java/lang/Throwable.getMessage:()Ljava/lang/String;
+     222: aastore
+     223: dup
+     224: iconst_2
+     225: aload_1
+     226: aastore
+     227: invokeinterface #50,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;[Ljava/lang/Object;)V
+     232: aload_0
+     233: invokevirtual #51                 // Method close:()V
+     236: aload_1
+     237: athrow
+     238: astore_3
+     239: aload_0
+     240: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+     243: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+     248: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+     253: aload_3
+     254: athrow
+     255: return
+    Exception table:
+       from    to  target type
+          35    55   202   Class java/lang/Throwable
+          70   185   202   Class java/lang/Throwable
+          35    55   238   any
+          70   185   238   any
+         202   239   238   any
+
+  protected void setClientId();
+    Code:
+       0: aload_0
+       1: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+       4: invokevirtual #52                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.isSubscriptionShared:()Z
+       7: ifeq          11
+      10: return
+      11: aload_0
+      12: aload_0
+      13: getfield      #29                 // Field connection:Ljavax/jms/Connection;
+      16: invokeinterface #53,  1           // InterfaceMethod javax/jms/Connection.getClientID:()Ljava/lang/String;
+      21: putfield      #54                 // Field clientId:Ljava/lang/String;
+      24: goto          60
+      27: astore_1
+      28: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      31: ldc           #56                 // String {} Error getting client ID: {} {}
+      33: iconst_3
+      34: anewarray     #48                 // class java/lang/Object
+      37: dup
+      38: iconst_0
+      39: aload_0
+      40: aastore
+      41: dup
+      42: iconst_1
+      43: aload_1
+      44: invokevirtual #57                 // Method javax/jms/JMSException.getErrorCode:()Ljava/lang/String;
+      47: aastore
+      48: dup
+      49: iconst_2
+      50: aload_1
+      51: invokevirtual #58                 // Method javax/jms/JMSException.getMessage:()Ljava/lang/String;
+      54: aastore
+      55: invokeinterface #59,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+      60: aload_0
+      61: getfield      #54                 // Field clientId:Ljava/lang/String;
+      64: invokestatic  #60                 // Method io/confluent/connect/utils/Strings.isNotBlank:(Ljava/lang/String;)Z
+      67: ifeq          86
+      70: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      73: ldc           #61                 // String {} Found existing JMS client ID \'{}\'
+      75: aload_0
+      76: aload_0
+      77: getfield      #54                 // Field clientId:Ljava/lang/String;
+      80: invokeinterface #40,  4           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      85: return
+      86: aload_0
+      87: aload_0
+      88: invokespecial #62                 // Method createClientId:()Ljava/lang/String;
+      91: putfield      #54                 // Field clientId:Ljava/lang/String;
+      94: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      97: ldc           #63                 // String {} Setting JMS client ID to \'{}\'
+      99: aload_0
+     100: aload_0
+     101: getfield      #54                 // Field clientId:Ljava/lang/String;
+     104: invokeinterface #40,  4           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     109: aload_0
+     110: getfield      #29                 // Field connection:Ljavax/jms/Connection;
+     113: aload_0
+     114: getfield      #54                 // Field clientId:Ljava/lang/String;
+     117: invokeinterface #64,  2           // InterfaceMethod javax/jms/Connection.setClientID:(Ljava/lang/String;)V
+     122: goto          165
+     125: astore_1
+     126: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     129: ldc           #65                 // String {} Unable to set client ID to \'{}\': {} {}
+     131: iconst_4
+     132: anewarray     #48                 // class java/lang/Object
+     135: dup
+     136: iconst_0
+     137: aload_0
+     138: aastore
+     139: dup
+     140: iconst_1
+     141: aload_0
+     142: getfield      #54                 // Field clientId:Ljava/lang/String;
+     145: aastore
+     146: dup
+     147: iconst_2
+     148: aload_1
+     149: invokevirtual #57                 // Method javax/jms/JMSException.getErrorCode:()Ljava/lang/String;
+     152: aastore
+     153: dup
+     154: iconst_3
+     155: aload_1
+     156: invokevirtual #58                 // Method javax/jms/JMSException.getMessage:()Ljava/lang/String;
+     159: aastore
+     160: invokeinterface #59,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+     165: return
+    Exception table:
+       from    to  target type
+          11    24    27   Class javax/jms/JMSException
+          94   122   125   Class javax/jms/JMSException
+
+  private javax.jms.Destination createDestination() throws javax.jms.JMSException;
+    Code:
+       0: getstatic     #66                 // Field io/confluent/connect/jms/core/source/JmsClientHelper$1.$SwitchMap$io$confluent$connect$jms$core$source$BaseJmsConnectorConfig$DestinationType:[I
+       3: aload_0
+       4: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+       7: invokevirtual #67                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getDestinationType:()Lio/confluent/connect/jms/core/source/BaseJmsConnectorConfig$DestinationType;
+      10: invokevirtual #68                 // Method io/confluent/connect/jms/core/source/BaseJmsConnectorConfig$DestinationType.ordinal:()I
+      13: iaload
+      14: lookupswitch  { // 2
+                     1: 40
+                     2: 57
+               default: 74
+          }
+      40: aload_0
+      41: getfield      #37                 // Field session:Ljavax/jms/Session;
+      44: aload_0
+      45: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      48: getfield      #69                 // Field io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.destinationName:Ljava/lang/String;
+      51: invokeinterface #70,  2           // InterfaceMethod javax/jms/Session.createQueue:(Ljava/lang/String;)Ljavax/jms/Queue;
+      56: areturn
+      57: aload_0
+      58: getfield      #37                 // Field session:Ljavax/jms/Session;
+      61: aload_0
+      62: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      65: getfield      #69                 // Field io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.destinationName:Ljava/lang/String;
+      68: invokeinterface #71,  2           // InterfaceMethod javax/jms/Session.createTopic:(Ljava/lang/String;)Ljavax/jms/Topic;
+      73: areturn
+      74: new           #72                 // class java/lang/UnsupportedOperationException
+      77: dup
+      78: new           #73                 // class java/lang/StringBuilder
+      81: dup
+      82: invokespecial #74                 // Method java/lang/StringBuilder."<init>":()V
+      85: ldc           #75                 // String Destination type of \'
+      87: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      90: aload_0
+      91: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      94: invokevirtual #67                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getDestinationType:()Lio/confluent/connect/jms/core/source/BaseJmsConnectorConfig$DestinationType;
+      97: invokevirtual #77                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+     100: ldc           #78                 // String \' is not supported.
+     102: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     105: invokevirtual #79                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     108: invokespecial #80                 // Method java/lang/UnsupportedOperationException."<init>":(Ljava/lang/String;)V
+     111: athrow
+
+  private javax.jms.MessageConsumer createConsumer(javax.jms.Destination) throws javax.jms.JMSException;
+    Code:
+       0: aload_0
+       1: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+       4: invokevirtual #67                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getDestinationType:()Lio/confluent/connect/jms/core/source/BaseJmsConnectorConfig$DestinationType;
+       7: getstatic     #81                 // Field io/confluent/connect/jms/core/source/BaseJmsConnectorConfig$DestinationType.TOPIC:Lio/confluent/connect/jms/core/source/BaseJmsConnectorConfig$DestinationType;
+      10: if_acmpne     266
+      13: aload_0
+      14: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      17: invokevirtual #82                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.isSubscriptionDurable:()Z
+      20: ifne          97
+      23: aload_0
+      24: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      27: invokevirtual #52                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.isSubscriptionShared:()Z
+      30: ifeq          97
+      33: aload_0
+      34: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      37: invokevirtual #83                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getMessageSelector:()Ljava/lang/String;
+      40: invokestatic  #16                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+      43: ifeq          69
+      46: aload_0
+      47: getfield      #37                 // Field session:Ljavax/jms/Session;
+      50: aload_1
+      51: checkcast     #84                 // class javax/jms/Topic
+      54: aload_0
+      55: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      58: invokevirtual #85                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getSubscriptionName:()Ljava/lang/String;
+      61: invokeinterface #86,  3           // InterfaceMethod javax/jms/Session.createSharedConsumer:(Ljavax/jms/Topic;Ljava/lang/String;)Ljavax/jms/MessageConsumer;
+      66: goto          96
+      69: aload_0
+      70: getfield      #37                 // Field session:Ljavax/jms/Session;
+      73: aload_1
+      74: checkcast     #84                 // class javax/jms/Topic
+      77: aload_0
+      78: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      81: invokevirtual #85                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getSubscriptionName:()Ljava/lang/String;
+      84: aload_0
+      85: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      88: invokevirtual #83                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getMessageSelector:()Ljava/lang/String;
+      91: invokeinterface #87,  4           // InterfaceMethod javax/jms/Session.createSharedConsumer:(Ljavax/jms/Topic;Ljava/lang/String;Ljava/lang/String;)Ljavax/jms/MessageConsumer;
+      96: areturn
+      97: aload_0
+      98: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     101: invokevirtual #82                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.isSubscriptionDurable:()Z
+     104: ifeq          182
+     107: aload_0
+     108: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     111: invokevirtual #52                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.isSubscriptionShared:()Z
+     114: ifne          182
+     117: aload_0
+     118: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     121: invokevirtual #83                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getMessageSelector:()Ljava/lang/String;
+     124: invokestatic  #16                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+     127: ifeq          153
+     130: aload_0
+     131: getfield      #37                 // Field session:Ljavax/jms/Session;
+     134: aload_1
+     135: checkcast     #84                 // class javax/jms/Topic
+     138: aload_0
+     139: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     142: invokevirtual #85                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getSubscriptionName:()Ljava/lang/String;
+     145: invokeinterface #88,  3           // InterfaceMethod javax/jms/Session.createDurableSubscriber:(Ljavax/jms/Topic;Ljava/lang/String;)Ljavax/jms/TopicSubscriber;
+     150: goto          181
+     153: aload_0
+     154: getfield      #37                 // Field session:Ljavax/jms/Session;
+     157: aload_1
+     158: checkcast     #84                 // class javax/jms/Topic
+     161: aload_0
+     162: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     165: invokevirtual #85                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getSubscriptionName:()Ljava/lang/String;
+     168: aload_0
+     169: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     172: invokevirtual #83                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getMessageSelector:()Ljava/lang/String;
+     175: iconst_0
+     176: invokeinterface #89,  5           // InterfaceMethod javax/jms/Session.createDurableSubscriber:(Ljavax/jms/Topic;Ljava/lang/String;Ljava/lang/String;Z)Ljavax/jms/TopicSubscriber;
+     181: areturn
+     182: aload_0
+     183: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     186: invokevirtual #82                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.isSubscriptionDurable:()Z
+     189: ifeq          266
+     192: aload_0
+     193: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     196: invokevirtual #52                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.isSubscriptionShared:()Z
+     199: ifeq          266
+     202: aload_0
+     203: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     206: invokevirtual #83                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getMessageSelector:()Ljava/lang/String;
+     209: invokestatic  #16                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+     212: ifeq          238
+     215: aload_0
+     216: getfield      #37                 // Field session:Ljavax/jms/Session;
+     219: aload_1
+     220: checkcast     #84                 // class javax/jms/Topic
+     223: aload_0
+     224: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     227: invokevirtual #85                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getSubscriptionName:()Ljava/lang/String;
+     230: invokeinterface #90,  3           // InterfaceMethod javax/jms/Session.createSharedDurableConsumer:(Ljavax/jms/Topic;Ljava/lang/String;)Ljavax/jms/MessageConsumer;
+     235: goto          265
+     238: aload_0
+     239: getfield      #37                 // Field session:Ljavax/jms/Session;
+     242: aload_1
+     243: checkcast     #84                 // class javax/jms/Topic
+     246: aload_0
+     247: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     250: invokevirtual #85                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getSubscriptionName:()Ljava/lang/String;
+     253: aload_0
+     254: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     257: invokevirtual #83                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getMessageSelector:()Ljava/lang/String;
+     260: invokeinterface #91,  4           // InterfaceMethod javax/jms/Session.createSharedDurableConsumer:(Ljavax/jms/Topic;Ljava/lang/String;Ljava/lang/String;)Ljavax/jms/MessageConsumer;
+     265: areturn
+     266: aload_0
+     267: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     270: invokevirtual #83                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getMessageSelector:()Ljava/lang/String;
+     273: invokestatic  #60                 // Method io/confluent/connect/utils/Strings.isNotBlank:(Ljava/lang/String;)Z
+     276: ifeq          299
+     279: aload_0
+     280: getfield      #37                 // Field session:Ljavax/jms/Session;
+     283: aload_1
+     284: aload_0
+     285: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+     288: invokevirtual #83                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.getMessageSelector:()Ljava/lang/String;
+     291: invokeinterface #92,  3           // InterfaceMethod javax/jms/Session.createConsumer:(Ljavax/jms/Destination;Ljava/lang/String;)Ljavax/jms/MessageConsumer;
+     296: goto          309
+     299: aload_0
+     300: getfield      #37                 // Field session:Ljavax/jms/Session;
+     303: aload_1
+     304: invokeinterface #93,  2           // InterfaceMethod javax/jms/Session.createConsumer:(Ljavax/jms/Destination;)Ljavax/jms/MessageConsumer;
+     309: areturn
+
+  public javax.jms.Message receive(long) throws javax.jms.JMSException;
+    Code:
+       0: aload_0
+       1: invokespecial #94                 // Method isHealthy:()Z
+       4: ifeq          190
+       7: aload_0
+       8: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+      11: invokeinterface #95,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.readLock:()Ljava/util/concurrent/locks/Lock;
+      16: invokeinterface #26,  1           // InterfaceMethod java/util/concurrent/locks/Lock.lock:()V
+      21: aconst_null
+      22: astore_3
+      23: aload_0
+      24: invokespecial #94                 // Method isHealthy:()Z
+      27: ifeq          151
+      30: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      33: invokeinterface #96,  1           // InterfaceMethod org/slf4j/Logger.isTraceEnabled:()Z
+      38: ifeq          140
+      41: aload_0
+      42: getfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+      45: invokeinterface #34,  1           // InterfaceMethod org/apache/kafka/common/utils/Time.milliseconds:()J
+      50: lstore        4
+      52: aload_0
+      53: getfield      #43                 // Field messageConsumer:Ljavax/jms/MessageConsumer;
+      56: lload_1
+      57: invokeinterface #97,  3           // InterfaceMethod javax/jms/MessageConsumer.receive:(J)Ljavax/jms/Message;
+      62: astore_3
+      63: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      66: invokeinterface #96,  1           // InterfaceMethod org/slf4j/Logger.isTraceEnabled:()Z
+      71: ifeq          137
+      74: aload_3
+      75: ifnonnull     106
+      78: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      81: ldc           #98                 // String Received no message from consumer in {} ms
+      83: aload_0
+      84: getfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+      87: invokeinterface #34,  1           // InterfaceMethod org/apache/kafka/common/utils/Time.milliseconds:()J
+      92: lload         4
+      94: lsub
+      95: invokestatic  #39                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      98: invokeinterface #99,  3           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;)V
+     103: goto          137
+     106: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     109: ldc           #100                // String Received message with ID=\'{}\' from consumer in {} ms
+     111: aload_3
+     112: invokeinterface #101,  1          // InterfaceMethod javax/jms/Message.getJMSMessageID:()Ljava/lang/String;
+     117: aload_0
+     118: getfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+     121: invokeinterface #34,  1           // InterfaceMethod org/apache/kafka/common/utils/Time.milliseconds:()J
+     126: lload         4
+     128: lsub
+     129: invokestatic  #39                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     132: invokeinterface #102,  4          // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     137: goto          151
+     140: aload_0
+     141: getfield      #43                 // Field messageConsumer:Ljavax/jms/MessageConsumer;
+     144: lload_1
+     145: invokeinterface #97,  3           // InterfaceMethod javax/jms/MessageConsumer.receive:(J)Ljavax/jms/Message;
+     150: astore_3
+     151: aload_3
+     152: astore        4
+     154: aload_0
+     155: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+     158: invokeinterface #95,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.readLock:()Ljava/util/concurrent/locks/Lock;
+     163: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+     168: aload         4
+     170: areturn
+     171: astore        6
+     173: aload_0
+     174: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+     177: invokeinterface #95,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.readLock:()Ljava/util/concurrent/locks/Lock;
+     182: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+     187: aload         6
+     189: athrow
+     190: aconst_null
+     191: areturn
+    Exception table:
+       from    to  target type
+          21   154   171   any
+         171   173   171   any
+
+  public void acknowledge(javax.jms.Message) throws javax.jms.JMSException, org.apache.kafka.connect.errors.RetriableException;
+    Code:
+       0: aload_0
+       1: invokespecial #94                 // Method isHealthy:()Z
+       4: ifeq          198
+       7: aload_0
+       8: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+      11: invokeinterface #95,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.readLock:()Ljava/util/concurrent/locks/Lock;
+      16: invokeinterface #26,  1           // InterfaceMethod java/util/concurrent/locks/Lock.lock:()V
+      21: aload_0
+      22: invokespecial #94                 // Method isHealthy:()Z
+      25: ifeq          169
+      28: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      31: invokeinterface #96,  1           // InterfaceMethod org/slf4j/Logger.isTraceEnabled:()Z
+      36: ifeq          148
+      39: aload_0
+      40: getfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+      43: invokeinterface #34,  1           // InterfaceMethod org/apache/kafka/common/utils/Time.milliseconds:()J
+      48: lstore_2
+      49: aload_1
+      50: invokeinterface #103,  1          // InterfaceMethod javax/jms/Message.acknowledge:()V
+      55: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      58: invokeinterface #96,  1           // InterfaceMethod org/slf4j/Logger.isTraceEnabled:()Z
+      63: ifeq          145
+      66: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      69: ldc           #104                // String Acknowledge message {} took {} ms
+      71: aload_1
+      72: invokeinterface #101,  1          // InterfaceMethod javax/jms/Message.getJMSMessageID:()Ljava/lang/String;
+      77: aload_0
+      78: getfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+      81: invokeinterface #34,  1           // InterfaceMethod org/apache/kafka/common/utils/Time.milliseconds:()J
+      86: lload_2
+      87: lsub
+      88: invokestatic  #39                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      91: invokeinterface #102,  4          // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      96: goto          145
+      99: astore        4
+     101: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     104: invokeinterface #96,  1           // InterfaceMethod org/slf4j/Logger.isTraceEnabled:()Z
+     109: ifeq          142
+     112: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     115: ldc           #104                // String Acknowledge message {} took {} ms
+     117: aload_1
+     118: invokeinterface #101,  1          // InterfaceMethod javax/jms/Message.getJMSMessageID:()Ljava/lang/String;
+     123: aload_0
+     124: getfield      #11                 // Field clock:Lorg/apache/kafka/common/utils/Time;
+     127: invokeinterface #34,  1           // InterfaceMethod org/apache/kafka/common/utils/Time.milliseconds:()J
+     132: lload_2
+     133: lsub
+     134: invokestatic  #39                 // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+     137: invokeinterface #102,  4          // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     142: aload         4
+     144: athrow
+     145: goto          154
+     148: aload_1
+     149: invokeinterface #103,  1          // InterfaceMethod javax/jms/Message.acknowledge:()V
+     154: aload_0
+     155: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+     158: invokeinterface #95,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.readLock:()Ljava/util/concurrent/locks/Lock;
+     163: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+     168: return
+     169: new           #105                // class org/apache/kafka/connect/errors/RetriableException
+     172: dup
+     173: ldc           #106                // String Connection is closed, cannot acknowledge message.
+     175: invokespecial #107                // Method org/apache/kafka/connect/errors/RetriableException."<init>":(Ljava/lang/String;)V
+     178: athrow
+     179: astore        5
+     181: aload_0
+     182: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+     185: invokeinterface #95,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.readLock:()Ljava/util/concurrent/locks/Lock;
+     190: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+     195: aload         5
+     197: athrow
+     198: new           #105                // class org/apache/kafka/connect/errors/RetriableException
+     201: dup
+     202: ldc           #106                // String Connection is closed, cannot acknowledge message.
+     204: invokespecial #107                // Method org/apache/kafka/connect/errors/RetriableException."<init>":(Ljava/lang/String;)V
+     207: athrow
+    Exception table:
+       from    to  target type
+          49    55    99   any
+          99   101    99   any
+          21   154   179   any
+         169   181   179   any
+
+  public boolean isClosed();
+    Code:
+       0: aload_0
+       1: getfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+       4: invokevirtual #24                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+       7: ifne          14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: ireturn
+
+  private boolean isHealthy();
+    Code:
+       0: aload_0
+       1: getfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+       4: invokevirtual #24                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+       7: ifeq          24
+      10: aload_0
+      11: getfield      #8                  // Field isActive:Ljava/util/concurrent/atomic/AtomicBoolean;
+      14: invokevirtual #24                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+      17: ifeq          24
+      20: iconst_1
+      21: goto          25
+      24: iconst_0
+      25: ireturn
+
+  public boolean isDeactivated();
+    Code:
+       0: aload_0
+       1: getfield      #8                  // Field isActive:Ljava/util/concurrent/atomic/AtomicBoolean;
+       4: invokevirtual #24                 // Method java/util/concurrent/atomic/AtomicBoolean.get:()Z
+       7: ifne          14
+      10: iconst_1
+      11: goto          15
+      14: iconst_0
+      15: ireturn
+
+  public void deactivate();
+    Code:
+       0: aload_0
+       1: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+       4: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+       9: invokeinterface #26,  1           // InterfaceMethod java/util/concurrent/locks/Lock.lock:()V
+      14: aload_0
+      15: getfield      #8                  // Field isActive:Ljava/util/concurrent/atomic/AtomicBoolean;
+      18: iconst_1
+      19: iconst_0
+      20: invokevirtual #45                 // Method java/util/concurrent/atomic/AtomicBoolean.compareAndSet:(ZZ)Z
+      23: pop
+      24: aload_0
+      25: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+      28: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+      33: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+      38: goto          58
+      41: astore_1
+      42: aload_0
+      43: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+      46: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+      51: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+      56: aload_1
+      57: athrow
+      58: return
+    Exception table:
+       from    to  target type
+          14    24    41   any
+
+  private java.lang.String createClientId();
+    Code:
+       0: aload_0
+       1: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+       4: invokevirtual #82                 // Method io/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig.isSubscriptionDurable:()Z
+       7: ifne          33
+      10: aload_0
+      11: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      14: instanceof    #108                // class io/confluent/connect/jms/core/source/BaseJmsAsyncSourceConnectorConfig
+      17: ifeq          40
+      20: aload_0
+      21: getfield      #12                 // Field config:Lio/confluent/connect/jms/core/source/BaseJmsSourceConnectorConfig;
+      24: checkcast     #108                // class io/confluent/connect/jms/core/source/BaseJmsAsyncSourceConnectorConfig
+      27: invokevirtual #109                // Method io/confluent/connect/jms/core/source/BaseJmsAsyncSourceConnectorConfig.isEosConfigured:()Z
+      30: ifeq          40
+      33: aload_0
+      34: getfield      #14                 // Field connectorNameAndTaskId:Ljava/lang/String;
+      37: goto          72
+      40: new           #73                 // class java/lang/StringBuilder
+      43: dup
+      44: invokespecial #74                 // Method java/lang/StringBuilder."<init>":()V
+      47: aload_0
+      48: getfield      #14                 // Field connectorNameAndTaskId:Ljava/lang/String;
+      51: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      54: invokestatic  #110                // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
+      57: invokevirtual #111                // Method java/util/UUID.toString:()Ljava/lang/String;
+      60: iconst_0
+      61: bipush        8
+      63: invokevirtual #112                // Method java/lang/String.substring:(II)Ljava/lang/String;
+      66: invokevirtual #76                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      69: invokevirtual #79                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      72: areturn
+
+  public java.lang.String clientId();
+    Code:
+       0: aload_0
+       1: getfield      #54                 // Field clientId:Ljava/lang/String;
+       4: areturn
+
+  public java.lang.String toString();
+    Code:
+       0: aload_0
+       1: getfield      #14                 // Field connectorNameAndTaskId:Ljava/lang/String;
+       4: areturn
+
+  public void close();
+    Code:
+       0: aload_0
+       1: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+       4: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+       9: invokeinterface #26,  1           // InterfaceMethod java/util/concurrent/locks/Lock.lock:()V
+      14: aload_0
+      15: getfield      #43                 // Field messageConsumer:Ljavax/jms/MessageConsumer;
+      18: ifnull        44
+      21: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      24: ldc           #113                // String Closing message consumer for client {}
+      26: aload_0
+      27: getfield      #54                 // Field clientId:Ljava/lang/String;
+      30: invokeinterface #19,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+      35: aload_0
+      36: getfield      #43                 // Field messageConsumer:Ljavax/jms/MessageConsumer;
+      39: invokeinterface #114,  1          // InterfaceMethod javax/jms/MessageConsumer.close:()V
+      44: aload_0
+      45: aconst_null
+      46: putfield      #43                 // Field messageConsumer:Ljavax/jms/MessageConsumer;
+      49: goto          80
+      52: astore_1
+      53: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      56: ldc           #115                // String Closing MessageConsumer threw:
+      58: aload_1
+      59: invokeinterface #116,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      64: aload_0
+      65: aconst_null
+      66: putfield      #43                 // Field messageConsumer:Ljavax/jms/MessageConsumer;
+      69: goto          80
+      72: astore_2
+      73: aload_0
+      74: aconst_null
+      75: putfield      #43                 // Field messageConsumer:Ljavax/jms/MessageConsumer;
+      78: aload_2
+      79: athrow
+      80: aload_0
+      81: getfield      #37                 // Field session:Ljavax/jms/Session;
+      84: ifnull        110
+      87: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+      90: ldc           #117                // String Closing session for client {}
+      92: aload_0
+      93: getfield      #54                 // Field clientId:Ljava/lang/String;
+      96: invokeinterface #19,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+     101: aload_0
+     102: getfield      #37                 // Field session:Ljavax/jms/Session;
+     105: invokeinterface #118,  1          // InterfaceMethod javax/jms/Session.close:()V
+     110: aload_0
+     111: aconst_null
+     112: putfield      #37                 // Field session:Ljavax/jms/Session;
+     115: goto          146
+     118: astore_1
+     119: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     122: ldc           #119                // String Closing Session threw:
+     124: aload_1
+     125: invokeinterface #116,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     130: aload_0
+     131: aconst_null
+     132: putfield      #37                 // Field session:Ljavax/jms/Session;
+     135: goto          146
+     138: astore_3
+     139: aload_0
+     140: aconst_null
+     141: putfield      #37                 // Field session:Ljavax/jms/Session;
+     144: aload_3
+     145: athrow
+     146: aload_0
+     147: getfield      #29                 // Field connection:Ljavax/jms/Connection;
+     150: ifnull        176
+     153: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     156: ldc           #120                // String Closing connection for client {}
+     158: aload_0
+     159: getfield      #54                 // Field clientId:Ljava/lang/String;
+     162: invokeinterface #19,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+     167: aload_0
+     168: getfield      #29                 // Field connection:Ljavax/jms/Connection;
+     171: invokeinterface #121,  1          // InterfaceMethod javax/jms/Connection.close:()V
+     176: aload_0
+     177: aconst_null
+     178: putfield      #29                 // Field connection:Ljavax/jms/Connection;
+     181: aload_0
+     182: getfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+     185: iconst_0
+     186: invokevirtual #122                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+     189: goto          238
+     192: astore_1
+     193: getstatic     #17                 // Field log:Lorg/slf4j/Logger;
+     196: ldc           #123                // String Closing Connection threw:
+     198: aload_1
+     199: invokeinterface #116,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     204: aload_0
+     205: aconst_null
+     206: putfield      #29                 // Field connection:Ljavax/jms/Connection;
+     209: aload_0
+     210: getfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+     213: iconst_0
+     214: invokevirtual #122                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+     217: goto          238
+     220: astore        4
+     222: aload_0
+     223: aconst_null
+     224: putfield      #29                 // Field connection:Ljavax/jms/Connection;
+     227: aload_0
+     228: getfield      #9                  // Field isOpen:Ljava/util/concurrent/atomic/AtomicBoolean;
+     231: iconst_0
+     232: invokevirtual #122                // Method java/util/concurrent/atomic/AtomicBoolean.set:(Z)V
+     235: aload         4
+     237: athrow
+     238: aload_0
+     239: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+     242: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+     247: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+     252: goto          274
+     255: astore        5
+     257: aload_0
+     258: getfield      #5                  // Field lock:Ljava/util/concurrent/locks/ReadWriteLock;
+     261: invokeinterface #25,  1           // InterfaceMethod java/util/concurrent/locks/ReadWriteLock.writeLock:()Ljava/util/concurrent/locks/Lock;
+     266: invokeinterface #27,  1           // InterfaceMethod java/util/concurrent/locks/Lock.unlock:()V
+     271: aload         5
+     273: athrow
+     274: return
+    Exception table:
+       from    to  target type
+          14    44    52   Class javax/jms/JMSException
+          14    44    72   any
+          52    64    72   any
+          80   110   118   Class javax/jms/JMSException
+          80   110   138   any
+         118   130   138   any
+         146   176   192   Class javax/jms/JMSException
+         146   176   220   any
+         192   204   220   any
+         220   222   220   any
+          14   238   255   any
+         255   257   255   any
+
+  static {};
+    Code:
+       0: ldc           #35                 // class io/confluent/connect/jms/core/source/JmsClientHelper
+       2: invokestatic  #124                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #17                 // Field log:Lorg/slf4j/Logger;
+       8: return
+}

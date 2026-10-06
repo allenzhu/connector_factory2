@@ -1,0 +1,82 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: 95b304fb1687b9aceacafede14d2ee7e369b944cdebc819ac25e541adf5829ae
+baseline_scenario_ids:
+  - jms-source-data-mapping
+  - jms-source-task-assignment
+  - jms-source-offset-recovery
+  - jms-source-delivery-ordering
+  - jms-source-batching-backpressure
+  - jms-source-schema-evolution
+  - jms-source-observability-operations
+  - jms-source-external-system-recovery
+  - jms-source-connect-worker-recovery
+  - jms-source-kafka-recovery
+scenario_migrations:
+  - scenario_id: jms-source-data-mapping
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 将 connector.class 更新为迁移后的 io.automq 入口，保留 TextMessage、JMS 元数据和固定 schema 断言。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留两个竞争 consumer task、六条消息完整性和 REST RUNNING 断言，改用 Apache Connect runtime。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留 task 重启、offset 延续和本次无重复观察断言，更新插件装载路径与入口。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-delivery-ordering
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留单 queue、单 task 的消息顺序及 Kafka offset 断言，更新 Connector 类名。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-batching-backpressure
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留 batch.size、max.pending.messages 和五条消息无丢失断言。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-schema-evolution
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留 TextMessage/BytesMessage 的稳定 schema、类型分支和 payload 断言。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-observability-operations
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留 Connector/Task 状态、消息投递与 worker 日志断言，使用改写入口。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-external-system-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留 ActiveMQ 暂停/恢复、failover 重连和恢复后消息投递断言。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-connect-worker-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留 Connect worker 重启及 Connector/Task 恢复断言，移除 Java 执行代码对原镜像的依赖。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: jms-source-kafka-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    adaptations:
+      - 保留 Kafka 暂停/恢复与 pending JMS 消息最终写入断言，使用 rewritten runtime。
+    evidence: [evidence/e2e/migration.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

@@ -1,0 +1,117 @@
+schema_version: 1
+components:
+  - archive_path: lib/kafka-connect-jms-source-base-13.0.12.jar
+    classification: plugin_owned
+    source_module: kafka-connect-jms-source-base
+    rationale: JAR 元数据、核心 Task/转换逻辑和类依赖确认其为插件自有基础实现，已恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt, evidence/decompilation/kafka-connect-jms-source-base.txt]
+  - archive_path: lib/kafka-connect-jms-13.0.12.jar
+    classification: plugin_owned
+    source_module: kafka-connect-jms
+    rationale: JAR 包含 Evaluate 识别的 Connector/Task 入口，已完整恢复为独立源码模块。
+    evidence: [evidence/static/component-map.txt, evidence/decompilation/kafka-connect-jms.txt]
+  - archive_path: lib/connect-utils-0.3.1.jar
+    classification: private_rewritten
+    source_module: kafka-connect-jms-source-base
+    rationale: 保留源码仍使用字符串、校验、推荐器和重试 API，但该坐标在两个公共仓库均不可解析，故仅源码化实际使用范围。
+    evidence: [evidence/static/component-map.txt, evidence/dependencies/connect-utils-usage.txt, evidence/dependencies/connect-utils-resolution.txt]
+  - archive_path: lib/confluent-licensing-new-8.0.0-170-ce.jar
+    classification: license
+    rationale: 该 JAR 提供原始 LicenseValidator 路径；License 调用与服务注册移除后无剩余引用。
+    evidence: [evidence/static/license-removal.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/confluent-serializers-new-8.0.0-170-ce.jar
+    classification: license
+    rationale: Evaluate 将其识别为 License 支撑组件，移除 License 路径后保留源码与运行时均不再引用。
+    evidence: [evidence/static/license-removal.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/jakarta.jms-api-2.0.3.jar
+    classification: public_dependency
+    coordinates: jakarta.jms:jakarta.jms-api:2.0.3
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: 由 Maven Central 解析并作为唯一 JMS 2.0 API 打入 distribution。
+    evidence: [evidence/dependencies/maven-dependency-tree.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/activemq-client-5.19.4.jar
+    classification: public_dependency
+    coordinates: org.apache.activemq:activemq-client:5.19.4
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: 由 Maven Central 解析，提供 E2E 所需 ActiveMQ JNDI 与传输实现。
+    evidence: [evidence/dependencies/maven-dependency-tree.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/hawtbuf-1.11.jar
+    classification: public_dependency
+    coordinates: org.fusesource.hawtbuf:hawtbuf:1.11
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: ActiveMQ 客户端的公共运行依赖，由 Maven Central 解析。
+    evidence: [evidence/dependencies/maven-dependency-tree.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/proton-j-0.33.8.jar
+    classification: public_dependency
+    coordinates: org.apache.qpid:proton-j:0.33.8
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: GenericRecordConverter 使用的 AMQP 公共依赖，由 Maven Central 解析。
+    evidence: [evidence/dependencies/maven-dependency-tree.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/slf4j-api-1.7.36.jar
+    classification: connect_provided
+    rationale: Kafka Connect 3.9.1 worker 提供 SLF4J API，源码模块以 provided scope 编译且 distribution 不重复打包。
+    evidence: [evidence/dependencies/maven-dependency-tree.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/javax.jms-api-2.0.1.jar
+    classification: removed_unused
+    rationale: 与 jakarta.jms-api 2.0.3 导出的 javax.jms API 重复；工程统一到后者，最终 ZIP 仅含一个 JMS API。
+    evidence: [evidence/static/removed-dependencies.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/jsr305-3.0.2.jar
+    classification: removed_unused
+    rationale: 保留生产源码及最终 Maven 依赖树均无引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/error_prone_annotations-2.18.0.jar
+    classification: removed_unused
+    rationale: 保留生产源码及最终 Maven 依赖树均无引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/j2objc-annotations-2.8.jar
+    classification: removed_unused
+    rationale: 保留生产源码及最终 Maven 依赖树均无引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/protobuf-java-util-3.25.6.jar
+    classification: removed_unused
+    rationale: 仅随已移除的 Confluent 支撑路径进入原包，保留生产源码无引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/protobuf-java-3.25.6.jar
+    classification: removed_unused
+    rationale: 仅随已移除的 Confluent 支撑路径进入原包，保留生产源码无引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/gson-2.8.9.jar
+    classification: removed_unused
+    rationale: 仅随已移除的 Confluent 支撑路径进入原包，保留生产源码无引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/slf4j-reload4j-2.0.3.jar
+    classification: removed_unused
+    rationale: 插件不得携带 worker 日志绑定，保留生产源码与最终 ZIP 均不使用该实现。
+    evidence: [evidence/static/removed-dependencies.txt, evidence/build/distribution-contents.txt]
+  - archive_path: lib/reload4j-1.2.25.jar
+    classification: removed_unused
+    rationale: 原日志绑定删除后无静态或运行时引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/metrics-core-2.2.0.jar
+    classification: removed_unused
+    rationale: 保留生产源码及最终 Maven 依赖树均无引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/jakarta.xml.bind-api-2.3.3.jar
+    classification: removed_unused
+    rationale: 保留生产源码及最终 Maven 依赖树均无引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/jakarta.activation-api-1.2.2.jar
+    classification: removed_unused
+    rationale: XML binding 支撑链移除后无剩余引用。
+    evidence: [evidence/static/removed-dependencies.txt]
+  - archive_path: lib/jose4j-0.9.6.jar
+    classification: removed_unused
+    rationale: 仅随已移除的 Confluent License/认证支撑路径进入原包，保留源码无引用。
+    evidence: [evidence/static/removed-dependencies.txt]

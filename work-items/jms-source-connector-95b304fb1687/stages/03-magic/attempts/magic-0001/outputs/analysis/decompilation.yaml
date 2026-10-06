@@ -1,0 +1,44 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: '0.152'
+  command: java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+classes:
+  - archive_path: lib/kafka-connect-jms-source-base-13.0.12.jar
+    original_class: io.confluent.connect.jms.core.source.BaseJmsSourceTask
+    source_module: kafka-connect-jms-source-base
+    source_path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-jms-source-base.txt]
+  - archive_path: lib/kafka-connect-jms-source-base-13.0.12.jar
+    original_class: io.confluent.connect.jms.core.source.RecordConverter
+    source_module: kafka-connect-jms-source-base
+    source_path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/RecordConverter.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-jms-source-base.txt]
+  - archive_path: lib/kafka-connect-jms-13.0.12.jar
+    original_class: io.confluent.connect.jms.JmsSourceConnector
+    source_module: kafka-connect-jms
+    source_path: kafka-connect-jms/src/main/java/io/automq/connect/jms/JmsSourceConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-jms.txt]
+  - archive_path: lib/kafka-connect-jms-13.0.12.jar
+    original_class: io.confluent.connect.jms.JmsSourceTask
+    source_module: kafka-connect-jms
+    source_path: kafka-connect-jms/src/main/java/io/automq/connect/jms/JmsSourceTask.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-jms.txt]
+  - archive_path: lib/connect-utils-0.3.1.jar
+    original_class: io.confluent.connect.utils.Strings
+    source_module: kafka-connect-jms-source-base
+    source_path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/Strings.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-utils.txt]
+  - archive_path: lib/connect-utils-0.3.1.jar
+    original_class: io.confluent.connect.utils.retry.RetryPolicy
+    source_module: kafka-connect-jms-source-base
+    source_path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-utils.txt]
+source_recovery_complete: true
+unresolved_classes: []

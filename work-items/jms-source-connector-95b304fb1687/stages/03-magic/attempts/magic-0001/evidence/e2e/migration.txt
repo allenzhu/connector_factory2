@@ -1,0 +1,19 @@
+Evaluate BASELINE_PASSED scenario set:
+- jms-source-data-mapping
+- jms-source-task-assignment
+- jms-source-offset-recovery
+- jms-source-delivery-ordering
+- jms-source-batching-backpressure
+- jms-source-schema-evolution
+- jms-source-observability-operations
+- jms-source-external-system-recovery
+- jms-source-connect-worker-recovery
+- jms-source-kafka-recovery
+
+Migrated test source:
+e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+
+The migrated source contains ten runScenario invocations with the same IDs and uses
+io.automq.connect.jms.JmsSourceConnector. Java/POM execution files use Apache Kafka 3.9.1; the
+confluentinc/cp-kafka-connect value appears only in test-contract.yaml original-runtime audit metadata.
+The NOT_APPLICABLE jms-source-error-retry-dlq catalog item is intentionally not a baseline migration.
