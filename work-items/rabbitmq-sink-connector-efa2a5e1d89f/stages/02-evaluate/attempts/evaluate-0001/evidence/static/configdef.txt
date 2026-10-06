@@ -1,0 +1,33 @@
+The dynamic Kafka Connect ConfigDef endpoint is preserved verbatim in:
+evidence/environment/connector-config-definition.json
+
+Key connector defaults confirmed by ConfigDef and javap:
+- rabbitmq.host=localhost
+- rabbitmq.port=5672
+- rabbitmq.username=guest
+- rabbitmq.password=<sensitive default; omitted>
+- rabbitmq.virtual.host=/
+- rabbitmq.requested.channel.max=2047
+- rabbitmq.requested.frame.max=0
+- rabbitmq.connection.timeout.ms=60000
+- rabbitmq.handshake.timeout.ms=10000
+- rabbitmq.shutdown.timeout.ms=10000
+- rabbitmq.requested.heartbeat.seconds=60
+- rabbitmq.automatic.recovery.enabled=true
+- rabbitmq.topology.recovery.enabled=true
+- rabbitmq.network.recovery.interval.ms=10000
+- rabbitmq.security.protocol=PLAINTEXT
+- rabbitmq.sasl.mechanism=PLAIN
+- rabbitmq.exchange=<required>
+- rabbitmq.routing.key=<required>
+- rabbitmq.delivery.mode=<required; PERSISTENT or TRANSIENT>
+- rabbitmq.forward.kafka.key=false
+- rabbitmq.forward.kafka.metadata=false
+- rabbitmq.forward.kafka.headers=false
+- rabbitmq.topic.queue.map=''
+- rabbitmq.publish.max.batch.size=100
+- rabbitmq.publish.ack.timeout=10000
+- rabbitmq.publish.max.retries=1
+
+The packaged quickstart specifies rabbitmq.port=15672, while ConfigDef and the
+RabbitMQ AMQP client use 5672. The dynamic baseline explicitly uses 5672.

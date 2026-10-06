@@ -1,0 +1,78 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: efa2a5e1d89fc5920bf14cd0f2a104e09cd302f79476202dfc6ebc64d31d6d23
+baseline_scenario_ids:
+  - rabbitmq-data-mapping
+  - rabbitmq-task-assignment
+  - rabbitmq-offset-recovery
+  - rabbitmq-delivery-ordering
+  - rabbitmq-error-retry-dlq
+  - rabbitmq-batching-backpressure
+  - rabbitmq-schema-evolution
+  - rabbitmq-observability-operations
+  - rabbitmq-external-system-recovery
+  - rabbitmq-connect-worker-recovery
+  - rabbitmq-kafka-recovery
+scenario_migrations:
+  - scenario_id: rabbitmq-data-mapping
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [Connector 入口迁移后保留正文、key、metadata 和 header 精确断言。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [两个 Task 与两分区断言迁移到重写 Connector 入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [Task REST 重启和消息去重顺序断言保持不变，仅更新 Connector 入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-delivery-ordering
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [单分区 first、second、third 顺序断言迁移到重写入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-error-retry-dlq
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [保留 JsonConverter 失败、DLQ 原始值、空 RabbitMQ 队列和 RUNNING 状态断言。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-batching-backpressure
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [保留批次大小 2、五条记录和 publisher-confirm 顺序断言。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-schema-evolution
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [保留两个 schemaVersion 字节载荷的透明传输断言。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-observability-operations
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [REST、日志和消息可达性断言改用迁移后的类名。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-external-system-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [保留 RabbitMQ pause/unpause、重试配置和 90 秒恢复窗口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-connect-worker-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [Connect worker 重启改用 Apache Kafka Connect 3.9.1，保留前后消息断言。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: rabbitmq-kafka-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+    adaptations: [Kafka broker pause/unpause 固定为 Apache Kafka 3.9.1 并保留恢复断言。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

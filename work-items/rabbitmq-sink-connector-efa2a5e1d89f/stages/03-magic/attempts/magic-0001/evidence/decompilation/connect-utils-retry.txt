@@ -1,0 +1,14 @@
+CFR 0.152 exit code: 0
+Command: java -jar cfr-0.152.jar --outputdir <runtime>/decompiled/connect-utils <runtime>/lib/connect-utils-0.3.2.jar
+
+RabbitMQ retained only the immediate, no-backoff retry path. The required source was recovered as:
+- io.confluent.connect.utils.retry.RetryPolicy -> io.automq.connect.utils.retry.RetryPolicy
+- io.confluent.connect.utils.retry.RetryCondition -> io.automq.connect.utils.retry.RetryCondition
+- io.confluent.connect.utils.retry.RetryPolicyException -> io.automq.connect.utils.retry.RetryPolicyException
+- io.confluent.connect.utils.retry.RetryCountExceeded -> io.automq.connect.utils.retry.RetryCountExceeded
+
+The retained behavior is maxRetries + 1 total attempts, retries only for the configured exception
+classes, immediate retry without backoff, ConnectException for non-retriable failures, and
+RetryCountExceeded with the original cause when attempts are exhausted. Timeout, configurable
+backoff, retry counters, and resource-supplier APIs are not referenced by RabbitMQ and were not
+recovered.

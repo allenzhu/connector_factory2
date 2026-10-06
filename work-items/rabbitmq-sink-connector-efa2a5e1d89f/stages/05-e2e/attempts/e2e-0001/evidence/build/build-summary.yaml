@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+command: mvn -B clean verify
+exit_code: 0
+unit_tests:
+  run: 3
+  failures: 0
+  errors: 0
+  skipped: 0
+distribution_zip: distribution/target/rabbitmq-sink-connector-1.8.11.zip
+tested_artifact_sha256: 8ed5399bf7e1b892f388c7bb7c6b425de5b6c10296fad31e56afb80edfab7816
+evidence:
+  - evidence/build/maven.log
+  - evidence/build/distribution-contents.txt
+  - evidence/build/distribution-pretest.sha256

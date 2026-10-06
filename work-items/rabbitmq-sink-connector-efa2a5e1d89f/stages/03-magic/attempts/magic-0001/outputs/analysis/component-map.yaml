@@ -1,0 +1,29 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/kafka-connect-rabbitmq-sink-1.8.11.jar
+    classification: plugin_owned
+    source_module: kafka-connect-rabbitmq-sink
+    rationale: Connector、Task、配置和验证实现已恢复为该独立源码模块，JAR 元数据与模块名称一致。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/kafka-connect-rabbitmq-common-1.8.11.jar
+    classification: plugin_owned
+    source_module: kafka-connect-rabbitmq-common
+    rationale: RabbitMQ 公共配置、协议和验证实现已恢复为该独立源码模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/connect-utils-0.3.2.jar
+    classification: private_rewritten
+    source_module: kafka-connect-rabbitmq-sink
+    rationale: 保留的 Task 仍需通用重试策略，公共仓库无法解析该坐标，故只恢复实际需要的四个重试类并迁移包名。
+    evidence: [evidence/static/component-map.txt, evidence/dependencies/connect-utils-usage.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/connect-licensing-extensions-0.11.8.jar
+    classification: license
+    rationale: 原代码仅在已删除的 License manager 与 License 配置路径使用该 JAR，保留实现无引用。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/common-utils-7.9.6-143.jar
+    classification: removed_unused
+    rationale: 插件恢复范围和最终生产源码均无该 JAR 的静态或动态引用，干净构建和分发不需要它。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/connect-ak-non-public-0.73.0.jar
+    classification: removed_unused
+    rationale: 插件恢复范围和最终生产源码均无该 JAR 的静态或动态引用，干净构建和分发不需要它。
+    evidence: [evidence/static/component-map.txt]

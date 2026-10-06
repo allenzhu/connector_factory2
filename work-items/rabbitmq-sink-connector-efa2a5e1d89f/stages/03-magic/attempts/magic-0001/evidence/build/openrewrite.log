@@ -1,0 +1,76 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ RabbitMQ Sink Connector                                     [pom]
+[INFO] kafka-connect-rabbitmq-common                                      [jar]
+[INFO] kafka-connect-rabbitmq-sink                                        [jar]
+[INFO] rabbitmq-sink-connector-distribution                               [pom]
+[INFO] rabbitmq-sink-connector-e2e-tests                                  [jar]
+[INFO] 
+[INFO] ---------< io.automq.connect.rabbitmq:rabbitmq-sink-connector >---------
+[INFO] Building AutoMQ RabbitMQ Sink Connector 1.8.11                     [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ rabbitmq-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:rabbitmq-sink-connector:1.8.11
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common >------
+[INFO] Building kafka-connect-rabbitmq-common 1.8.11                      [2/5]
+[INFO]   from kafka-connect-rabbitmq-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-rabbitmq-common ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:1.8.11
+[INFO] 
+[INFO] -------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-sink >-------
+[INFO] Building kafka-connect-rabbitmq-sink 1.8.11                        [3/5]
+[INFO]   from kafka-connect-rabbitmq-sink/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-rabbitmq-sink ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:kafka-connect-rabbitmq-sink:1.8.11
+[INFO] 
+[INFO] --< io.automq.connect.rabbitmq:rabbitmq-sink-connector-distribution >---
+[INFO] Building rabbitmq-sink-connector-distribution 1.8.11               [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ rabbitmq-sink-connector-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:rabbitmq-sink-connector-distribution:1.8.11
+[INFO] 
+[INFO] ----< io.automq.connect.rabbitmq:rabbitmq-sink-connector-e2e-tests >----
+[INFO] Building rabbitmq-sink-connector-e2e-tests 1.8.11                  [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ rabbitmq-sink-connector-e2e-tests ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [AutoMQ RabbitMQ Sink Connector] Resolving Poms...
+[INFO] Project [AutoMQ RabbitMQ Sink Connector] Parsing source files
+[INFO] Project [kafka-connect-rabbitmq-common] Parsing source files
+[INFO] Project [kafka-connect-rabbitmq-sink] Parsing source files
+[INFO] Project [rabbitmq-sink-connector-distribution] Parsing source files
+[INFO] Project [rabbitmq-sink-connector-e2e-tests] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/rabbitmq-sink-connector-efa2a5e1d89f/project/rabbitmq-sink-connector/kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 5m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ RabbitMQ Sink Connector 1.8.11:
+[INFO] 
+[INFO] AutoMQ RabbitMQ Sink Connector ..................... SUCCESS [  0.366 s]
+[INFO] kafka-connect-rabbitmq-common ...................... SUCCESS [  0.043 s]
+[INFO] kafka-connect-rabbitmq-sink ........................ SUCCESS [  0.017 s]
+[INFO] rabbitmq-sink-connector-distribution ............... SUCCESS [  0.004 s]
+[INFO] rabbitmq-sink-connector-e2e-tests .................. SUCCESS [  5.866 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.402 s
+[INFO] Finished at: 2026-10-06T02:16:19+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,12 @@
+Evaluate source:
+evaluate-0001/outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+
+Migrated source:
+e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSinkE2ETest.java
+
+The eleven successful scenario fixtures, inputs, operations, normalizers, time windows, and
+assertions are preserved. The Connector entrypoint changed to
+io.automq.connect.rabbitmq.sink.RabbitMQSinkConnector. Rewritten execution always uses Apache Kafka
+and Kafka Connect 3.9.1; no executable cp-kafka-connect branch remains. The original runtime profile
+is retained only as test-contract audit metadata. Scenario failures persist full stack traces and
+are rethrown, and environment cleanup aggregates failures.

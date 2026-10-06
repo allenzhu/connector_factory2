@@ -1,0 +1,80 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipITs -DskipE2eTests=true
+    exit_code: 0
+    summary: 五模块 reactor 干净构建成功，生产模块的 3 个单元测试通过，完整 E2E 按阶段边界跳过。
+    evidence:
+      - evidence/build/maven-clean-verify-final.log
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Denforcer.rules=dependencyConvergence
+    exit_code: 0
+    summary: Maven Enforcer dependencyConvergence 在五个模块全部通过，依赖树已保存。
+    evidence:
+      - evidence/build/dependency-convergence-final.log
+      - evidence/build/dependency-tree.log
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 dryRunNoFork with MagicFormatting plus all-Java whitespace scan
+    exit_code: 0
+    summary: 最终 OpenRewrite dry-run 无 patch，15 个 Java 文件无 Tab、尾随空白或超过 120 列的行。
+    evidence:
+      - evidence/static/openrewrite-format-dry-run-after-fixes.log
+      - evidence/static/formatting-whitespace-check.log
+      - evidence/changes/formatting-review.md
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B test -DskipE2eTests=true
+    exit_code: 0
+    summary: 新增的 3 个边界回归测试全部通过，失败、错误和跳过均为零。
+    evidence:
+      - evidence/tests/unit-tests-final.log
+      - evidence/tests/targeted-boundary-tests.log
+  - id: static_analysis
+    status: PASSED
+    method: SpotBugs 4.9.8.3 check with Max effort and High threshold on both production modules
+    exit_code: 0
+    summary: common 与 sink 模块均为 0 个 BugInstance 和 0 个分析错误，依赖类完整加载。
+    evidence:
+      - evidence/static/maven-install-for-spotbugs.log
+      - evidence/static/spotbugs-common-final.log
+      - evidence/static/spotbugs-sink-final.log
+  - id: dynamic_loading
+    status: PASSED
+    method: JShell 17 against distribution ZIP-only plugin jars plus Kafka Connect worker API jars
+    exit_code: 0
+    summary: 新 Connector/Task、版本、taskClass 和批次边界均通过，旧 Confluent 入口不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading.jsh
+      - evidence/compatibility/dynamic-loading.log
+  - id: distribution
+    status: PASSED
+    method: unzip -t, SHA-256, entry safety, duplicate, symlink, required JAR and manifest validation
+    exit_code: 0
+    summary: ZIP 共 17 个条目且完整，无重复、不安全路径或符号链接，必需模块和迁移入口均存在。
+    evidence:
+      - evidence/distribution/distribution-validation.log
+      - evidence/distribution/zip-listing.txt
+      - evidence/distribution/sha256.txt
+  - id: cleanup
+    status: PASSED
+    method: mvn -B clean followed by target, binary, symlink and temporary runtime residual scan
+    exit_code: 0
+    summary: 项目和 attempt 中未残留 target、JAR、class、ZIP、符号链接或临时动态加载目录。
+    evidence:
+      - evidence/build/maven-cleanup.log
+      - evidence/build/residual-scan.log
+distribution:
+  path: distribution/target/rabbitmq-sink-connector-1.8.11.zip
+  sha256: 14f641b819d34fa3d4b78ba656fea8fdd4da01de7a89cea14a388c28e07b8a73
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/distribution-validation.log
+    - evidence/distribution/zip-listing.txt
+    - evidence/distribution/sha256.txt
+    - evidence/build/maven-cleanup.log

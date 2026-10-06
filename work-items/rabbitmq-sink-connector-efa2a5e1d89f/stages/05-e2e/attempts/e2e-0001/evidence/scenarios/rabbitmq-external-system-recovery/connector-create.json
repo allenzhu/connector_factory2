@@ -1,0 +1,24 @@
+{
+  "name" : "rabbitmq-external-system-recovery",
+  "config" : {
+    "connector.class" : "io.automq.connect.rabbitmq.sink.RabbitMQSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "rabbitmq-external-system-recovery",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.converters.ByteArrayConverter",
+    "rabbitmq.host" : "rabbitmq",
+    "rabbitmq.port" : "5672",
+    "rabbitmq.username" : "evaluate",
+    "rabbitmq.password" : "[REDACTED_FIXTURE_PASSWORD]",
+    "rabbitmq.exchange" : "evaluate.rabbitmq-external-system-recovery",
+    "rabbitmq.routing.key" : "route.rabbitmq-external-system-recovery",
+    "rabbitmq.delivery.mode" : "PERSISTENT",
+    "rabbitmq.publish.ack.timeout" : "30000",
+    "rabbitmq.publish.max.retries" : "25",
+    "rabbitmq.automatic.recovery.enabled" : "true",
+    "rabbitmq.network.recovery.interval.ms" : "1000",
+    "name" : "rabbitmq-external-system-recovery"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

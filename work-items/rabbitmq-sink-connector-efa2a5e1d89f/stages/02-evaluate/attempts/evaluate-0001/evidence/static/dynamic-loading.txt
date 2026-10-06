@@ -1,0 +1,21 @@
+Connector discovery:
+- No Connector ServiceLoader descriptor.
+- No Main-Class in either plugin-owned JAR.
+- Kafka Connect discovers RabbitMQSinkConnector through plugin.path class scan.
+
+Reflection:
+- RabbitMQConnectorConfig.sslContext() reflectively tries Kafka SslFactory
+  sslEngineBuilder() for older Kafka, then sslEngineFactory() for newer Kafka,
+  and reflectively obtains sslContext() from the returned implementation.
+- This is a compatibility risk for the rewritten Apache Kafka Connect 3.9.1
+  profile and must remain covered when SSL is added to the baseline.
+
+Class-name configuration:
+- Standard key/value/header converter, SMT, predicate, and SSL engine factory
+  class configs are inherited from Connect/Kafka ConfigDef.
+- No RabbitMQ-specific arbitrary implementation class config was found.
+
+Runtime proof:
+- evidence/environment/plugin-discovery.json shows the original ZIP discovered
+  as io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector version 1.8.11.
+- evidence/environment/connect-root.json records the CP Connect 7.9.6 worker.

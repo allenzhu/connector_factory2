@@ -1,0 +1,32 @@
+Reproducible inspection commands:
+- javap -classpath '<plugin-root>/lib/*' -c -p -constants io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+- javap -classpath '<plugin-root>/lib/*' -c -p -constants io.confluent.connect.rabbitmq.sink.RabbitMQSinkTask
+- javap -classpath '<plugin-root>/lib/*' -c -p -constants io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnectorConfig
+- javap -classpath '<plugin-root>/lib/*' -c -p -constants io.confluent.connect.rabbitmq.common.RabbitMQConnectorConfig
+
+Confirmed classes:
+- Connector: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+- Task: io.confluent.connect.rabbitmq.sink.RabbitMQSinkTask
+- Connector taskClass() directly returns RabbitMQSinkTask.
+
+Observed publish path:
+- start() creates one RabbitMQ connection and channel and calls confirmSelect().
+- put() retains input iteration order and slices records by rabbitmq.publish.max.batch.size.
+- A mapped topic uses the nameless exchange and mapped queue routing key; an
+  unmapped topic uses rabbitmq.exchange and rabbitmq.routing.key.
+- A non-null record value must be byte[]; another type raises ConnectException.
+- basicPublish() is called once per record, then waitForConfirmsOrDie(timeout)
+  is called once per batch before put() returns.
+- Kafka key is stringified into AMQP correlationId.
+- Metadata headers are KAFKA_TOPIC, KAFKA_PARTITION, and KAFKA_OFFSET.
+- User Kafka headers are stringified and named kafka-<original-key>.
+- AMQP delivery mode is 1 for TRANSIENT and 2 for PERSISTENT.
+- IOException and TimeoutException around confirmation are eligible for the
+  configured retry policy; a confirmation-uncertain batch can be resent.
+
+Static risks:
+- rabbitmq.publish.max.batch.size accepts zero although it is the put() loop
+  increment, so zero with non-empty input can loop forever.
+- basicPublish does not request mandatory returns; an unroutable message may be
+  broker-confirmed without reaching a queue.
+- whole-batch retry after uncertain confirms permits duplicates (at-least-once).

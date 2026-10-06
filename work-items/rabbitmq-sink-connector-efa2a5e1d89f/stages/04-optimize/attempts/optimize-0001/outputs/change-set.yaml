@@ -1,0 +1,55 @@
+schema_version: 1
+before_project_fingerprint: 72cdffd7e3c42d88707d43db4ccce653886fcef2938a3f19770a41f2cd89ae2a
+after_project_fingerprint: e4fa084d33b3065b82f7c66fe6e5b6be2c8effea1d959e5f3cc88197ab3a2e70
+changes:
+  - path: kafka-connect-rabbitmq-common/src/main/java/io/automq/connect/rabbitmq/common/RabbitMQConnectorConfig.java
+    action: modified
+    rationale: 应用 Magic 使用的 OpenRewrite 配方，收敛残余源码格式差异。
+    issue_ids: []
+    evidence:
+      - evidence/changes/formatting-review.md
+      - evidence/static/openrewrite-format-dry-run-after-fixes.log
+  - path: kafka-connect-rabbitmq-sink/pom.xml
+    action: modified
+    rationale: 增加 JUnit Jupiter 测试依赖以执行 RabbitMQ 配置和重试边界回归测试。
+    issue_ids: []
+    evidence:
+      - evidence/tests/targeted-boundary-tests.log
+      - evidence/build/dependency-convergence-final.log
+  - path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/rabbitmq/sink/RabbitMQSinkConnectorConfig.java
+    action: modified
+    rationale: 将发布批次大小下限收紧为 1，避免零步长导致 put 循环无法前进，并收敛残余格式。
+    issue_ids: []
+    evidence:
+      - evidence/changes/boundary-fixes.md
+      - evidence/tests/targeted-boundary-tests.log
+      - evidence/compatibility/dynamic-loading.log
+  - path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/rabbitmq/sink/RabbitMQSinkTask.java
+    action: modified
+    rationale: 零重试时不安装永远不会调用的重试条件，使配置为 0 时合法执行一次发布尝试。
+    issue_ids: []
+    evidence:
+      - evidence/changes/boundary-fixes.md
+      - evidence/tests/targeted-boundary-tests.log
+  - path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/rabbitmq/sink/validation/RabbitMQSinkConfigValidation.java
+    action: modified
+    rationale: 应用 Magic 使用的 OpenRewrite 配方，收敛残余源码格式差异。
+    issue_ids: []
+    evidence:
+      - evidence/changes/formatting-review.md
+      - evidence/static/openrewrite-format-dry-run-after-fixes.log
+  - path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java
+    action: modified
+    rationale: 应用 Magic 使用的 OpenRewrite 配方，收敛残余源码格式差异；重试语义未改变。
+    issue_ids: []
+    evidence:
+      - evidence/changes/formatting-review.md
+      - evidence/static/openrewrite-format-dry-run-after-fixes.log
+  - path: kafka-connect-rabbitmq-sink/src/test/java/io/automq/connect/rabbitmq/sink/RabbitMQSinkConnectorConfigTest.java
+    action: added
+    rationale: 覆盖零批次拒绝、零重试单次尝试和正重试次数的回归行为。
+    issue_ids: []
+    evidence:
+      - evidence/changes/boundary-fixes.md
+      - evidence/tests/targeted-boundary-tests.log
+      - evidence/tests/unit-tests-final.log

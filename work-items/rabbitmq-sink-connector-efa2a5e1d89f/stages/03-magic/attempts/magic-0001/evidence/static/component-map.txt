@@ -1,0 +1,20 @@
+Source ZIP SHA-256: efa2a5e1d89fc5920bf14cd0f2a104e09cd302f79476202dfc6ebc64d31d6d23
+CFR 0.152 and the Init JAR inventory were used in the attempt runtime.
+
+Plugin-owned recovery:
+- kafka-connect-rabbitmq-common-1.8.11.jar: 3 implementation classes (package-info excluded) were
+  recovered into kafka-connect-rabbitmq-common.
+- kafka-connect-rabbitmq-sink-1.8.11.jar: 6 implementation classes (package-info excluded) were
+  recovered into kafka-connect-rabbitmq-sink.
+
+Private dependency disposition:
+- connect-utils-0.3.2.jar: RabbitMQSinkTask retains RetryCondition/RetryPolicy behavior. The four
+  classes needed by that path were recovered under io.automq.connect.utils.retry in the sink module.
+  Version lookup was replaced by the fixed connector version, generic configuration helpers were
+  expressed with Kafka ConfigDef/local validation, and licensing helpers were removed with the
+  licensing path.
+- connect-licensing-extensions-0.11.8.jar: used only by the removed license manager/config path.
+- common-utils-7.9.6-143.jar and connect-ak-non-public-0.73.0.jar: no retained production or runtime
+  references remain. The clean build and distribution contain neither original JAR.
+
+The final distribution contains the two source-module JARs and public runtime dependencies only.

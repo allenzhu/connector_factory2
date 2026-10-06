@@ -1,0 +1,12 @@
+Inspected:
+- kafka-connect-rabbitmq-sink-1.8.11.jar
+- kafka-connect-rabbitmq-common-1.8.11.jar
+- all nested JAR META-INF/services entries
+
+No META-INF/services/org.apache.kafka.connect.connector.Connector resource is
+present. RabbitMQSinkConnector extends SinkConnector and is found by Kafka
+Connect plugin.path class scanning. Dynamic proof is stored in
+evidence/environment/plugin-discovery.json.
+
+Unrelated service providers exist for Log4j, SLF4J, Netty BlockHound, and Java
+annotation processing. They do not participate in Connector discovery.

@@ -1,0 +1,12 @@
+Package mappings:
+- io.confluent.connect.rabbitmq.common -> io.automq.connect.rabbitmq.common
+- io.confluent.connect.rabbitmq.sink -> io.automq.connect.rabbitmq.sink
+- io.confluent.connect.utils.retry -> io.automq.connect.utils.retry
+
+Connector and Task entrypoints are now:
+- io.automq.connect.rabbitmq.sink.RabbitMQSinkConnector
+- io.automq.connect.rabbitmq.sink.RabbitMQSinkTask
+
+The distribution manifest uses the rewritten Connector entrypoint. Production source and runtime
+resource scans found no references to the migrated old packages. The final ZIP does not contain the
+original plugin-owned JARs or connect-utils-0.3.2.jar; it contains the rebuilt common/sink JARs.

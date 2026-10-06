@@ -1,0 +1,14 @@
+Original retained call path:
+- RabbitMQSinkTask creates RetryCondition.retryOn(IOException.class, TimeoutException.class).
+- RabbitMQSinkTask builds RetryPolicy with maxRetries(config.retries()) and the condition.
+- Each RabbitMQ publisher-confirm batch is executed through RetryPolicy.call(String, Callable).
+
+Rewritten retained call path:
+- RabbitMQSinkTask imports io.automq.connect.utils.retry.RetryCondition and RetryPolicy.
+- RetryPolicy, RetryCondition, RetryPolicyException, and RetryCountExceeded are compiled into
+  kafka-connect-rabbitmq-sink-1.8.11.jar.
+- The distribution does not contain connect-utils-0.3.2.jar.
+
+Other original connect-utils uses were not silently dropped: license helpers were removed with the
+license-only path; version reporting uses the fixed connector version; ConfigKeys, recommenders,
+and validators were expressed through Kafka ConfigDef and local validation code.

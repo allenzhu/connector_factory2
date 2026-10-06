@@ -1,0 +1,24 @@
+schema_version: 1
+project_root: project/rabbitmq-sink-connector
+connector_name: rabbitmq-sink-connector
+version: 1.8.11
+modules:
+  - name: kafka-connect-rabbitmq-common
+    path: kafka-connect-rabbitmq-common
+    kind: source
+    source_jar: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/kafka-connect-rabbitmq-common-1.8.11.jar
+  - name: kafka-connect-rabbitmq-sink
+    path: kafka-connect-rabbitmq-sink
+    kind: source
+    source_jar: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/kafka-connect-rabbitmq-sink-1.8.11.jar
+  - name: distribution
+    path: distribution
+    kind: distribution
+  - name: e2e-tests
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: rabbitmq-sink-connector-1.8.11.zip
+e2e_tests:
+  path: e2e-tests

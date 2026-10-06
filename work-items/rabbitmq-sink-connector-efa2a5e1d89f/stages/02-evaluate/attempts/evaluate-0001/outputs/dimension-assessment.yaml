@@ -1,0 +1,35 @@
+schema_version: 1
+dimensions:
+  - id: data_mapping
+    assessment: 已验证 byte[] 正文、Kafka key、topic/partition/offset 和带 kafka- 前缀的用户 header 映射。
+    scenario_ids: [rabbitmq-data-mapping]
+  - id: task_assignment
+    assessment: 两分区与 tasks.max=2 时启动两个 Task，并分别投递两个分区的记录。
+    scenario_ids: [rabbitmq-task-assignment]
+  - id: offset_recovery
+    assessment: Task 重启前后记录按顺序各投递一次，Connector 与 Task 保持 RUNNING。
+    scenario_ids: [rabbitmq-offset-recovery]
+  - id: delivery_ordering
+    assessment: 单分区 three-record 序列在 RabbitMQ 队列中保持输入顺序。
+    scenario_ids: [rabbitmq-delivery-ordering]
+  - id: error_retry_dlq
+    assessment: JsonConverter 失败记录进入 Connect DLQ，RabbitMQ 未收到无效记录，Task 保持 RUNNING。
+    scenario_ids: [rabbitmq-error-retry-dlq]
+  - id: batching_backpressure
+    assessment: publish max batch size 为 2 时五条记录全部获得确认并按序到达。
+    scenario_ids: [rabbitmq-batching-backpressure]
+  - id: schema_evolution
+    assessment: 两个版本的 JSON byte[] payload 被视为不透明字节并原样顺序投递。
+    scenario_ids: [rabbitmq-schema-evolution]
+  - id: observability_operations
+    assessment: Connect REST 返回 RUNNING 状态，worker 日志可定位 Connector/Task。
+    scenario_ids: [rabbitmq-observability-operations]
+  - id: external_system_recovery
+    assessment: RabbitMQ 暂停后恢复，待投递记录最终到达且 Task 恢复 RUNNING。
+    scenario_ids: [rabbitmq-external-system-recovery]
+  - id: connect_worker_recovery
+    assessment: Connect 容器重启后配置恢复，重启前后记录均到达且状态恢复 RUNNING。
+    scenario_ids: [rabbitmq-connect-worker-recovery]
+  - id: kafka_recovery
+    assessment: Kafka Broker 暂停后恢复，Connector/Task 重新 RUNNING 并继续向 RabbitMQ 投递。
+    scenario_ids: [rabbitmq-kafka-recovery]

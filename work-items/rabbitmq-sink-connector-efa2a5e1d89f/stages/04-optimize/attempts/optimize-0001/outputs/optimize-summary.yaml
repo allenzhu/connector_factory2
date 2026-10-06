@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已修复零批次死循环和零重试策略构造异常，补充定向单元测试并通过全部工程检查。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/rabbitmq-sink-connector
+before_project_fingerprint: 72cdffd7e3c42d88707d43db4ccce653886fcef2938a3f19770a41f2cd89ae2a
+after_project_fingerprint: e4fa084d33b3065b82f7c66fe6e5b6be2c8effea1d959e5f3cc88197ab3a2e70
+changed_file_count: 7
+key_findings:
+  - 批次大小配置现在要求至少为 1，消除非空 put 调用的零步长死循环风险。
+  - 零重试配置现在执行一次发布且不安装无效的重试条件，正重试次数语义保持不变。
+  - 新增 3 个定向单元测试，干净构建、依赖收敛、格式、SpotBugs、动态加载和 distribution 检查全部通过。
+  - 迁移后的 Connector 和 Task 从 ZIP-only 插件类路径加载成功，旧 io.confluent 入口不可加载。
+issues: []

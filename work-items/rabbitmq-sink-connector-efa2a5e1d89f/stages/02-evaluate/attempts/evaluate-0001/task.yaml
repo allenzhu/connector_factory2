@@ -1,0 +1,38 @@
+schema_version: 1
+work_item_id: rabbitmq-sink-connector-efa2a5e1d89f
+attempt_id: evaluate-0001
+stage: evaluate
+created_at: '2026-10-05T17:01:42.537009Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:rabbitmq-20261006T005511-8510e166
+  stage: evaluate
+  attempt_id: evaluate-0001
+skill:
+  name: connector-evaluate
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/02-evaluate/attempts/evaluate-0001
+inputs:
+  archive_manifest: stages/01-init/attempts/init-0001/outputs/archive-manifest.yaml
+  component_inventory: stages/01-init/attempts/init-0001/outputs/component-inventory.yaml
+  source_resolution: stages/01-init/attempts/init-0001/outputs/source-resolution.yaml
+  version_detection: stages/01-init/attempts/init-0001/outputs/version-detection.yaml
+  source:
+    metadata: work-item.yaml
+    expected_sha256: efa2a5e1d89fc5920bf14cd0f2a104e09cd302f79476202dfc6ebc64d31d6d23
+  init_result: stages/01-init/attempts/init-0001/result.yaml
+prerequisites:
+- stage: init
+  attempt_id: init-0001
+  result: stages/01-init/attempts/init-0001/result.yaml
+runtime:
+  original_evaluation:
+    selection: package_origin
+    confluent_image: confluentinc/cp-kafka-connect:7.9.6
+    open_source_kafka_version: 3.9.1
+    open_source_kafka_connect_version: 3.9.1
+  rewritten_e2e:
+    kafka_version: 3.9.1
+    kafka_connect_version: 3.9.1

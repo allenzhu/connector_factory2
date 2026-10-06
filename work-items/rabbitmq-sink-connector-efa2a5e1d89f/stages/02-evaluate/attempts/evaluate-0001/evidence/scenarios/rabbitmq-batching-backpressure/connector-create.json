@@ -1,0 +1,26 @@
+{
+  "name" : "rabbitmq-batching-backpressure",
+  "config" : {
+    "connector.class" : "io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "rabbitmq-batching-backpressure",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.converters.ByteArrayConverter",
+    "rabbitmq.host" : "rabbitmq",
+    "rabbitmq.port" : "5672",
+    "rabbitmq.username" : "evaluate",
+    "rabbitmq.password" : "[REDACTED_FIXTURE_PASSWORD]",
+    "rabbitmq.exchange" : "evaluate.rabbitmq-batching-backpressure",
+    "rabbitmq.routing.key" : "route.rabbitmq-batching-backpressure",
+    "rabbitmq.delivery.mode" : "PERSISTENT",
+    "rabbitmq.publish.ack.timeout" : "30000",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "rabbitmq.publish.max.batch.size" : "2",
+    "consumer.override.max.poll.records" : "5",
+    "name" : "rabbitmq-batching-backpressure"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}
