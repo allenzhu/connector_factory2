@@ -1,0 +1,99 @@
+schema_version: 1
+source_zip_sha256: 9e31841a34a0ce7264db295599aa01bda4c7498ab10ba9ecb02001beb142711a
+scenarios:
+  - scenario_id: http-basic-mapping
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    fixed_configuration: {request.method: POST, request.body.format: string, batch.max.size: '2'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: python:3.12-alpine}
+    initial_data: [alpha, beta]
+    operations: [创建 topic, 启动 Connector/Task, 发送两条 Kafka 记录, 读取 HTTP 请求]
+    fault_injection: []
+    expected: 每条字符串值作为 POST body 发送并返回 200。
+    normalization_rules: []
+    tolerance: 无
+    actual: alpha、beta 各发送一次，状态均 200。
+    evidence: [evidence/scenarios/http-basic-mapping/result.json]
+  - scenario_id: http-task-assignment
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    fixed_configuration: {tasks.max: '2', batch.max.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: python:3.12-alpine}
+    initial_data: [partition-zero, partition-one]
+    operations: [创建双分区 topic, 启动两个 Task, 各分区写入一条记录]
+    fault_injection: []
+    expected: 两个 Task 均 RUNNING 且两个分区 body 均成功。
+    normalization_rules: []
+    tolerance: 无
+    actual: task 0/1 RUNNING，两个 body 返回 200。
+    evidence: [evidence/scenarios/http-task-assignment/result.json]
+  - scenario_id: http-offset-recovery
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    fixed_configuration: {batch.max.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: python:3.12-alpine}
+    initial_data: [before-restart, after-restart]
+    operations: [发送第一条记录, 重启 Task, 等待 RUNNING, 发送第二条记录]
+    fault_injection: [task restart]
+    expected: 重启后从已提交 offset 继续发送。
+    normalization_rules: []
+    tolerance: 无
+    actual: 两条 body 各出现一次且返回 200。
+    evidence: [evidence/scenarios/http-offset-recovery/result.json]
+  - scenario_id: http-error-retry
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    fixed_configuration: {max.retries: '4', retry.backoff.ms: '200', retry.on.status.codes: '500'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: python:3.12-alpine}
+    initial_data: [retry-me]
+    operations: [设置模拟器 fail-once, 写入记录, 观察重试]
+    fault_injection: [HTTP 500 on first request]
+    expected: 同一 body 在 500 后重试并最终成功。
+    normalization_rules: []
+    tolerance: 无
+    actual: 状态序列为 500、200。
+    evidence: [evidence/scenarios/http-error-retry/result.json]
+  - scenario_id: http-schema-evolution
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    fixed_configuration: {request.body.format: json, value.converter: org.apache.kafka.connect.json.JsonConverter, value.converter.schemas.enable: 'true'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: python:3.12-alpine}
+    initial_data: [schema-v1, schema-v2-with-label]
+    operations: [发送 v1, 发送新增可选字段的 v2, 比较 HTTP JSON body]
+    fault_injection: []
+    expected: v2 新增字段保留且请求成功。
+    normalization_rules: []
+    tolerance: 无
+    actual: label 在 v2 body 中保留，两个请求均 200。
+    evidence: [evidence/scenarios/http-schema-evolution/result.json]
+  - scenario_id: http-observability
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    fixed_configuration: {batch.max.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: python:3.12-alpine}
+    initial_data: [observable]
+    operations: [读取 connector status, 写入记录, 检查 worker 日志]
+    fault_injection: []
+    expected: REST/日志可定位运行状态并有成功请求。
+    normalization_rules: []
+    tolerance: 无
+    actual: Connector/Task RUNNING，日志含名称，请求 200。
+    evidence: [evidence/scenarios/http-observability/result.json, evidence/environment/connect-worker.log]
+  - scenario_id: http-worker-recovery
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    fixed_configuration: {batch.max.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: python:3.12-alpine}
+    initial_data: [before-worker-restart, after-worker-restart]
+    operations: [发送第一条记录, 重启 Connect worker, 等待 RUNNING, 发送第二条记录]
+    fault_injection: [Connect worker restart]
+    expected: worker 重启后继续消费并发送。
+    normalization_rules: []
+    tolerance: 无
+    actual: 两个 body 均返回 200。
+    evidence: [evidence/scenarios/http-worker-recovery/result.json]
+  - scenario_id: http-kafka-recovery
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    fixed_configuration: {batch.max.size: '1'}
+    environment: {kafka_version: '3.9.1', runtime_profile: original, package_origin: confluent, connect_distribution: confluent, image: confluentinc/cp-kafka-connect:7.9.6, external_system: python:3.12-alpine}
+    initial_data: [after-kafka-restart]
+    operations: [启动 Connector, 暂停 Kafka, 恢复 Kafka, 写入记录]
+    fault_injection: [Kafka container pause/unpause]
+    expected: Kafka 恢复后记录发送成功。
+    normalization_rules: []
+    tolerance: 无
+    actual: body after-kafka-restart 返回 200。
+    evidence: [evidence/scenarios/http-kafka-recovery/result.json]

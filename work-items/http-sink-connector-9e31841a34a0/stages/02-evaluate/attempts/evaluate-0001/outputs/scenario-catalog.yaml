@@ -1,0 +1,101 @@
+schema_version: 1
+scenarios:
+  - id: http-basic-mapping
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: 原始 ZIP Task 将 alpha/beta 记录发送为 200 响应的 POST body。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: 每条 Kafka 字符串值作为 HTTP POST body 发送到配置 URL。
+    actual: 观察到 alpha、beta 两个 body，方法 POST、状态 200。
+    evidence: [evidence/scenarios/http-basic-mapping/result.json, evidence/scenarios/http-basic-mapping/connect-status.json, evidence/scenarios/http-basic-mapping/timeline.json]
+  - id: http-task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: 两分区配置 tasks.max=2 时原始 worker 启动两个 RUNNING Task。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: 每个分区由独立 Task 消费并将记录发送到 HTTP 服务。
+    actual: REST 状态含 task 0/1 且均 RUNNING，两个分区 body 均返回 200。
+    evidence: [evidence/scenarios/http-task-assignment/result.json, evidence/scenarios/http-task-assignment/timeline.json]
+  - id: http-offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: Task restart 后原始 worker 继续消费并发送下一条记录。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: 重启前后记录均能发送，重启后消费从已提交 offset 继续。
+    actual: before-restart 与 after-restart 各出现一次且均为 200。
+    evidence: [evidence/scenarios/http-offset-recovery/result.json, evidence/scenarios/http-offset-recovery/timeline.json]
+  - id: http-delivery-ordering
+    dimension: delivery_ordering
+    status: ORIGINAL_FAILED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: 原始运行执行顺序候选场景，但预设 body 聚合顺序断言未通过。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: 同一分区三条记录在一个批 body 中保持 first/second/third 顺序。
+    actual: 首个可见请求 body 仅含单条记录，聚合顺序断言失败。
+    evidence: [evidence/scenarios/http-delivery-ordering/failure.json, evidence/scenarios/http-delivery-ordering/timeline.json]
+  - id: http-error-retry
+    dimension: error_retry_dlq
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: 模拟器第一次返回 500，原始 Task 按配置重试并最终成功。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: 500 属于 retry.on.status.codes 时重新发送相同 body。
+    actual: retry-me 依次得到 500、200 两次 POST。
+    evidence: [evidence/scenarios/http-error-retry/result.json, evidence/scenarios/http-error-retry/timeline.json]
+  - id: http-batching
+    dimension: batching_backpressure
+    status: ORIGINAL_FAILED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: 原始运行执行 batch.max.size=3、prefix/suffix/separator 候选，但首个请求未形成预期聚合。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: one|two|three 应在带方括号的单个 body 中发送。
+    actual: 首个 body 为 [one]，聚合断言失败；Task/Connector 仍 RUNNING。
+    evidence: [evidence/scenarios/http-batching/failure.json, evidence/scenarios/http-batching/timeline.json]
+  - id: http-schema-evolution
+    dimension: schema_evolution
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: JSON converter schema v1/v2 均在原始 Task 上发送成功。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: schema v2 新增可选字段在 JSON body 中保留。
+    actual: body 依次为 [{"id":1}] 与 [{"id":2,"label":"new"}]，状态均 200。
+    evidence: [evidence/scenarios/http-schema-evolution/result.json, evidence/scenarios/http-schema-evolution/timeline.json]
+  - id: http-observability
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: REST 与 worker 日志提供可定位的运行状态。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: Connector/Task 为 RUNNING，worker 日志包含 connector 名称并发送 body。
+    actual: REST 状态和日志检查均通过，observable 请求返回 200。
+    evidence: [evidence/scenarios/http-observability/result.json, evidence/scenarios/http-observability/timeline.json, evidence/environment/connect-worker.log]
+  - id: http-external-recovery
+    dimension: external_system_recovery
+    status: ORIGINAL_FAILED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: 模拟外部 HTTP 持续 500 后恢复，原始运行窗口内未观察到成功响应。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: 外部服务恢复后重试最终得到 200。
+    actual: 测试窗口内没有 200，断言 request did not recover 失败；Task 状态仍 RUNNING。
+    evidence: [evidence/scenarios/http-external-recovery/failure.json, evidence/scenarios/http-external-recovery/timeline.json]
+  - id: http-worker-recovery
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: 原始 Connect worker 容器重启后可重新加入集群并继续发送。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: worker 重启前后记录均发送成功。
+    actual: before-worker-restart 与 after-worker-restart 均观察到 200。
+    evidence: [evidence/scenarios/http-worker-recovery/result.json, evidence/scenarios/http-worker-recovery/timeline.json]
+  - id: http-kafka-recovery
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.http.HttpSinkConnector
+    rationale: Kafka 容器暂停并恢复后原始 Task 继续消费。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+    expected: Kafka 恢复后 after-kafka-restart 记录发送成功。
+    actual: body after-kafka-restart 返回 200。
+    evidence: [evidence/scenarios/http-kafka-recovery/result.json, evidence/scenarios/http-kafka-recovery/timeline.json]

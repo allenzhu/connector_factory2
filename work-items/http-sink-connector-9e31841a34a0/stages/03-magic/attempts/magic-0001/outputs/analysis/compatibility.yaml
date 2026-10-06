@@ -1,0 +1,27 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.http.HttpSinkConnector
+    implementation_class: io.automq.connect.http.HttpSinkConnector
+    type: sink
+    verified: true
+  - original_class: io.confluent.connect.http.HttpSinkTask
+    implementation_class: io.automq.connect.http.HttpSinkTask
+    type: sink-task
+    verified: true
+package_migration:
+  original_prefix: io.confluent
+  rewritten_prefix: io.automq
+  mappings:
+    - from: io.confluent
+      to: io.automq
+      source_module: kafka-connect-http
+dynamic_references:
+  - kind: class_name_config
+    evaluate_reference: class_name_configs[0]
+    original: io.confluent.connect.http.HttpSinkConnector
+    rewritten: io.automq.connect.http.HttpSinkConnector
+    verified: true
+breaking_changes:
+  - 原 io.confluent.connect.http Connector 与 Task 入口不再保留，部署配置必须使用 io.automq.connect.http。
+unresolved: []
+

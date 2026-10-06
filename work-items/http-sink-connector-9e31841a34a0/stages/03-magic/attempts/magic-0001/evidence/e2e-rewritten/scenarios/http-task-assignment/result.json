@@ -1,0 +1,50 @@
+{
+  "scenario_id" : "http-task-assignment",
+  "observed_at" : "2026-10-05T19:10:27.546898Z",
+  "requests" : [ {
+    "at" : "2026-10-05T19:10:27.497100Z",
+    "body" : "partition-zero",
+    "headers" : {
+      "accept-encoding" : "gzip,deflate",
+      "connection" : "Keep-Alive",
+      "content-length" : "14",
+      "content-type" : "text/plain; charset=UTF-8",
+      "host" : "http:18080",
+      "user-agent" : "Apache-HttpClient/4.5.13 (Java/21.0.7)"
+    },
+    "method" : "POST",
+    "path" : "/record",
+    "status" : 200
+  }, {
+    "at" : "2026-10-05T19:10:27.513739Z",
+    "body" : "partition-one",
+    "headers" : {
+      "accept-encoding" : "gzip,deflate",
+      "connection" : "Keep-Alive",
+      "content-length" : "13",
+      "content-type" : "text/plain; charset=UTF-8",
+      "host" : "http:18080",
+      "user-agent" : "Apache-HttpClient/4.5.13 (Java/21.0.7)"
+    },
+    "method" : "POST",
+    "path" : "/record",
+    "status" : 200
+  } ],
+  "status" : {
+    "name" : "http-task-assignment",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    }, {
+      "id" : 1,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  }
+}

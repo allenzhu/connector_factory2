@@ -1,0 +1,108 @@
+schema_version: 1
+work_item_id: http-sink-connector-9e31841a34a0
+attempt_id: magic-0001
+stage: magic
+status: SUCCEEDED
+started_at: '2026-10-05T17:50:09.974872Z'
+finished_at: '2026-10-05T20:22:30.437443Z'
+summary: HTTP Sink Connector 1.7.14 的源码恢复、私有依赖改写、包迁移、基线测试迁移与干净构建均已完成。
+outputs:
+- path: outputs/analysis/compatibility.yaml
+  sha256: 443fabbb319e55a13d0a0904858b4d8d1e144b3bd3eac038d9ca5bd8a5fb1c46
+- path: outputs/analysis/component-map.yaml
+  sha256: 9c29200bb34f22b8389c8bacfbb84dedf83061b0e036a2b9b3d00092e391205e
+- path: outputs/analysis/decompilation.yaml
+  sha256: 674eec591d5673c2485924a65b6ddbdc2156c1e113e7ffc0843921c14b926ad7
+- path: outputs/analysis/dependencies.yaml
+  sha256: 142b98b47fd0fccd928dd26a1a1fd37da3dd1af3a6a3a67b11f0d0b42af5c926
+- path: outputs/build-summary.yaml
+  sha256: 9ae94503dcc2de7ca0db35491e4d83a0ac5a75d5d77ffeb8507c321e2a52a8aa
+- path: outputs/e2e-migration.yaml
+  sha256: 631bc95624d4bbf26e23a6a044b202133a1a3ddad8bf82bbfbc7bf489f04d16b
+- path: outputs/magic-summary.yaml
+  sha256: 6c3c1a8888820bec01c75a15066880064cb0e83efc0241a86f88117831cd254d
+- path: outputs/project-fingerprint.txt
+  sha256: ba772dcf1be0fb6b42ebf9adf9dc601bb5c6733b20857e26bdee7e52968702db
+- path: outputs/project-manifest.yaml
+  sha256: 0b6526363672b37e1205a1b0ea3046b1a408e0d581a097940c3c33f8fe0b7ade
+evidence:
+- path: evidence/build/distribution-contents-final-2.txt
+- path: evidence/build/distribution-contents-final-3.txt
+- path: evidence/build/distribution-contents-final-4.txt
+- path: evidence/build/distribution-contents-final.txt
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/distribution-sha256-final-3.txt
+- path: evidence/build/distribution-sha256-final-4.txt
+- path: evidence/build/distribution-sha256-final.txt
+- path: evidence/build/distribution-sha256.txt
+- path: evidence/build/java-source-audit.txt
+- path: evidence/build/maven-final-2.log
+- path: evidence/build/maven-final-3.log
+- path: evidence/build/maven-final-4.log
+- path: evidence/build/maven-final.log
+- path: evidence/build/maven.log
+- path: evidence/build/openrewrite-final.log
+- path: evidence/build/openrewrite.log
+- path: evidence/build/rewrite.yml
+- path: evidence/compatibility/package-migration.txt
+- path: evidence/decompilation/source-recovery.txt
+- path: evidence/dependencies/private-resolution.txt
+- path: evidence/dependencies/private-usage.txt
+- path: evidence/e2e/migration.txt
+- path: evidence/e2e-rewritten/environment/cleanup.json
+- path: evidence/e2e-rewritten/environment/connect-version.txt
+- path: evidence/e2e-rewritten/environment/connect-worker.log
+- path: evidence/e2e-rewritten/environment/http-server.log
+- path: evidence/e2e-rewritten/environment/kafka.log
+- path: evidence/e2e-rewritten/environment/plugin-discovery.json
+- path: evidence/e2e-rewritten/environment/runtime.yaml
+- path: evidence/e2e-rewritten/scenarios/http-basic-mapping/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-basic-mapping/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-basic-mapping/result.json
+- path: evidence/e2e-rewritten/scenarios/http-basic-mapping/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-batching/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-batching/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-batching/failure.json
+- path: evidence/e2e-rewritten/scenarios/http-batching/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-delivery-ordering/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-delivery-ordering/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-delivery-ordering/failure.json
+- path: evidence/e2e-rewritten/scenarios/http-delivery-ordering/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-error-retry/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-error-retry/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-error-retry/result.json
+- path: evidence/e2e-rewritten/scenarios/http-error-retry/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-external-recovery/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-external-recovery/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-external-recovery/failure.json
+- path: evidence/e2e-rewritten/scenarios/http-external-recovery/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-kafka-recovery/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-kafka-recovery/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-kafka-recovery/result.json
+- path: evidence/e2e-rewritten/scenarios/http-kafka-recovery/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-observability/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-observability/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-observability/result.json
+- path: evidence/e2e-rewritten/scenarios/http-observability/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-offset-recovery/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-offset-recovery/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-offset-recovery/result.json
+- path: evidence/e2e-rewritten/scenarios/http-offset-recovery/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-schema-evolution/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-schema-evolution/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-schema-evolution/result.json
+- path: evidence/e2e-rewritten/scenarios/http-schema-evolution/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-task-assignment/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-task-assignment/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-task-assignment/result.json
+- path: evidence/e2e-rewritten/scenarios/http-task-assignment/timeline.json
+- path: evidence/e2e-rewritten/scenarios/http-worker-recovery/connect-status.json
+- path: evidence/e2e-rewritten/scenarios/http-worker-recovery/connector-create.json
+- path: evidence/e2e-rewritten/scenarios/http-worker-recovery/result.json
+- path: evidence/e2e-rewritten/scenarios/http-worker-recovery/timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/component-map.txt
+- path: evidence/static/license-removal.txt
+- path: evidence/static/public-resolution.txt
+issues: []
+project_fingerprint: 6b2a9fcea60c3a185152557f9f9ceb840c086a88afb4d91b1405c3363f653bf9

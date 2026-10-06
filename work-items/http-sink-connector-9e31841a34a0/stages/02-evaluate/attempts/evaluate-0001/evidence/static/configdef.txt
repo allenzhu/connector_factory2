@@ -1,0 +1,19 @@
+Static command: javap -classpath lib/kafka-connect-http-1.7.14.jar -private io.confluent.connect.http.config.HttpSinkConfig
+
+Observed ConfigDef keys and defaults/semantics:
+  http.api.url (required URL); request.method (POST default; PUT/PATCH accepted);
+  request.body.format (string/json); behavior.on.null.values (ignore default; delete/log/fail);
+  behavior.on.error (fail default; ignore/log); batch.max.size (positive integer);
+  batch.key.pattern, batch.prefix, batch.suffix, batch.separator and batch.json.as.array;
+  headers and header.separator (| default); regex.patterns, regex.replacements, regex.separator;
+  max.retries (2), retry.backoff.ms (200), retry.on.status.codes (400- default);
+  http.connect.timeout.ms (30000), http.request.timeout.ms (30000);
+  auth.type (none/basic/oauth2), connection.user/password;
+  oauth2.token.url, oauth2.client.id/secret/scope, oauth2.token.property and JWT settings;
+  reporter.bootstrap.servers, reporter.error.topic.*, reporter.result.topic.*;
+  connection.disallow.local.ips/private.ips/class.e.ips and CIDR allow/deny lists;
+  deletes.send.in.order and CSFLE settings.
+
+The runtime configuration used for dynamic scenarios is captured in each connector-create.json;
+password fields were not supplied. Configuration validation and defaults were observed in the
+Connect worker log (evidence/environment/connect-worker.log).

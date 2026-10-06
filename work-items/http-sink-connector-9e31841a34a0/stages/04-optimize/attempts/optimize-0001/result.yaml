@@ -1,0 +1,61 @@
+schema_version: 1
+work_item_id: http-sink-connector-9e31841a34a0
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-05T20:25:32.422346Z'
+finished_at: '2026-10-05T20:44:06.403769Z'
+summary: 已完成 HTTP Sink Connector 初始工程收敛；依赖声明、格式归一化、异常堆栈日志、构建、测试、静态分析、动态入口和分发检查均通过。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: 5d42321ddd4c4a8fe858b8831f86bc693536dffb9282ee455a6e759e81239f44
+- path: outputs/change-set.yaml
+  sha256: ea1d07337f18a5bb31625c476cb9d3a56b1f683517d8be5dac57614e623839e2
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: b97b7dd209a09ce23d5c381a0ab42e56b6927eeb66b1c7aa76aee251a5a45056
+- path: outputs/project-fingerprint-after.txt
+  sha256: ff0b35146b0e6218185603baced642e5e050db74fa041ce37798e31fa2d05562
+- path: outputs/project-fingerprint-before.txt
+  sha256: ba772dcf1be0fb6b42ebf9adf9dc601bb5c6733b20857e26bdee7e52968702db
+- path: outputs/verification-summary.yaml
+  sha256: caa8ad36748d965b69e2007fe25c536bf8ff9dff147177922bb3e8ddc9d6a51d
+evidence:
+- path: evidence/build/maven-clean-verify-final.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-package.log
+- path: evidence/changes/dependency-convergence.md
+- path: evidence/changes/exception-logging.md
+- path: evidence/changes/format-normalization.md
+- path: evidence/compatibility/dependency-analyze-before.log
+- path: evidence/compatibility/dependency-analyze-final.log
+- path: evidence/compatibility/dependency-analyze.log
+- path: evidence/compatibility/dependency-classpath-final.log
+- path: evidence/compatibility/dependency-classpath.log
+- path: evidence/compatibility/dependency-convergence-final.log
+- path: evidence/compatibility/dependency-tree.log
+- path: evidence/compatibility/dynamic-loading-final.log
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/distribution/required-entry-audit-final.log
+- path: evidence/distribution/required-entry-audit.log
+- path: evidence/distribution/sha256-final.txt
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-integrity-final.log
+- path: evidence/distribution/zip-integrity.log
+- path: evidence/distribution/zip-listing-final.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/MagicFormatting-rewrite.yml
+- path: evidence/static/formatting-whitespace-check.log
+- path: evidence/static/openrewrite-format-apply.log
+- path: evidence/static/openrewrite-format-final.log
+- path: evidence/static/openrewrite-format.log
+- path: evidence/static/openrewrite-format.patch
+- path: evidence/static/reference-audit.log
+- path: evidence/static/spotbugs-final.log
+- path: evidence/static/spotbugs.log
+- path: evidence/tests/unit-tests-final.log
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: 3c8e6e0f79963653468acc02000de45ae2c81383a2f92715da3536e87e3db62c

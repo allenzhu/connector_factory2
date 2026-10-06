@@ -1,0 +1,33 @@
+{
+  "scenario_id" : "http-schema-evolution",
+  "observed_at" : "2026-10-05T17:30:53.345761Z",
+  "requests" : [ {
+    "at" : "2026-10-05T17:30:53.211585Z",
+    "body" : "[{\"id\":1}]",
+    "headers" : {
+      "accept-encoding" : "gzip,deflate",
+      "connection" : "Keep-Alive",
+      "content-length" : "10",
+      "content-type" : "text/plain; charset=UTF-8",
+      "host" : "http:18080",
+      "user-agent" : "Apache-HttpClient/4.5.13 (Java/17.0.18)"
+    },
+    "method" : "POST",
+    "path" : "/record",
+    "status" : 200
+  }, {
+    "at" : "2026-10-05T17:30:53.228345Z",
+    "body" : "[{\"id\":2,\"label\":\"new\"}]",
+    "headers" : {
+      "accept-encoding" : "gzip,deflate",
+      "connection" : "Keep-Alive",
+      "content-length" : "24",
+      "content-type" : "text/plain; charset=UTF-8",
+      "host" : "http:18080",
+      "user-agent" : "Apache-HttpClient/4.5.13 (Java/17.0.18)"
+    },
+    "method" : "POST",
+    "path" : "/record",
+    "status" : 200
+  } ]
+}

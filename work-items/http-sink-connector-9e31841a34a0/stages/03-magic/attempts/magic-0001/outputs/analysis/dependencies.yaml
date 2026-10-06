@@ -1,0 +1,64 @@
+schema_version: 1
+dependencies:
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-reporter-0.2.1.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    usage:
+      evidence:
+        - evidence/dependencies/private-usage.txt
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence:
+        - evidence/dependencies/private-resolution.txt
+    rationale: Reporter 实现仍被 Connector 生命周期使用，已恢复必要类。
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-api-0.2.5.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    usage:
+      evidence:
+        - evidence/dependencies/private-usage.txt
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence:
+        - evidence/dependencies/private-resolution.txt
+    rationale: Formatter API 是保留 formatter 工厂的必要接口。
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-json-0.2.5.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    usage:
+      evidence:
+        - evidence/dependencies/private-usage.txt
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence:
+        - evidence/dependencies/private-resolution.txt
+    rationale: JSON formatter/provider 仍由 ServiceLoader 和 JSON body 路径使用。
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-string-0.2.5.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    usage:
+      evidence:
+        - evidence/dependencies/private-usage.txt
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence:
+        - evidence/dependencies/private-resolution.txt
+    rationale: String formatter/provider 仍由默认 body 路径使用。
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-utils-0.6.3.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    usage:
+      evidence:
+        - evidence/dependencies/private-usage.txt
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence:
+        - evidence/dependencies/private-resolution.txt
+    rationale: 配置、校验、重试与网络工具仍被保留生产源码使用。
+unresolved: []
+

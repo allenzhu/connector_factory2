@@ -1,0 +1,15 @@
+schema_version: 1
+service_loaders: []
+reflection_sites:
+  - {class: org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader, purpose: Connect plugin discovery and isolated class loading, evidence: [evidence/environment/plugin-discovery.json]}
+class_name_configs:
+  - {name: connector.class, examples: [io.confluent.connect.http.HttpSinkConnector], evidence: [evidence/scenarios/http-basic-mapping/connector-create.json]}
+  - {name: value.converter, examples: [org.apache.kafka.connect.storage.StringConverter, org.apache.kafka.connect.json.JsonConverter], evidence: [evidence/scenarios/http-schema-evolution/connector-create.json]}
+manifest_entries:
+  - {name: manifest.json, component_type: sink, evidence: [evidence/static/package-origin.txt]}
+resources:
+  - {path: META-INF/maven/io.confluent/kafka-connect-http/pom.properties, purpose: version and Maven coordinate discovery}
+risks:
+  - URL templates, regex substitutions, OAuth/JWT keystores and SSL providers are user-configured dynamic paths.
+  - The task's Log4j filter requires worker Log4j Core visibility.
+inspection_evidence: [evidence/static/dynamic-loading.txt]

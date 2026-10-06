@@ -1,0 +1,47 @@
+{
+  "scenario_id" : "http-worker-recovery",
+  "observed_at" : "2026-10-05T19:10:50.984050Z",
+  "requests" : [ {
+    "at" : "2026-10-05T19:10:43.389458Z",
+    "body" : "after-http-outage",
+    "headers" : {
+      "accept-encoding" : "gzip,deflate",
+      "connection" : "Keep-Alive",
+      "content-length" : "17",
+      "content-type" : "text/plain; charset=UTF-8",
+      "host" : "http:18080",
+      "user-agent" : "Apache-HttpClient/4.5.13 (Java/21.0.7)"
+    },
+    "method" : "POST",
+    "path" : "/record",
+    "status" : 200
+  }, {
+    "at" : "2026-10-05T19:10:44.474362Z",
+    "body" : "before-worker-restart",
+    "headers" : {
+      "accept-encoding" : "gzip,deflate",
+      "connection" : "Keep-Alive",
+      "content-length" : "21",
+      "content-type" : "text/plain; charset=UTF-8",
+      "host" : "http:18080",
+      "user-agent" : "Apache-HttpClient/4.5.13 (Java/21.0.7)"
+    },
+    "method" : "POST",
+    "path" : "/record",
+    "status" : 200
+  }, {
+    "at" : "2026-10-05T19:10:50.937048Z",
+    "body" : "after-worker-restart",
+    "headers" : {
+      "accept-encoding" : "gzip,deflate",
+      "connection" : "Keep-Alive",
+      "content-length" : "20",
+      "content-type" : "text/plain; charset=UTF-8",
+      "host" : "http:18080",
+      "user-agent" : "Apache-HttpClient/4.5.13 (Java/21.0.7)"
+    },
+    "method" : "POST",
+    "path" : "/record",
+    "status" : 200
+  } ]
+}

@@ -1,0 +1,73 @@
+schema_version: 1
+work_item_id: http-sink-connector-9e31841a34a0
+attempt_id: e2e-0001
+stage: e2e
+status: SUCCEEDED
+started_at: '2026-10-05T20:46:57.620373Z'
+finished_at: '2026-10-05T20:52:46.567909Z'
+summary: 8 个已验证行为基线场景均通过，插件发现、Connector/Task 启动和 Apache Kafka Connect 3.9.1 运行时检查均成功。
+outputs:
+- path: outputs/issues.yaml
+  sha256: 8087a6f16b334ea7ec64ddada3eaf81bc4e31663998dc773c5ff0ecc7e4bef02
+- path: outputs/project-fingerprint.txt
+  sha256: ff0b35146b0e6218185603baced642e5e050db74fa041ce37798e31fa2d05562
+- path: outputs/test-summary.yaml
+  sha256: 58cfe7e8380b40ca373a7e2bdbc347bbe46bceb3c127310f66f0274ea7b7523e
+- path: outputs/tested-artifact.zip
+  sha256: 89b255e2a235e551af30d3946c3797612e214b41831220c927e31add6c241f22
+- path: outputs/tested-artifact.zip.sha256
+  sha256: a7bbaecf928183cec36ec8be7f6c82bf9092be6e2f0b9f9e39341e9a62f0de6d
+evidence:
+- path: evidence/build/distribution-zip-listing.txt
+- path: evidence/build/distribution-zip-sha256.txt
+- path: evidence/build/distribution-zip-test.exit
+- path: evidence/build/distribution-zip-test.txt
+- path: evidence/build/maven-clean-package.exit
+- path: evidence/build/maven-clean-package.log
+- path: evidence/cleanup/maven-clean.exit
+- path: evidence/cleanup/maven-clean.log
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.txt
+- path: evidence/environment/connect-version.yaml
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/http-server.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.yaml
+- path: evidence/project-before.yaml
+- path: evidence/runtime/maven-e2e.exit
+- path: evidence/runtime/maven-e2e.log
+- path: evidence/scenarios/http-basic-mapping/connect-status.json
+- path: evidence/scenarios/http-basic-mapping/connector-create.json
+- path: evidence/scenarios/http-basic-mapping/result.json
+- path: evidence/scenarios/http-basic-mapping/timeline.json
+- path: evidence/scenarios/http-error-retry/connect-status.json
+- path: evidence/scenarios/http-error-retry/connector-create.json
+- path: evidence/scenarios/http-error-retry/result.json
+- path: evidence/scenarios/http-error-retry/timeline.json
+- path: evidence/scenarios/http-kafka-recovery/connect-status.json
+- path: evidence/scenarios/http-kafka-recovery/connector-create.json
+- path: evidence/scenarios/http-kafka-recovery/result.json
+- path: evidence/scenarios/http-kafka-recovery/timeline.json
+- path: evidence/scenarios/http-observability/connect-status.json
+- path: evidence/scenarios/http-observability/connector-create.json
+- path: evidence/scenarios/http-observability/result.json
+- path: evidence/scenarios/http-observability/timeline.json
+- path: evidence/scenarios/http-offset-recovery/connect-status.json
+- path: evidence/scenarios/http-offset-recovery/connector-create.json
+- path: evidence/scenarios/http-offset-recovery/result.json
+- path: evidence/scenarios/http-offset-recovery/timeline.json
+- path: evidence/scenarios/http-schema-evolution/connect-status.json
+- path: evidence/scenarios/http-schema-evolution/connector-create.json
+- path: evidence/scenarios/http-schema-evolution/result.json
+- path: evidence/scenarios/http-schema-evolution/timeline.json
+- path: evidence/scenarios/http-task-assignment/connect-status.json
+- path: evidence/scenarios/http-task-assignment/connector-create.json
+- path: evidence/scenarios/http-task-assignment/result.json
+- path: evidence/scenarios/http-task-assignment/timeline.json
+- path: evidence/scenarios/http-worker-recovery/connect-status.json
+- path: evidence/scenarios/http-worker-recovery/connector-create.json
+- path: evidence/scenarios/http-worker-recovery/result.json
+- path: evidence/scenarios/http-worker-recovery/timeline.json
+issues: []
+project_fingerprint: 3c8e6e0f79963653468acc02000de45ae2c81383a2f92715da3536e87e3db62c

@@ -1,0 +1,106 @@
+package_reference_audit
+legacy_package_references:
+(none)
+legacy_connector_entrypoints:
+(none)
+exception_logging_getMessage_audit:
+(none)
+literal_password_assignment_scan:
+(none)
+throwable_logging_casts:
+connector/src/main/java/io/automq/connect/http/writer/JwtGenerator.java-35-            throw new ConnectException(
+connector/src/main/java/io/automq/connect/http/writer/JwtGenerator.java:36:                    "Failed to extract key from configured store", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/JwtGenerator.java-37-        }
+--
+connector/src/main/java/io/automq/connect/http/writer/JwtGenerator.java-47-        } catch (JoseException e) {
+connector/src/main/java/io/automq/connect/http/writer/JwtGenerator.java:48:            throw new ConnectException("Failed to generate jwt", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/JwtGenerator.java-49-        }
+--
+connector/src/main/java/io/automq/connect/http/writer/HttpAsyncReporter.java-72-                if (this.behaviorOnError != BehaviorOnError.LOG) continue;
+connector/src/main/java/io/automq/connect/http/writer/HttpAsyncReporter.java:73:                log.warn(errorMsg, (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpAsyncReporter.java-74-            }
+--
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java-240-        } catch (Exception e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java:241:            throw new ConnectException((Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java-242-        }
+--
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java-256-        } catch (UnsupportedEncodingException e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java:257:            throw new ConnectException((Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java-258-        }
+--
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java-419-            } catch (IOException e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java:420:                log.error("Re-authentication failed", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java-421-            }
+--
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java-472-        if (this.behaviorOnError == BehaviorOnError.FAIL) {
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java:473:            throw new ConnectException((Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java-474-        }
+--
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-116-            } catch (IOException e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java:117:                throw new ConnectException("IOException configuring SSL", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-118-            } catch (CertificateException e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java:119:                throw new ConnectException("Certificate Exception configuring SSL", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-120-            } catch (NoSuchAlgorithmException e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-121-                throw new ConnectException(
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java:122:                        "NoSuchAlgorithm Exception configuring SSL", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-123-            } catch (UnrecoverableKeyException e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-124-                throw new ConnectException(
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java:125:                        "Unrecoverable Key Exception configuring SSL", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-126-            } catch (KeyStoreException e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java:127:                throw new ConnectException("KeyStore Exception configuring SSL", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-128-            } catch (KeyManagementException e) {
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-129-                throw new ConnectException(
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java:130:                        "KeyManagement Exception configuring SSL", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/writer/HttpClientFactory.java-131-            }
+--
+connector/src/main/java/io/automq/connect/http/Oauth2JwtValidator.java-168-            ConfigValidationResult result, Exception e, String error, String... configs) {
+connector/src/main/java/io/automq/connect/http/Oauth2JwtValidator.java:169:        log.error(error, (Throwable) e);
+connector/src/main/java/io/automq/connect/http/Oauth2JwtValidator.java-170-        result.recordErrors(error, configs);
+--
+connector/src/main/java/io/automq/connect/http/config/HttpSinkConfig.java-704-        } catch (ConfigException e) {
+connector/src/main/java/io/automq/connect/http/config/HttpSinkConfig.java:705:            log.warn("Silently ignoring", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/config/HttpSinkConfig.java-706-        }
+--
+connector/src/main/java/io/automq/connect/http/HttpSinkTask.java-43-        } catch (IOException e) {
+connector/src/main/java/io/automq/connect/http/HttpSinkTask.java:44:            throw new ConnectException("Unable to create HTTP Writer", (Throwable) e);
+connector/src/main/java/io/automq/connect/http/HttpSinkTask.java-45-        }
+--
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-43-                throw new RetriableException(
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java:44:                        "Could not create reporter topic " + topicName, (Throwable) e);
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-45-            }
+--
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-57-                        (Object) topicName,
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java:58:                        (Throwable) e);
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-59-            }
+--
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-73-                    (Object) topicName,
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java:74:                    (Throwable) e);
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-75-        } else if (cause instanceof ClusterAuthorizationException) {
+--
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-79-                    (Object) topicName,
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java:80:                    (Throwable) e);
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-81-        } else if (cause instanceof TopicAuthorizationException) {
+--
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-85-                    (Object) topicName,
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java:86:                    (Throwable) e);
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-87-        } else {
+--
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-89-                throw new RetriableException(
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java:90:                        "Timeout exceeded when managing topics:", (Throwable) e);
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-91-            }
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java:92:            throw new ConnectException("Unable to manage topics:", (Throwable) e);
+connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java-93-        }
+--
+connector/src/main/java/io/automq/connect/formatter/api/Formatter.java-17-                            record.topic(), record.kafkaPartition(), record.kafkaOffset()),
+connector/src/main/java/io/automq/connect/formatter/api/Formatter.java:18:                    (Throwable) e);
+connector/src/main/java/io/automq/connect/formatter/api/Formatter.java-19-        }
+--
+connector/src/main/java/io/automq/connect/formatter/api/Formatter.java-40-                            record.topic(), record.kafkaPartition(), record.kafkaOffset()),
+connector/src/main/java/io/automq/connect/formatter/api/Formatter.java:41:                    (Throwable) e);
+connector/src/main/java/io/automq/connect/formatter/api/Formatter.java-42-        }
+--
+connector/src/main/java/io/automq/connect/formatter/api/Formatters.java-93-                                providerClass.getName()),
+connector/src/main/java/io/automq/connect/formatter/api/Formatters.java:94:                        (Throwable) e);
+connector/src/main/java/io/automq/connect/formatter/api/Formatters.java-95-            }
+
+EXIT_CODE=0

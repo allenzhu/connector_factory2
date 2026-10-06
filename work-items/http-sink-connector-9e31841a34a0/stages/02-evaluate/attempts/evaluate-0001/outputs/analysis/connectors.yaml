@@ -1,0 +1,15 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: manifest.json、嵌入 Maven 坐标、Confluent Hub 来源和 Confluent 软件许可证均一致表明这是 Confluent 发行包。
+  evidence:
+    - evidence/static/package-origin.txt
+connectors:
+  - class: io.confluent.connect.http.HttpSinkConnector
+    type: sink
+    task_class: io.confluent.connect.http.HttpSinkTask
+    discovery:
+      mechanisms: [connect_rest_plugin_scan]
+      evidence:
+        - evidence/environment/plugin-discovery.json
+        - evidence/static/connector-bytecode.txt
