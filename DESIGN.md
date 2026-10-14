@@ -673,7 +673,8 @@ outputs/
 │   ├── configuration.yaml
 │   ├── dependencies.yaml
 │   ├── dynamic-loading.yaml
-│   └── behavior-analysis.md
+│   ├── behavior-analysis.md
+│   └── metrics-analysis.md
 ├── dimension-assessment.yaml
 ├── scenario-catalog.yaml
 ├── behavior-baseline.yaml

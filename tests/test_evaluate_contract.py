@@ -63,6 +63,15 @@ def _valid_attempt(tmp_path: Path, package_origin: str = "open_source") -> Path:
     (attempt / "outputs/analysis/behavior-analysis.md").write_text(
         "# 行为分析\n", encoding="utf-8"
     )
+    (attempt / "outputs/analysis/metrics-analysis.md").write_text(
+        "# 指标分析\n\n"
+        "## 结论与范围\n未发现自定义指标；已完成静态和动态探测。\n\n"
+        "## 指标清单\n无。\n\n"
+        "## 暴露方式\n未发现。\n\n"
+        "## 场景变化与问题诊断\n未验证。\n\n"
+        "## 证据与限制\n见 evidence/static/assessment.txt。\n",
+        encoding="utf-8",
+    )
     (attempt / "outputs/e2e-tests/pom.xml").write_text("<project/>\n", encoding="utf-8")
     (attempt / "outputs/e2e-tests/src/test/java/example/BasicTest.java").write_text(
         "class BasicTest {}\n", encoding="utf-8"
@@ -237,6 +246,47 @@ def test_valid_evaluate_attempt_passes_contract(tmp_path: Path) -> None:
 
     assert outcome.status == "SUCCEEDED"
     assert outcome.issues == []
+
+
+def test_metrics_analysis_is_required(tmp_path: Path) -> None:
+    attempt = _valid_attempt(tmp_path)
+    (attempt / "outputs/analysis/metrics-analysis.md").unlink()
+
+    with pytest.raises(EvaluateContractError, match="metrics-analysis.md"):
+        validate_evaluate_attempt(attempt, SOURCE_SHA256)
+
+
+def test_metrics_analysis_cannot_be_blank(tmp_path: Path) -> None:
+    attempt = _valid_attempt(tmp_path)
+    (attempt / "outputs/analysis/metrics-analysis.md").write_text("\n", encoding="utf-8")
+
+    with pytest.raises(EvaluateContractError, match="不得为空"):
+        validate_evaluate_attempt(attempt, SOURCE_SHA256)
+
+
+def test_metrics_analysis_requires_scenario_section(tmp_path: Path) -> None:
+    attempt = _valid_attempt(tmp_path)
+    metrics_path = attempt / "outputs/analysis/metrics-analysis.md"
+    metrics_path.write_text("# 指标分析\n## 指标清单\n", encoding="utf-8")
+
+    with pytest.raises(EvaluateContractError, match="场景变化与问题诊断"):
+        validate_evaluate_attempt(attempt, SOURCE_SHA256)
+
+
+def test_metrics_analysis_requires_evidence_reference(tmp_path: Path) -> None:
+    attempt = _valid_attempt(tmp_path)
+    metrics_path = attempt / "outputs/analysis/metrics-analysis.md"
+    metrics_path.write_text(
+        "# 指标分析\n"
+        "## 指标清单\n无。\n"
+        "## 暴露方式\n未发现。\n"
+        "## 场景变化与问题诊断\n未验证。\n"
+        "## 证据与限制\n暂无。\n",
+        encoding="utf-8",
+    )
+
+    with pytest.raises(EvaluateContractError, match="evidence/"):
+        validate_evaluate_attempt(attempt, SOURCE_SHA256)
 
 
 def test_confluent_original_uses_cp_kafka_connect_796(tmp_path: Path) -> None:

@@ -14,7 +14,8 @@ outputs/
 │   ├── configuration.yaml
 │   ├── dependencies.yaml
 │   ├── dynamic-loading.yaml
-│   └── behavior-analysis.md
+│   ├── behavior-analysis.md
+│   └── metrics-analysis.md
 ├── dimension-assessment.yaml
 ├── scenario-catalog.yaml
 ├── behavior-baseline.yaml
@@ -105,6 +106,56 @@ inspection_evidence: [evidence/static/dynamic-loading.txt]
 
 `analysis/behavior-analysis.md` 汇总静态发现、动态验证策略、未知项及其影响。结论必须
 指向对应 evidence，不能把反编译源码本身当作行为证明。
+
+`analysis/metrics-analysis.md` 是插件自定义监控指标的必需审计附件。自定义指标仅包括
+插件代码或其随包加载的集成依赖注册、计算或暴露的指标；Kafka、Kafka Connect worker
+和 JVM 的通用指标必须单独说明并排除在清单之外。即使没有发现自定义指标，也必须记录扫描范围、探测方法、
+负面证据和未知项。不能因为 ZIP 含有 metrics/JMX/Prometheus 依赖，或反编译出一个
+名为 `Metric` 的 POJO，就断言指标已经暴露。
+
+正文至少使用以下结构（表格可以按插件语义扩展）：
+
+```markdown
+# 插件自定义监控指标分析
+
+## 结论与范围
+说明 Connector/Task/REST extension、扫描的 JAR 和是否存在自定义指标，并列出排除
+的通用 Kafka/Connect/JVM 指标。
+
+## 指标清单
+| 组件 | 指标名称（完整路径或 JSON 字段） | 类型 | 单位 | 标签 | 生命周期/重置 | 作用与可发现问题 | 证据 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+## 暴露方式
+| 方式 | JMX ObjectName 或 HTTP method+path | 端口/配置 | 返回字段或样例 | 启用条件 | 实测状态 | 证据 |
+| --- | --- | --- | --- | --- | --- | --- |
+
+## 场景变化与问题诊断
+### 吞吐
+### 延迟
+### 积压/lag
+### 失败
+### 重试
+逐指标说明预期趋势和已观测变化；Counter 使用增量或 rate，Gauge 说明上升/下降，
+Histogram/Timer/Summary 说明 p95/p99 或其他统计量。
+
+通常，吞吐 Counter/rate 随处理量增加，持续为零或骤降提示消费停滞；延迟 Gauge 或
+Histogram/Timer 的 p95/p99 在外部变慢、批次变大或重试时上升；积压/lag 在输入速率高于
+输出速率时上升、追平后下降；失败 Counter 单调增长且可能伴随 Task FAILED；重试
+Counter/rate 在暂时故障时突增，持续故障时可能伴随退避、积压或最终失败。若实际观察
+不同，必须引用证据并解释原因。
+
+## 证据与限制
+列出静态命令、动态探针、不可测原因，以及“已观测”“静态推断”“未验证”的边界。
+```
+
+指标名称、类型、单位、标签和暴露方式必须有可定位的静态或动态证据。JMX 要记录
+ObjectName 与属性，REST 要记录 method/path/JSON 字段，Prometheus 要记录 endpoint 和
+文本格式；只观察到 Connect 通用 REST 状态时，不能把它写成插件指标。对适用且可安全
+执行的空闲、正常吞吐、延迟、积压/背压、失败和重试场景应提供动态证据；无法注入或
+不适用时记录 `NOT_APPLICABLE`/“未验证”、原因和负面证据。原始采样放在
+`evidence/metrics/`。无法确认的类型、单位、标签或变化趋势写 `unknown`/“未验证”，
+不得从字段名猜测。
 
 ## 行为维度
 
