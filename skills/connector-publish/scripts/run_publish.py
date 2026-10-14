@@ -729,11 +729,6 @@ def _github_publish_error(error: GitHubPublishError) -> PublishContractError:
             "github_auth",
             "GitHub 认证不可用。",
         ),
-        "owner_mismatch": (
-            "PUBLISH-GITHUB-AUTH-001",
-            "github_auth",
-            "当前 GitHub 身份不能发布到固定 owner。",
-        ),
         "repository_probe_failed": (
             "PUBLISH-GITHUB-REPOSITORY-001",
             "github_repository_query",

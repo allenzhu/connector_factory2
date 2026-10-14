@@ -214,7 +214,7 @@ def publish_project_to_github(
             )
         _validate_git_compatible_modes(snapshot)
 
-        _verify_authenticated_owner(command_runner, owner, staging_root)
+        _verify_authentication(command_runner, staging_root)
         repository_info = _get_repository_info(command_runner, repository, staging_root)
         if repository_info is None:
             return _verify_source_unchanged(
@@ -895,24 +895,20 @@ def _get_repository_info(
     return _RepositoryInfo(full_name=full_name, visibility=visibility)
 
 
-def _verify_authenticated_owner(runner: CommandRunner, owner: str, cwd: Path) -> None:
+def _verify_authentication(runner: CommandRunner, cwd: Path) -> None:
+    """Validate credentials; GitHub enforces permissions on the fixed target."""
     _checked(
         runner,
         ("gh", "auth", "status", "--hostname", "github.com"),
         cwd,
         "authentication_failed",
     )
-    login = _command_output(
+    _checked(
         runner,
         ("gh", "api", "user", "--hostname", "github.com", "--jq", ".login"),
         cwd,
         "authentication_failed",
     )
-    if login.casefold() != owner.casefold():
-        raise GitHubPublishError(
-            "owner_mismatch",
-            f"Authenticated GitHub user {login!r} does not match required owner {owner!r}.",
-        )
 
 
 def _create_repository(

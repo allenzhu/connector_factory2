@@ -475,16 +475,29 @@ def test_existing_repository_pr_returns_needs_human_with_local_release(tmp_path:
     assert pipeline.stages["publish"].latest_successful_attempt is None
 
 
-def test_github_probe_failure_preserves_local_release_and_needs_human(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("error_code", "issue_id"),
+    [
+        ("repository_probe_failed", "PUBLISH-GITHUB-REPOSITORY-001"),
+        ("repository_create_failed", "PUBLISH-GITHUB-REPOSITORY-002"),
+        ("branch_push_failed", "PUBLISH-GITHUB-PUSH-001"),
+        ("pull_request_create_failed", "PUBLISH-GITHUB-PR-004"),
+    ],
+)
+def test_github_access_failure_preserves_local_release_and_needs_human(
+    tmp_path: Path,
+    error_code: str,
+    issue_id: str,
+) -> None:
     core, work_item_id, _, _, artifact_bytes, _ = _fixture(tmp_path)
     publisher = FakeGitHubPublisher(
-        error=GitHubPublishError("repository_probe_failed", "GitHub returned HTTP 403")
+        error=GitHubPublishError(error_code, "GitHub denied operation (HTTP 403)")
     )
 
     result = _execute_publish(core, work_item_id, publisher)
 
     assert result.status == ResultStatus.NEEDS_HUMAN
-    assert [issue.id for issue in result.issues] == ["PUBLISH-GITHUB-REPOSITORY-001"]
+    assert [issue.id for issue in result.issues] == [issue_id]
     release_dir = core.paths.connector_release_dir(work_item_id, "demo")
     assert (release_dir / "demo_1.2.3.zip").read_bytes() == artifact_bytes
     attempt_dir = core.paths.attempt_dir(work_item_id, "publish", result.attempt_id)
@@ -497,7 +510,7 @@ def test_github_probe_failure_preserves_local_release_and_needs_human(tmp_path: 
     assert summary["tested_artifact"]["sha256"] == sha256_file(
         release_dir / "demo_1.2.3.zip"
     )
-    assert summary["github"]["error_code"] == "repository_probe_failed"
+    assert summary["github"]["error_code"] == error_code
     assert summary["github"]["remote_state_verified"] is False
     assert {
         "repository_url",

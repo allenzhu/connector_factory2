@@ -43,6 +43,8 @@ class FakeGitHubRunner:
         repository_full_name: str = "allenzhu/demo",
         repository_visibility: str = "private",
         honor_created_visibility: bool = True,
+        repository_create_status: int | None = None,
+        push_succeeds: bool = True,
         pull_request_create_succeeds: bool = True,
         reported_remote_url: str = "https://github.com/allenzhu/demo.git",
         expanded_clone_url: str | None = None,
@@ -54,6 +56,8 @@ class FakeGitHubRunner:
         self.repository_full_name = repository_full_name
         self.repository_visibility = repository_visibility
         self.honor_created_visibility = honor_created_visibility
+        self.repository_create_status = repository_create_status
+        self.push_succeeds = push_succeeds
         self.pull_request_create_succeeds = pull_request_create_succeeds
         self.reported_remote_url = reported_remote_url
         self.expanded_clone_url = expanded_clone_url
@@ -127,6 +131,12 @@ class FakeGitHubRunner:
         raise AssertionError(f"Unexpected command: {argv}")
 
     def _create_repository(self, argv: tuple[str, ...], cwd: Path) -> CommandResult:
+        assert argv[3] == "allenzhu/demo"
+        if self.repository_create_status is not None:
+            return CommandResult(
+                returncode=1,
+                stderr=f"gh: repository creation rejected (HTTP {self.repository_create_status})\n",
+            )
         assert not self.remote.exists()
         assert "--push" not in argv
         assert "--source" not in argv
@@ -153,6 +163,8 @@ class FakeGitHubRunner:
         )
 
     def _local(self, argv: tuple[str, ...], cwd: Path) -> CommandResult:
+        if argv[:2] == ("git", "push") and not self.push_succeeds:
+            return CommandResult(returncode=1, stderr="GitHub denied repository push permission\n")
         if argv[:3] == ("git", "ls-remote", "--get-url"):
             return CommandResult(
                 returncode=0,
@@ -233,7 +245,11 @@ def test_publish_branch_sanitizes_git_invalid_components(
     assert _publish_branch(version, "a" * 64) == f"publish/{component}-{'a' * 12}"
 
 
-def test_missing_repository_is_created_private_from_staged_snapshot(tmp_path: Path) -> None:
+@pytest.mark.parametrize("authenticated_login", ["allenzhu", "collaborator"])
+def test_missing_repository_is_created_private_from_staged_snapshot(
+    tmp_path: Path,
+    authenticated_login: str,
+) -> None:
     project = _project(tmp_path)
     (project / ".git").mkdir()
     (project / ".git/config").write_text("source must stay untouched\n", encoding="utf-8")
@@ -241,7 +257,10 @@ def test_missing_repository_is_created_private_from_staged_snapshot(tmp_path: Pa
     (project / "target/demo.jar").write_bytes(b"build output")
     (project / ".idea").mkdir()
     (project / ".idea/workspace.xml").write_text("cache\n", encoding="utf-8")
-    runner = FakeGitHubRunner(tmp_path / "github/demo.git")
+    runner = FakeGitHubRunner(
+        tmp_path / "github/demo.git",
+        authenticated_login=authenticated_login,
+    )
 
     result = _publish(project, runner)
 
@@ -370,10 +389,12 @@ def test_existing_repository_creates_then_reuses_deterministic_open_pr(tmp_path:
     (project / "src/main/java/example/Demo.java").write_text("second", encoding="utf-8")
     fingerprint = fingerprint_project(project)
     runner.calls.clear()
+    runner.authenticated_login = "collaborator-one"
 
     created = _publish(project, runner)
 
     assert created.branch == f"publish/1.2.3-{fingerprint[:12]}"
+    assert created.repository_url == "https://github.com/allenzhu/demo"
     assert created.pull_request_url == "https://github.com/allenzhu/demo/pull/17"
     assert created.repository_created is False
     assert created.branch_created is True
@@ -386,6 +407,7 @@ def test_existing_repository_creates_then_reuses_deterministic_open_pr(tmp_path:
     }
 
     runner.calls.clear()
+    runner.authenticated_login = "collaborator-two"
     reused = _publish(project, runner)
 
     assert reused.branch == created.branch
@@ -394,6 +416,7 @@ def test_existing_repository_creates_then_reuses_deterministic_open_pr(tmp_path:
     assert reused.branch_created is False
     assert reused.pull_request_created is False
     assert reused.pending_approval is True
+    assert not any(call[:3] == ("gh", "repo", "create") for call, _ in runner.calls)
     assert not any(call[:3] == ("gh", "pr", "create") for call, _ in runner.calls)
     push_calls = [call for call, _ in runner.calls if call[:2] == ("git", "push")]
     assert all("--force" not in call and "-f" not in call for call in push_calls)
@@ -414,6 +437,7 @@ def test_pr_creation_failure_preserves_branch_evidence_and_marks_remote_unverifi
         encoding="utf-8",
     )
     runner.pull_request_create_succeeds = False
+    runner.authenticated_login = "collaborator"
 
     with pytest.raises(GitHubPublishError) as raised:
         _publish(project, runner)
@@ -582,22 +606,71 @@ def test_repository_redirect_or_transfer_is_rejected_before_write(tmp_path: Path
     assert not any(call[:3] == ("gh", "pr", "create") for call, _ in runner.calls)
 
 
-def test_authenticated_owner_mismatch_stops_before_remote_write(tmp_path: Path) -> None:
+def test_collaborator_can_verify_matching_main_without_remote_write(tmp_path: Path) -> None:
+    project = _project(tmp_path)
+    runner = FakeGitHubRunner(tmp_path / "github/demo.git")
+    first = _publish(project, runner)
+    runner.authenticated_login = "collaborator"
+    runner.calls.clear()
+
+    result = _publish(project, runner)
+
+    assert result.repository_url == "https://github.com/allenzhu/demo"
+    assert result.commit_sha == first.commit_sha
+    assert result.no_changes is True
+    assert not any(call[:2] == ("git", "push") for call, _ in runner.calls)
+    assert not any(call[:3] == ("gh", "repo", "create") for call, _ in runner.calls)
+    assert not any(call[:3] == ("gh", "pr", "create") for call, _ in runner.calls)
+
+
+@pytest.mark.parametrize("create_status", [403, 422])
+def test_collaborator_repository_creation_denied_stops_without_changing_target(
+    tmp_path: Path,
+    create_status: int,
+) -> None:
     project = _project(tmp_path)
     runner = FakeGitHubRunner(
         tmp_path / "github/demo.git",
-        authenticated_login="someone-else",
+        authenticated_login="collaborator",
+        repository_create_status=create_status,
     )
 
     with pytest.raises(GitHubPublishError) as raised:
         _publish(project, runner)
 
-    assert raised.value.code == "owner_mismatch"
-    assert [call for call, _ in runner.calls] == [
-        ("gh", "auth", "status", "--hostname", "github.com"),
-        ("gh", "api", "user", "--hostname", "github.com", "--jq", ".login"),
+    assert raised.value.code == "repository_create_failed"
+    assert raised.value.state["repository_url"] == "https://github.com/allenzhu/demo"
+    assert raised.value.state["operation_phase"] == "repository_create"
+    create_calls = [call for call, _ in runner.calls if call[:3] == ("gh", "repo", "create")]
+    assert create_calls == [
+        ("gh", "repo", "create", "allenzhu/demo", "--private"),
     ]
     assert not runner.remote.exists()
+    assert not any(call[:2] == ("git", "push") for call, _ in runner.calls)
+    assert not any(call[:3] == ("gh", "pr", "create") for call, _ in runner.calls)
+
+
+def test_collaborator_push_denied_preserves_main_and_does_not_create_pr(tmp_path: Path) -> None:
+    project = _project(tmp_path)
+    runner = FakeGitHubRunner(tmp_path / "github/demo.git")
+    first = _publish(project, runner)
+    (project / "src/main/java/example/Demo.java").write_text("second", encoding="utf-8")
+    runner.authenticated_login = "collaborator"
+    runner.push_succeeds = False
+    runner.calls.clear()
+
+    with pytest.raises(GitHubPublishError) as raised:
+        _publish(project, runner)
+
+    assert raised.value.code == "branch_push_failed"
+    main_commit = runner._direct(
+        ("git", "--git-dir", str(runner.remote), "rev-parse", "main"),
+        tmp_path,
+    ).stdout.strip()
+    assert main_commit == first.commit_sha
+    assert _direct_git_ref_missing(runner.remote, _publish_branch("1.2.3", fingerprint_project(project)))
+    assert not any(call[:3] == ("gh", "repo", "create") for call, _ in runner.calls)
+    assert not any(call[:3] == ("gh", "pr", "create") for call, _ in runner.calls)
 
 
 def test_authentication_failure_stops_before_remote_write(tmp_path: Path) -> None:

@@ -50,9 +50,15 @@ description: 发布已完成 E2E 的 Kafka Connect 插件工作项：保存实�
   后执行 Git 操作；不得在 `project/` 中初始化 Git、切换分支、生成构建文件或留下远端元数据。
   clone 和 origin 固定使用 HTTPS；每次推送和远端验证前都必须确认 Git 展开后的 origin
   fetch/push URL 精确指向该固定仓库，不接受 SSH remote。
-- 只有 GitHub 明确返回仓库不存在（例如权威 API 的 `404`）时才创建仓库；认证、授权、
-  限流、网络或服务端错误均不得解释为“不存在”。新仓库默认创建为 private，只有用户
-  明确要求时才能创建为 public；首次提交直接推送到 `main`，完成后返回 `SUCCEEDED`。
+- 当前有效 GitHub 登录账号可以是具备相应权限的协作者，无须是 `allenzhu` 或仓库
+  owner/admin；已有仓库发布不要求创建仓库权限。权限按本次实际操作需要判断，创建、
+  推送和创建 PR 的真实响应决定操作能否完成；权限不足时返回 `NEEDS_HUMAN`，不得
+  仅因登录账号不同而要求切换到 `allenzhu`。
+- 只有已认证 GitHub GET 返回 HTTP `404` 时才尝试在固定目标创建仓库；`404` 也可能
+  表示私有仓库对当前账号不可见，创建失败时停止并返回 `NEEDS_HUMAN`，不得改投
+  登录者的空间。非 `404` 的认证、授权、限流、网络或服务端错误不得解释为“不存在”。
+  新仓库默认创建为 private，只有用户明确要求时才能创建为 public；首次提交直接推送到
+  `main`，完成后返回 `SUCCEEDED`。
 - 仓库已存在时，从最新 `main` 创建发布分支，提交并推送工程内容，然后创建或复用一个
   合并到 `main` 的 PR。不得批准或合并 PR；只要 PR 尚待人工审批，本次 attempt 返回
   `NEEDS_HUMAN`，且已写入的本地 release 保持有效并记录 `release_written: true`。

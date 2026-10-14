@@ -26,9 +26,11 @@ Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic
 执行 E2E 同样需要 JDK 17、Maven 和可用的 Docker daemon。
 
 执行 Publish 的 GitHub 部分还需要已安装并对 `github.com` 完成认证的 GitHub CLI（`gh`），
-以及在 `allenzhu` 下查询和创建仓库、推送分支及创建 PR 的权限。每次外部写操作都必须来自
-当前请求的明确授权。Publish 固定使用 HTTPS，并通过当前 `gh` 身份为临时 Git 子进程提供
-凭据，不要求修改用户的全局 Git 配置。
+登录账号可以是任何具备本次操作权限的协作者，无须是 `allenzhu` 或仓库 owner/admin。
+目标仍固定为 `allenzhu/<normalized_name>`；已有仓库发布不要求创建仓库权限，创建、推送
+和创建 PR 的权限由各自操作的真实响应判断，权限不足时返回 `NEEDS_HUMAN`。每次外部
+写操作都必须来自当前请求的明确授权。Publish 固定使用 HTTPS，并通过当前 `gh` 身份
+为临时 Git 子进程提供凭据，不要求修改用户的全局 Git 配置。
 
 仓库通过 `.python-version` 固定使用 CPython 3.12.12。
 
@@ -158,11 +160,12 @@ checksum 和 `release.yaml`。它不会重新构建产物；同名同版本的�
 内容替换。
 
 随后 Publish 从临时副本把 `project/<normalized_name>/` 发布到
-`https://github.com/allenzhu/<normalized_name>`，不会修改源工程。只有 GitHub GET 查询明确
-返回仓库不存在时才新建仓库；已有仓库的 canonical `full_name` 必须与固定目标一致，重命名
-或转移产生的重定向会暂停处理。新仓库默认 private，除非用户明确要求 public，并将首次
-提交直接推送到 `main` 后返回 `SUCCEEDED`。认证、权限、限流、网络或服务端错误不能当作
-仓库不存在。
+`https://github.com/allenzhu/<normalized_name>`，不会修改源工程。只有已认证 GitHub GET
+查询返回 HTTP `404` 时才尝试在固定目标创建仓库；`404` 也可能表示私有仓库对当前账号
+不可见，创建失败时停止并返回 `NEEDS_HUMAN`，不得改投登录者的空间。已有仓库的
+canonical `full_name` 必须与固定目标一致，重命名或转移产生的重定向会暂停处理。新仓库
+默认 private，除非用户明确要求 public，并将首次提交直接推送到 `main` 后返回
+`SUCCEEDED`。非 `404` 的认证、权限、限流、网络或服务端错误不能当作仓库不存在。
 
 `--confirm-github-write` 只能在当前请求已明确授权外部写操作时使用。省略该参数时，入口仍
 写入已验证的本地 release，但会在任何 GitHub 写操作前以 `NEEDS_HUMAN` 停止。
