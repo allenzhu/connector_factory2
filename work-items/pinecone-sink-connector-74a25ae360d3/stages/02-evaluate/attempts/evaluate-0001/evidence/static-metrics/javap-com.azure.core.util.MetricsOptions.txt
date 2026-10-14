@@ -1,0 +1,418 @@
+$ javap -classpath <all bundled JARs> -p -c -verbose com.azure.core.util.MetricsOptions
+exit=0
+Classfile jar:file:///var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-li8row4_/unpacked/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/azure-core-1.54.1.jar!/com/azure/core/util/MetricsOptions.class
+  Last modified 2024?11?14?; size 3351 bytes
+  SHA-256 checksum 81137c9d97efd06d271e6ff33b59e58942ec07e81c1cada421432f5af2a52cc9
+  Compiled from "MetricsOptions.java"
+public class com.azure.core.util.MetricsOptions
+  minor version: 0
+  major version: 52
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #2                          // com/azure/core/util/MetricsOptions
+  super_class: #12                        // java/lang/Object
+  interfaces: 0, fields: 5, methods: 8, attributes: 1
+Constant pool:
+    #1 = Fieldref           #2.#3         // com/azure/core/util/MetricsOptions.GLOBAL_CONFIG:Lcom/azure/core/util/Configuration;
+    #2 = Class              #4            // com/azure/core/util/MetricsOptions
+    #3 = NameAndType        #5:#6         // GLOBAL_CONFIG:Lcom/azure/core/util/Configuration;
+    #4 = Utf8               com/azure/core/util/MetricsOptions
+    #5 = Utf8               GLOBAL_CONFIG
+    #6 = Utf8               Lcom/azure/core/util/Configuration;
+    #7 = Methodref          #2.#8         // com/azure/core/util/MetricsOptions."<init>":(Lcom/azure/core/util/Configuration;)V
+    #8 = NameAndType        #9:#10        // "<init>":(Lcom/azure/core/util/Configuration;)V
+    #9 = Utf8               <init>
+   #10 = Utf8               (Lcom/azure/core/util/Configuration;)V
+   #11 = Methodref          #12.#13       // java/lang/Object."<init>":()V
+   #12 = Class              #14           // java/lang/Object
+   #13 = NameAndType        #9:#15        // "<init>":()V
+   #14 = Utf8               java/lang/Object
+   #15 = Utf8               ()V
+   #16 = Fieldref           #2.#17        // com/azure/core/util/MetricsOptions.IS_DISABLED_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+   #17 = NameAndType        #18:#19       // IS_DISABLED_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+   #18 = Utf8               IS_DISABLED_PROPERTY
+   #19 = Utf8               Lcom/azure/core/util/ConfigurationProperty;
+   #20 = Methodref          #21.#22       // com/azure/core/util/Configuration.get:(Lcom/azure/core/util/ConfigurationProperty;)Ljava/lang/Object;
+   #21 = Class              #23           // com/azure/core/util/Configuration
+   #22 = NameAndType        #24:#25       // get:(Lcom/azure/core/util/ConfigurationProperty;)Ljava/lang/Object;
+   #23 = Utf8               com/azure/core/util/Configuration
+   #24 = Utf8               get
+   #25 = Utf8               (Lcom/azure/core/util/ConfigurationProperty;)Ljava/lang/Object;
+   #26 = Class              #27           // java/lang/Boolean
+   #27 = Utf8               java/lang/Boolean
+   #28 = Methodref          #26.#29       // java/lang/Boolean.booleanValue:()Z
+   #29 = NameAndType        #30:#31       // booleanValue:()Z
+   #30 = Utf8               booleanValue
+   #31 = Utf8               ()Z
+   #32 = Fieldref           #2.#33        // com/azure/core/util/MetricsOptions.isEnabled:Z
+   #33 = NameAndType        #34:#35       // isEnabled:Z
+   #34 = Utf8               isEnabled
+   #35 = Utf8               Z
+   #36 = Fieldref           #2.#37        // com/azure/core/util/MetricsOptions.meterProvider:Ljava/lang/Class;
+   #37 = NameAndType        #38:#39       // meterProvider:Ljava/lang/Class;
+   #38 = Utf8               meterProvider
+   #39 = Utf8               Ljava/lang/Class;
+   #40 = Fieldref           #2.#41        // com/azure/core/util/MetricsOptions.PROVIDER_NAME_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+   #41 = NameAndType        #42:#19       // PROVIDER_NAME_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+   #42 = Utf8               PROVIDER_NAME_PROPERTY
+   #43 = Class              #44           // java/lang/String
+   #44 = Utf8               java/lang/String
+   #45 = Methodref          #46.#47       // com/azure/core/implementation/ImplUtils.getClassByName:(Ljava/lang/String;)Ljava/lang/Class;
+   #46 = Class              #48           // com/azure/core/implementation/ImplUtils
+   #47 = NameAndType        #49:#50       // getClassByName:(Ljava/lang/String;)Ljava/lang/Class;
+   #48 = Utf8               com/azure/core/implementation/ImplUtils
+   #49 = Utf8               getClassByName
+   #50 = Utf8               (Ljava/lang/String;)Ljava/lang/Class;
+   #51 = Methodref          #21.#52       // com/azure/core/util/Configuration.contains:(Lcom/azure/core/util/ConfigurationProperty;)Z
+   #52 = NameAndType        #53:#54       // contains:(Lcom/azure/core/util/ConfigurationProperty;)Z
+   #53 = Utf8               contains
+   #54 = Utf8               (Lcom/azure/core/util/ConfigurationProperty;)Z
+   #55 = Methodref          #2.#13        // com/azure/core/util/MetricsOptions."<init>":()V
+   #56 = Methodref          #2.#57        // com/azure/core/util/MetricsOptions.setEnabled:(Z)Lcom/azure/core/util/MetricsOptions;
+   #57 = NameAndType        #58:#59       // setEnabled:(Z)Lcom/azure/core/util/MetricsOptions;
+   #58 = Utf8               setEnabled
+   #59 = Utf8               (Z)Lcom/azure/core/util/MetricsOptions;
+   #60 = String             #61           // metrics.disabled
+   #61 = Utf8               metrics.disabled
+   #62 = Methodref          #63.#64       // com/azure/core/util/ConfigurationPropertyBuilder.ofBoolean:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #63 = Class              #65           // com/azure/core/util/ConfigurationPropertyBuilder
+   #64 = NameAndType        #66:#67       // ofBoolean:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #65 = Utf8               com/azure/core/util/ConfigurationPropertyBuilder
+   #66 = Utf8               ofBoolean
+   #67 = Utf8               (Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #68 = String             #69           // AZURE_METRICS_DISABLED
+   #69 = Utf8               AZURE_METRICS_DISABLED
+   #70 = Methodref          #63.#71       // com/azure/core/util/ConfigurationPropertyBuilder.environmentVariableName:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #71 = NameAndType        #72:#67       // environmentVariableName:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #72 = Utf8               environmentVariableName
+   #73 = Methodref          #63.#74       // com/azure/core/util/ConfigurationPropertyBuilder.shared:(Z)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #74 = NameAndType        #75:#76       // shared:(Z)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #75 = Utf8               shared
+   #76 = Utf8               (Z)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #77 = Methodref          #26.#78       // java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+   #78 = NameAndType        #79:#80       // valueOf:(Z)Ljava/lang/Boolean;
+   #79 = Utf8               valueOf
+   #80 = Utf8               (Z)Ljava/lang/Boolean;
+   #81 = Methodref          #63.#82       // com/azure/core/util/ConfigurationPropertyBuilder.defaultValue:(Ljava/lang/Object;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #82 = NameAndType        #83:#84       // defaultValue:(Ljava/lang/Object;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #83 = Utf8               defaultValue
+   #84 = Utf8               (Ljava/lang/Object;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #85 = Methodref          #63.#86       // com/azure/core/util/ConfigurationPropertyBuilder.build:()Lcom/azure/core/util/ConfigurationProperty;
+   #86 = NameAndType        #87:#88       // build:()Lcom/azure/core/util/ConfigurationProperty;
+   #87 = Utf8               build
+   #88 = Utf8               ()Lcom/azure/core/util/ConfigurationProperty;
+   #89 = String             #90           // metrics.provider.implementation
+   #90 = Utf8               metrics.provider.implementation
+   #91 = Methodref          #63.#92       // com/azure/core/util/ConfigurationPropertyBuilder.ofString:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #92 = NameAndType        #93:#67       // ofString:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+   #93 = Utf8               ofString
+   #94 = String             #95           // AZURE_METRICS_IMPLEMENTATION
+   #95 = Utf8               AZURE_METRICS_IMPLEMENTATION
+   #96 = Methodref          #21.#97       // com/azure/core/util/Configuration.getGlobalConfiguration:()Lcom/azure/core/util/Configuration;
+   #97 = NameAndType        #98:#99       // getGlobalConfiguration:()Lcom/azure/core/util/Configuration;
+   #98 = Utf8               getGlobalConfiguration
+   #99 = Utf8               ()Lcom/azure/core/util/Configuration;
+  #100 = Utf8               Signature
+  #101 = Utf8               Lcom/azure/core/util/ConfigurationProperty<Ljava/lang/Boolean;>;
+  #102 = Utf8               Lcom/azure/core/util/ConfigurationProperty<Ljava/lang/String;>;
+  #103 = Utf8               Ljava/lang/Class<+Lcom/azure/core/util/metrics/MeterProvider;>;
+  #104 = Utf8               Code
+  #105 = Utf8               LineNumberTable
+  #106 = Utf8               LocalVariableTable
+  #107 = Utf8               this
+  #108 = Utf8               Lcom/azure/core/util/MetricsOptions;
+  #109 = Utf8               (Ljava/lang/Class;)V
+  #110 = Utf8               LocalVariableTypeTable
+  #111 = Utf8               StackMapTable
+  #112 = Class              #113          // java/lang/Class
+  #113 = Utf8               java/lang/Class
+  #114 = Utf8               (Ljava/lang/Class<+Lcom/azure/core/util/metrics/MeterProvider;>;)V
+  #115 = Utf8               configuration
+  #116 = Utf8               className
+  #117 = Utf8               Ljava/lang/String;
+  #118 = Utf8               fromConfiguration
+  #119 = Utf8               (Lcom/azure/core/util/Configuration;)Lcom/azure/core/util/MetricsOptions;
+  #120 = Utf8               enabled
+  #121 = Utf8               getMeterProvider
+  #122 = Utf8               ()Ljava/lang/Class;
+  #123 = Utf8               ()Ljava/lang/Class<+Lcom/azure/core/util/metrics/MeterProvider;>;
+  #124 = Utf8               <clinit>
+  #125 = Utf8               SourceFile
+  #126 = Utf8               MetricsOptions.java
+{
+  private static final com.azure.core.util.ConfigurationProperty<java.lang.Boolean> IS_DISABLED_PROPERTY;
+    descriptor: Lcom/azure/core/util/ConfigurationProperty;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #101                         // Lcom/azure/core/util/ConfigurationProperty<Ljava/lang/Boolean;>;
+
+  private static final com.azure.core.util.ConfigurationProperty<java.lang.String> PROVIDER_NAME_PROPERTY;
+    descriptor: Lcom/azure/core/util/ConfigurationProperty;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    Signature: #102                         // Lcom/azure/core/util/ConfigurationProperty<Ljava/lang/String;>;
+
+  private static final com.azure.core.util.Configuration GLOBAL_CONFIG;
+    descriptor: Lcom/azure/core/util/Configuration;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private final java.lang.Class<? extends com.azure.core.util.metrics.MeterProvider> meterProvider;
+    descriptor: Ljava/lang/Class;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Signature: #103                         // Ljava/lang/Class<+Lcom/azure/core/util/metrics/MeterProvider;>;
+
+  private boolean isEnabled;
+    descriptor: Z
+    flags: (0x0002) ACC_PRIVATE
+
+  public com.azure.core.util.MetricsOptions();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: getstatic     #1                  // Field GLOBAL_CONFIG:Lcom/azure/core/util/Configuration;
+         4: invokespecial #7                  // Method "<init>":(Lcom/azure/core/util/Configuration;)V
+         7: return
+      LineNumberTable:
+        line 35: 0
+        line 36: 7
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lcom/azure/core/util/MetricsOptions;
+
+  protected com.azure.core.util.MetricsOptions(java.lang.Class<? extends com.azure.core.util.metrics.MeterProvider>);
+    descriptor: (Ljava/lang/Class;)V
+    flags: (0x0004) ACC_PROTECTED
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #11                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: getstatic     #1                  // Field GLOBAL_CONFIG:Lcom/azure/core/util/Configuration;
+         8: getstatic     #16                 // Field IS_DISABLED_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+        11: invokevirtual #20                 // Method com/azure/core/util/Configuration.get:(Lcom/azure/core/util/ConfigurationProperty;)Ljava/lang/Object;
+        14: checkcast     #26                 // class java/lang/Boolean
+        17: invokevirtual #28                 // Method java/lang/Boolean.booleanValue:()Z
+        20: ifne          27
+        23: iconst_1
+        24: goto          28
+        27: iconst_0
+        28: putfield      #32                 // Field isEnabled:Z
+        31: aload_0
+        32: aload_1
+        33: putfield      #36                 // Field meterProvider:Ljava/lang/Class;
+        36: return
+      LineNumberTable:
+        line 48: 0
+        line 49: 4
+        line 50: 31
+        line 51: 36
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      37     0  this   Lcom/azure/core/util/MetricsOptions;
+            0      37     1 meterProvider   Ljava/lang/Class;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      37     1 meterProvider   Ljava/lang/Class<+Lcom/azure/core/util/metrics/MeterProvider;>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 255 /* full_frame */
+          offset_delta = 27
+          locals = [ class com/azure/core/util/MetricsOptions, class java/lang/Class ]
+          stack = [ class com/azure/core/util/MetricsOptions ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class com/azure/core/util/MetricsOptions, class java/lang/Class ]
+          stack = [ class com/azure/core/util/MetricsOptions, int ]
+    Signature: #114                         // (Ljava/lang/Class<+Lcom/azure/core/util/metrics/MeterProvider;>;)V
+
+  private com.azure.core.util.MetricsOptions(com.azure.core.util.Configuration);
+    descriptor: (Lcom/azure/core/util/Configuration;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=3, args_size=2
+         0: aload_0
+         1: invokespecial #11                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: getstatic     #16                 // Field IS_DISABLED_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+         9: invokevirtual #20                 // Method com/azure/core/util/Configuration.get:(Lcom/azure/core/util/ConfigurationProperty;)Ljava/lang/Object;
+        12: checkcast     #26                 // class java/lang/Boolean
+        15: invokevirtual #28                 // Method java/lang/Boolean.booleanValue:()Z
+        18: ifne          25
+        21: iconst_1
+        22: goto          26
+        25: iconst_0
+        26: putfield      #32                 // Field isEnabled:Z
+        29: aload_1
+        30: getstatic     #40                 // Field PROVIDER_NAME_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+        33: invokevirtual #20                 // Method com/azure/core/util/Configuration.get:(Lcom/azure/core/util/ConfigurationProperty;)Ljava/lang/Object;
+        36: checkcast     #43                 // class java/lang/String
+        39: astore_2
+        40: aload_0
+        41: aload_2
+        42: ifnull        52
+        45: aload_2
+        46: invokestatic  #45                 // Method com/azure/core/implementation/ImplUtils.getClassByName:(Ljava/lang/String;)Ljava/lang/Class;
+        49: goto          53
+        52: aconst_null
+        53: putfield      #36                 // Field meterProvider:Ljava/lang/Class;
+        56: return
+      LineNumberTable:
+        line 53: 0
+        line 54: 4
+        line 55: 29
+        line 56: 40
+        line 57: 56
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      57     0  this   Lcom/azure/core/util/MetricsOptions;
+            0      57     1 configuration   Lcom/azure/core/util/Configuration;
+           40      17     2 className   Ljava/lang/String;
+      StackMapTable: number_of_entries = 4
+        frame_type = 255 /* full_frame */
+          offset_delta = 25
+          locals = [ class com/azure/core/util/MetricsOptions, class com/azure/core/util/Configuration ]
+          stack = [ class com/azure/core/util/MetricsOptions ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class com/azure/core/util/MetricsOptions, class com/azure/core/util/Configuration ]
+          stack = [ class com/azure/core/util/MetricsOptions, int ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 25
+          locals = [ class com/azure/core/util/MetricsOptions, class com/azure/core/util/Configuration, class java/lang/String ]
+          stack = [ class com/azure/core/util/MetricsOptions ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class com/azure/core/util/MetricsOptions, class com/azure/core/util/Configuration, class java/lang/String ]
+          stack = [ class com/azure/core/util/MetricsOptions, class java/lang/Class ]
+
+  public static com.azure.core.util.MetricsOptions fromConfiguration(com.azure.core.util.Configuration);
+    descriptor: (Lcom/azure/core/util/Configuration;)Lcom/azure/core/util/MetricsOptions;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: getstatic     #16                 // Field IS_DISABLED_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+         4: invokevirtual #51                 // Method com/azure/core/util/Configuration.contains:(Lcom/azure/core/util/ConfigurationProperty;)Z
+         7: ifeq          42
+        10: new           #2                  // class com/azure/core/util/MetricsOptions
+        13: dup
+        14: invokespecial #55                 // Method "<init>":()V
+        17: aload_0
+        18: getstatic     #16                 // Field IS_DISABLED_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+        21: invokevirtual #20                 // Method com/azure/core/util/Configuration.get:(Lcom/azure/core/util/ConfigurationProperty;)Ljava/lang/Object;
+        24: checkcast     #26                 // class java/lang/Boolean
+        27: invokevirtual #28                 // Method java/lang/Boolean.booleanValue:()Z
+        30: ifne          37
+        33: iconst_1
+        34: goto          38
+        37: iconst_0
+        38: invokevirtual #56                 // Method setEnabled:(Z)Lcom/azure/core/util/MetricsOptions;
+        41: areturn
+        42: new           #2                  // class com/azure/core/util/MetricsOptions
+        45: dup
+        46: invokespecial #55                 // Method "<init>":()V
+        49: areturn
+      LineNumberTable:
+        line 68: 0
+        line 69: 10
+        line 72: 42
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      50     0 configuration   Lcom/azure/core/util/Configuration;
+      StackMapTable: number_of_entries = 3
+        frame_type = 101 /* same_locals_1_stack_item */
+          stack = [ class com/azure/core/util/MetricsOptions ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class com/azure/core/util/Configuration ]
+          stack = [ class com/azure/core/util/MetricsOptions, int ]
+        frame_type = 3 /* same */
+
+  public boolean isEnabled();
+    descriptor: ()Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #32                 // Field isEnabled:Z
+         4: ireturn
+      LineNumberTable:
+        line 80: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/azure/core/util/MetricsOptions;
+
+  public com.azure.core.util.MetricsOptions setEnabled(boolean);
+    descriptor: (Z)Lcom/azure/core/util/MetricsOptions;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: putfield      #32                 // Field isEnabled:Z
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 90: 0
+        line 91: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lcom/azure/core/util/MetricsOptions;
+            0       7     1 enabled   Z
+
+  public java.lang.Class<? extends com.azure.core.util.metrics.MeterProvider> getMeterProvider();
+    descriptor: ()Ljava/lang/Class;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #36                 // Field meterProvider:Ljava/lang/Class;
+         4: areturn
+      LineNumberTable:
+        line 101: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/azure/core/util/MetricsOptions;
+    Signature: #123                         // ()Ljava/lang/Class<+Lcom/azure/core/util/metrics/MeterProvider;>;
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: ldc           #60                 // String metrics.disabled
+         2: invokestatic  #62                 // Method com/azure/core/util/ConfigurationPropertyBuilder.ofBoolean:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+         5: ldc           #68                 // String AZURE_METRICS_DISABLED
+         7: invokevirtual #70                 // Method com/azure/core/util/ConfigurationPropertyBuilder.environmentVariableName:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+        10: iconst_1
+        11: invokevirtual #73                 // Method com/azure/core/util/ConfigurationPropertyBuilder.shared:(Z)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+        14: iconst_0
+        15: invokestatic  #77                 // Method java/lang/Boolean.valueOf:(Z)Ljava/lang/Boolean;
+        18: invokevirtual #81                 // Method com/azure/core/util/ConfigurationPropertyBuilder.defaultValue:(Ljava/lang/Object;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+        21: invokevirtual #85                 // Method com/azure/core/util/ConfigurationPropertyBuilder.build:()Lcom/azure/core/util/ConfigurationProperty;
+        24: putstatic     #16                 // Field IS_DISABLED_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+        27: ldc           #89                 // String metrics.provider.implementation
+        29: invokestatic  #91                 // Method com/azure/core/util/ConfigurationPropertyBuilder.ofString:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+        32: ldc           #94                 // String AZURE_METRICS_IMPLEMENTATION
+        34: invokevirtual #70                 // Method com/azure/core/util/ConfigurationPropertyBuilder.environmentVariableName:(Ljava/lang/String;)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+        37: iconst_1
+        38: invokevirtual #73                 // Method com/azure/core/util/ConfigurationPropertyBuilder.shared:(Z)Lcom/azure/core/util/ConfigurationPropertyBuilder;
+        41: invokevirtual #85                 // Method com/azure/core/util/ConfigurationPropertyBuilder.build:()Lcom/azure/core/util/ConfigurationProperty;
+        44: putstatic     #40                 // Field PROVIDER_NAME_PROPERTY:Lcom/azure/core/util/ConfigurationProperty;
+        47: invokestatic  #96                 // Method com/azure/core/util/Configuration.getGlobalConfiguration:()Lcom/azure/core/util/Configuration;
+        50: putstatic     #1                  // Field GLOBAL_CONFIG:Lcom/azure/core/util/Configuration;
+        53: return
+      LineNumberTable:
+        line 15: 0
+        line 16: 2
+        line 17: 7
+        line 18: 11
+        line 19: 15
+        line 20: 21
+        line 22: 27
+        line 23: 29
+        line 24: 34
+        line 25: 38
+        line 26: 41
+        line 27: 47
+}
+SourceFile: "MetricsOptions.java"

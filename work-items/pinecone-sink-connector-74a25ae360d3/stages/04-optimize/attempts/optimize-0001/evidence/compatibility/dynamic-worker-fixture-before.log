@@ -1,0 +1,38 @@
+cwd: /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector
+command: ["uv", "run", "python", "/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/compatibility/check_distribution.py"]
+command: ["/Users/jiezhu/setup/tools/java/jdk-17.0.14.jdk/Contents/Home/bin/javac", "-d", "/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-y19eo51f", "/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/compatibility/DistributionLoadCheck.java"]
+command: ["/Users/jiezhu/setup/tools/java/jdk-17.0.14.jdk/Contents/Home/bin/java", "-cp", "/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-y19eo51f", "DistributionLoadCheck", "/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-y19eo51f/plugins.txt", "/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-y19eo51f/workers.txt"]
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+PASS source class closure
+PASS Connector provider
+PASS worker Connector boundary
+PASS Connector version
+PASS Task entry
+Exception in thread "main" java.lang.reflect.InvocationTargetException
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:499)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:480)
+	at DistributionLoadCheck.main(DistributionLoadCheck.java:55)
+Caused by: java.lang.NoClassDefFoundError: com/fasterxml/jackson/databind/JsonNode
+	at io.automq.connect.formatter.json.JsonFormatter.<init>(JsonFormatter.java:19)
+	at io.automq.connect.formatter.json.JsonFormatterProvider.create(JsonFormatterProvider.java:25)
+	at io.automq.connect.pinecone.VectorConverter.<init>(VectorConverter.java:35)
+	at io.automq.connect.pinecone.PineconeSinkTask.<init>(PineconeSinkTask.java:40)
+	... 6 more
+Caused by: java.lang.ClassNotFoundException: com.fasterxml.jackson.databind.JsonNode
+	at java.base/java.net.URLClassLoader.findClass(URLClassLoader.java:445)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:592)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+	... 10 more
+Traceback (most recent call last):
+  File "/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/compatibility/check_distribution.py", line 73, in <module>
+    subprocess.run(command, check=True)
+  File "/Users/jiezhu/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/jiezhu/setup/tools/java/jdk-17.0.14.jdk/Contents/Home/bin/java', '-cp', '/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-y19eo51f', 'DistributionLoadCheck', '/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-y19eo51f/plugins.txt', '/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-y19eo51f/workers.txt']' returned non-zero exit status 1.
+
+exit_code: 1

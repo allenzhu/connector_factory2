@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+  "coordinate_candidate": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
+  "classifier": "",
+  "candidate_source": "embedded_pom_properties",
+  "evaluate_classification": "public_dependency",
+  "original_sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "2278",
+        "result": "available",
+        "sha256": "18d4b1db26153d4e55079ce1f76bb1fe05cdb862ef9954a88cbcc4ff38b8679b",
+        "bytes": 2278,
+        "pom_text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>com.google.guava</groupId>\n    <artifactId>guava-parent</artifactId>\n    <version>26.0-android</version>\n  </parent>\n  <artifactId>listenablefuture</artifactId>\n  <version>9999.0-empty-to-avoid-conflict-with-guava</version>\n  <name>Guava ListenableFuture only</name>\n  <description>\n    An empty artifact that Guava depends on to signal that it is providing\n    ListenableFuture -- but is also available in a second \"version\" that\n    contains com.google.common.util.concurrent.ListenableFuture class, without\n    any other Guava classes. The idea is:\n\n    - If users want only ListenableFuture, they depend on listenablefuture-1.0.\n\n    - If users want all of Guava, they depend on guava, which, as of Guava\n    27.0, depends on\n    listenablefuture-9999.0-empty-to-avoid-conflict-with-guava. The 9999.0-...\n    version number is enough for some build systems (notably, Gradle) to select\n    that empty artifact over the \"real\" listenablefuture-1.0 -- avoiding a\n    conflict with the copy of ListenableFuture in guava itself. If users are\n    using an older version of Guava or a build system other than Gradle, they\n    may see class conflicts. If so, they can solve them by manually excluding\n    the listenablefuture artifact or manually forcing their build systems to\n    use 9999.0-....\n  </description>\n  <build>\n    <plugins>\n      <plugin>\n        <artifactId>maven-source-plugin</artifactId>\n      </plugin>\n      <plugin>\n        <groupId>org.codehaus.mojo</groupId>\n        <artifactId>animal-sniffer-maven-plugin</artifactId>\n      </plugin>\n      <plugin>\n        <artifactId>maven-javadoc-plugin</artifactId>\n        <executions>\n          <execution>\n            <id>attach-docs</id>\n          </execution>\n          <execution>\n            <id>generate-javadoc-site-report</id>\n            <phase>site</phase>\n            <goals><goal>javadoc</goal></goals>\n          </execution>\n        </executions>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "2199",
+        "result": "available",
+        "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+        "bytes": 2199,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

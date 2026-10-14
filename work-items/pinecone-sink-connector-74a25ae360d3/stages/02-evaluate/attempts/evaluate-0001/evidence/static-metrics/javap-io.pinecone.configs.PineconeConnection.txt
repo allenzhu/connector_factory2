@@ -1,0 +1,788 @@
+$ javap -classpath <all bundled JARs> -p -c -verbose io.pinecone.configs.PineconeConnection
+exit=0
+Classfile jar:file:///var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-li8row4_/unpacked/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/pinecone-client-1.0.0.jar!/io/pinecone/configs/PineconeConnection.class
+  Last modified 2024?4?12?; size 7203 bytes
+  SHA-256 checksum 1d1c41308c5b30f8199823d196e360ab9dcf08e86bbb7c9028bd273729e2307d
+  Compiled from "PineconeConnection.java"
+public class io.pinecone.configs.PineconeConnection implements java.lang.AutoCloseable
+  minor version: 0
+  major version: 52
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #28                         // io/pinecone/configs/PineconeConnection
+  super_class: #77                        // java/lang/Object
+  interfaces: 1, fields: 6, methods: 13, attributes: 3
+Constant pool:
+    #1 = Methodref          #77.#142      // java/lang/Object."<init>":()V
+    #2 = Fieldref           #28.#143      // io/pinecone/configs/PineconeConnection.config:Lio/pinecone/configs/PineconeConfig;
+    #3 = Methodref          #144.#145     // io/pinecone/configs/PineconeConfig.getCustomManagedChannel:()Lio/grpc/ManagedChannel;
+    #4 = Fieldref           #28.#146      // io/pinecone/configs/PineconeConnection.channel:Lio/grpc/ManagedChannel;
+    #5 = Methodref          #144.#147     // io/pinecone/configs/PineconeConfig.getHost:()Ljava/lang/String;
+    #6 = Methodref          #148.#149     // java/lang/String.isEmpty:()Z
+    #7 = Class              #150          // io/pinecone/exceptions/PineconeValidationException
+    #8 = String             #151          // Index-name or host is required for data plane operations
+    #9 = Methodref          #7.#152       // io/pinecone/exceptions/PineconeValidationException."<init>":(Ljava/lang/String;)V
+   #10 = Methodref          #28.#153      // io/pinecone/configs/PineconeConnection.buildChannel:(Ljava/lang/String;)Lio/grpc/ManagedChannel;
+   #11 = Methodref          #28.#154      // io/pinecone/configs/PineconeConnection.initialize:()V
+   #12 = Methodref          #155.#156     // io/grpc/ManagedChannel.getState:(Z)Lio/grpc/ConnectivityState;
+   #13 = InvokeDynamic      #0:#161       // #0:run:(Lio/pinecone/configs/PineconeConnection;)Ljava/lang/Runnable;
+   #14 = Methodref          #155.#162     // io/grpc/ManagedChannel.notifyWhenStateChanged:(Lio/grpc/ConnectivityState;Ljava/lang/Runnable;)V
+   #15 = Methodref          #28.#163      // io/pinecone/configs/PineconeConnection.assembleMetadata:(Lio/pinecone/configs/PineconeConfig;)Lio/grpc/Metadata;
+   #16 = Methodref          #28.#164      // io/pinecone/configs/PineconeConnection.generateBlockingStub:(Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+   #17 = Fieldref           #28.#165      // io/pinecone/configs/PineconeConnection.blockingStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+   #18 = Methodref          #28.#166      // io/pinecone/configs/PineconeConnection.generateAsyncStub:(Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+   #19 = Fieldref           #28.#167      // io/pinecone/configs/PineconeConnection.asyncStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+   #20 = Fieldref           #28.#168      // io/pinecone/configs/PineconeConnection.logger:Lorg/slf4j/Logger;
+   #21 = String             #169          // created new PineconeConnection for channel: {}
+   #22 = InterfaceMethodref #170.#171     // org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+   #23 = Methodref          #172.#173     // io/pinecone/proto/VectorServiceGrpc.newBlockingStub:(Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+   #24 = Class              #174          // io/grpc/ClientInterceptor
+   #25 = Methodref          #175.#176     // io/grpc/stub/MetadataUtils.newAttachHeadersInterceptor:(Lio/grpc/Metadata;)Lio/grpc/ClientInterceptor;
+   #26 = Methodref          #27.#177      // io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withInterceptors:([Lio/grpc/ClientInterceptor;)Lio/grpc/stub/AbstractStub;
+   #27 = Class              #178          // io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+   #28 = Class              #179          // io/pinecone/configs/PineconeConnection
+   #29 = Integer            64000000
+   #30 = Methodref          #27.#180      // io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withMaxInboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+   #31 = Methodref          #27.#181      // io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withMaxOutboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+   #32 = Methodref          #172.#182     // io/pinecone/proto/VectorServiceGrpc.newFutureStub:(Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+   #33 = Methodref          #34.#177      // io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withInterceptors:([Lio/grpc/ClientInterceptor;)Lio/grpc/stub/AbstractStub;
+   #34 = Class              #183          // io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+   #35 = Methodref          #34.#180      // io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withMaxInboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+   #36 = Methodref          #34.#181      // io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withMaxOutboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+   #37 = String             #184          // closing channel
+   #38 = InterfaceMethodref #170.#185     // org/slf4j/Logger.debug:(Ljava/lang/String;)V
+   #39 = Methodref          #155.#186     // io/grpc/ManagedChannel.shutdownNow:()Lio/grpc/ManagedChannel;
+   #40 = Long               5l
+   #42 = Fieldref           #187.#188     // java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+   #43 = Methodref          #155.#189     // io/grpc/ManagedChannel.awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+   #44 = Class              #190          // java/lang/InterruptedException
+   #45 = String             #191          // Channel shutdown interrupted before termination confirmed
+   #46 = InterfaceMethodref #170.#192     // org/slf4j/Logger.warn:(Ljava/lang/String;)V
+   #47 = String             #193          // channel connectivity state changed to {} for {}
+   #48 = InterfaceMethodref #170.#194     // org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+   #49 = Methodref          #28.#195      // io/pinecone/configs/PineconeConnection.formatEndpoint:(Ljava/lang/String;)Ljava/lang/String;
+   #50 = Methodref          #52.#196      // io/grpc/netty/NettyChannelBuilder.forTarget:(Ljava/lang/String;)Lio/grpc/netty/NettyChannelBuilder;
+   #51 = Methodref          #52.#197      // io/grpc/netty/NettyChannelBuilder.overrideAuthority:(Ljava/lang/String;)Lio/grpc/ManagedChannelBuilder;
+   #52 = Class              #198          // io/grpc/netty/NettyChannelBuilder
+   #53 = Fieldref           #199.#200     // io/grpc/netty/NegotiationType.TLS:Lio/grpc/netty/NegotiationType;
+   #54 = Methodref          #52.#201      // io/grpc/netty/NettyChannelBuilder.negotiationType:(Lio/grpc/netty/NegotiationType;)Lio/grpc/netty/NettyChannelBuilder;
+   #55 = Methodref          #202.#203     // io/grpc/netty/GrpcSslContexts.forClient:()Lio/netty/handler/ssl/SslContextBuilder;
+   #56 = Methodref          #204.#205     // io/netty/handler/ssl/SslContextBuilder.build:()Lio/netty/handler/ssl/SslContext;
+   #57 = Methodref          #52.#206      // io/grpc/netty/NettyChannelBuilder.sslContext:(Lio/netty/handler/ssl/SslContext;)Lio/grpc/netty/NettyChannelBuilder;
+   #58 = Class              #207          // javax/net/ssl/SSLException
+   #59 = Class              #208          // io/pinecone/exceptions/PineconeException
+   #60 = String             #209          // SSL error opening gRPC channel
+   #61 = Methodref          #59.#210      // io/pinecone/exceptions/PineconeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #62 = Methodref          #52.#211      // io/grpc/netty/NettyChannelBuilder.build:()Lio/grpc/ManagedChannel;
+   #63 = Class              #212          // io/grpc/Metadata
+   #64 = Methodref          #63.#142      // io/grpc/Metadata."<init>":()V
+   #65 = String             #213          // api-key
+   #66 = Fieldref           #63.#214      // io/grpc/Metadata.ASCII_STRING_MARSHALLER:Lio/grpc/Metadata$AsciiMarshaller;
+   #67 = Methodref          #215.#216     // io/grpc/Metadata$Key.of:(Ljava/lang/String;Lio/grpc/Metadata$AsciiMarshaller;)Lio/grpc/Metadata$Key;
+   #68 = Methodref          #144.#217     // io/pinecone/configs/PineconeConfig.getApiKey:()Ljava/lang/String;
+   #69 = Methodref          #63.#218      // io/grpc/Metadata.put:(Lio/grpc/Metadata$Key;Ljava/lang/Object;)V
+   #70 = String             #219          // User-Agent
+   #71 = Methodref          #144.#220     // io/pinecone/configs/PineconeConfig.getUserAgentGrpc:()Ljava/lang/String;
+   #72 = String             #221          // https?://
+   #73 = String             #222          //
+   #74 = Methodref          #148.#223     // java/lang/String.replaceFirst:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #75 = String             #224          // Index host cannot be null or empty
+   #76 = Methodref          #225.#226     // org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+   #77 = Class              #227          // java/lang/Object
+   #78 = Class              #228          // java/lang/AutoCloseable
+   #79 = Utf8               DEFAULT_MAX_MESSAGE_SIZE
+   #80 = Utf8               I
+   #81 = Utf8               ConstantValue
+   #82 = Utf8               logger
+   #83 = Utf8               Lorg/slf4j/Logger;
+   #84 = Utf8               config
+   #85 = Utf8               Lio/pinecone/configs/PineconeConfig;
+   #86 = Utf8               channel
+   #87 = Utf8               Lio/grpc/ManagedChannel;
+   #88 = Utf8               blockingStub
+   #89 = Utf8               VectorServiceBlockingStub
+   #90 = Utf8               InnerClasses
+   #91 = Utf8               Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+   #92 = Utf8               asyncStub
+   #93 = Utf8               VectorServiceFutureStub
+   #94 = Utf8               Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+   #95 = Utf8               <init>
+   #96 = Utf8               (Lio/pinecone/configs/PineconeConfig;)V
+   #97 = Utf8               Code
+   #98 = Utf8               LineNumberTable
+   #99 = Utf8               LocalVariableTable
+  #100 = Utf8               this
+  #101 = Utf8               Lio/pinecone/configs/PineconeConnection;
+  #102 = Utf8               StackMapTable
+  #103 = Class              #179          // io/pinecone/configs/PineconeConnection
+  #104 = Class              #229          // io/pinecone/configs/PineconeConfig
+  #105 = Utf8               initialize
+  #106 = Utf8               ()V
+  #107 = Utf8               metadata
+  #108 = Utf8               Lio/grpc/Metadata;
+  #109 = Utf8               generateBlockingStub
+  #110 = Utf8               (Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+  #111 = Utf8               generateAsyncStub
+  #112 = Utf8               (Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+  #113 = Utf8               close
+  #114 = Utf8               e
+  #115 = Utf8               Ljava/lang/InterruptedException;
+  #116 = Class              #190          // java/lang/InterruptedException
+  #117 = Utf8               getChannel
+  #118 = Utf8               ()Lio/grpc/ManagedChannel;
+  #119 = Utf8               getBlockingStub
+  #120 = Utf8               ()Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+  #121 = Utf8               getAsyncStub
+  #122 = Utf8               ()Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+  #123 = Utf8               onConnectivityStateChanged
+  #124 = Utf8               buildChannel
+  #125 = Utf8               (Ljava/lang/String;)Lio/grpc/ManagedChannel;
+  #126 = Utf8               Ljavax/net/ssl/SSLException;
+  #127 = Utf8               host
+  #128 = Utf8               Ljava/lang/String;
+  #129 = Utf8               endpoint
+  #130 = Utf8               builder
+  #131 = Utf8               Lio/grpc/netty/NettyChannelBuilder;
+  #132 = Class              #230          // java/lang/String
+  #133 = Class              #198          // io/grpc/netty/NettyChannelBuilder
+  #134 = Class              #207          // javax/net/ssl/SSLException
+  #135 = Utf8               assembleMetadata
+  #136 = Utf8               (Lio/pinecone/configs/PineconeConfig;)Lio/grpc/Metadata;
+  #137 = Utf8               formatEndpoint
+  #138 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #139 = Utf8               <clinit>
+  #140 = Utf8               SourceFile
+  #141 = Utf8               PineconeConnection.java
+  #142 = NameAndType        #95:#106      // "<init>":()V
+  #143 = NameAndType        #84:#85       // config:Lio/pinecone/configs/PineconeConfig;
+  #144 = Class              #229          // io/pinecone/configs/PineconeConfig
+  #145 = NameAndType        #231:#118     // getCustomManagedChannel:()Lio/grpc/ManagedChannel;
+  #146 = NameAndType        #86:#87       // channel:Lio/grpc/ManagedChannel;
+  #147 = NameAndType        #232:#233     // getHost:()Ljava/lang/String;
+  #148 = Class              #230          // java/lang/String
+  #149 = NameAndType        #234:#235     // isEmpty:()Z
+  #150 = Utf8               io/pinecone/exceptions/PineconeValidationException
+  #151 = Utf8               Index-name or host is required for data plane operations
+  #152 = NameAndType        #95:#236      // "<init>":(Ljava/lang/String;)V
+  #153 = NameAndType        #124:#125     // buildChannel:(Ljava/lang/String;)Lio/grpc/ManagedChannel;
+  #154 = NameAndType        #105:#106     // initialize:()V
+  #155 = Class              #237          // io/grpc/ManagedChannel
+  #156 = NameAndType        #238:#239     // getState:(Z)Lio/grpc/ConnectivityState;
+  #157 = Utf8               BootstrapMethods
+  #158 = MethodHandle       6:#240        // REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #159 = MethodType         #106          //  ()V
+  #160 = MethodHandle       7:#241        // REF_invokeSpecial io/pinecone/configs/PineconeConnection.onConnectivityStateChanged:()V
+  #161 = NameAndType        #242:#243     // run:(Lio/pinecone/configs/PineconeConnection;)Ljava/lang/Runnable;
+  #162 = NameAndType        #244:#245     // notifyWhenStateChanged:(Lio/grpc/ConnectivityState;Ljava/lang/Runnable;)V
+  #163 = NameAndType        #135:#136     // assembleMetadata:(Lio/pinecone/configs/PineconeConfig;)Lio/grpc/Metadata;
+  #164 = NameAndType        #109:#110     // generateBlockingStub:(Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+  #165 = NameAndType        #88:#91       // blockingStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+  #166 = NameAndType        #111:#112     // generateAsyncStub:(Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+  #167 = NameAndType        #92:#94       // asyncStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+  #168 = NameAndType        #82:#83       // logger:Lorg/slf4j/Logger;
+  #169 = Utf8               created new PineconeConnection for channel: {}
+  #170 = Class              #246          // org/slf4j/Logger
+  #171 = NameAndType        #247:#248     // debug:(Ljava/lang/String;Ljava/lang/Object;)V
+  #172 = Class              #249          // io/pinecone/proto/VectorServiceGrpc
+  #173 = NameAndType        #250:#251     // newBlockingStub:(Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+  #174 = Utf8               io/grpc/ClientInterceptor
+  #175 = Class              #252          // io/grpc/stub/MetadataUtils
+  #176 = NameAndType        #253:#254     // newAttachHeadersInterceptor:(Lio/grpc/Metadata;)Lio/grpc/ClientInterceptor;
+  #177 = NameAndType        #255:#256     // withInterceptors:([Lio/grpc/ClientInterceptor;)Lio/grpc/stub/AbstractStub;
+  #178 = Utf8               io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+  #179 = Utf8               io/pinecone/configs/PineconeConnection
+  #180 = NameAndType        #257:#258     // withMaxInboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+  #181 = NameAndType        #259:#258     // withMaxOutboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+  #182 = NameAndType        #260:#261     // newFutureStub:(Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+  #183 = Utf8               io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+  #184 = Utf8               closing channel
+  #185 = NameAndType        #247:#236     // debug:(Ljava/lang/String;)V
+  #186 = NameAndType        #262:#118     // shutdownNow:()Lio/grpc/ManagedChannel;
+  #187 = Class              #263          // java/util/concurrent/TimeUnit
+  #188 = NameAndType        #264:#265     // SECONDS:Ljava/util/concurrent/TimeUnit;
+  #189 = NameAndType        #266:#267     // awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+  #190 = Utf8               java/lang/InterruptedException
+  #191 = Utf8               Channel shutdown interrupted before termination confirmed
+  #192 = NameAndType        #268:#236     // warn:(Ljava/lang/String;)V
+  #193 = Utf8               channel connectivity state changed to {} for {}
+  #194 = NameAndType        #247:#269     // debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #195 = NameAndType        #137:#138     // formatEndpoint:(Ljava/lang/String;)Ljava/lang/String;
+  #196 = NameAndType        #270:#271     // forTarget:(Ljava/lang/String;)Lio/grpc/netty/NettyChannelBuilder;
+  #197 = NameAndType        #272:#273     // overrideAuthority:(Ljava/lang/String;)Lio/grpc/ManagedChannelBuilder;
+  #198 = Utf8               io/grpc/netty/NettyChannelBuilder
+  #199 = Class              #274          // io/grpc/netty/NegotiationType
+  #200 = NameAndType        #275:#276     // TLS:Lio/grpc/netty/NegotiationType;
+  #201 = NameAndType        #277:#278     // negotiationType:(Lio/grpc/netty/NegotiationType;)Lio/grpc/netty/NettyChannelBuilder;
+  #202 = Class              #279          // io/grpc/netty/GrpcSslContexts
+  #203 = NameAndType        #280:#281     // forClient:()Lio/netty/handler/ssl/SslContextBuilder;
+  #204 = Class              #282          // io/netty/handler/ssl/SslContextBuilder
+  #205 = NameAndType        #283:#284     // build:()Lio/netty/handler/ssl/SslContext;
+  #206 = NameAndType        #285:#286     // sslContext:(Lio/netty/handler/ssl/SslContext;)Lio/grpc/netty/NettyChannelBuilder;
+  #207 = Utf8               javax/net/ssl/SSLException
+  #208 = Utf8               io/pinecone/exceptions/PineconeException
+  #209 = Utf8               SSL error opening gRPC channel
+  #210 = NameAndType        #95:#287      // "<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+  #211 = NameAndType        #283:#118     // build:()Lio/grpc/ManagedChannel;
+  #212 = Utf8               io/grpc/Metadata
+  #213 = Utf8               api-key
+  #214 = NameAndType        #288:#291     // ASCII_STRING_MARSHALLER:Lio/grpc/Metadata$AsciiMarshaller;
+  #215 = Class              #292          // io/grpc/Metadata$Key
+  #216 = NameAndType        #294:#295     // of:(Ljava/lang/String;Lio/grpc/Metadata$AsciiMarshaller;)Lio/grpc/Metadata$Key;
+  #217 = NameAndType        #296:#233     // getApiKey:()Ljava/lang/String;
+  #218 = NameAndType        #297:#298     // put:(Lio/grpc/Metadata$Key;Ljava/lang/Object;)V
+  #219 = Utf8               User-Agent
+  #220 = NameAndType        #299:#233     // getUserAgentGrpc:()Ljava/lang/String;
+  #221 = Utf8               https?://
+  #222 = Utf8
+  #223 = NameAndType        #300:#301     // replaceFirst:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #224 = Utf8               Index host cannot be null or empty
+  #225 = Class              #302          // org/slf4j/LoggerFactory
+  #226 = NameAndType        #303:#304     // getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+  #227 = Utf8               java/lang/Object
+  #228 = Utf8               java/lang/AutoCloseable
+  #229 = Utf8               io/pinecone/configs/PineconeConfig
+  #230 = Utf8               java/lang/String
+  #231 = Utf8               getCustomManagedChannel
+  #232 = Utf8               getHost
+  #233 = Utf8               ()Ljava/lang/String;
+  #234 = Utf8               isEmpty
+  #235 = Utf8               ()Z
+  #236 = Utf8               (Ljava/lang/String;)V
+  #237 = Utf8               io/grpc/ManagedChannel
+  #238 = Utf8               getState
+  #239 = Utf8               (Z)Lio/grpc/ConnectivityState;
+  #240 = Methodref          #305.#306     // java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #241 = Methodref          #28.#307      // io/pinecone/configs/PineconeConnection.onConnectivityStateChanged:()V
+  #242 = Utf8               run
+  #243 = Utf8               (Lio/pinecone/configs/PineconeConnection;)Ljava/lang/Runnable;
+  #244 = Utf8               notifyWhenStateChanged
+  #245 = Utf8               (Lio/grpc/ConnectivityState;Ljava/lang/Runnable;)V
+  #246 = Utf8               org/slf4j/Logger
+  #247 = Utf8               debug
+  #248 = Utf8               (Ljava/lang/String;Ljava/lang/Object;)V
+  #249 = Utf8               io/pinecone/proto/VectorServiceGrpc
+  #250 = Utf8               newBlockingStub
+  #251 = Utf8               (Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+  #252 = Utf8               io/grpc/stub/MetadataUtils
+  #253 = Utf8               newAttachHeadersInterceptor
+  #254 = Utf8               (Lio/grpc/Metadata;)Lio/grpc/ClientInterceptor;
+  #255 = Utf8               withInterceptors
+  #256 = Utf8               ([Lio/grpc/ClientInterceptor;)Lio/grpc/stub/AbstractStub;
+  #257 = Utf8               withMaxInboundMessageSize
+  #258 = Utf8               (I)Lio/grpc/stub/AbstractStub;
+  #259 = Utf8               withMaxOutboundMessageSize
+  #260 = Utf8               newFutureStub
+  #261 = Utf8               (Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+  #262 = Utf8               shutdownNow
+  #263 = Utf8               java/util/concurrent/TimeUnit
+  #264 = Utf8               SECONDS
+  #265 = Utf8               Ljava/util/concurrent/TimeUnit;
+  #266 = Utf8               awaitTermination
+  #267 = Utf8               (JLjava/util/concurrent/TimeUnit;)Z
+  #268 = Utf8               warn
+  #269 = Utf8               (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #270 = Utf8               forTarget
+  #271 = Utf8               (Ljava/lang/String;)Lio/grpc/netty/NettyChannelBuilder;
+  #272 = Utf8               overrideAuthority
+  #273 = Utf8               (Ljava/lang/String;)Lio/grpc/ManagedChannelBuilder;
+  #274 = Utf8               io/grpc/netty/NegotiationType
+  #275 = Utf8               TLS
+  #276 = Utf8               Lio/grpc/netty/NegotiationType;
+  #277 = Utf8               negotiationType
+  #278 = Utf8               (Lio/grpc/netty/NegotiationType;)Lio/grpc/netty/NettyChannelBuilder;
+  #279 = Utf8               io/grpc/netty/GrpcSslContexts
+  #280 = Utf8               forClient
+  #281 = Utf8               ()Lio/netty/handler/ssl/SslContextBuilder;
+  #282 = Utf8               io/netty/handler/ssl/SslContextBuilder
+  #283 = Utf8               build
+  #284 = Utf8               ()Lio/netty/handler/ssl/SslContext;
+  #285 = Utf8               sslContext
+  #286 = Utf8               (Lio/netty/handler/ssl/SslContext;)Lio/grpc/netty/NettyChannelBuilder;
+  #287 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;)V
+  #288 = Utf8               ASCII_STRING_MARSHALLER
+  #289 = Class              #308          // io/grpc/Metadata$AsciiMarshaller
+  #290 = Utf8               AsciiMarshaller
+  #291 = Utf8               Lio/grpc/Metadata$AsciiMarshaller;
+  #292 = Utf8               io/grpc/Metadata$Key
+  #293 = Utf8               Key
+  #294 = Utf8               of
+  #295 = Utf8               (Ljava/lang/String;Lio/grpc/Metadata$AsciiMarshaller;)Lio/grpc/Metadata$Key;
+  #296 = Utf8               getApiKey
+  #297 = Utf8               put
+  #298 = Utf8               (Lio/grpc/Metadata$Key;Ljava/lang/Object;)V
+  #299 = Utf8               getUserAgentGrpc
+  #300 = Utf8               replaceFirst
+  #301 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #302 = Utf8               org/slf4j/LoggerFactory
+  #303 = Utf8               getLogger
+  #304 = Utf8               (Ljava/lang/Class;)Lorg/slf4j/Logger;
+  #305 = Class              #309          // java/lang/invoke/LambdaMetafactory
+  #306 = NameAndType        #310:#313     // metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #307 = NameAndType        #123:#106     // onConnectivityStateChanged:()V
+  #308 = Utf8               io/grpc/Metadata$AsciiMarshaller
+  #309 = Utf8               java/lang/invoke/LambdaMetafactory
+  #310 = Utf8               metafactory
+  #311 = Class              #315          // java/lang/invoke/MethodHandles$Lookup
+  #312 = Utf8               Lookup
+  #313 = Utf8               (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+  #314 = Class              #316          // java/lang/invoke/MethodHandles
+  #315 = Utf8               java/lang/invoke/MethodHandles$Lookup
+  #316 = Utf8               java/lang/invoke/MethodHandles
+{
+  private static final int DEFAULT_MAX_MESSAGE_SIZE;
+    descriptor: I
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: int 64000000
+
+  private static final org.slf4j.Logger logger;
+    descriptor: Lorg/slf4j/Logger;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private final io.pinecone.configs.PineconeConfig config;
+    descriptor: Lio/pinecone/configs/PineconeConfig;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  final io.grpc.ManagedChannel channel;
+    descriptor: Lio/grpc/ManagedChannel;
+    flags: (0x0010) ACC_FINAL
+
+  private io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub blockingStub;
+    descriptor: Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+    flags: (0x0002) ACC_PRIVATE
+
+  private io.pinecone.proto.VectorServiceGrpc$VectorServiceFutureStub asyncStub;
+    descriptor: Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+    flags: (0x0002) ACC_PRIVATE
+
+  public io.pinecone.configs.PineconeConnection(io.pinecone.configs.PineconeConfig);
+    descriptor: (Lio/pinecone/configs/PineconeConfig;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #2                  // Field config:Lio/pinecone/configs/PineconeConfig;
+         9: aload_1
+        10: invokevirtual #3                  // Method io/pinecone/configs/PineconeConfig.getCustomManagedChannel:()Lio/grpc/ManagedChannel;
+        13: ifnull        27
+        16: aload_0
+        17: aload_1
+        18: invokevirtual #3                  // Method io/pinecone/configs/PineconeConfig.getCustomManagedChannel:()Lio/grpc/ManagedChannel;
+        21: putfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+        24: goto          65
+        27: aload_1
+        28: invokevirtual #5                  // Method io/pinecone/configs/PineconeConfig.getHost:()Ljava/lang/String;
+        31: ifnull        44
+        34: aload_1
+        35: invokevirtual #5                  // Method io/pinecone/configs/PineconeConfig.getHost:()Ljava/lang/String;
+        38: invokevirtual #6                  // Method java/lang/String.isEmpty:()Z
+        41: ifeq          54
+        44: new           #7                  // class io/pinecone/exceptions/PineconeValidationException
+        47: dup
+        48: ldc           #8                  // String Index-name or host is required for data plane operations
+        50: invokespecial #9                  // Method io/pinecone/exceptions/PineconeValidationException."<init>":(Ljava/lang/String;)V
+        53: athrow
+        54: aload_0
+        55: aload_1
+        56: invokevirtual #5                  // Method io/pinecone/configs/PineconeConfig.getHost:()Ljava/lang/String;
+        59: invokestatic  #10                 // Method buildChannel:(Ljava/lang/String;)Lio/grpc/ManagedChannel;
+        62: putfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+        65: aload_0
+        66: invokespecial #11                 // Method initialize:()V
+        69: return
+      LineNumberTable:
+        line 68: 0
+        line 69: 4
+        line 70: 9
+        line 71: 16
+        line 73: 27
+        line 74: 44
+        line 76: 54
+        line 78: 65
+        line 79: 69
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      70     0  this   Lio/pinecone/configs/PineconeConnection;
+            0      70     1 config   Lio/pinecone/configs/PineconeConfig;
+      StackMapTable: number_of_entries = 4
+        frame_type = 255 /* full_frame */
+          offset_delta = 27
+          locals = [ class io/pinecone/configs/PineconeConnection, class io/pinecone/configs/PineconeConfig ]
+          stack = []
+        frame_type = 16 /* same */
+        frame_type = 9 /* same */
+        frame_type = 10 /* same */
+
+  private void initialize();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=2, args_size=1
+         0: aload_0
+         1: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+         4: aload_0
+         5: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+         8: iconst_0
+         9: invokevirtual #12                 // Method io/grpc/ManagedChannel.getState:(Z)Lio/grpc/ConnectivityState;
+        12: aload_0
+        13: invokedynamic #13,  0             // InvokeDynamic #0:run:(Lio/pinecone/configs/PineconeConnection;)Ljava/lang/Runnable;
+        18: invokevirtual #14                 // Method io/grpc/ManagedChannel.notifyWhenStateChanged:(Lio/grpc/ConnectivityState;Ljava/lang/Runnable;)V
+        21: aload_0
+        22: getfield      #2                  // Field config:Lio/pinecone/configs/PineconeConfig;
+        25: invokestatic  #15                 // Method assembleMetadata:(Lio/pinecone/configs/PineconeConfig;)Lio/grpc/Metadata;
+        28: astore_1
+        29: aload_0
+        30: aload_0
+        31: aload_1
+        32: invokespecial #16                 // Method generateBlockingStub:(Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+        35: putfield      #17                 // Field blockingStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+        38: aload_0
+        39: aload_0
+        40: aload_1
+        41: invokespecial #18                 // Method generateAsyncStub:(Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+        44: putfield      #19                 // Field asyncStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+        47: getstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+        50: ldc           #21                 // String created new PineconeConnection for channel: {}
+        52: aload_0
+        53: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+        56: invokeinterface #22,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+        61: return
+      LineNumberTable:
+        line 82: 0
+        line 83: 21
+        line 84: 29
+        line 85: 38
+        line 86: 47
+        line 87: 61
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      62     0  this   Lio/pinecone/configs/PineconeConnection;
+           29      33     1 metadata   Lio/grpc/Metadata;
+
+  private io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub generateBlockingStub(io.grpc.Metadata);
+    descriptor: (Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=5, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+         4: invokestatic  #23                 // Method io/pinecone/proto/VectorServiceGrpc.newBlockingStub:(Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+         7: iconst_1
+         8: anewarray     #24                 // class io/grpc/ClientInterceptor
+        11: dup
+        12: iconst_0
+        13: aload_1
+        14: invokestatic  #25                 // Method io/grpc/stub/MetadataUtils.newAttachHeadersInterceptor:(Lio/grpc/Metadata;)Lio/grpc/ClientInterceptor;
+        17: aastore
+        18: invokevirtual #26                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withInterceptors:([Lio/grpc/ClientInterceptor;)Lio/grpc/stub/AbstractStub;
+        21: checkcast     #27                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+        24: ldc           #29                 // int 64000000
+        26: invokevirtual #30                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withMaxInboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+        29: checkcast     #27                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+        32: ldc           #29                 // int 64000000
+        34: invokevirtual #31                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withMaxOutboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+        37: checkcast     #27                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+        40: areturn
+      LineNumberTable:
+        line 90: 0
+        line 91: 4
+        line 92: 14
+        line 93: 26
+        line 94: 34
+        line 90: 40
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lio/pinecone/configs/PineconeConnection;
+            0      41     1 metadata   Lio/grpc/Metadata;
+
+  private io.pinecone.proto.VectorServiceGrpc$VectorServiceFutureStub generateAsyncStub(io.grpc.Metadata);
+    descriptor: (Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=5, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+         4: invokestatic  #32                 // Method io/pinecone/proto/VectorServiceGrpc.newFutureStub:(Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+         7: iconst_1
+         8: anewarray     #24                 // class io/grpc/ClientInterceptor
+        11: dup
+        12: iconst_0
+        13: aload_1
+        14: invokestatic  #25                 // Method io/grpc/stub/MetadataUtils.newAttachHeadersInterceptor:(Lio/grpc/Metadata;)Lio/grpc/ClientInterceptor;
+        17: aastore
+        18: invokevirtual #33                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withInterceptors:([Lio/grpc/ClientInterceptor;)Lio/grpc/stub/AbstractStub;
+        21: checkcast     #34                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+        24: ldc           #29                 // int 64000000
+        26: invokevirtual #35                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withMaxInboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+        29: checkcast     #34                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+        32: ldc           #29                 // int 64000000
+        34: invokevirtual #36                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withMaxOutboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+        37: checkcast     #34                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+        40: areturn
+      LineNumberTable:
+        line 98: 0
+        line 99: 4
+        line 100: 14
+        line 101: 26
+        line 102: 34
+        line 98: 40
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lio/pinecone/configs/PineconeConnection;
+            0      41     1 metadata   Lio/grpc/Metadata;
+
+  public void close();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=1
+         0: getstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+         3: ldc           #37                 // String closing channel
+         5: invokeinterface #38,  2           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;)V
+        10: aload_0
+        11: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+        14: invokevirtual #39                 // Method io/grpc/ManagedChannel.shutdownNow:()Lio/grpc/ManagedChannel;
+        17: ldc2_w        #40                 // long 5l
+        20: getstatic     #42                 // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+        23: invokevirtual #43                 // Method io/grpc/ManagedChannel.awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+        26: pop
+        27: goto          41
+        30: astore_1
+        31: getstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+        34: ldc           #45                 // String Channel shutdown interrupted before termination confirmed
+        36: invokeinterface #46,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+        41: return
+      Exception table:
+         from    to  target type
+             0    27    30   Class java/lang/InterruptedException
+      LineNumberTable:
+        line 113: 0
+        line 114: 10
+        line 117: 27
+        line 115: 30
+        line 116: 31
+        line 118: 41
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           31      10     1     e   Ljava/lang/InterruptedException;
+            0      42     0  this   Lio/pinecone/configs/PineconeConnection;
+      StackMapTable: number_of_entries = 2
+        frame_type = 94 /* same_locals_1_stack_item */
+          stack = [ class java/lang/InterruptedException ]
+        frame_type = 10 /* same */
+
+  public io.grpc.ManagedChannel getChannel();
+    descriptor: ()Lio/grpc/ManagedChannel;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+         4: areturn
+      LineNumberTable:
+        line 124: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lio/pinecone/configs/PineconeConnection;
+
+  public io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub getBlockingStub();
+    descriptor: ()Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #17                 // Field blockingStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+         4: areturn
+      LineNumberTable:
+        line 132: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lio/pinecone/configs/PineconeConnection;
+
+  public io.pinecone.proto.VectorServiceGrpc$VectorServiceFutureStub getAsyncStub();
+    descriptor: ()Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #19                 // Field asyncStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+         4: areturn
+      LineNumberTable:
+        line 140: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lio/pinecone/configs/PineconeConnection;
+
+  private void onConnectivityStateChanged();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=1, args_size=1
+         0: getstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+         3: ldc           #47                 // String channel connectivity state changed to {} for {}
+         5: aload_0
+         6: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+         9: iconst_0
+        10: invokevirtual #12                 // Method io/grpc/ManagedChannel.getState:(Z)Lio/grpc/ConnectivityState;
+        13: aload_0
+        14: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+        17: invokeinterface #48,  4           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        22: return
+      LineNumberTable:
+        line 144: 0
+        line 145: 10
+        line 144: 17
+        line 146: 22
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      23     0  this   Lio/pinecone/configs/PineconeConnection;
+
+  public static io.grpc.ManagedChannel buildChannel(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lio/grpc/ManagedChannel;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=4, args_size=1
+         0: aload_0
+         1: invokestatic  #49                 // Method formatEndpoint:(Ljava/lang/String;)Ljava/lang/String;
+         4: astore_1
+         5: aload_1
+         6: invokestatic  #50                 // Method io/grpc/netty/NettyChannelBuilder.forTarget:(Ljava/lang/String;)Lio/grpc/netty/NettyChannelBuilder;
+         9: astore_2
+        10: aload_2
+        11: aload_1
+        12: invokevirtual #51                 // Method io/grpc/netty/NettyChannelBuilder.overrideAuthority:(Ljava/lang/String;)Lio/grpc/ManagedChannelBuilder;
+        15: checkcast     #52                 // class io/grpc/netty/NettyChannelBuilder
+        18: getstatic     #53                 // Field io/grpc/netty/NegotiationType.TLS:Lio/grpc/netty/NegotiationType;
+        21: invokevirtual #54                 // Method io/grpc/netty/NettyChannelBuilder.negotiationType:(Lio/grpc/netty/NegotiationType;)Lio/grpc/netty/NettyChannelBuilder;
+        24: invokestatic  #55                 // Method io/grpc/netty/GrpcSslContexts.forClient:()Lio/netty/handler/ssl/SslContextBuilder;
+        27: invokevirtual #56                 // Method io/netty/handler/ssl/SslContextBuilder.build:()Lio/netty/handler/ssl/SslContext;
+        30: invokevirtual #57                 // Method io/grpc/netty/NettyChannelBuilder.sslContext:(Lio/netty/handler/ssl/SslContext;)Lio/grpc/netty/NettyChannelBuilder;
+        33: astore_2
+        34: goto          49
+        37: astore_3
+        38: new           #59                 // class io/pinecone/exceptions/PineconeException
+        41: dup
+        42: ldc           #60                 // String SSL error opening gRPC channel
+        44: aload_3
+        45: invokespecial #61                 // Method io/pinecone/exceptions/PineconeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        48: athrow
+        49: aload_2
+        50: invokevirtual #62                 // Method io/grpc/netty/NettyChannelBuilder.build:()Lio/grpc/ManagedChannel;
+        53: areturn
+      Exception table:
+         from    to  target type
+            10    34    37   Class javax/net/ssl/SSLException
+      LineNumberTable:
+        line 149: 0
+        line 150: 5
+        line 153: 10
+        line 154: 21
+        line 155: 24
+        line 158: 34
+        line 156: 37
+        line 157: 38
+        line 160: 49
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           38      11     3     e   Ljavax/net/ssl/SSLException;
+            0      54     0  host   Ljava/lang/String;
+            5      49     1 endpoint   Ljava/lang/String;
+           10      44     2 builder   Lio/grpc/netty/NettyChannelBuilder;
+      StackMapTable: number_of_entries = 2
+        frame_type = 255 /* full_frame */
+          offset_delta = 37
+          locals = [ class java/lang/String, class java/lang/String, class io/grpc/netty/NettyChannelBuilder ]
+          stack = [ class javax/net/ssl/SSLException ]
+        frame_type = 11 /* same */
+
+  private static io.grpc.Metadata assembleMetadata(io.pinecone.configs.PineconeConfig);
+    descriptor: (Lio/pinecone/configs/PineconeConfig;)Lio/grpc/Metadata;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=1
+         0: new           #63                 // class io/grpc/Metadata
+         3: dup
+         4: invokespecial #64                 // Method io/grpc/Metadata."<init>":()V
+         7: astore_1
+         8: aload_1
+         9: ldc           #65                 // String api-key
+        11: getstatic     #66                 // Field io/grpc/Metadata.ASCII_STRING_MARSHALLER:Lio/grpc/Metadata$AsciiMarshaller;
+        14: invokestatic  #67                 // Method io/grpc/Metadata$Key.of:(Ljava/lang/String;Lio/grpc/Metadata$AsciiMarshaller;)Lio/grpc/Metadata$Key;
+        17: aload_0
+        18: invokevirtual #68                 // Method io/pinecone/configs/PineconeConfig.getApiKey:()Ljava/lang/String;
+        21: invokevirtual #69                 // Method io/grpc/Metadata.put:(Lio/grpc/Metadata$Key;Ljava/lang/Object;)V
+        24: aload_1
+        25: ldc           #70                 // String User-Agent
+        27: getstatic     #66                 // Field io/grpc/Metadata.ASCII_STRING_MARSHALLER:Lio/grpc/Metadata$AsciiMarshaller;
+        30: invokestatic  #67                 // Method io/grpc/Metadata$Key.of:(Ljava/lang/String;Lio/grpc/Metadata$AsciiMarshaller;)Lio/grpc/Metadata$Key;
+        33: aload_0
+        34: invokevirtual #71                 // Method io/pinecone/configs/PineconeConfig.getUserAgentGrpc:()Ljava/lang/String;
+        37: invokevirtual #69                 // Method io/grpc/Metadata.put:(Lio/grpc/Metadata$Key;Ljava/lang/Object;)V
+        40: aload_1
+        41: areturn
+      LineNumberTable:
+        line 164: 0
+        line 165: 8
+        line 166: 24
+        line 167: 40
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0 config   Lio/pinecone/configs/PineconeConfig;
+            8      34     1 metadata   Lio/grpc/Metadata;
+
+  public static java.lang.String formatEndpoint(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: ifnull        20
+         4: aload_0
+         5: invokevirtual #6                  // Method java/lang/String.isEmpty:()Z
+         8: ifne          20
+        11: aload_0
+        12: ldc           #72                 // String https?://
+        14: ldc           #73                 // String
+        16: invokevirtual #74                 // Method java/lang/String.replaceFirst:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        19: areturn
+        20: new           #7                  // class io/pinecone/exceptions/PineconeValidationException
+        23: dup
+        24: ldc           #75                 // String Index host cannot be null or empty
+        26: invokespecial #9                  // Method io/pinecone/exceptions/PineconeValidationException."<init>":(Ljava/lang/String;)V
+        29: athrow
+      LineNumberTable:
+        line 171: 0
+        line 172: 11
+        line 174: 20
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      30     0  host   Ljava/lang/String;
+      StackMapTable: number_of_entries = 1
+        frame_type = 20 /* same */
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: ldc           #28                 // class io/pinecone/configs/PineconeConnection
+         2: invokestatic  #76                 // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+         5: putstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+         8: return
+      LineNumberTable:
+        line 45: 0
+}
+SourceFile: "PineconeConnection.java"
+InnerClasses:
+  public static final #89= #27 of #172;   // VectorServiceBlockingStub=class io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub of class io/pinecone/proto/VectorServiceGrpc
+  public static final #93= #34 of #172;   // VectorServiceFutureStub=class io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub of class io/pinecone/proto/VectorServiceGrpc
+  public static #290= #289 of #63;        // AsciiMarshaller=class io/grpc/Metadata$AsciiMarshaller of class io/grpc/Metadata
+  public static abstract #293= #215 of #63; // Key=class io/grpc/Metadata$Key of class io/grpc/Metadata
+  public static final #312= #311 of #314; // Lookup=class java/lang/invoke/MethodHandles$Lookup of class java/lang/invoke/MethodHandles
+BootstrapMethods:
+  0: #158 REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;
+    Method arguments:
+      #159 ()V
+      #160 REF_invokeSpecial io/pinecone/configs/PineconeConnection.onConnectivityStateChanged:()V
+      #159 ()V

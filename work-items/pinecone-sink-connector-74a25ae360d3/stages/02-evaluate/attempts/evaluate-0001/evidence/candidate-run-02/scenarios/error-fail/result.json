@@ -1,0 +1,47 @@
+{
+  "events" : [ {
+    "namespace" : "error-fail",
+    "vectors" : [ {
+      "id" : "recover",
+      "values" : [ 0.25 ],
+      "metadata" : { }
+    } ],
+    "started_at" : 1.7919681724507728E9,
+    "api_key_present" : true,
+    "outcome" : "UNAVAILABLE",
+    "delay_ms" : 0,
+    "completed_at" : 1.791968172450784E9
+  }, {
+    "namespace" : "error-fail",
+    "vectors" : [ {
+      "id" : "recover",
+      "values" : [ 0.25 ],
+      "metadata" : { }
+    } ],
+    "started_at" : 1.7919681742211208E9,
+    "api_key_present" : true,
+    "outcome" : "OK",
+    "delay_ms" : 0,
+    "completed_at" : 1.7919681742211244E9
+  } ],
+  "failed_status" : {
+    "name" : "error-fail",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "FAILED",
+      "worker_id" : "connect:8083",
+      "trace" : "org.apache.kafka.connect.errors.ConnectException: Exiting WorkerSinkTask due to unrecoverable exception.\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:636)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)\n\tat org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)\n\tat org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: org.apache.kafka.connect.errors.ConnectException: Failed to upsert data:\n\tat io.confluent.connect.pinecone.PineconeSinkTask.handleException(PineconeSinkTask.java:175)\n\tat io.confluent.connect.pinecone.PineconeSinkTask.put(PineconeSinkTask.java:146)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)\n\t... 11 more\nCaused by: io.grpc.StatusRuntimeException: UNAVAILABLE: fixture injected temporary failure\n\tat io.grpc.stub.ClientCalls.toStatusRuntimeException(ClientCalls.java:268)\n\tat io.grpc.stub.ClientCalls.getUnchecked(ClientCalls.java:249)\n\tat io.grpc.stub.ClientCalls.blockingUnaryCall(ClientCalls.java:167)\n\tat io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub.upsert(VectorServiceGrpc.java:537)\n\tat io.confluent.connect.pinecone.PineconeSinkTask.put(PineconeSinkTask.java:141)\n\t... 12 more\n"
+    } ],
+    "type" : "sink"
+  },
+  "offsets" : {
+    "error-fail-0" : 1
+  },
+  "scenario_id" : "error-fail",
+  "status" : "BASELINE_PASSED",
+  "observed_at" : "2026-10-14T08:56:16.527451Z"
+}

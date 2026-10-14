@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/gson-fire-1.8.5.jar",
+  "coordinate_candidate": "io.gsonfire:gson-fire:1.8.5",
+  "classifier": "",
+  "candidate_source": "embedded_pom_properties",
+  "evaluate_classification": "public_dependency",
+  "original_sha256": "b542cc6976461524ea2afc097e6b714edade1eb50b3a65ca53644fff981cae12",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/io/gsonfire/gson-fire/1.8.5/gson-fire-1.8.5.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "5853",
+        "result": "available",
+        "sha256": "a158f0b8bf494bd3e563f6021e6133c4622cddb2a34f97e7f5b9b19cd9d8ef24",
+        "bytes": 5853,
+        "pom_text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0</modelVersion>\n\n    <groupId>io.gsonfire</groupId>\n    <artifactId>gson-fire</artifactId>\n    <version>1.8.5</version>\n\n    <name>Gson on Fire!</name>\n    <description>\n        A java library that adds some very useful features to Gson, like Date serializing to unix timestamp or RFC3339, method (getter) serialization, pre and post processors and many more. Check out the documentation to learn how to use it!\n    </description>\n    <url>http://gsonfire.io</url>\n\n    <licenses>\n        <license>\n            <name>Apache-2.0</name>\n            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>\n            <distribution>repo</distribution>\n        </license>\n    </licenses>\n\n    <developers>\n        <developer>\n            <name>Julio Viera</name>\n            <email>julio.viera@gmail.com</email>\n            <organizationUrl>https://github.com/julman99</organizationUrl>\n        </developer>\n    </developers>\n\n    <scm>\n        <connection>scm:git:git@github.com:julman99/gson-fire.git</connection>\n        <developerConnection>scm:git:git@github.com:julman99/gson-fire.git</developerConnection>\n        <url>git@github.com:julman99/gson-fire.git</url>\n    </scm>\n\n    <build>\n        <plugins>\n        \t<plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <version>3.1</version>\n                <configuration>\n                    <source>1.6</source>\n                    <target>1.6</target>\n                </configuration>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-jar-plugin</artifactId>\n                <version>2.2</version>\n                <configuration>\n                    <archive>\n                        <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>\n                    </archive>\n                </configuration>\n                <executions>\n                    <execution>\n                        <goals>\n                            <goal>test-jar</goal>\n                        </goals>\n                    </execution>\n                </executions>\n            </plugin>\n            <plugin>\n                <groupId>org.apache.maven.plugins</groupId>\n                <artifactId>maven-gpg-plugin</artifactId>\n                <version>1.6</version>\n                <configuration>\n                    <keyname>CEEEC86D352AE2382EB7B3C278D3BC71ED7A3073</keyname>\n                </configuration>\n                <executions>\n                    <execution>\n                        <id>sign-artifacts</id>\n                        <phase>deploy</phase>\n                        <goals>\n                            <goal>sign</goal>\n                        </goals>\n                    </execution>\n                </executions>\n            </plugin>\n            <plugin>\n                <artifactId>maven-source-plugin</artifactId>\n                <version>2.2.1</version>\n                <executions>\n                    <execution>\n                        <id>attach-sources</id>\n                        <goals><goal>jar-no-fork</goal></goals>\n                    </execution>\n                </executions>\n            </plugin>\n            <plugin>\n                <artifactId>maven-javadoc-plugin</artifactId>\n                <version>2.9.1</version>\n                <executions>\n                    <execution>\n                        <id>attach-javadocs</id>\n                        <goals><goal>jar</goal></goals>\n                        <configuration>\n                            <additionalparam>-Xdoclint:none</additionalparam>\n                        </configuration>\n                    </execution>\n                </executions>\n            </plugin>\n            <plugin>\n                <groupId>org.sonatype.plugins</groupId>\n                <artifactId>nexus-staging-maven-plugin</artifactId>\n                <version>1.6.2</version>\n                <extensions>true</extensions>\n                <configuration>\n                    <serverId>ossrh</serverId>\n                    <nexusUrl>https://oss.sonatype.org/</nexusUrl>\n                    <autoReleaseAfterClose>true</autoReleaseAfterClose>\n                </configuration>\n            </plugin>\n            <plugin>\n                <groupId>biz.aQute.bnd</groupId>\n                <artifactId>bnd-maven-plugin</artifactId>\n                <executions>\n                    <execution>\n                        <goals>\n                            <goal>bnd-process</goal>\n                        </goals>\n                    </execution>\n                </executions>\n            </plugin>\n        </plugins>\n    </build>\n\n    <dependencies>\n        <dependency>\n            <groupId>com.google.code.gson</groupId>\n            <artifactId>gson</artifactId>\n            <version>2.8.6</version>\n        </dependency>\n        <dependency>\n            <groupId>junit</groupId>\n            <artifactId>junit</artifactId>\n            <version>4.13.1</version>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>\n\n    <properties>\n        <!-- github server corresponds to entry in ~/.m2/settings.xml -->\n        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n    </properties>\n\n    <distributionManagement>\n        <repository>\n            <id>ossrh</id>\n            <url>https://oss.sonatype.org/service/local/staging/deploy/maven2/</url>\n        </repository>\n    </distributionManagement>\n</project>\n"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/io/gsonfire/gson-fire/1.8.5/gson-fire-1.8.5.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "73724",
+        "result": "available",
+        "sha256": "b542cc6976461524ea2afc097e6b714edade1eb50b3a65ca53644fff981cae12",
+        "bytes": 73724,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/io/gsonfire/gson-fire/1.8.5/gson-fire-1.8.5.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/io/gsonfire/gson-fire/1.8.5/gson-fire-1.8.5.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

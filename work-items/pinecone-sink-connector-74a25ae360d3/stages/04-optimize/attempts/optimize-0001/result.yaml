@@ -1,0 +1,75 @@
+schema_version: 1
+work_item_id: pinecone-sink-connector-74a25ae360d3
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-14T09:30:39.614992Z'
+finished_at: '2026-10-14T09:52:18.007747Z'
+summary: 已收敛依赖与静态问题，15 个单元测试及全部七项工程检查通过，14 个行为基线保持完整。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: a9af189a287a2a173bcb4ee997cec7d37d162ea776942e65b4995c2e252dd65e
+- path: outputs/change-set.yaml
+  sha256: 1e9ffde1c163b91116188895b36c277c2b84599e9f07a42432df7754bda48dad
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: dae44b6a16affe800fba62be4014206aea540d1e8ead8e5f555f1c81a74ce75b
+- path: outputs/project-fingerprint-after.txt
+  sha256: 21889d830b09b75ddbcc5aa959ee570ce286f34d3ab7aacc7bf75f743049b97e
+- path: outputs/project-fingerprint-before.txt
+  sha256: fd22f44ac4a515586aed2c2495541765c65fbf4b4b568d311718a2bdaeb83fc8
+- path: outputs/verification-summary.yaml
+  sha256: 22f5d9ed7672273ffca7f1f1cb7b4570cf25ca0f10339e7e84aeae143700a8fe
+evidence:
+- path: evidence/build/check_format.py
+- path: evidence/build/cleanup.json
+- path: evidence/build/dependency-convergence-before.log
+- path: evidence/build/dependency-convergence-intermediate.log
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/dependency-tree-before.log
+- path: evidence/build/dependency-tree-final.log
+- path: evidence/build/format-core.log
+- path: evidence/build/format-review.md
+- path: evidence/build/maven-clean-verify-final.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/openrewrite-dry-run-before.log
+- path: evidence/build/openrewrite-residual.patch
+- path: evidence/build/rewrite.yml
+- path: evidence/build/runtime-dependency-comparison.json
+- path: evidence/changes/changes.md
+- path: evidence/changes/project-after.yaml
+- path: evidence/compatibility/DistributionLoadCheck.java
+- path: evidence/compatibility/check_distribution.py
+- path: evidence/compatibility/dynamic-helper-before.log
+- path: evidence/compatibility/dynamic-loading-passed.log
+- path: evidence/compatibility/dynamic-worker-fixture-before.log
+- path: evidence/contract-validation.json
+- path: evidence/create_outputs.py
+- path: evidence/distribution/distribution-audit.json
+- path: evidence/distribution/source-jar-listing.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/run_check.py
+- path: evidence/static/LoggingAudit.java
+- path: evidence/static/check_logging.py
+- path: evidence/static/logging-audit.log
+- path: evidence/static/logging-review.md
+- path: evidence/static/remaining-findings.json
+- path: evidence/static/spotbugs-accepted.xml
+- path: evidence/static/spotbugs-before.xml
+- path: evidence/static/spotbugs-filtered-final.xml
+- path: evidence/static/spotbugs-final.log
+- path: evidence/static/spotbugs-triage.md
+- path: evidence/static/spotbugs-unfiltered-final.log
+- path: evidence/static/spotbugs-unfiltered-final.xml
+- path: evidence/static/spotbugs.log
+- path: evidence/tests/baseline-review.md
+- path: evidence/tests/static-regressions-before.log
+- path: evidence/tests/static-regressions-before.xml
+- path: evidence/tests/unit-tests-final.txt
+- path: evidence/tests/unit-tests-final.xml
+- path: evidence/tests/unit-tests-first.txt
+- path: evidence/tests/unit-tests-first.xml
+issues: []
+project_fingerprint: f20b702048f15be18201cb14f966c87c9534a6882b160c4e6955fa2f0c9fc399

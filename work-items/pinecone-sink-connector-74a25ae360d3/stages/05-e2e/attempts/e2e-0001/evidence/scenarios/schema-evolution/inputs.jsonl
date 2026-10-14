@@ -1,0 +1,20 @@
+{
+  "value" : "{\n  \"schema\" : {\n    \"optional\" : false,\n    \"version\" : 1,\n    \"fields\" : [ {\n      \"type\" : \"string\",\n      \"optional\" : false,\n      \"field\" : \"id\"\n    }, {\n      \"optional\" : false,\n      \"field\" : \"values\",\n      \"type\" : \"array\",\n      \"items\" : {\n        \"type\" : \"float\"\n      }\n    } ],\n    \"name\" : \"fixture.Vector\",\n    \"type\" : \"struct\"\n  },\n  \"payload\" : {\n    \"values\" : [ 0.25 ],\n    \"id\" : \"schema-1\"\n  }\n}",
+  "partition" : 0,
+  "topic" : "schema-evolution",
+  "headers" : {
+    "fixture-ignored-header" : "fixture"
+  },
+  "offset" : 0,
+  "key" : "key"
+}
+{
+  "value" : "{\n  \"schema\" : {\n    \"optional\" : false,\n    \"version\" : 2,\n    \"fields\" : [ {\n      \"type\" : \"string\",\n      \"optional\" : false,\n      \"field\" : \"id\"\n    }, {\n      \"optional\" : false,\n      \"field\" : \"values\",\n      \"type\" : \"array\",\n      \"items\" : {\n        \"type\" : \"float\"\n      }\n    }, {\n      \"type\" : \"string\",\n      \"optional\" : true,\n      \"field\" : \"new_field\"\n    } ],\n    \"name\" : \"fixture.Vector\",\n    \"type\" : \"struct\"\n  },\n  \"payload\" : {\n    \"values\" : [ 0.25 ],\n    \"id\" : \"schema-2\",\n    \"new_field\" : \"ignored-extra\"\n  }\n}",
+  "partition" : 0,
+  "topic" : "schema-evolution",
+  "headers" : {
+    "fixture-ignored-header" : "fixture"
+  },
+  "offset" : 1,
+  "key" : "key"
+}

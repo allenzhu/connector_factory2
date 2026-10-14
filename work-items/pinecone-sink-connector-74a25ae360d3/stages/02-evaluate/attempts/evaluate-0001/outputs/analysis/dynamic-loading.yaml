@@ -1,0 +1,651 @@
+schema_version: 1
+service_loaders:
+- archive_path: lib/azure-core-http-netty-1.15.7.jar
+  service: com.azure.core.http.HttpClientProvider
+  providers:
+  - com.azure.core.http.netty.NettyAsyncHttpClientProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-azure-core-http-netty-1.15.7.jar.json
+- archive_path: lib/confluent-licensing-new-7.5.8-14-ce.jar
+  service: org.apache.kafka.server.license.LicenseValidator
+  providers:
+  - io.confluent.license.validator.ConfluentLicenseValidator
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-confluent-licensing-new-7.5.8-14-ce.jar.json
+- archive_path: lib/connect-formatters-json-0.2.3.jar
+  service: io.confluent.connect.formatter.api.FormatterProvider
+  providers:
+  - io.confluent.connect.formatter.json.JsonFormatterProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-connect-formatters-json-0.2.3.jar.json
+- archive_path: lib/grpc-core-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.internal.DnsNameResolverProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-core-1.60.2.jar.json
+- archive_path: lib/grpc-core-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.internal.PickFirstLoadBalancerProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-core-1.60.2.jar.json
+- archive_path: lib/grpc-googleapis-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.googleapis.GoogleCloudToProdExperimentalNameResolverProvider
+  - io.grpc.googleapis.GoogleCloudToProdNameResolverProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-googleapis-1.60.2.jar.json
+- archive_path: lib/grpc-grpclb-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.grpclb.SecretGrpclbNameResolverProvider$Provider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-grpclb-1.60.2.jar.json
+- archive_path: lib/grpc-grpclb-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.grpclb.GrpclbLoadBalancerProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-grpclb-1.60.2.jar.json
+- archive_path: lib/grpc-netty-1.60.2.jar
+  service: io.grpc.ManagedChannelProvider
+  providers:
+  - io.grpc.netty.NettyChannelProvider
+  - io.grpc.netty.UdsNettyChannelProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-1.60.2.jar.json
+- archive_path: lib/grpc-netty-1.60.2.jar
+  service: io.grpc.ServerProvider
+  providers:
+  - io.grpc.netty.NettyServerProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-1.60.2.jar.json
+- archive_path: lib/grpc-netty-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.netty.UdsNameResolverProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-1.60.2.jar.json
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  service: io.grpc.ManagedChannelProvider
+  providers:
+  - io.grpc.netty.shaded.io.grpc.netty.NettyChannelProvider
+  - io.grpc.netty.shaded.io.grpc.netty.UdsNettyChannelProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-shaded-1.60.2.jar.json
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  service: io.grpc.ServerProvider
+  providers:
+  - io.grpc.netty.shaded.io.grpc.netty.NettyServerProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-shaded-1.60.2.jar.json
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.netty.shaded.io.grpc.netty.UdsNameResolverProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-shaded-1.60.2.jar.json
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  service: reactor.blockhound.integration.BlockHoundIntegration
+  providers:
+  - io.grpc.netty.shaded.io.netty.util.internal.Hidden$NettyBlockHoundIntegration
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-shaded-1.60.2.jar.json
+- archive_path: lib/grpc-rls-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.rls.RlsLoadBalancerProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-rls-1.60.2.jar.json
+- archive_path: lib/grpc-services-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.protobuf.services.internal.HealthCheckingRoundRobinLoadBalancerProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-services-1.60.2.jar.json
+- archive_path: lib/grpc-util-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.util.SecretRoundRobinLoadBalancerProvider$Provider
+  - io.grpc.util.OutlierDetectionLoadBalancerProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-util-1.60.2.jar.json
+- archive_path: lib/grpc-xds-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.xds.XdsNameResolverProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-xds-1.60.2.jar.json
+- archive_path: lib/grpc-xds-1.60.2.jar
+  service: io.grpc.xds.XdsCredentialsProvider
+  providers:
+  - io.grpc.xds.internal.GoogleDefaultXdsCredentialsProvider
+  - io.grpc.xds.internal.InsecureXdsCredentialsProvider
+  - io.grpc.xds.internal.TlsXdsCredentialsProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-xds-1.60.2.jar.json
+- archive_path: lib/grpc-xds-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.xds.CdsLoadBalancerProvider
+  - io.grpc.xds.PriorityLoadBalancerProvider
+  - io.grpc.xds.WeightedTargetLoadBalancerProvider
+  - io.grpc.xds.ClusterManagerLoadBalancerProvider
+  - io.grpc.xds.ClusterResolverLoadBalancerProvider
+  - io.grpc.xds.ClusterImplLoadBalancerProvider
+  - io.grpc.xds.LeastRequestLoadBalancerProvider
+  - io.grpc.xds.RingHashLoadBalancerProvider
+  - io.grpc.xds.WrrLocalityLoadBalancerProvider
+  - io.grpc.xds.WeightedRoundRobinLoadBalancerProvider
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-grpc-xds-1.60.2.jar.json
+- archive_path: lib/jackson-core-2.16.2.jar
+  service: com.fasterxml.jackson.core.JsonFactory
+  providers:
+  - com.fasterxml.jackson.core.JsonFactory
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-jackson-core-2.16.2.jar.json
+- archive_path: lib/jackson-databind-2.16.2.jar
+  service: com.fasterxml.jackson.core.ObjectCodec
+  providers:
+  - com.fasterxml.jackson.databind.ObjectMapper
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-jackson-databind-2.16.2.jar.json
+- archive_path: lib/jackson-databind-nullable-0.2.6.jar
+  service: javax.validation.valueextraction.ValueExtractor
+  providers:
+  - org.openapitools.jackson.nullable.JsonNullableValueExtractor
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-jackson-databind-nullable-0.2.6.jar.json
+- archive_path: lib/jackson-databind-nullable-0.2.6.jar
+  service: com.fasterxml.jackson.databind.Module
+  providers:
+  - org.openapitools.jackson.nullable.JsonNullableModule
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-jackson-databind-nullable-0.2.6.jar.json
+- archive_path: lib/jackson-databind-nullable-0.2.6.jar
+  service: jakarta.validation.valueextraction.ValueExtractor
+  providers:
+  - org.openapitools.jackson.nullable.JsonNullableJakartaValueExtractor
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-jackson-databind-nullable-0.2.6.jar.json
+- archive_path: lib/jackson-datatype-jsr310-2.16.2.jar
+  service: com.fasterxml.jackson.databind.Module
+  providers:
+  - com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-jackson-datatype-jsr310-2.16.2.jar.json
+- archive_path: lib/netty-common-4.1.118.Final.jar
+  service: reactor.blockhound.integration.BlockHoundIntegration
+  providers:
+  - io.netty.util.internal.Hidden$NettyBlockHoundIntegration
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-netty-common-4.1.118.Final.jar.json
+- archive_path: lib/reactor-core-3.4.41.jar
+  service: reactor.blockhound.integration.BlockHoundIntegration
+  providers:
+  - reactor.core.scheduler.ReactorBlockHoundIntegration
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-reactor-core-3.4.41.jar.json
+- archive_path: lib/reactor-netty-core-1.0.48.jar
+  service: io.micrometer.context.ContextAccessor
+  providers:
+  - reactor.netty.contextpropagation.ChannelContextAccessor
+  activation: static_declaration_only
+  evidence:
+  - evidence/static-metrics/meta-reactor-netty-core-1.0.48.jar.json
+reflection_sites:
+- jar: confluent-licensing-new-7.5.8-14-ce.jar
+  class: io.confluent.license.License
+  method_references:
+  - java/lang/ClassLoader.getResourceAsStream(Ljava/lang/String;)Ljava/io/InputStream;
+  evidence:
+  - evidence/static-metrics/dynamic-method-references.json
+- jar: connect-formatters-api-0.2.3.jar
+  class: io.confluent.connect.formatter.api.Formatters
+  method_references:
+  - java/lang/Class.forName(Ljava/lang/String;)Ljava/lang/Class;
+  - java/lang/Class.newInstance()Ljava/lang/Object;
+  - java/util/ServiceLoader.iterator()Ljava/util/Iterator;
+  - java/util/ServiceLoader.load(Ljava/lang/Class;Ljava/lang/ClassLoader;)Ljava/util/ServiceLoader;
+  evidence:
+  - evidence/static-metrics/dynamic-method-references.json
+class_name_configs: []
+manifest_entries:
+- archive_path: lib/checker-qual-3.33.0.jar
+  entries:
+    Automatic-Module-Name: org.checkerframework.checker.qual
+  evidence:
+  - evidence/static-metrics/meta-checker-qual-3.33.0.jar.json
+- archive_path: lib/commons-codec-1.15.jar
+  entries:
+    Automatic-Module-Name: org.apache.commons.codec
+  evidence:
+  - evidence/static-metrics/meta-commons-codec-1.15.jar.json
+- archive_path: lib/conscrypt-openjdk-uber-2.5.2.jar
+  entries:
+    Automatic-Module-Name: org.conscrypt
+  evidence:
+  - evidence/static-metrics/meta-conscrypt-openjdk-uber-2.5.2.jar.json
+- archive_path: lib/error_prone_annotations-2.18.0.jar
+  entries:
+    Automatic-Module-Name: com.google.errorprone.annotations
+  evidence:
+  - evidence/static-metrics/meta-error_prone_annotations-2.18.0.jar.json
+- archive_path: lib/google-auth-library-credentials-1.4.0.jar
+  entries:
+    Automatic-Module-Name: com.google.auth
+  evidence:
+  - evidence/static-metrics/meta-google-auth-library-credentials-1.4.0.jar.json
+- archive_path: lib/google-auth-library-oauth2-http-1.4.0.jar
+  entries:
+    Automatic-Module-Name: com.google.auth.oauth2
+  evidence:
+  - evidence/static-metrics/meta-google-auth-library-oauth2-http-1.4.0.jar.json
+- archive_path: lib/google-http-client-1.41.0.jar
+  entries:
+    Automatic-Module-Name: com.google.api.client
+  evidence:
+  - evidence/static-metrics/meta-google-http-client-1.41.0.jar.json
+- archive_path: lib/google-http-client-gson-1.41.0.jar
+  entries:
+    Automatic-Module-Name: com.google.api.client.json.gson
+  evidence:
+  - evidence/static-metrics/meta-google-http-client-gson-1.41.0.jar.json
+- archive_path: lib/grpc-alts-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.alts
+  evidence:
+  - evidence/static-metrics/meta-grpc-alts-1.60.2.jar.json
+- archive_path: lib/grpc-api-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc
+  evidence:
+  - evidence/static-metrics/meta-grpc-api-1.60.2.jar.json
+- archive_path: lib/grpc-auth-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.auth
+  evidence:
+  - evidence/static-metrics/meta-grpc-auth-1.60.2.jar.json
+- archive_path: lib/grpc-core-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.internal
+  evidence:
+  - evidence/static-metrics/meta-grpc-core-1.60.2.jar.json
+- archive_path: lib/grpc-googleapis-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.googleapis
+  evidence:
+  - evidence/static-metrics/meta-grpc-googleapis-1.60.2.jar.json
+- archive_path: lib/grpc-grpclb-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.grpclb
+  evidence:
+  - evidence/static-metrics/meta-grpc-grpclb-1.60.2.jar.json
+- archive_path: lib/grpc-inprocess-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.inprocess
+  evidence:
+  - evidence/static-metrics/meta-grpc-inprocess-1.60.2.jar.json
+- archive_path: lib/grpc-netty-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.netty
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-1.60.2.jar.json
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.netty.shaded
+  evidence:
+  - evidence/static-metrics/meta-grpc-netty-shaded-1.60.2.jar.json
+- archive_path: lib/grpc-protobuf-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.protobuf
+  evidence:
+  - evidence/static-metrics/meta-grpc-protobuf-1.60.2.jar.json
+- archive_path: lib/grpc-protobuf-lite-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.protobuf.lite
+  evidence:
+  - evidence/static-metrics/meta-grpc-protobuf-lite-1.60.2.jar.json
+- archive_path: lib/grpc-rls-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.rls
+  evidence:
+  - evidence/static-metrics/meta-grpc-rls-1.60.2.jar.json
+- archive_path: lib/grpc-services-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.services
+  evidence:
+  - evidence/static-metrics/meta-grpc-services-1.60.2.jar.json
+- archive_path: lib/grpc-servlet-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.servlet
+  evidence:
+  - evidence/static-metrics/meta-grpc-servlet-1.60.2.jar.json
+- archive_path: lib/grpc-servlet-jakarta-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.servlet.jakarta
+  evidence:
+  - evidence/static-metrics/meta-grpc-servlet-jakarta-1.60.2.jar.json
+- archive_path: lib/grpc-stub-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.stub
+  evidence:
+  - evidence/static-metrics/meta-grpc-stub-1.60.2.jar.json
+- archive_path: lib/grpc-util-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.util
+  evidence:
+  - evidence/static-metrics/meta-grpc-util-1.60.2.jar.json
+- archive_path: lib/grpc-xds-1.60.2.jar
+  entries:
+    Automatic-Module-Name: io.grpc.xds
+  evidence:
+  - evidence/static-metrics/meta-grpc-xds-1.60.2.jar.json
+- archive_path: lib/guava-32.1.1-jre.jar
+  entries:
+    Automatic-Module-Name: com.google.common
+  evidence:
+  - evidence/static-metrics/meta-guava-32.1.1-jre.jar.json
+- archive_path: lib/httpclient-4.5.13.jar
+  entries:
+    Automatic-Module-Name: org.apache.httpcomponents.httpclient
+  evidence:
+  - evidence/static-metrics/meta-httpclient-4.5.13.jar.json
+- archive_path: lib/httpcore-4.4.15.jar
+  entries:
+    Automatic-Module-Name: org.apache.httpcomponents.httpcore
+  evidence:
+  - evidence/static-metrics/meta-httpcore-4.4.15.jar.json
+- archive_path: lib/jackson-databind-nullable-0.2.6.jar
+  entries:
+    Automatic-Module-Name: org.openapitools.jackson.nullable
+  evidence:
+  - evidence/static-metrics/meta-jackson-databind-nullable-0.2.6.jar.json
+- archive_path: lib/jna-5.13.0.jar
+  entries:
+    Main-Class: com.sun.jna.Native
+    Bundle-NativeCode: com/sun/jna/win32-x86/jnidispatch.dll; processor=x86;osname=win32,
+      com/sun/jna/win32-x86-64/jnidispatch.dll; processor=x86-64;osname=win32, com/sun/jna/win32-aarch64/jnidispatch.dll;
+      processor=aarch64;osname=win32, com/sun/jna/win32-x86/jnidispatch.dll; processor=x86;osname=win,
+      com/sun/jna/win32-x86-64/jnidispatch.dll; processor=x86-64;osname=win, com/sun/jna/win32-aarch64/jnidispatch.dll;
+      processor=aarch64;osname=win, com/sun/jna/w32ce-arm/jnidispatch.dll; processor=arm;osname=wince,  com/sun/jna/sunos-x86/libjnidispatch.so;
+      processor=x86;osname=sunos, com/sun/jna/sunos-x86-64/libjnidispatch.so; processor=x86-64;osname=sunos,
+      com/sun/jna/sunos-sparc/libjnidispatch.so; processor=sparc;osname=sunos, com/sun/jna/sunos-sparcv9/libjnidispatch.so;
+      processor=sparcv9;osname=sunos,  com/sun/jna/aix-ppc/libjnidispatch.a; processor=ppc;osname=aix,
+      com/sun/jna/aix-ppc64/libjnidispatch.a; processor=ppc64;osname=aix,  com/sun/jna/linux-ppc/libjnidispatch.so;
+      processor=ppc;osname=linux, com/sun/jna/linux-ppc64/libjnidispatch.so; processor=ppc64;osname=linux,
+      com/sun/jna/linux-ppc64le/libjnidispatch.so; processor=ppc64le;osname=linux,
+      com/sun/jna/linux-x86/libjnidispatch.so; processor=x86;osname=linux, com/sun/jna/linux-x86-64/libjnidispatch.so;
+      processor=x86-64;osname=linux, com/sun/jna/linux-arm/libjnidispatch.so; processor=arm;osname=linux,
+      com/sun/jna/linux-arm/libjnidispatch.so; processor=arm_le;osname=linux, com/sun/jna/linux-armel/libjnidispatch.so;
+      processor=armel;osname=linux, com/sun/jna/linux-aarch64/libjnidispatch.so; processor=aarch64;osname=linux,
+      com/sun/jna/linux-ia64/libjnidispatch.so; processor=ia64;osname=linux, com/sun/jna/linux-sparcv9/libjnidispatch.so;
+      processor=sparcv9;osname=linux, com/sun/jna/linux-mips64el/libjnidispatch.so;
+      processor=mips64el;osname=linux, com/sun/jna/linux-s390x/libjnidispatch.so;
+      processor=S390x;osname=linux, com/sun/jna/linux-loongarch64/libjnidispatch.so;
+      processor=loongarch64;osname=linux,  com/sun/jna/freebsd-x86/libjnidispatch.so;
+      processor=x86;osname=freebsd, com/sun/jna/freebsd-x86-64/libjnidispatch.so;
+      processor=x86-64;osname=freebsd,  com/sun/jna/openbsd-x86/libjnidispatch.so;
+      processor=x86;osname=openbsd, com/sun/jna/openbsd-x86-64/libjnidispatch.so;
+      processor=x86-64;osname=openbsd,  com/sun/jna/darwin-ppc/libjnidispatch.jnilib;
+      osname=macosx;processor=ppc, com/sun/jna/darwin-ppc64/libjnidispatch.jnilib;
+      osname=macosx;processor=ppc64, com/sun/jna/darwin-x86/libjnidispatch.jnilib;
+      osname=macosx;processor=x86, com/sun/jna/darwin-x86-64/libjnidispatch.jnilib;
+      osname=macosx;processor=x86-64, com/sun/jna/darwin-aarch64/libjnidispatch.jnilib;
+      osname=macosx;processor=aarch64
+    Automatic-Module-Name: com.sun.jna
+  evidence:
+  - evidence/static-metrics/meta-jna-5.13.0.jar.json
+- archive_path: lib/jna-platform-5.13.0.jar
+  entries:
+    Automatic-Module-Name: com.sun.jna.platform
+  evidence:
+  - evidence/static-metrics/meta-jna-platform-5.13.0.jar.json
+- archive_path: lib/jose4j-0.9.5.jar
+  entries:
+    Automatic-Module-Name: org.jose4j
+  evidence:
+  - evidence/static-metrics/meta-jose4j-0.9.5.jar.json
+- archive_path: lib/logging-interceptor-4.12.0.jar
+  entries:
+    Automatic-Module-Name: okhttp3.logging
+  evidence:
+  - evidence/static-metrics/meta-logging-interceptor-4.12.0.jar.json
+- archive_path: lib/msal4j-1.19.0.jar
+  entries:
+    Automatic-Module-Name: com.microsoft.aad.msal4j
+  evidence:
+  - evidence/static-metrics/meta-msal4j-1.19.0.jar.json
+- archive_path: lib/netty-buffer-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.buffer
+  evidence:
+  - evidence/static-metrics/meta-netty-buffer-4.1.118.Final.jar.json
+- archive_path: lib/netty-codec-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.codec
+  evidence:
+  - evidence/static-metrics/meta-netty-codec-4.1.118.Final.jar.json
+- archive_path: lib/netty-codec-dns-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.codec.dns
+  evidence:
+  - evidence/static-metrics/meta-netty-codec-dns-4.1.118.Final.jar.json
+- archive_path: lib/netty-codec-http-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.codec.http
+  evidence:
+  - evidence/static-metrics/meta-netty-codec-http-4.1.118.Final.jar.json
+- archive_path: lib/netty-codec-http2-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.codec.http2
+  evidence:
+  - evidence/static-metrics/meta-netty-codec-http2-4.1.118.Final.jar.json
+- archive_path: lib/netty-codec-socks-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.codec.socks
+  evidence:
+  - evidence/static-metrics/meta-netty-codec-socks-4.1.118.Final.jar.json
+- archive_path: lib/netty-common-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.common
+  evidence:
+  - evidence/static-metrics/meta-netty-common-4.1.118.Final.jar.json
+- archive_path: lib/netty-handler-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.handler
+  evidence:
+  - evidence/static-metrics/meta-netty-handler-4.1.118.Final.jar.json
+- archive_path: lib/netty-handler-proxy-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.handler.proxy
+  evidence:
+  - evidence/static-metrics/meta-netty-handler-proxy-4.1.118.Final.jar.json
+- archive_path: lib/netty-resolver-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.resolver
+  evidence:
+  - evidence/static-metrics/meta-netty-resolver-4.1.118.Final.jar.json
+- archive_path: lib/netty-resolver-dns-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.resolver.dns
+  evidence:
+  - evidence/static-metrics/meta-netty-resolver-dns-4.1.118.Final.jar.json
+- archive_path: lib/netty-resolver-dns-classes-macos-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.resolver.dns.classes.macos
+  evidence:
+  - evidence/static-metrics/meta-netty-resolver-dns-classes-macos-4.1.118.Final.jar.json
+- archive_path: lib/netty-resolver-dns-native-macos-4.1.118.Final-osx-x86_64.jar
+  entries:
+    Bundle-NativeCode: META-INF/native/libnetty_resolver_dns_native_macos_x86_64.jnilib;
+      osname=MacOSX; processor=x86_64
+    Automatic-Module-Name: io.netty.resolver.dns.macos.osx.x86_64
+  evidence:
+  - evidence/static-metrics/meta-netty-resolver-dns-native-macos-4.1.118.Final-osx-x86_64.jar.json
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-linux-aarch_64.jar
+  entries:
+    Bundle-NativeCode: META-INF/native/libnetty_tcnative_linux_aarch_64.so;osname=linux;processor=x86_64
+  evidence:
+  - evidence/static-metrics/meta-netty-tcnative-boringssl-static-2.0.70.Final-linux-aarch_64.jar.json
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-linux-x86_64.jar
+  entries:
+    Bundle-NativeCode: META-INF/native/libnetty_tcnative_linux_x86_64.so;osname=linux;processor=x86_64
+  evidence:
+  - evidence/static-metrics/meta-netty-tcnative-boringssl-static-2.0.70.Final-linux-x86_64.jar.json
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-osx-aarch_64.jar
+  entries:
+    Bundle-NativeCode: META-INF/native/libnetty_tcnative_osx_aarch_64.jnilib;osname=macosx;;processor=aarch64
+  evidence:
+  - evidence/static-metrics/meta-netty-tcnative-boringssl-static-2.0.70.Final-osx-aarch_64.jar.json
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-osx-x86_64.jar
+  entries:
+    Bundle-NativeCode: META-INF/native/libnetty_tcnative_osx_x86_64.jnilib;osname=macosx;;processor=x86_64
+  evidence:
+  - evidence/static-metrics/meta-netty-tcnative-boringssl-static-2.0.70.Final-osx-x86_64.jar.json
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-windows-x86_64.jar
+  entries:
+    Bundle-NativeCode: META-INF/native/netty_tcnative_windows_x86_64.dll;osname=win32;processor=x86_64
+  evidence:
+  - evidence/static-metrics/meta-netty-tcnative-boringssl-static-2.0.70.Final-windows-x86_64.jar.json
+- archive_path: lib/netty-transport-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.transport
+  evidence:
+  - evidence/static-metrics/meta-netty-transport-4.1.118.Final.jar.json
+- archive_path: lib/netty-transport-classes-epoll-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.transport.classes.epoll
+  evidence:
+  - evidence/static-metrics/meta-netty-transport-classes-epoll-4.1.118.Final.jar.json
+- archive_path: lib/netty-transport-classes-kqueue-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.transport.classes.kqueue
+  evidence:
+  - evidence/static-metrics/meta-netty-transport-classes-kqueue-4.1.118.Final.jar.json
+- archive_path: lib/netty-transport-native-epoll-4.1.118.Final-linux-x86_64.jar
+  entries:
+    Bundle-NativeCode: META-INF/native/libnetty_transport_native_epoll_x86_64.so;
+      osname=Linux; processor=x86_64,*
+    Automatic-Module-Name: io.netty.transport.epoll.linux.x86_64
+  evidence:
+  - evidence/static-metrics/meta-netty-transport-native-epoll-4.1.118.Final-linux-x86_64.jar.json
+- archive_path: lib/netty-transport-native-kqueue-4.1.118.Final-osx-x86_64.jar
+  entries:
+    Bundle-NativeCode: META-INF/native/libnetty_transport_native_kqueue_x86_64.jnilib;
+      osname=MacOSX; processor=x86_64
+    Automatic-Module-Name: io.netty.transport.kqueue.osx.x86_64
+  evidence:
+  - evidence/static-metrics/meta-netty-transport-native-kqueue-4.1.118.Final-osx-x86_64.jar.json
+- archive_path: lib/netty-transport-native-unix-common-4.1.118.Final.jar
+  entries:
+    Automatic-Module-Name: io.netty.transport.unix.common
+  evidence:
+  - evidence/static-metrics/meta-netty-transport-native-unix-common-4.1.118.Final.jar.json
+- archive_path: lib/okhttp-4.12.0.jar
+  entries:
+    Automatic-Module-Name: okhttp3
+  evidence:
+  - evidence/static-metrics/meta-okhttp-4.12.0.jar.json
+- archive_path: lib/okio-jvm-3.6.0.jar
+  entries:
+    Automatic-Module-Name: okio
+  evidence:
+  - evidence/static-metrics/meta-okio-jvm-3.6.0.jar.json
+- archive_path: lib/perfmark-api-0.26.0.jar
+  entries:
+    Automatic-Module-Name: io.perfmark
+  evidence:
+  - evidence/static-metrics/meta-perfmark-api-0.26.0.jar.json
+- archive_path: lib/protobuf-java-3.25.5.jar
+  entries:
+    Automatic-Module-Name: com.google.protobuf
+  evidence:
+  - evidence/static-metrics/meta-protobuf-java-3.25.5.jar.json
+- archive_path: lib/protobuf-java-util-3.25.5.jar
+  entries:
+    Automatic-Module-Name: com.google.protobuf.util
+  evidence:
+  - evidence/static-metrics/meta-protobuf-java-util-3.25.5.jar.json
+- archive_path: lib/reactive-streams-1.0.4.jar
+  entries:
+    Automatic-Module-Name: org.reactivestreams
+  evidence:
+  - evidence/static-metrics/meta-reactive-streams-1.0.4.jar.json
+- archive_path: lib/reactor-core-3.4.41.jar
+  entries:
+    Automatic-Module-Name: reactor.core
+  evidence:
+  - evidence/static-metrics/meta-reactor-core-3.4.41.jar.json
+- archive_path: lib/reactor-netty-core-1.0.48.jar
+  entries:
+    Automatic-Module-Name: reactor.netty.core
+  evidence:
+  - evidence/static-metrics/meta-reactor-netty-core-1.0.48.jar.json
+- archive_path: lib/reactor-netty-http-1.0.48.jar
+  entries:
+    Automatic-Module-Name: reactor.netty.http
+  evidence:
+  - evidence/static-metrics/meta-reactor-netty-http-1.0.48.jar.json
+resource_files:
+- archive_path: lib/kafka-connect-pinecone-sink-1.1.1.jar
+  path: META-INF/maven/io.confluent/kafka-connect-pinecone-sink/pom.properties
+  purpose: 版本发现 1.1.1
+  evidence:
+  - evidence/static-metrics/meta-kafka-connect-pinecone-sink-1.1.1.jar.json
+risks:
+- id: connector-discovery-without-service-file
+  summary: 主 JAR 无 SinkConnector/Connector 的 META-INF/services，依赖 worker 类路径扫描；original
+    实际发现需动态验证。
+- id: licensing-validator-service-is-server-api
+  summary: Confluent 许可依赖声明 org.apache.kafka.server.license.LicenseValidator 服务，worker
+    提供对应 API 与服务加载是否执行均待动态确认。
+- id: grpc-native-and-service-loading
+  summary: gRPC、Netty 和 Azure 客户端使用服务加载与 JNI 原生库；打包时须保留声明/资源，平台相关实际加载需运行验证。
+- id: optional-metrics-providers
+  summary: Reactor 可选引用 Micrometer；Azure meter 无 provider 时回退 NoopMeter。ZIP 中未发现 Micrometer/OTel/Prometheus
+    exporter 的实现，不能据候选类推断实际指标。
+inspection_evidence:
+- evidence/static-metrics/scan-index.json
+- evidence/static-metrics/dynamic-method-references.json
+- evidence/static-metrics/jar-tf-kafka-connect-pinecone-sink-1.1.1.jar.txt
+- evidence/static-metrics/javap-com.azure.core.util.metrics.DefaultMeterProvider.txt
+notes:
+- 反射扫描覆盖全部 123 个 JAR 的常量池 Methodref/InterfaceMethodref；reflection_sites 只列插件自有及随包
+  Confluent/Pinecone 集成类，全部第三方命中保存在 evidence。
+- 主插件 6 个类未发现显式 Class.forName、ClassLoader.loadClass、ServiceLoader 或 java.lang.reflect
+  API 引用。
+- 没有发现指标配置类名；class_name_configs 空列表不排除 Kafka worker 本身的 connector.class 与 converter
+  配置。

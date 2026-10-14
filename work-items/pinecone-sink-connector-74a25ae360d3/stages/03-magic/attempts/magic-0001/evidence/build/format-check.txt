@@ -1,0 +1,1 @@
+OpenRewrite固定全reactor执行exit0，完整日志无parse failure或解析警告。其AutoFormat保留的短继承换行已机械合并；残余长行仅通过空白、参数/调用换行和相同常量字符串拼接处理。最终Java所有行<=120，无tabs，常规缩进4空格倍数，链调用相对于语句起点继续缩进，空包声明/目录均无。最终mvn clean package重新编译所有15生产Java和1迁移测试Java成功。

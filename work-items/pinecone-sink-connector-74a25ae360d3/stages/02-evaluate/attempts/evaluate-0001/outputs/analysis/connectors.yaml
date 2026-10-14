@@ -1,0 +1,29 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: 原始 ZIP manifest 指明 owner confluentinc/Confluent, Inc. 与 Confluent 评估许可；主
+    JAR Maven 坐标为 io.confluent:kafka-connect-pinecone-sink:1.1.1。版本按用户明确的 1.1.1 和
+    JAR 元数据记录，ZIP URI 的 preview 仅是发行归档名。
+  evidence:
+  - evidence/static/package-origin.txt
+  - evidence/static-metrics/meta-kafka-connect-pinecone-sink-1.1.1.jar.json
+connectors:
+- class: io.confluent.connect.pinecone.PineconeSinkConnector
+  type: sink
+  task_class: io.confluent.connect.pinecone.PineconeSinkTask
+  version: 1.1.1
+  archive_path: lib/kafka-connect-pinecone-sink-1.1.1.jar
+  discovery:
+    mechanisms:
+    - classpath_scanning
+    rationale: 主 JAR 无 Connector META-INF/services；javap 确认 SinkConnector/Task 关系。固定
+      original worker 通过扫描在 /connector-plugins 发现类，REST status 验证 Connector 与 Task
+      均 RUNNING。
+    evidence:
+    - evidence/static-metrics/jar-tf-kafka-connect-pinecone-sink-1.1.1.jar.txt
+    - evidence/static-metrics/javap-io.confluent.connect.pinecone.PineconeSinkConnector.txt
+    - evidence/environment/plugin-discovery.json
+    - evidence/scenarios/mapping-map/startup-status.json
+  evidence:
+  - evidence/static-metrics/javap-io.confluent.connect.pinecone.PineconeSinkConnector.txt
+  - evidence/static-metrics/javap-io.confluent.connect.pinecone.PineconeSinkTask.txt

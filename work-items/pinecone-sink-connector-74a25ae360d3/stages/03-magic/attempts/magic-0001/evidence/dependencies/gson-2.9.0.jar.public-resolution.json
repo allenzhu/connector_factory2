@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/gson-2.9.0.jar",
+  "coordinate_candidate": "com.google.code.gson:gson:2.9.0",
+  "classifier": "",
+  "candidate_source": "embedded_pom_properties",
+  "evaluate_classification": "public_dependency",
+  "original_sha256": "c96d60551331a196dac54b745aa642cd078ef89b6f267146b705f2c2cbef052d",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.9.0/gson-2.9.0.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "8065",
+        "result": "available",
+        "sha256": "7190d0b07f278e9f4c603f44e543940f81cf1a2559f851c6f298c9bb2be2978c",
+        "bytes": 8065,
+        "pom_text": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n\n  <parent>\n    <groupId>com.google.code.gson</groupId>\n    <artifactId>gson-parent</artifactId>\n    <version>2.9.0</version>\n  </parent>\n\n  <artifactId>gson</artifactId>\n  <name>Gson</name>\n\n  <licenses>\n    <license>\n      <name>Apache-2.0</name>\n      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>\n    </license>\n  </licenses>\n\n  <dependencies>\n    <dependency>\n      <groupId>junit</groupId>\n      <artifactId>junit</artifactId>\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-compiler-plugin</artifactId>\n        <executions>\n          <execution>\n            <id>default-compile</id>\n            <configuration>\n              <excludes>\n                <!-- module-info.java is compiled using ModiTect -->\n                <exclude>module-info.java</exclude>\n              </excludes>\n            </configuration>\n          </execution>\n        </executions>\n      </plugin>\n      <!-- Note: Javadoc plugin has to be run in combination with >= `package` \n        phase, e.g. `mvn package javadoc:javadoc`, otherwise it fails with\n        \"Aggregator report contains named and unnamed modules\" -->\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-surefire-plugin</artifactId>\n        <version>3.0.0-M5</version>\n        <configuration>\n          <!-- Deny illegal access, this is required for ReflectionAccessTest -->\n          <!-- Requires Java >= 9; Important: In case future Java versions \n            don't support this flag anymore, don't remove it unless CI also runs with \n            that Java version. Ideally would use toolchain to specify that this should \n            run with e.g. Java 11, but Maven toolchain requirements (unlike Gradle ones) \n            don't seem to be portable (every developer would have to set up toolchain \n            configuration locally). -->\n          <argLine>--illegal-access=deny</argLine>\n        </configuration>\n      </plugin>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-javadoc-plugin</artifactId>\n        <configuration>\n          <excludePackageNames>com.google.gson.internal:com.google.gson.internal.bind</excludePackageNames>\n        </configuration>\n      </plugin>\n      <!-- Add module-info to JAR, see https://github.com/moditect/moditect#adding-module-descriptors-to-existing-jar-files -->\n      <!-- Uses ModiTect instead of separate maven-compiler-plugin executions \n        for better Eclipse IDE support, see https://github.com/eclipse-m2e/m2e-core/issues/393 -->\n      <plugin>\n        <groupId>org.moditect</groupId>\n        <artifactId>moditect-maven-plugin</artifactId>\n        <version>1.0.0.RC2</version>\n        <executions>\n          <execution>\n            <id>add-module-info</id>\n            <phase>package</phase>\n            <goals>\n              <goal>add-module-info</goal>\n            </goals>\n            <configuration>\n              <jvmVersion>9</jvmVersion>\n              <module>\n                <moduleInfoFile>${project.build.sourceDirectory}/module-info.java</moduleInfoFile>\n              </module>\n            </configuration>\n          </execution>\n        </executions>\n      </plugin>\n      <plugin>\n        <groupId>biz.aQute.bnd</groupId>\n        <artifactId>bnd-maven-plugin</artifactId>\n        <version>6.1.0</version>\n        <executions>\n          <execution>\n            <goals>\n              <goal>bnd-process</goal>\n            </goals>\n          </execution>\n        </executions>\n      </plugin>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-jar-plugin</artifactId>\n        <configuration>\n          <archive>\n            <!-- Use existing manifest generated by BND plugin -->\n            <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>\n          </archive>\n        </configuration>\n      </plugin>\n      <plugin>\n        <groupId>org.codehaus.mojo</groupId>\n        <artifactId>templating-maven-plugin</artifactId>\n        <version>1.0.0</version>\n        <executions>\n          <execution>\n            <id>filtering-java-templates</id>\n            <goals>\n              <goal>filter-sources</goal>\n            </goals>\n            <configuration>\n              <sourceDirectory>${basedir}/src/main/java-templates</sourceDirectory>\n              <outputDirectory>${project.build.directory}/generated-sources/java-templates</outputDirectory>\n            </configuration>\n          </execution>\n        </executions>\n      </plugin>\n      <plugin>\n        <groupId>com.coderplus.maven.plugins</groupId>\n        <artifactId>copy-rename-maven-plugin</artifactId>\n        <version>1.0.1</version>\n        <executions>\n          <execution>\n            <id>pre-obfuscate-class</id>\n            <phase>process-test-classes</phase>\n            <goals>\n              <goal>rename</goal>\n            </goals>\n            <configuration>\n              <fileSets>\n                <fileSet>\n                  <sourceFile>${project.build.directory}/test-classes/com/google/gson/functional/EnumWithObfuscatedTest.class</sourceFile>\n                  <destinationFile>${project.build.directory}/test-classes-obfuscated-injar/com/google/gson/functional/EnumWithObfuscatedTest.class</destinationFile>\n                </fileSet>\n                <fileSet>\n                  <sourceFile>${project.build.directory}/test-classes/com/google/gson/functional/EnumWithObfuscatedTest$Gender.class</sourceFile>\n                  <destinationFile>${project.build.directory}/test-classes-obfuscated-injar/com/google/gson/functional/EnumWithObfuscatedTest$Gender.class</destinationFile>\n                </fileSet>\n              </fileSets>\n            </configuration>\n          </execution>\n        </executions>\n      </plugin>\n      <plugin>\n        <groupId>com.github.wvengen</groupId>\n        <artifactId>proguard-maven-plugin</artifactId>\n        <version>2.5.3</version>\n        <executions>\n          <execution>\n            <phase>process-test-classes</phase>\n            <goals>\n              <goal>proguard</goal>\n            </goals>\n          </execution>\n        </executions>\n        <configuration>\n          <obfuscate>true</obfuscate>\n          <injar>test-classes-obfuscated-injar</injar>\n          <outjar>test-classes-obfuscated-outjar</outjar>\n          <inFilter>**/*.class</inFilter>\n          <proguardInclude>${basedir}/src/test/resources/testcases-proguard.conf</proguardInclude>\n          <libs>\n            <lib>${project.build.directory}/classes</lib>\n            <lib>${java.home}/jmods/java.base.jmod</lib>\n          </libs>\n        </configuration>\n      </plugin>\n      <plugin>\n        <artifactId>maven-resources-plugin</artifactId>\n        <version>3.2.0</version>\n        <executions>\n          <execution>\n            <id>post-obfuscate-class</id>\n            <phase>process-test-classes</phase>\n            <goals>\n              <goal>copy-resources</goal>\n            </goals>\n            <configuration>\n              <outputDirectory>${project.build.directory}/test-classes/com/google/gson/functional</outputDirectory>\n              <resources>\n                <resource>\n                  <directory>${project.build.directory}/test-classes-obfuscated-outjar/com/google/gson/functional</directory>\n                  <includes>\n                    <include>EnumWithObfuscatedTest.class</include>\n                    <include>EnumWithObfuscatedTest$Gender.class</include>\n                  </includes>\n                </resource>\n              </resources>\n            </configuration>\n          </execution>\n        </executions>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.9.0/gson-2.9.0.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "249277",
+        "result": "available",
+        "sha256": "c96d60551331a196dac54b745aa642cd078ef89b6f267146b705f2c2cbef052d",
+        "bytes": 249277,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/com/google/code/gson/gson/2.9.0/gson-2.9.0.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/com/google/code/gson/gson/2.9.0/gson-2.9.0.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

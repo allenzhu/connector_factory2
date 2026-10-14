@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/protobuf-java-3.25.5.jar",
+  "coordinate_candidate": "com.google.protobuf:protobuf-java:3.25.5",
+  "classifier": "",
+  "candidate_source": "manifest_and_class_content_candidate_validated_by_public_bytes",
+  "evaluate_classification": "unidentified_dependency",
+  "original_sha256": "8540247fad9e06baefa8fb45eb313802d019f485f14300e0f9d6b556ed88e753",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "1554",
+        "result": "available",
+        "sha256": "e752032157a7a39be9be3786684075452a46cd586b2865abd33e707568a4c8af",
+        "bytes": 1554,
+        "pom_text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>com.google.protobuf</groupId>\n    <artifactId>protobuf-parent</artifactId>\n    <version>3.25.5</version>\n  </parent>\n\n  <artifactId>protobuf-java</artifactId>\n  <packaging>jar</packaging>\n\n  <name>Protocol Buffers [Core]</name>\n  <description>\n    Core Protocol Buffers library. Protocol Buffers are a way of encoding structured data in an\n    efficient yet extensible format.\n  </description>\n  <dependencies>\n    \n  </dependencies>\n\n  <build>\n    <plugins>\n      <!-- OSGI bundle configuration -->\n      <plugin>\n        <groupId>org.apache.felix</groupId>\n        <artifactId>maven-bundle-plugin</artifactId>\n        <extensions>true</extensions>\n        <configuration>\n          <instructions>\n            <Automatic-Module-Name>com.google.protobuf</Automatic-Module-Name> <!-- Java9+ Jigsaw module name -->\n            <Bundle-DocURL>https://developers.google.com/protocol-buffers/</Bundle-DocURL>\n            <Bundle-SymbolicName>com.google.protobuf</Bundle-SymbolicName>\n            <Export-Package>com.google.protobuf;version=${project.version}</Export-Package>\n            <Import-Package>sun.misc;resolution:=optional,*</Import-Package>\n          </instructions>\n        </configuration>\n      </plugin>\n    </plugins>\n  </build>\n</project>\n"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "1875414",
+        "result": "available",
+        "sha256": "8540247fad9e06baefa8fb45eb313802d019f485f14300e0f9d6b556ed88e753",
+        "bytes": 1875414,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

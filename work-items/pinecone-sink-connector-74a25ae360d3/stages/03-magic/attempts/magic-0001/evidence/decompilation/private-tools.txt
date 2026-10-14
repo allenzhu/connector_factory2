@@ -1,0 +1,4 @@
+实际命令：CFR 0.152 分别反编译 connect-utils-0.5.0.jar、connect-formatters-api-0.2.3.jar、connect-formatters-json-0.2.3.jar 到本阶段 runtime；均退出0。
+恢复范围：Formatter/FormatterConfig/FormatterProvider 3类、JsonFormatter/JsonFormatterConfig/JsonFormatterProvider 3类；Version（Manifest/resource版本读取）、Strings.isNullOrBlank/toLowerCase、Validators.validUri/oneOfAnyCase/between及SingleOrListValidator必要支撑、Recommenders.enumValues、ConfigKeys.define/fluent Key/toConfigDef。保守常量池闭包包含未调用的 Validators/Recommenders 广泛方法，实际只恢复上述被插件和JSON配置调用的路径，不要求整个工具JAR。
+私有工具按原方法语义重新组织：URI仍只允许https且保持ConfigException原因；enum值忽略大小写且推荐小写列表；formatter仍用Kafka JsonConverter，默认schemas.enable=false、schemas.cache.size=128，128缓存验证仍委托Kafka Range[0,2048]。ConfigKeys保留JSON配置实际用的键顺序、display/default/validator/importance/group/width/doc；多余未调用的配置编辑API不纳入。
+Java泛型类型修复仅恢复原字节码被擦除的声明，不改变数据转换；原日志Exception Throwable保持完整堆栈，新增catch日志用Throwable最后参数。所有私有源码并入主source module；不保留原私有JAR。

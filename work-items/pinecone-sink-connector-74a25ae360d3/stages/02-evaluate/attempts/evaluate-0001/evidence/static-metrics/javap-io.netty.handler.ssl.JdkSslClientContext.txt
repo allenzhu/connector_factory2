@@ -1,0 +1,920 @@
+$ javap -classpath <all bundled JARs> -p -c -verbose io.netty.handler.ssl.JdkSslClientContext
+exit=0
+Classfile jar:file:///var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-li8row4_/unpacked/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/netty-handler-4.1.118.Final.jar!/io/netty/handler/ssl/JdkSslClientContext.class
+  Last modified 2025?2?10?; size 11421 bytes
+  SHA-256 checksum f93af344913da7705f39265f42879c2308c1195206a19cf81b851b63f5a73025
+  Compiled from "JdkSslClientContext.java"
+public final class io.netty.handler.ssl.JdkSslClientContext extends io.netty.handler.ssl.JdkSslContext
+  minor version: 0
+  major version: 50
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #38                         // io/netty/handler/ssl/JdkSslClientContext
+  super_class: #18                        // io/netty/handler/ssl/JdkSslContext
+  interfaces: 0, fields: 0, methods: 13, attributes: 3
+Constant pool:
+    #1 = Methodref          #38.#139      // io/netty/handler/ssl/JdkSslClientContext."<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;)V
+    #2 = Fieldref           #140.#141     // io/netty/handler/ssl/IdentityCipherSuiteFilter.INSTANCE:Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+    #3 = Fieldref           #142.#143     // io/netty/handler/ssl/JdkDefaultApplicationProtocolNegotiator.INSTANCE:Lio/netty/handler/ssl/JdkDefaultApplicationProtocolNegotiator;
+    #4 = Methodref          #38.#144      // io/netty/handler/ssl/JdkSslClientContext."<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+    #5 = Methodref          #38.#145      // io/netty/handler/ssl/JdkSslClientContext.toApplicationProtocolConfig:(Ljava/lang/Iterable;)Lio/netty/handler/ssl/ApplicationProtocolConfig;
+    #6 = Methodref          #38.#146      // io/netty/handler/ssl/JdkSslClientContext.toNegotiator:(Lio/netty/handler/ssl/ApplicationProtocolConfig;Z)Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+    #7 = Methodref          #38.#147      // io/netty/handler/ssl/JdkSslClientContext."<init>":(Ljava/security/Provider;Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+    #8 = Methodref          #38.#148      // io/netty/handler/ssl/JdkSslClientContext.toX509CertificatesInternal:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+    #9 = Methodref          #149.#150     // java/security/KeyStore.getDefaultType:()Ljava/lang/String;
+   #10 = Methodref          #38.#151      // io/netty/handler/ssl/JdkSslClientContext.newSSLContext:(Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;JJLjava/security/SecureRandom;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)Ljavax/net/ssl/SSLContext;
+   #11 = Fieldref           #152.#153     // io/netty/handler/ssl/ClientAuth.NONE:Lio/netty/handler/ssl/ClientAuth;
+   #12 = Methodref          #18.#154      // io/netty/handler/ssl/JdkSslContext."<init>":(Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;Z)V
+   #13 = Methodref          #38.#155      // io/netty/handler/ssl/JdkSslClientContext."<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+   #14 = Methodref          #38.#156      // io/netty/handler/ssl/JdkSslClientContext.toPrivateKeyInternal:(Ljava/io/File;Ljava/lang/String;)Ljava/security/PrivateKey;
+   #15 = Methodref          #18.#157      // io/netty/handler/ssl/JdkSslContext."<init>":(Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;ZLjava/lang/String;Lio/netty/handler/ssl/ResumptionController;)V
+   #16 = Methodref          #38.#158      // io/netty/handler/ssl/JdkSslClientContext.buildTrustManagerFactory:([Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/String;)Ljavax/net/ssl/TrustManagerFactory;
+   #17 = Methodref          #38.#159      // io/netty/handler/ssl/JdkSslClientContext.buildKeyManagerFactory:([Ljava/security/cert/X509Certificate;Ljava/lang/String;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/String;)Ljavax/net/ssl/KeyManagerFactory;
+   #18 = Class              #160          // io/netty/handler/ssl/JdkSslContext
+   #19 = String             #161          // TLS
+   #20 = Methodref          #162.#163     // javax/net/ssl/SSLContext.getInstance:(Ljava/lang/String;)Ljavax/net/ssl/SSLContext;
+   #21 = Methodref          #162.#164     // javax/net/ssl/SSLContext.getInstance:(Ljava/lang/String;Ljava/security/Provider;)Ljavax/net/ssl/SSLContext;
+   #22 = Methodref          #165.#166     // javax/net/ssl/KeyManagerFactory.getKeyManagers:()[Ljavax/net/ssl/KeyManager;
+   #23 = Methodref          #167.#168     // javax/net/ssl/TrustManagerFactory.getTrustManagers:()[Ljavax/net/ssl/TrustManager;
+   #24 = Methodref          #38.#169      // io/netty/handler/ssl/JdkSslClientContext.wrapIfNeeded:([Ljavax/net/ssl/TrustManager;Lio/netty/handler/ssl/ResumptionController;)[Ljavax/net/ssl/TrustManager;
+   #25 = Methodref          #162.#170     // javax/net/ssl/SSLContext.init:([Ljavax/net/ssl/KeyManager;[Ljavax/net/ssl/TrustManager;Ljava/security/SecureRandom;)V
+   #26 = Methodref          #162.#171     // javax/net/ssl/SSLContext.getClientSessionContext:()Ljavax/net/ssl/SSLSessionContext;
+   #27 = Class              #172          // java/lang/Integer
+   #28 = Long               2147483647l
+   #30 = Methodref          #173.#174     // java/lang/Math.min:(JJ)J
+   #31 = InterfaceMethodref #175.#176     // javax/net/ssl/SSLSessionContext.setSessionCacheSize:(I)V
+   #32 = InterfaceMethodref #175.#177     // javax/net/ssl/SSLSessionContext.setSessionTimeout:(I)V
+   #33 = Class              #178          // java/lang/Exception
+   #34 = Class              #179          // javax/net/ssl/SSLException
+   #35 = String             #180          // failed to initialize the client-side SSL context
+   #36 = Methodref          #34.#181      // javax/net/ssl/SSLException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #37 = Methodref          #182.#183     // io/netty/handler/ssl/ResumptionController.wrapIfNeeded:(Ljavax/net/ssl/TrustManager;)Ljavax/net/ssl/TrustManager;
+   #38 = Class              #184          // io/netty/handler/ssl/JdkSslClientContext
+   #39 = Utf8               <init>
+   #40 = Utf8               ()V
+   #41 = Utf8               Code
+   #42 = Utf8               LineNumberTable
+   #43 = Utf8               LocalVariableTable
+   #44 = Utf8               this
+   #45 = Utf8               Lio/netty/handler/ssl/JdkSslClientContext;
+   #46 = Utf8               Exceptions
+   #47 = Utf8               Deprecated
+   #48 = Utf8               RuntimeVisibleAnnotations
+   #49 = Utf8               Ljava/lang/Deprecated;
+   #50 = Utf8               (Ljava/io/File;)V
+   #51 = Utf8               certChainFile
+   #52 = Utf8               Ljava/io/File;
+   #53 = Utf8               (Ljavax/net/ssl/TrustManagerFactory;)V
+   #54 = Utf8               trustManagerFactory
+   #55 = Utf8               Ljavax/net/ssl/TrustManagerFactory;
+   #56 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;)V
+   #57 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Ljava/lang/Iterable;JJ)V
+   #58 = Utf8               ciphers
+   #59 = Utf8               Ljava/lang/Iterable;
+   #60 = Utf8               nextProtocols
+   #61 = Utf8               sessionCacheSize
+   #62 = Utf8               J
+   #63 = Utf8               sessionTimeout
+   #64 = Utf8               LocalVariableTypeTable
+   #65 = Utf8               Ljava/lang/Iterable<Ljava/lang/String;>;
+   #66 = Utf8               Signature
+   #67 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Ljava/lang/Iterable<Ljava/lang/String;>;JJ)V
+   #68 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJ)V
+   #69 = Utf8               cipherFilter
+   #70 = Utf8               Lio/netty/handler/ssl/CipherSuiteFilter;
+   #71 = Utf8               apn
+   #72 = Utf8               Lio/netty/handler/ssl/ApplicationProtocolConfig;
+   #73 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJ)V
+   #74 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+   #75 = Utf8               Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+   #76 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+   #77 = Utf8               (Ljava/security/Provider;Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+   #78 = Utf8               provider
+   #79 = Utf8               Ljava/security/Provider;
+   #80 = Utf8               trustCertCollectionFile
+   #81 = Utf8               (Ljava/security/Provider;Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+   #82 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJ)V
+   #83 = Utf8               keyCertChainFile
+   #84 = Utf8               keyFile
+   #85 = Utf8               keyPassword
+   #86 = Utf8               Ljava/lang/String;
+   #87 = Utf8               keyManagerFactory
+   #88 = Utf8               Ljavax/net/ssl/KeyManagerFactory;
+   #89 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJ)V
+   #90 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+   #91 = Utf8               (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+   #92 = Utf8               (Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;[Ljava/lang/String;JJLjava/security/SecureRandom;Ljava/lang/String;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)V
+   #93 = Utf8               sslContextProvider
+   #94 = Utf8               trustCertCollection
+   #95 = Utf8               [Ljava/security/cert/X509Certificate;
+   #96 = Utf8               keyCertChain
+   #97 = Utf8               key
+   #98 = Utf8               Ljava/security/PrivateKey;
+   #99 = Utf8               protocols
+  #100 = Utf8               [Ljava/lang/String;
+  #101 = Utf8               secureRandom
+  #102 = Utf8               Ljava/security/SecureRandom;
+  #103 = Utf8               keyStoreType
+  #104 = Utf8               endpointIdentificationAlgorithm
+  #105 = Utf8               resumptionController
+  #106 = Utf8               Lio/netty/handler/ssl/ResumptionController;
+  #107 = Utf8               (Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;[Ljava/lang/String;JJLjava/security/SecureRandom;Ljava/lang/String;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)V
+  #108 = Utf8               newSSLContext
+  #109 = Utf8               (Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;JJLjava/security/SecureRandom;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)Ljavax/net/ssl/SSLContext;
+  #110 = Utf8               ctx
+  #111 = Utf8               Ljavax/net/ssl/SSLContext;
+  #112 = Utf8               sessCtx
+  #113 = Utf8               Ljavax/net/ssl/SSLSessionContext;
+  #114 = Utf8               e
+  #115 = Utf8               Ljava/lang/Exception;
+  #116 = Utf8               keyStore
+  #117 = Utf8               StackMapTable
+  #118 = Class              #185          // javax/net/ssl/SSLContext
+  #119 = Class              #186          // java/security/Provider
+  #120 = Class              #95           // "[Ljava/security/cert/X509Certificate;"
+  #121 = Class              #187          // javax/net/ssl/TrustManagerFactory
+  #122 = Class              #188          // java/security/PrivateKey
+  #123 = Class              #189          // java/lang/String
+  #124 = Class              #190          // javax/net/ssl/KeyManagerFactory
+  #125 = Class              #191          // java/security/SecureRandom
+  #126 = Class              #192          // io/netty/handler/ssl/ResumptionController
+  #127 = Class              #193          // "[Ljavax/net/ssl/KeyManager;"
+  #128 = Class              #136          // "[Ljavax/net/ssl/TrustManager;"
+  #129 = Class              #194          // javax/net/ssl/SSLSessionContext
+  #130 = Class              #178          // java/lang/Exception
+  #131 = Utf8               wrapIfNeeded
+  #132 = Utf8               ([Ljavax/net/ssl/TrustManager;Lio/netty/handler/ssl/ResumptionController;)[Ljavax/net/ssl/TrustManager;
+  #133 = Utf8               i
+  #134 = Utf8               I
+  #135 = Utf8               tms
+  #136 = Utf8               [Ljavax/net/ssl/TrustManager;
+  #137 = Utf8               SourceFile
+  #138 = Utf8               JdkSslClientContext.java
+  #139 = NameAndType        #39:#56       // "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;)V
+  #140 = Class              #195          // io/netty/handler/ssl/IdentityCipherSuiteFilter
+  #141 = NameAndType        #196:#197     // INSTANCE:Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+  #142 = Class              #198          // io/netty/handler/ssl/JdkDefaultApplicationProtocolNegotiator
+  #143 = NameAndType        #196:#199     // INSTANCE:Lio/netty/handler/ssl/JdkDefaultApplicationProtocolNegotiator;
+  #144 = NameAndType        #39:#74       // "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+  #145 = NameAndType        #200:#201     // toApplicationProtocolConfig:(Ljava/lang/Iterable;)Lio/netty/handler/ssl/ApplicationProtocolConfig;
+  #146 = NameAndType        #202:#203     // toNegotiator:(Lio/netty/handler/ssl/ApplicationProtocolConfig;Z)Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+  #147 = NameAndType        #39:#77       // "<init>":(Ljava/security/Provider;Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+  #148 = NameAndType        #204:#205     // toX509CertificatesInternal:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+  #149 = Class              #206          // java/security/KeyStore
+  #150 = NameAndType        #207:#208     // getDefaultType:()Ljava/lang/String;
+  #151 = NameAndType        #108:#109     // newSSLContext:(Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;JJLjava/security/SecureRandom;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)Ljavax/net/ssl/SSLContext;
+  #152 = Class              #209          // io/netty/handler/ssl/ClientAuth
+  #153 = NameAndType        #210:#211     // NONE:Lio/netty/handler/ssl/ClientAuth;
+  #154 = NameAndType        #39:#212      // "<init>":(Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;Z)V
+  #155 = NameAndType        #39:#90       // "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+  #156 = NameAndType        #213:#214     // toPrivateKeyInternal:(Ljava/io/File;Ljava/lang/String;)Ljava/security/PrivateKey;
+  #157 = NameAndType        #39:#215      // "<init>":(Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;ZLjava/lang/String;Lio/netty/handler/ssl/ResumptionController;)V
+  #158 = NameAndType        #216:#217     // buildTrustManagerFactory:([Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/String;)Ljavax/net/ssl/TrustManagerFactory;
+  #159 = NameAndType        #218:#219     // buildKeyManagerFactory:([Ljava/security/cert/X509Certificate;Ljava/lang/String;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/String;)Ljavax/net/ssl/KeyManagerFactory;
+  #160 = Utf8               io/netty/handler/ssl/JdkSslContext
+  #161 = Utf8               TLS
+  #162 = Class              #185          // javax/net/ssl/SSLContext
+  #163 = NameAndType        #220:#221     // getInstance:(Ljava/lang/String;)Ljavax/net/ssl/SSLContext;
+  #164 = NameAndType        #220:#222     // getInstance:(Ljava/lang/String;Ljava/security/Provider;)Ljavax/net/ssl/SSLContext;
+  #165 = Class              #190          // javax/net/ssl/KeyManagerFactory
+  #166 = NameAndType        #223:#224     // getKeyManagers:()[Ljavax/net/ssl/KeyManager;
+  #167 = Class              #187          // javax/net/ssl/TrustManagerFactory
+  #168 = NameAndType        #225:#226     // getTrustManagers:()[Ljavax/net/ssl/TrustManager;
+  #169 = NameAndType        #131:#132     // wrapIfNeeded:([Ljavax/net/ssl/TrustManager;Lio/netty/handler/ssl/ResumptionController;)[Ljavax/net/ssl/TrustManager;
+  #170 = NameAndType        #227:#228     // init:([Ljavax/net/ssl/KeyManager;[Ljavax/net/ssl/TrustManager;Ljava/security/SecureRandom;)V
+  #171 = NameAndType        #229:#230     // getClientSessionContext:()Ljavax/net/ssl/SSLSessionContext;
+  #172 = Utf8               java/lang/Integer
+  #173 = Class              #231          // java/lang/Math
+  #174 = NameAndType        #232:#233     // min:(JJ)J
+  #175 = Class              #194          // javax/net/ssl/SSLSessionContext
+  #176 = NameAndType        #234:#235     // setSessionCacheSize:(I)V
+  #177 = NameAndType        #236:#235     // setSessionTimeout:(I)V
+  #178 = Utf8               java/lang/Exception
+  #179 = Utf8               javax/net/ssl/SSLException
+  #180 = Utf8               failed to initialize the client-side SSL context
+  #181 = NameAndType        #39:#237      // "<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+  #182 = Class              #192          // io/netty/handler/ssl/ResumptionController
+  #183 = NameAndType        #131:#238     // wrapIfNeeded:(Ljavax/net/ssl/TrustManager;)Ljavax/net/ssl/TrustManager;
+  #184 = Utf8               io/netty/handler/ssl/JdkSslClientContext
+  #185 = Utf8               javax/net/ssl/SSLContext
+  #186 = Utf8               java/security/Provider
+  #187 = Utf8               javax/net/ssl/TrustManagerFactory
+  #188 = Utf8               java/security/PrivateKey
+  #189 = Utf8               java/lang/String
+  #190 = Utf8               javax/net/ssl/KeyManagerFactory
+  #191 = Utf8               java/security/SecureRandom
+  #192 = Utf8               io/netty/handler/ssl/ResumptionController
+  #193 = Utf8               [Ljavax/net/ssl/KeyManager;
+  #194 = Utf8               javax/net/ssl/SSLSessionContext
+  #195 = Utf8               io/netty/handler/ssl/IdentityCipherSuiteFilter
+  #196 = Utf8               INSTANCE
+  #197 = Utf8               Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+  #198 = Utf8               io/netty/handler/ssl/JdkDefaultApplicationProtocolNegotiator
+  #199 = Utf8               Lio/netty/handler/ssl/JdkDefaultApplicationProtocolNegotiator;
+  #200 = Utf8               toApplicationProtocolConfig
+  #201 = Utf8               (Ljava/lang/Iterable;)Lio/netty/handler/ssl/ApplicationProtocolConfig;
+  #202 = Utf8               toNegotiator
+  #203 = Utf8               (Lio/netty/handler/ssl/ApplicationProtocolConfig;Z)Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+  #204 = Utf8               toX509CertificatesInternal
+  #205 = Utf8               (Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+  #206 = Utf8               java/security/KeyStore
+  #207 = Utf8               getDefaultType
+  #208 = Utf8               ()Ljava/lang/String;
+  #209 = Utf8               io/netty/handler/ssl/ClientAuth
+  #210 = Utf8               NONE
+  #211 = Utf8               Lio/netty/handler/ssl/ClientAuth;
+  #212 = Utf8               (Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;Z)V
+  #213 = Utf8               toPrivateKeyInternal
+  #214 = Utf8               (Ljava/io/File;Ljava/lang/String;)Ljava/security/PrivateKey;
+  #215 = Utf8               (Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;ZLjava/lang/String;Lio/netty/handler/ssl/ResumptionController;)V
+  #216 = Utf8               buildTrustManagerFactory
+  #217 = Utf8               ([Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/String;)Ljavax/net/ssl/TrustManagerFactory;
+  #218 = Utf8               buildKeyManagerFactory
+  #219 = Utf8               ([Ljava/security/cert/X509Certificate;Ljava/lang/String;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/String;)Ljavax/net/ssl/KeyManagerFactory;
+  #220 = Utf8               getInstance
+  #221 = Utf8               (Ljava/lang/String;)Ljavax/net/ssl/SSLContext;
+  #222 = Utf8               (Ljava/lang/String;Ljava/security/Provider;)Ljavax/net/ssl/SSLContext;
+  #223 = Utf8               getKeyManagers
+  #224 = Utf8               ()[Ljavax/net/ssl/KeyManager;
+  #225 = Utf8               getTrustManagers
+  #226 = Utf8               ()[Ljavax/net/ssl/TrustManager;
+  #227 = Utf8               init
+  #228 = Utf8               ([Ljavax/net/ssl/KeyManager;[Ljavax/net/ssl/TrustManager;Ljava/security/SecureRandom;)V
+  #229 = Utf8               getClientSessionContext
+  #230 = Utf8               ()Ljavax/net/ssl/SSLSessionContext;
+  #231 = Utf8               java/lang/Math
+  #232 = Utf8               min
+  #233 = Utf8               (JJ)J
+  #234 = Utf8               setSessionCacheSize
+  #235 = Utf8               (I)V
+  #236 = Utf8               setSessionTimeout
+  #237 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;)V
+  #238 = Utf8               (Ljavax/net/ssl/TrustManager;)Ljavax/net/ssl/TrustManager;
+{
+  public io.netty.handler.ssl.JdkSslClientContext() throws javax.net.ssl.SSLException;
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: aconst_null
+         2: aconst_null
+         3: invokespecial #1                  // Method "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;)V
+         6: return
+      LineNumberTable:
+        line 49: 0
+        line 50: 6
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  public io.netty.handler.ssl.JdkSslClientContext(java.io.File) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/io/File;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: invokespecial #1                  // Method "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;)V
+         6: return
+      LineNumberTable:
+        line 61: 0
+        line 62: 6
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0       7     1 certChainFile   Ljava/io/File;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  public io.netty.handler.ssl.JdkSslClientContext(javax.net.ssl.TrustManagerFactory) throws javax.net.ssl.SSLException;
+    descriptor: (Ljavax/net/ssl/TrustManagerFactory;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aconst_null
+         2: aload_1
+         3: invokespecial #1                  // Method "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;)V
+         6: return
+      LineNumberTable:
+        line 74: 0
+        line 75: 6
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0       7     1 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  public io.netty.handler.ssl.JdkSslClientContext(java.io.File, javax.net.ssl.TrustManagerFactory) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=10, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aconst_null
+         4: getstatic     #2                  // Field io/netty/handler/ssl/IdentityCipherSuiteFilter.INSTANCE:Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+         7: getstatic     #3                  // Field io/netty/handler/ssl/JdkDefaultApplicationProtocolNegotiator.INSTANCE:Lio/netty/handler/ssl/JdkDefaultApplicationProtocolNegotiator;
+        10: lconst_0
+        11: lconst_0
+        12: invokespecial #4                  // Method "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+        15: return
+      LineNumberTable:
+        line 89: 0
+        line 91: 15
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0      16     1 certChainFile   Ljava/io/File;
+            0      16     2 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  public io.netty.handler.ssl.JdkSslClientContext(java.io.File, javax.net.ssl.TrustManagerFactory, java.lang.Iterable<java.lang.String>, java.lang.Iterable<java.lang.String>, long, long) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Ljava/lang/Iterable;JJ)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=10, locals=9, args_size=7
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: getstatic     #2                  // Field io/netty/handler/ssl/IdentityCipherSuiteFilter.INSTANCE:Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+         7: aload         4
+         9: invokestatic  #5                  // Method toApplicationProtocolConfig:(Ljava/lang/Iterable;)Lio/netty/handler/ssl/ApplicationProtocolConfig;
+        12: iconst_0
+        13: invokestatic  #6                  // Method toNegotiator:(Lio/netty/handler/ssl/ApplicationProtocolConfig;Z)Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+        16: lload         5
+        18: lload         7
+        20: invokespecial #4                  // Method "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+        23: return
+      LineNumberTable:
+        line 116: 0
+        line 117: 9
+        line 116: 20
+        line 118: 23
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      24     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0      24     1 certChainFile   Ljava/io/File;
+            0      24     2 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+            0      24     3 ciphers   Ljava/lang/Iterable;
+            0      24     4 nextProtocols   Ljava/lang/Iterable;
+            0      24     5 sessionCacheSize   J
+            0      24     7 sessionTimeout   J
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      24     3 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+            0      24     4 nextProtocols   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    Signature: #67                          // (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Ljava/lang/Iterable<Ljava/lang/String;>;JJ)V
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  public io.netty.handler.ssl.JdkSslClientContext(java.io.File, javax.net.ssl.TrustManagerFactory, java.lang.Iterable<java.lang.String>, io.netty.handler.ssl.CipherSuiteFilter, io.netty.handler.ssl.ApplicationProtocolConfig, long, long) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJ)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=10, locals=10, args_size=8
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: aload         5
+         8: iconst_0
+         9: invokestatic  #6                  // Method toNegotiator:(Lio/netty/handler/ssl/ApplicationProtocolConfig;Z)Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+        12: lload         6
+        14: lload         8
+        16: invokespecial #4                  // Method "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+        19: return
+      LineNumberTable:
+        line 143: 0
+        line 144: 9
+        line 143: 16
+        line 145: 19
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0      20     1 certChainFile   Ljava/io/File;
+            0      20     2 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+            0      20     3 ciphers   Ljava/lang/Iterable;
+            0      20     4 cipherFilter   Lio/netty/handler/ssl/CipherSuiteFilter;
+            0      20     5   apn   Lio/netty/handler/ssl/ApplicationProtocolConfig;
+            0      20     6 sessionCacheSize   J
+            0      20     8 sessionTimeout   J
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      20     3 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    Signature: #73                          // (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJ)V
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  public io.netty.handler.ssl.JdkSslClientContext(java.io.File, javax.net.ssl.TrustManagerFactory, java.lang.Iterable<java.lang.String>, io.netty.handler.ssl.CipherSuiteFilter, io.netty.handler.ssl.JdkApplicationProtocolNegotiator, long, long) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=11, locals=10, args_size=8
+         0: aload_0
+         1: aconst_null
+         2: aload_1
+         3: aload_2
+         4: aload_3
+         5: aload         4
+         7: aload         5
+         9: lload         6
+        11: lload         8
+        13: invokespecial #7                  // Method "<init>":(Ljava/security/Provider;Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+        16: return
+      LineNumberTable:
+        line 170: 0
+        line 171: 16
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      17     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0      17     1 certChainFile   Ljava/io/File;
+            0      17     2 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+            0      17     3 ciphers   Ljava/lang/Iterable;
+            0      17     4 cipherFilter   Lio/netty/handler/ssl/CipherSuiteFilter;
+            0      17     5   apn   Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+            0      17     6 sessionCacheSize   J
+            0      17     8 sessionTimeout   J
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      17     3 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    Signature: #76                          // (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  io.netty.handler.ssl.JdkSslClientContext(java.security.Provider, java.io.File, javax.net.ssl.TrustManagerFactory, java.lang.Iterable<java.lang.String>, io.netty.handler.ssl.CipherSuiteFilter, io.netty.handler.ssl.JdkApplicationProtocolNegotiator, long, long) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/security/Provider;Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+    flags: (0x0000)
+    Code:
+      stack=15, locals=11, args_size=9
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: invokestatic  #8                  // Method toX509CertificatesInternal:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+         6: aload_3
+         7: aconst_null
+         8: aconst_null
+         9: aconst_null
+        10: aconst_null
+        11: lload         7
+        13: lload         9
+        15: aconst_null
+        16: invokestatic  #9                  // Method java/security/KeyStore.getDefaultType:()Ljava/lang/String;
+        19: aconst_null
+        20: invokestatic  #10                 // Method newSSLContext:(Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;JJLjava/security/SecureRandom;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)Ljavax/net/ssl/SSLContext;
+        23: iconst_1
+        24: aload         4
+        26: aload         5
+        28: aload         6
+        30: getstatic     #11                 // Field io/netty/handler/ssl/ClientAuth.NONE:Lio/netty/handler/ssl/ClientAuth;
+        33: aconst_null
+        34: iconst_0
+        35: invokespecial #12                 // Method io/netty/handler/ssl/JdkSslContext."<init>":(Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;Z)V
+        38: return
+      LineNumberTable:
+        line 177: 0
+        line 179: 16
+        line 177: 20
+        line 181: 38
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      39     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0      39     1 provider   Ljava/security/Provider;
+            0      39     2 trustCertCollectionFile   Ljava/io/File;
+            0      39     3 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+            0      39     4 ciphers   Ljava/lang/Iterable;
+            0      39     5 cipherFilter   Lio/netty/handler/ssl/CipherSuiteFilter;
+            0      39     6   apn   Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+            0      39     7 sessionCacheSize   J
+            0      39     9 sessionTimeout   J
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      39     4 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Signature: #81                          // (Ljava/security/Provider;Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+
+  public io.netty.handler.ssl.JdkSslClientContext(java.io.File, javax.net.ssl.TrustManagerFactory, java.io.File, java.io.File, java.lang.String, javax.net.ssl.KeyManagerFactory, java.lang.Iterable<java.lang.String>, io.netty.handler.ssl.CipherSuiteFilter, io.netty.handler.ssl.ApplicationProtocolConfig, long, long) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJ)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=14, locals=14, args_size=12
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: aload         5
+         8: aload         6
+        10: aload         7
+        12: aload         8
+        14: aload         9
+        16: iconst_0
+        17: invokestatic  #6                  // Method toNegotiator:(Lio/netty/handler/ssl/ApplicationProtocolConfig;Z)Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+        20: lload         10
+        22: lload         12
+        24: invokespecial #13                 // Method "<init>":(Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+        27: return
+      LineNumberTable:
+        line 219: 0
+        line 220: 17
+        line 219: 24
+        line 221: 27
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      28     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0      28     1 trustCertCollectionFile   Ljava/io/File;
+            0      28     2 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+            0      28     3 keyCertChainFile   Ljava/io/File;
+            0      28     4 keyFile   Ljava/io/File;
+            0      28     5 keyPassword   Ljava/lang/String;
+            0      28     6 keyManagerFactory   Ljavax/net/ssl/KeyManagerFactory;
+            0      28     7 ciphers   Ljava/lang/Iterable;
+            0      28     8 cipherFilter   Lio/netty/handler/ssl/CipherSuiteFilter;
+            0      28     9   apn   Lio/netty/handler/ssl/ApplicationProtocolConfig;
+            0      28    10 sessionCacheSize   J
+            0      28    12 sessionTimeout   J
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      28     7 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    Signature: #89                          // (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJ)V
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  public io.netty.handler.ssl.JdkSslClientContext(java.io.File, javax.net.ssl.TrustManagerFactory, java.io.File, java.io.File, java.lang.String, javax.net.ssl.KeyManagerFactory, java.lang.Iterable<java.lang.String>, io.netty.handler.ssl.CipherSuiteFilter, io.netty.handler.ssl.JdkApplicationProtocolNegotiator, long, long) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=15, locals=14, args_size=12
+         0: aload_0
+         1: aconst_null
+         2: aload_1
+         3: invokestatic  #8                  // Method toX509CertificatesInternal:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+         6: aload_2
+         7: aload_3
+         8: invokestatic  #8                  // Method toX509CertificatesInternal:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+        11: aload         4
+        13: aload         5
+        15: invokestatic  #14                 // Method toPrivateKeyInternal:(Ljava/io/File;Ljava/lang/String;)Ljava/security/PrivateKey;
+        18: aload         5
+        20: aload         6
+        22: lload         10
+        24: lload         12
+        26: aconst_null
+        27: invokestatic  #9                  // Method java/security/KeyStore.getDefaultType:()Ljava/lang/String;
+        30: aconst_null
+        31: invokestatic  #10                 // Method newSSLContext:(Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;JJLjava/security/SecureRandom;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)Ljavax/net/ssl/SSLContext;
+        34: iconst_1
+        35: aload         7
+        37: aload         8
+        39: aload         9
+        41: getstatic     #11                 // Field io/netty/handler/ssl/ClientAuth.NONE:Lio/netty/handler/ssl/ClientAuth;
+        44: aconst_null
+        45: iconst_0
+        46: invokespecial #12                 // Method io/netty/handler/ssl/JdkSslContext."<init>":(Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;Z)V
+        49: return
+      LineNumberTable:
+        line 259: 0
+        line 261: 8
+        line 263: 27
+        line 259: 31
+        line 265: 49
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      50     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0      50     1 trustCertCollectionFile   Ljava/io/File;
+            0      50     2 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+            0      50     3 keyCertChainFile   Ljava/io/File;
+            0      50     4 keyFile   Ljava/io/File;
+            0      50     5 keyPassword   Ljava/lang/String;
+            0      50     6 keyManagerFactory   Ljavax/net/ssl/KeyManagerFactory;
+            0      50     7 ciphers   Ljava/lang/Iterable;
+            0      50     8 cipherFilter   Lio/netty/handler/ssl/CipherSuiteFilter;
+            0      50     9   apn   Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+            0      50    10 sessionCacheSize   J
+            0      50    12 sessionTimeout   J
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      50     7 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Deprecated: true
+    Signature: #91                          // (Ljava/io/File;Ljavax/net/ssl/TrustManagerFactory;Ljava/io/File;Ljava/io/File;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;JJ)V
+    RuntimeVisibleAnnotations:
+      0: #49()
+        java.lang.Deprecated
+
+  io.netty.handler.ssl.JdkSslClientContext(java.security.Provider, java.security.cert.X509Certificate[], javax.net.ssl.TrustManagerFactory, java.security.cert.X509Certificate[], java.security.PrivateKey, java.lang.String, javax.net.ssl.KeyManagerFactory, java.lang.Iterable<java.lang.String>, io.netty.handler.ssl.CipherSuiteFilter, io.netty.handler.ssl.ApplicationProtocolConfig, java.lang.String[], long, long, java.security.SecureRandom, java.lang.String, java.lang.String, io.netty.handler.ssl.ResumptionController) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;[Ljava/lang/String;JJLjava/security/SecureRandom;Ljava/lang/String;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)V
+    flags: (0x0000)
+    Code:
+      stack=15, locals=20, args_size=18
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: aload         5
+         8: aload         6
+        10: aload         7
+        12: lload         12
+        14: lload         14
+        16: aload         16
+        18: aload         17
+        20: aload         19
+        22: invokestatic  #10                 // Method newSSLContext:(Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;JJLjava/security/SecureRandom;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)Ljavax/net/ssl/SSLContext;
+        25: iconst_1
+        26: aload         8
+        28: aload         9
+        30: aload         10
+        32: iconst_0
+        33: invokestatic  #6                  // Method toNegotiator:(Lio/netty/handler/ssl/ApplicationProtocolConfig;Z)Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;
+        36: getstatic     #11                 // Field io/netty/handler/ssl/ClientAuth.NONE:Lio/netty/handler/ssl/ClientAuth;
+        39: aload         11
+        41: iconst_0
+        42: aload         18
+        44: aload         19
+        46: invokespecial #15                 // Method io/netty/handler/ssl/JdkSslContext."<init>":(Ljavax/net/ssl/SSLContext;ZLjava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/JdkApplicationProtocolNegotiator;Lio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;ZLjava/lang/String;Lio/netty/handler/ssl/ResumptionController;)V
+        49: return
+      LineNumberTable:
+        line 275: 0
+        line 278: 33
+        line 275: 46
+        line 280: 49
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      50     0  this   Lio/netty/handler/ssl/JdkSslClientContext;
+            0      50     1 sslContextProvider   Ljava/security/Provider;
+            0      50     2 trustCertCollection   [Ljava/security/cert/X509Certificate;
+            0      50     3 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+            0      50     4 keyCertChain   [Ljava/security/cert/X509Certificate;
+            0      50     5   key   Ljava/security/PrivateKey;
+            0      50     6 keyPassword   Ljava/lang/String;
+            0      50     7 keyManagerFactory   Ljavax/net/ssl/KeyManagerFactory;
+            0      50     8 ciphers   Ljava/lang/Iterable;
+            0      50     9 cipherFilter   Lio/netty/handler/ssl/CipherSuiteFilter;
+            0      50    10   apn   Lio/netty/handler/ssl/ApplicationProtocolConfig;
+            0      50    11 protocols   [Ljava/lang/String;
+            0      50    12 sessionCacheSize   J
+            0      50    14 sessionTimeout   J
+            0      50    16 secureRandom   Ljava/security/SecureRandom;
+            0      50    17 keyStoreType   Ljava/lang/String;
+            0      50    18 endpointIdentificationAlgorithm   Ljava/lang/String;
+            0      50    19 resumptionController   Lio/netty/handler/ssl/ResumptionController;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      50     8 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Exceptions:
+      throws javax.net.ssl.SSLException
+    Signature: #107                         // (Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;[Ljava/lang/String;JJLjava/security/SecureRandom;Ljava/lang/String;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)V
+
+  private static javax.net.ssl.SSLContext newSSLContext(java.security.Provider, java.security.cert.X509Certificate[], javax.net.ssl.TrustManagerFactory, java.security.cert.X509Certificate[], java.security.PrivateKey, java.lang.String, javax.net.ssl.KeyManagerFactory, long, long, java.security.SecureRandom, java.lang.String, io.netty.handler.ssl.ResumptionController) throws javax.net.ssl.SSLException;
+    descriptor: (Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;JJLjava/security/SecureRandom;Ljava/lang/String;Lio/netty/handler/ssl/ResumptionController;)Ljavax/net/ssl/SSLContext;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=6, locals=16, args_size=12
+         0: aload_1
+         1: ifnull        12
+         4: aload_1
+         5: aload_2
+         6: aload         12
+         8: invokestatic  #16                 // Method buildTrustManagerFactory:([Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;Ljava/lang/String;)Ljavax/net/ssl/TrustManagerFactory;
+        11: astore_2
+        12: aload_3
+        13: ifnull        31
+        16: aload_3
+        17: aconst_null
+        18: aload         4
+        20: aload         5
+        22: aload         6
+        24: aload         12
+        26: invokestatic  #17                 // Method buildKeyManagerFactory:([Ljava/security/cert/X509Certificate;Ljava/lang/String;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/String;)Ljavax/net/ssl/KeyManagerFactory;
+        29: astore        6
+        31: aload_0
+        32: ifnonnull     43
+        35: ldc           #19                 // String TLS
+        37: invokestatic  #20                 // Method javax/net/ssl/SSLContext.getInstance:(Ljava/lang/String;)Ljavax/net/ssl/SSLContext;
+        40: goto          49
+        43: ldc           #19                 // String TLS
+        45: aload_0
+        46: invokestatic  #21                 // Method javax/net/ssl/SSLContext.getInstance:(Ljava/lang/String;Ljava/security/Provider;)Ljavax/net/ssl/SSLContext;
+        49: astore        14
+        51: aload         14
+        53: aload         6
+        55: ifnonnull     62
+        58: aconst_null
+        59: goto          67
+        62: aload         6
+        64: invokevirtual #22                 // Method javax/net/ssl/KeyManagerFactory.getKeyManagers:()[Ljavax/net/ssl/KeyManager;
+        67: aload_2
+        68: ifnonnull     75
+        71: aconst_null
+        72: goto          84
+        75: aload_2
+        76: invokevirtual #23                 // Method javax/net/ssl/TrustManagerFactory.getTrustManagers:()[Ljavax/net/ssl/TrustManager;
+        79: aload         13
+        81: invokestatic  #24                 // Method wrapIfNeeded:([Ljavax/net/ssl/TrustManager;Lio/netty/handler/ssl/ResumptionController;)[Ljavax/net/ssl/TrustManager;
+        84: aload         11
+        86: invokevirtual #25                 // Method javax/net/ssl/SSLContext.init:([Ljavax/net/ssl/KeyManager;[Ljavax/net/ssl/TrustManager;Ljava/security/SecureRandom;)V
+        89: aload         14
+        91: invokevirtual #26                 // Method javax/net/ssl/SSLContext.getClientSessionContext:()Ljavax/net/ssl/SSLSessionContext;
+        94: astore        15
+        96: lload         7
+        98: lconst_0
+        99: lcmp
+       100: ifle          119
+       103: aload         15
+       105: lload         7
+       107: ldc2_w        #28                 // long 2147483647l
+       110: invokestatic  #30                 // Method java/lang/Math.min:(JJ)J
+       113: l2i
+       114: invokeinterface #31,  2           // InterfaceMethod javax/net/ssl/SSLSessionContext.setSessionCacheSize:(I)V
+       119: lload         9
+       121: lconst_0
+       122: lcmp
+       123: ifle          142
+       126: aload         15
+       128: lload         9
+       130: ldc2_w        #28                 // long 2147483647l
+       133: invokestatic  #30                 // Method java/lang/Math.min:(JJ)J
+       136: l2i
+       137: invokeinterface #32,  2           // InterfaceMethod javax/net/ssl/SSLSessionContext.setSessionTimeout:(I)V
+       142: aload         14
+       144: areturn
+       145: astore        14
+       147: aload         14
+       149: instanceof    #34                 // class javax/net/ssl/SSLException
+       152: ifeq          161
+       155: aload         14
+       157: checkcast     #34                 // class javax/net/ssl/SSLException
+       160: athrow
+       161: new           #34                 // class javax/net/ssl/SSLException
+       164: dup
+       165: ldc           #35                 // String failed to initialize the client-side SSL context
+       167: aload         14
+       169: invokespecial #36                 // Method javax/net/ssl/SSLException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+       172: athrow
+      Exception table:
+         from    to  target type
+             0   144   145   Class java/lang/Exception
+      LineNumberTable:
+        line 290: 0
+        line 291: 4
+        line 293: 12
+        line 294: 16
+        line 297: 31
+        line 298: 46
+        line 299: 51
+        line 301: 76
+        line 299: 86
+        line 304: 89
+        line 305: 96
+        line 306: 103
+        line 308: 119
+        line 309: 126
+        line 311: 142
+        line 312: 145
+        line 313: 147
+        line 314: 155
+        line 316: 161
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           51      94    14   ctx   Ljavax/net/ssl/SSLContext;
+           96      49    15 sessCtx   Ljavax/net/ssl/SSLSessionContext;
+          147      26    14     e   Ljava/lang/Exception;
+            0     173     0 sslContextProvider   Ljava/security/Provider;
+            0     173     1 trustCertCollection   [Ljava/security/cert/X509Certificate;
+            0     173     2 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+            0     173     3 keyCertChain   [Ljava/security/cert/X509Certificate;
+            0     173     4   key   Ljava/security/PrivateKey;
+            0     173     5 keyPassword   Ljava/lang/String;
+            0     173     6 keyManagerFactory   Ljavax/net/ssl/KeyManagerFactory;
+            0     173     7 sessionCacheSize   J
+            0     173     9 sessionTimeout   J
+            0     173    11 secureRandom   Ljava/security/SecureRandom;
+            0     173    12 keyStore   Ljava/lang/String;
+            0     173    13 resumptionController   Lio/netty/handler/ssl/ResumptionController;
+      StackMapTable: number_of_entries = 12
+        frame_type = 12 /* same */
+        frame_type = 18 /* same */
+        frame_type = 11 /* same */
+        frame_type = 69 /* same_locals_1_stack_item */
+          stack = [ class javax/net/ssl/SSLContext ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 12
+          locals = [ class java/security/Provider, class "[Ljava/security/cert/X509Certificate;", class javax/net/ssl/TrustManagerFactory, class "[Ljava/security/cert/X509Certificate;", class java/security/PrivateKey, class java/lang/String, class javax/net/ssl/KeyManagerFactory, long, long, class java/security/SecureRandom, class java/lang/String, class io/netty/handler/ssl/ResumptionController, class javax/net/ssl/SSLContext ]
+          stack = [ class javax/net/ssl/SSLContext ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 4
+          locals = [ class java/security/Provider, class "[Ljava/security/cert/X509Certificate;", class javax/net/ssl/TrustManagerFactory, class "[Ljava/security/cert/X509Certificate;", class java/security/PrivateKey, class java/lang/String, class javax/net/ssl/KeyManagerFactory, long, long, class java/security/SecureRandom, class java/lang/String, class io/netty/handler/ssl/ResumptionController, class javax/net/ssl/SSLContext ]
+          stack = [ class javax/net/ssl/SSLContext, class "[Ljavax/net/ssl/KeyManager;" ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 7
+          locals = [ class java/security/Provider, class "[Ljava/security/cert/X509Certificate;", class javax/net/ssl/TrustManagerFactory, class "[Ljava/security/cert/X509Certificate;", class java/security/PrivateKey, class java/lang/String, class javax/net/ssl/KeyManagerFactory, long, long, class java/security/SecureRandom, class java/lang/String, class io/netty/handler/ssl/ResumptionController, class javax/net/ssl/SSLContext ]
+          stack = [ class javax/net/ssl/SSLContext, class "[Ljavax/net/ssl/KeyManager;" ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 8
+          locals = [ class java/security/Provider, class "[Ljava/security/cert/X509Certificate;", class javax/net/ssl/TrustManagerFactory, class "[Ljava/security/cert/X509Certificate;", class java/security/PrivateKey, class java/lang/String, class javax/net/ssl/KeyManagerFactory, long, long, class java/security/SecureRandom, class java/lang/String, class io/netty/handler/ssl/ResumptionController, class javax/net/ssl/SSLContext ]
+          stack = [ class javax/net/ssl/SSLContext, class "[Ljavax/net/ssl/KeyManager;", class "[Ljavax/net/ssl/TrustManager;" ]
+        frame_type = 252 /* append */
+          offset_delta = 34
+          locals = [ class javax/net/ssl/SSLSessionContext ]
+        frame_type = 22 /* same */
+        frame_type = 255 /* full_frame */
+          offset_delta = 2
+          locals = [ class java/security/Provider, class "[Ljava/security/cert/X509Certificate;", class javax/net/ssl/TrustManagerFactory, class "[Ljava/security/cert/X509Certificate;", class java/security/PrivateKey, class java/lang/String, class javax/net/ssl/KeyManagerFactory, long, long, class java/security/SecureRandom, class java/lang/String, class io/netty/handler/ssl/ResumptionController ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 252 /* append */
+          offset_delta = 15
+          locals = [ class java/lang/Exception ]
+    Exceptions:
+      throws javax.net.ssl.SSLException
+
+  private static javax.net.ssl.TrustManager[] wrapIfNeeded(javax.net.ssl.TrustManager[], io.netty.handler.ssl.ResumptionController);
+    descriptor: ([Ljavax/net/ssl/TrustManager;Lio/netty/handler/ssl/ResumptionController;)[Ljavax/net/ssl/TrustManager;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=5, locals=3, args_size=2
+         0: aload_1
+         1: ifnull        28
+         4: iconst_0
+         5: istore_2
+         6: iload_2
+         7: aload_0
+         8: arraylength
+         9: if_icmpge     28
+        12: aload_0
+        13: iload_2
+        14: aload_1
+        15: aload_0
+        16: iload_2
+        17: aaload
+        18: invokevirtual #37                 // Method io/netty/handler/ssl/ResumptionController.wrapIfNeeded:(Ljavax/net/ssl/TrustManager;)Ljavax/net/ssl/TrustManager;
+        21: aastore
+        22: iinc          2, 1
+        25: goto          6
+        28: aload_0
+        29: areturn
+      LineNumberTable:
+        line 321: 0
+        line 322: 4
+        line 323: 12
+        line 322: 22
+        line 326: 28
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            6      22     2     i   I
+            0      30     0   tms   [Ljavax/net/ssl/TrustManager;
+            0      30     1 resumptionController   Lio/netty/handler/ssl/ResumptionController;
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 6
+          locals = [ int ]
+        frame_type = 250 /* chop */
+          offset_delta = 21
+}
+SourceFile: "JdkSslClientContext.java"
+Deprecated: true
+RuntimeVisibleAnnotations:
+  0: #49()
+    java.lang.Deprecated

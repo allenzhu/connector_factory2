@@ -1,0 +1,68 @@
+cwd: /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector
+command: ["mvn", "-B", "validate"]
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Pinecone Sink Connector                                            [pom]
+[INFO] kafka-connect-pinecone-sink                                        [jar]
+[INFO] distribution                                                       [pom]
+[INFO] Pinecone Sink behavior baseline                                    [jar]
+[INFO] 
+[INFO] ----------< io.automq.connect:pinecone-sink-connector-parent >----------
+[INFO] Building Pinecone Sink Connector 1.1.1                             [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (dependency-convergence) @ pinecone-sink-connector-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-pinecone-sink >------------
+[INFO] Building kafka-connect-pinecone-sink 1.1.1                         [2/4]
+[INFO]   from kafka-connect-pinecone-sink/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (dependency-convergence) @ kafka-connect-pinecone-sink ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Pinecone Sink Connector 1.1.1:
+[INFO] 
+[INFO] Pinecone Sink Connector ............................ SUCCESS [  0.195 s]
+[INFO] kafka-connect-pinecone-sink ........................ FAILURE [  0.320 s]
+[INFO] distribution ....................................... SKIPPED
+[INFO] Pinecone Sink behavior baseline .................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.607 s
+[INFO] Finished at: 2026-10-14T17:34:01+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (dependency-convergence) on project kafka-connect-pinecone-sink: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.squareup.okhttp3:okhttp:jar:4.12.0:runtime
+[ERROR]       +-com.squareup.okio:okio:jar:3.6.0:runtime
+[ERROR]         +-com.squareup.okio:okio-jvm:jar:3.6.0:runtime
+[ERROR]           +-org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10:runtime
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.squareup.okhttp3:okhttp:jar:4.12.0:runtime
+[ERROR]       +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:runtime
+[ERROR]         +-org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:runtime
+[ERROR]           +-org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.8.21:runtime
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-pinecone-sink
+
+exit_code: 1

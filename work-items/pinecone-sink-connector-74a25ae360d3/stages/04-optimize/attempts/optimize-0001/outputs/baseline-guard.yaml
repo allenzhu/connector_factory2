@@ -1,0 +1,32 @@
+schema_version: 1
+mode: initial
+evaluate_attempt: evaluate-0001
+baseline_scenario_ids:
+- batching-backpressure
+- connect-worker-recovery
+- delivery-ordering
+- error-fail
+- error-ignore
+- external-system-recovery
+- kafka-recovery
+- mapping-azure-embeddings
+- mapping-map
+- mapping-string-uuid
+- observability-operations
+- offset-recovery
+- schema-evolution
+- task-assignment
+changed_test_paths:
+- e2e-tests/pom.xml
+reviews:
+- path: e2e-tests/pom.xml
+  kind: dependency_alignment
+  effect: ENVIRONMENT_ONLY
+  rationale: 仅对齐测试模块 Jackson 与 SLF4J 依赖版本，场景源码、fixture、合同、断言和容差完整保留。
+  evidence:
+  - evidence/tests/baseline-review.md
+  - evidence/build/dependency-tree-final.log
+removed_scenario_ids: []
+weakened_assertions: []
+expanded_tolerances: []
+baseline_revalidation_required: false

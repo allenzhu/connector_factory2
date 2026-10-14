@@ -1,0 +1,571 @@
+schema_version: 1
+source_zip_sha256: 74a25ae360d3e6a20833acffcaf9b4b20b5032c551faea1c8fffb1f80826b653
+scenarios:
+- scenario_id: mapping-map
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: mapping-map
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: mapping-map
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: mapping-map
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/mapping-map/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 schemalessMapping 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection: []
+  expected: 精确上送 id、float values、namespace；metadata scalar 保持类型、List 按原包转换为字符串；Kafka
+    key/header 不参与向量映射。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: 已观测 values=[0.25,1.5,-2]，metadata text/number/bool 正确，tags="[a, b]"，gRPC
+    api-key header 存在。
+  evidence:
+  - evidence/scenarios/mapping-map/result.json
+  - evidence/scenarios/mapping-map/inputs.jsonl
+  - evidence/scenarios/mapping-map/startup-status.json
+  - evidence/scenarios/mapping-map/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: mapping-string-uuid
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: mapping-string-uuid
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.storage.StringConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: mapping-string-uuid
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: mapping-string-uuid
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/mapping-string-uuid/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 stringAndGeneratedId 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection: []
+  expected: StringConverter 接收 JSON string；缺少 id 时生成符合 UUID 格式的 id，values 和 metadata
+    保留。
+  normalization_rules:
+  - generated-uuid
+  tolerance: UUID 只验证具体格式；其余 payload/metadata/state 精确比较，异步启动和交付在75s/120s有界等待内，延迟至少1.1s。
+  actual: 成功上送 values=[0.5,1.0]、text=string-fixture，生成 id 可被 UUID.fromString 解析。
+  evidence:
+  - evidence/scenarios/mapping-string-uuid/result.json
+  - evidence/scenarios/mapping-string-uuid/inputs.jsonl
+  - evidence/scenarios/mapping-string-uuid/startup-status.json
+  - evidence/scenarios/mapping-string-uuid/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: task-assignment
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '2'
+    pinecone.namespace: task-assignment
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: task-assignment
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: task-assignment
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/task-assignment/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 taskAssignment 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection: []
+  expected: 两个 Kafka 分区、tasks.max=2 时两个 Task RUNNING 并上送两个分区记录。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: REST 两个 Task RUNNING，namespace 中两个 id 均存在；worker 日志包含两 Task 的分区分配。
+  evidence:
+  - evidence/scenarios/task-assignment/result.json
+  - evidence/scenarios/task-assignment/inputs.jsonl
+  - evidence/scenarios/task-assignment/startup-status.json
+  - evidence/scenarios/task-assignment/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: offset-recovery
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: offset-recovery
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: offset-recovery
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: offset-recovery
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/offset-recovery/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 committedOffsetSurvivesConnectorRestart 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection: []
+  expected: 提交 offset=1 后重启 Connector+Task，已确认 id 不重放，新记录提交 offset=2。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: before 仅一个成功调用，after 存在；最终消费组 offset=2。
+  evidence:
+  - evidence/scenarios/offset-recovery/result.json
+  - evidence/scenarios/offset-recovery/inputs.jsonl
+  - evidence/scenarios/offset-recovery/startup-status.json
+  - evidence/scenarios/offset-recovery/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: delivery-ordering
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: delivery-ordering
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: delivery-ordering
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: delivery-ordering
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/delivery-ordering/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 duplicateIdAndOrdering 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection: []
+  expected: 同分区先后两个相同 id 的 upsert 保持调用先后顺序，第二个 values 覆盖第一个。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: 成功调用两次 same-id，最终 values=[0.5]。
+  evidence:
+  - evidence/scenarios/delivery-ordering/result.json
+  - evidence/scenarios/delivery-ordering/inputs.jsonl
+  - evidence/scenarios/delivery-ordering/startup-status.json
+  - evidence/scenarios/delivery-ordering/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: error-fail
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: error-fail
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: error-fail
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: error-fail
+    behavior.on.error: FAIL
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/error-fail/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 failPolicyAndTaskRecovery 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection:
+  - 一次 gRPC UNAVAILABLE
+  expected: UNAVAILABLE 与 FAIL 导致 Task FAILED，记录未写入；手动重启后重新投递未提交记录并成功。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: 先 UNAVAILABLE 后 OK，FAILED 状态含完整 ConnectException/gRPC 栈，重启后 RUNNING 且 offset=1。
+  evidence:
+  - evidence/scenarios/error-fail/result.json
+  - evidence/scenarios/error-fail/inputs.jsonl
+  - evidence/scenarios/error-fail/startup-status.json
+  - evidence/scenarios/error-fail/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: error-ignore
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: error-ignore
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: error-ignore
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: error-ignore
+    behavior.on.error: IGNORE
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/error-ignore/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 ignorePolicyCommitsLostRecord 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection:
+  - 一次 gRPC UNAVAILABLE
+  expected: UNAVAILABLE 与 IGNORE 使 Task 保持 RUNNING、提交 offset=1，原记录未写入。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: 外部 vectors 不含 discarded，失败 event 保留，消费组 offset=1。
+  evidence:
+  - evidence/scenarios/error-ignore/result.json
+  - evidence/scenarios/error-ignore/inputs.jsonl
+  - evidence/scenarios/error-ignore/startup-status.json
+  - evidence/scenarios/error-ignore/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: batching-backpressure
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: batching-backpressure
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: batching-backpressure
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: batching-backpressure
+    consumer.override.max.poll.records: '3'
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/batching-backpressure/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 delayAndBackpressure 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection:
+  - 每次 upsert 响应延迟1200ms
+  expected: max.poll.records=3，九条数据在每次 RPC 1200ms 延迟下每批不超过三条，全部上送且 offset=9。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: 九条 id 全部存在，各批大小<=3、调用耗时>=1.1s，通用指标 active/send 与最终 offset 符合排空状态。
+  evidence:
+  - evidence/scenarios/batching-backpressure/result.json
+  - evidence/scenarios/batching-backpressure/inputs.jsonl
+  - evidence/scenarios/batching-backpressure/startup-status.json
+  - evidence/scenarios/batching-backpressure/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: schema-evolution
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: schema-evolution
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'true'
+    topics: schema-evolution
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: schema-evolution
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/schema-evolution/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 schemaEvolution 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection: []
+  expected: JsonConverter schemas.enable=true 时 Struct v1/v2 都可读取 id 和 float array；新增可选字段不污染向量映射。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: schema-1 与 schema-2 均上送，extra field 被忽略；未带 metadata 时为 empty Struct。
+  evidence:
+  - evidence/scenarios/schema-evolution/result.json
+  - evidence/scenarios/schema-evolution/inputs.jsonl
+  - evidence/scenarios/schema-evolution/startup-status.json
+  - evidence/scenarios/schema-evolution/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: observability-operations
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: observability-operations
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: observability-operations
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: observability-operations
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: 无 Kafka 数据；只检查 Connector/Task、ConfigDef、JMX 与 REST 暴露面。
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 operationsAndMetricsExposure 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection: []
+  expected: Connector/Task RUNNING，HTTPS-only endpoint 验证拒绝 HTTP；完整 JMX 与 REST 探针用于确认自定义指标暴露面。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: 有效配置 error_count=0；HTTP pinecone.endpoint 被明确拒绝；JMX 采样退出码0，自定义许可/Pinecone
+    bean 缺失，三个指标 endpoint 均404。
+  evidence:
+  - evidence/scenarios/observability-operations/result.json
+  - evidence/scenarios/observability-operations/startup-status.json
+  - evidence/scenarios/observability-operations/timeline.json
+  - evidence/environment/connect-worker.log
+  - evidence/metrics/http-probes.json
+  - evidence/metrics/summary.json
+  - outputs/analysis/metrics-analysis.md
+  - evidence/static/configdef-dynamic-valid.json
+- scenario_id: external-system-recovery
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: external-system-recovery
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: external-system-recovery
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: external-system-recovery
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/external-system-recovery/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 externalSystemRecovery 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection:
+  - 模拟器 pause 1200ms / unpause
+  expected: 外部 gRPC 服务暂停1200ms再恢复后，阻塞的同步 RPC 完成且 offset=1。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: external-recover 成功上送，恢复后消费组 offset=1。
+  evidence:
+  - evidence/scenarios/external-system-recovery/result.json
+  - evidence/scenarios/external-system-recovery/inputs.jsonl
+  - evidence/scenarios/external-system-recovery/startup-status.json
+  - evidence/scenarios/external-system-recovery/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: connect-worker-recovery
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: connect-worker-recovery
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: connect-worker-recovery
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: connect-worker-recovery
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/connect-worker-recovery/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 workerRecovery 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection:
+  - Docker restart worker container
+  expected: 提交第一条后真实重启 worker 容器，恢复 Connector/Task、消费新记录，不重放已提交记录。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: worker-before 成功仅一次、worker-after 存在；恢复状态 RUNNING，offset=2。
+  evidence:
+  - evidence/scenarios/connect-worker-recovery/result.json
+  - evidence/scenarios/connect-worker-recovery/inputs.jsonl
+  - evidence/scenarios/connect-worker-recovery/startup-status.json
+  - evidence/scenarios/connect-worker-recovery/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: kafka-recovery
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: kafka-recovery
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: kafka-recovery
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: kafka-recovery
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/kafka-recovery/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 kafkaRecovery 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection:
+  - Kafka pause 2000ms / unpause
+  expected: Kafka 容器暂停2000ms后恢复，Task 保持可用，继续消费新记录并保留已提交 offset。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: kafka-before 成功仅一次、kafka-after 存在，offset=2；仅验证短时单 broker 暂停恢复，不声称主从切换。
+  evidence:
+  - evidence/scenarios/kafka-recovery/result.json
+  - evidence/scenarios/kafka-recovery/inputs.jsonl
+  - evidence/scenarios/kafka-recovery/startup-status.json
+  - evidence/scenarios/kafka-recovery/timeline.json
+  - evidence/environment/connect-worker.log
+- scenario_id: mapping-azure-embeddings
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    pinecone.namespace: mapping-azure-embeddings
+    pinecone.endpoint: https://pinecone:443
+    pinecone.api.key: '[REDACTED]'
+    value.converter: org.apache.kafka.connect.json.JsonConverter
+    confluent.topic.replication.factor: '1'
+    connector.class: io.confluent.connect.pinecone.PineconeSinkConnector
+    value.converter.schemas.enable: 'false'
+    topics: mapping-azure-embeddings
+    confluent.topic.bootstrap.servers: kafka:19092
+    name: mapping-azure-embeddings
+    pinecone.openai.endpoint: https://pinecone:8443
+    pinecone.openai.deployment: fixture
+    pinecone.openai.api.key: '[REDACTED]'
+    pinecone.azure.openai: 'true'
+  environment:
+    kafka_version: 3.9.1
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    external_system: python:3.12-slim + grpcio:1.70.0 TLS protobuf upsert semantic
+      fixture
+  initial_data: evidence/scenarios/mapping-azure-embeddings/inputs.jsonl
+  operations:
+  - 创建全新 Kafka topic/Connector/namespace
+  - 等待 Connector 和各 Task RUNNING
+  - 执行 JUnit 方法 azureOpenAiEmbeddings 对应的写入、故障与断言
+  - 删除 Connector 并清理 runtime 容器/网络
+  fault_injection: []
+  expected: Azure mode 用 HTTPS 本地 embeddings API 获得固定 float embedding 后上送 Pinecone，原
+    value 字段进入 metadata。
+  normalization_rules: []
+  tolerance: 记录内容/外部最终状态精确比较；异步交付75s、启动与重启120s有界等待；延迟场景每个RPC至少1.1s。
+  actual: 真实 Azure SDK 请求到 HTTPS模拟API；values=[0.25,0.5,0.75]，metadata.text=hello-fixture。
+  evidence:
+  - evidence/scenarios/mapping-azure-embeddings/result.json
+  - evidence/scenarios/mapping-azure-embeddings/inputs.jsonl
+  - evidence/scenarios/mapping-azure-embeddings/startup-status.json
+  - evidence/scenarios/mapping-azure-embeddings/timeline.json
+  - evidence/environment/connect-worker.log
