@@ -1,52 +1,30 @@
 schema_version: 1
-before_project_fingerprint: 085c2294f69f83393d4e5b807e474c6524a9371a5ca64acfb44e37615c10761d
-after_project_fingerprint: f20b702048f15be18201cb14f966c87c9534a6882b160c4e6955fa2f0c9fc399
+before_project_fingerprint: 39c2f9730979941b233ca442bff433788f361ab9969488a200852ded1a003cf6
+after_project_fingerprint: 96a2f9aed8218e6d587e94f2ce33aaa2ac44e739e4edcceca22d18b55d40d6a6
 changes:
-- path: e2e-tests/pom.xml
-  action: modified
-  rationale: Jackson databind 与父 BOM 对齐，SLF4J simple 与 API 对齐，仅收敛测试环境版本混用。
-  issue_ids: []
-  evidence:
-  - evidence/changes/changes.md
 - path: kafka-connect-pinecone-sink/pom.xml
   action: modified
-  rationale: 增加 test scope 的 JUnit Jupiter，用于真实局部单元测试。
   issue_ids: []
+  rationale: 由父 POM 统一维护 Guava、Protobuf 和 SLF4J 版本，保留原依赖作用域。
   evidence:
-  - evidence/changes/changes.md
-- path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/json/JsonFormatterConfig.java
-  action: modified
-  rationale: 返回 ConfigDef 副本，避免调用者污染共享 formatter 配置定义。
-  issue_ids: []
-  evidence:
-  - evidence/changes/changes.md
-- path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/pinecone/PineconeSinkConnectorConfig.java
-  action: modified
-  rationale: 使用 Locale.ROOT 修复土耳其语环境下小写错误策略的 enum 解析失败。
-  issue_ids: []
-  evidence:
-  - evidence/changes/changes.md
+  - evidence/build/dependency-tree-final.log
+  - evidence/build/enforcer-final.log
 - path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/pinecone/VectorConverter.java
   action: modified
-  rationale: 删除无效局部初始化，三处使用 entrySet，保留向量、metadata、UUID 与异常语义。
   issue_ids: []
+  rationale: 按原字节码恢复纯文本 embedding 回退与 Map 元数据兼容。
   evidence:
-  - evidence/changes/changes.md
-- path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/utils/validators/Validators.java
-  action: modified
-  rationale: 显式传递 null 消除 known-null 静态提示，维持 URI 配置异常行为。
-  issue_ids: []
-  evidence:
-  - evidence/changes/changes.md
-- path: kafka-connect-pinecone-sink/src/test/java/io/automq/connect/pinecone/PineconeBehaviorTest.java
-  action: added
-  rationale: 新增 15 个局部单元测试，保护原行为锚点并覆盖 Locale 与共享配置回归。
-  issue_ids: []
-  evidence:
-  - evidence/changes/changes.md
+  - evidence/changes/vector-mapping.md
+  - evidence/tests/before-plain-text.log
+  - evidence/tests/before-map-metadata.log
+  - evidence/tests/after-plain-text.log
+  - evidence/tests/after-map-metadata.log
 - path: pom.xml
   action: modified
-  rationale: 将多路径依赖冲突固定到修改前有效版本，加入构建期 dependencyConvergence，生产依赖版本与作用域不变。
   issue_ids: []
+  rationale: 固定原生产依赖树选中的版本，使经不同路径引入的传递依赖收敛。
   evidence:
-  - evidence/changes/changes.md
+  - evidence/build/dependency-tree.log
+  - evidence/build/enforcer.log
+  - evidence/build/enforcer-final.log
+  - evidence/build/dependency-tree-final.log

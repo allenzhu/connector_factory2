@@ -3,112 +3,98 @@ tool:
   name: cfr
   version: '0.152'
   command: java -jar /Users/jiezhu/.m2/repository/org/benf/cfr/0.152/cfr-0.152.jar
-    <runtime>/extracted/<distribution>/lib/<jar> --outputdir <runtime>/decompiled/<jar-basename>
+    <original-module-jar> --outputdir <temporary-runtime>/decompiled
 classes:
-- archive_path: lib/connect-formatters-api-0.2.3.jar
-  original_class: io.confluent.connect.formatter.api.Formatter
-  source_module: kafka-connect-pinecone-sink
-  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/api/Formatter.java
-  status: recovered
-  evidence:
-  - evidence/decompilation/private-tools.txt
-- archive_path: lib/connect-formatters-api-0.2.3.jar
-  original_class: io.confluent.connect.formatter.api.FormatterConfig
-  source_module: kafka-connect-pinecone-sink
-  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/api/FormatterConfig.java
-  status: recovered
-  evidence:
-  - evidence/decompilation/private-tools.txt
-- archive_path: lib/connect-formatters-api-0.2.3.jar
-  original_class: io.confluent.connect.formatter.api.FormatterProvider
-  source_module: kafka-connect-pinecone-sink
-  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/api/FormatterProvider.java
-  status: recovered
-  evidence:
-  - evidence/decompilation/private-tools.txt
-- archive_path: lib/connect-formatters-json-0.2.3.jar
-  original_class: io.confluent.connect.formatter.json.JsonFormatter
-  source_module: kafka-connect-pinecone-sink
-  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/json/JsonFormatter.java
-  status: recovered
-  evidence:
-  - evidence/decompilation/private-tools.txt
-- archive_path: lib/connect-formatters-json-0.2.3.jar
-  original_class: io.confluent.connect.formatter.json.JsonFormatterConfig
-  source_module: kafka-connect-pinecone-sink
-  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/json/JsonFormatterConfig.java
-  status: recovered
-  evidence:
-  - evidence/decompilation/private-tools.txt
-- archive_path: lib/connect-formatters-json-0.2.3.jar
-  original_class: io.confluent.connect.formatter.json.JsonFormatterProvider
-  source_module: kafka-connect-pinecone-sink
-  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/json/JsonFormatterProvider.java
-  status: recovered
-  evidence:
-  - evidence/decompilation/private-tools.txt
 - archive_path: lib/kafka-connect-pinecone-sink-1.1.1.jar
   original_class: io.confluent.connect.pinecone.PineconeSinkConnector
   source_module: kafka-connect-pinecone-sink
   source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/pinecone/PineconeSinkConnector.java
   status: recovered
   evidence:
-  - evidence/decompilation/cfr-main.txt
+  - evidence/decompilation/cfr.log
 - archive_path: lib/kafka-connect-pinecone-sink-1.1.1.jar
   original_class: io.confluent.connect.pinecone.PineconeSinkConnectorConfig
   source_module: kafka-connect-pinecone-sink
   source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/pinecone/PineconeSinkConnectorConfig.java
   status: recovered
   evidence:
-  - evidence/decompilation/cfr-main.txt
+  - evidence/decompilation/cfr.log
 - archive_path: lib/kafka-connect-pinecone-sink-1.1.1.jar
   original_class: io.confluent.connect.pinecone.PineconeSinkTask
   source_module: kafka-connect-pinecone-sink
   source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/pinecone/PineconeSinkTask.java
   status: recovered
   evidence:
-  - evidence/decompilation/cfr-main.txt
+  - evidence/decompilation/cfr.log
 - archive_path: lib/kafka-connect-pinecone-sink-1.1.1.jar
   original_class: io.confluent.connect.pinecone.VectorConverter
   source_module: kafka-connect-pinecone-sink
   source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/pinecone/VectorConverter.java
   status: recovered
   evidence:
-  - evidence/decompilation/cfr-main.txt
-- archive_path: lib/connect-utils-0.5.0.jar
-  original_class: io.confluent.connect.utils.ConfigKeys
-  source_module: kafka-connect-pinecone-sink
-  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/utils/ConfigKeys.java
-  status: recovered
-  evidence:
-  - evidence/decompilation/private-tools.txt
+  - evidence/decompilation/cfr.log
 - archive_path: lib/connect-utils-0.5.0.jar
   original_class: io.confluent.connect.utils.Strings
   source_module: kafka-connect-pinecone-sink
   source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/utils/Strings.java
   status: recovered
   evidence:
-  - evidence/decompilation/private-tools.txt
+  - evidence/decompilation/helper-recovery.md
 - archive_path: lib/connect-utils-0.5.0.jar
   original_class: io.confluent.connect.utils.Version
   source_module: kafka-connect-pinecone-sink
   source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/utils/Version.java
   status: recovered
   evidence:
-  - evidence/decompilation/private-tools.txt
-- archive_path: lib/connect-utils-0.5.0.jar
-  original_class: io.confluent.connect.utils.recommenders.Recommenders
-  source_module: kafka-connect-pinecone-sink
-  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/utils/recommenders/Recommenders.java
-  status: recovered
-  evidence:
-  - evidence/decompilation/private-tools.txt
+  - evidence/decompilation/helper-recovery.md
 - archive_path: lib/connect-utils-0.5.0.jar
   original_class: io.confluent.connect.utils.validators.Validators
   source_module: kafka-connect-pinecone-sink
   source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/utils/validators/Validators.java
   status: recovered
   evidence:
-  - evidence/decompilation/private-tools.txt
+  - evidence/decompilation/helper-recovery.md
+- archive_path: lib/connect-utils-0.5.0.jar
+  original_class: io.confluent.connect.utils.recommenders.Recommenders
+  source_module: kafka-connect-pinecone-sink
+  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/utils/recommenders/Recommenders.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/helper-recovery.md
+- archive_path: lib/connect-formatters-api-0.2.3.jar
+  original_class: io.confluent.connect.formatter.api.Formatter
+  source_module: kafka-connect-pinecone-sink
+  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/api/Formatter.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/helper-recovery.md
+- archive_path: lib/connect-formatters-api-0.2.3.jar
+  original_class: io.confluent.connect.formatter.api.FormatterProvider
+  source_module: kafka-connect-pinecone-sink
+  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/api/FormatterProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/helper-recovery.md
+- archive_path: lib/connect-formatters-json-0.2.3.jar
+  original_class: io.confluent.connect.formatter.json.JsonFormatter
+  source_module: kafka-connect-pinecone-sink
+  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/json/JsonFormatter.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/helper-recovery.md
+- archive_path: lib/connect-formatters-json-0.2.3.jar
+  original_class: io.confluent.connect.formatter.json.JsonFormatterConfig
+  source_module: kafka-connect-pinecone-sink
+  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/json/JsonFormatterConfig.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/helper-recovery.md
+- archive_path: lib/connect-formatters-json-0.2.3.jar
+  original_class: io.confluent.connect.formatter.json.JsonFormatterProvider
+  source_module: kafka-connect-pinecone-sink
+  source_path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/formatter/json/JsonFormatterProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/helper-recovery.md
 source_recovery_complete: true
 unresolved_classes: []

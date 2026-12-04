@@ -1,1 +1,5 @@
-All 14 BASELINE_PASSED scenarios retain their original method bodies, simulator protocol, inputs and assertions. Connector FQCN changed to io.automq.connect.pinecone.PineconeSinkConnector. Worker is always apache/kafka:3.9.1, original runtime setup/ACL extraction and licensing configuration removed. Diagnostic mapping-list-preservation (ORIGINAL_FAILED) removed from executable suite; audit scenario remains in test-contract metadata.
+Evaluate 的 13 个 BASELINE_PASSED 场景沿用原输入、执行动作、正常和故障断言。
+将接入类迁至 io.automq.connect.pinecone.PineconeSinkConnector，测试与探针移入 io.automq.connectorfactory.e2e。
+保留真实 Kafka、Pinecone TLS gRPC 测试服务、Azure HTTPS embeddings 测试服务和 JMX 探针。
+执行路径固定为 Apache Kafka 和 Kafka Connect 3.9.1，删除只用于原包的镜像分支及许可证主题配置。
+test-contract.yaml 保留原包审计元数据。已验证 Maven 测试源码编译，运行结果由后续 E2E 记录。

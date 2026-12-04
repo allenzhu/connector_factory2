@@ -1,0 +1,11 @@
+命令：jar tf lib/kafka-connect-pinecone-sink-1.1.1.jar，以及 javap -p 解析 Connector 和 Task 类。
+io/confluent/connect/pinecone/package-info.class
+io/confluent/connect/pinecone/PineconeSinkConnectorConfig.class
+io/confluent/connect/pinecone/VectorConverter.class
+io/confluent/connect/pinecone/PineconeSinkTask.class
+io/confluent/connect/pinecone/PineconeSinkConnector.class
+io/confluent/connect/pinecone/PineconeSinkConnectorConfig$BehaviorOnError.class
+META-INF/services 下没有 org.apache.kafka.connect.connector.Connector 声明。
+io.confluent.connect.pinecone.PineconeSinkConnector extends org.apache.kafka.connect.sink.SinkConnector。
+Connector.taskClass() 返回 io.confluent.connect.pinecone.PineconeSinkTask。
+原包依赖 Connect 的类路径扫描发现机制。

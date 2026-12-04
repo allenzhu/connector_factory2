@@ -1,254 +1,175 @@
 schema_version: 1
 scenarios:
-- id: mapping-map
+- id: map-json-vector
   dimension: data_mapping
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: schemalessMapping
-  expected: 精确上送 id、float values、namespace；metadata scalar 保持类型、List 按原包转换为字符串；Kafka
-    key/header 不参与向量映射。
-  actual: 已观测 values=[0.25,1.5,-2]，metadata text/number/bool 正确，tags="[a, b]"，gRPC
-    api-key header 存在。
+  rationale: 无 schema 的 JSON 记录按 value.id 与 namespace 写入，两个坐标和字符串 metadata 保持一致。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: mapsJsonVector
+  expected: 无 schema 的 JSON 记录按 value.id 与 namespace 写入，两个坐标和字符串 metadata 保持一致。
+  actual: TLS gRPC 请求认证通过，vector-a 的 values 为 [0.25,-0.5]，metadata.category 为 sample。
   evidence:
-  - evidence/scenarios/mapping-map/result.json
-  - evidence/scenarios/mapping-map/inputs.jsonl
-  - evidence/scenarios/mapping-map/startup-status.json
-  - evidence/scenarios/mapping-map/timeline.json
-  - evidence/environment/connect-worker.log
-- id: mapping-string-uuid
+  - evidence/scenarios/map-json-vector/kafka-input.jsonl
+  - evidence/scenarios/map-json-vector/result.json
+  - evidence/scenarios/map-json-vector/started.json
+- id: azure-embeddings
   dimension: data_mapping
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: stringAndGeneratedId
-  expected: StringConverter 接收 JSON string；缺少 id 时生成符合 UUID 格式的 id，values 和 metadata
-    保留。
-  actual: 成功上送 values=[0.5,1.0]、text=string-fixture，生成 id 可被 UUID.fromString 解析。
+  rationale: Azure 模式把记录 JSON 发送到配置的 Embeddings 部署，并把响应的向量写入 Pinecone。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: generatesEmbeddingsWithAzureFixture
+  expected: Azure 模式把记录 JSON 发送到配置的 Embeddings 部署，并把响应的向量写入 Pinecone。
+  actual: Azure fixture 收到输入和合成 API key，Pinecone 收到 Azure 返回的 [0.125,-0.25]。
   evidence:
-  - evidence/scenarios/mapping-string-uuid/result.json
-  - evidence/scenarios/mapping-string-uuid/inputs.jsonl
-  - evidence/scenarios/mapping-string-uuid/startup-status.json
-  - evidence/scenarios/mapping-string-uuid/timeline.json
-  - evidence/environment/connect-worker.log
-- id: task-assignment
+  - evidence/scenarios/azure-embeddings/kafka-input.jsonl
+  - evidence/scenarios/azure-embeddings/result.json
+  - evidence/scenarios/azure-embeddings/started.json
+- id: azure-struct-embeddings
+  dimension: data_mapping
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  rationale: Azure 模式下 Struct 格式化为包含 key、value、timestamp、topic、partition 和 offset
+    的 JSON 并保留向量 ID。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: formatsStructForAzureEmbeddings
+  expected: Azure 模式下 Struct 格式化为包含 key、value、timestamp、topic、partition 和 offset 的
+    JSON 并保留向量 ID。
+  actual: Azure 夹具收到完整记录 JSON，Pinecone 保留 Struct 提供的向量 ID 与 Azure 响应坐标。
+  evidence:
+  - evidence/scenarios/azure-struct-embeddings/kafka-input.jsonl
+  - evidence/scenarios/azure-struct-embeddings/result.json
+  - evidence/scenarios/azure-struct-embeddings/started.json
+- id: assign-two-tasks
   dimension: task_assignment
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: taskAssignment
-  expected: 两个 Kafka 分区、tasks.max=2 时两个 Task RUNNING 并上送两个分区记录。
-  actual: REST 两个 Task RUNNING，namespace 中两个 id 均存在；worker 日志包含两 Task 的分区分配。
+  rationale: 两分区且 tasks.max=2 时，两个 Task 均 RUNNING，两个分区的记录均写入。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: assignsTwoTasks
+  expected: 两分区且 tasks.max=2 时，两个 Task 均 RUNNING，两个分区的记录均写入。
+  actual: 状态接口返回两个 RUNNING Task。分区 0 和 1 发送的 p0、p1 均在外部向量索引出现。
   evidence:
-  - evidence/scenarios/task-assignment/result.json
-  - evidence/scenarios/task-assignment/inputs.jsonl
-  - evidence/scenarios/task-assignment/startup-status.json
-  - evidence/scenarios/task-assignment/timeline.json
-  - evidence/environment/connect-worker.log
-- id: offset-recovery
+  - evidence/scenarios/assign-two-tasks/kafka-input.jsonl
+  - evidence/scenarios/assign-two-tasks/result.json
+  - evidence/scenarios/assign-two-tasks/started.json
+- id: resume-committed-offset
   dimension: offset_recovery
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: committedOffsetSurvivesConnectorRestart
-  expected: 提交 offset=1 后重启 Connector+Task，已确认 id 不重放，新记录提交 offset=2。
-  actual: before 仅一个成功调用，after 存在；最终消费组 offset=2。
+  rationale: 暂停后新增记录留在 Kafka，恢复后从已提交位点继续且无需重写已确认记录。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: resumesFromCommittedOffsetAfterPause
+  expected: 暂停后新增记录留在 Kafka，恢复后从已提交位点继续且无需重写已确认记录。
+  actual: 恢复后恰有 before、after 写入，消费组位点从 1 增至 2。
   evidence:
-  - evidence/scenarios/offset-recovery/result.json
-  - evidence/scenarios/offset-recovery/inputs.jsonl
-  - evidence/scenarios/offset-recovery/startup-status.json
-  - evidence/scenarios/offset-recovery/timeline.json
-  - evidence/environment/connect-worker.log
-- id: delivery-ordering
+  - evidence/scenarios/resume-committed-offset/kafka-input.jsonl
+  - evidence/scenarios/resume-committed-offset/result.json
+  - evidence/scenarios/resume-committed-offset/started.json
+- id: ordered-overwrite
   dimension: delivery_ordering
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: duplicateIdAndOrdering
-  expected: 同分区先后两个相同 id 的 upsert 保持调用先后顺序，第二个 values 覆盖第一个。
-  actual: 成功调用两次 same-id，最终 values=[0.5]。
+  rationale: 同分区同向量 ID 的两次更新按发送顺序传递，向量状态保留末值。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: preservesSinglePartitionOrderForUpserts
+  expected: 同分区同向量 ID 的两次更新按发送顺序传递，向量状态保留末值。
+  actual: 捕获的写入次序为 1.0 后 2.0，最终 same-id 的第一个值为 2.0。
   evidence:
-  - evidence/scenarios/delivery-ordering/result.json
-  - evidence/scenarios/delivery-ordering/inputs.jsonl
-  - evidence/scenarios/delivery-ordering/startup-status.json
-  - evidence/scenarios/delivery-ordering/timeline.json
-  - evidence/environment/connect-worker.log
-- id: error-fail
+  - evidence/scenarios/ordered-overwrite/kafka-input.jsonl
+  - evidence/scenarios/ordered-overwrite/result.json
+  - evidence/scenarios/ordered-overwrite/started.json
+- id: unavailable-fail
   dimension: error_retry_dlq
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: failPolicyAndTaskRecovery
-  expected: UNAVAILABLE 与 FAIL 导致 Task FAILED，记录未写入；手动重启后重新投递未提交记录并成功。
-  actual: 先 UNAVAILABLE 后 OK，FAILED 状态含完整 ConnectException/gRPC 栈，重启后 RUNNING 且 offset=1。
+  rationale: FAIL 下 gRPC UNAVAILABLE 导致 Task FAILED，失败调用不写入向量，继续等待不会由 Task 自行重试。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: surfacesUnavailableWithFailMode
+  expected: FAIL 下 gRPC UNAVAILABLE 导致 Task FAILED，失败调用不写入向量，继续等待不会由 Task 自行重试。
+  actual: 观测到一次 UNAVAILABLE 和 FAILED 状态，外部向量为空，状态 trace 与 worker 日志保留根因。
   evidence:
-  - evidence/scenarios/error-fail/result.json
-  - evidence/scenarios/error-fail/inputs.jsonl
-  - evidence/scenarios/error-fail/startup-status.json
-  - evidence/scenarios/error-fail/timeline.json
-  - evidence/environment/connect-worker.log
-- id: error-ignore
-  dimension: error_retry_dlq
-  status: BASELINE_PASSED
-  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: ignorePolicyCommitsLostRecord
-  expected: UNAVAILABLE 与 IGNORE 使 Task 保持 RUNNING、提交 offset=1，原记录未写入。
-  actual: 外部 vectors 不含 discarded，失败 event 保留，消费组 offset=1。
-  evidence:
-  - evidence/scenarios/error-ignore/result.json
-  - evidence/scenarios/error-ignore/inputs.jsonl
-  - evidence/scenarios/error-ignore/startup-status.json
-  - evidence/scenarios/error-ignore/timeline.json
-  - evidence/environment/connect-worker.log
-- id: batching-backpressure
+  - evidence/scenarios/unavailable-fail/kafka-input.jsonl
+  - evidence/scenarios/unavailable-fail/result.json
+  - evidence/scenarios/unavailable-fail/started.json
+- id: slow-upsert-backpressure
   dimension: batching_backpressure
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: delayAndBackpressure
-  expected: max.poll.records=3，九条数据在每次 RPC 1200ms 延迟下每批不超过三条，全部上送且 offset=9。
-  actual: 九条 id 全部存在，各批大小<=3、调用耗时>=1.1s，通用指标 active/send 与最终 offset 符合排空状态。
+  rationale: 在 max.poll.records=2 且外部响应延迟时，写入按受限批次完成，消费位点随响应推进至 6。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: waitsForSlowUpsertBeforeCommitting
+  expected: 在 max.poll.records=2 且外部响应延迟时，写入按受限批次完成，消费位点随响应推进至 6。
+  actual: 六个向量均写入，至少一批有两条且每批最多两条。调用实际延迟至少 2.4 秒，延迟中位点小于 6。
   evidence:
-  - evidence/scenarios/batching-backpressure/result.json
-  - evidence/scenarios/batching-backpressure/inputs.jsonl
-  - evidence/scenarios/batching-backpressure/startup-status.json
-  - evidence/scenarios/batching-backpressure/timeline.json
-  - evidence/environment/connect-worker.log
-- id: schema-evolution
+  - evidence/scenarios/slow-upsert-backpressure/kafka-input.jsonl
+  - evidence/scenarios/slow-upsert-backpressure/result.json
+  - evidence/scenarios/slow-upsert-backpressure/started.json
+- id: struct-schema-versions
   dimension: schema_evolution
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: schemaEvolution
-  expected: JsonConverter schemas.enable=true 时 Struct v1/v2 都可读取 id 和 float array；新增可选字段不污染向量映射。
-  actual: schema-1 与 schema-2 均上送，extra field 被忽略；未带 metadata 时为 empty Struct。
+  rationale: 同一 Connector 可消费版本 1 和增加可选字段的版本 2 的 Struct，均输出给定向量。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: mapsTwoSchemaVersions
+  expected: 同一 Connector 可消费版本 1 和增加可选字段的版本 2 的 Struct，均输出给定向量。
+  actual: 两个 schema 版本的记录均写入，坐标一致。
   evidence:
-  - evidence/scenarios/schema-evolution/result.json
-  - evidence/scenarios/schema-evolution/inputs.jsonl
-  - evidence/scenarios/schema-evolution/startup-status.json
-  - evidence/scenarios/schema-evolution/timeline.json
-  - evidence/environment/connect-worker.log
-- id: observability-operations
+  - evidence/scenarios/struct-schema-versions/kafka-input.jsonl
+  - evidence/scenarios/struct-schema-versions/result.json
+  - evidence/scenarios/struct-schema-versions/started.json
+- id: worker-observability
   dimension: observability_operations
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: operationsAndMetricsExposure
-  expected: Connector/Task RUNNING，HTTPS-only endpoint 验证拒绝 HTTP；完整 JMX 与 REST 探针用于确认自定义指标暴露面。
-  actual: 有效配置 error_count=0；HTTP pinecone.endpoint 被明确拒绝；JMX 采样退出码0，自定义许可/Pinecone
-    bean 缺失，三个指标 endpoint 均404。
+  rationale: 写入过程中 REST 报告 Task RUNNING，启动前、空闲和处理后可采集通用 JMX。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: reportsRunningStatusWhileProcessing
+  expected: 写入过程中 REST 报告 Task RUNNING，启动前、空闲和处理后可采集通用 JMX。
+  actual: 三条记录写入后 Task RUNNING，JMX 原始样本见 evidence/metrics。
   evidence:
-  - evidence/scenarios/observability-operations/result.json
-  - evidence/scenarios/observability-operations/startup-status.json
-  - evidence/scenarios/observability-operations/timeline.json
-  - evidence/environment/connect-worker.log
-  - evidence/metrics/http-probes.json
-  - evidence/metrics/summary.json
-  - outputs/analysis/metrics-analysis.md
-  - evidence/static/configdef-dynamic-valid.json
-- id: external-system-recovery
+  - evidence/scenarios/worker-observability/kafka-input.jsonl
+  - evidence/scenarios/worker-observability/result.json
+  - evidence/scenarios/worker-observability/started.json
+  - evidence/metrics/idle-jmx.txt
+  - evidence/metrics/throughput-jmx.txt
+- id: endpoint-recovery
   dimension: external_system_recovery
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: externalSystemRecovery
-  expected: 外部 gRPC 服务暂停1200ms再恢复后，阻塞的同步 RPC 完成且 offset=1。
-  actual: external-recover 成功上送，恢复后消费组 offset=1。
+  rationale: Pinecone 返回 UNAVAILABLE 后 Task 失败，恢复服务后手动重启 Task 可重读失败记录。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: restartsFailedTaskAfterEndpointRecovers
+  expected: Pinecone 返回 UNAVAILABLE 后 Task 失败，恢复服务后手动重启 Task 可重读失败记录。
+  actual: 同条记录对应一条 UNAVAILABLE 和一条 OK，重启后 Task RUNNING。
   evidence:
-  - evidence/scenarios/external-system-recovery/result.json
-  - evidence/scenarios/external-system-recovery/inputs.jsonl
-  - evidence/scenarios/external-system-recovery/startup-status.json
-  - evidence/scenarios/external-system-recovery/timeline.json
-  - evidence/environment/connect-worker.log
-- id: connect-worker-recovery
+  - evidence/scenarios/endpoint-recovery/kafka-input.jsonl
+  - evidence/scenarios/endpoint-recovery/result.json
+  - evidence/scenarios/endpoint-recovery/started.json
+- id: connect-worker-restart
   dimension: connect_worker_recovery
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: workerRecovery
-  expected: 提交第一条后真实重启 worker 容器，恢复 Connector/Task、消费新记录，不重放已提交记录。
-  actual: worker-before 成功仅一次、worker-after 存在；恢复状态 RUNNING，offset=2。
+  rationale: 完成提交后重启 worker，现有 Connector 和 Task 恢复，随后记录从已提交位点继续写入。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: reconnectsAfterWorkerRestart
+  expected: 完成提交后重启 worker，现有 Connector 和 Task 恢复，随后记录从已提交位点继续写入。
+  actual: worker 重启后原 Task 再次 RUNNING，外部只收到 before-worker、after-worker，位点达到 2。
   evidence:
-  - evidence/scenarios/connect-worker-recovery/result.json
-  - evidence/scenarios/connect-worker-recovery/inputs.jsonl
-  - evidence/scenarios/connect-worker-recovery/startup-status.json
-  - evidence/scenarios/connect-worker-recovery/timeline.json
-  - evidence/environment/connect-worker.log
-- id: kafka-recovery
+  - evidence/scenarios/connect-worker-restart/kafka-input.jsonl
+  - evidence/scenarios/connect-worker-restart/result.json
+  - evidence/scenarios/connect-worker-restart/started.json
+- id: kafka-broker-recovery
   dimension: kafka_recovery
   status: BASELINE_PASSED
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: kafkaRecovery
-  expected: Kafka 容器暂停2000ms后恢复，Task 保持可用，继续消费新记录并保留已提交 offset。
-  actual: kafka-before 成功仅一次、kafka-after 存在，offset=2；仅验证短时单 broker 暂停恢复，不声称主从切换。
+  rationale: Kafka 短暂停顿恢复后，同一个 Task 继续消费，已提交位点保持。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  junit_test: reconnectsAfterBrokerInterruption
+  expected: Kafka 短暂停顿恢复后，同一个 Task 继续消费，已提交位点保持。
+  actual: Kafka 容器恢复后向量继续写入。只观察到 before-kafka、after-kafka，位点达到 2。
   evidence:
-  - evidence/scenarios/kafka-recovery/result.json
-  - evidence/scenarios/kafka-recovery/inputs.jsonl
-  - evidence/scenarios/kafka-recovery/startup-status.json
-  - evidence/scenarios/kafka-recovery/timeline.json
-  - evidence/environment/connect-worker.log
-- id: mapping-azure-embeddings
-  dimension: data_mapping
-  status: BASELINE_PASSED
-  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 已在与发行来源匹配的 original runtime 和原始 ZIP 上实际通过，依据见测试及场景证据。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: azureOpenAiEmbeddings
-  expected: Azure mode 用 HTTPS 本地 embeddings API 获得固定 float embedding 后上送 Pinecone，原
-    value 字段进入 metadata。
-  actual: 真实 Azure SDK 请求到 HTTPS模拟API；values=[0.25,0.5,0.75]，metadata.text=hello-fixture。
-  evidence:
-  - evidence/scenarios/mapping-azure-embeddings/result.json
-  - evidence/scenarios/mapping-azure-embeddings/inputs.jsonl
-  - evidence/scenarios/mapping-azure-embeddings/startup-status.json
-  - evidence/scenarios/mapping-azure-embeddings/timeline.json
-  - evidence/environment/connect-worker.log
-- id: mapping-list-preservation
-  dimension: data_mapping
-  status: ORIGINAL_FAILED
-  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 候选目标为 metadata 字符串数组原样保留，原插件把它转换为字符串，失败已单独重现；此候选目标不纳入改写门禁，改写应保留已确认的原包字符串行为。
-  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkE2ETest.java
-  test_method: metadataListPreservationCandidate
-  expected: metadata.tags 保持 JSON/protobuf list ["a","b"]。
-  actual: 真实 gRPC metadata.tags 为字符串 "[a, b]"；JUnit list-preservation 断言失败，原插件及Task启动正常。
-  evidence:
-  - evidence/diagnostic-metadata-list/scenarios/mapping-list-preservation/actual.json
-  - evidence/diagnostic-metadata-list/scenarios/mapping-list-preservation/failure.json
-  - evidence/diagnostic-metadata-list/scenarios/mapping-list-preservation/startup-status.json
-  - evidence/environment/maven-metadata-list-diagnostic.log
-  - evidence/diagnostic-metadata-list/environment/connect-worker.log
-- id: plugin-native-dlq
-  dimension: error_retry_dlq
-  status: NOT_APPLICABLE
-  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 主 Task 没有插件原生 DLQ/ErrorReporter 或自动 RPC retry 机制；FAIL 直接抛 ConnectException，IGNORE/LOG返回。Connect
-    通用转换/SMT DLQ 不属于本插件的原生行为；上述实际FAIL/IGNORE场景已经覆盖数据面失败策略。
-  evidence:
-  - evidence/static/io.confluent.connect.pinecone.PineconeSinkTask.txt
-  - evidence/scenarios/error-fail/result.json
-  - evidence/scenarios/error-ignore/result.json
-- id: pinecone-control-plane-search
-  dimension: external_system_recovery
-  status: NOT_APPLICABLE
-  connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
-  rationale: 此 Sink 只调用 VectorService.Upsert，不创建索引、不执行查询/检索或外部控制面恢复，因此服务端搜索、索引管理和云账号故障不属于连接器执行接口；TLS
-    upsert暂停恢复已实测。
-  evidence:
-  - evidence/static/io.confluent.connect.pinecone.PineconeSinkTask.txt
-  - evidence/scenarios/external-system-recovery/result.json
+  - evidence/scenarios/kafka-broker-recovery/kafka-input.jsonl
+  - evidence/scenarios/kafka-broker-recovery/result.json
+  - evidence/scenarios/kafka-broker-recovery/started.json

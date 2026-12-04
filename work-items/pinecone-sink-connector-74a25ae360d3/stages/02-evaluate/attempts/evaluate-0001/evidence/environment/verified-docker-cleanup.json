@@ -1,0 +1,33 @@
+{
+  "kafka_container_absent": {
+    "command": [
+      "docker",
+      "ps",
+      "-aq",
+      "--filter",
+      "id=47e8bd0c96c71ed80c2fc9c6f765be836830619d29691c3c4dfdef1909c183c2"
+    ],
+    "no_match": true
+  },
+  "connect_container_absent": {
+    "command": [
+      "docker",
+      "ps",
+      "-aq",
+      "--filter",
+      "id=40623cef217eab6a8463bde86f5290379449d805d9abbf51955c9612ab54f77f"
+    ],
+    "no_match": true
+  },
+  "network_absent": {
+    "command": [
+      "docker",
+      "network",
+      "ls",
+      "-q",
+      "--filter",
+      "id=ec81910b150ae7679c0d6a6020a7ddfb01565e6f2fb3b440ef7ec46db3fe796e"
+    ],
+    "no_match": true
+  }
+}

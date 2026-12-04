@@ -1,0 +1,53 @@
+{
+  "grpc_calls" : [ {
+    "status" : "OK",
+    "completed_at" : "2026-12-04T13:39:39.278165Z",
+    "sequence" : 24,
+    "received_at" : "2026-12-04T13:39:39.278152Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "embedded-a",
+        "values" : [ 0.125, -0.25 ],
+        "metadata" : {
+          "metadata" : "{metadata=(this Map), id=embedded-a, text=local fixture example, category=embedding}",
+          "id" : "embedded-a",
+          "text" : "local fixture example",
+          "category" : "embedding"
+        }
+      } ],
+      "namespace" : "azure-embeddings"
+    }
+  } ],
+  "external_vectors" : {
+    "embedded-a" : {
+      "id" : "embedded-a",
+      "values" : [ 0.125, -0.25 ],
+      "metadata" : {
+        "metadata" : "{metadata=(this Map), id=embedded-a, text=local fixture example, category=embedding}",
+        "id" : "embedded-a",
+        "text" : "local fixture example",
+        "category" : "embedding"
+      }
+    }
+  },
+  "connect_status" : {
+    "name" : "azure-embeddings",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "detail" : {
+    "azure_path" : "/openai/deployments/fixture/embeddings",
+    "azure_fixture_authenticated" : true,
+    "azure_input" : [ "{\"metadata\":{\"category\":\"embedding\"},\"id\":\"embedded-a\",\"text\":\"local fixture example\"}" ],
+    "azure_api_version" : "2024-10-01-preview"
+  }
+}

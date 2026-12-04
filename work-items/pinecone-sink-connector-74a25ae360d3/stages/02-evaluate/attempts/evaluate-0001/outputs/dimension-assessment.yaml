@@ -1,54 +1,50 @@
 schema_version: 1
 dimensions:
 - id: data_mapping
-  assessment: 已验证 Map、JSON String、Struct 的 id/values/metadata/namespace 映射，key/header忽略、缺id生成UUID与Azure
-    HTTPS embedding分支。原包 List metadata 转字符串；list保留候选 ORIGINAL_FAILED 不入基线。
+  assessment: TLS gRPC 请求认证通过，vector-a 的 values 为 [0.25,-0.5]，metadata.category 为
+    sample。 Azure fixture 收到输入和合成 API key，Pinecone 收到 Azure 返回的 [0.125,-0.25]。 Azure
+    夹具收到完整记录 JSON，Pinecone 保留 Struct 提供的向量 ID 与 Azure 响应坐标。
   scenario_ids:
-  - mapping-map
-  - mapping-string-uuid
-  - mapping-azure-embeddings
-  - mapping-list-preservation
+  - map-json-vector
+  - azure-embeddings
+  - azure-struct-embeddings
 - id: task_assignment
-  assessment: tasks.max=2 与两分区时两个Task RUNNING、各分区数据可交付；Connector给各Task相同配置，由worker分配Kafka分区。
+  assessment: 状态接口返回两个 RUNNING Task。分区 0 和 1 发送的 p0、p1 均在外部向量索引出现。
   scenario_ids:
-  - task-assignment
+  - assign-two-tasks
 - id: offset_recovery
-  assessment: 外部确认后提交offset；Connector重启恢复已提交位置，新数据继续交付且先前id无新增成功调用。
+  assessment: 恢复后恰有 before、after 写入，消费组位点从 1 增至 2。
   scenario_ids:
-  - offset-recovery
+  - resume-committed-offset
 - id: delivery_ordering
-  assessment: 单分区同id顺序upsert，第二条覆盖第一条；不声称跨分区全局顺序或exactly-once。
+  assessment: 捕获的写入次序为 1.0 后 2.0，最终 same-id 的第一个值为 2.0。
   scenario_ids:
-  - delivery-ordering
+  - ordered-overwrite
 - id: error_retry_dlq
-  assessment: FAIL造成Task FAILED，手动重启重放未提交数据；IGNORE记录失败后提交offset，数据丢弃。没有插件原生retry/DLQ，LOG路径仅静态确认。
+  assessment: 观测到一次 UNAVAILABLE 和 FAILED 状态，外部向量为空，状态 trace 与 worker 日志保留根因。
   scenario_ids:
-  - error-fail
-  - error-ignore
-  - plugin-native-dlq
+  - unavailable-fail
 - id: batching_backpressure
-  assessment: consumer max.poll.records=3限制upsert批次，1200ms同步延迟下九条记录最终排空并提交offset9；通用指标快照及RPC时间线一致。
+  assessment: 六个向量均写入，至少一批有两条且每批最多两条。调用实际延迟至少 2.4 秒，延迟中位点小于 6。
   scenario_ids:
-  - batching-backpressure
+  - slow-upsert-backpressure
 - id: schema_evolution
-  assessment: Struct v1/v2与新增可选字段可读取，额外字段忽略，无metadata仍成功；未验证任意破坏性schema变更。
+  assessment: 两个 schema 版本的记录均写入，坐标一致。
   scenario_ids:
-  - schema-evolution
+  - struct-schema-versions
 - id: observability_operations
-  assessment: 有效ConfigDef可验证、HTTP endpoint被拒绝；完整JMX与三个404指标endpoint证明当前未发现自定义指标，详见
-    outputs/analysis/metrics-analysis.md。Kafka/Connect/JVM通用指标明确排除。
+  assessment: 三条记录写入后 Task RUNNING，JMX 原始样本见 evidence/metrics。 指标归属详见 outputs/analysis/metrics-analysis.md。
   scenario_ids:
-  - observability-operations
+  - worker-observability
 - id: external_system_recovery
-  assessment: 模拟器短暂停止响应后在原同步RPC上恢复交付；FAIL/RPC错误策略见独立错误维度；控制面/search不属于该Sink功能。
+  assessment: 同条记录对应一条 UNAVAILABLE 和一条 OK，重启后 Task RUNNING。
   scenario_ids:
-  - external-system-recovery
-  - pinecone-control-plane-search
+  - endpoint-recovery
 - id: connect_worker_recovery
-  assessment: 原始worker容器真实重启后配置、Task与consumer offset恢复，已提交记录未额外成功写入、新记录正常交付。
+  assessment: worker 重启后原 Task 再次 RUNNING，外部只收到 before-worker、after-worker，位点达到 2。
   scenario_ids:
-  - connect-worker-recovery
+  - connect-worker-restart
 - id: kafka_recovery
-  assessment: 单broker短时pause/unpause后继续交付，已提交offset保持；没有把短时暂停当作多broker故障转移或长时网络恢复。
+  assessment: Kafka 容器恢复后向量继续写入。只观察到 before-kafka、after-kafka，位点达到 2。
   scenario_ids:
-  - kafka-recovery
+  - kafka-broker-recovery

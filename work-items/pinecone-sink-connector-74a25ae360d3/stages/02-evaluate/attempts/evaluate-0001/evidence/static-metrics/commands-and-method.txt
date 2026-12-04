@@ -1,9 +1,0 @@
-Source library scope: original ZIP temporary runtime lib; 123 JARs, 27310 class entries.
-jar tf <absolute original JAR> : per-JAR raw output retained as jar-tf-*.txt.
-javap -classpath <colon-separated all bundled original JARs> -p -c -verbose <class> : class path/exit/class SHA256 and output retained as javap-*.txt.
-jdeps --multi-release base --ignore-missing-deps -verbose:class -cp <all bundled original JARs> <JAR> : full outputs and exit codes retained as jdeps-*.txt.
-JPMS retries use --multi-release 17 --module-path <all JARs> then <public-only JARs> -m <com.azure module>; full exception stacks retained.
-Python zipfile read-only extraction: META-INF/MANIFEST.MF, all META-INF/services entries, */pom.properties are decoded to UTF-8 text in meta-*.json; no binary is persisted.
-ASCII regex [\x20-\x7e]{5,} on class bytes; retain strings matching (metric|micrometer|opentelemetry|prometheus|MBean|jmx|management|ConnectRestExtension|dropwizard|yammer|codahale), case-insensitive, in strings-*.json.
-Reproduce constant-pool scan: python3 evidence/static-metrics/method-reference-scan.py --lib <original-runtime-lib> --output <isolated-text-evidence-dir>
-The script does not execute plugin code or copy JAR/class payloads. Metrics results contain referenced API calls, not a claim those paths ran.

@@ -1,0 +1,62 @@
+{
+  "connect_status" : {
+    "name" : "kafka-broker-recovery",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "external_vectors" : {
+    "after-kafka" : {
+      "id" : "after-kafka",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    },
+    "before-kafka" : {
+      "id" : "before-kafka",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 22,
+    "completed_at" : "2026-12-04T13:54:44.449350Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "before-kafka",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "kafka-broker-recovery"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:44.449338Z"
+  }, {
+    "sequence" : 23,
+    "completed_at" : "2026-12-04T13:54:48.397397Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "after-kafka",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "kafka-broker-recovery"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:48.397383Z"
+  } ],
+  "detail" : {
+    "committed_after_resume" : 2,
+    "paused_at" : "2026-12-04T13:54:45.306232Z",
+    "resumed_at" : "2026-12-04T13:54:48.379708Z",
+    "record_ids" : [ "before-kafka", "after-kafka" ]
+  }
+}

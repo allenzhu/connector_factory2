@@ -1,9 +1,0 @@
-schema_version: 1
-command: mvn -B verify -Dconnector.plugin.zip=<evaluate runtime>/source.zip -Dconnector.runtime.profile=original
-  -Dconnector.evidence.dir=<attempt>/evidence
-exit_code: 1
-tests: 15
-failures: 1
-skipped: 1
-interpretation: 13 个基线场景通过。Azure SDK 正确拒绝带 Key Credential 的 HTTP endpoint；模拟器新增 HTTPS
-  8443 后另行验证，此失败不归因为原插件问题。

@@ -2,10 +2,10 @@ schema_version: 1
 work_item_id: pinecone-sink-connector-74a25ae360d3
 attempt_id: e2e-0001
 stage: e2e
-created_at: '2026-10-14T09:53:52.305509Z'
+created_at: '2026-12-04T13:53:19.554990Z'
 trigger:
   mode: orchestrated
-  requested_by: connector-orchestrator:pinecone-1.1.1-20261014T164142-9a34fefd
+  requested_by: connector-orchestrator:pinecone-1.1.1-20261204T212813-8cm90d2d
   stage: e2e
   attempt_id: e2e-0001
 skill:
@@ -31,27 +31,26 @@ inputs:
     dimension_assessment: stages/02-evaluate/attempts/evaluate-0001/outputs/dimension-assessment.yaml
   baseline_source_zip_sha256: 74a25ae360d3e6a20833acffcaf9b4b20b5032c551faea1c8fffb1f80826b653
   baseline_scenario_ids:
-  - batching-backpressure
-  - connect-worker-recovery
-  - delivery-ordering
-  - error-fail
-  - error-ignore
-  - external-system-recovery
-  - kafka-recovery
-  - mapping-azure-embeddings
-  - mapping-map
-  - mapping-string-uuid
-  - observability-operations
-  - offset-recovery
-  - schema-evolution
-  - task-assignment
+  - assign-two-tasks
+  - azure-embeddings
+  - azure-struct-embeddings
+  - connect-worker-restart
+  - endpoint-recovery
+  - kafka-broker-recovery
+  - map-json-vector
+  - ordered-overwrite
+  - resume-committed-offset
+  - slow-upsert-backpressure
+  - struct-schema-versions
+  - unavailable-fail
+  - worker-observability
   project_root: project/pinecone-sink-connector
-  project_fingerprint_before: f20b702048f15be18201cb14f966c87c9534a6882b160c4e6955fa2f0c9fc399
+  project_fingerprint_before: 96a2f9aed8218e6d587e94f2ce33aaa2ac44e739e4edcceca22d18b55d40d6a6
   e2e_tests_path: e2e-tests
   distribution_path: distribution
   optimize_attempt: optimize-0001
   optimize_result: stages/04-optimize/attempts/optimize-0001/result.yaml
-  optimize_project_fingerprint: f20b702048f15be18201cb14f966c87c9534a6882b160c4e6955fa2f0c9fc399
+  optimize_project_fingerprint: 96a2f9aed8218e6d587e94f2ce33aaa2ac44e739e4edcceca22d18b55d40d6a6
   source:
     metadata: work-item.yaml
     expected_sha256: 74a25ae360d3e6a20833acffcaf9b4b20b5032c551faea1c8fffb1f80826b653

@@ -1,57 +1,49 @@
-# 插件自定义监控指标分析
+# Pinecone Sink 自定义监控指标
 
 ## 结论与范围
 
-在本次原包运行配置下，**未发现 Pinecone Connector/Task 或实际加载的集成依赖对外暴露的自定义监控指标**。检查覆盖 123 个分发 JAR、27310 个 class；主插件只有 6 个 class，其常量池指标注册 Methodref 数为 0，没有自定义 ConnectRestExtension 或监控配置。具体 jar tf、javap -verbose、jdeps、ASCII 常量和方法调用扫描见 `evidence/static-metrics/commands-and-method.txt`、`scan-index.json`、`metrics-method-references.json`。主插件对 upsertedCount 仅写日志，未注册 Counter。
+静态扫描覆盖归档中全部 JAR 的 class 常量与服务注册文件。插件自身 Connector、Task、配置和向量转换器，以及随包 Pinecone SDK 和 Azure AI SDK，未发现指标注册 API。扫描覆盖 JMX/MBean 注册、Kafka Metrics、Connect REST 扩展、Micrometer、Yammer/Dropwizard、OpenTelemetry 和 Prometheus。gRPC Channelz、OpenCensus 和 metrics-core 在依赖中有服务或代码，当前 Connector/Task 启动与写入路径未发现启用它们的调用，也未在采样中观察到 Pinecone 指标。证据见 evidence/static/metrics-scan.txt 和 evidence/static/PineconeSinkTask.txt。
 
-动态在固定 `confluentinc/cp-kafka-connect:7.9.6` 中查询完整 JMX ObjectName 与所有可读属性；启动空闲及正常吞吐、延迟/积压、失败、手动恢复、Connector 活跃空闲均成功采样。采样命令 `java -cp /tmp Probe` 与退出码 0、原始属性值保存在 `evidence/metrics/*-jmx.txt`，汇总在 `evidence/metrics/summary.json`。未出现静态许可候选 `confluent.license:*`、Pinecone 自定义域或 Azure exporter。依赖具备 Yammer/Micrometer/OpenCensus 等能力不等于该 Task 使用了它们。
-
-Kafka producer/consumer/admin、Kafka Connect worker/task 与 JVM memory/thread/GC 是通用指标，全部排除在插件清单之外；许可 Kafka 客户端产生的 Kafka 通用指标也排除。`/connector-plugins` 和 `/connectors/{name}/status` 是通用 Connect REST 状态，不能计作插件指标。
+随包 Kafka broker ServiceLoader 许可证校验器使用 Yammer 注册 confluent.license:type=LicenseValidator,name=licenseStatus。它由 Kafka broker 的 LicenseValidator 接口驱动。Pinecone Connector 的 ConnectLicenseManager 是另一条调用路径。本次 Connect 运行时未发现该 broker Gauge，来源分类见 evidence/static/license-metrics.txt。下面记录的 Kafka consumer、Kafka Connect worker 和 JVM MBean 均为通用指标。
 
 ## 指标清单
 
-| 组件 | 指标名称或 JSON 字段 | 类型 | 单位 | 标签与生命周期 | 作用与问题 | 证据与状态 |
-| --- | --- | --- | --- | --- | --- | --- |
-| Pinecone Connector/Task | 无已观测自定义指标 | 不适用 | 不适用 | 不适用 | 无插件指标可用于检测吞吐、RPC 延迟、积压、失败或重试；应结合通用 Connect 指标、Task 状态与上游响应 | 已观测的负面结论：7 组 `evidence/metrics/*-jmx.txt`，HTTP 探针；静态主插件 API 调用扫描 |
-| 随包 ConfluentLicenseValidator（server LicenseValidator SPI） | 候选 `confluent.license:type=LicenseValidator,name=licenseStatus` / 属性 `Value` | 静态 `Gauge<String>`，离散许可状态 | 无 | 固定 type/name，无 connector/task/topic 标签；该类 start 注册、close 从 registry 删除 | 只能表示 trial/active/expired/invalid 等许可状态，不能诊断数据面吞吐或重试 | 静态推断，**运行中未暴露**：`evidence/static-metrics/javap-io.confluent.license.validator.ConfluentLicenseValidator.txt` 与完整动态 bean 清单 |
-
-许可状态的代码候选值包括 trial、trial_expired、free_tier、free_tier_expired、license_active、license_expired、invalid_license；这些不是实际样例。主 Connector 的许可链是 ConnectLicenseManager → LicenseManager，并未调用该 server Validator 的 start。因此不存在可报告的 Gauge 数值变化，不可把其字符串求 delta/rate。未发现插件 Counter、Histogram、Timer 或 Summary；不存在可报告的插件 p95/p99。
+| 组件 | 完整指标名称 | 类型 | 单位 | 标签 | 生命周期 | 用途与状态 | 证据 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Pinecone Connector、Task 或随插件启动的集成 | 当前版本和测试路径无已观测指标 | 不适用 | 不适用 | 不适用 | 不适用 | 未发现专属吞吐、延迟、积压、失败和重试的指标注册 | evidence/static/metrics-scan.txt、evidence/metrics/throughput-jmx.txt |
+| Kafka Connect worker，通用 | kafka.connect:type=sink-task-metrics,connector=worker-observability,task=0 的 sink-record-read-total 和 sink-record-send-total | 累计计数 | 记录 | connector、task | 随 Task 生命周期 | 使用间隔增量对比消费和写入 | evidence/metrics/idle-jmx.txt、evidence/metrics/throughput-jmx.txt |
+| Kafka Connect worker，通用 | kafka.connect:type=sink-task-metrics,connector=slow-upsert-backpressure,task=0 的 sink-record-active-count 和 put-batch-avg-time-ms | Gauge、累计聚合平均 | 记录、毫秒 | connector、task | 随 Task 生命周期 | 观察待提交记录与批处理时长 | evidence/metrics/slow-upsert-start-jmx.txt、evidence/metrics/slow-upsert-finished-jmx.txt |
 
 ## 暴露方式
 
-| 方式 | ObjectName 或 HTTP method/path | 配置/端口与启用条件 | 返回字段/样例与实测状态 | 证据 |
+| 方式 | ObjectName 或请求路径 | 端口和启用条件 | 实际返回与归属 | 证据 |
 | --- | --- | --- | --- | --- |
-| JMX | 全部 ObjectName；专门检查 `confluent.license:*` 与 Pinecone 域 | 测试以本地 9999 JMX/RMI 开启 JVM 通用管理，认证/SSL 关闭且只用于隔离容器；Probe 在容器内查询 localhost | 122 个启动通用 bean，活跃 Task 139 个左右；自定义许可 bean 始终缺失。每个 ObjectName 和属性均保存 | `evidence/metrics/startup-idle-jmx.txt`、`connector-active-idle-jmx.txt` 及其他场景快照 |
-| 自定义 REST / Prometheus | GET `/metrics`、`/prometheus`、`/actuator/prometheus` | Connect 8083；原插件没有 exporter/端点配置 | 三者均为 HTTP 404；JSON `error_code=404`, `message=HTTP 404 Not Found`。没有 Prometheus 文本指标或 scrape endpoint | `evidence/metrics/http-probes.json` |
-| REST 状态 | GET `/connectors/{name}/status`、`/connector-plugins` | Connect 通用 REST | 用于确认 RUNNING/FAILED 和插件发现；排除出自定义指标 | `evidence/scenarios/*/startup-status.json`、`environment/plugin-discovery.json` |
-| Azure/Micrometer/OpenCensus | 无实际 exporter 被发现 | Azure DefaultMeterProvider 找不到 MeterProvider 返回 NoopMeter；主插件不设置 metrics/exporter，未发现 meter-provider 服务 | 静态缺省路径/noop；SDK 独立 exporter 与 OpenCensus 开关未启用、未验证；不加入指标清单 | `evidence/static-metrics/javap-com.azure.core.util.metrics.DefaultMeterProvider.txt`、`meta-*.json`、`metrics-method-references.json` |
+| JMX | 全量 ObjectName，含 kafka.connect:type=sink-task-metrics,connector=…,task=… 的属性 | 容器内 9999，只在测试 worker 启用 JMX，使用容器内编译后的探针 | Connect、Kafka client、JVM MBean。Pinecone 专属 ObjectName 未出现 | evidence/metrics/before-connectors-jmx.txt、evidence/metrics/throughput-jmx.txt |
+| REST | GET /connector-plugins、GET /connectors/{name}/status | worker 8083，宿主动态映射 | 插件发现及 worker 的 connector.state、tasks[].state、失败 trace | evidence/environment/plugin-discovery.json、evidence/scenarios/unavailable-fail/result.json |
+| Prometheus、扩展 REST、gRPC 指标服务 | 未从插件入口或随包服务声明发现启用的 scrape、REST 或 Channelz 端点 | 未验证独立部署的候选端点 | 仅有依赖层导出能力的静态证据 | evidence/static/metrics-scan.txt、outputs/analysis/dynamic-loading.yaml |
 
 ## 场景变化与问题诊断
 
 ### 吞吐
 
-没有插件累计 Counter/rate。正常写入一条 Map 向量时，**通用** `kafka.connect:type=sink-task-metrics,connector=mapping-map,task=0` 的 read-total/send-total 均为 1，active-count 为 0；空闲 operations Task 的 read/send 为 0。Counter 表示本 Task 生命周期的累计值；只有同一生命周期的前后值可以求 delta，rate 要除以采样间隔，不能把累计值当速率。见 `evidence/metrics/normal-throughput-jmx.txt` 和 `connector-active-idle-jmx.txt`。Pinecone 写入确认仍需模拟器的实际 RPC/最终 namespace-id 状态，见 `evidence/scenarios/mapping-map/result.json`。
+空闲时通用 read-total 和 send-total 都为 0，写入三条向量后两者增量均为 3。REST 仍为 RUNNING。没有 Pinecone 自身的读写速率计数。证据见 evidence/metrics/idle-jmx.txt、evidence/metrics/throughput-jmx.txt 和 evidence/scenarios/worker-observability/result.json。
 
 ### 延迟
 
-没有插件 Timer/Histogram/Summary。对每次 RPC 注入 1200ms 时，原始事件 completed_at-started_at 均不低于 1.1s，Connect 通用 put-batch-max-time-ms 大于 1200ms，说明同步阻塞执行了注入延迟。put-batch-avg-time-ms 的均值可能低于 1200ms，因为 worker 也调用空批次 put；不能把它解释为纯 RPC 均值或 p95/p99。精确值见 `evidence/metrics/delay-drained-jmx.txt` 与 `evidence/scenarios/batching-backpressure/result.json`；RPC 时间戳为模拟器观测，不是插件暴露的指标。
+夹具对 Upsert 注入 2600 毫秒延迟，实际请求响应差由夹具时间戳记录。通用 put-batch-avg-time-ms 从尚未完成时的 NaN 变为毫秒级批平均；该值受 worker 聚合分组影响。Pinecone 专属 p95/p99 未观测。证据见 evidence/metrics/slow-upsert-start-jmx.txt、evidence/metrics/slow-upsert-finished-jmx.txt 和 evidence/scenarios/slow-upsert-backpressure/result.json。
 
-### 积压/lag
+### 积压和反压
 
-没有插件 backlog Gauge。延迟场景的通用 sink-record-active-count 从 1 降至 0，send-total 从 0 增至 9，最终提交 offset=9，九条记录追平。active-count 是 worker 当前待确认批次数量，不能等同于 Kafka 的全部积压。通用 consumer records-lag 即时样本和 records-lag-max 窗口最大值分开保存：首个采样可能尚未包含后续生产的全部数据，drained 样本的历史 max 仍可大于零而即时 lag=0。这不证明连续的积压曲线；仅有快照，不伪造峰值/p95 或完整时间序列。见 `evidence/metrics/delay-backlog-jmx.txt`、`delay-drained-jmx.txt`。
+延迟初期 worker 已读取记录且 send-total 为 0，任务 active-count 为正。写完六条后 active-count 回落为 0，send-total 及消费组提交位点都达 6。夹具同时记录分批写入的请求时间。证据见同一场景前后两份 JMX 和 evidence/scenarios/slow-upsert-backpressure/result.json。
 
 ### 失败
 
-注入 gRPC UNAVAILABLE 后 FAIL 模式的 Task FAILED，send-total=0、active-count=1；Connect 通用 task-error-metrics 的 total-record-errors、total-record-failures、total-errors-logged 均为 0。实际失败可由完整 Task exception stack 与 RPC event 证明，而这些通用计数器没有增长：这是 Task.put 抛出的异常，不能假设 Connect 转换/容错层计数器统计了每个外部 RPC 错误。该解释是结合 Task bytecode 与 worker stack 的推断。见 `evidence/metrics/failure-jmx.txt`、`evidence/scenarios/error-fail/result.json`、`evidence/environment/connect-worker.log`。
+注入 UNAVAILABLE 后 REST 报告 Task FAILED 并返回完整异常链。通用 read-total 增加 1，send-total 仍为 0。无 Pinecone 专属错误计数。证据见 evidence/metrics/after-rpc-failure-jmx.txt 和 evidence/scenarios/unavailable-fail/result.json。
 
-### 重试
+### 重试与恢复
 
-主插件无自定义 retry Counter。UNAVAILABLE 之后没有自动 RPC 重试；手动重启 Task 才再次消费未提交记录并成功写入，RPC 事件为先 UNAVAILABLE、后 OK；total-retries 在前后均为 0。Task 重建可能重置通用累计指标，不能跨实例计算 delta/rate。IGNORE 模式则返回并提交 offset，记录未写入，保持原包语义。见 `evidence/metrics/retry-after-restart-jmx.txt`、`evidence/scenarios/error-fail/result.json` 和 `error-ignore/result.json`。
+外部恢复后手动重启 Task，外部同一向量的调用记录由 UNAVAILABLE 变为 OK。通用 worker 恢复观测记录 send-total 为 1。本次 FAIL 模式观察到首次调用后 Task 失败，恢复动作由 REST 发起。Pinecone 专属重试计数未观测。证据见 evidence/metrics/after-task-restart-jmx.txt 和 evidence/scenarios/endpoint-recovery/result.json。
 
 ## 证据与限制
 
-- 静态范围、每个候选的注册/注销和类型证明详见 `outputs/analysis/metrics-static.md` 及其 S1–S11 索引；全 JAR 扫描与 class 常量池审计是实际命令产物。
-- JMX Probe 源在测试工程的 sampleMetrics 方法中，运行时宿主 javac --release 11 编译标准 JMX 客户端再复制临时 class 到容器，最终删除；没有持久化原始或 Probe class。第一次尝试镜像 JRE 缺 compiler 的完整异常已保留在 `evidence/candidate-run-01/metrics/`，最终快照全部退出码 0。
-- `evidence/metrics/summary.json` 只提取真实值；`*-jmx.txt` 保留全部 ObjectName 与可读属性。空闲、吞吐、延迟、积压、失败、手动恢复均采样，没有自定义 bean；未测试许可证长期到期、云 exporter、生产认证和服务端索引控制面。
-- 三个 Azure modular JAR 的 jdeps 因 worker-provided SLF4J JPMS 解析失败；完整栈已保留，针对性的 javap、服务和常量池扫描完成。实际 Azure embeddings 路径在 TLS 模拟器上通过，但不等价于验证云端模型或其独立监控后端。
-- 不启用任何 production exporter；其启用条件与趋势为“未验证”。这些不是当前插件运行所必需的信息，不存在 BLOCKED 的行为维度。
+动态探针命令和退出码在 evidence/metrics 中，JMX 读取全量 ObjectName 并采样 sink-task-metrics 的所有可读属性。Kafka 输入、响应时间与索引模型状态来自确定性夹具。未采集独立 Pinecone 或 Azure 云服务的服务端平台指标，也未验证生产上额外部署 exporter 的情况。

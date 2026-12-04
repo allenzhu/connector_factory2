@@ -3,72 +3,87 @@ package io.automq.connect.utils.validators;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Arrays;
-import java.util.LinkedHashSet;
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import org.apache.kafka.common.config.ConfigDef;
 import org.apache.kafka.common.config.ConfigException;
 
-public class Validators {
+public final class Validators {
+    private Validators() {}
+
     public static ConfigDef.Validator validUri(String... schemes) {
-        List<String> allowed = List.copyOf(Arrays.asList(schemes));
-        return new SingleOrListValidator() {
-            protected void validate(String name, Object value) {
-                if (value == null) {
-                    throw new ConfigException(name, null, schemeMessage());
-                }
-                try {
-                    URI uri = new URI(value.toString());
-                    if (!allowed.isEmpty() && !allowed.contains(uri.getScheme())) {
-                        throw new ConfigException(name, value, schemeMessage());
-                    }
-                } catch (URISyntaxException e) {
-                    ConfigException failure = new ConfigException(name, value, "Could not parse to URI.");
-                    failure.initCause(e);
-                    throw failure;
-                }
-            }
-
-            private String schemeMessage() {
-                return String.format("URI scheme must be one of the following. '%s'", String.join("', '", allowed));
-            }
-
-            public String toString() {
-                return "URI with one of these schemes: '" + String.join("', '", allowed) + "'";
-            }
-        };
+        return new UriValidator(schemes);
     }
 
     public static ConfigDef.Validator oneOfAnyCase(String... allowedValues) {
-        Set<String> values = new LinkedHashSet<>(Arrays.asList(allowedValues));
+        Set<String> choices = new HashSet<>(Arrays.asList(allowedValues));
         return new SingleOrListValidator() {
-            protected void validate(String name, Object value) {
-                if (value == null || values.stream().noneMatch(s -> s.equalsIgnoreCase(value.toString()))) {
-                    throw new ConfigException(name, value, "Must be one of " + values);
+            @Override
+            void validate(String name, Object value) {
+                if (value == null
+                        || choices.stream()
+                                .noneMatch(choice -> choice.equalsIgnoreCase(value.toString()))) {
+                    throw new ConfigException(name, value, "Must be one of " + choices);
                 }
             }
 
+            @Override
             public String toString() {
-                return "one of " + values;
+                return "one of " + choices;
             }
         };
     }
 
-    public static ConfigDef.Validator between(Number minimum, Number maximum) {
-        return ConfigDef.Range.between(minimum, maximum);
-    }
-
-    private abstract static class SingleOrListValidator implements ConfigDef.Validator {
-        public void ensureValid(String name, Object value) {
-            if (value instanceof List) {
-                for (Object item : (List<?>)value) {
-                    validate(name, item);
+    abstract static class SingleOrListValidator implements ConfigDef.Validator {
+        @Override
+        public final void ensureValid(String name, Object value) {
+            if (value instanceof List<?> values) {
+                for (Object element : values) {
+                    validate(name, element);
                 }
             } else {
                 validate(name, value);
             }
         }
 
-        protected abstract void validate(String name, Object value);
+        abstract void validate(String name, Object value);
+    }
+
+    private static final class UriValidator extends SingleOrListValidator {
+        private final List<String> schemes;
+
+        private UriValidator(String... schemes) {
+            this.schemes = Collections.unmodifiableList(Arrays.asList(schemes.clone()));
+        }
+
+        @Override
+        void validate(String name, Object value) {
+            if (value == null) {
+                throw invalidScheme(name, value);
+            }
+            try {
+                URI uri = new URI(value.toString());
+                if (!schemes.isEmpty() && !schemes.contains(uri.getScheme())) {
+                    throw invalidScheme(name, value);
+                }
+            } catch (URISyntaxException e) {
+                ConfigException error = new ConfigException(name, value, "Could not parse to URI.");
+                error.initCause(e);
+                throw error;
+            }
+        }
+
+        private ConfigException invalidScheme(String name, Object value) {
+            String supported = String.join("', '", schemes);
+            return new ConfigException(
+                    name, value, "URI scheme must be one of the following. '" + supported + "'");
+        }
+
+        @Override
+        public String toString() {
+            return "URI with one of these schemes: '" + String.join("', '", schemes) + "'";
+        }
     }
 }

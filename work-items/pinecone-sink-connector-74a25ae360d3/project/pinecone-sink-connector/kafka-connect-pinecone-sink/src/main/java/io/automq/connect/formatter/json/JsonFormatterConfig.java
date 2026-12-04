@@ -1,51 +1,36 @@
 package io.automq.connect.formatter.json;
 
-import io.automq.connect.formatter.api.FormatterConfig;
-import io.automq.connect.utils.ConfigKeys;
-import io.automq.connect.utils.validators.Validators;
 import java.util.Map;
+import org.apache.kafka.common.config.AbstractConfig;
 import org.apache.kafka.common.config.ConfigDef;
 
-public class JsonFormatterConfig extends FormatterConfig {
+final class JsonFormatterConfig extends AbstractConfig {
     private static final String GROUP_NAME = "JSON Formatter";
-    public static final String SCHEMA_CACHE_SIZE_CONFIG = "schemas.cache.size";
-    public static final String SCHEMA_CACHE_SIZE_DISPLAY = "Cache Size";
-    public static final String SCHEMA_CACHE_SIZE_DOC = "The maximum number of schemas that can be cached i" +
-        "n the JSON formatter.";
-    public static final int SCHEMA_CACHE_SIZE_DEFAULT = 128;
-    public static final String SCHEMA_ENABLE_CONFIG = "schemas.enable";
-    public static final String SCHEMA_ENABLE_DISPLAY = "Schemas Enabled";
-    public static final String SCHEMA_ENABLE_DOC = "Include schemas within each of the serialized values and keys.";
-    public static final boolean SCHEMA_ENABLE_DEFAULT = false;
-    private static final ConfigDef CONFIG_DEF = JsonFormatterConfig.configKeys().toConfigDef();
-    private final int schemaCacheSize = this.getInt("schemas.cache.size");
-    private final boolean enableSchemas = this.getBoolean("schemas.enable");
+    private static final ConfigDef CONFIG =
+            new ConfigDef()
+                    .define(
+                            "schemas.cache.size",
+                            ConfigDef.Type.INT,
+                            128,
+                            ConfigDef.Range.between(0, 2048),
+                            ConfigDef.Importance.MEDIUM,
+                            "The maximum number of schemas that can be cached in the JSON formatter.",
+                            GROUP_NAME,
+                            0,
+                            ConfigDef.Width.MEDIUM,
+                            "Cache Size")
+                    .define(
+                            "schemas.enable",
+                            ConfigDef.Type.BOOLEAN,
+                            false,
+                            ConfigDef.Importance.MEDIUM,
+                            "Include schemas within each of the serialized values and keys.",
+                            GROUP_NAME,
+                            1,
+                            ConfigDef.Width.MEDIUM,
+                            "Schemas Enabled");
 
-    public static ConfigDef config() {
-        return new ConfigDef(CONFIG_DEF);
-    }
-
-    public static ConfigKeys configKeys() {
-        ConfigKeys keys = new ConfigKeys();
-        keys.define(SCHEMA_CACHE_SIZE_CONFIG, ConfigDef.Type.INT).displayName(SCHEMA_CACHE_SIZE_DISPLAY).defaultValue((
-            Object)128).documentation(SCHEMA_CACHE_SIZE_DOC).group(GROUP_NAME).validator((ConfigDef.Validator)Validators
-            .between((Number)0, (Number)2048)).importance(ConfigDef.Importance.MEDIUM).width(ConfigDef.Width.MEDIUM);
-        keys.define(SCHEMA_ENABLE_CONFIG, ConfigDef.Type.BOOLEAN).displayName(SCHEMA_ENABLE_DISPLAY).defaultValue((
-            Object)false).documentation(SCHEMA_ENABLE_DOC).group(GROUP_NAME).importance(ConfigDef.Importance.MEDIUM)
-            .width(ConfigDef.Width.MEDIUM);
-        return keys;
-    }
-
-    public JsonFormatterConfig(Map<?, ?> originals) {
-        super(JsonFormatterConfig.config(), originals);
-    }
-
-    public int schemaCacheSize() {
-        return this.schemaCacheSize;
-    }
-
-    public boolean schemaEnable() {
-        return this.enableSchemas;
+    JsonFormatterConfig(Map<String, ?> properties) {
+        super(CONFIG, properties);
     }
 }
-

@@ -1,0 +1,64 @@
+{
+  "connect_status" : {
+    "name" : "assign-two-tasks",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    }, {
+      "id" : 1,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "external_vectors" : {
+    "p1" : {
+      "id" : "p1",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    },
+    "p0" : {
+      "id" : "p0",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 2,
+    "completed_at" : "2026-12-04T13:54:18.245792Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "p0",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "assign-two-tasks"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:18.245784Z"
+  }, {
+    "sequence" : 3,
+    "completed_at" : "2026-12-04T13:54:18.249945Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "p1",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "assign-two-tasks"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:18.249932Z"
+  } ],
+  "detail" : {
+    "connector_tasks" : 2,
+    "expected_partitions" : 2
+  }
+}

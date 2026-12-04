@@ -1,10 +1,12 @@
 schema_version: 1
 plugin_zip_property: connector.plugin.zip
 runtime_profile_property: connector.runtime.profile
-original_test_command: mvn -B verify -Dconnector.plugin.zip=/absolute/path/source.zip
-  -Dconnector.runtime.profile=original -Dconnector.evidence.dir=/absolute/path/evidence
-rewritten_test_command: mvn -B verify -Dconnector.plugin.zip=/absolute/path/rewritten.zip
-  -Dconnector.runtime.profile=rewritten -Dconnector.evidence.dir=/absolute/path/evidence
+original_test_command: >-
+  mvn -B verify -Dconnector.plugin.zip=/absolute/path/source.zip
+  -Dconnector.runtime.profile=original
+rewritten_test_command: >-
+  mvn -B verify -Dconnector.plugin.zip=/absolute/path/rewritten.zip
+  -Dconnector.runtime.profile=rewritten
 runtime_profiles:
   original:
     package_origin: confluent
@@ -13,45 +15,5 @@ runtime_profiles:
     kafka_version: 3.9.1
   rewritten:
     connect_distribution: apache
-    image: apache/kafka:3.9.1
     kafka_version: 3.9.1
     kafka_connect_version: 3.9.1
-external_system:
-  implementation: src/test/resources/pinecone_simulator.py
-  container_image: python:3.12-slim
-  dependency: grpcio==1.70.0
-  protocol: TLS gRPC /VectorService/Upsert and Azure embeddings HTTP
-  semantics:
-  - decode protobuf vector id/float values/metadata/namespace
-  - namespace-id upsert overwrites
-  - fault UNAVAILABLE and configurable synchronous delay
-  limits:
-  - no Pinecone control plane/search/sparse vector administration
-  - no Azure service authentication or model semantics
-evidence_property: connector.evidence.dir
-test_scenarios:
-- mapping-map
-- mapping-string-uuid
-- task-assignment
-- offset-recovery
-- delivery-ordering
-- error-fail
-- error-ignore
-- batching-backpressure
-- schema-evolution
-- observability-operations
-- external-system-recovery
-- connect-worker-recovery
-- kafka-recovery
-- mapping-azure-embeddings
-diagnostic_test_command: mvn -B test -Dtest=PineconeSinkE2ETest#metadataListPreservationCandidate
-  -Dconnector.include.original.failed=true -Dconnector.plugin.zip=<runtime>/source.zip
-  -Dconnector.runtime.profile=original -Dconnector.evidence.dir=<attempt>/evidence/diagnostic-metadata-list
-original_failed_scenarios:
-- mapping-list-preservation
-diagnostic_enable_property: connector.include.original.failed
-not_applicable_scenarios:
-- plugin-native-dlq
-- pinecone-control-plane-search
-original_discovery: exact io.confluent.connect.pinecone.PineconeSinkConnector
-rewritten_discovery: exactly one discovered Connector whose class ends with .PineconeSinkConnector

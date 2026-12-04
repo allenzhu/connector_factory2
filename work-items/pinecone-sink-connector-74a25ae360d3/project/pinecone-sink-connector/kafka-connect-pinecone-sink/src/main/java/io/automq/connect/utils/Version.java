@@ -3,60 +3,47 @@ package io.automq.connect.utils;
 import java.io.InputStream;
 import java.util.Objects;
 import java.util.Properties;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class Version {
-    private static final Logger log = LoggerFactory.getLogger(Version.class);
-    private static final String PATH = "version.properties";
-    static final String UNKNOWN_VERSION = "unknown";
-    private static ConcurrentMap<Class<?>, String> versionsByClass = new ConcurrentHashMap();
+public final class Version {
+    private static final Logger LOG = LoggerFactory.getLogger(Version.class);
+    private static final String RESOURCE = "version.properties";
+    private static final String UNKNOWN_VERSION = "unknown";
 
-    private Version() {
-    }
-
-    public static String forClass(Class<?> cls) {
-        Objects.requireNonNull(cls, "The class reference may not be null");
-        return versionsByClass.computeIfAbsent(cls, Version::readVersion);
-    }
-
-
-    protected static String readVersion(Class<?> cls) {
-        try {
-            String version = cls.getPackage().getImplementationVersion();
-            if (version != null && !version.trim().isEmpty()) {
-                log.trace("Found version '{}' for package '{}'", (Object)version, (Object)cls.getPackage().getName());
-                return version;
-            }
-            try (InputStream stream = cls.getResourceAsStream(PATH);) {
-                if (stream != null) {
-                    Properties props = new Properties();
-                    props.load(stream);
-                    version = props.getProperty("version", UNKNOWN_VERSION).trim();
-                    log.trace("Found version '{}' in '{}/{}' using classloader for {}", new Object[]{version, Version
-                            .modifiedPackageName(cls), PATH, cls.getName()});
-                    String string2 = version;
-                    return string2;
+    private static final ClassValue<String> VERSIONS =
+            new ClassValue<>() {
+                @Override
+                protected String computeValue(Class<?> type) {
+                    return readVersion(type);
                 }
-                log.warn("Failed to find version for {} and using '{}' for version; expecting to find" +
-                " file '{}/{}' using classloader for {}", new Object[]{cls.getName(), UNKNOWN_VERSION, Version
-                        .modifiedPackageName(cls), PATH, cls.getName()});
-                String string = UNKNOWN_VERSION;
-                return string;
-            }
-        }
-        catch (Exception e) {
-            log.warn("Failed to find version for {} and using '{}' for version; error reading fin" +
-            "d file '{}/{}' using classloader for {}", new Object[]{cls.getName(), UNKNOWN_VERSION, Version
-                    .modifiedPackageName(cls), PATH, cls.getName(), e});
-            return UNKNOWN_VERSION;
-        }
+            };
+
+    private Version() {}
+
+    public static String forClass(Class<?> type) {
+        return VERSIONS.get(Objects.requireNonNull(type, "The class reference may not be null"));
     }
 
-    protected static String modifiedPackageName(Class<?> clazz) {
-        return clazz.getPackage().getName().replaceAll("[.]", "/");
+    private static String readVersion(Class<?> type) {
+        try {
+            Package packageInfo = type.getPackage();
+            String implementationVersion =
+                    packageInfo == null ? null : packageInfo.getImplementationVersion();
+            if (!Strings.isNullOrBlank(implementationVersion)) {
+                return implementationVersion;
+            }
+            try (InputStream resource = type.getResourceAsStream(RESOURCE)) {
+                if (resource != null) {
+                    Properties properties = new Properties();
+                    properties.load(resource);
+                    return properties.getProperty("version", UNKNOWN_VERSION).trim();
+                }
+            }
+            LOG.warn("Could not find {} for {}", RESOURCE, type.getName());
+        } catch (Exception e) {
+            LOG.warn("Could not read {} for {}", RESOURCE, type.getName(), e);
+        }
+        return UNKNOWN_VERSION;
     }
 }
-

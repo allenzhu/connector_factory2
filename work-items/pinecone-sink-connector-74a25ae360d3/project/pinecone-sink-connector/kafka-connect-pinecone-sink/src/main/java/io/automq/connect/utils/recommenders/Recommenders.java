@@ -1,30 +1,41 @@
 package io.automq.connect.utils.recommenders;
 
-import io.automq.connect.utils.Strings;
-import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import org.apache.kafka.common.config.ConfigDef;
 
-public class Recommenders {
+public final class Recommenders {
+    private Recommenders() {}
+
     @SafeVarargs
-    public static <T extends Enum<T>> ConfigDef.Recommender enumValues(Class<T> enumClass, T... excludes) {
-        Set<String> values = new LinkedHashSet<>();
-        for (T value : enumClass.getEnumConstants()) {
-            values.add(Strings.toLowerCase(value.toString()));
+    public static <E extends Enum<E>> ConfigDef.Recommender enumValues(
+            Class<E> enumClass, E... excluded) {
+        Set<String> choices = new LinkedHashSet<>();
+        for (E value : enumClass.getEnumConstants()) {
+            choices.add(value.toString().toLowerCase(Locale.getDefault()));
         }
-        for (T value : excludes) {
-            values.remove(Strings.toLowerCase(value.toString()));
+        for (E value : excluded) {
+            choices.remove(value.toString().toLowerCase(Locale.getDefault()));
         }
+        List<Object> recommendations = List.copyOf(new HashSet<>(choices));
         return new ConfigDef.Recommender() {
-            public List<Object> validValues(String name, Map<String, Object> connectorConfigs) {
-                return new ArrayList<>(values);
+            @Override
+            public List<Object> validValues(String name, Map<String, Object> parsedConfig) {
+                return recommendations;
             }
 
-            public boolean visible(String name, Map<String, Object> connectorConfigs) {
+            @Override
+            public boolean visible(String name, Map<String, Object> parsedConfig) {
                 return true;
+            }
+
+            @Override
+            public String toString() {
+                return recommendations.toString();
             }
         };
     }

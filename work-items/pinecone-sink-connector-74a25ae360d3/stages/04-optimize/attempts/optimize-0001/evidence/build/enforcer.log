@@ -1,0 +1,145 @@
+Command: ['mvn', '-B', '-pl', 'kafka-connect-pinecone-sink', 'org.apache.maven.plugins:maven-enforcer-plugin:3.6.3:enforce', '-Drules=dependencyConvergence']
+Working directory: /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< io.automq:kafka-connect-pinecone-sink >----------------
+[INFO] Building Pinecone Sink Implementation 1.1.1
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.6.3:enforce (default-cli) @ kafka-connect-pinecone-sink ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.384 s
+[INFO] Finished at: 2026-12-04T21:49:21+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.6.3:enforce (default-cli) on project kafka-connect-pinecone-sink: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.9.10. Paths to dependency are:
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.squareup.okhttp3:okhttp:jar:4.12.0:runtime
+[ERROR]       +-com.squareup.okio:okio:jar:3.6.0:runtime
+[ERROR]         +-com.squareup.okio:okio-jvm:jar:3.6.0:runtime
+[ERROR]           +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.9.10:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.squareup.okhttp3:okhttp:jar:4.12.0:runtime
+[ERROR]       +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.squareup.okhttp3:logging-interceptor:jar:4.12.0:runtime
+[ERROR]       +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:runtime
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.slf4j:slf4j-api:jar:2.0.5. Paths to dependency are:
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-org.slf4j:slf4j-api:jar:2.0.5:compile
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-com.azure:azure-ai-openai:jar:1.0.0-beta.13:compile
+[ERROR]     +-com.azure:azure-core:jar:1.54.1:compile
+[ERROR]       +-org.slf4j:slf4j-api:jar:1.7.36:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.protobuf:protobuf-java:jar:3.24.0. Paths to dependency are:
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-protobuf:jar:1.60.2:compile
+[ERROR]       +-com.google.protobuf:protobuf-java:jar:3.24.0:compile
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.google.protobuf:protobuf-java:jar:3.25.2:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-com.google.protobuf:protobuf-java:jar:3.25.5:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.guava:guava:jar:32.0.1-android. Paths to dependency are:
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-protobuf:jar:1.60.2:compile
+[ERROR]       +-io.grpc:grpc-api:jar:1.60.2:compile
+[ERROR]         +-com.google.guava:guava:jar:32.0.1-android:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-protobuf:jar:1.60.2:compile
+[ERROR]       +-io.grpc:grpc-protobuf-lite:jar:1.60.2:compile
+[ERROR]         +-com.google.guava:guava:jar:32.0.1-android:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-protobuf:jar:1.60.2:compile
+[ERROR]       +-com.google.guava:guava:jar:32.0.1-android:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-stub:jar:1.60.2:compile
+[ERROR]       +-com.google.guava:guava:jar:32.0.1-android:compile
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-netty:jar:1.60.2:compile
+[ERROR]       +-io.grpc:grpc-core:jar:1.60.2:compile
+[ERROR]         +-com.google.guava:guava:jar:32.0.1-android:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-netty:jar:1.60.2:compile
+[ERROR]       +-io.grpc:grpc-core:jar:1.60.2:compile
+[ERROR]         +-io.grpc:grpc-util:jar:1.60.2:runtime
+[ERROR]           +-com.google.guava:guava:jar:32.0.1-android:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-netty:jar:1.60.2:compile
+[ERROR]       +-com.google.guava:guava:jar:32.0.1-android:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-com.google.guava:guava:jar:32.1.1-jre:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.api.grpc:proto-google-common-protos:jar:2.22.0. Paths to dependency are:
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-protobuf:jar:1.60.2:compile
+[ERROR]       +-com.google.api.grpc:proto-google-common-protos:jar:2.22.0:compile
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.google.api.grpc:proto-google-common-protos:jar:2.14.3:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.code.gson:gson:jar:2.10.1. Paths to dependency are:
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-netty:jar:1.60.2:compile
+[ERROR]       +-io.grpc:grpc-core:jar:1.60.2:compile
+[ERROR]         +-com.google.code.gson:gson:jar:2.10.1:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.google.code.gson:gson:jar:2.9.1:runtime
+[ERROR] and
+[ERROR] +-io.automq:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.gsonfire:gson-fire:jar:1.8.5:runtime
+[ERROR]       +-com.google.code.gson:gson:jar:2.8.6:runtime
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+Exit code: 1
