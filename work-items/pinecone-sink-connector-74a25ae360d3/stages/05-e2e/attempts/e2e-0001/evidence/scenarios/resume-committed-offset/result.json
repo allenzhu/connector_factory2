@@ -1,0 +1,60 @@
+{
+  "connect_status" : {
+    "name" : "resume-committed-offset",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "external_vectors" : {
+    "before" : {
+      "id" : "before",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    },
+    "after" : {
+      "id" : "after",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 4,
+    "completed_at" : "2026-12-04T13:54:19.016857Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "before",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "resume-committed-offset"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:19.016844Z"
+  }, {
+    "sequence" : 5,
+    "completed_at" : "2026-12-04T13:54:20.110620Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "after",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "resume-committed-offset"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:20.110605Z"
+  } ],
+  "detail" : {
+    "record_ids" : [ "before", "after" ],
+    "committed_offsets" : [ 1, 2 ]
+  }
+}

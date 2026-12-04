@@ -1,0 +1,50 @@
+schema_version: 1
+dimensions:
+- id: data_mapping
+  assessment: TLS gRPC 请求认证通过，vector-a 的 values 为 [0.25,-0.5]，metadata.category 为
+    sample。 Azure fixture 收到输入和合成 API key，Pinecone 收到 Azure 返回的 [0.125,-0.25]。 Azure
+    夹具收到完整记录 JSON，Pinecone 保留 Struct 提供的向量 ID 与 Azure 响应坐标。
+  scenario_ids:
+  - map-json-vector
+  - azure-embeddings
+  - azure-struct-embeddings
+- id: task_assignment
+  assessment: 状态接口返回两个 RUNNING Task。分区 0 和 1 发送的 p0、p1 均在外部向量索引出现。
+  scenario_ids:
+  - assign-two-tasks
+- id: offset_recovery
+  assessment: 恢复后恰有 before、after 写入，消费组位点从 1 增至 2。
+  scenario_ids:
+  - resume-committed-offset
+- id: delivery_ordering
+  assessment: 捕获的写入次序为 1.0 后 2.0，最终 same-id 的第一个值为 2.0。
+  scenario_ids:
+  - ordered-overwrite
+- id: error_retry_dlq
+  assessment: 观测到一次 UNAVAILABLE 和 FAILED 状态，外部向量为空，状态 trace 与 worker 日志保留根因。
+  scenario_ids:
+  - unavailable-fail
+- id: batching_backpressure
+  assessment: 六个向量均写入，至少一批有两条且每批最多两条。调用实际延迟至少 2.4 秒，延迟中位点小于 6。
+  scenario_ids:
+  - slow-upsert-backpressure
+- id: schema_evolution
+  assessment: 两个 schema 版本的记录均写入，坐标一致。
+  scenario_ids:
+  - struct-schema-versions
+- id: observability_operations
+  assessment: 三条记录写入后 Task RUNNING，JMX 原始样本见 evidence/metrics。 指标归属详见 outputs/analysis/metrics-analysis.md。
+  scenario_ids:
+  - worker-observability
+- id: external_system_recovery
+  assessment: 同条记录对应一条 UNAVAILABLE 和一条 OK，重启后 Task RUNNING。
+  scenario_ids:
+  - endpoint-recovery
+- id: connect_worker_recovery
+  assessment: worker 重启后原 Task 再次 RUNNING，外部只收到 before-worker、after-worker，位点达到 2。
+  scenario_ids:
+  - connect-worker-restart
+- id: kafka_recovery
+  assessment: Kafka 容器恢复后向量继续写入。只观察到 before-kafka、after-kafka，位点达到 2。
+  scenario_ids:
+  - kafka-broker-recovery

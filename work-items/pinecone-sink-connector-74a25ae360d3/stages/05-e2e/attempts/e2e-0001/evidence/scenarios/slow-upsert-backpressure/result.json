@@ -1,0 +1,117 @@
+{
+  "connect_status" : {
+    "name" : "slow-upsert-backpressure",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "external_vectors" : {
+    "slow-4" : {
+      "id" : "slow-4",
+      "values" : [ 4.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-3" : {
+      "id" : "slow-3",
+      "values" : [ 3.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-2" : {
+      "id" : "slow-2",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-1" : {
+      "id" : "slow-1",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-0" : {
+      "id" : "slow-0",
+      "values" : [ 0.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-5" : {
+      "id" : "slow-5",
+      "values" : [ 5.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 9,
+    "completed_at" : "2026-12-04T13:54:26.206285Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "slow-0",
+        "values" : [ 0.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "slow-upsert-backpressure"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:23.601932Z"
+  }, {
+    "sequence" : 10,
+    "completed_at" : "2026-12-04T13:54:28.840845Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "slow-1",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      }, {
+        "id" : "slow-2",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "slow-upsert-backpressure"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:26.235956Z"
+  }, {
+    "sequence" : 11,
+    "completed_at" : "2026-12-04T13:54:31.459968Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "slow-3",
+        "values" : [ 3.0, 0.0 ],
+        "metadata" : { }
+      }, {
+        "id" : "slow-4",
+        "values" : [ 4.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "slow-upsert-backpressure"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:28.854796Z"
+  }, {
+    "sequence" : 12,
+    "completed_at" : "2026-12-04T13:54:34.072064Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "slow-5",
+        "values" : [ 5.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "slow-upsert-backpressure"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:31.470444Z"
+  } ],
+  "detail" : {
+    "initial_offset_sample" : -1,
+    "final_offset" : 6,
+    "batch_sizes" : [ 1, 2, 2, 1 ]
+  }
+}

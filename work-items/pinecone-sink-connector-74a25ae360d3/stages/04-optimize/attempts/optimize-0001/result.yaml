@@ -1,0 +1,52 @@
+schema_version: 1
+work_item_id: pinecone-sink-connector-74a25ae360d3
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-12-04T13:48:48.912223Z'
+finished_at: '2026-12-04T13:52:46.420225Z'
+summary: 恢复两处与原版一致的向量转换行为，收敛传递依赖，七项工程检查通过。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: 6274c33aaf375e31cd0c505826b788fe80a9e23186127c993334cd07408b0f04
+- path: outputs/change-set.yaml
+  sha256: efd4b139caf68ea1b8ca7f50708c21255d33faf2faf42d843518dcb3e9244f4c
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 5a87fac3a298f3d0df8e9699f00f12571d60992ec01116fdaed90ef9df613b5e
+- path: outputs/project-fingerprint-after.txt
+  sha256: 75edfa946b80071dd389e717222eebc86847af119e63b783f77cf279633dfde2
+- path: outputs/project-fingerprint-before.txt
+  sha256: fca8ddcd292278f13c96b11c4b9bc4194f39c83168f24aced29e59102cf6b68b
+- path: outputs/verification-summary.yaml
+  sha256: d6a2ec26578f6e77b68ebcea136560b263a919f0e9f3a81d331ec336f348e861
+evidence:
+- path: evidence/build/clean-verify-after.log
+- path: evidence/build/clean-verify-final.log
+- path: evidence/build/clean-verify.log
+- path: evidence/build/dependency-tree-after.log
+- path: evidence/build/dependency-tree-final.log
+- path: evidence/build/dependency-tree.log
+- path: evidence/build/enforcer-after.log
+- path: evidence/build/enforcer-final.log
+- path: evidence/build/enforcer.log
+- path: evidence/changes/vector-mapping.md
+- path: evidence/compatibility/after-dynamic.log
+- path: evidence/distribution/cleanup.log
+- path: evidence/distribution/final-probes.log
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/after-jdeps.log
+- path: evidence/static/check-formatting.py
+- path: evidence/static/formatting.log
+- path: evidence/tests/OptimizeProbe.java
+- path: evidence/tests/after-map-metadata.log
+- path: evidence/tests/after-plain-text.log
+- path: evidence/tests/after-unit.log
+- path: evidence/tests/before-map-metadata.log
+- path: evidence/tests/before-plain-text.log
+- path: evidence/tests/probe-classpath-preflight.log
+- path: evidence/tests/verify-distribution.py
+issues: []
+project_fingerprint: 96a2f9aed8218e6d587e94f2ce33aaa2ac44e739e4edcceca22d18b55d40d6a6

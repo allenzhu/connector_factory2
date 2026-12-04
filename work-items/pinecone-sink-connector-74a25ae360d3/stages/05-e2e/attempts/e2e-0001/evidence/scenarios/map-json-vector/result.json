@@ -1,0 +1,52 @@
+{
+  "connect_status" : {
+    "name" : "map-json-vector",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "external_vectors" : {
+    "vector-a" : {
+      "id" : "vector-a",
+      "values" : [ 0.25, -0.5 ],
+      "metadata" : {
+        "category" : "sample"
+      }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 1,
+    "completed_at" : "2026-12-04T13:54:17.317656Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "vector-a",
+        "values" : [ 0.25, -0.5 ],
+        "metadata" : {
+          "category" : "sample"
+        }
+      } ],
+      "namespace" : "map-json-vector"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:17.317568Z"
+  } ],
+  "detail" : {
+    "key" : "ignored-key",
+    "input" : {
+      "id" : "vector-a",
+      "values" : [ 0.25, -0.5 ],
+      "metadata" : {
+        "category" : "sample"
+      }
+    },
+    "sent_header" : "baseline-header"
+  }
+}

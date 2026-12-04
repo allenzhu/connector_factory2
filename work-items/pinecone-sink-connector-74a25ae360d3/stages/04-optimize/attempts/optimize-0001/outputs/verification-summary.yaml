@@ -1,0 +1,73 @@
+schema_version: 1
+mode: initial
+status: SUCCEEDED
+checks:
+- id: clean_build
+  status: PASSED
+  method: mvn -B clean verify -DskipTests
+  exit_code: 0
+  summary: 完整 Maven reactor 干净构建通过，编译了基线测试。
+  evidence:
+  - evidence/build/clean-verify-final.log
+- id: dependency_convergence
+  status: PASSED
+  method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.6.3:enforce -Drules=dependencyConvergence
+  exit_code: 0
+  summary: 全 reactor 的 Maven Enforcer 依赖收敛规则通过。
+  evidence:
+  - evidence/build/enforcer-final.log
+  - evidence/build/dependency-tree-final.log
+- id: formatting
+  status: PASSED
+  method: uv run python evidence/static/check-formatting.py <repository> <project>
+  exit_code: 0
+  summary: 复用 Magic 格式校验器检查生产和测试源码。
+  evidence:
+  - evidence/static/check-formatting.py
+  - evidence/static/formatting.log
+- id: unit_tests
+  status: PASSED
+  method: uv run python evidence/tests/verify-distribution.py <project> --label after
+    unit plain-text map-metadata
+  exit_code: 0
+  summary: 配置、Map 和 Struct 向量、无效 JSON、纯文本 embedding 及 Map 元数据定向探针通过。
+  evidence:
+  - evidence/tests/verify-distribution.py
+  - evidence/tests/OptimizeProbe.java
+  - evidence/tests/after-unit.log
+  - evidence/tests/after-plain-text.log
+  - evidence/tests/after-map-metadata.log
+- id: static_analysis
+  status: PASSED
+  method: jdeps --multi-release 17 --missing-deps --class-path <distribution+worker>
+    <connector-module.jar>
+  exit_code: 0
+  summary: 用 ZIP 和 Kafka Connect 运行时类路径验证连接器模块无缺失的静态引用。
+  evidence:
+  - evidence/static/after-jdeps.log
+  - evidence/distribution/final-probes.log
+- id: dynamic_loading
+  status: PASSED
+  method: java -cp <distribution+worker> evidence/tests/OptimizeProbe.java dynamic
+  exit_code: 0
+  summary: ServiceLoader 实际加载连接器和格式化器，并验证 Task 链接、版本资源及 JSON 输出。
+  evidence:
+  - evidence/compatibility/after-dynamic.log
+- id: distribution
+  status: PASSED
+  method: uv run python evidence/tests/verify-distribution.py <project> --label after
+    unit plain-text map-metadata dynamic static
+  exit_code: 0
+  summary: 检查 ZIP CRC、目录结构、73 个运行时 JAR、迁移后的 SPI，并确认无 Kafka worker 提供的重复 JAR。
+  evidence:
+  - evidence/distribution/zip-listing.txt
+  - evidence/distribution/final-probes.log
+  - evidence/distribution/cleanup.log
+distribution:
+  path: distribution/target/pinecone-sink-connector-1.1.1.zip
+  sha256: 26cc417f6b2fc68a5b80ca975443a5ab0fe5456ff6847881ed13039422a62c49
+  retained: false
+  cleaned: true
+  evidence:
+  - evidence/distribution/zip-listing.txt
+  - evidence/distribution/cleanup.log

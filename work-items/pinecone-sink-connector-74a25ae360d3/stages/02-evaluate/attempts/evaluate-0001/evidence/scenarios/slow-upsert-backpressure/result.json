@@ -1,0 +1,117 @@
+{
+  "grpc_calls" : [ {
+    "status" : "OK",
+    "completed_at" : "2026-12-04T13:39:06.437812Z",
+    "sequence" : 9,
+    "received_at" : "2026-12-04T13:39:03.832528Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "slow-0",
+        "values" : [ 0.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "slow-upsert-backpressure"
+    }
+  }, {
+    "status" : "OK",
+    "completed_at" : "2026-12-04T13:39:09.072451Z",
+    "sequence" : 10,
+    "received_at" : "2026-12-04T13:39:06.466766Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "slow-1",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      }, {
+        "id" : "slow-2",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "slow-upsert-backpressure"
+    }
+  }, {
+    "status" : "OK",
+    "completed_at" : "2026-12-04T13:39:11.688870Z",
+    "sequence" : 11,
+    "received_at" : "2026-12-04T13:39:09.084337Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "slow-3",
+        "values" : [ 3.0, 0.0 ],
+        "metadata" : { }
+      }, {
+        "id" : "slow-4",
+        "values" : [ 4.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "slow-upsert-backpressure"
+    }
+  }, {
+    "status" : "OK",
+    "completed_at" : "2026-12-04T13:39:14.304185Z",
+    "sequence" : 12,
+    "received_at" : "2026-12-04T13:39:11.699002Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "slow-5",
+        "values" : [ 5.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "slow-upsert-backpressure"
+    }
+  } ],
+  "external_vectors" : {
+    "slow-0" : {
+      "id" : "slow-0",
+      "values" : [ 0.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-1" : {
+      "id" : "slow-1",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-2" : {
+      "id" : "slow-2",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-3" : {
+      "id" : "slow-3",
+      "values" : [ 3.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-4" : {
+      "id" : "slow-4",
+      "values" : [ 4.0, 0.0 ],
+      "metadata" : { }
+    },
+    "slow-5" : {
+      "id" : "slow-5",
+      "values" : [ 5.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "connect_status" : {
+    "name" : "slow-upsert-backpressure",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "detail" : {
+    "initial_offset_sample" : -1,
+    "batch_sizes" : [ 1, 2, 2, 1 ],
+    "final_offset" : 6
+  }
+}

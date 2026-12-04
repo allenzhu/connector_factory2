@@ -1,0 +1,50 @@
+schema_version: 1
+entrypoints:
+- original_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  implementation_class: io.automq.connect.pinecone.PineconeSinkConnector
+  type: sink
+  verified: true
+- original_class: io.confluent.connect.pinecone.PineconeSinkTask
+  implementation_class: io.automq.connect.pinecone.PineconeSinkTask
+  type: task
+  verified: true
+package_migration:
+  original_prefix: io.confluent.connect
+  rewritten_prefix: io.automq.connect
+  mappings:
+  - from: io.confluent.connect.pinecone
+    to: io.automq.connect.pinecone
+    source_module: kafka-connect-pinecone-sink
+  - from: io.confluent.connect.utils
+    to: io.automq.connect.utils
+    source_module: kafka-connect-pinecone-sink
+  - from: io.confluent.connect.utils.validators
+    to: io.automq.connect.utils.validators
+    source_module: kafka-connect-pinecone-sink
+  - from: io.confluent.connect.utils.recommenders
+    to: io.automq.connect.utils.recommenders
+    source_module: kafka-connect-pinecone-sink
+  - from: io.confluent.connect.formatter.api
+    to: io.automq.connect.formatter.api
+    source_module: kafka-connect-pinecone-sink
+  - from: io.confluent.connect.formatter.json
+    to: io.automq.connect.formatter.json
+    source_module: kafka-connect-pinecone-sink
+dynamic_references:
+- kind: service_loader
+  evaluate_reference: service_loaders[24]
+  original: io.confluent.connect.formatter.json.JsonFormatterProvider
+  rewritten: io.automq.connect.formatter.json.JsonFormatterProvider
+  verified: true
+- kind: service_loader
+  original: io.confluent.connect.pinecone.PineconeSinkConnector
+  rewritten: io.automq.connect.pinecone.PineconeSinkConnector
+  verified: true
+- kind: resource
+  original: io/confluent/connect/pinecone/version.properties
+  rewritten: io/automq/connect/pinecone/version.properties
+  verified: true
+breaking_changes:
+- Connector 全限定类名变为 io.automq.connect.pinecone.PineconeSinkConnector。
+- Confluent 专用许可证配置和校验不再参与插件初始化。
+unresolved: []

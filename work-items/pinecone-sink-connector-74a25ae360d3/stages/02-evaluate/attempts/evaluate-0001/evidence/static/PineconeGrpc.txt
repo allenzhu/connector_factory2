@@ -1,0 +1,823 @@
+Compiled from "PineconeConnection.java"
+public class io.pinecone.configs.PineconeConnection implements java.lang.AutoCloseable {
+  private static final int DEFAULT_MAX_MESSAGE_SIZE;
+
+  private static final org.slf4j.Logger logger;
+
+  private final io.pinecone.configs.PineconeConfig config;
+
+  final io.grpc.ManagedChannel channel;
+
+  private io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub blockingStub;
+
+  private io.pinecone.proto.VectorServiceGrpc$VectorServiceFutureStub asyncStub;
+
+  public io.pinecone.configs.PineconeConnection(io.pinecone.configs.PineconeConfig);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #2                  // Field config:Lio/pinecone/configs/PineconeConfig;
+       9: aload_1
+      10: invokevirtual #3                  // Method io/pinecone/configs/PineconeConfig.getCustomManagedChannel:()Lio/grpc/ManagedChannel;
+      13: ifnull        27
+      16: aload_0
+      17: aload_1
+      18: invokevirtual #3                  // Method io/pinecone/configs/PineconeConfig.getCustomManagedChannel:()Lio/grpc/ManagedChannel;
+      21: putfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+      24: goto          65
+      27: aload_1
+      28: invokevirtual #5                  // Method io/pinecone/configs/PineconeConfig.getHost:()Ljava/lang/String;
+      31: ifnull        44
+      34: aload_1
+      35: invokevirtual #5                  // Method io/pinecone/configs/PineconeConfig.getHost:()Ljava/lang/String;
+      38: invokevirtual #6                  // Method java/lang/String.isEmpty:()Z
+      41: ifeq          54
+      44: new           #7                  // class io/pinecone/exceptions/PineconeValidationException
+      47: dup
+      48: ldc           #8                  // String Index-name or host is required for data plane operations
+      50: invokespecial #9                  // Method io/pinecone/exceptions/PineconeValidationException."<init>":(Ljava/lang/String;)V
+      53: athrow
+      54: aload_0
+      55: aload_1
+      56: invokevirtual #5                  // Method io/pinecone/configs/PineconeConfig.getHost:()Ljava/lang/String;
+      59: invokestatic  #10                 // Method buildChannel:(Ljava/lang/String;)Lio/grpc/ManagedChannel;
+      62: putfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+      65: aload_0
+      66: invokespecial #11                 // Method initialize:()V
+      69: return
+
+  private void initialize();
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+       4: aload_0
+       5: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+       8: iconst_0
+       9: invokevirtual #12                 // Method io/grpc/ManagedChannel.getState:(Z)Lio/grpc/ConnectivityState;
+      12: aload_0
+      13: invokedynamic #13,  0             // InvokeDynamic #0:run:(Lio/pinecone/configs/PineconeConnection;)Ljava/lang/Runnable;
+      18: invokevirtual #14                 // Method io/grpc/ManagedChannel.notifyWhenStateChanged:(Lio/grpc/ConnectivityState;Ljava/lang/Runnable;)V
+      21: aload_0
+      22: getfield      #2                  // Field config:Lio/pinecone/configs/PineconeConfig;
+      25: invokestatic  #15                 // Method assembleMetadata:(Lio/pinecone/configs/PineconeConfig;)Lio/grpc/Metadata;
+      28: astore_1
+      29: aload_0
+      30: aload_0
+      31: aload_1
+      32: invokespecial #16                 // Method generateBlockingStub:(Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+      35: putfield      #17                 // Field blockingStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+      38: aload_0
+      39: aload_0
+      40: aload_1
+      41: invokespecial #18                 // Method generateAsyncStub:(Lio/grpc/Metadata;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+      44: putfield      #19                 // Field asyncStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+      47: getstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+      50: ldc           #21                 // String created new PineconeConnection for channel: {}
+      52: aload_0
+      53: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+      56: invokeinterface #22,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+      61: return
+
+  private io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub generateBlockingStub(io.grpc.Metadata);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+       4: invokestatic  #23                 // Method io/pinecone/proto/VectorServiceGrpc.newBlockingStub:(Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+       7: iconst_1
+       8: anewarray     #24                 // class io/grpc/ClientInterceptor
+      11: dup
+      12: iconst_0
+      13: aload_1
+      14: invokestatic  #25                 // Method io/grpc/stub/MetadataUtils.newAttachHeadersInterceptor:(Lio/grpc/Metadata;)Lio/grpc/ClientInterceptor;
+      17: aastore
+      18: invokevirtual #26                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withInterceptors:([Lio/grpc/ClientInterceptor;)Lio/grpc/stub/AbstractStub;
+      21: checkcast     #27                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+      24: ldc           #29                 // int 64000000
+      26: invokevirtual #30                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withMaxInboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+      29: checkcast     #27                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+      32: ldc           #29                 // int 64000000
+      34: invokevirtual #31                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.withMaxOutboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+      37: checkcast     #27                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+      40: areturn
+
+  private io.pinecone.proto.VectorServiceGrpc$VectorServiceFutureStub generateAsyncStub(io.grpc.Metadata);
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+       4: invokestatic  #32                 // Method io/pinecone/proto/VectorServiceGrpc.newFutureStub:(Lio/grpc/Channel;)Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+       7: iconst_1
+       8: anewarray     #24                 // class io/grpc/ClientInterceptor
+      11: dup
+      12: iconst_0
+      13: aload_1
+      14: invokestatic  #25                 // Method io/grpc/stub/MetadataUtils.newAttachHeadersInterceptor:(Lio/grpc/Metadata;)Lio/grpc/ClientInterceptor;
+      17: aastore
+      18: invokevirtual #33                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withInterceptors:([Lio/grpc/ClientInterceptor;)Lio/grpc/stub/AbstractStub;
+      21: checkcast     #34                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+      24: ldc           #29                 // int 64000000
+      26: invokevirtual #35                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withMaxInboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+      29: checkcast     #34                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+      32: ldc           #29                 // int 64000000
+      34: invokevirtual #36                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.withMaxOutboundMessageSize:(I)Lio/grpc/stub/AbstractStub;
+      37: checkcast     #34                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+      40: areturn
+
+  public void close();
+    Code:
+       0: getstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+       3: ldc           #37                 // String closing channel
+       5: invokeinterface #38,  2           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;)V
+      10: aload_0
+      11: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+      14: invokevirtual #39                 // Method io/grpc/ManagedChannel.shutdownNow:()Lio/grpc/ManagedChannel;
+      17: ldc2_w        #40                 // long 5l
+      20: getstatic     #42                 // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+      23: invokevirtual #43                 // Method io/grpc/ManagedChannel.awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+      26: pop
+      27: goto          41
+      30: astore_1
+      31: getstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+      34: ldc           #45                 // String Channel shutdown interrupted before termination confirmed
+      36: invokeinterface #46,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+      41: return
+    Exception table:
+       from    to  target type
+           0    27    30   Class java/lang/InterruptedException
+
+  public io.grpc.ManagedChannel getChannel();
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+       4: areturn
+
+  public io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub getBlockingStub();
+    Code:
+       0: aload_0
+       1: getfield      #17                 // Field blockingStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub;
+       4: areturn
+
+  public io.pinecone.proto.VectorServiceGrpc$VectorServiceFutureStub getAsyncStub();
+    Code:
+       0: aload_0
+       1: getfield      #19                 // Field asyncStub:Lio/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub;
+       4: areturn
+
+  private void onConnectivityStateChanged();
+    Code:
+       0: getstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+       3: ldc           #47                 // String channel connectivity state changed to {} for {}
+       5: aload_0
+       6: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+       9: iconst_0
+      10: invokevirtual #12                 // Method io/grpc/ManagedChannel.getState:(Z)Lio/grpc/ConnectivityState;
+      13: aload_0
+      14: getfield      #4                  // Field channel:Lio/grpc/ManagedChannel;
+      17: invokeinterface #48,  4           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      22: return
+
+  public static io.grpc.ManagedChannel buildChannel(java.lang.String);
+    Code:
+       0: aload_0
+       1: invokestatic  #49                 // Method formatEndpoint:(Ljava/lang/String;)Ljava/lang/String;
+       4: astore_1
+       5: aload_1
+       6: invokestatic  #50                 // Method io/grpc/netty/NettyChannelBuilder.forTarget:(Ljava/lang/String;)Lio/grpc/netty/NettyChannelBuilder;
+       9: astore_2
+      10: aload_2
+      11: aload_1
+      12: invokevirtual #51                 // Method io/grpc/netty/NettyChannelBuilder.overrideAuthority:(Ljava/lang/String;)Lio/grpc/ManagedChannelBuilder;
+      15: checkcast     #52                 // class io/grpc/netty/NettyChannelBuilder
+      18: getstatic     #53                 // Field io/grpc/netty/NegotiationType.TLS:Lio/grpc/netty/NegotiationType;
+      21: invokevirtual #54                 // Method io/grpc/netty/NettyChannelBuilder.negotiationType:(Lio/grpc/netty/NegotiationType;)Lio/grpc/netty/NettyChannelBuilder;
+      24: invokestatic  #55                 // Method io/grpc/netty/GrpcSslContexts.forClient:()Lio/netty/handler/ssl/SslContextBuilder;
+      27: invokevirtual #56                 // Method io/netty/handler/ssl/SslContextBuilder.build:()Lio/netty/handler/ssl/SslContext;
+      30: invokevirtual #57                 // Method io/grpc/netty/NettyChannelBuilder.sslContext:(Lio/netty/handler/ssl/SslContext;)Lio/grpc/netty/NettyChannelBuilder;
+      33: astore_2
+      34: goto          49
+      37: astore_3
+      38: new           #59                 // class io/pinecone/exceptions/PineconeException
+      41: dup
+      42: ldc           #60                 // String SSL error opening gRPC channel
+      44: aload_3
+      45: invokespecial #61                 // Method io/pinecone/exceptions/PineconeException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      48: athrow
+      49: aload_2
+      50: invokevirtual #62                 // Method io/grpc/netty/NettyChannelBuilder.build:()Lio/grpc/ManagedChannel;
+      53: areturn
+    Exception table:
+       from    to  target type
+          10    34    37   Class javax/net/ssl/SSLException
+
+  private static io.grpc.Metadata assembleMetadata(io.pinecone.configs.PineconeConfig);
+    Code:
+       0: new           #63                 // class io/grpc/Metadata
+       3: dup
+       4: invokespecial #64                 // Method io/grpc/Metadata."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: ldc           #65                 // String api-key
+      11: getstatic     #66                 // Field io/grpc/Metadata.ASCII_STRING_MARSHALLER:Lio/grpc/Metadata$AsciiMarshaller;
+      14: invokestatic  #67                 // Method io/grpc/Metadata$Key.of:(Ljava/lang/String;Lio/grpc/Metadata$AsciiMarshaller;)Lio/grpc/Metadata$Key;
+      17: aload_0
+      18: invokevirtual #68                 // Method io/pinecone/configs/PineconeConfig.getApiKey:()Ljava/lang/String;
+      21: invokevirtual #69                 // Method io/grpc/Metadata.put:(Lio/grpc/Metadata$Key;Ljava/lang/Object;)V
+      24: aload_1
+      25: ldc           #70                 // String User-Agent
+      27: getstatic     #66                 // Field io/grpc/Metadata.ASCII_STRING_MARSHALLER:Lio/grpc/Metadata$AsciiMarshaller;
+      30: invokestatic  #67                 // Method io/grpc/Metadata$Key.of:(Ljava/lang/String;Lio/grpc/Metadata$AsciiMarshaller;)Lio/grpc/Metadata$Key;
+      33: aload_0
+      34: invokevirtual #71                 // Method io/pinecone/configs/PineconeConfig.getUserAgentGrpc:()Ljava/lang/String;
+      37: invokevirtual #69                 // Method io/grpc/Metadata.put:(Lio/grpc/Metadata$Key;Ljava/lang/Object;)V
+      40: aload_1
+      41: areturn
+
+  public static java.lang.String formatEndpoint(java.lang.String);
+    Code:
+       0: aload_0
+       1: ifnull        20
+       4: aload_0
+       5: invokevirtual #6                  // Method java/lang/String.isEmpty:()Z
+       8: ifne          20
+      11: aload_0
+      12: ldc           #72                 // String https?://
+      14: ldc           #73                 // String
+      16: invokevirtual #74                 // Method java/lang/String.replaceFirst:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      19: areturn
+      20: new           #7                  // class io/pinecone/exceptions/PineconeValidationException
+      23: dup
+      24: ldc           #75                 // String Index host cannot be null or empty
+      26: invokespecial #9                  // Method io/pinecone/exceptions/PineconeValidationException."<init>":(Ljava/lang/String;)V
+      29: athrow
+
+  static {};
+    Code:
+       0: ldc           #28                 // class io/pinecone/configs/PineconeConnection
+       2: invokestatic  #76                 // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #20                 // Field logger:Lorg/slf4j/Logger;
+       8: return
+}
+Compiled from "VectorServiceGrpc.java"
+public final class io.pinecone.proto.VectorServiceGrpc {
+  public static final java.lang.String SERVICE_NAME;
+
+  private static volatile io.grpc.MethodDescriptor<io.pinecone.proto.UpsertRequest, io.pinecone.proto.UpsertResponse> getUpsertMethod;
+
+  private static volatile io.grpc.MethodDescriptor<io.pinecone.proto.DeleteRequest, io.pinecone.proto.DeleteResponse> getDeleteMethod;
+
+  private static volatile io.grpc.MethodDescriptor<io.pinecone.proto.FetchRequest, io.pinecone.proto.FetchResponse> getFetchMethod;
+
+  private static volatile io.grpc.MethodDescriptor<io.pinecone.proto.ListRequest, io.pinecone.proto.ListResponse> getListMethod;
+
+  private static volatile io.grpc.MethodDescriptor<io.pinecone.proto.QueryRequest, io.pinecone.proto.QueryResponse> getQueryMethod;
+
+  private static volatile io.grpc.MethodDescriptor<io.pinecone.proto.UpdateRequest, io.pinecone.proto.UpdateResponse> getUpdateMethod;
+
+  private static volatile io.grpc.MethodDescriptor<io.pinecone.proto.DescribeIndexStatsRequest, io.pinecone.proto.DescribeIndexStatsResponse> getDescribeIndexStatsMethod;
+
+  private static final int METHODID_UPSERT;
+
+  private static final int METHODID_DELETE;
+
+  private static final int METHODID_FETCH;
+
+  private static final int METHODID_LIST;
+
+  private static final int METHODID_QUERY;
+
+  private static final int METHODID_UPDATE;
+
+  private static final int METHODID_DESCRIBE_INDEX_STATS;
+
+  private static volatile io.grpc.ServiceDescriptor serviceDescriptor;
+
+  private io.pinecone.proto.VectorServiceGrpc();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+       4: return
+
+  public static io.grpc.MethodDescriptor<io.pinecone.proto.UpsertRequest, io.pinecone.proto.UpsertResponse> getUpsertMethod();
+    Code:
+       0: getstatic     #2                  // Field getUpsertMethod:Lio/grpc/MethodDescriptor;
+       3: dup
+       4: astore_0
+       5: ifnonnull     92
+       8: ldc           #3                  // class io/pinecone/proto/VectorServiceGrpc
+      10: dup
+      11: astore_1
+      12: monitorenter
+      13: getstatic     #2                  // Field getUpsertMethod:Lio/grpc/MethodDescriptor;
+      16: dup
+      17: astore_0
+      18: ifnonnull     82
+      21: invokestatic  #4                  // Method io/grpc/MethodDescriptor.newBuilder:()Lio/grpc/MethodDescriptor$Builder;
+      24: getstatic     #5                  // Field io/grpc/MethodDescriptor$MethodType.UNARY:Lio/grpc/MethodDescriptor$MethodType;
+      27: invokevirtual #6                  // Method io/grpc/MethodDescriptor$Builder.setType:(Lio/grpc/MethodDescriptor$MethodType;)Lio/grpc/MethodDescriptor$Builder;
+      30: ldc           #7                  // String VectorService
+      32: ldc           #8                  // String Upsert
+      34: invokestatic  #9                  // Method io/grpc/MethodDescriptor.generateFullMethodName:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: invokevirtual #10                 // Method io/grpc/MethodDescriptor$Builder.setFullMethodName:(Ljava/lang/String;)Lio/grpc/MethodDescriptor$Builder;
+      40: iconst_1
+      41: invokevirtual #11                 // Method io/grpc/MethodDescriptor$Builder.setSampledToLocalTracing:(Z)Lio/grpc/MethodDescriptor$Builder;
+      44: invokestatic  #12                 // Method io/pinecone/proto/UpsertRequest.getDefaultInstance:()Lio/pinecone/proto/UpsertRequest;
+      47: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      50: invokevirtual #14                 // Method io/grpc/MethodDescriptor$Builder.setRequestMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      53: invokestatic  #15                 // Method io/pinecone/proto/UpsertResponse.getDefaultInstance:()Lio/pinecone/proto/UpsertResponse;
+      56: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      59: invokevirtual #16                 // Method io/grpc/MethodDescriptor$Builder.setResponseMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      62: new           #17                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier
+      65: dup
+      66: ldc           #8                  // String Upsert
+      68: invokespecial #18                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier."<init>":(Ljava/lang/String;)V
+      71: invokevirtual #19                 // Method io/grpc/MethodDescriptor$Builder.setSchemaDescriptor:(Ljava/lang/Object;)Lio/grpc/MethodDescriptor$Builder;
+      74: invokevirtual #20                 // Method io/grpc/MethodDescriptor$Builder.build:()Lio/grpc/MethodDescriptor;
+      77: dup
+      78: astore_0
+      79: putstatic     #2                  // Field getUpsertMethod:Lio/grpc/MethodDescriptor;
+      82: aload_1
+      83: monitorexit
+      84: goto          92
+      87: astore_2
+      88: aload_1
+      89: monitorexit
+      90: aload_2
+      91: athrow
+      92: aload_0
+      93: areturn
+    Exception table:
+       from    to  target type
+          13    84    87   any
+          87    90    87   any
+
+  public static io.grpc.MethodDescriptor<io.pinecone.proto.DeleteRequest, io.pinecone.proto.DeleteResponse> getDeleteMethod();
+    Code:
+       0: getstatic     #21                 // Field getDeleteMethod:Lio/grpc/MethodDescriptor;
+       3: dup
+       4: astore_0
+       5: ifnonnull     92
+       8: ldc           #3                  // class io/pinecone/proto/VectorServiceGrpc
+      10: dup
+      11: astore_1
+      12: monitorenter
+      13: getstatic     #21                 // Field getDeleteMethod:Lio/grpc/MethodDescriptor;
+      16: dup
+      17: astore_0
+      18: ifnonnull     82
+      21: invokestatic  #4                  // Method io/grpc/MethodDescriptor.newBuilder:()Lio/grpc/MethodDescriptor$Builder;
+      24: getstatic     #5                  // Field io/grpc/MethodDescriptor$MethodType.UNARY:Lio/grpc/MethodDescriptor$MethodType;
+      27: invokevirtual #6                  // Method io/grpc/MethodDescriptor$Builder.setType:(Lio/grpc/MethodDescriptor$MethodType;)Lio/grpc/MethodDescriptor$Builder;
+      30: ldc           #7                  // String VectorService
+      32: ldc           #22                 // String Delete
+      34: invokestatic  #9                  // Method io/grpc/MethodDescriptor.generateFullMethodName:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: invokevirtual #10                 // Method io/grpc/MethodDescriptor$Builder.setFullMethodName:(Ljava/lang/String;)Lio/grpc/MethodDescriptor$Builder;
+      40: iconst_1
+      41: invokevirtual #11                 // Method io/grpc/MethodDescriptor$Builder.setSampledToLocalTracing:(Z)Lio/grpc/MethodDescriptor$Builder;
+      44: invokestatic  #23                 // Method io/pinecone/proto/DeleteRequest.getDefaultInstance:()Lio/pinecone/proto/DeleteRequest;
+      47: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      50: invokevirtual #14                 // Method io/grpc/MethodDescriptor$Builder.setRequestMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      53: invokestatic  #24                 // Method io/pinecone/proto/DeleteResponse.getDefaultInstance:()Lio/pinecone/proto/DeleteResponse;
+      56: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      59: invokevirtual #16                 // Method io/grpc/MethodDescriptor$Builder.setResponseMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      62: new           #17                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier
+      65: dup
+      66: ldc           #22                 // String Delete
+      68: invokespecial #18                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier."<init>":(Ljava/lang/String;)V
+      71: invokevirtual #19                 // Method io/grpc/MethodDescriptor$Builder.setSchemaDescriptor:(Ljava/lang/Object;)Lio/grpc/MethodDescriptor$Builder;
+      74: invokevirtual #20                 // Method io/grpc/MethodDescriptor$Builder.build:()Lio/grpc/MethodDescriptor;
+      77: dup
+      78: astore_0
+      79: putstatic     #21                 // Field getDeleteMethod:Lio/grpc/MethodDescriptor;
+      82: aload_1
+      83: monitorexit
+      84: goto          92
+      87: astore_2
+      88: aload_1
+      89: monitorexit
+      90: aload_2
+      91: athrow
+      92: aload_0
+      93: areturn
+    Exception table:
+       from    to  target type
+          13    84    87   any
+          87    90    87   any
+
+  public static io.grpc.MethodDescriptor<io.pinecone.proto.FetchRequest, io.pinecone.proto.FetchResponse> getFetchMethod();
+    Code:
+       0: getstatic     #25                 // Field getFetchMethod:Lio/grpc/MethodDescriptor;
+       3: dup
+       4: astore_0
+       5: ifnonnull     92
+       8: ldc           #3                  // class io/pinecone/proto/VectorServiceGrpc
+      10: dup
+      11: astore_1
+      12: monitorenter
+      13: getstatic     #25                 // Field getFetchMethod:Lio/grpc/MethodDescriptor;
+      16: dup
+      17: astore_0
+      18: ifnonnull     82
+      21: invokestatic  #4                  // Method io/grpc/MethodDescriptor.newBuilder:()Lio/grpc/MethodDescriptor$Builder;
+      24: getstatic     #5                  // Field io/grpc/MethodDescriptor$MethodType.UNARY:Lio/grpc/MethodDescriptor$MethodType;
+      27: invokevirtual #6                  // Method io/grpc/MethodDescriptor$Builder.setType:(Lio/grpc/MethodDescriptor$MethodType;)Lio/grpc/MethodDescriptor$Builder;
+      30: ldc           #7                  // String VectorService
+      32: ldc           #26                 // String Fetch
+      34: invokestatic  #9                  // Method io/grpc/MethodDescriptor.generateFullMethodName:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: invokevirtual #10                 // Method io/grpc/MethodDescriptor$Builder.setFullMethodName:(Ljava/lang/String;)Lio/grpc/MethodDescriptor$Builder;
+      40: iconst_1
+      41: invokevirtual #11                 // Method io/grpc/MethodDescriptor$Builder.setSampledToLocalTracing:(Z)Lio/grpc/MethodDescriptor$Builder;
+      44: invokestatic  #27                 // Method io/pinecone/proto/FetchRequest.getDefaultInstance:()Lio/pinecone/proto/FetchRequest;
+      47: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      50: invokevirtual #14                 // Method io/grpc/MethodDescriptor$Builder.setRequestMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      53: invokestatic  #28                 // Method io/pinecone/proto/FetchResponse.getDefaultInstance:()Lio/pinecone/proto/FetchResponse;
+      56: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      59: invokevirtual #16                 // Method io/grpc/MethodDescriptor$Builder.setResponseMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      62: new           #17                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier
+      65: dup
+      66: ldc           #26                 // String Fetch
+      68: invokespecial #18                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier."<init>":(Ljava/lang/String;)V
+      71: invokevirtual #19                 // Method io/grpc/MethodDescriptor$Builder.setSchemaDescriptor:(Ljava/lang/Object;)Lio/grpc/MethodDescriptor$Builder;
+      74: invokevirtual #20                 // Method io/grpc/MethodDescriptor$Builder.build:()Lio/grpc/MethodDescriptor;
+      77: dup
+      78: astore_0
+      79: putstatic     #25                 // Field getFetchMethod:Lio/grpc/MethodDescriptor;
+      82: aload_1
+      83: monitorexit
+      84: goto          92
+      87: astore_2
+      88: aload_1
+      89: monitorexit
+      90: aload_2
+      91: athrow
+      92: aload_0
+      93: areturn
+    Exception table:
+       from    to  target type
+          13    84    87   any
+          87    90    87   any
+
+  public static io.grpc.MethodDescriptor<io.pinecone.proto.ListRequest, io.pinecone.proto.ListResponse> getListMethod();
+    Code:
+       0: getstatic     #29                 // Field getListMethod:Lio/grpc/MethodDescriptor;
+       3: dup
+       4: astore_0
+       5: ifnonnull     92
+       8: ldc           #3                  // class io/pinecone/proto/VectorServiceGrpc
+      10: dup
+      11: astore_1
+      12: monitorenter
+      13: getstatic     #29                 // Field getListMethod:Lio/grpc/MethodDescriptor;
+      16: dup
+      17: astore_0
+      18: ifnonnull     82
+      21: invokestatic  #4                  // Method io/grpc/MethodDescriptor.newBuilder:()Lio/grpc/MethodDescriptor$Builder;
+      24: getstatic     #5                  // Field io/grpc/MethodDescriptor$MethodType.UNARY:Lio/grpc/MethodDescriptor$MethodType;
+      27: invokevirtual #6                  // Method io/grpc/MethodDescriptor$Builder.setType:(Lio/grpc/MethodDescriptor$MethodType;)Lio/grpc/MethodDescriptor$Builder;
+      30: ldc           #7                  // String VectorService
+      32: ldc           #30                 // String List
+      34: invokestatic  #9                  // Method io/grpc/MethodDescriptor.generateFullMethodName:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: invokevirtual #10                 // Method io/grpc/MethodDescriptor$Builder.setFullMethodName:(Ljava/lang/String;)Lio/grpc/MethodDescriptor$Builder;
+      40: iconst_1
+      41: invokevirtual #11                 // Method io/grpc/MethodDescriptor$Builder.setSampledToLocalTracing:(Z)Lio/grpc/MethodDescriptor$Builder;
+      44: invokestatic  #31                 // Method io/pinecone/proto/ListRequest.getDefaultInstance:()Lio/pinecone/proto/ListRequest;
+      47: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      50: invokevirtual #14                 // Method io/grpc/MethodDescriptor$Builder.setRequestMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      53: invokestatic  #32                 // Method io/pinecone/proto/ListResponse.getDefaultInstance:()Lio/pinecone/proto/ListResponse;
+      56: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      59: invokevirtual #16                 // Method io/grpc/MethodDescriptor$Builder.setResponseMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      62: new           #17                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier
+      65: dup
+      66: ldc           #30                 // String List
+      68: invokespecial #18                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier."<init>":(Ljava/lang/String;)V
+      71: invokevirtual #19                 // Method io/grpc/MethodDescriptor$Builder.setSchemaDescriptor:(Ljava/lang/Object;)Lio/grpc/MethodDescriptor$Builder;
+      74: invokevirtual #20                 // Method io/grpc/MethodDescriptor$Builder.build:()Lio/grpc/MethodDescriptor;
+      77: dup
+      78: astore_0
+      79: putstatic     #29                 // Field getListMethod:Lio/grpc/MethodDescriptor;
+      82: aload_1
+      83: monitorexit
+      84: goto          92
+      87: astore_2
+      88: aload_1
+      89: monitorexit
+      90: aload_2
+      91: athrow
+      92: aload_0
+      93: areturn
+    Exception table:
+       from    to  target type
+          13    84    87   any
+          87    90    87   any
+
+  public static io.grpc.MethodDescriptor<io.pinecone.proto.QueryRequest, io.pinecone.proto.QueryResponse> getQueryMethod();
+    Code:
+       0: getstatic     #33                 // Field getQueryMethod:Lio/grpc/MethodDescriptor;
+       3: dup
+       4: astore_0
+       5: ifnonnull     92
+       8: ldc           #3                  // class io/pinecone/proto/VectorServiceGrpc
+      10: dup
+      11: astore_1
+      12: monitorenter
+      13: getstatic     #33                 // Field getQueryMethod:Lio/grpc/MethodDescriptor;
+      16: dup
+      17: astore_0
+      18: ifnonnull     82
+      21: invokestatic  #4                  // Method io/grpc/MethodDescriptor.newBuilder:()Lio/grpc/MethodDescriptor$Builder;
+      24: getstatic     #5                  // Field io/grpc/MethodDescriptor$MethodType.UNARY:Lio/grpc/MethodDescriptor$MethodType;
+      27: invokevirtual #6                  // Method io/grpc/MethodDescriptor$Builder.setType:(Lio/grpc/MethodDescriptor$MethodType;)Lio/grpc/MethodDescriptor$Builder;
+      30: ldc           #7                  // String VectorService
+      32: ldc           #34                 // String Query
+      34: invokestatic  #9                  // Method io/grpc/MethodDescriptor.generateFullMethodName:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: invokevirtual #10                 // Method io/grpc/MethodDescriptor$Builder.setFullMethodName:(Ljava/lang/String;)Lio/grpc/MethodDescriptor$Builder;
+      40: iconst_1
+      41: invokevirtual #11                 // Method io/grpc/MethodDescriptor$Builder.setSampledToLocalTracing:(Z)Lio/grpc/MethodDescriptor$Builder;
+      44: invokestatic  #35                 // Method io/pinecone/proto/QueryRequest.getDefaultInstance:()Lio/pinecone/proto/QueryRequest;
+      47: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      50: invokevirtual #14                 // Method io/grpc/MethodDescriptor$Builder.setRequestMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      53: invokestatic  #36                 // Method io/pinecone/proto/QueryResponse.getDefaultInstance:()Lio/pinecone/proto/QueryResponse;
+      56: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      59: invokevirtual #16                 // Method io/grpc/MethodDescriptor$Builder.setResponseMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      62: new           #17                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier
+      65: dup
+      66: ldc           #34                 // String Query
+      68: invokespecial #18                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier."<init>":(Ljava/lang/String;)V
+      71: invokevirtual #19                 // Method io/grpc/MethodDescriptor$Builder.setSchemaDescriptor:(Ljava/lang/Object;)Lio/grpc/MethodDescriptor$Builder;
+      74: invokevirtual #20                 // Method io/grpc/MethodDescriptor$Builder.build:()Lio/grpc/MethodDescriptor;
+      77: dup
+      78: astore_0
+      79: putstatic     #33                 // Field getQueryMethod:Lio/grpc/MethodDescriptor;
+      82: aload_1
+      83: monitorexit
+      84: goto          92
+      87: astore_2
+      88: aload_1
+      89: monitorexit
+      90: aload_2
+      91: athrow
+      92: aload_0
+      93: areturn
+    Exception table:
+       from    to  target type
+          13    84    87   any
+          87    90    87   any
+
+  public static io.grpc.MethodDescriptor<io.pinecone.proto.UpdateRequest, io.pinecone.proto.UpdateResponse> getUpdateMethod();
+    Code:
+       0: getstatic     #37                 // Field getUpdateMethod:Lio/grpc/MethodDescriptor;
+       3: dup
+       4: astore_0
+       5: ifnonnull     92
+       8: ldc           #3                  // class io/pinecone/proto/VectorServiceGrpc
+      10: dup
+      11: astore_1
+      12: monitorenter
+      13: getstatic     #37                 // Field getUpdateMethod:Lio/grpc/MethodDescriptor;
+      16: dup
+      17: astore_0
+      18: ifnonnull     82
+      21: invokestatic  #4                  // Method io/grpc/MethodDescriptor.newBuilder:()Lio/grpc/MethodDescriptor$Builder;
+      24: getstatic     #5                  // Field io/grpc/MethodDescriptor$MethodType.UNARY:Lio/grpc/MethodDescriptor$MethodType;
+      27: invokevirtual #6                  // Method io/grpc/MethodDescriptor$Builder.setType:(Lio/grpc/MethodDescriptor$MethodType;)Lio/grpc/MethodDescriptor$Builder;
+      30: ldc           #7                  // String VectorService
+      32: ldc           #38                 // String Update
+      34: invokestatic  #9                  // Method io/grpc/MethodDescriptor.generateFullMethodName:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: invokevirtual #10                 // Method io/grpc/MethodDescriptor$Builder.setFullMethodName:(Ljava/lang/String;)Lio/grpc/MethodDescriptor$Builder;
+      40: iconst_1
+      41: invokevirtual #11                 // Method io/grpc/MethodDescriptor$Builder.setSampledToLocalTracing:(Z)Lio/grpc/MethodDescriptor$Builder;
+      44: invokestatic  #39                 // Method io/pinecone/proto/UpdateRequest.getDefaultInstance:()Lio/pinecone/proto/UpdateRequest;
+      47: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      50: invokevirtual #14                 // Method io/grpc/MethodDescriptor$Builder.setRequestMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      53: invokestatic  #40                 // Method io/pinecone/proto/UpdateResponse.getDefaultInstance:()Lio/pinecone/proto/UpdateResponse;
+      56: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      59: invokevirtual #16                 // Method io/grpc/MethodDescriptor$Builder.setResponseMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      62: new           #17                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier
+      65: dup
+      66: ldc           #38                 // String Update
+      68: invokespecial #18                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier."<init>":(Ljava/lang/String;)V
+      71: invokevirtual #19                 // Method io/grpc/MethodDescriptor$Builder.setSchemaDescriptor:(Ljava/lang/Object;)Lio/grpc/MethodDescriptor$Builder;
+      74: invokevirtual #20                 // Method io/grpc/MethodDescriptor$Builder.build:()Lio/grpc/MethodDescriptor;
+      77: dup
+      78: astore_0
+      79: putstatic     #37                 // Field getUpdateMethod:Lio/grpc/MethodDescriptor;
+      82: aload_1
+      83: monitorexit
+      84: goto          92
+      87: astore_2
+      88: aload_1
+      89: monitorexit
+      90: aload_2
+      91: athrow
+      92: aload_0
+      93: areturn
+    Exception table:
+       from    to  target type
+          13    84    87   any
+          87    90    87   any
+
+  public static io.grpc.MethodDescriptor<io.pinecone.proto.DescribeIndexStatsRequest, io.pinecone.proto.DescribeIndexStatsResponse> getDescribeIndexStatsMethod();
+    Code:
+       0: getstatic     #41                 // Field getDescribeIndexStatsMethod:Lio/grpc/MethodDescriptor;
+       3: dup
+       4: astore_0
+       5: ifnonnull     92
+       8: ldc           #3                  // class io/pinecone/proto/VectorServiceGrpc
+      10: dup
+      11: astore_1
+      12: monitorenter
+      13: getstatic     #41                 // Field getDescribeIndexStatsMethod:Lio/grpc/MethodDescriptor;
+      16: dup
+      17: astore_0
+      18: ifnonnull     82
+      21: invokestatic  #4                  // Method io/grpc/MethodDescriptor.newBuilder:()Lio/grpc/MethodDescriptor$Builder;
+      24: getstatic     #5                  // Field io/grpc/MethodDescriptor$MethodType.UNARY:Lio/grpc/MethodDescriptor$MethodType;
+      27: invokevirtual #6                  // Method io/grpc/MethodDescriptor$Builder.setType:(Lio/grpc/MethodDescriptor$MethodType;)Lio/grpc/MethodDescriptor$Builder;
+      30: ldc           #7                  // String VectorService
+      32: ldc           #42                 // String DescribeIndexStats
+      34: invokestatic  #9                  // Method io/grpc/MethodDescriptor.generateFullMethodName:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      37: invokevirtual #10                 // Method io/grpc/MethodDescriptor$Builder.setFullMethodName:(Ljava/lang/String;)Lio/grpc/MethodDescriptor$Builder;
+      40: iconst_1
+      41: invokevirtual #11                 // Method io/grpc/MethodDescriptor$Builder.setSampledToLocalTracing:(Z)Lio/grpc/MethodDescriptor$Builder;
+      44: invokestatic  #43                 // Method io/pinecone/proto/DescribeIndexStatsRequest.getDefaultInstance:()Lio/pinecone/proto/DescribeIndexStatsRequest;
+      47: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      50: invokevirtual #14                 // Method io/grpc/MethodDescriptor$Builder.setRequestMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      53: invokestatic  #44                 // Method io/pinecone/proto/DescribeIndexStatsResponse.getDefaultInstance:()Lio/pinecone/proto/DescribeIndexStatsResponse;
+      56: invokestatic  #13                 // Method io/grpc/protobuf/ProtoUtils.marshaller:(Lcom/google/protobuf/Message;)Lio/grpc/MethodDescriptor$Marshaller;
+      59: invokevirtual #16                 // Method io/grpc/MethodDescriptor$Builder.setResponseMarshaller:(Lio/grpc/MethodDescriptor$Marshaller;)Lio/grpc/MethodDescriptor$Builder;
+      62: new           #17                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier
+      65: dup
+      66: ldc           #42                 // String DescribeIndexStats
+      68: invokespecial #18                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceMethodDescriptorSupplier."<init>":(Ljava/lang/String;)V
+      71: invokevirtual #19                 // Method io/grpc/MethodDescriptor$Builder.setSchemaDescriptor:(Ljava/lang/Object;)Lio/grpc/MethodDescriptor$Builder;
+      74: invokevirtual #20                 // Method io/grpc/MethodDescriptor$Builder.build:()Lio/grpc/MethodDescriptor;
+      77: dup
+      78: astore_0
+      79: putstatic     #41                 // Field getDescribeIndexStatsMethod:Lio/grpc/MethodDescriptor;
+      82: aload_1
+      83: monitorexit
+      84: goto          92
+      87: astore_2
+      88: aload_1
+      89: monitorexit
+      90: aload_2
+      91: athrow
+      92: aload_0
+      93: areturn
+    Exception table:
+       from    to  target type
+          13    84    87   any
+          87    90    87   any
+
+  public static io.pinecone.proto.VectorServiceGrpc$VectorServiceStub newStub(io.grpc.Channel);
+    Code:
+       0: new           #45                 // class io/pinecone/proto/VectorServiceGrpc$1
+       3: dup
+       4: invokespecial #46                 // Method io/pinecone/proto/VectorServiceGrpc$1."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: aload_0
+      10: invokestatic  #47                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceStub.newStub:(Lio/grpc/stub/AbstractStub$StubFactory;Lio/grpc/Channel;)Lio/grpc/stub/AbstractStub;
+      13: checkcast     #48                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceStub
+      16: areturn
+
+  public static io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub newBlockingStub(io.grpc.Channel);
+    Code:
+       0: new           #49                 // class io/pinecone/proto/VectorServiceGrpc$2
+       3: dup
+       4: invokespecial #50                 // Method io/pinecone/proto/VectorServiceGrpc$2."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: aload_0
+      10: invokestatic  #51                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub.newStub:(Lio/grpc/stub/AbstractStub$StubFactory;Lio/grpc/Channel;)Lio/grpc/stub/AbstractStub;
+      13: checkcast     #52                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceBlockingStub
+      16: areturn
+
+  public static io.pinecone.proto.VectorServiceGrpc$VectorServiceFutureStub newFutureStub(io.grpc.Channel);
+    Code:
+       0: new           #53                 // class io/pinecone/proto/VectorServiceGrpc$3
+       3: dup
+       4: invokespecial #54                 // Method io/pinecone/proto/VectorServiceGrpc$3."<init>":()V
+       7: astore_1
+       8: aload_1
+       9: aload_0
+      10: invokestatic  #55                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub.newStub:(Lio/grpc/stub/AbstractStub$StubFactory;Lio/grpc/Channel;)Lio/grpc/stub/AbstractStub;
+      13: checkcast     #56                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceFutureStub
+      16: areturn
+
+  public static final io.grpc.ServerServiceDefinition bindService(io.pinecone.proto.VectorServiceGrpc$AsyncService);
+    Code:
+       0: invokestatic  #57                 // Method getServiceDescriptor:()Lio/grpc/ServiceDescriptor;
+       3: invokestatic  #58                 // Method io/grpc/ServerServiceDefinition.builder:(Lio/grpc/ServiceDescriptor;)Lio/grpc/ServerServiceDefinition$Builder;
+       6: invokestatic  #59                 // Method getUpsertMethod:()Lio/grpc/MethodDescriptor;
+       9: new           #60                 // class io/pinecone/proto/VectorServiceGrpc$MethodHandlers
+      12: dup
+      13: aload_0
+      14: iconst_0
+      15: invokespecial #61                 // Method io/pinecone/proto/VectorServiceGrpc$MethodHandlers."<init>":(Lio/pinecone/proto/VectorServiceGrpc$AsyncService;I)V
+      18: invokestatic  #62                 // Method io/grpc/stub/ServerCalls.asyncUnaryCall:(Lio/grpc/stub/ServerCalls$UnaryMethod;)Lio/grpc/ServerCallHandler;
+      21: invokevirtual #63                 // Method io/grpc/ServerServiceDefinition$Builder.addMethod:(Lio/grpc/MethodDescriptor;Lio/grpc/ServerCallHandler;)Lio/grpc/ServerServiceDefinition$Builder;
+      24: invokestatic  #64                 // Method getDeleteMethod:()Lio/grpc/MethodDescriptor;
+      27: new           #60                 // class io/pinecone/proto/VectorServiceGrpc$MethodHandlers
+      30: dup
+      31: aload_0
+      32: iconst_1
+      33: invokespecial #61                 // Method io/pinecone/proto/VectorServiceGrpc$MethodHandlers."<init>":(Lio/pinecone/proto/VectorServiceGrpc$AsyncService;I)V
+      36: invokestatic  #62                 // Method io/grpc/stub/ServerCalls.asyncUnaryCall:(Lio/grpc/stub/ServerCalls$UnaryMethod;)Lio/grpc/ServerCallHandler;
+      39: invokevirtual #63                 // Method io/grpc/ServerServiceDefinition$Builder.addMethod:(Lio/grpc/MethodDescriptor;Lio/grpc/ServerCallHandler;)Lio/grpc/ServerServiceDefinition$Builder;
+      42: invokestatic  #65                 // Method getFetchMethod:()Lio/grpc/MethodDescriptor;
+      45: new           #60                 // class io/pinecone/proto/VectorServiceGrpc$MethodHandlers
+      48: dup
+      49: aload_0
+      50: iconst_2
+      51: invokespecial #61                 // Method io/pinecone/proto/VectorServiceGrpc$MethodHandlers."<init>":(Lio/pinecone/proto/VectorServiceGrpc$AsyncService;I)V
+      54: invokestatic  #62                 // Method io/grpc/stub/ServerCalls.asyncUnaryCall:(Lio/grpc/stub/ServerCalls$UnaryMethod;)Lio/grpc/ServerCallHandler;
+      57: invokevirtual #63                 // Method io/grpc/ServerServiceDefinition$Builder.addMethod:(Lio/grpc/MethodDescriptor;Lio/grpc/ServerCallHandler;)Lio/grpc/ServerServiceDefinition$Builder;
+      60: invokestatic  #66                 // Method getListMethod:()Lio/grpc/MethodDescriptor;
+      63: new           #60                 // class io/pinecone/proto/VectorServiceGrpc$MethodHandlers
+      66: dup
+      67: aload_0
+      68: iconst_3
+      69: invokespecial #61                 // Method io/pinecone/proto/VectorServiceGrpc$MethodHandlers."<init>":(Lio/pinecone/proto/VectorServiceGrpc$AsyncService;I)V
+      72: invokestatic  #62                 // Method io/grpc/stub/ServerCalls.asyncUnaryCall:(Lio/grpc/stub/ServerCalls$UnaryMethod;)Lio/grpc/ServerCallHandler;
+      75: invokevirtual #63                 // Method io/grpc/ServerServiceDefinition$Builder.addMethod:(Lio/grpc/MethodDescriptor;Lio/grpc/ServerCallHandler;)Lio/grpc/ServerServiceDefinition$Builder;
+      78: invokestatic  #67                 // Method getQueryMethod:()Lio/grpc/MethodDescriptor;
+      81: new           #60                 // class io/pinecone/proto/VectorServiceGrpc$MethodHandlers
+      84: dup
+      85: aload_0
+      86: iconst_4
+      87: invokespecial #61                 // Method io/pinecone/proto/VectorServiceGrpc$MethodHandlers."<init>":(Lio/pinecone/proto/VectorServiceGrpc$AsyncService;I)V
+      90: invokestatic  #62                 // Method io/grpc/stub/ServerCalls.asyncUnaryCall:(Lio/grpc/stub/ServerCalls$UnaryMethod;)Lio/grpc/ServerCallHandler;
+      93: invokevirtual #63                 // Method io/grpc/ServerServiceDefinition$Builder.addMethod:(Lio/grpc/MethodDescriptor;Lio/grpc/ServerCallHandler;)Lio/grpc/ServerServiceDefinition$Builder;
+      96: invokestatic  #68                 // Method getUpdateMethod:()Lio/grpc/MethodDescriptor;
+      99: new           #60                 // class io/pinecone/proto/VectorServiceGrpc$MethodHandlers
+     102: dup
+     103: aload_0
+     104: iconst_5
+     105: invokespecial #61                 // Method io/pinecone/proto/VectorServiceGrpc$MethodHandlers."<init>":(Lio/pinecone/proto/VectorServiceGrpc$AsyncService;I)V
+     108: invokestatic  #62                 // Method io/grpc/stub/ServerCalls.asyncUnaryCall:(Lio/grpc/stub/ServerCalls$UnaryMethod;)Lio/grpc/ServerCallHandler;
+     111: invokevirtual #63                 // Method io/grpc/ServerServiceDefinition$Builder.addMethod:(Lio/grpc/MethodDescriptor;Lio/grpc/ServerCallHandler;)Lio/grpc/ServerServiceDefinition$Builder;
+     114: invokestatic  #69                 // Method getDescribeIndexStatsMethod:()Lio/grpc/MethodDescriptor;
+     117: new           #60                 // class io/pinecone/proto/VectorServiceGrpc$MethodHandlers
+     120: dup
+     121: aload_0
+     122: bipush        6
+     124: invokespecial #61                 // Method io/pinecone/proto/VectorServiceGrpc$MethodHandlers."<init>":(Lio/pinecone/proto/VectorServiceGrpc$AsyncService;I)V
+     127: invokestatic  #62                 // Method io/grpc/stub/ServerCalls.asyncUnaryCall:(Lio/grpc/stub/ServerCalls$UnaryMethod;)Lio/grpc/ServerCallHandler;
+     130: invokevirtual #63                 // Method io/grpc/ServerServiceDefinition$Builder.addMethod:(Lio/grpc/MethodDescriptor;Lio/grpc/ServerCallHandler;)Lio/grpc/ServerServiceDefinition$Builder;
+     133: invokevirtual #70                 // Method io/grpc/ServerServiceDefinition$Builder.build:()Lio/grpc/ServerServiceDefinition;
+     136: areturn
+
+  public static io.grpc.ServiceDescriptor getServiceDescriptor();
+    Code:
+       0: getstatic     #71                 // Field serviceDescriptor:Lio/grpc/ServiceDescriptor;
+       3: astore_0
+       4: aload_0
+       5: ifnonnull     96
+       8: ldc           #3                  // class io/pinecone/proto/VectorServiceGrpc
+      10: dup
+      11: astore_1
+      12: monitorenter
+      13: getstatic     #71                 // Field serviceDescriptor:Lio/grpc/ServiceDescriptor;
+      16: astore_0
+      17: aload_0
+      18: ifnonnull     86
+      21: ldc           #7                  // String VectorService
+      23: invokestatic  #72                 // Method io/grpc/ServiceDescriptor.newBuilder:(Ljava/lang/String;)Lio/grpc/ServiceDescriptor$Builder;
+      26: new           #73                 // class io/pinecone/proto/VectorServiceGrpc$VectorServiceFileDescriptorSupplier
+      29: dup
+      30: invokespecial #74                 // Method io/pinecone/proto/VectorServiceGrpc$VectorServiceFileDescriptorSupplier."<init>":()V
+      33: invokevirtual #75                 // Method io/grpc/ServiceDescriptor$Builder.setSchemaDescriptor:(Ljava/lang/Object;)Lio/grpc/ServiceDescriptor$Builder;
+      36: invokestatic  #59                 // Method getUpsertMethod:()Lio/grpc/MethodDescriptor;
+      39: invokevirtual #76                 // Method io/grpc/ServiceDescriptor$Builder.addMethod:(Lio/grpc/MethodDescriptor;)Lio/grpc/ServiceDescriptor$Builder;
+      42: invokestatic  #64                 // Method getDeleteMethod:()Lio/grpc/MethodDescriptor;
+      45: invokevirtual #76                 // Method io/grpc/ServiceDescriptor$Builder.addMethod:(Lio/grpc/MethodDescriptor;)Lio/grpc/ServiceDescriptor$Builder;
+      48: invokestatic  #65                 // Method getFetchMethod:()Lio/grpc/MethodDescriptor;
+      51: invokevirtual #76                 // Method io/grpc/ServiceDescriptor$Builder.addMethod:(Lio/grpc/MethodDescriptor;)Lio/grpc/ServiceDescriptor$Builder;
+      54: invokestatic  #66                 // Method getListMethod:()Lio/grpc/MethodDescriptor;
+      57: invokevirtual #76                 // Method io/grpc/ServiceDescriptor$Builder.addMethod:(Lio/grpc/MethodDescriptor;)Lio/grpc/ServiceDescriptor$Builder;
+      60: invokestatic  #67                 // Method getQueryMethod:()Lio/grpc/MethodDescriptor;
+      63: invokevirtual #76                 // Method io/grpc/ServiceDescriptor$Builder.addMethod:(Lio/grpc/MethodDescriptor;)Lio/grpc/ServiceDescriptor$Builder;
+      66: invokestatic  #68                 // Method getUpdateMethod:()Lio/grpc/MethodDescriptor;
+      69: invokevirtual #76                 // Method io/grpc/ServiceDescriptor$Builder.addMethod:(Lio/grpc/MethodDescriptor;)Lio/grpc/ServiceDescriptor$Builder;
+      72: invokestatic  #69                 // Method getDescribeIndexStatsMethod:()Lio/grpc/MethodDescriptor;
+      75: invokevirtual #76                 // Method io/grpc/ServiceDescriptor$Builder.addMethod:(Lio/grpc/MethodDescriptor;)Lio/grpc/ServiceDescriptor$Builder;
+      78: invokevirtual #77                 // Method io/grpc/ServiceDescriptor$Builder.build:()Lio/grpc/ServiceDescriptor;
+      81: dup
+      82: astore_0
+      83: putstatic     #71                 // Field serviceDescriptor:Lio/grpc/ServiceDescriptor;
+      86: aload_1
+      87: monitorexit
+      88: goto          96
+      91: astore_2
+      92: aload_1
+      93: monitorexit
+      94: aload_2
+      95: athrow
+      96: aload_0
+      97: areturn
+    Exception table:
+       from    to  target type
+          13    88    91   any
+          91    94    91   any
+}

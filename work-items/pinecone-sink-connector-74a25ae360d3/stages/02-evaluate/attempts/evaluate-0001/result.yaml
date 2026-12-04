@@ -1,0 +1,126 @@
+schema_version: 1
+work_item_id: pinecone-sink-connector-74a25ae360d3
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-12-04T13:29:34.724575Z'
+finished_at: '2026-12-04T13:40:01.157561Z'
+summary: 由 Confluent Connect 7.9.6 运行原始 ZIP，11 个维度完成分类，13 个场景纳入行为基线、0 个原版未通过、0 个阻塞。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: ab0e5c3faeb2a4931e36344a8ef93b6ca4afe6d5987e235783d09f49f624d6b7
+- path: outputs/analysis/configuration.yaml
+  sha256: 0a92eefdabd4db6d1875ce05c17e07f312579860df5253bbae2f0e79e762c74f
+- path: outputs/analysis/connectors.yaml
+  sha256: cf8b4c00a9f620ca5d46f1c38b6510c241e4950f5ca7588bf234bdbe1cf71394
+- path: outputs/analysis/dependencies.yaml
+  sha256: 540a7f91d2ef323fb2392578db8c9e43bf6a5d1e553c4fe0176b64f78640e376
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: 7a6dbb9ecb940c448154ceda0acbe402cff6876382710f441794e09ee06726f2
+- path: outputs/analysis/metrics-analysis.md
+  sha256: aa0d846de1d9f2887b1cd2894b68635fc3f9c232e406394a4572f120a872c72a
+- path: outputs/behavior-baseline.yaml
+  sha256: 7932950eb92d6dc34520069f0ecd14c65f3c428769b2726fda3d6c1fc7d81509
+- path: outputs/dimension-assessment.yaml
+  sha256: e9cadb1bb677c0dc9f52a1a826b085b809a3b182d36cf485582eeb8d3eddb221
+- path: outputs/e2e-tests/pom.xml
+  sha256: 7ffae0b278440f7c320be97fd59e9f48d85e222dd4c8027d13b655a276675e24
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureEmbeddingFixture.java
+  sha256: 9c9318e05e22d927f38010caa737604eb40f1008193e1dc1a5a03e2fea2ddd9f
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmxProbe.java
+  sha256: 2b398c43eb6220b3dd48ad5034e67ee69718fa3ee7de55e5acd94692cecbd7e0
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeFixture.java
+  sha256: b03867978ac248b0d299e9f8685d2b4b6c7c7e2421490cf5f0a4887c9e02203f
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
+  sha256: 56b24f0e75c48b213eebbc5988d6b6253219722aa0ea254922857534d88a7b93
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: 19c0afd29e574b4f6d0f696a3a145902e690042457b00cc79b840f122771db95
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: 073a4aee6edf4d4447e83a02599595119761ea889dd5de8136079e9e8d6b5081
+- path: outputs/scenario-catalog.yaml
+  sha256: 0e8cd99c2c24e61a367cd72fe4e36fbcfcf9c2916a3fde0489c7b9bf9943f562
+evidence:
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-config.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/container-images.json
+- path: evidence/environment/image-digests.txt
+- path: evidence/environment/intermediate-maven.log
+- path: evidence/environment/intermediate-runs.md
+- path: evidence/environment/kafka.log
+- path: evidence/environment/original-command.json
+- path: evidence/environment/original-exit.txt
+- path: evidence/environment/original-junit.xml
+- path: evidence/environment/original-maven.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/tool-versions.txt
+- path: evidence/environment/verified-docker-cleanup.json
+- path: evidence/metrics/after-rpc-failure-jmx.txt
+- path: evidence/metrics/after-task-restart-jmx.txt
+- path: evidence/metrics/before-connectors-jmx.txt
+- path: evidence/metrics/idle-jmx.txt
+- path: evidence/metrics/slow-upsert-finished-jmx.txt
+- path: evidence/metrics/slow-upsert-start-jmx.txt
+- path: evidence/metrics/throughput-jmx.txt
+- path: evidence/scenarios/assign-two-tasks/kafka-input.jsonl
+- path: evidence/scenarios/assign-two-tasks/result.json
+- path: evidence/scenarios/assign-two-tasks/started.json
+- path: evidence/scenarios/azure-embeddings/kafka-input.jsonl
+- path: evidence/scenarios/azure-embeddings/result.json
+- path: evidence/scenarios/azure-embeddings/started.json
+- path: evidence/scenarios/azure-struct-embeddings/kafka-input.jsonl
+- path: evidence/scenarios/azure-struct-embeddings/result.json
+- path: evidence/scenarios/azure-struct-embeddings/started.json
+- path: evidence/scenarios/connect-worker-restart/kafka-input.jsonl
+- path: evidence/scenarios/connect-worker-restart/result.json
+- path: evidence/scenarios/connect-worker-restart/started.json
+- path: evidence/scenarios/endpoint-recovery/kafka-input.jsonl
+- path: evidence/scenarios/endpoint-recovery/result.json
+- path: evidence/scenarios/endpoint-recovery/started.json
+- path: evidence/scenarios/kafka-broker-recovery/kafka-input.jsonl
+- path: evidence/scenarios/kafka-broker-recovery/result.json
+- path: evidence/scenarios/kafka-broker-recovery/started.json
+- path: evidence/scenarios/map-json-vector/kafka-input.jsonl
+- path: evidence/scenarios/map-json-vector/result.json
+- path: evidence/scenarios/map-json-vector/started.json
+- path: evidence/scenarios/ordered-overwrite/kafka-input.jsonl
+- path: evidence/scenarios/ordered-overwrite/result.json
+- path: evidence/scenarios/ordered-overwrite/started.json
+- path: evidence/scenarios/resume-committed-offset/kafka-input.jsonl
+- path: evidence/scenarios/resume-committed-offset/result.json
+- path: evidence/scenarios/resume-committed-offset/started.json
+- path: evidence/scenarios/slow-upsert-backpressure/kafka-input.jsonl
+- path: evidence/scenarios/slow-upsert-backpressure/result.json
+- path: evidence/scenarios/slow-upsert-backpressure/started.json
+- path: evidence/scenarios/struct-schema-versions/kafka-input.jsonl
+- path: evidence/scenarios/struct-schema-versions/result.json
+- path: evidence/scenarios/struct-schema-versions/started.json
+- path: evidence/scenarios/unavailable-fail/kafka-input.jsonl
+- path: evidence/scenarios/unavailable-fail/result.json
+- path: evidence/scenarios/unavailable-fail/started.json
+- path: evidence/scenarios/worker-observability/kafka-input.jsonl
+- path: evidence/scenarios/worker-observability/result.json
+- path: evidence/scenarios/worker-observability/started.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/BehaviorOnError.txt
+- path: evidence/static/LicenseConfigUtil.txt
+- path: evidence/static/PineconeGrpc.txt
+- path: evidence/static/PineconeSinkConnector.txt
+- path: evidence/static/PineconeSinkConnectorConfig.txt
+- path: evidence/static/PineconeSinkTask.txt
+- path: evidence/static/VectorConverter.txt
+- path: evidence/static/configdef.txt
+- path: evidence/static/confluent-repository-probe.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/jdeps.txt
+- path: evidence/static/license-dependencies.txt
+- path: evidence/static/license-metrics.txt
+- path: evidence/static/metrics-scan.txt
+- path: evidence/static/package-origin.txt
+- path: evidence/static/service-loader.txt
+issues: []
+project_fingerprint: null

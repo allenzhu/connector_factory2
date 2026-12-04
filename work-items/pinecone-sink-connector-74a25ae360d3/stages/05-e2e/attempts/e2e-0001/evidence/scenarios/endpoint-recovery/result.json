@@ -1,0 +1,68 @@
+{
+  "connect_status" : {
+    "name" : "endpoint-recovery",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "external_vectors" : {
+    "failed-then-stored" : {
+      "id" : "failed-then-stored",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 18,
+    "completed_at" : "2026-12-04T13:54:36.626201Z",
+    "status" : "UNAVAILABLE",
+    "request" : {
+      "vectors" : [ {
+        "id" : "failed-then-stored",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "endpoint-recovery"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:36.626174Z"
+  }, {
+    "sequence" : 19,
+    "completed_at" : "2026-12-04T13:54:37.302638Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "failed-then-stored",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "endpoint-recovery"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:37.302610Z"
+  } ],
+  "detail" : {
+    "before_restart" : {
+      "name" : "endpoint-recovery",
+      "connector" : {
+        "state" : "RUNNING",
+        "worker_id" : "connect:8083"
+      },
+      "tasks" : [ {
+        "id" : 0,
+        "state" : "FAILED",
+        "worker_id" : "connect:8083",
+        "trace" : "org.apache.kafka.connect.errors.ConnectException: Exiting WorkerSinkTask due to unrecoverable exception.\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:636)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)\n\tat org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)\n\tat org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: org.apache.kafka.connect.errors.ConnectException: Failed to upsert data:\n\tat io.automq.connect.pinecone.PineconeSinkTask.put(PineconeSinkTask.java:84)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)\n\t... 11 more\nCaused by: io.grpc.StatusRuntimeException: UNAVAILABLE: Injected Pinecone outage\n\tat io.grpc.stub.ClientCalls.toStatusRuntimeException(ClientCalls.java:268)\n\tat io.grpc.stub.ClientCalls.getUnchecked(ClientCalls.java:249)\n\tat io.grpc.stub.ClientCalls.blockingUnaryCall(ClientCalls.java:167)\n\tat io.pinecone.proto.VectorServiceGrpc$VectorServiceBlockingStub.upsert(VectorServiceGrpc.java:537)\n\tat io.automq.connect.pinecone.PineconeSinkTask.put(PineconeSinkTask.java:78)\n\t... 12 more\n"
+      } ],
+      "type" : "sink"
+    },
+    "restart_requested_at" : "2026-12-04T13:54:37.244698Z"
+  }
+}

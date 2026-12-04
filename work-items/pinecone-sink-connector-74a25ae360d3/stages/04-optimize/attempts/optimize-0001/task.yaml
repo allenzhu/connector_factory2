@@ -1,0 +1,60 @@
+schema_version: 1
+work_item_id: pinecone-sink-connector-74a25ae360d3
+attempt_id: optimize-0001
+stage: optimize
+created_at: '2026-12-04T13:48:48.912223Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:pinecone-1.1.1-20261204T212813-8cm90d2d
+  stage: optimize
+  attempt_id: optimize-0001
+skill:
+  name: connector-optimize
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/04-optimize/attempts/optimize-0001
+inputs:
+  mode: initial
+  magic_attempt: magic-0001
+  magic_result: stages/03-magic/attempts/magic-0001/result.yaml
+  magic_outputs:
+    project_manifest: stages/03-magic/attempts/magic-0001/outputs/project-manifest.yaml
+    compatibility: stages/03-magic/attempts/magic-0001/outputs/analysis/compatibility.yaml
+    dependencies: stages/03-magic/attempts/magic-0001/outputs/analysis/dependencies.yaml
+    e2e_migration: stages/03-magic/attempts/magic-0001/outputs/e2e-migration.yaml
+    build_summary: stages/03-magic/attempts/magic-0001/outputs/build-summary.yaml
+    project_fingerprint: stages/03-magic/attempts/magic-0001/outputs/project-fingerprint.txt
+  evaluate_attempt: evaluate-0001
+  evaluate_baseline: stages/02-evaluate/attempts/evaluate-0001/outputs/behavior-baseline.yaml
+  baseline_scenario_ids:
+  - assign-two-tasks
+  - azure-embeddings
+  - azure-struct-embeddings
+  - connect-worker-restart
+  - endpoint-recovery
+  - kafka-broker-recovery
+  - map-json-vector
+  - ordered-overwrite
+  - resume-committed-offset
+  - slow-upsert-backpressure
+  - struct-schema-versions
+  - unavailable-fail
+  - worker-observability
+  project_root: project/pinecone-sink-connector
+  project_fingerprint_before: 39c2f9730979941b233ca442bff433788f361ab9969488a200852ded1a003cf6
+  e2e_tests_path: e2e-tests
+  distribution_path: distribution
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 74a25ae360d3e6a20833acffcaf9b4b20b5032c551faea1c8fffb1f80826b653
+prerequisites:
+- stage: magic
+  attempt_id: magic-0001
+  result: stages/03-magic/attempts/magic-0001/result.yaml
+runtime:
+  mode: initial
+  java_version: '17'
+  maven_required: true
+  project_writable: true
+  full_e2e_deferred: true

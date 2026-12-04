@@ -1,0 +1,79 @@
+{
+  "connect_status" : {
+    "name" : "worker-observability",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "external_vectors" : {
+    "metrics-2" : {
+      "id" : "metrics-2",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    },
+    "metrics-1" : {
+      "id" : "metrics-1",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    },
+    "metrics-0" : {
+      "id" : "metrics-0",
+      "values" : [ 0.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 15,
+    "completed_at" : "2026-12-04T13:54:35.794294Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "metrics-0",
+        "values" : [ 0.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "worker-observability"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:35.794279Z"
+  }, {
+    "sequence" : 16,
+    "completed_at" : "2026-12-04T13:54:35.799401Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "metrics-1",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "worker-observability"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:35.799391Z"
+  }, {
+    "sequence" : 17,
+    "completed_at" : "2026-12-04T13:54:35.803331Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "metrics-2",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "worker-observability"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:35.803320Z"
+  } ],
+  "detail" : {
+    "worker_status" : "RUNNING",
+    "produced" : 3
+  }
+}

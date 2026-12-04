@@ -1,0 +1,787 @@
+schema_version: 1
+dependencies:
+- archive_path: lib/accessors-smart-2.4.9.jar
+  coordinates: net.minidev:accessors-smart:2.4.9
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/animal-sniffer-annotations-1.23.jar
+  coordinates: org.codehaus.mojo:animal-sniffer-annotations:1.23
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/annotations-13.0.jar
+  coordinates: org.jetbrains:annotations:13.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/annotations-4.1.1.4.jar
+  coordinates: com.google.android:annotations:4.1.1.4
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/asm-9.3.jar
+  coordinates: org.ow2.asm:asm:9.3
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/auto-value-annotations-1.10.2.jar
+  coordinates: com.google.auto.value:auto-value-annotations:1.10.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/azure-ai-openai-1.0.0-beta.13.jar
+  coordinates: com.azure:azure-ai-openai:1.0.0-beta.13
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/azure-core-1.54.1.jar
+  coordinates: com.azure:azure-core:1.54.1
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/azure-core-http-netty-1.15.7.jar
+  coordinates: com.azure:azure-core-http-netty:1.15.7
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/azure-identity-1.15.1.jar
+  coordinates: com.azure:azure-identity:1.15.1
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/azure-json-1.4.0.jar
+  coordinates: com.azure:azure-json:1.4.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/azure-xml-1.1.0.jar
+  coordinates: com.azure:azure-xml:1.1.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/checker-qual-3.33.0.jar
+  coordinates: org.checkerframework:checker-qual:3.33.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/commons-codec-1.15.jar
+  coordinates: commons-codec:commons-codec:1.15
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/commons-logging-1.2.jar
+  coordinates: commons-logging:commons-logging:1.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/confluent-licensing-new-7.5.8-14-ce.jar
+  coordinates: io.confluent:confluent-licensing-new:7.5.8-14-ce
+  confidence: medium
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/confluent-repository-probe.txt
+  - evidence/static/license-dependencies.txt
+  classification: license_component
+  note: 提供 ConnectLicenseManager 调用的 io.confluent.license.LicenseManager。也包含独立 Kafka
+    broker LicenseValidator SPI。
+- archive_path: lib/confluent-serializers-new-7.5.8-14-ce.jar
+  coordinates: io.confluent:confluent-serializers-new:7.5.8-14-ce
+  confidence: medium
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/confluent-repository-probe.txt
+  - evidence/static/license-dependencies.txt
+  classification: license_component
+  note: LicenseStore 调用的 ProtoSerde 及授权主题协议模型。JAR 也包含其他 Confluent 序列化模型，插件自有字节码未见其他直接引用。
+- archive_path: lib/connect-formatters-api-0.2.3.jar
+  coordinates: io.confluent:connect-formatters-api:0.2.3
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/confluent-repository-probe.txt
+  - evidence/static/jdeps.txt
+  classification: confluent_shared_dependency
+  note: 通用依赖。VectorConverter 调用 Formatter API。
+- archive_path: lib/connect-formatters-json-0.2.3.jar
+  coordinates: io.confluent:connect-formatters-json:0.2.3
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/confluent-repository-probe.txt
+  - evidence/static/jdeps.txt
+  classification: confluent_shared_dependency
+  note: 通用依赖。VectorConverter 显式构造 JsonFormatterProvider。
+- archive_path: lib/connect-licensing-extensions-0.9.35.jar
+  coordinates: io.confluent:connect-licensing-extensions:0.9.35
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/confluent-repository-probe.txt
+  - evidence/static/license-dependencies.txt
+  classification: license_component
+  note: 定义 LicenseConfigUtil 和 ConnectLicenseManager，直接用于授权配置与校验。
+- archive_path: lib/connect-reporter-0.2.0.jar
+  coordinates: io.confluent:connect-reporter:0.2.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/confluent-repository-probe.txt
+  - evidence/static/jdeps.txt
+  classification: confluent_shared_dependency
+  note: 原 POM 声明且随包分发。插件自有 JAR 未发现直接 Reporter 字节码调用。
+- archive_path: lib/connect-utils-0.5.0.jar
+  coordinates: io.confluent:connect-utils:0.5.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/confluent-repository-probe.txt
+  - evidence/static/jdeps.txt
+  classification: confluent_shared_dependency
+  note: 通用依赖。任务的数据转换、Version 与校验器依赖此 JAR。
+- archive_path: lib/conscrypt-openjdk-uber-2.5.2.jar
+  coordinates: org.conscrypt:conscrypt-openjdk-uber:2.5.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/content-type-2.3.jar
+  coordinates: com.nimbusds:content-type:2.3
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/error_prone_annotations-2.18.0.jar
+  coordinates: com.google.errorprone:error_prone_annotations:2.18.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/failureaccess-1.0.1.jar
+  coordinates: com.google.guava:failureaccess:1.0.1
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/google-auth-library-credentials-1.4.0.jar
+  coordinates: com.google.auth:google-auth-library-credentials:1.4.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/google-auth-library-oauth2-http-1.4.0.jar
+  coordinates: com.google.auth:google-auth-library-oauth2-http:1.4.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/google-http-client-1.41.0.jar
+  coordinates: com.google.http-client:google-http-client:1.41.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/google-http-client-gson-1.41.0.jar
+  coordinates: com.google.http-client:google-http-client-gson:1.41.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-all-1.60.2.jar
+  coordinates: io.grpc:grpc-all:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-alts-1.60.2.jar
+  coordinates: io.grpc:grpc-alts:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-api-1.60.2.jar
+  coordinates: io.grpc:grpc-api:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-auth-1.60.2.jar
+  coordinates: io.grpc:grpc-auth:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-context-1.60.2.jar
+  coordinates: io.grpc:grpc-context:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-core-1.60.2.jar
+  coordinates: io.grpc:grpc-core:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-googleapis-1.60.2.jar
+  coordinates: io.grpc:grpc-googleapis:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-grpclb-1.60.2.jar
+  coordinates: io.grpc:grpc-grpclb:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-inprocess-1.60.2.jar
+  coordinates: io.grpc:grpc-inprocess:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-netty-1.60.2.jar
+  coordinates: io.grpc:grpc-netty:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  coordinates: io.grpc:grpc-netty-shaded:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-protobuf-1.60.2.jar
+  coordinates: io.grpc:grpc-protobuf:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-protobuf-lite-1.60.2.jar
+  coordinates: io.grpc:grpc-protobuf-lite:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-rls-1.60.2.jar
+  coordinates: io.grpc:grpc-rls:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-services-1.60.2.jar
+  coordinates: io.grpc:grpc-services:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-servlet-1.60.2.jar
+  coordinates: io.grpc:grpc-servlet:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-servlet-jakarta-1.60.2.jar
+  coordinates: io.grpc:grpc-servlet-jakarta:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-stub-1.60.2.jar
+  coordinates: io.grpc:grpc-stub:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-testing-1.60.2.jar
+  coordinates: io.grpc:grpc-testing:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-util-1.60.2.jar
+  coordinates: io.grpc:grpc-util:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/grpc-xds-1.60.2.jar
+  coordinates: io.grpc:grpc-xds:1.60.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/gson-2.9.0.jar
+  coordinates: com.google.code.gson:gson:2.9.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/gson-fire-1.8.5.jar
+  coordinates: io.gsonfire:gson-fire:1.8.5
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/guava-32.1.1-jre.jar
+  coordinates: com.google.guava:guava:32.1.1-jre
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/httpclient-4.5.13.jar
+  coordinates: org.apache.httpcomponents:httpclient:4.5.13
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/httpcore-4.4.15.jar
+  coordinates: org.apache.httpcomponents:httpcore:4.4.15
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/j2objc-annotations-2.8.jar
+  coordinates: com.google.j2objc:j2objc-annotations:2.8
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jackson-annotations-2.16.2.jar
+  coordinates: com.fasterxml.jackson.core:jackson-annotations:2.16.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jackson-core-2.16.2.jar
+  coordinates: com.fasterxml.jackson.core:jackson-core:2.16.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jackson-databind-2.16.2.jar
+  coordinates: com.fasterxml.jackson.core:jackson-databind:2.16.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jackson-databind-nullable-0.2.6.jar
+  coordinates: org.openapitools:jackson-databind-nullable:0.2.6
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jackson-datatype-jsr310-2.16.2.jar
+  coordinates: com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.16.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jcip-annotations-1.0-1.jar
+  coordinates: com.github.stephenc.jcip:jcip-annotations:1.0-1
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jna-5.13.0.jar
+  coordinates: net.java.dev.jna:jna:5.13.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jna-platform-5.13.0.jar
+  coordinates: net.java.dev.jna:jna-platform:5.13.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jose4j-0.9.5.jar
+  coordinates: org.bitbucket.b_c:jose4j:0.9.5
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/json-smart-2.4.10.jar
+  coordinates: net.minidev:json-smart:2.4.10
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/jsr305-3.0.2.jar
+  coordinates: com.google.code.findbugs:jsr305:3.0.2
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/kafka-connect-pinecone-sink-1.1.1.jar
+  coordinates: io.confluent:kafka-connect-pinecone-sink:1.1.1
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: plugin_owned
+  note: Pinecone Connector、Task、Config 与 VectorConverter 所属主 JAR。
+- archive_path: lib/kotlin-stdlib-1.8.21.jar
+  coordinates: org.jetbrains.kotlin:kotlin-stdlib:1.8.21
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/kotlin-stdlib-common-1.9.10.jar
+  coordinates: org.jetbrains.kotlin:kotlin-stdlib-common:1.9.10
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/kotlin-stdlib-jdk7-1.8.21.jar
+  coordinates: org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.21
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/kotlin-stdlib-jdk8-1.8.21.jar
+  coordinates: org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/lang-tag-1.7.jar
+  coordinates: com.nimbusds:lang-tag:1.7
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+  coordinates: com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/logging-interceptor-4.12.0.jar
+  coordinates: com.squareup.okhttp3:logging-interceptor:4.12.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/metrics-core-2.2.0.jar
+  coordinates: com.yammer.metrics:metrics-core:2.2.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/msal4j-1.19.0.jar
+  coordinates: com.microsoft.azure:msal4j:1.19.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/msal4j-persistence-extension-1.3.0.jar
+  coordinates: com.microsoft.azure:msal4j-persistence-extension:1.3.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-buffer-4.1.118.Final.jar
+  coordinates: io.netty:netty-buffer:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-codec-4.1.118.Final.jar
+  coordinates: io.netty:netty-codec:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-codec-dns-4.1.118.Final.jar
+  coordinates: io.netty:netty-codec-dns:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-codec-http-4.1.118.Final.jar
+  coordinates: io.netty:netty-codec-http:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-codec-http2-4.1.118.Final.jar
+  coordinates: io.netty:netty-codec-http2:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-codec-socks-4.1.118.Final.jar
+  coordinates: io.netty:netty-codec-socks:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-common-4.1.118.Final.jar
+  coordinates: io.netty:netty-common:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-handler-4.1.118.Final.jar
+  coordinates: io.netty:netty-handler:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-handler-proxy-4.1.118.Final.jar
+  coordinates: io.netty:netty-handler-proxy:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-resolver-4.1.118.Final.jar
+  coordinates: io.netty:netty-resolver:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-resolver-dns-4.1.118.Final.jar
+  coordinates: io.netty:netty-resolver-dns:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-resolver-dns-classes-macos-4.1.118.Final.jar
+  coordinates: io.netty:netty-resolver-dns-classes-macos:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-resolver-dns-native-macos-4.1.118.Final-osx-x86_64.jar
+  coordinates: io.netty:netty-resolver-dns-native-macos:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classifier: osx-x86_64
+  classification: public_dependency
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-linux-aarch_64.jar
+  coordinates: io.netty:netty-tcnative-boringssl-static:2.0.70.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classifier: linux-aarch_64
+  classification: public_dependency
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-linux-x86_64.jar
+  coordinates: io.netty:netty-tcnative-boringssl-static:2.0.70.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classifier: linux-x86_64
+  classification: public_dependency
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-osx-aarch_64.jar
+  coordinates: io.netty:netty-tcnative-boringssl-static:2.0.70.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classifier: osx-aarch_64
+  classification: public_dependency
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-osx-x86_64.jar
+  coordinates: io.netty:netty-tcnative-boringssl-static:2.0.70.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classifier: osx-x86_64
+  classification: public_dependency
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final-windows-x86_64.jar
+  coordinates: io.netty:netty-tcnative-boringssl-static:2.0.70.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classifier: windows-x86_64
+  classification: public_dependency
+- archive_path: lib/netty-tcnative-boringssl-static-2.0.70.Final.jar
+  coordinates: io.netty:netty-tcnative-boringssl-static:2.0.70.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-tcnative-classes-2.0.70.Final.jar
+  coordinates: io.netty:netty-tcnative-classes:2.0.70.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-transport-4.1.118.Final.jar
+  coordinates: io.netty:netty-transport:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-transport-classes-epoll-4.1.118.Final.jar
+  coordinates: io.netty:netty-transport-classes-epoll:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-transport-classes-kqueue-4.1.118.Final.jar
+  coordinates: io.netty:netty-transport-classes-kqueue:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/netty-transport-native-epoll-4.1.118.Final-linux-x86_64.jar
+  coordinates: io.netty:netty-transport-native-epoll:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classifier: linux-x86_64
+  classification: public_dependency
+- archive_path: lib/netty-transport-native-kqueue-4.1.118.Final-osx-x86_64.jar
+  coordinates: io.netty:netty-transport-native-kqueue:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classifier: osx-x86_64
+  classification: public_dependency
+- archive_path: lib/netty-transport-native-unix-common-4.1.118.Final.jar
+  coordinates: io.netty:netty-transport-native-unix-common:4.1.118.Final
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/nimbus-jose-jwt-9.40.jar
+  coordinates: com.nimbusds:nimbus-jose-jwt:9.40
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/oauth2-oidc-sdk-11.18.jar
+  coordinates: com.nimbusds:oauth2-oidc-sdk:11.18
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/okhttp-4.12.0.jar
+  coordinates: com.squareup.okhttp3:okhttp:4.12.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/okio-3.6.0.jar
+  coordinates: com.squareup.okio:okio:3.6.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/okio-jvm-3.6.0.jar
+  coordinates: com.squareup.okio:okio-jvm:3.6.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/opencensus-api-0.28.0.jar
+  coordinates: io.opencensus:opencensus-api:0.28.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/opencensus-contrib-http-util-0.28.0.jar
+  coordinates: io.opencensus:opencensus-contrib-http-util:0.28.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/opencensus-proto-0.2.0.jar
+  coordinates: io.opencensus:opencensus-proto:0.2.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/perfmark-api-0.26.0.jar
+  coordinates: io.perfmark:perfmark-api:0.26.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/pinecone-client-1.0.0.jar
+  coordinates: io.pinecone:pinecone-client:1.0.0
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/proto-google-common-protos-2.14.3.jar
+  coordinates: com.google.api.grpc:proto-google-common-protos:2.14.3
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/protobuf-java-3.25.5.jar
+  coordinates: com.google.protobuf:protobuf-java:3.25.5
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/protobuf-java-util-3.25.5.jar
+  coordinates: com.google.protobuf:protobuf-java-util:3.25.5
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/re2j-1.7.jar
+  coordinates: com.google.re2j:re2j:1.7
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/reactive-streams-1.0.4.jar
+  coordinates: org.reactivestreams:reactive-streams:1.0.4
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/reactor-core-3.4.41.jar
+  coordinates: io.projectreactor:reactor-core:3.4.41
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/reactor-netty-core-1.0.48.jar
+  coordinates: io.projectreactor.netty:reactor-netty-core:1.0.48
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: lib/reactor-netty-http-1.0.48.jar
+  coordinates: io.projectreactor.netty:reactor-netty-http:1.0.48
+  confidence: high
+  evidence:
+  - evidence/static/dependencies.txt
+  classification: public_dependency
+- archive_path: null
+  classification: kafka_provided
+  coordinates: org.apache.kafka:connect-api:3.9.1
+  confidence: high
+  note: 原插件内嵌 POM 声明 provided，发行归档未包含该 JAR。版本字段为目标运行环境版本。
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/jdeps.txt
+- archive_path: null
+  classification: kafka_provided
+  coordinates: org.apache.kafka:kafka-clients:3.9.1
+  confidence: high
+  note: 原插件内嵌 POM 声明 provided，发行归档未包含该 JAR。版本字段为目标运行环境版本。
+  evidence:
+  - evidence/static/dependencies.txt
+  - evidence/static/jdeps.txt

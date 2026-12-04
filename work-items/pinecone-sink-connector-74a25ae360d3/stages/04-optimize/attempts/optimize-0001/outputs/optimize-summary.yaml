@@ -1,0 +1,16 @@
+schema_version: 1
+mode: initial
+status: SUCCEEDED
+summary: 恢复两处与原版一致的向量转换行为，收敛传递依赖，七项工程检查通过。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/pinecone-sink-connector
+before_project_fingerprint: 39c2f9730979941b233ca442bff433788f361ab9969488a200852ded1a003cf6
+after_project_fingerprint: 96a2f9aed8218e6d587e94f2ce33aaa2ac44e739e4edcceca22d18b55d40d6a6
+changed_file_count: 3
+key_findings:
+- Azure 向量转换接受纯文本及已生成的向量。
+- Map 元数据支持原版兼容的 Map 实现。
+- 显式收敛八个传递坐标的生产解析版本。
+- 保留全部 13 个基线测试。
+issues: []

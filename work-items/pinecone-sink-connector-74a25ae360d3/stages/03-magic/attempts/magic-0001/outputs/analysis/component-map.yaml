@@ -1,0 +1,173 @@
+schema_version: 1
+components:
+- archive_path: lib/kafka-connect-pinecone-sink-1.1.1.jar
+  classification: plugin_owned
+  rationale: JAR 含 Connector、Task、配置与向量转换器。内嵌 pom.properties 的 artifactId 与 JAR 基名一致。
+  evidence:
+  - evidence/decompilation/cfr.log
+  - evidence/static/plugin-artifact.txt
+  source_module: kafka-connect-pinecone-sink
+- archive_path: lib/connect-utils-0.5.0.jar
+  classification: private_rewritten
+  rationale: 保留实现仍引用该组件的通用功能；两个公共仓库均无对应 JAR。仅恢复实际调用路径。
+  evidence:
+  - evidence/decompilation/helper-recovery.md
+  - evidence/dependencies/private-resolutions.txt
+  source_module: kafka-connect-pinecone-sink
+- archive_path: lib/connect-formatters-api-0.2.3.jar
+  classification: private_rewritten
+  rationale: 保留实现仍引用该组件的通用功能；两个公共仓库均无对应 JAR。仅恢复实际调用路径。
+  evidence:
+  - evidence/decompilation/helper-recovery.md
+  - evidence/dependencies/private-resolutions.txt
+  source_module: kafka-connect-pinecone-sink
+- archive_path: lib/connect-formatters-json-0.2.3.jar
+  classification: private_rewritten
+  rationale: 保留实现仍引用该组件的通用功能；两个公共仓库均无对应 JAR。仅恢复实际调用路径。
+  evidence:
+  - evidence/decompilation/helper-recovery.md
+  - evidence/dependencies/private-resolutions.txt
+  source_module: kafka-connect-pinecone-sink
+- archive_path: lib/connect-reporter-0.2.0.jar
+  classification: removed_unused
+  rationale: 原归档虽包含 Reporter，保留源码、静态依赖与运行时动态引用均不使用它。
+  evidence:
+  - evidence/static/runtime-references.txt
+- archive_path: lib/connect-licensing-extensions-0.9.35.jar
+  classification: license
+  rationale: 原 Connector 启动、配置中注册与校验许可证的专用入口。
+  evidence:
+  - evidence/static/original-license-dependencies.txt
+  - evidence/static/runtime-references.txt
+- archive_path: lib/confluent-licensing-new-7.5.8-14-ce.jar
+  classification: license
+  rationale: 仅原许可证调用链及无关的 Kafka Broker 许可证 SPI 使用。
+  evidence:
+  - evidence/static/original-license-dependencies.txt
+  - evidence/static/runtime-references.txt
+- archive_path: lib/confluent-serializers-new-7.5.8-14-ce.jar
+  classification: license
+  rationale: 仅原许可证调用链中的 LicenseStore 使用其序列化。
+  evidence:
+  - evidence/static/original-license-dependencies.txt
+  - evidence/static/runtime-references.txt
+- archive_path: lib/azure-ai-openai-1.0.0-beta.13.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: com.azure:azure-ai-openai:1.0.0-beta.13
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/azure-core-1.54.1.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: com.azure:azure-core:1.54.1
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/azure-core-http-netty-1.15.7.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: com.azure:azure-core-http-netty:1.15.7
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/jackson-core-2.16.2.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: com.fasterxml.jackson.core:jackson-core:2.16.2
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/jackson-databind-2.16.2.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: com.fasterxml.jackson.core:jackson-databind:2.16.2
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/jackson-annotations-2.16.2.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: com.fasterxml.jackson.core:jackson-annotations:2.16.2
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/guava-32.1.1-jre.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: com.google.guava:guava:32.1.1-jre
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/protobuf-java-3.25.5.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: com.google.protobuf:protobuf-java:3.25.5
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/grpc-netty-1.60.2.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: io.grpc:grpc-netty:1.60.2
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt
+- archive_path: lib/pinecone-client-1.0.0.jar
+  classification: public_dependency
+  rationale: 保留实现及 SDK 的实际运行时依赖。公开 JAR 和归档 JAR 的 SHA-256 一致。
+  evidence:
+  - evidence/dependencies/maven-central.txt
+  - evidence/build/distribution-contents.txt
+  coordinates: io.pinecone:pinecone-client:1.0.0
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/maven-central.txt

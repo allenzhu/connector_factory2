@@ -1,0 +1,55 @@
+{
+  "connect_status" : {
+    "name" : "ordered-overwrite",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  },
+  "external_vectors" : {
+    "same-id" : {
+      "id" : "same-id",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 6,
+    "completed_at" : "2026-12-04T13:54:21.387234Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "same-id",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "ordered-overwrite"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:21.387218Z"
+  }, {
+    "sequence" : 7,
+    "completed_at" : "2026-12-04T13:54:21.392548Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "same-id",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "ordered-overwrite"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-04T13:54:21.392530Z"
+  } ],
+  "detail" : {
+    "final" : 2.0,
+    "upsert_order" : [ 1.0, 2.0 ]
+  }
+}

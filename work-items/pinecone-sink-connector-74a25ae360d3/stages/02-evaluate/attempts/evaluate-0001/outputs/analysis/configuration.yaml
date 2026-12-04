@@ -1,0 +1,127 @@
+schema_version: 1
+connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
+configurations:
+- name: pinecone.endpoint
+  type: STRING
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators:
+  - URI with scheme https
+  recommended_values: []
+  evidence: &id001
+  - evidence/static/configdef.txt
+  - evidence/static/PineconeSinkConnectorConfig.txt
+  note: 数据面索引主机 URL，SDK 去掉协议前缀后创建 TLS gRPC channel。
+- name: pinecone.api.key
+  type: PASSWORD
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: true
+  validators: []
+  recommended_values: []
+  evidence: *id001
+  note: ConfigDef 不带附加校验器，Pinecone SDK 初始化时要求键非空。
+- name: pinecone.namespace
+  type: STRING
+  required: false
+  default: ''
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence: *id001
+- name: pinecone.azure.openai
+  type: BOOLEAN
+  required: false
+  default: false
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence: *id001
+- name: pinecone.openai.endpoint
+  type: STRING
+  required: false
+  default: ''
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence: *id001
+  note: ConfigDef 允许空字符串。启用 Azure OpenAI 后由 Azure SDK 用作服务 endpoint。
+- name: pinecone.openai.api.key
+  type: PASSWORD
+  required: false
+  default: ''
+  importance: HIGH
+  sensitive: true
+  validators: []
+  recommended_values: []
+  evidence: *id001
+  note: 启用 Azure OpenAI 后由 AzureKeyCredential 构建客户端，默认空值只适用于关闭该模式。
+- name: pinecone.openai.deployment
+  type: STRING
+  required: false
+  default: ''
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence: *id001
+  note: 启用 Azure OpenAI 后用作 embeddings 请求的部署 ID。
+- name: behavior.on.error
+  type: STRING
+  required: false
+  default: FAIL
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - 'oneOfAnyCase: FAIL, LOG, IGNORE'
+  recommended_values:
+  - fail
+  - log
+  - ignore
+  evidence: *id001
+- name: confluent.license
+  type: PASSWORD
+  required: false
+  default: ''
+  importance: HIGH
+  sensitive: true
+  validators:
+  - Confluent Platform license
+  recommended_values: []
+  evidence: &id002
+  - evidence/static/configdef.txt
+  - evidence/static/LicenseConfigUtil.txt
+- name: confluent.topic.bootstrap.servers
+  type: LIST
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence: *id002
+- name: confluent.topic
+  type: STRING
+  required: false
+  default: _confluent-command
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence: *id002
+- name: confluent.topic.replication.factor
+  type: INT
+  required: false
+  default: 3
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence: *id002
+  note: 单 broker 独立测试运行使用 1。

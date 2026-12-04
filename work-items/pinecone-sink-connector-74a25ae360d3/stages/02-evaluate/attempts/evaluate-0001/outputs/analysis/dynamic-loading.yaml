@@ -1,0 +1,161 @@
+schema_version: 1
+service_loaders:
+- archive_path: lib/jackson-core-2.16.2.jar
+  service: com.fasterxml.jackson.core.JsonFactory
+  providers:
+  - com.fasterxml.jackson.core.JsonFactory
+- archive_path: lib/grpc-netty-1.60.2.jar
+  service: io.grpc.ManagedChannelProvider
+  providers:
+  - io.grpc.netty.NettyChannelProvider
+  - io.grpc.netty.UdsNettyChannelProvider
+- archive_path: lib/grpc-netty-1.60.2.jar
+  service: io.grpc.ServerProvider
+  providers:
+  - io.grpc.netty.NettyServerProvider
+- archive_path: lib/grpc-netty-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.netty.UdsNameResolverProvider
+- archive_path: lib/grpc-core-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.internal.DnsNameResolverProvider
+- archive_path: lib/grpc-core-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.internal.PickFirstLoadBalancerProvider
+- archive_path: lib/netty-common-4.1.118.Final.jar
+  service: reactor.blockhound.integration.BlockHoundIntegration
+  providers:
+  - io.netty.util.internal.Hidden$NettyBlockHoundIntegration
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  service: io.grpc.ManagedChannelProvider
+  providers:
+  - io.grpc.netty.shaded.io.grpc.netty.NettyChannelProvider
+  - io.grpc.netty.shaded.io.grpc.netty.UdsNettyChannelProvider
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  service: io.grpc.ServerProvider
+  providers:
+  - io.grpc.netty.shaded.io.grpc.netty.NettyServerProvider
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.netty.shaded.io.grpc.netty.UdsNameResolverProvider
+- archive_path: lib/grpc-netty-shaded-1.60.2.jar
+  service: reactor.blockhound.integration.BlockHoundIntegration
+  providers:
+  - io.grpc.netty.shaded.io.netty.util.internal.Hidden$NettyBlockHoundIntegration
+- archive_path: lib/grpc-grpclb-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.grpclb.SecretGrpclbNameResolverProvider$Provider
+- archive_path: lib/grpc-grpclb-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.grpclb.GrpclbLoadBalancerProvider
+- archive_path: lib/grpc-services-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.protobuf.services.internal.HealthCheckingRoundRobinLoadBalancerProvider
+- archive_path: lib/azure-core-http-netty-1.15.7.jar
+  service: com.azure.core.http.HttpClientProvider
+  providers:
+  - com.azure.core.http.netty.NettyAsyncHttpClientProvider
+- archive_path: lib/reactor-netty-core-1.0.48.jar
+  service: io.micrometer.context.ContextAccessor
+  providers:
+  - reactor.netty.contextpropagation.ChannelContextAccessor
+- archive_path: lib/jackson-databind-2.16.2.jar
+  service: com.fasterxml.jackson.core.ObjectCodec
+  providers:
+  - com.fasterxml.jackson.databind.ObjectMapper
+- archive_path: lib/grpc-util-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.util.SecretRoundRobinLoadBalancerProvider$Provider
+  - io.grpc.util.OutlierDetectionLoadBalancerProvider
+- archive_path: lib/jackson-databind-nullable-0.2.6.jar
+  service: javax.validation.valueextraction.ValueExtractor
+  providers:
+  - org.openapitools.jackson.nullable.JsonNullableValueExtractor
+- archive_path: lib/jackson-databind-nullable-0.2.6.jar
+  service: com.fasterxml.jackson.databind.Module
+  providers:
+  - org.openapitools.jackson.nullable.JsonNullableModule
+- archive_path: lib/jackson-databind-nullable-0.2.6.jar
+  service: jakarta.validation.valueextraction.ValueExtractor
+  providers:
+  - org.openapitools.jackson.nullable.JsonNullableJakartaValueExtractor
+- archive_path: lib/grpc-googleapis-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.googleapis.GoogleCloudToProdExperimentalNameResolverProvider
+  - io.grpc.googleapis.GoogleCloudToProdNameResolverProvider
+- archive_path: lib/jackson-datatype-jsr310-2.16.2.jar
+  service: com.fasterxml.jackson.databind.Module
+  providers:
+  - com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
+- archive_path: lib/reactor-core-3.4.41.jar
+  service: reactor.blockhound.integration.BlockHoundIntegration
+  providers:
+  - reactor.core.scheduler.ReactorBlockHoundIntegration
+- archive_path: lib/connect-formatters-json-0.2.3.jar
+  service: io.confluent.connect.formatter.api.FormatterProvider
+  providers:
+  - io.confluent.connect.formatter.json.JsonFormatterProvider
+- archive_path: lib/confluent-licensing-new-7.5.8-14-ce.jar
+  service: org.apache.kafka.server.license.LicenseValidator
+  providers:
+  - io.confluent.license.validator.ConfluentLicenseValidator
+- archive_path: lib/grpc-rls-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.rls.RlsLoadBalancerProvider
+- archive_path: lib/grpc-xds-1.60.2.jar
+  service: io.grpc.NameResolverProvider
+  providers:
+  - io.grpc.xds.XdsNameResolverProvider
+- archive_path: lib/grpc-xds-1.60.2.jar
+  service: io.grpc.xds.XdsCredentialsProvider
+  providers:
+  - io.grpc.xds.internal.GoogleDefaultXdsCredentialsProvider
+  - io.grpc.xds.internal.InsecureXdsCredentialsProvider
+  - io.grpc.xds.internal.TlsXdsCredentialsProvider
+- archive_path: lib/grpc-xds-1.60.2.jar
+  service: io.grpc.LoadBalancerProvider
+  providers:
+  - io.grpc.xds.CdsLoadBalancerProvider
+  - io.grpc.xds.PriorityLoadBalancerProvider
+  - io.grpc.xds.WeightedTargetLoadBalancerProvider
+  - io.grpc.xds.ClusterManagerLoadBalancerProvider
+  - io.grpc.xds.ClusterResolverLoadBalancerProvider
+  - io.grpc.xds.ClusterImplLoadBalancerProvider
+  - io.grpc.xds.LeastRequestLoadBalancerProvider
+  - io.grpc.xds.RingHashLoadBalancerProvider
+  - io.grpc.xds.WrrLocalityLoadBalancerProvider
+  - io.grpc.xds.WeightedRoundRobinLoadBalancerProvider
+reflection_sites:
+- site: PineconeSinkConnectorConfig.BehaviorOnError.getNames
+  target: java.lang.Class.getEnumConstants
+  resolution: fixed_enum
+  evidence:
+  - evidence/static/BehaviorOnError.txt
+class_name_configs: []
+manifest_entries:
+- archive_path: lib/jna-5.13.0.jar
+  attributes:
+    Main-Class: com.sun.jna.Native
+resources:
+- path: manifest.json
+  purpose: Confluent Hub 发行描述
+- path: io/confluent/connect/pinecone/version.properties
+  purpose: Version.forClass 返回插件版本
+risks:
+- 插件主类没有 Connector SPI 描述符，配置为 service_load 模式的 worker 不会扫描原 JAR 的子类。
+- Pinecone TLS/gRPC 依赖 Netty providers 和原生 TLS 可选变体，注意目标平台上的类加载隔离与架构。
+- Azure OpenAI 使用 Azure HttpClientProvider SPI。打包时需要保留实际依赖 JAR 的服务条目。
+inspection_evidence:
+- evidence/static/dynamic-loading.txt
+- evidence/static/service-loader.txt
+- evidence/static/jdeps.txt

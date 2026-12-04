@@ -1,0 +1,18 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: 归档发行描述的所有者为 Confluent, Inc.，下载路径为 Confluent Hub confluentinc 名下，插件自有
+    JAR 的内嵌 POM 与发行描述一致。
+  evidence:
+  - evidence/static/package-origin.txt
+connectors:
+- class: io.confluent.connect.pinecone.PineconeSinkConnector
+  type: sink
+  task_class: io.confluent.connect.pinecone.PineconeSinkTask
+  implementation_version: 1.1.1
+  discovery:
+    mechanisms:
+    - classpath_scan
+    evidence:
+    - evidence/static/service-loader.txt
+    - evidence/static/PineconeSinkConnector.txt

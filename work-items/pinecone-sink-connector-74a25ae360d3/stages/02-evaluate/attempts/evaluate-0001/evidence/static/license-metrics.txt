@@ -1,0 +1,830 @@
+Compiled from "ConfluentLicenseValidator.java"
+public class io.confluent.license.validator.ConfluentLicenseValidator implements org.apache.kafka.server.license.LicenseValidator, java.util.function.Consumer<io.confluent.license.LicenseChanged> {
+  private static final org.slf4j.Logger log;
+
+  private static final java.time.Duration LICENSE_CHECK_INTERVAL;
+
+  public static final java.lang.String METRIC_GROUP;
+
+  public static final java.lang.String METRIC_NAME;
+
+  private final java.time.Duration checkLicenseInterval;
+
+  private java.util.Map<java.lang.String, ?> configs;
+
+  private com.yammer.metrics.core.MetricName licenseStatusMetricName;
+
+  private java.util.concurrent.ScheduledExecutorService executorService;
+
+  private io.confluent.license.validator.ConfluentLicenseValidator$KafkaLicenseStore licenseStore;
+
+  private io.confluent.license.LicenseManager licenseManager;
+
+  private volatile io.confluent.license.validator.ConfluentLicenseValidator$LicenseStatus licenseStatus;
+
+  private volatile java.lang.String errorMessage;
+
+  public io.confluent.license.validator.ConfluentLicenseValidator();
+    Code:
+       0: aload_0
+       1: getstatic     #11                 // Field LICENSE_CHECK_INTERVAL:Ljava/time/Duration;
+       4: invokespecial #15                 // Method "<init>":(Ljava/time/Duration;)V
+       7: return
+
+  io.confluent.license.validator.ConfluentLicenseValidator(java.time.Duration);
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: aconst_null
+       3: aload_1
+       4: invokespecial #19                 // Method "<init>":(Lio/confluent/license/LicenseManager;Ljava/util/concurrent/ScheduledExecutorService;Ljava/time/Duration;)V
+       7: return
+
+  protected io.confluent.license.validator.ConfluentLicenseValidator(io.confluent.license.LicenseManager, java.util.concurrent.ScheduledExecutorService, java.time.Duration);
+    Code:
+       0: aload_0
+       1: invokespecial #22                 // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+       9: aload_0
+      10: aload_2
+      11: putfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+      14: aload_0
+      15: aload_3
+      16: putfield      #35                 // Field checkLicenseInterval:Ljava/time/Duration;
+      19: return
+
+  public void configure(java.util.Map<java.lang.String, ?>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #38                 // Field configs:Ljava/util/Map;
+       5: return
+
+  public final boolean enabled();
+    Code:
+       0: iconst_1
+       1: ireturn
+
+  public void start(java.lang.String);
+    Code:
+       0: new           #42                 // class java/util/HashMap
+       3: dup
+       4: aload_0
+       5: getfield      #38                 // Field configs:Ljava/util/Map;
+       8: invokespecial #44                 // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+      11: astore_2
+      12: new           #47                 // class io/confluent/license/validator/LicenseConfig
+      15: dup
+      16: aload_1
+      17: aload_0
+      18: getfield      #38                 // Field configs:Ljava/util/Map;
+      21: invokespecial #49                 // Method io/confluent/license/validator/LicenseConfig."<init>":(Ljava/lang/String;Ljava/util/Map;)V
+      24: astore_3
+      25: aload_0
+      26: aload_3
+      27: aload_2
+      28: ldc           #52                 // String confluent.metadata.
+      30: ldc           #54                 // String confluent.license.
+      32: invokespecial #56                 // Method replacePrefix:(Lorg/apache/kafka/common/config/AbstractConfig;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)V
+      35: aload_0
+      36: aload_3
+      37: aload_2
+      38: ldc           #60                 // String confluent.metadata.consumer.
+      40: ldc           #62                 // String confluent.license.consumer.
+      42: invokespecial #56                 // Method replacePrefix:(Lorg/apache/kafka/common/config/AbstractConfig;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)V
+      45: aload_0
+      46: aload_3
+      47: aload_2
+      48: ldc           #64                 // String confluent.metadata.producer.
+      50: ldc           #66                 // String confluent.license.producer.
+      52: invokespecial #56                 // Method replacePrefix:(Lorg/apache/kafka/common/config/AbstractConfig;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)V
+      55: aload_0
+      56: aload_3
+      57: aload_2
+      58: ldc           #68                 // String confluent.metadata.admin.
+      60: ldc           #70                 // String confluent.license.admin.
+      62: invokespecial #56                 // Method replacePrefix:(Lorg/apache/kafka/common/config/AbstractConfig;Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)V
+      65: new           #47                 // class io/confluent/license/validator/LicenseConfig
+      68: dup
+      69: aload_1
+      70: aload_0
+      71: getfield      #38                 // Field configs:Ljava/util/Map;
+      74: invokespecial #49                 // Method io/confluent/license/validator/LicenseConfig."<init>":(Ljava/lang/String;Ljava/util/Map;)V
+      77: astore        4
+      79: aload_0
+      80: aload_0
+      81: aload         4
+      83: invokevirtual #72                 // Method createLicenseStore:(Lio/confluent/license/validator/LicenseConfig;)Lio/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore;
+      86: putfield      #76                 // Field licenseStore:Lio/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore;
+      89: aload_0
+      90: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+      93: ifnonnull     106
+      96: aload_0
+      97: aload_0
+      98: aload         4
+     100: invokevirtual #80                 // Method createLicenseManager:(Lio/confluent/license/validator/LicenseConfig;)Lio/confluent/license/LicenseManager;
+     103: putfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+     106: aload_0
+     107: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+     110: aload_0
+     111: invokevirtual #84                 // Method io/confluent/license/LicenseManager.addListener:(Ljava/util/function/Consumer;)Z
+     114: pop
+     115: aload_0
+     116: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+     119: invokevirtual #90                 // Method io/confluent/license/LicenseManager.configuredLicense:()Lio/confluent/license/License;
+     122: astore        5
+     124: aload         5
+     126: ifnull        135
+     129: aload_0
+     130: aload         5
+     132: invokespecial #94                 // Method updateLicenseStatus:(Lio/confluent/license/License;)V
+     135: new           #98                 // class java/lang/StringBuilder
+     138: dup
+     139: invokespecial #100                // Method java/lang/StringBuilder."<init>":()V
+     142: ldc           #101                // String license store with topic
+     144: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     147: aload_0
+     148: getfield      #76                 // Field licenseStore:Lio/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore;
+     151: invokevirtual #107                // Method io/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore.topic:()Ljava/lang/String;
+     154: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     157: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     160: astore        6
+     162: aload_0
+     163: aload         4
+     165: getfield      #116                // Field io/confluent/license/validator/LicenseConfig.license:Ljava/lang/String;
+     168: aload         5
+     170: ifnonnull     177
+     173: iconst_1
+     174: goto          178
+     177: iconst_0
+     178: aload         6
+     180: invokespecial #120                // Method startLicenseStore:(Ljava/lang/String;ZLjava/lang/String;)Ljava/util/concurrent/Future;
+     183: astore        7
+     185: aload         5
+     187: ifnonnull     355
+     190: aload         7
+     192: aload         4
+     194: getfield      #124                // Field io/confluent/license/validator/LicenseConfig.topicCreateTimeout:Ljava/time/Duration;
+     197: invokevirtual #127                // Method java/time/Duration.toMillis:()J
+     200: ldc2_w        #133                // long 15000l
+     203: ladd
+     204: getstatic     #135                // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+     207: invokeinterface #141,  4          // InterfaceMethod java/util/concurrent/Future.get:(JLjava/util/concurrent/TimeUnit;)Ljava/lang/Object;
+     212: pop
+     213: goto          355
+     216: astore        8
+     218: new           #149                // class org/apache/kafka/common/errors/InterruptException
+     221: dup
+     222: new           #98                 // class java/lang/StringBuilder
+     225: dup
+     226: invokespecial #100                // Method java/lang/StringBuilder."<init>":()V
+     229: ldc           #151                // String Start up of
+     231: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     234: aload         6
+     236: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     239: ldc           #153                // String  was interrupted
+     241: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     244: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     247: aload         8
+     249: invokespecial #155                // Method org/apache/kafka/common/errors/InterruptException."<init>":(Ljava/lang/String;Ljava/lang/InterruptedException;)V
+     252: athrow
+     253: astore        8
+     255: new           #160                // class org/apache/kafka/common/errors/TimeoutException
+     258: dup
+     259: new           #98                 // class java/lang/StringBuilder
+     262: dup
+     263: invokespecial #100                // Method java/lang/StringBuilder."<init>":()V
+     266: ldc           #162                // String Start up timed out for
+     268: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     271: aload         6
+     273: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     276: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     279: aload         8
+     281: invokespecial #164                // Method org/apache/kafka/common/errors/TimeoutException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     284: athrow
+     285: astore        8
+     287: aload         8
+     289: invokevirtual #169                // Method java/util/concurrent/ExecutionException.getCause:()Ljava/lang/Throwable;
+     292: instanceof    #173                // class io/confluent/license/InvalidLicenseException
+     295: ifeq          307
+     298: aload         8
+     300: invokevirtual #169                // Method java/util/concurrent/ExecutionException.getCause:()Ljava/lang/Throwable;
+     303: checkcast     #173                // class io/confluent/license/InvalidLicenseException
+     306: athrow
+     307: new           #175                // class org/apache/kafka/common/KafkaException
+     310: dup
+     311: new           #98                 // class java/lang/StringBuilder
+     314: dup
+     315: invokespecial #100                // Method java/lang/StringBuilder."<init>":()V
+     318: ldc           #177                // String Failed to start
+     320: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     323: aload         6
+     325: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     328: ldc           #179                // String . A valid license must be configured using \'
+     330: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     333: ldc           #181                // String confluent.license
+     335: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     338: ldc           #183                // String \' if topic is unavailable.
+     340: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     343: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     346: aload         8
+     348: invokevirtual #169                // Method java/util/concurrent/ExecutionException.getCause:()Ljava/lang/Throwable;
+     351: invokespecial #185                // Method org/apache/kafka/common/KafkaException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+     354: athrow
+     355: aload_0
+     356: ldc           #181                // String confluent.license
+     358: invokevirtual #186                // Method registerMetric:(Ljava/lang/String;)V
+     361: aload_0
+     362: invokevirtual #190                // Method schedulePeriodicValidation:()V
+     365: return
+    Exception table:
+       from    to  target type
+         190   213   216   Class java/lang/InterruptedException
+         190   213   253   Class java/util/concurrent/TimeoutException
+         190   213   285   Class java/util/concurrent/ExecutionException
+
+  public boolean isLicenseValid();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field licenseStatus:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+       4: ifnull        21
+       7: aload_0
+       8: getfield      #7                  // Field licenseStatus:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      11: getfield      #193                // Field io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.active:Z
+      14: ifeq          21
+      17: iconst_1
+      18: goto          22
+      21: iconst_0
+      22: ireturn
+
+  public void accept(io.confluent.license.LicenseChanged);
+    Code:
+       0: aload_1
+       1: invokeinterface #199,  1          // InterfaceMethod io/confluent/license/LicenseChanged.license:()Lio/confluent/license/License;
+       6: astore_2
+       7: aload_1
+       8: invokeinterface #203,  1          // InterfaceMethod io/confluent/license/LicenseChanged.type:()Lio/confluent/license/LicenseChanged$Type;
+      13: getstatic     #207                // Field io/confluent/license/LicenseChanged$Type.INVALID:Lio/confluent/license/LicenseChanged$Type;
+      16: if_acmpne     32
+      19: aload_0
+      20: aload_1
+      21: invokeinterface #213,  1          // InterfaceMethod io/confluent/license/LicenseChanged.description:()Ljava/lang/String;
+      26: invokevirtual #216                // Method updateInvalidStatus:(Ljava/lang/String;)V
+      29: goto          101
+      32: aload_1
+      33: invokeinterface #203,  1          // InterfaceMethod io/confluent/license/LicenseChanged.type:()Lio/confluent/license/LicenseChanged$Type;
+      38: getstatic     #219                // Field io/confluent/license/LicenseChanged$Type.EXPIRED:Lio/confluent/license/LicenseChanged$Type;
+      41: if_acmpne     96
+      44: aload_2
+      45: invokevirtual #222                // Method io/confluent/license/License.expirationDate:()Ljava/util/Date;
+      48: astore_3
+      49: aload_2
+      50: invokevirtual #228                // Method io/confluent/license/License.isTrial:()Z
+      53: ifeq          67
+      56: aload_0
+      57: getstatic     #232                // Field io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.TRIAL_EXPIRED:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      60: aload_3
+      61: invokevirtual #235                // Method updateExpiredStatus:(Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;Ljava/util/Date;)V
+      64: goto          93
+      67: aload_2
+      68: invokevirtual #239                // Method io/confluent/license/License.isFreeTier:()Z
+      71: ifeq          85
+      74: aload_0
+      75: getstatic     #242                // Field io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.FREE_TIER_EXPIRED:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      78: aload_3
+      79: invokevirtual #235                // Method updateExpiredStatus:(Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;Ljava/util/Date;)V
+      82: goto          93
+      85: aload_0
+      86: getstatic     #245                // Field io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.LICENSE_EXPIRED:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      89: aload_3
+      90: invokevirtual #235                // Method updateExpiredStatus:(Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;Ljava/util/Date;)V
+      93: goto          101
+      96: aload_0
+      97: aload_2
+      98: invokespecial #94                 // Method updateLicenseStatus:(Lio/confluent/license/License;)V
+     101: return
+
+  public org.apache.kafka.server.license.LicenseTrackingInfoHolder get();
+    Code:
+       0: aload_0
+       1: invokedynamic #248,  0            // InvokeDynamic #0:getTrackingId:(Lio/confluent/license/validator/ConfluentLicenseValidator;)Lorg/apache/kafka/server/license/LicenseTrackingInfoHolder;
+       6: areturn
+
+  public void close();
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+       4: ifnull        48
+       7: aload_0
+       8: getfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+      11: invokeinterface #252,  1          // InterfaceMethod java/util/concurrent/ScheduledExecutorService.shutdownNow:()Ljava/util/List;
+      16: pop
+      17: aload_0
+      18: getfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+      21: ldc2_w        #258                // long 60l
+      24: getstatic     #260                // Field java/util/concurrent/TimeUnit.SECONDS:Ljava/util/concurrent/TimeUnit;
+      27: invokeinterface #263,  4          // InterfaceMethod java/util/concurrent/ScheduledExecutorService.awaitTermination:(JLjava/util/concurrent/TimeUnit;)Z
+      32: pop
+      33: goto          48
+      36: astore_1
+      37: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+      40: ldc_w         #269                // String License executor did not terminate
+      43: invokeinterface #271,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      48: aload_0
+      49: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+      52: ifnull        71
+      55: aload_0
+      56: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+      59: aload_0
+      60: invokevirtual #276                // Method io/confluent/license/LicenseManager.removeListener:(Ljava/util/function/Consumer;)Z
+      63: pop
+      64: aload_0
+      65: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+      68: invokevirtual #279                // Method io/confluent/license/LicenseManager.stop:()V
+      71: invokestatic  #282                // Method com/yammer/metrics/Metrics.defaultRegistry:()Lcom/yammer/metrics/core/MetricsRegistry;
+      74: aload_0
+      75: getfield      #288                // Field licenseStatusMetricName:Lcom/yammer/metrics/core/MetricName;
+      78: invokevirtual #292                // Method com/yammer/metrics/core/MetricsRegistry.removeMetric:(Lcom/yammer/metrics/core/MetricName;)V
+      81: goto          100
+      84: astore_1
+      85: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+      88: ldc_w         #298                // String Metric {} not found
+      91: aload_0
+      92: getfield      #288                // Field licenseStatusMetricName:Lcom/yammer/metrics/core/MetricName;
+      95: invokeinterface #300,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+     100: return
+    Exception table:
+       from    to  target type
+          17    33    36   Class java/lang/Exception
+          71    81    84   Class java/lang/Exception
+
+  protected io.confluent.license.validator.ConfluentLicenseValidator$KafkaLicenseStore createLicenseStore(io.confluent.license.validator.LicenseConfig);
+    Code:
+       0: new           #108                // class io/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore
+       3: dup
+       4: aload_1
+       5: getfield      #304                // Field io/confluent/license/validator/LicenseConfig.topic:Ljava/lang/String;
+       8: aload_1
+       9: invokevirtual #306                // Method io/confluent/license/validator/LicenseConfig.producerConfigs:()Ljava/util/Map;
+      12: aload_1
+      13: invokevirtual #310                // Method io/confluent/license/validator/LicenseConfig.consumerConfigs:()Ljava/util/Map;
+      16: aload_1
+      17: invokevirtual #313                // Method io/confluent/license/validator/LicenseConfig.topicAndAdminClientConfigs:()Ljava/util/Map;
+      20: aload_1
+      21: getfield      #124                // Field io/confluent/license/validator/LicenseConfig.topicCreateTimeout:Ljava/time/Duration;
+      24: aload_1
+      25: getfield      #316                // Field io/confluent/license/validator/LicenseConfig.retryBackoffMinMs:Ljava/time/Duration;
+      28: aload_1
+      29: getfield      #319                // Field io/confluent/license/validator/LicenseConfig.retryBackoffMaxMs:Ljava/time/Duration;
+      32: invokespecial #322                // Method io/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore."<init>":(Ljava/lang/String;Ljava/util/Map;Ljava/util/Map;Ljava/util/Map;Ljava/time/Duration;Ljava/time/Duration;Ljava/time/Duration;)V
+      35: areturn
+
+  protected io.confluent.license.LicenseManager createLicenseManager(io.confluent.license.validator.LicenseConfig);
+    Code:
+       0: new           #85                 // class io/confluent/license/LicenseManager
+       3: dup
+       4: aload_1
+       5: invokevirtual #313                // Method io/confluent/license/validator/LicenseConfig.topicAndAdminClientConfigs:()Ljava/util/Map;
+       8: aload_0
+       9: getfield      #76                 // Field licenseStore:Lio/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore;
+      12: aload_1
+      13: getfield      #116                // Field io/confluent/license/validator/LicenseConfig.license:Ljava/lang/String;
+      16: iconst_0
+      17: iconst_1
+      18: invokespecial #325                // Method io/confluent/license/LicenseManager."<init>":(Ljava/util/Map;Lio/confluent/license/LicenseStore;Ljava/lang/String;ZZ)V
+      21: areturn
+
+  protected void updateExpiredStatus(io.confluent.license.validator.ConfluentLicenseValidator$LicenseStatus, java.util.Date);
+    Code:
+       0: getstatic     #328                // Field io/confluent/license/validator/ConfluentLicenseValidator$3.$SwitchMap$io$confluent$license$validator$ConfluentLicenseValidator$LicenseStatus:[I
+       3: aload_1
+       4: invokevirtual #334                // Method io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.ordinal:()I
+       7: iaload
+       8: tableswitch   { // 1 to 3
+                     1: 36
+                     2: 46
+                     3: 56
+               default: 77
+          }
+      36: aload_0
+      37: ldc_w         #338                // String Your trial license has expired. Please add a valid license to continue using the product.
+      40: putfield      #340                // Field errorMessage:Ljava/lang/String;
+      43: goto          105
+      46: aload_0
+      47: ldc_w         #343                // String Your free-tier license has expired. Please add a valid license to continue using the product.
+      50: putfield      #340                // Field errorMessage:Ljava/lang/String;
+      53: goto          105
+      56: aload_0
+      57: ldc_w         #345                // String Your license expired at %s. Please add a valid license to continue using the product.
+      60: iconst_1
+      61: anewarray     #23                 // class java/lang/Object
+      64: dup
+      65: iconst_0
+      66: aload_2
+      67: aastore
+      68: invokestatic  #347                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      71: putfield      #340                // Field errorMessage:Ljava/lang/String;
+      74: goto          105
+      77: new           #353                // class java/lang/IllegalStateException
+      80: dup
+      81: new           #98                 // class java/lang/StringBuilder
+      84: dup
+      85: invokespecial #100                // Method java/lang/StringBuilder."<init>":()V
+      88: ldc_w         #355                // String Unexpected expired license status
+      91: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      94: aload_1
+      95: invokevirtual #357                // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+      98: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     101: invokespecial #360                // Method java/lang/IllegalStateException."<init>":(Ljava/lang/String;)V
+     104: athrow
+     105: aload_0
+     106: aload_1
+     107: putfield      #7                  // Field licenseStatus:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+     110: return
+
+  protected void updateInvalidStatus(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #340                // Field errorMessage:Ljava/lang/String;
+       5: aload_0
+       6: getstatic     #362                // Field io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.INVALID_LICENSE:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+       9: putfield      #7                  // Field licenseStatus:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      12: return
+
+  io.confluent.license.validator.ConfluentLicenseValidator$LicenseStatus licenseStatus();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field licenseStatus:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+       4: areturn
+
+  protected void updateLicenseStatus(io.confluent.license.validator.ConfluentLicenseValidator$LicenseStatus);
+    Code:
+       0: aload_0
+       1: aconst_null
+       2: putfield      #340                // Field errorMessage:Ljava/lang/String;
+       5: aload_0
+       6: aload_1
+       7: putfield      #7                  // Field licenseStatus:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      10: return
+
+  private void updateLicenseStatus(io.confluent.license.License);
+    Code:
+       0: aload_1
+       1: invokevirtual #228                // Method io/confluent/license/License.isTrial:()Z
+       4: ifeq          17
+       7: aload_0
+       8: getstatic     #365                // Field io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.TRIAL:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      11: invokevirtual #368                // Method updateLicenseStatus:(Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;)V
+      14: goto          41
+      17: aload_1
+      18: invokevirtual #239                // Method io/confluent/license/License.isFreeTier:()Z
+      21: ifeq          34
+      24: aload_0
+      25: getstatic     #371                // Field io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.FREE_TIER:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      28: invokevirtual #368                // Method updateLicenseStatus:(Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;)V
+      31: goto          41
+      34: aload_0
+      35: getstatic     #374                // Field io/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus.LICENSE_ACTIVE:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+      38: invokevirtual #368                // Method updateLicenseStatus:(Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;)V
+      41: return
+
+  protected void registerMetric(java.lang.String);
+    Code:
+       0: ldc_w         #377                // class org/apache/kafka/server/license/LicenseValidator
+       3: invokevirtual #379                // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+       6: astore_2
+       7: new           #384                // class com/yammer/metrics/core/MetricName
+      10: dup
+      11: aload_1
+      12: aload_2
+      13: ldc_w         #386                // String licenseStatus
+      16: aconst_null
+      17: ldc_w         #387                // String %s:type=%s,name=%s
+      20: iconst_3
+      21: anewarray     #23                 // class java/lang/Object
+      24: dup
+      25: iconst_0
+      26: aload_1
+      27: aastore
+      28: dup
+      29: iconst_1
+      30: aload_2
+      31: aastore
+      32: dup
+      33: iconst_2
+      34: ldc_w         #386                // String licenseStatus
+      37: aastore
+      38: invokestatic  #347                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      41: invokespecial #389                // Method com/yammer/metrics/core/MetricName."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+      44: astore_3
+      45: invokestatic  #282                // Method com/yammer/metrics/Metrics.defaultRegistry:()Lcom/yammer/metrics/core/MetricsRegistry;
+      48: aload_3
+      49: new           #392                // class io/confluent/license/validator/ConfluentLicenseValidator$2
+      52: dup
+      53: aload_0
+      54: invokespecial #394                // Method io/confluent/license/validator/ConfluentLicenseValidator$2."<init>":(Lio/confluent/license/validator/ConfluentLicenseValidator;)V
+      57: invokevirtual #397                // Method com/yammer/metrics/core/MetricsRegistry.newGauge:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+      60: pop
+      61: aload_0
+      62: aload_3
+      63: putfield      #288                // Field licenseStatusMetricName:Lcom/yammer/metrics/core/MetricName;
+      66: return
+
+  private java.util.concurrent.Future<?> startLicenseStore(java.lang.String, boolean, java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+       4: ifnonnull     19
+       7: aload_0
+       8: invokedynamic #401,  0            // InvokeDynamic #1:newThread:()Ljava/util/concurrent/ThreadFactory;
+      13: invokestatic  #405                // Method java/util/concurrent/Executors.newSingleThreadScheduledExecutor:(Ljava/util/concurrent/ThreadFactory;)Ljava/util/concurrent/ScheduledExecutorService;
+      16: putfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+      19: aload_0
+      20: getfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+      23: aload_0
+      24: aload_1
+      25: iload_2
+      26: aload_3
+      27: invokedynamic #411,  0            // InvokeDynamic #2:run:(Lio/confluent/license/validator/ConfluentLicenseValidator;Ljava/lang/String;ZLjava/lang/String;)Ljava/lang/Runnable;
+      32: invokeinterface #415,  2          // InterfaceMethod java/util/concurrent/ScheduledExecutorService.submit:(Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+      37: areturn
+
+  protected void schedulePeriodicValidation();
+    Code:
+       0: aload_0
+       1: getfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+       4: aload_0
+       5: invokedynamic #419,  0            // InvokeDynamic #3:run:(Lio/confluent/license/validator/ConfluentLicenseValidator;)Ljava/lang/Runnable;
+      10: aload_0
+      11: getfield      #35                 // Field checkLicenseInterval:Ljava/time/Duration;
+      14: invokevirtual #127                // Method java/time/Duration.toMillis:()J
+      17: aload_0
+      18: getfield      #35                 // Field checkLicenseInterval:Ljava/time/Duration;
+      21: invokevirtual #127                // Method java/time/Duration.toMillis:()J
+      24: getstatic     #135                // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+      27: invokeinterface #422,  7          // InterfaceMethod java/util/concurrent/ScheduledExecutorService.scheduleAtFixedRate:(Ljava/lang/Runnable;JJLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;
+      32: pop
+      33: return
+
+  protected void checkLicense();
+    Code:
+       0: aload_0
+       1: invokevirtual #426                // Method isLicenseValid:()Z
+       4: ifne          22
+       7: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+      10: ldc_w         #429                // String ************** {} Will check again every hour until a valid license is found. **************
+      13: aload_0
+      14: getfield      #340                // Field errorMessage:Ljava/lang/String;
+      17: invokeinterface #431,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+      22: aload_0
+      23: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+      26: invokevirtual #433                // Method io/confluent/license/LicenseManager.timeUntilLicenseExpirationMs:()J
+      29: lstore_1
+      30: aload_0
+      31: lload_1
+      32: invokevirtual #436                // Method getNextCheckIntervalMsAndMaybeLog:(J)J
+      35: lstore_3
+      36: lload_3
+      37: lconst_0
+      38: lcmp
+      39: ifle          77
+      42: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+      45: ldc_w         #440                // String Scheduling next license check in {} milliseconds
+      48: lload_3
+      49: invokestatic  #442                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      52: invokeinterface #300,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+      57: aload_0
+      58: getfield      #31                 // Field executorService:Ljava/util/concurrent/ScheduledExecutorService;
+      61: aload_0
+      62: invokedynamic #419,  0            // InvokeDynamic #3:run:(Lio/confluent/license/validator/ConfluentLicenseValidator;)Ljava/lang/Runnable;
+      67: lload_3
+      68: getstatic     #135                // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+      71: invokeinterface #448,  5          // InterfaceMethod java/util/concurrent/ScheduledExecutorService.schedule:(Ljava/lang/Runnable;JLjava/util/concurrent/TimeUnit;)Ljava/util/concurrent/ScheduledFuture;
+      76: pop
+      77: return
+
+  protected long getNextCheckIntervalMsAndMaybeLog(long);
+    Code:
+       0: ldc_w         #452                // String You have %d days remaining until license expires.
+       3: iconst_1
+       4: anewarray     #23                 // class java/lang/Object
+       7: dup
+       8: iconst_0
+       9: getstatic     #135                // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+      12: lload_1
+      13: invokevirtual #454                // Method java/util/concurrent/TimeUnit.toDays:(J)J
+      16: invokestatic  #442                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+      19: aastore
+      20: invokestatic  #347                // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      23: astore_3
+      24: lload_1
+      25: lconst_0
+      26: lcmp
+      27: ifgt          38
+      30: getstatic     #457                // Field java/util/concurrent/TimeUnit.HOURS:Ljava/util/concurrent/TimeUnit;
+      33: lconst_1
+      34: invokevirtual #460                // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+      37: lreturn
+      38: lload_1
+      39: getstatic     #462                // Field java/util/concurrent/TimeUnit.DAYS:Ljava/util/concurrent/TimeUnit;
+      42: ldc2_w        #465                // long 3l
+      45: invokevirtual #460                // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+      48: lcmp
+      49: ifge          69
+      52: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+      55: aload_3
+      56: invokeinterface #271,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      61: getstatic     #457                // Field java/util/concurrent/TimeUnit.HOURS:Ljava/util/concurrent/TimeUnit;
+      64: lconst_1
+      65: invokevirtual #460                // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+      68: lreturn
+      69: lload_1
+      70: getstatic     #462                // Field java/util/concurrent/TimeUnit.DAYS:Ljava/util/concurrent/TimeUnit;
+      73: ldc2_w        #467                // long 5l
+      76: invokevirtual #460                // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+      79: lcmp
+      80: ifge          102
+      83: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+      86: aload_3
+      87: invokeinterface #271,  2          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;)V
+      92: getstatic     #457                // Field java/util/concurrent/TimeUnit.HOURS:Ljava/util/concurrent/TimeUnit;
+      95: ldc2_w        #465                // long 3l
+      98: invokevirtual #460                // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+     101: lreturn
+     102: lload_1
+     103: getstatic     #462                // Field java/util/concurrent/TimeUnit.DAYS:Ljava/util/concurrent/TimeUnit;
+     106: ldc2_w        #469                // long 30l
+     109: invokevirtual #460                // Method java/util/concurrent/TimeUnit.toMillis:(J)J
+     112: lcmp
+     113: ifge          125
+     116: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+     119: aload_3
+     120: invokeinterface #471,  2          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+     125: ldc2_w        #474                // long -1l
+     128: lreturn
+
+  private void replacePrefix(org.apache.kafka.common.config.AbstractConfig, java.util.Map<java.lang.String, java.lang.Object>, java.lang.String, java.lang.String);
+    Code:
+       0: aload_1
+       1: aload_3
+       2: invokevirtual #476                // Method org/apache/kafka/common/config/AbstractConfig.originalsWithPrefix:(Ljava/lang/String;)Ljava/util/Map;
+       5: astore        5
+       7: aload         5
+       9: aload_2
+      10: aload_3
+      11: aload         4
+      13: invokedynamic #482,  0            // InvokeDynamic #4:accept:(Ljava/util/Map;Ljava/lang/String;Ljava/lang/String;)Ljava/util/function/BiConsumer;
+      18: invokeinterface #486,  2          // InterfaceMethod java/util/Map.forEach:(Ljava/util/function/BiConsumer;)V
+      23: return
+
+  public java.lang.Object get();
+    Code:
+       0: aload_0
+       1: invokevirtual #492                // Method get:()Lorg/apache/kafka/server/license/LicenseTrackingInfoHolder;
+       4: areturn
+
+  public void accept(java.lang.Object);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: checkcast     #200                // class io/confluent/license/LicenseChanged
+       5: invokevirtual #495                // Method accept:(Lio/confluent/license/LicenseChanged;)V
+       8: return
+
+  private static void lambda$replacePrefix$3(java.util.Map, java.lang.String, java.lang.String, java.lang.String, java.lang.Object);
+    Code:
+       0: aload_0
+       1: new           #98                 // class java/lang/StringBuilder
+       4: dup
+       5: invokespecial #100                // Method java/lang/StringBuilder."<init>":()V
+       8: aload_1
+       9: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_3
+      13: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      16: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      19: invokeinterface #498,  2          // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+      24: pop
+      25: aload_0
+      26: new           #98                 // class java/lang/StringBuilder
+      29: dup
+      30: invokespecial #100                // Method java/lang/StringBuilder."<init>":()V
+      33: aload_2
+      34: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      37: aload_3
+      38: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      41: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      44: aload         4
+      46: invokeinterface #502,  3          // InterfaceMethod java/util/Map.putIfAbsent:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      51: pop
+      52: return
+
+  private void lambda$startLicenseStore$2(java.lang.String, boolean, java.lang.String);
+    Code:
+       0: aload_0
+       1: getfield      #76                 // Field licenseStore:Lio/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore;
+       4: invokevirtual #506                // Method io/confluent/license/validator/ConfluentLicenseValidator$KafkaLicenseStore.start:()V
+       7: aload_0
+       8: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+      11: aload_1
+      12: invokevirtual #509                // Method io/confluent/license/LicenseManager.registerOrValidateLicense:(Ljava/lang/String;)Lio/confluent/license/License;
+      15: astore        4
+      17: aload         4
+      19: ifnull        47
+      22: aload_0
+      23: aload         4
+      25: invokespecial #94                 // Method updateLicenseStatus:(Lio/confluent/license/License;)V
+      28: aload         4
+      30: getstatic     #135                // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+      33: invokevirtual #513                // Method io/confluent/license/License.timeRemaining:(Ljava/util/concurrent/TimeUnit;)J
+      36: lstore        5
+      38: aload_0
+      39: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+      42: lload         5
+      44: invokevirtual #517                // Method io/confluent/license/LicenseManager.timeUntilLicenseExpirationMs:(J)V
+      47: goto          116
+      50: astore        4
+      52: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+      55: ldc_w         #520                // String License validation has failed. This means both the stored and configured license was invalid. Starting License Store with invalid license: {}
+      58: aload         4
+      60: invokevirtual #522                // Method io/confluent/license/InvalidLicenseException.getMessage:()Ljava/lang/String;
+      63: invokeinterface #431,  3          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+      68: goto          116
+      71: astore        4
+      73: iload_2
+      74: ifeq          80
+      77: aload         4
+      79: athrow
+      80: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+      83: new           #98                 // class java/lang/StringBuilder
+      86: dup
+      87: invokespecial #100                // Method java/lang/StringBuilder."<init>":()V
+      90: ldc_w         #527                // String Could not start
+      93: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      96: aload_3
+      97: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     100: ldc_w         #529                // String , configured license will be used without storing in license topic
+     103: invokevirtual #103                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     106: invokevirtual #113                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     109: aload         4
+     111: invokeinterface #531,  3          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Throwable;)V
+     116: aload_0
+     117: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+     120: invokevirtual #533                // Method io/confluent/license/LicenseManager.start:()V
+     123: return
+    Exception table:
+       from    to  target type
+           0    47    50   Class io/confluent/license/InvalidLicenseException
+           0    47    71   Class java/lang/Throwable
+
+  private static java.lang.Thread lambda$startLicenseStore$1(java.lang.Runnable);
+    Code:
+       0: new           #534                // class java/lang/Thread
+       3: dup
+       4: aload_0
+       5: ldc_w         #536                // String confluent-license-manager
+       8: invokespecial #538                // Method java/lang/Thread."<init>":(Ljava/lang/Runnable;Ljava/lang/String;)V
+      11: astore_1
+      12: aload_1
+      13: iconst_1
+      14: invokevirtual #541                // Method java/lang/Thread.setDaemon:(Z)V
+      17: aload_1
+      18: areturn
+
+  private java.util.Map lambda$get$0();
+    Code:
+       0: aload_0
+       1: getfield      #27                 // Field licenseManager:Lio/confluent/license/LicenseManager;
+       4: ldc_w         #545                // String
+       7: invokevirtual #509                // Method io/confluent/license/LicenseManager.registerOrValidateLicense:(Ljava/lang/String;)Lio/confluent/license/License;
+      10: astore_1
+      11: new           #547                // class io/confluent/license/validator/ConfluentLicenseValidator$1
+      14: dup
+      15: aload_0
+      16: aload_1
+      17: invokespecial #549                // Method io/confluent/license/validator/ConfluentLicenseValidator$1."<init>":(Lio/confluent/license/validator/ConfluentLicenseValidator;Lio/confluent/license/License;)V
+      20: areturn
+
+  static io.confluent.license.validator.ConfluentLicenseValidator$LicenseStatus access$000(io.confluent.license.validator.ConfluentLicenseValidator);
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field licenseStatus:Lio/confluent/license/validator/ConfluentLicenseValidator$LicenseStatus;
+       4: areturn
+
+  static org.slf4j.Logger access$100();
+    Code:
+       0: getstatic     #1                  // Field log:Lorg/slf4j/Logger;
+       3: areturn
+
+  static {};
+    Code:
+       0: ldc           #2                  // class io/confluent/license/validator/ConfluentLicenseValidator
+       2: invokestatic  #552                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #1                  // Field log:Lorg/slf4j/Logger;
+       8: lconst_1
+       9: invokestatic  #558                // Method java/time/Duration.ofDays:(J)Ljava/time/Duration;
+      12: putstatic     #11                 // Field LICENSE_CHECK_INTERVAL:Ljava/time/Duration;
+      15: return
+}

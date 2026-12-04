@@ -1,0 +1,37 @@
+方法：读取每个 lib/*.jar 的 META-INF/services 和 Manifest，检查插件字节码的反射与资源调用。
+lib/jackson-core-2.16.2.jar META-INF/services/com.fasterxml.jackson.core.JsonFactory: com.fasterxml.jackson.core.JsonFactory
+lib/grpc-netty-1.60.2.jar META-INF/services/io.grpc.ManagedChannelProvider: io.grpc.netty.NettyChannelProvider, io.grpc.netty.UdsNettyChannelProvider
+lib/grpc-netty-1.60.2.jar META-INF/services/io.grpc.ServerProvider: io.grpc.netty.NettyServerProvider
+lib/grpc-netty-1.60.2.jar META-INF/services/io.grpc.NameResolverProvider: io.grpc.netty.UdsNameResolverProvider
+lib/grpc-core-1.60.2.jar META-INF/services/io.grpc.NameResolverProvider: io.grpc.internal.DnsNameResolverProvider
+lib/grpc-core-1.60.2.jar META-INF/services/io.grpc.LoadBalancerProvider: io.grpc.internal.PickFirstLoadBalancerProvider
+lib/netty-common-4.1.118.Final.jar META-INF/services/reactor.blockhound.integration.BlockHoundIntegration: io.netty.util.internal.Hidden$NettyBlockHoundIntegration
+lib/grpc-netty-shaded-1.60.2.jar META-INF/services/io.grpc.ManagedChannelProvider: io.grpc.netty.shaded.io.grpc.netty.NettyChannelProvider, io.grpc.netty.shaded.io.grpc.netty.UdsNettyChannelProvider
+lib/grpc-netty-shaded-1.60.2.jar META-INF/services/io.grpc.ServerProvider: io.grpc.netty.shaded.io.grpc.netty.NettyServerProvider
+lib/grpc-netty-shaded-1.60.2.jar META-INF/services/io.grpc.NameResolverProvider: io.grpc.netty.shaded.io.grpc.netty.UdsNameResolverProvider
+lib/grpc-netty-shaded-1.60.2.jar META-INF/services/reactor.blockhound.integration.BlockHoundIntegration: io.grpc.netty.shaded.io.netty.util.internal.Hidden$NettyBlockHoundIntegration
+lib/grpc-grpclb-1.60.2.jar META-INF/services/io.grpc.NameResolverProvider: io.grpc.grpclb.SecretGrpclbNameResolverProvider$Provider
+lib/grpc-grpclb-1.60.2.jar META-INF/services/io.grpc.LoadBalancerProvider: io.grpc.grpclb.GrpclbLoadBalancerProvider
+lib/grpc-services-1.60.2.jar META-INF/services/io.grpc.LoadBalancerProvider: io.grpc.protobuf.services.internal.HealthCheckingRoundRobinLoadBalancerProvider
+lib/azure-core-http-netty-1.15.7.jar META-INF/services/com.azure.core.http.HttpClientProvider: com.azure.core.http.netty.NettyAsyncHttpClientProvider
+lib/reactor-netty-core-1.0.48.jar META-INF/services/io.micrometer.context.ContextAccessor: reactor.netty.contextpropagation.ChannelContextAccessor
+lib/jna-5.13.0.jar Manifest 启动条目 {'Main-Class': 'com.sun.jna.Native'}
+lib/jackson-databind-2.16.2.jar META-INF/services/com.fasterxml.jackson.core.ObjectCodec: com.fasterxml.jackson.databind.ObjectMapper
+lib/grpc-util-1.60.2.jar META-INF/services/io.grpc.LoadBalancerProvider: io.grpc.util.SecretRoundRobinLoadBalancerProvider$Provider, io.grpc.util.OutlierDetectionLoadBalancerProvider
+lib/jackson-databind-nullable-0.2.6.jar META-INF/services/javax.validation.valueextraction.ValueExtractor: org.openapitools.jackson.nullable.JsonNullableValueExtractor
+lib/jackson-databind-nullable-0.2.6.jar META-INF/services/com.fasterxml.jackson.databind.Module: org.openapitools.jackson.nullable.JsonNullableModule
+lib/jackson-databind-nullable-0.2.6.jar META-INF/services/jakarta.validation.valueextraction.ValueExtractor: org.openapitools.jackson.nullable.JsonNullableJakartaValueExtractor
+lib/grpc-googleapis-1.60.2.jar META-INF/services/io.grpc.NameResolverProvider: io.grpc.googleapis.GoogleCloudToProdExperimentalNameResolverProvider, io.grpc.googleapis.GoogleCloudToProdNameResolverProvider
+lib/jackson-datatype-jsr310-2.16.2.jar META-INF/services/com.fasterxml.jackson.databind.Module: com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
+lib/reactor-core-3.4.41.jar META-INF/services/reactor.blockhound.integration.BlockHoundIntegration: reactor.core.scheduler.ReactorBlockHoundIntegration
+lib/connect-formatters-json-0.2.3.jar META-INF/services/io.confluent.connect.formatter.api.FormatterProvider: io.confluent.connect.formatter.json.JsonFormatterProvider
+lib/confluent-licensing-new-7.5.8-14-ce.jar META-INF/services/org.apache.kafka.server.license.LicenseValidator: io.confluent.license.validator.ConfluentLicenseValidator
+lib/grpc-rls-1.60.2.jar META-INF/services/io.grpc.LoadBalancerProvider: io.grpc.rls.RlsLoadBalancerProvider
+lib/grpc-xds-1.60.2.jar META-INF/services/io.grpc.NameResolverProvider: io.grpc.xds.XdsNameResolverProvider
+lib/grpc-xds-1.60.2.jar META-INF/services/io.grpc.xds.XdsCredentialsProvider: io.grpc.xds.internal.GoogleDefaultXdsCredentialsProvider, io.grpc.xds.internal.InsecureXdsCredentialsProvider, io.grpc.xds.internal.TlsXdsCredentialsProvider
+lib/grpc-xds-1.60.2.jar META-INF/services/io.grpc.LoadBalancerProvider: io.grpc.xds.CdsLoadBalancerProvider, io.grpc.xds.PriorityLoadBalancerProvider, io.grpc.xds.WeightedTargetLoadBalancerProvider, io.grpc.xds.ClusterManagerLoadBalancerProvider, io.grpc.xds.ClusterResolverLoadBalancerProvider, io.grpc.xds.ClusterImplLoadBalancerProvider, io.grpc.xds.LeastRequestLoadBalancerProvider, io.grpc.xds.RingHashLoadBalancerProvider, io.grpc.xds.WrrLocalityLoadBalancerProvider, io.grpc.xds.WeightedRoundRobinLoadBalancerProvider
+原 Plugin JAR 没有 Connector SPI 或 java.lang.Class.forName/Method.invoke 直接调用。
+BehaviorOnError.getNames 使用固定 enum 的 Class.getEnumConstants。
+插件显式 new JsonFormatterProvider，JSON formatter SPI 本身不是插件创建 formatter 的路径。
+源码版本方法调用 Version.forClass。其版本由插件包版本资源读取。
+依赖还带 GraalVM、JNI/Netty 和 gRPC provider 元数据，见依赖扫描。

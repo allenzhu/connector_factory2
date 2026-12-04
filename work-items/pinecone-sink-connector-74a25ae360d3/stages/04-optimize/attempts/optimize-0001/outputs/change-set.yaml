@@ -1,0 +1,30 @@
+schema_version: 1
+before_project_fingerprint: 39c2f9730979941b233ca442bff433788f361ab9969488a200852ded1a003cf6
+after_project_fingerprint: 96a2f9aed8218e6d587e94f2ce33aaa2ac44e739e4edcceca22d18b55d40d6a6
+changes:
+- path: kafka-connect-pinecone-sink/pom.xml
+  action: modified
+  issue_ids: []
+  rationale: 由父 POM 统一维护 Guava、Protobuf 和 SLF4J 版本，保留原依赖作用域。
+  evidence:
+  - evidence/build/dependency-tree-final.log
+  - evidence/build/enforcer-final.log
+- path: kafka-connect-pinecone-sink/src/main/java/io/automq/connect/pinecone/VectorConverter.java
+  action: modified
+  issue_ids: []
+  rationale: 按原字节码恢复纯文本 embedding 回退与 Map 元数据兼容。
+  evidence:
+  - evidence/changes/vector-mapping.md
+  - evidence/tests/before-plain-text.log
+  - evidence/tests/before-map-metadata.log
+  - evidence/tests/after-plain-text.log
+  - evidence/tests/after-map-metadata.log
+- path: pom.xml
+  action: modified
+  issue_ids: []
+  rationale: 固定原生产依赖树选中的版本，使经不同路径引入的传递依赖收敛。
+  evidence:
+  - evidence/build/dependency-tree.log
+  - evidence/build/enforcer.log
+  - evidence/build/enforcer-final.log
+  - evidence/build/dependency-tree-final.log
