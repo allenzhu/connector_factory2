@@ -1,0 +1,13 @@
+schema_version: 1
+status: SUCCEEDED
+summary: JMS Source Connector 13.0.12 的源码恢复、私有工具改写、License 路径移除、包迁移、基线测试迁移与干净构建均已完成。
+source_zip_sha256: 95b304fb1687b9aceacafede14d2ee7e369b944cdebc819ac25e541adf5829ae
+evaluate_attempt: evaluate-0001
+project_root: project/jms-source-connector
+project_fingerprint: 46dcddc615e1ead0af32ee58cb15ff02a507002e3d3893e7d501c102de0835e5
+key_findings:
+  - 两个插件自有 JAR 已分别恢复为 kafka-connect-jms 和 kafka-connect-jms-source-base 源码模块。
+  - connect-utils 的必要类已源码化并迁移到 io.automq，License 专用依赖与入口已移除。
+  - 最终 ZIP 仅保留单一 JMS API，Kafka/SLF4J worker 依赖未打包。
+  - Evaluate 的 10 个 BASELINE_PASSED 场景已完整迁入 Apache Kafka Connect 3.9.1 测试工程。
+issues: []

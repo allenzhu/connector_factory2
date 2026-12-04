@@ -1,0 +1,75 @@
+diff --git a/kafka-connect-s3-source/src/main/java/io/automq/connect/s3/auth/AwsAssumeRoleCredentialsProvider.java b/kafka-connect-s3-source/src/main/java/io/automq/connect/s3/auth/AwsAssumeRoleCredentialsProvider.java
+index 9433cfc..4ac32ee 100644
+--- a/kafka-connect-s3-source/src/main/java/io/automq/connect/s3/auth/AwsAssumeRoleCredentialsProvider.java
++++ b/kafka-connect-s3-source/src/main/java/io/automq/connect/s3/auth/AwsAssumeRoleCredentialsProvider.java
+@@ -102,16 +102,16 @@ org.openrewrite.config.CompositeRecipe
+                 ((StsAssumeRoleCredentialsProvider.Builder)
+                     StsAssumeRoleCredentialsProvider.builder()
+                                                     .stsClient((StsClient) stsClientBuilder.build()))
+-                                                                                 .refreshRequest(assumeRoleRequest)
+-                                                                                 .build();
++                                                                                                     .refreshRequest(assumeRoleRequest)
++                                                                                                     .build();
+         } else {
+             this.basicCredentials = null;
+             this.stsCredentialProvider =
+                 ((StsAssumeRoleCredentialsProvider.Builder)
+                     StsAssumeRoleCredentialsProvider.builder()
+                                                     .stsClient(StsClient.create()))
+-                                                               .refreshRequest(assumeRoleRequest)
+-                                                               .build();
++                                                                                   .refreshRequest(assumeRoleRequest)
++                                                                                   .build();
+         }
+     }
+ 
+
+diff --git a/kafka-connect-s3-source/src/main/java/io/automq/connect/s3/source/S3Storage.java b/kafka-connect-s3-source/src/main/java/io/automq/connect/s3/source/S3Storage.java
+index ca9536f..3e8eec2 100644
+--- a/kafka-connect-s3-source/src/main/java/io/automq/connect/s3/source/S3Storage.java
++++ b/kafka-connect-s3-source/src/main/java/io/automq/connect/s3/source/S3Storage.java
+@@ -305,7 +305,7 @@ org.openrewrite.config.CompositeRecipe
+                         path,
+                         this.config.getDirectoryDelimiter(),
+                         (String) nextToken.get()))
+-                                                          .isTruncated()
++                                                  .isTruncated()
+                     != false
+                     ? objects.nextContinuationToken()
+                     : null);
+
+diff --git a/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java b/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+index 9c5734a..9e36165 100644
+--- a/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
++++ b/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+@@ -119,9 +119,13 @@ org.openrewrite.config.CompositeRecipe
+                                                                       .withEnv("MINIO_ROOT_USER", ACCESS_KEY)
+                                                                       .withEnv("MINIO_ROOT_PASSWORD", SECRET_KEY)
+                                                                       .withExposedPorts(9000)
+-                                                                      .withCommand("server", "/data", "--console-address", ":9001")
++                                                                      .withCommand("server",
++                                                                          "/data",
++                                                                          "--console-address",
++                                                                          ":9001")
+                                                                       .waitingFor(
+-                                                                          Wait.forListeningPort().withStartupTimeout(Duration.ofMinutes(3)));
++                                                                          Wait.forListeningPort()
++                                                                              .withStartupTimeout(Duration.ofMinutes(3)));
+         kafka.start();
+         minio.start();
+         s3 =
+@@ -768,9 +772,11 @@
+                                                                                   .withNetworkAliases("connect")
+                                                                                   .withExposedPorts(8083)
+                                                                                   .withCopyFileToContainer(
+-                                                                                      MountableFile.forHostPath(pluginRoot), "/opt/connectors/s3-source")
++                                                                                      MountableFile.forHostPath(pluginRoot),
++                                                                                      "/opt/connectors/s3-source")
+                                                                                   .withCopyToContainer(
+-                                                                                      Transferable.of(properties.getBytes(UTF_8), 0644),
++                                                                                      Transferable.of(properties.getBytes(UTF_8),
++                                                                                          0644),
+                                                                                       "/opt/evaluate/connect-distributed.properties")
+                                                                                   .withCommand(
+                                                                                       "/bin/bash",
+

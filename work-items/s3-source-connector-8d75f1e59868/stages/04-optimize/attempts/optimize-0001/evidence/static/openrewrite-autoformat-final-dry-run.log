@@ -1,0 +1,370 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] s3-source-connector                                                [pom]
+[INFO] connect-utils                                                      [jar]
+[INFO] cloud-storage-source-common                                        [jar]
+[INFO] kafka-connect-parquet-formatter                                    [jar]
+[INFO] kafka-connect-s3-source                                            [jar]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] distribution                                                       [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] ---------------< io.automq.connect:s3-source-connector >----------------
+[INFO] Building s3-source-connector 3.1.9                                 [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRunNoFork (default-cli) @ s3-source-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:s3-source-connector:3.1.9
+[INFO] 
+[INFO] ------------------< io.automq.connect:connect-utils >-------------------
+[INFO] Building connect-utils 0.6.8                                       [2/8]
+[INFO]   from connect-utils/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRunNoFork (default-cli) @ connect-utils ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:connect-utils:0.6.8
+[INFO] 
+[INFO] -----------< io.automq.connect:cloud-storage-source-common >------------
+[INFO] Building cloud-storage-source-common 3.1.9                         [3/8]
+[INFO]   from cloud-storage-source-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRunNoFork (default-cli) @ cloud-storage-source-common ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:cloud-storage-source-common:3.1.9
+[INFO] 
+[INFO] ---------< io.automq.connect:kafka-connect-parquet-formatter >----------
+[INFO] Building kafka-connect-parquet-formatter 3.1.9                     [4/8]
+[INFO]   from kafka-connect-parquet-formatter/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRunNoFork (default-cli) @ kafka-connect-parquet-formatter ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-parquet-formatter:3.1.9
+[INFO] 
+[INFO] -------------< io.automq.connect:kafka-connect-s3-source >--------------
+[INFO] Building kafka-connect-s3-source 3.1.9                             [5/8]
+[INFO]   from kafka-connect-s3-source/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRunNoFork (default-cli) @ kafka-connect-s3-source ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-s3-source:3.1.9
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-storage-core >------------
+[INFO] Building kafka-connect-storage-core 11.2.37                        [6/8]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRunNoFork (default-cli) @ kafka-connect-storage-core ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-storage-core:11.2.37
+[INFO] 
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 3.1.9                                        [7/8]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRunNoFork (default-cli) @ distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:distribution:3.1.9
+[INFO] 
+[INFO] --------------------< io.automq.connect:e2e-tests >---------------------
+[INFO] Building e2e-tests 3.1.9                                           [8/8]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:dryRunNoFork (default-cli) @ e2e-tests ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [s3-source-connector] Resolving Poms...
+[INFO] Project [s3-source-connector] Parsing source files
+[INFO] Project [connect-utils] Parsing source files
+[INFO] Project [cloud-storage-source-common] Parsing source files
+[INFO] Project [kafka-connect-parquet-formatter] Parsing source files
+[INFO] Project [kafka-connect-s3-source] Parsing source files
+[INFO] Project [kafka-connect-storage-core] Parsing source files
+[INFO] Project [distribution] Parsing source files
+[INFO] Project [e2e-tests] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] The recipe produced 7 warning(s). Please report this to the recipe author.
+[WARNING] Run with `--debug` or `-Drewrite.exportDatatables=true` to see all warnings.
+org.openrewrite.internal.RecipeRunException: java.lang.IllegalArgumentException: The child was not found in the sourceFile. Are you sure the passed in cursor's value contains the child and you are not searching for a mutated element in a non-mutated Cursor value?
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:269)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitForLoop (JavaVisitor.java:660)
+    at org.openrewrite.java.JavaIsoVisitor.visitForLoop (JavaIsoVisitor.java:169)
+    at org.openrewrite.java.JavaIsoVisitor.visitForLoop (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ForLoop.acceptJava (J.java:2442)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitMethodDeclaration (JavaVisitor.java:879)
+    at org.openrewrite.java.JavaIsoVisitor.visitMethodDeclaration (JavaIsoVisitor.java:234)
+    at org.openrewrite.java.JavaIsoVisitor.visitMethodDeclaration (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$MethodDeclaration.acceptJava (J.java:4078)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitClassDeclaration (JavaVisitor.java:508)
+    at org.openrewrite.java.JavaIsoVisitor.visitClassDeclaration (JavaIsoVisitor.java:108)
+    at org.openrewrite.java.JavaIsoVisitor.visitClassDeclaration (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ClassDeclaration.acceptJava (J.java:1382)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.lambda$visitCompilationUnit$9 (JavaVisitor.java:520)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitCompilationUnit (JavaVisitor.java:520)
+    at org.openrewrite.java.JavaIsoVisitor.visitCompilationUnit (JavaIsoVisitor.java:113)
+    at org.openrewrite.java.JavaIsoVisitor.visitCompilationUnit (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$CompilationUnit.acceptJava (J.java:1664)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:154)
+    at org.openrewrite.TreeVisitor.visitNonNull (TreeVisitor.java:173)
+    at org.openrewrite.java.format.AutoFormatVisitor.visit (AutoFormatVisitor.java:67)
+    at org.openrewrite.java.format.AutoFormatVisitor.visit (AutoFormatVisitor.java:34)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSource$9 (RecipeRunCycle.java:454)
+    at org.openrewrite.table.RecipeRunStats$PhaseTimer.recordTimed (RecipeRunStats.java:141)
+    at org.openrewrite.table.RecipeRunStats$RecipeTimers.recordEdit (RecipeRunStats.java:129)
+    at org.openrewrite.table.RecipeRunStats.recordEdit (RecipeRunStats.java:60)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSource$10 (RecipeRunCycle.java:450)
+    at org.openrewrite.scheduling.RecipeStack.reduce (RecipeStack.java:73)
+    at org.openrewrite.scheduling.RecipeRunCycle.editSource (RecipeRunCycle.java:360)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSources$8 (RecipeRunCycle.java:332)
+    at org.openrewrite.internal.InMemoryLargeSourceSet.lambda$edit$0 (InMemoryLargeSourceSet.java:86)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.internal.InMemoryLargeSourceSet.edit (InMemoryLargeSourceSet.java:85)
+    at org.openrewrite.scheduling.RecipeRunCycle.editSources (RecipeRunCycle.java:332)
+    at org.openrewrite.RecipeScheduler.runRecipeCycles (RecipeScheduler.java:108)
+    at org.openrewrite.RecipeScheduler.scheduleRun (RecipeScheduler.java:63)
+    at org.openrewrite.Recipe.run (Recipe.java:516)
+    at org.openrewrite.Recipe.run (Recipe.java:512)
+    at org.openrewrite.Recipe.run (Recipe.java:508)
+    at org.openrewrite.maven.AbstractRewriteBaseRunMojo.runRecipe (AbstractRewriteBaseRunMojo.java:257)
+    at org.openrewrite.maven.AbstractRewriteBaseRunMojo.listResults (AbstractRewriteBaseRunMojo.java:158)
+    at org.openrewrite.maven.AbstractRewriteDryRunMojo.execute (AbstractRewriteDryRunMojo.java:74)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:77)
+    at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:568)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+Caused by: java.lang.IllegalArgumentException: The child was not found in the sourceFile. Are you sure the passed in cursor's value contains the child and you are not searching for a mutated element in a non-mutated Cursor value?
+    at org.openrewrite.java.service.SourcePositionService.positionOfChild (SourcePositionService.java:434)
+    at org.openrewrite.java.service.SourcePositionService.columnsOf (SourcePositionService.java:108)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.shouldWrap (WrappingAndBracesVisitor.java:565)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:183)
+    at org.openrewrite.java.JavaVisitor.lambda$visitForControl$12 (JavaVisitor.java:668)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitForControl (JavaVisitor.java:668)
+    at org.openrewrite.java.JavaIsoVisitor.visitForControl (JavaIsoVisitor.java:174)
+    at org.openrewrite.java.JavaIsoVisitor.visitForControl (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ForLoop$Control.acceptJava (J.java:2505)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitForLoop (JavaVisitor.java:660)
+    at org.openrewrite.java.JavaIsoVisitor.visitForLoop (JavaIsoVisitor.java:169)
+    at org.openrewrite.java.JavaIsoVisitor.visitForLoop (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ForLoop.acceptJava (J.java:2442)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitMethodDeclaration (JavaVisitor.java:879)
+    at org.openrewrite.java.JavaIsoVisitor.visitMethodDeclaration (JavaIsoVisitor.java:234)
+    at org.openrewrite.java.JavaIsoVisitor.visitMethodDeclaration (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$MethodDeclaration.acceptJava (J.java:4078)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitRightPadded (JavaVisitor.java:1350)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitRightPadded (WrappingAndBracesVisitor.java:238)
+    at org.openrewrite.java.JavaVisitor.lambda$visitBlock$4 (JavaVisitor.java:426)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitBlock (JavaVisitor.java:425)
+    at org.openrewrite.java.JavaIsoVisitor.visitBlock (JavaIsoVisitor.java:88)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:445)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visitBlock (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.java.tree.J$Block.acceptJava (J.java:833)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.visitClassDeclaration (JavaVisitor.java:508)
+    at org.openrewrite.java.JavaIsoVisitor.visitClassDeclaration (JavaIsoVisitor.java:108)
+    at org.openrewrite.java.JavaIsoVisitor.visitClassDeclaration (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$ClassDeclaration.acceptJava (J.java:1382)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visitAndCast (TreeVisitor.java:328)
+    at org.openrewrite.java.JavaVisitor.lambda$visitCompilationUnit$9 (JavaVisitor.java:520)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.java.JavaVisitor.visitCompilationUnit (JavaVisitor.java:520)
+    at org.openrewrite.java.JavaIsoVisitor.visitCompilationUnit (JavaIsoVisitor.java:113)
+    at org.openrewrite.java.JavaIsoVisitor.visitCompilationUnit (JavaIsoVisitor.java:30)
+    at org.openrewrite.java.tree.J$CompilationUnit.acceptJava (J.java:1664)
+    at org.openrewrite.java.tree.J.accept (J.java:55)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:242)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:461)
+    at org.openrewrite.java.format.WrappingAndBracesVisitor.visit (WrappingAndBracesVisitor.java:48)
+    at org.openrewrite.TreeVisitor.visit (TreeVisitor.java:154)
+    at org.openrewrite.TreeVisitor.visitNonNull (TreeVisitor.java:173)
+    at org.openrewrite.java.format.AutoFormatVisitor.visit (AutoFormatVisitor.java:67)
+    at org.openrewrite.java.format.AutoFormatVisitor.visit (AutoFormatVisitor.java:34)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSource$9 (RecipeRunCycle.java:454)
+    at org.openrewrite.table.RecipeRunStats$PhaseTimer.recordTimed (RecipeRunStats.java:141)
+    at org.openrewrite.table.RecipeRunStats$RecipeTimers.recordEdit (RecipeRunStats.java:129)
+    at org.openrewrite.table.RecipeRunStats.recordEdit (RecipeRunStats.java:60)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSource$10 (RecipeRunCycle.java:450)
+    at org.openrewrite.scheduling.RecipeStack.reduce (RecipeStack.java:73)
+    at org.openrewrite.scheduling.RecipeRunCycle.editSource (RecipeRunCycle.java:360)
+    at org.openrewrite.scheduling.RecipeRunCycle.lambda$editSources$8 (RecipeRunCycle.java:332)
+    at org.openrewrite.internal.InMemoryLargeSourceSet.lambda$edit$0 (InMemoryLargeSourceSet.java:86)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:245)
+    at org.openrewrite.internal.ListUtils.map (ListUtils.java:269)
+    at org.openrewrite.internal.InMemoryLargeSourceSet.edit (InMemoryLargeSourceSet.java:85)
+    at org.openrewrite.scheduling.RecipeRunCycle.editSources (RecipeRunCycle.java:332)
+    at org.openrewrite.RecipeScheduler.runRecipeCycles (RecipeScheduler.java:108)
+    at org.openrewrite.RecipeScheduler.scheduleRun (RecipeScheduler.java:63)
+    at org.openrewrite.Recipe.run (Recipe.java:516)
+    at org.openrewrite.Recipe.run (Recipe.java:512)
+    at org.openrewrite.Recipe.run (Recipe.java:508)
+    at org.openrewrite.maven.AbstractRewriteBaseRunMojo.runRecipe (AbstractRewriteBaseRunMojo.java:257)
+    at org.openrewrite.maven.AbstractRewriteBaseRunMojo.listResults (AbstractRewriteBaseRunMojo.java:158)
+    at org.openrewrite.maven.AbstractRewriteDryRunMojo.execute (AbstractRewriteDryRunMojo.java:74)
+    at org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo (DefaultBuildPluginManager.java:126)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 (MojoExecutor.java:328)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.doExecute (MojoExecutor.java:316)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:212)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:174)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.access$000 (MojoExecutor.java:75)
+    at org.apache.maven.lifecycle.internal.MojoExecutor$1.run (MojoExecutor.java:162)
+    at org.apache.maven.plugin.DefaultMojosExecutionStrategy.execute (DefaultMojosExecutionStrategy.java:39)
+    at org.apache.maven.lifecycle.internal.MojoExecutor.execute (MojoExecutor.java:159)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:105)
+    at org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject (LifecycleModuleBuilder.java:73)
+    at org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build (SingleThreadedBuilder.java:53)
+    at org.apache.maven.lifecycle.internal.LifecycleStarter.execute (LifecycleStarter.java:118)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:261)
+    at org.apache.maven.DefaultMaven.doExecute (DefaultMaven.java:173)
+    at org.apache.maven.DefaultMaven.execute (DefaultMaven.java:101)
+    at org.apache.maven.cli.MavenCli.execute (MavenCli.java:906)
+    at org.apache.maven.cli.MavenCli.doMain (MavenCli.java:283)
+    at org.apache.maven.cli.MavenCli.main (MavenCli.java:206)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0 (Native Method)
+    at jdk.internal.reflect.NativeMethodAccessorImpl.invoke (NativeMethodAccessorImpl.java:77)
+    at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke (DelegatingMethodAccessorImpl.java:43)
+    at java.lang.reflect.Method.invoke (Method.java:568)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced (Launcher.java:255)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.launch (Launcher.java:201)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode (Launcher.java:361)
+    at org.codehaus.plexus.classworlds.launcher.Launcher.main (Launcher.java:314)
+[INFO] Applying recipes would make no changes. No patch file generated.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] s3-source-connector 3.1.9 .......................... SUCCESS [  0.276 s]
+[INFO] connect-utils 0.6.8 ................................ SUCCESS [  0.010 s]
+[INFO] cloud-storage-source-common 3.1.9 .................. SUCCESS [  0.235 s]
+[INFO] kafka-connect-parquet-formatter 3.1.9 .............. SUCCESS [  0.112 s]
+[INFO] kafka-connect-s3-source 3.1.9 ...................... SUCCESS [  0.057 s]
+[INFO] kafka-connect-storage-core 11.2.37 ................. SUCCESS [  0.003 s]
+[INFO] distribution 3.1.9 ................................. SUCCESS [  0.019 s]
+[INFO] e2e-tests 3.1.9 .................................... SUCCESS [  9.327 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  10.154 s
+[INFO] Finished at: 2026-10-03T14:37:17+08:00
+[INFO] ------------------------------------------------------------------------

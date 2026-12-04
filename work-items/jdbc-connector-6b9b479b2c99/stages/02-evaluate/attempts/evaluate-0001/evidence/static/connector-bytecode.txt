@@ -1,0 +1,776 @@
+Compiled from "JdbcSinkConnector.java"
+public class io.confluent.connect.jdbc.JdbcSinkConnector extends org.apache.kafka.connect.sink.SinkConnector {
+  private static final org.slf4j.Logger log;
+
+  private java.util.Map<java.lang.String, java.lang.String> configProps;
+
+  public io.confluent.connect.jdbc.JdbcSinkConnector();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method org/apache/kafka/connect/sink/SinkConnector."<init>":()V
+       4: return
+
+  public java.lang.Class<? extends org.apache.kafka.connect.connector.Task> taskClass();
+    Code:
+       0: ldc           #2                  // class io/confluent/connect/jdbc/sink/JdbcSinkTask
+       2: areturn
+
+  public java.util.List<java.util.Map<java.lang.String, java.lang.String>> taskConfigs(int);
+    Code:
+       0: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+       3: ldc           #4                  // String Setting task configurations for {} workers.
+       5: iload_1
+       6: invokestatic  #5                  // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+       9: invokeinterface #6,  3            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      14: new           #7                  // class java/util/ArrayList
+      17: dup
+      18: iload_1
+      19: invokespecial #8                  // Method java/util/ArrayList."<init>":(I)V
+      22: astore_2
+      23: iconst_0
+      24: istore_3
+      25: iload_3
+      26: iload_1
+      27: if_icmpge     47
+      30: aload_2
+      31: aload_0
+      32: getfield      #9                  // Field configProps:Ljava/util/Map;
+      35: invokeinterface #10,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+      40: pop
+      41: iinc          3, 1
+      44: goto          25
+      47: aload_2
+      48: areturn
+
+  public void start(java.util.Map<java.lang.String, java.lang.String>);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #9                  // Field configProps:Ljava/util/Map;
+       5: return
+
+  public void stop();
+    Code:
+       0: return
+
+  public org.apache.kafka.common.config.ConfigDef config();
+    Code:
+       0: getstatic     #11                 // Field io/confluent/connect/jdbc/sink/JdbcSinkConfig.CONFIG_DEF:Lorg/apache/kafka/common/config/ConfigDef;
+       3: areturn
+
+  public org.apache.kafka.common.config.Config validate(java.util.Map<java.lang.String, java.lang.String>);
+    Code:
+       0: new           #12                 // class io/confluent/connect/jdbc/validation/JdbcSinkConnectorValidation
+       3: dup
+       4: aload_1
+       5: invokespecial #13                 // Method io/confluent/connect/jdbc/validation/JdbcSinkConnectorValidation."<init>":(Ljava/util/Map;)V
+       8: invokevirtual #14                 // Method io/confluent/connect/jdbc/validation/JdbcSinkConnectorValidation.validate:()Lorg/apache/kafka/common/config/Config;
+      11: areturn
+
+  public java.lang.String version();
+    Code:
+       0: invokestatic  #15                 // Method io/confluent/connect/jdbc/util/Version.getVersion:()Ljava/lang/String;
+       3: areturn
+
+  static {};
+    Code:
+       0: ldc           #16                 // class io/confluent/connect/jdbc/JdbcSinkConnector
+       2: invokestatic  #17                 // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #3                  // Field log:Lorg/slf4j/Logger;
+       8: return
+}
+
+--- source connector ---
+Compiled from "JdbcSourceConnector.java"
+public class io.confluent.connect.jdbc.JdbcSourceConnector extends org.apache.kafka.connect.source.SourceConnector {
+  private static final org.slf4j.Logger log;
+
+  private static final long MAX_TIMEOUT;
+
+  private java.util.Map<java.lang.String, java.lang.String> configProperties;
+
+  private io.confluent.connect.jdbc.source.JdbcSourceConnectorConfig config;
+
+  private io.confluent.connect.jdbc.util.CachedConnectionProvider cachedConnectionProvider;
+
+  private io.confluent.connect.jdbc.source.TableMonitorThread tableMonitorThread;
+
+  private io.confluent.connect.jdbc.dialect.DatabaseDialect dialect;
+
+  public io.confluent.connect.jdbc.JdbcSourceConnector();
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method org/apache/kafka/connect/source/SourceConnector."<init>":()V
+       4: return
+
+  public java.lang.String version();
+    Code:
+       0: invokestatic  #2                  // Method io/confluent/connect/jdbc/util/Version.getVersion:()Ljava/lang/String;
+       3: areturn
+
+  public void start(java.util.Map<java.lang.String, java.lang.String>) throws org.apache.kafka.connect.errors.ConnectException;
+    Code:
+       0: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+       3: ldc           #4                  // String Starting JDBC Source Connector
+       5: invokeinterface #5,  2            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      10: aload_0
+      11: aload_1
+      12: putfield      #6                  // Field configProperties:Ljava/util/Map;
+      15: aload_0
+      16: new           #7                  // class io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig
+      19: dup
+      20: aload_0
+      21: getfield      #6                  // Field configProperties:Ljava/util/Map;
+      24: invokespecial #8                  // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig."<init>":(Ljava/util/Map;)V
+      27: putfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+      30: goto          45
+      33: astore_2
+      34: new           #11                 // class org/apache/kafka/connect/errors/ConnectException
+      37: dup
+      38: ldc           #12                 // String Couldn\'t start JdbcSourceConnector due to configuration error
+      40: aload_2
+      41: invokespecial #13                 // Method org/apache/kafka/connect/errors/ConnectException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+      44: athrow
+      45: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+      48: ldc           #14                 // String Table include list: {}
+      50: aload_0
+      51: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+      54: invokevirtual #15                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.tableIncludeListRegexes:()Ljava/util/List;
+      57: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      62: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+      65: ldc           #17                 // String Table exclude list: {}
+      67: aload_0
+      68: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+      71: invokevirtual #18                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.tableExcludeListRegexes:()Ljava/util/List;
+      74: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+      79: aload_0
+      80: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+      83: ldc           #19                 // String connection.url
+      85: invokevirtual #20                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getString:(Ljava/lang/String;)Ljava/lang/String;
+      88: astore_2
+      89: aload_0
+      90: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+      93: ldc           #21                 // String connection.attempts
+      95: invokevirtual #22                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getInt:(Ljava/lang/String;)Ljava/lang/Integer;
+      98: invokevirtual #23                 // Method java/lang/Integer.intValue:()I
+     101: istore_3
+     102: aload_0
+     103: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     106: ldc           #24                 // String connection.backoff.ms
+     108: invokevirtual #25                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getLong:(Ljava/lang/String;)Ljava/lang/Long;
+     111: invokevirtual #26                 // Method java/lang/Long.longValue:()J
+     114: lstore        4
+     116: aload_0
+     117: aload_2
+     118: aload_0
+     119: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     122: invokestatic  #27                 // Method io/confluent/connect/jdbc/dialect/DatabaseDialects.findBestFor:(Ljava/lang/String;Lorg/apache/kafka/common/config/AbstractConfig;)Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     125: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     128: aload_0
+     129: aload_0
+     130: iload_3
+     131: lload         4
+     133: invokevirtual #29                 // Method connectionProvider:(IJ)Lio/confluent/connect/jdbc/util/CachedConnectionProvider;
+     136: putfield      #30                 // Field cachedConnectionProvider:Lio/confluent/connect/jdbc/util/CachedConnectionProvider;
+     139: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     142: ldc           #31                 // String Cached Connection Provider created
+     144: invokeinterface #5,  2            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+     149: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     152: ldc           #32                 // String Initial connection attempt with the database.
+     154: invokeinterface #5,  2            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+     159: aload_0
+     160: getfield      #30                 // Field cachedConnectionProvider:Lio/confluent/connect/jdbc/util/CachedConnectionProvider;
+     163: invokevirtual #33                 // Method io/confluent/connect/jdbc/util/CachedConnectionProvider.getConnection:()Ljava/sql/Connection;
+     166: pop
+     167: aload_0
+     168: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     171: ldc           #34                 // String table.poll.interval.ms
+     173: invokevirtual #25                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getLong:(Ljava/lang/String;)Ljava/lang/Long;
+     176: invokevirtual #26                 // Method java/lang/Long.longValue:()J
+     179: lstore        6
+     181: aload_0
+     182: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     185: ldc           #35                 // String table.monitoring.startup.polling.limit.ms
+     187: invokevirtual #25                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getLong:(Ljava/lang/String;)Ljava/lang/Long;
+     190: invokevirtual #26                 // Method java/lang/Long.longValue:()J
+     193: lstore        8
+     195: aload_0
+     196: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     199: ldc           #36                 // String table.whitelist
+     201: invokevirtual #37                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getList:(Ljava/lang/String;)Ljava/util/List;
+     204: astore        10
+     206: aload         10
+     208: invokeinterface #38,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+     213: ifeq          220
+     216: aconst_null
+     217: goto          229
+     220: new           #39                 // class java/util/HashSet
+     223: dup
+     224: aload         10
+     226: invokespecial #40                 // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+     229: astore        11
+     231: aload_0
+     232: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     235: ldc           #41                 // String table.blacklist
+     237: invokevirtual #37                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getList:(Ljava/lang/String;)Ljava/util/List;
+     240: astore        12
+     242: aload         12
+     244: invokeinterface #38,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+     249: ifeq          256
+     252: aconst_null
+     253: goto          265
+     256: new           #39                 // class java/util/HashSet
+     259: dup
+     260: aload         12
+     262: invokespecial #40                 // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+     265: astore        13
+     267: aload_0
+     268: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     271: invokevirtual #15                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.tableIncludeListRegexes:()Ljava/util/List;
+     274: astore        14
+     276: aload         14
+     278: invokeinterface #38,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+     283: ifeq          290
+     286: aconst_null
+     287: goto          299
+     290: new           #39                 // class java/util/HashSet
+     293: dup
+     294: aload         14
+     296: invokespecial #40                 // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+     299: astore        15
+     301: aload_0
+     302: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     305: invokevirtual #18                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.tableExcludeListRegexes:()Ljava/util/List;
+     308: astore        16
+     310: aload         16
+     312: invokeinterface #38,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+     317: ifeq          324
+     320: aconst_null
+     321: goto          333
+     324: new           #39                 // class java/util/HashSet
+     327: dup
+     328: aload         16
+     330: invokespecial #40                 // Method java/util/HashSet."<init>":(Ljava/util/Collection;)V
+     333: astore        17
+     335: aload_0
+     336: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     339: invokevirtual #42                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getQuery:()Ljava/util/Optional;
+     342: invokevirtual #43                 // Method java/util/Optional.isPresent:()Z
+     345: ifeq          395
+     348: aload         11
+     350: ifnonnull     368
+     353: aload         13
+     355: ifnonnull     368
+     358: aload         15
+     360: ifnonnull     368
+     363: aload         17
+     365: ifnull        390
+     368: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     371: ldc           #44                 // String Configuration error: {} is set, but table filtering options are also specified. These settings cannot be used together.
+     373: ldc           #45                 // String query
+     375: invokeinterface #46,  3           // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;)V
+     380: new           #11                 // class org/apache/kafka/connect/errors/ConnectException
+     383: dup
+     384: ldc           #47                 // String query may not be combined with whole-table copying settings.
+     386: invokespecial #48                 // Method org/apache/kafka/connect/errors/ConnectException."<init>":(Ljava/lang/String;)V
+     389: athrow
+     390: invokestatic  #49                 // Method java/util/Collections.emptySet:()Ljava/util/Set;
+     393: astore        11
+     395: aload_0
+     396: new           #50                 // class io/confluent/connect/jdbc/source/TableMonitorThread
+     399: dup
+     400: aload_0
+     401: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     404: aload_0
+     405: getfield      #30                 // Field cachedConnectionProvider:Lio/confluent/connect/jdbc/util/CachedConnectionProvider;
+     408: aload_0
+     409: getfield      #51                 // Field context:Lorg/apache/kafka/connect/connector/ConnectorContext;
+     412: lload         8
+     414: lload         6
+     416: aload         11
+     418: aload         13
+     420: aload         15
+     422: aload         17
+     424: getstatic     #52                 // Field org/apache/kafka/common/utils/Time.SYSTEM:Lorg/apache/kafka/common/utils/Time;
+     427: invokespecial #53                 // Method io/confluent/connect/jdbc/source/TableMonitorThread."<init>":(Lio/confluent/connect/jdbc/dialect/DatabaseDialect;Lio/confluent/connect/jdbc/util/ConnectionProvider;Lorg/apache/kafka/connect/connector/ConnectorContext;JJLjava/util/Set;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;Lorg/apache/kafka/common/utils/Time;)V
+     430: putfield      #54                 // Field tableMonitorThread:Lio/confluent/connect/jdbc/source/TableMonitorThread;
+     433: aload_0
+     434: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+     437: invokevirtual #42                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getQuery:()Ljava/util/Optional;
+     440: invokevirtual #43                 // Method java/util/Optional.isPresent:()Z
+     443: ifne          463
+     446: aload_0
+     447: getfield      #54                 // Field tableMonitorThread:Lio/confluent/connect/jdbc/source/TableMonitorThread;
+     450: invokevirtual #55                 // Method io/confluent/connect/jdbc/source/TableMonitorThread.start:()V
+     453: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     456: ldc           #56                 // String Starting Table Monitor Thread
+     458: invokeinterface #5,  2            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+     463: return
+    Exception table:
+       from    to  target type
+          10    30    33   Class org/apache/kafka/common/config/ConfigException
+
+  protected io.confluent.connect.jdbc.util.CachedConnectionProvider connectionProvider(int, long);
+    Code:
+       0: new           #57                 // class io/confluent/connect/jdbc/util/CachedConnectionProvider
+       3: dup
+       4: aload_0
+       5: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+       8: iload_1
+       9: lload_2
+      10: invokespecial #58                 // Method io/confluent/connect/jdbc/util/CachedConnectionProvider."<init>":(Lio/confluent/connect/jdbc/util/ConnectionProvider;IJ)V
+      13: areturn
+
+  public java.lang.Class<? extends org.apache.kafka.connect.connector.Task> taskClass();
+    Code:
+       0: ldc           #59                 // class io/confluent/connect/jdbc/source/JdbcSourceTask
+       2: areturn
+
+  public org.apache.kafka.common.config.Config validate(java.util.Map<java.lang.String, java.lang.String>);
+    Code:
+       0: new           #60                 // class io/confluent/connect/jdbc/validation/JdbcSourceConnectorValidation
+       3: dup
+       4: aload_1
+       5: invokespecial #61                 // Method io/confluent/connect/jdbc/validation/JdbcSourceConnectorValidation."<init>":(Ljava/util/Map;)V
+       8: invokevirtual #62                 // Method io/confluent/connect/jdbc/validation/JdbcSourceConnectorValidation.validate:()Lorg/apache/kafka/common/config/Config;
+      11: areturn
+
+  public java.util.List<java.util.Map<java.lang.String, java.lang.String>> taskConfigs(int);
+    Code:
+       0: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+       3: ldc           #63                 // String Starting with the task Configuration method.
+       5: invokeinterface #5,  2            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      10: aload_0
+      11: getfield      #9                  // Field config:Lio/confluent/connect/jdbc/source/JdbcSourceConnectorConfig;
+      14: invokevirtual #42                 // Method io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.getQuery:()Ljava/util/Optional;
+      17: invokevirtual #43                 // Method java/util/Optional.isPresent:()Z
+      20: ifeq          84
+      23: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+      26: ldc           #64                 // String Custom query provided, generating task configuration for the query
+      28: invokeinterface #5,  2            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      33: new           #65                 // class java/util/HashMap
+      36: dup
+      37: aload_0
+      38: getfield      #6                  // Field configProperties:Ljava/util/Map;
+      41: invokespecial #66                 // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+      44: astore_3
+      45: aload_3
+      46: ldc           #68                 // String tables
+      48: ldc           #69                 // String
+      50: invokeinterface #70,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      55: pop
+      56: aload_3
+      57: ldc           #71                 // String tables.fetched
+      59: ldc           #72                 // String true
+      61: invokeinterface #70,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+      66: pop
+      67: aload_3
+      68: invokestatic  #73                 // Method java/util/Collections.singletonList:(Ljava/lang/Object;)Ljava/util/List;
+      71: astore_2
+      72: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+      75: ldc           #74                 // String Producing task configs with custom query
+      77: invokeinterface #75,  2           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;)V
+      82: aload_2
+      83: areturn
+      84: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+      87: ldc           #76                 // String No custom query provided, generating task configurations for tables
+      89: invokeinterface #5,  2            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      94: aload_0
+      95: getfield      #54                 // Field tableMonitorThread:Lio/confluent/connect/jdbc/source/TableMonitorThread;
+      98: invokevirtual #77                 // Method io/confluent/connect/jdbc/source/TableMonitorThread.tables:()Ljava/util/List;
+     101: astore_3
+     102: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     105: ldc           #78                 // String Current tables from tableMonitorThread: {}
+     107: aload_3
+     108: invokeinterface #79,  3           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;)V
+     113: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     116: ldc           #80                 // String Number of tables found: {}
+     118: aload_3
+     119: ifnull        131
+     122: aload_3
+     123: invokeinterface #81,  1           // InterfaceMethod java/util/List.size:()I
+     128: goto          132
+     131: iconst_0
+     132: invokestatic  #82                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     135: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+     140: aload_3
+     141: ifnull        153
+     144: aload_3
+     145: invokeinterface #38,  1           // InterfaceMethod java/util/List.isEmpty:()Z
+     150: ifeq          260
+     153: new           #83                 // class java/util/ArrayList
+     156: dup
+     157: iconst_1
+     158: invokespecial #84                 // Method java/util/ArrayList."<init>":(I)V
+     161: astore_2
+     162: new           #65                 // class java/util/HashMap
+     165: dup
+     166: aload_0
+     167: getfield      #6                  // Field configProperties:Ljava/util/Map;
+     170: invokespecial #66                 // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+     173: astore        4
+     175: aload         4
+     177: ldc           #68                 // String tables
+     179: ldc           #69                 // String
+     181: invokeinterface #70,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     186: pop
+     187: aload_3
+     188: ifnonnull     216
+     191: aload         4
+     193: ldc           #71                 // String tables.fetched
+     195: ldc           #85                 // String false
+     197: invokeinterface #70,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     202: pop
+     203: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     206: ldc           #86                 // String The connector has not been able to read the list of tables from the database yet.
+     208: invokeinterface #87,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+     213: goto          248
+     216: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     219: ldc           #88                 // String currentTables is empty - no tables found after fetch
+     221: invokeinterface #75,  2           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;)V
+     226: aload         4
+     228: ldc           #71                 // String tables.fetched
+     230: ldc           #72                 // String true
+     232: invokeinterface #70,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     237: pop
+     238: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     241: ldc           #89                 // String No tables were found so there\'s no work to be done.
+     243: invokeinterface #87,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+     248: aload_2
+     249: aload         4
+     251: invokeinterface #90,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     256: pop
+     257: goto          475
+     260: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     263: ldc           #91                 // String Found {} tables to process
+     265: aload_3
+     266: invokeinterface #81,  1           // InterfaceMethod java/util/List.size:()I
+     271: invokestatic  #82                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     274: invokeinterface #79,  3           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;)V
+     279: aload_3
+     280: invokeinterface #81,  1           // InterfaceMethod java/util/List.size:()I
+     285: iload_1
+     286: invokestatic  #92                 // Method java/lang/Math.min:(II)I
+     289: istore        4
+     291: aload_3
+     292: iload         4
+     294: invokestatic  #93                 // Method org/apache/kafka/connect/util/ConnectorUtils.groupPartitions:(Ljava/util/List;I)Ljava/util/List;
+     297: astore        5
+     299: new           #83                 // class java/util/ArrayList
+     302: dup
+     303: aload         5
+     305: invokeinterface #81,  1           // InterfaceMethod java/util/List.size:()I
+     310: invokespecial #84                 // Method java/util/ArrayList."<init>":(I)V
+     313: astore_2
+     314: aload         5
+     316: invokeinterface #94,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+     321: astore        6
+     323: aload         6
+     325: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+     330: ifeq          440
+     333: aload         6
+     335: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+     340: checkcast     #97                 // class java/util/List
+     343: astore        7
+     345: new           #65                 // class java/util/HashMap
+     348: dup
+     349: aload_0
+     350: getfield      #6                  // Field configProperties:Ljava/util/Map;
+     353: invokespecial #66                 // Method java/util/HashMap."<init>":(Ljava/util/Map;)V
+     356: astore        8
+     358: aload_0
+     359: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     362: invokeinterface #98,  1           // InterfaceMethod io/confluent/connect/jdbc/dialect/DatabaseDialect.expressionBuilder:()Lio/confluent/connect/jdbc/util/ExpressionBuilder;
+     367: astore        9
+     369: aload         9
+     371: invokevirtual #99                 // Method io/confluent/connect/jdbc/util/ExpressionBuilder.appendList:()Lio/confluent/connect/jdbc/util/ExpressionBuilder$ListBuilder;
+     374: ldc           #100                // String ,
+     376: invokeinterface #101,  2          // InterfaceMethod io/confluent/connect/jdbc/util/ExpressionBuilder$ListBuilder.delimitedBy:(Ljava/lang/String;)Lio/confluent/connect/jdbc/util/ExpressionBuilder$ListBuilder;
+     381: aload         7
+     383: invokeinterface #102,  2          // InterfaceMethod io/confluent/connect/jdbc/util/ExpressionBuilder$ListBuilder.of:(Ljava/lang/Iterable;)Lio/confluent/connect/jdbc/util/ExpressionBuilder;
+     388: pop
+     389: aload         8
+     391: ldc           #68                 // String tables
+     393: aload         9
+     395: invokevirtual #103                // Method io/confluent/connect/jdbc/util/ExpressionBuilder.toString:()Ljava/lang/String;
+     398: invokeinterface #70,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     403: pop
+     404: aload         8
+     406: ldc           #71                 // String tables.fetched
+     408: ldc           #72                 // String true
+     410: invokeinterface #70,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+     415: pop
+     416: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     419: ldc           #104                // String Assigned tables {} to task with tablesFetched=true
+     421: aload         7
+     423: invokeinterface #79,  3           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;)V
+     428: aload_2
+     429: aload         8
+     431: invokeinterface #90,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+     436: pop
+     437: goto          323
+     440: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     443: ldc           #105                // String Current Tables size: {}
+     445: aload_3
+     446: invokeinterface #81,  1           // InterfaceMethod java/util/List.size:()I
+     451: invokestatic  #82                 // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+     454: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+     459: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     462: ldc           #106                // String Producing task configs with no custom query for tables: {}
+     464: aload_3
+     465: invokeinterface #107,  1          // InterfaceMethod java/util/List.toArray:()[Ljava/lang/Object;
+     470: invokeinterface #108,  3          // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;[Ljava/lang/Object;)V
+     475: aload_2
+     476: areturn
+
+  public void stop() throws org.apache.kafka.connect.errors.ConnectException;
+    Code:
+       0: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+       3: ldc           #109                // String Stopping table monitoring thread
+       5: invokeinterface #5,  2            // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;)V
+      10: aload_0
+      11: getfield      #54                 // Field tableMonitorThread:Lio/confluent/connect/jdbc/source/TableMonitorThread;
+      14: invokevirtual #110                // Method io/confluent/connect/jdbc/source/TableMonitorThread.shutdown:()V
+      17: aload_0
+      18: getfield      #54                 // Field tableMonitorThread:Lio/confluent/connect/jdbc/source/TableMonitorThread;
+      21: ldc2_w        #112                // long 10000l
+      24: invokevirtual #114                // Method io/confluent/connect/jdbc/source/TableMonitorThread.join:(J)V
+      27: aload_0
+      28: getfield      #30                 // Field cachedConnectionProvider:Lio/confluent/connect/jdbc/util/CachedConnectionProvider;
+      31: iconst_1
+      32: invokevirtual #115                // Method io/confluent/connect/jdbc/util/CachedConnectionProvider.close:(Z)V
+      35: aload_0
+      36: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+      39: ifnull        51
+      42: aload_0
+      43: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+      46: invokeinterface #116,  1          // InterfaceMethod io/confluent/connect/jdbc/dialect/DatabaseDialect.close:()V
+      51: aload_0
+      52: aconst_null
+      53: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+      56: goto          91
+      59: astore_1
+      60: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+      63: ldc           #118                // String Error while closing the {} dialect:
+      65: aload_0
+      66: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+      69: aload_1
+      70: invokeinterface #119,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      75: aload_0
+      76: aconst_null
+      77: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+      80: goto          91
+      83: astore_2
+      84: aload_0
+      85: aconst_null
+      86: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+      89: aload_2
+      90: athrow
+      91: goto          157
+      94: astore_3
+      95: aload_0
+      96: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+      99: ifnull        111
+     102: aload_0
+     103: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     106: invokeinterface #116,  1          // InterfaceMethod io/confluent/connect/jdbc/dialect/DatabaseDialect.close:()V
+     111: aload_0
+     112: aconst_null
+     113: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     116: goto          155
+     119: astore        4
+     121: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     124: ldc           #118                // String Error while closing the {} dialect:
+     126: aload_0
+     127: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     130: aload         4
+     132: invokeinterface #119,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     137: aload_0
+     138: aconst_null
+     139: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     142: goto          155
+     145: astore        5
+     147: aload_0
+     148: aconst_null
+     149: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     152: aload         5
+     154: athrow
+     155: aload_3
+     156: athrow
+     157: goto          439
+     160: astore_1
+     161: aload_0
+     162: getfield      #30                 // Field cachedConnectionProvider:Lio/confluent/connect/jdbc/util/CachedConnectionProvider;
+     165: iconst_1
+     166: invokevirtual #115                // Method io/confluent/connect/jdbc/util/CachedConnectionProvider.close:(Z)V
+     169: aload_0
+     170: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     173: ifnull        185
+     176: aload_0
+     177: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     180: invokeinterface #116,  1          // InterfaceMethod io/confluent/connect/jdbc/dialect/DatabaseDialect.close:()V
+     185: aload_0
+     186: aconst_null
+     187: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     190: goto          227
+     193: astore_1
+     194: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     197: ldc           #118                // String Error while closing the {} dialect:
+     199: aload_0
+     200: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     203: aload_1
+     204: invokeinterface #119,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     209: aload_0
+     210: aconst_null
+     211: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     214: goto          227
+     217: astore        6
+     219: aload_0
+     220: aconst_null
+     221: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     224: aload         6
+     226: athrow
+     227: goto          295
+     230: astore        7
+     232: aload_0
+     233: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     236: ifnull        248
+     239: aload_0
+     240: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     243: invokeinterface #116,  1          // InterfaceMethod io/confluent/connect/jdbc/dialect/DatabaseDialect.close:()V
+     248: aload_0
+     249: aconst_null
+     250: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     253: goto          292
+     256: astore        8
+     258: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     261: ldc           #118                // String Error while closing the {} dialect:
+     263: aload_0
+     264: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     267: aload         8
+     269: invokeinterface #119,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     274: aload_0
+     275: aconst_null
+     276: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     279: goto          292
+     282: astore        9
+     284: aload_0
+     285: aconst_null
+     286: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     289: aload         9
+     291: athrow
+     292: aload         7
+     294: athrow
+     295: goto          439
+     298: astore        10
+     300: aload_0
+     301: getfield      #30                 // Field cachedConnectionProvider:Lio/confluent/connect/jdbc/util/CachedConnectionProvider;
+     304: iconst_1
+     305: invokevirtual #115                // Method io/confluent/connect/jdbc/util/CachedConnectionProvider.close:(Z)V
+     308: aload_0
+     309: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     312: ifnull        324
+     315: aload_0
+     316: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     319: invokeinterface #116,  1          // InterfaceMethod io/confluent/connect/jdbc/dialect/DatabaseDialect.close:()V
+     324: aload_0
+     325: aconst_null
+     326: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     329: goto          368
+     332: astore        11
+     334: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     337: ldc           #118                // String Error while closing the {} dialect:
+     339: aload_0
+     340: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     343: aload         11
+     345: invokeinterface #119,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     350: aload_0
+     351: aconst_null
+     352: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     355: goto          368
+     358: astore        12
+     360: aload_0
+     361: aconst_null
+     362: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     365: aload         12
+     367: athrow
+     368: goto          436
+     371: astore        13
+     373: aload_0
+     374: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     377: ifnull        389
+     380: aload_0
+     381: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     384: invokeinterface #116,  1          // InterfaceMethod io/confluent/connect/jdbc/dialect/DatabaseDialect.close:()V
+     389: aload_0
+     390: aconst_null
+     391: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     394: goto          433
+     397: astore        14
+     399: getstatic     #3                  // Field log:Lorg/slf4j/Logger;
+     402: ldc           #118                // String Error while closing the {} dialect:
+     404: aload_0
+     405: getfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     408: aload         14
+     410: invokeinterface #119,  4          // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+     415: aload_0
+     416: aconst_null
+     417: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     420: goto          433
+     423: astore        15
+     425: aload_0
+     426: aconst_null
+     427: putfield      #28                 // Field dialect:Lio/confluent/connect/jdbc/dialect/DatabaseDialect;
+     430: aload         15
+     432: athrow
+     433: aload         13
+     435: athrow
+     436: aload         10
+     438: athrow
+     439: return
+    Exception table:
+       from    to  target type
+          35    51    59   Class java/lang/Throwable
+          35    51    83   any
+          59    75    83   any
+          27    35    94   any
+          95   111   119   Class java/lang/Throwable
+          95   111   145   any
+         119   137   145   any
+         145   147   145   any
+          17    27   160   Class java/lang/InterruptedException
+         169   185   193   Class java/lang/Throwable
+         169   185   217   any
+         193   209   217   any
+         217   219   217   any
+         161   169   230   any
+         232   248   256   Class java/lang/Throwable
+         232   248   282   any
+         256   274   282   any
+         282   284   282   any
+         230   232   230   any
+          17    27   298   any
+         308   324   332   Class java/lang/Throwable
+         308   324   358   any
+         332   350   358   any
+         358   360   358   any
+         300   308   371   any
+         373   389   397   Class java/lang/Throwable
+         373   389   423   any
+         397   415   423   any
+         423   425   423   any
+         371   373   371   any
+         298   300   298   any
+
+  public org.apache.kafka.common.config.ConfigDef config();
+    Code:
+       0: getstatic     #121                // Field io/confluent/connect/jdbc/source/JdbcSourceConnectorConfig.CONFIG_DEF:Lorg/apache/kafka/common/config/ConfigDef;
+       3: areturn
+
+  static {};
+    Code:
+       0: ldc           #111                // class io/confluent/connect/jdbc/JdbcSourceConnector
+       2: invokestatic  #122                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+       5: putstatic     #3                  // Field log:Lorg/slf4j/Logger;
+       8: return
+}

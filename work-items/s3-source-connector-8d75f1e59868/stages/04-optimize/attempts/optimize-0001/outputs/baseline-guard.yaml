@@ -1,0 +1,30 @@
+schema_version: 1
+mode: initial
+evaluate_attempt: evaluate-0001
+baseline_scenario_ids:
+  - s3-source-batching-backpressure
+  - s3-source-connect-worker-recovery
+  - s3-source-data-mapping
+  - s3-source-delivery-ordering
+  - s3-source-error-retry-dlq
+  - s3-source-external-system-recovery
+  - s3-source-kafka-recovery
+  - s3-source-observability-operations
+  - s3-source-offset-recovery
+  - s3-source-schema-evolution
+  - s3-source-task-assignment
+changed_test_paths:
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+reviews:
+  - path: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SourceE2ETest.java
+    kind: environment_setup_and_formatting
+    effect: ENVIRONMENT_ONLY
+    rationale: Testcontainers 配置改为同一实例上的等价顺序调用并完成空白归一化；场景、断言、超时和容差均未改变。
+    evidence:
+      - evidence/changes/baseline-review.md
+      - evidence/static/openrewrite-autoformat-first-pass.patch
+      - evidence/build/maven-clean-package.log
+removed_scenario_ids: []
+weakened_assertions: []
+expanded_tolerances: []
+baseline_revalidation_required: false

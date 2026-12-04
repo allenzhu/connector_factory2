@@ -1,0 +1,41 @@
+schema_version: 1
+before_project_fingerprint: 1797563cc436dd57a744e215f5aeae4c37fb045155ccad89d342afd6c9137fbd
+after_project_fingerprint: b5cec64afade077cae42b7eed9504f303141819f30cd372c8e728425b0da0faa
+changes:
+  - path: kafka-connect-s3/pom.xml
+    action: modified
+    rationale: 启用资源过滤，使打包后的版本属性由 Maven project.version 正确解析为 12.1.13。
+    issue_ids: []
+    evidence:
+      - evidence/compatibility/dynamic-loading-jshell.log
+      - evidence/build/maven-package-final.log
+  - path: kafka-connect-storage-common/pom.xml
+    action: modified
+    rationale: 将模块版本固定为 12.0.14，避免未解析的 storage.version 模型警告。
+    issue_ids: []
+    evidence:
+      - evidence/build/dependency-convergence-final.log
+  - path: kafka-connect-storage-core/pom.xml
+    action: modified
+    rationale: 将模块版本固定为 12.0.14，避免未解析的 storage.version 模型警告。
+    issue_ids: []
+    evidence:
+      - evidence/build/dependency-convergence-final.log
+  - path: kafka-connect-storage-format/pom.xml
+    action: modified
+    rationale: 将模块版本固定为 12.0.14，避免未解析的 storage.version 模型警告。
+    issue_ids: []
+    evidence:
+      - evidence/build/dependency-convergence-final.log
+  - path: kafka-connect-storage-partitioner/pom.xml
+    action: modified
+    rationale: 将模块版本固定为 12.0.14，避免未解析的 storage.version 模型警告。
+    issue_ids: []
+    evidence:
+      - evidence/build/dependency-convergence-final.log
+  - path: pom.xml
+    action: modified
+    rationale: 统一传递依赖版本并导入 Netty BOM，消除 Maven Enforcer dependencyConvergence 冲突。
+    issue_ids: []
+    evidence:
+      - evidence/build/dependency-convergence-final.log

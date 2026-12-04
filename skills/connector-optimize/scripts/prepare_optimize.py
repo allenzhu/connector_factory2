@@ -32,7 +32,13 @@ MAGIC_OUTPUTS = {
 }
 
 
-def prepare_optimize(core: HarnessCore, work_item_id: str) -> Task:
+def prepare_optimize(
+    core: HarnessCore,
+    work_item_id: str,
+    *,
+    trigger_mode: str = "manual",
+    requested_by: str = "user",
+) -> Task:
     """Prepare initial optimization or a repair of the latest failed E2E."""
 
     magic_attempt = core.latest_successful_attempt(work_item_id, "magic")
@@ -124,7 +130,35 @@ def prepare_optimize(core: HarnessCore, work_item_id: str) -> Task:
         e2e_dir = core.paths.attempt_dir(work_item_id, "e2e", latest_e2e)
         e2e_result_path = e2e_dir / "result.yaml"
         e2e_result = load_model(e2e_result_path, Result)
-        if e2e_result.status == ResultStatus.FAILED:
+        e2e_task = core.load_task(work_item_id, latest_e2e, "e2e")
+        if (
+            e2e_task.work_item_id != work_item_id
+            or e2e_task.attempt_id != latest_e2e
+            or e2e_task.stage != "e2e"
+        ):
+            raise ContractError("最新 E2E task 身份与 attempt 不一致")
+        if (
+            e2e_result.work_item_id != work_item_id
+            or e2e_result.attempt_id != latest_e2e
+            or e2e_result.stage != "e2e"
+        ):
+            raise ContractError("最新 E2E result 身份与 attempt 不一致")
+        failure_matches_current_lineage = (
+            e2e_task.inputs.get("magic_attempt") == magic_attempt
+            and e2e_task.inputs.get("evaluate_attempt") == evaluate_attempt
+            and e2e_task.inputs.get("project_root") == project_relative
+        )
+        if e2e_result.status == ResultStatus.FAILED and failure_matches_current_lineage:
+            _validate_e2e_optimize_lineage(
+                core,
+                work_item_id,
+                work_item_dir,
+                e2e_task,
+                magic_attempt=magic_attempt,
+                evaluate_attempt=evaluate_attempt,
+                project_relative=project_relative,
+                project_fingerprint=before_fingerprint,
+            )
             issues_path = e2e_dir / "outputs/issues.yaml"
             issue_ids = _read_e2e_issue_ids(issues_path)
             result_issue_ids = {issue.id for issue in e2e_result.issues}
@@ -165,6 +199,7 @@ def prepare_optimize(core: HarnessCore, work_item_id: str) -> Task:
     task = core.prepare_attempt(
         work_item_id,
         "optimize",
+        trigger={"mode": trigger_mode, "requested_by": requested_by},
         inputs=inputs,
         runtime={
             "mode": mode,
@@ -191,6 +226,111 @@ def prepare_optimize(core: HarnessCore, work_item_id: str) -> Task:
         },
     )
     return task
+
+
+def _validate_e2e_optimize_lineage(
+    core: HarnessCore,
+    work_item_id: str,
+    work_item_dir: Path,
+    e2e_task: Task,
+    *,
+    magic_attempt: str,
+    evaluate_attempt: str,
+    project_relative: str,
+    project_fingerprint: str,
+) -> None:
+    e2e_project_fingerprint = _mapping_string(
+        e2e_task.inputs,
+        "project_fingerprint_before",
+        "失败 E2E task inputs",
+    )
+    if (
+        e2e_task.inputs.get("project_fingerprint_before") != e2e_project_fingerprint
+        or e2e_project_fingerprint != project_fingerprint
+    ):
+        raise ContractError("失败 E2E 的测试前项目指纹与当前 project 不一致")
+
+    optimize_attempt_value = e2e_task.inputs.get("optimize_attempt")
+    if optimize_attempt_value is None:
+        if any(
+            e2e_task.inputs.get(key) is not None
+            for key in ("optimize_result", "optimize_project_fingerprint")
+        ):
+            raise ContractError(
+                "失败 E2E 的 optimize_attempt 为空时不得声明 Optimize result 或项目指纹"
+            )
+        return
+
+    optimize_attempt = _mapping_string(
+        e2e_task.inputs,
+        "optimize_attempt",
+        "失败 E2E task inputs",
+    )
+    if optimize_attempt_value != optimize_attempt:
+        raise ContractError("失败 E2E 的 optimize_attempt 必须是规范的非空字符串")
+    optimize_dir = core.paths.attempt_dir(work_item_id, "optimize", optimize_attempt)
+    optimize_result_path = optimize_dir / "result.yaml"
+    if not optimize_result_path.is_file():
+        raise ContractError(f"失败 E2E 引用的 Optimize result 不存在：{optimize_result_path}")
+
+    optimize_task = core.load_task(work_item_id, optimize_attempt, "optimize")
+    if (
+        optimize_task.work_item_id != work_item_id
+        or optimize_task.attempt_id != optimize_attempt
+        or optimize_task.stage != "optimize"
+    ):
+        raise ContractError("失败 E2E 引用的 Optimize task 身份与 attempt 不一致")
+    if _mapping_string(
+        optimize_task.inputs,
+        "magic_attempt",
+        "Optimize task inputs",
+    ) != magic_attempt:
+        raise ContractError("失败 E2E 引用的 Optimize Magic lineage 与当前 Magic 不一致")
+    if _mapping_string(
+        optimize_task.inputs,
+        "evaluate_attempt",
+        "Optimize task inputs",
+    ) != evaluate_attempt:
+        raise ContractError("失败 E2E 引用的 Optimize Evaluate lineage 与当前 Evaluate 不一致")
+    if _mapping_string(
+        optimize_task.inputs,
+        "project_root",
+        "Optimize task inputs",
+    ) != project_relative:
+        raise ContractError("失败 E2E 引用的 Optimize project_root 与当前项目不一致")
+
+    optimize_result = load_model(optimize_result_path, Result)
+    if (
+        optimize_result.work_item_id != work_item_id
+        or optimize_result.attempt_id != optimize_attempt
+        or optimize_result.stage != "optimize"
+    ):
+        raise ContractError("失败 E2E 引用的 Optimize result 身份与 attempt 不一致")
+    if optimize_result.status != ResultStatus.SUCCEEDED:
+        raise ContractError("失败 E2E 引用的 Optimize result 状态不是 SUCCEEDED")
+    optimize_fingerprint = optimize_result.project_fingerprint
+    if not optimize_fingerprint:
+        raise ContractError("失败 E2E 引用的 Optimize result 缺少 project_fingerprint")
+    if optimize_fingerprint != project_fingerprint:
+        raise ContractError("失败 E2E 引用的 Optimize 项目指纹与当前 project 不一致")
+
+    expected_result = optimize_result_path.relative_to(work_item_dir).as_posix()
+    _mapping_string(
+        e2e_task.inputs,
+        "optimize_result",
+        "失败 E2E task inputs",
+    )
+    if e2e_task.inputs.get("optimize_result") != expected_result:
+        raise ContractError("失败 E2E 的 optimize_result 与 Optimize attempt 不一致")
+    _mapping_string(
+        e2e_task.inputs,
+        "optimize_project_fingerprint",
+        "失败 E2E task inputs",
+    )
+    if e2e_task.inputs.get("optimize_project_fingerprint") != optimize_fingerprint:
+        raise ContractError("失败 E2E 的 Optimize 项目指纹与 Optimize result 不一致")
+    if e2e_project_fingerprint != optimize_fingerprint:
+        raise ContractError("失败 E2E 的测试前项目指纹与 Optimize result 不一致")
 
 
 def _read_baseline_ids(path: Path) -> set[str]:
@@ -290,11 +430,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-item", required=True)
     parser.add_argument("--work-root", type=Path, default=Path("work-items"))
+    parser.add_argument("--trigger-mode", default="manual")
+    parser.add_argument("--requested-by", default="user")
     args = parser.parse_args()
 
     try:
         core = HarnessCore(args.work_root)
-        task = prepare_optimize(core, args.work_item)
+        task = prepare_optimize(
+            core,
+            args.work_item,
+            trigger_mode=args.trigger_mode,
+            requested_by=args.requested_by,
+        )
     except (ContractError, OSError, ValueError) as exc:
         print(json.dumps({"status": "ERROR", "error": str(exc)}, ensure_ascii=False))
         raise SystemExit(1)

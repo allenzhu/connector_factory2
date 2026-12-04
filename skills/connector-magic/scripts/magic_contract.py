@@ -6,7 +6,7 @@ import re
 import shlex
 import unicodedata
 import xml.etree.ElementTree as ET
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -45,6 +45,7 @@ JAVA_EMPTY_PACKAGE_PATTERN = re.compile(r"package[ \t\f\r\n]*;")
 JAVA_TYPE_DECLARATION_PATTERN = re.compile(
     r"(?<![.\w$])(?:class|interface|enum|record)\b"
 )
+CONFLUENT_HEADER_COMMENT_PATTERN = re.compile(r"confluent", re.IGNORECASE)
 SAFE_OPENREWRITE_SOURCE_RECIPES = frozenset(
     {
         "org.openrewrite.java.RemoveUnusedImports",
@@ -312,6 +313,13 @@ def validate_magic_attempt(
         require_source_normalization=status == "SUCCEEDED",
     )
     if status == "SUCCEEDED":
+        _validate_project_header_comments(
+            project_root,
+            production_module_roots,
+            e2e_root,
+            e2e_test_contract,
+            maven_command_contexts,
+        )
         _validate_java_source_format(
             project_root,
             production_module_roots,
@@ -2229,10 +2237,14 @@ def _xml_local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
-def _read_build_helper_source_directories(
-    build: ET.Element | None, goal: str, *, inherited: bool = False
+def _read_build_helper_directories(
+    build: ET.Element | None,
+    goal: str,
+    *,
+    inherited: bool = False,
+    resource_directories: bool = False,
 ) -> list[str]:
-    """Read build-helper roots from active top-level build plugins."""
+    """Read source or resource roots from a build-helper execution."""
 
     if build is None:
         return []
@@ -2297,13 +2309,40 @@ def _read_build_helper_source_directories(
             for configuration in (plugin_configuration, execution_configuration):
                 if configuration is None:
                     continue
-                directories.extend(
-                    (source.text or "").strip()
-                    for source in configuration.iter()
-                    if _xml_local_name(source.tag) == "source"
-                    and (source.text or "").strip()
-                )
+                if resource_directories:
+                    directories.extend(
+                        (directory.text or "").strip()
+                        for resource in configuration.iter()
+                        if _xml_local_name(resource.tag) == "resource"
+                        for directory in resource
+                        if _xml_local_name(directory.tag) == "directory"
+                        and (directory.text or "").strip()
+                    )
+                else:
+                    directories.extend(
+                        (source.text or "").strip()
+                        for source in configuration.iter()
+                        if _xml_local_name(source.tag) == "source"
+                        and (source.text or "").strip()
+                    )
     return list(dict.fromkeys(directories))
+
+
+def _read_build_helper_source_directories(
+    build: ET.Element | None, goal: str, *, inherited: bool = False
+) -> list[str]:
+    return _read_build_helper_directories(build, goal, inherited=inherited)
+
+
+def _read_build_helper_resource_directories(
+    build: ET.Element | None, goal: str, *, inherited: bool = False
+) -> list[str]:
+    return _read_build_helper_directories(
+        build,
+        goal,
+        inherited=inherited,
+        resource_directories=True,
+    )
 
 
 def _maven_element_is_inherited(element: ET.Element) -> bool:
@@ -2338,14 +2377,16 @@ def _read_local_maven_model_chain(
     return list(reversed(models))
 
 
-def _read_inherited_build_helper_source_directories(
+def _read_inherited_build_helper_directories(
     pom_path: Path,
     project_root: Path,
     goal: str,
     active_maven_profiles: frozenset[str] = frozenset(),
     maven_user_properties: dict[str, str] | None = None,
+    *,
+    resource_directories: bool = False,
 ) -> list[str]:
-    """Read active build-helper executions from a POM and its local parents."""
+    """Read active build-helper source or resource roots from local parents."""
 
     directories: list[str] = []
     maven_user_properties = maven_user_properties or {}
@@ -2366,11 +2407,47 @@ def _read_inherited_build_helper_source_directories(
         ]
         for build in builds:
             directories.extend(
-                _read_build_helper_source_directories(
-                    build, goal, inherited=inherited
+                _read_build_helper_directories(
+                    build,
+                    goal,
+                    inherited=inherited,
+                    resource_directories=resource_directories,
                 )
             )
     return list(dict.fromkeys(directories))
+
+
+def _read_inherited_build_helper_source_directories(
+    pom_path: Path,
+    project_root: Path,
+    goal: str,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+) -> list[str]:
+    return _read_inherited_build_helper_directories(
+        pom_path,
+        project_root,
+        goal,
+        active_maven_profiles,
+        maven_user_properties,
+    )
+
+
+def _read_inherited_build_helper_resource_directories(
+    pom_path: Path,
+    project_root: Path,
+    goal: str,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+) -> list[str]:
+    return _read_inherited_build_helper_directories(
+        pom_path,
+        project_root,
+        goal,
+        active_maven_profiles,
+        maven_user_properties,
+        resource_directories=True,
+    )
 
 
 def _read_effective_maven_build_directory(
@@ -2427,6 +2504,7 @@ def _read_maven_production_roots(
     maven_user_properties: dict[str, str] | None = None,
     *,
     fail_on_unresolved: bool = True,
+    include_default_roots: bool = True,
 ) -> list[tuple[Path, bool]]:
     pom_path = module_root / "pom.xml"
     pom = _read_maven_pom(pom_path)
@@ -2454,8 +2532,12 @@ def _read_maven_production_roots(
         active_maven_profiles,
         maven_user_properties,
     )
-    source_directories = [configured_source_directory or "src/main/java"]
-    resource_directories = ["src/main/resources"]
+    source_directories = []
+    if configured_source_directory:
+        source_directories.append(configured_source_directory)
+    elif include_default_roots:
+        source_directories.append("src/main/java")
+    resource_directories = ["src/main/resources"] if include_default_roots else []
     if build is not None:
         resources = next(
             (
@@ -2520,6 +2602,7 @@ def _read_maven_test_source_roots(
     maven_user_properties: dict[str, str] | None = None,
     *,
     fail_on_unresolved: bool = True,
+    include_default_roots: bool = True,
 ) -> list[Path]:
     pom_path = module_root / "pom.xml"
     maven_user_properties = maven_user_properties or {}
@@ -2543,9 +2626,11 @@ def _read_maven_test_source_roots(
         active_maven_profiles,
         maven_user_properties,
     )
-    test_source_directories = [
-        configured_test_source_directory or "src/test/java"
-    ]
+    test_source_directories = []
+    if configured_test_source_directory:
+        test_source_directories.append(configured_test_source_directory)
+    elif include_default_roots:
+        test_source_directories.append("src/test/java")
     test_source_directories.extend(
         _read_inherited_build_helper_source_directories(
             pom_path,
@@ -2677,6 +2762,482 @@ def _strip_java_comments(source: str, preserve_literals: bool = True) -> str:
             state = "code"
 
     return "".join(output)
+
+
+def _validate_project_header_comments(
+    project_root: Path,
+    production_module_roots: set[Path],
+    e2e_root: Path,
+    e2e_test_contract: Path,
+    maven_command_contexts: tuple[MavenCommandContext, ...] = (
+        DEFAULT_MAVEN_COMMAND_CONTEXTS
+    ),
+) -> None:
+    """Reject Confluent comments in headers of generated build inputs."""
+
+    try:
+        project_files = _collect_header_check_files(
+            project_root,
+            production_module_roots,
+            e2e_root,
+            e2e_test_contract,
+            maven_command_contexts,
+        )
+        for path, style in project_files.items():
+            content = _read_project_header_text(path)
+            if content is not None and _has_confluent_project_header_comment(
+                content, style
+            ):
+                raise MagicContractError(
+                    "改写文件的文件头不得保留包含 Confluent 的注释："
+                    f"{path.relative_to(project_root)}"
+                )
+    except MagicContractError:
+        raise
+    except OSError as exc:
+        raise MagicContractError(
+            f"无法读取改写工程文件进行文件头校验：{project_root}"
+        ) from exc
+
+
+def _collect_header_check_files(
+    project_root: Path,
+    production_module_roots: set[Path],
+    e2e_root: Path,
+    e2e_test_contract: Path,
+    maven_command_contexts: tuple[MavenCommandContext, ...],
+) -> dict[Path, str]:
+    """Collect only generated Maven sources, resources, and named contracts."""
+
+    project_root = project_root.resolve()
+    module_roots = {
+        *(path.resolve() for path in production_module_roots),
+        e2e_root.resolve(),
+    }
+    # A normal generated project has an aggregate POM at the root.  Include
+    # the root in root discovery as well so a non-aggregate or explicitly
+    # configured root POM is checked without treating an aggregate's defaults
+    # as source inputs.
+    scan_roots = {project_root, *module_roots}
+    selected: dict[Path, str] = {}
+    include_default_roots_by_module: dict[Path, bool] = {}
+
+    def add(path: Path, style: str | None = None) -> None:
+        candidate = path.resolve()
+        try:
+            candidate.relative_to(project_root)
+        except ValueError:
+            return
+        if not candidate.is_file():
+            return
+        resolved_style = style or _project_header_comment_style(candidate)
+        if resolved_style is not None:
+            selected[candidate] = resolved_style
+
+    def add_root_files(root: Path, *, java_only: bool) -> None:
+        if not root.is_dir():
+            return
+        for candidate in sorted(root.rglob("*")):
+            if not candidate.is_file():
+                continue
+            if java_only and candidate.suffix.casefold() != ".java":
+                continue
+            add(candidate)
+
+    for module_root in scan_roots:
+        module_pom = module_root / "pom.xml"
+        include_default_roots = True
+        add(module_pom, "xml")
+        if module_pom.is_file():
+            pom = _read_maven_pom(module_pom)
+            packaging = next(
+                (
+                    (child.text or "").strip()
+                    for child in pom
+                    if _xml_local_name(child.tag) == "packaging"
+                ),
+                "",
+            )
+            include_default_roots = packaging.casefold() != "pom"
+            for parent_pom, _ in _read_local_maven_model_chain(
+                module_pom, project_root
+            ):
+                add(parent_pom, "xml")
+        if module_root in scan_roots:
+            include_default_roots_by_module[module_root] = include_default_roots
+        # Assembly descriptors are build inputs but are not Maven resource roots.
+        for assembly_root in (
+            module_root / "src/assembly",
+            module_root / "src/main/assembly",
+        ):
+            for candidate in sorted(assembly_root.rglob("*")):
+                if candidate.is_file() and candidate.suffix.casefold() == ".xml":
+                    add(candidate, "xml")
+
+    for context in maven_command_contexts:
+        active_profiles = context.active_profile_ids
+        user_properties = dict(context.user_properties)
+        for module_root in scan_roots:
+            include_default_roots = include_default_roots_by_module.get(
+                module_root, True
+            )
+            for source_root, java_sources in _read_maven_production_roots(
+                module_root,
+                project_root,
+                active_profiles,
+                user_properties,
+                include_default_roots=include_default_roots,
+            ):
+                add_root_files(source_root, java_only=java_sources)
+            for resource_root in _read_maven_configured_resource_roots(
+                module_root,
+                project_root,
+                active_profiles,
+                user_properties,
+                resources_element_name="resources",
+                resource_element_name="resource",
+                label="production resource root",
+                include_default_roots=include_default_roots,
+            ):
+                add_root_files(resource_root, java_only=False)
+            for test_source_root in _read_maven_test_source_roots(
+                module_root,
+                project_root,
+                active_profiles,
+                user_properties,
+                include_default_roots=include_default_roots,
+            ):
+                add_root_files(test_source_root, java_only=True)
+            for test_resource_root in _read_maven_test_resource_roots(
+                module_root,
+                project_root,
+                active_profiles,
+                user_properties,
+                include_default_roots=include_default_roots,
+            ):
+                add_root_files(test_resource_root, java_only=False)
+
+    # This file is an explicit E2E runtime contract, not an arbitrary project file.
+    add(e2e_test_contract, "yaml")
+
+    return dict(sorted(selected.items(), key=lambda item: item[0].as_posix()))
+
+
+def _read_maven_test_resource_roots(
+    module_root: Path,
+    project_root: Path,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+    *,
+    fail_on_unresolved: bool = True,
+    include_default_roots: bool = True,
+) -> list[Path]:
+    """Resolve the small Maven test-resource subset needed by the header gate."""
+
+    return _read_maven_configured_resource_roots(
+        module_root,
+        project_root,
+        active_maven_profiles,
+        maven_user_properties,
+        resources_element_name="testResources",
+        resource_element_name="testResource",
+        label="test resource root",
+        fail_on_unresolved=fail_on_unresolved,
+        include_default_roots=include_default_roots,
+    )
+
+
+def _read_maven_configured_resource_roots(
+    module_root: Path,
+    project_root: Path,
+    active_maven_profiles: frozenset[str],
+    maven_user_properties: dict[str, str] | None,
+    *,
+    resources_element_name: str,
+    resource_element_name: str,
+    label: str,
+    fail_on_unresolved: bool = True,
+    include_default_roots: bool = True,
+) -> list[Path]:
+    """Resolve resource roots for the header gate without changing other checks."""
+
+    pom_path = module_root / "pom.xml"
+    maven_user_properties = maven_user_properties or {}
+    properties = _read_maven_properties_with_parents(
+        pom_path,
+        project_root.resolve(),
+        set(),
+        active_maven_profiles,
+        maven_user_properties,
+    )
+    properties.update(
+        {
+            "basedir": str(module_root),
+            "project.basedir": str(module_root),
+        }
+    )
+    resource_directories = _read_maven_resource_directories(
+        pom_path,
+        project_root,
+        resources_element_name,
+        resource_element_name,
+        active_maven_profiles,
+        maven_user_properties,
+        include_default_roots=include_default_roots,
+    )
+
+    roots: list[Path] = []
+    for value in resource_directories:
+        try:
+            resolved_value = _resolve_maven_value(
+                value, properties, f"{pom_path} {label}"
+            )
+        except MagicContractError:
+            if fail_on_unresolved:
+                raise
+            continue
+        configured_path = Path(resolved_value)
+        candidate = (
+            configured_path
+            if configured_path.is_absolute()
+            else module_root / configured_path
+        ).resolve()
+        try:
+            candidate.relative_to(project_root.resolve())
+        except ValueError:
+            continue
+        if candidate.is_dir() and candidate not in roots:
+            roots.append(candidate)
+    return roots
+
+
+def _read_maven_resource_directories(
+    pom_path: Path,
+    project_root: Path,
+    resources_element_name: str,
+    resource_element_name: str,
+    active_maven_profiles: frozenset[str] = frozenset(),
+    maven_user_properties: dict[str, str] | None = None,
+    *,
+    include_default_roots: bool = True,
+) -> list[str]:
+    """Read direct and active-profile resource directories from local Maven models."""
+
+    maven_user_properties = maven_user_properties or {}
+    directories: list[str] = []
+    for _, pom in _read_local_maven_model_chain(pom_path, project_root):
+        model_elements = [
+            pom,
+            *_iter_active_maven_profiles(
+                pom, active_maven_profiles, maven_user_properties
+            ),
+        ]
+        for model_element in model_elements:
+            build = next(
+                (
+                    child
+                    for child in model_element
+                    if _xml_local_name(child.tag) == "build"
+                ),
+                None,
+            )
+            if build is None:
+                continue
+            resources = next(
+                (
+                    child
+                    for child in build
+                    if _xml_local_name(child.tag) == resources_element_name
+                ),
+                None,
+            )
+            if resources is None:
+                continue
+            directories.extend(
+                (directory.text or "").strip()
+                for resource in resources
+                if _xml_local_name(resource.tag) == resource_element_name
+                for directory in resource
+                if _xml_local_name(directory.tag) == "directory"
+                and (directory.text or "").strip()
+            )
+
+    helper_goal = (
+        "add-test-resource"
+        if resources_element_name == "testResources"
+        else "add-resource"
+    )
+    directories.extend(
+        _read_inherited_build_helper_resource_directories(
+            pom_path,
+            project_root,
+            helper_goal,
+            active_maven_profiles,
+            maven_user_properties,
+        )
+    )
+
+    if not directories and include_default_roots:
+        directories.append(
+            "src/test/resources"
+            if resources_element_name == "testResources"
+            else "src/main/resources"
+        )
+    return list(dict.fromkeys(directories))
+
+
+def _project_header_comment_style(path: Path) -> str | None:
+    """Return the known comment grammar for one selected project file."""
+
+    if (
+        path.parent.name.casefold() == "services"
+        and path.parent.parent.name.casefold() == "meta-inf"
+    ):
+        return "hash"
+    suffix = path.suffix.casefold()
+    if suffix == ".java":
+        return "java"
+    if suffix == ".xml":
+        return "xml"
+    if suffix == ".properties":
+        return "properties"
+    if suffix in {".yaml", ".yml"}:
+        return "yaml"
+    return None
+
+
+def _read_project_header_text(path: Path) -> str | None:
+    """Read supported text, returning ``None`` for binary/undecodable files."""
+
+    data = path.read_bytes()
+    if data.startswith((b"\xff\xfe\x00\x00", b"\x00\x00\xfe\xff")):
+        encoding = "utf-32"
+    elif data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        encoding = "utf-16"
+    else:
+        encoding = "utf-8-sig"
+    try:
+        text = data.decode(encoding)
+    except UnicodeDecodeError:
+        return None
+    if "\x00" in text:
+        return None
+    return text
+
+
+def _has_confluent_project_header_comment(source: str, style: str) -> bool:
+    index = 0
+    header_token_skipper: Callable[[str, int], int] | None = None
+    if style == "java":
+        source = _translate_java_unicode_escapes(source)
+        line_prefixes = ("//",)
+        block_delimiters = (("/*", "*/"),)
+    elif style == "xml":
+        index = _skip_xml_declaration(source)
+        line_prefixes = ()
+        block_delimiters = (("<!--", "-->"),)
+    elif style == "properties":
+        line_prefixes = ("#", "!")
+        block_delimiters = ()
+    elif style == "hash":
+        line_prefixes = ("#",)
+        block_delimiters = ()
+    elif style == "yaml":
+        line_prefixes = ("#",)
+        block_delimiters = ()
+        header_token_skipper = _skip_yaml_header_token
+    else:
+        return False
+    return _has_confluent_leading_comment(
+        source,
+        index=index,
+        line_prefixes=line_prefixes,
+        block_delimiters=block_delimiters,
+        header_token_skipper=header_token_skipper,
+    )
+
+
+def _has_confluent_leading_comment(
+    source: str,
+    *,
+    index: int,
+    line_prefixes: tuple[str, ...],
+    block_delimiters: tuple[tuple[str, str], ...],
+    header_token_skipper: Callable[[str, int], int] | None = None,
+) -> bool:
+    index = _skip_header_whitespace(source, index)
+    while index < len(source):
+        if header_token_skipper is not None:
+            skipped_index = header_token_skipper(source, index)
+            if skipped_index != index:
+                index = _skip_header_whitespace(source, skipped_index)
+                continue
+        comment_end: int | None = None
+        for opening, closing in block_delimiters:
+            if not source.startswith(opening, index):
+                continue
+            closing_index = source.find(closing, index + len(opening))
+            comment_end = (
+                len(source) if closing_index < 0 else closing_index + len(closing)
+            )
+            break
+        if comment_end is None:
+            for prefix in line_prefixes:
+                if source.startswith(prefix, index):
+                    comment_end = index + len(prefix)
+                    break
+        if comment_end is None:
+            return False
+        if any(source.startswith(prefix, index) for prefix in line_prefixes):
+            while comment_end < len(source) and source[comment_end] not in "\r\n":
+                comment_end += 1
+        if CONFLUENT_HEADER_COMMENT_PATTERN.search(source[index:comment_end]):
+            return True
+        index = _skip_header_whitespace(source, comment_end)
+    return False
+
+
+def _skip_header_whitespace(source: str, index: int) -> int:
+    if index == 0 and source.startswith("\ufeff"):
+        index = 1
+    while index < len(source) and source[index].isspace():
+        index += 1
+    return index
+
+
+def _skip_xml_declaration(source: str) -> int:
+    index = _skip_header_whitespace(source, 0)
+    if not source.startswith("<?xml", index):
+        return index
+    declaration_prefix_end = index + len("<?xml")
+    if (
+        declaration_prefix_end >= len(source)
+        or source[declaration_prefix_end] not in " \t\r\n"
+    ):
+        return index
+    declaration_end = source.find("?>", declaration_prefix_end + 1)
+    return index if declaration_end < 0 else declaration_end + 2
+
+
+def _skip_yaml_header_token(source: str, index: int) -> int:
+    """Skip YAML directives/document markers before the first data node."""
+
+    index = _skip_header_whitespace(source, index)
+    line_end = source.find("\n", index)
+    if line_end < 0:
+        line_end = len(source)
+    line = source[index:line_end].rstrip("\r")
+    stripped = line.strip(" \t")
+    if re.fullmatch(r"---(?:[ \t]+#.*)?", stripped) or re.fullmatch(
+        r"%[A-Za-z0-9_-]+(?:[ \t].*)?", stripped
+    ):
+        for offset, character in enumerate(line):
+            if character == "#" and (
+                offset == 0 or line[offset - 1].isspace()
+            ):
+                return index + offset
+        return line_end
+    return index
 
 
 def _validate_migrated_source_references(

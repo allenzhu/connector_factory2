@@ -1,0 +1,762 @@
+$ javap -classpath <all bundled JARs> -p -c -verbose com.yammer.metrics.core.MetricName
+exit=0
+Classfile jar:file:///var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-li8row4_/unpacked/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/metrics-core-2.2.0.jar!/com/yammer/metrics/core/MetricName.class
+  Last modified 2012?11?26?; size 4808 bytes
+  SHA-256 checksum 0a2e75d14d2af63a57e395a3029e6555eccf0765df5dbf3eccc7211dca59e085
+  Compiled from "MetricName.java"
+public class com.yammer.metrics.core.MetricName extends java.lang.Object implements java.lang.Comparable<com.yammer.metrics.core.MetricName>
+  minor version: 0
+  major version: 50
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #22                         // com/yammer/metrics/core/MetricName
+  super_class: #38                        // java/lang/Object
+  interfaces: 1, fields: 5, methods: 20, attributes: 2
+Constant pool:
+    #1 = Methodref          #22.#104      // com/yammer/metrics/core/MetricName."<init>":(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)V
+    #2 = Methodref          #22.#105      // com/yammer/metrics/core/MetricName."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    #3 = Methodref          #106.#107     // java/lang/Class.getPackage:()Ljava/lang/Package;
+    #4 = String             #108          //
+    #5 = Methodref          #109.#110     // java/lang/Package.getName:()Ljava/lang/String;
+    #6 = Methodref          #106.#111     // java/lang/Class.getSimpleName:()Ljava/lang/String;
+    #7 = String             #112          // \\$$
+    #8 = Methodref          #113.#114     // java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    #9 = Methodref          #22.#115      // com/yammer/metrics/core/MetricName.createMBeanName:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #10 = Methodref          #22.#116      // com/yammer/metrics/core/MetricName."<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+   #11 = Methodref          #38.#117      // java/lang/Object."<init>":()V
+   #12 = Class              #118          // java/lang/IllegalArgumentException
+   #13 = String             #119          // Both group and type need to be specified
+   #14 = Methodref          #12.#120      // java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+   #15 = String             #121          // Name needs to be specified
+   #16 = Fieldref           #22.#122      // com/yammer/metrics/core/MetricName.group:Ljava/lang/String;
+   #17 = Fieldref           #22.#123      // com/yammer/metrics/core/MetricName.type:Ljava/lang/String;
+   #18 = Fieldref           #22.#124      // com/yammer/metrics/core/MetricName.name:Ljava/lang/String;
+   #19 = Fieldref           #22.#125      // com/yammer/metrics/core/MetricName.scope:Ljava/lang/String;
+   #20 = Fieldref           #22.#126      // com/yammer/metrics/core/MetricName.mBeanName:Ljava/lang/String;
+   #21 = Methodref          #38.#127      // java/lang/Object.getClass:()Ljava/lang/Class;
+   #22 = Class              #128          // com/yammer/metrics/core/MetricName
+   #23 = Methodref          #113.#129     // java/lang/String.equals:(Ljava/lang/Object;)Z
+   #24 = Methodref          #113.#130     // java/lang/String.hashCode:()I
+   #25 = Methodref          #113.#131     // java/lang/String.compareTo:(Ljava/lang/String;)I
+   #26 = Class              #132          // java/lang/StringBuilder
+   #27 = Methodref          #26.#117      // java/lang/StringBuilder."<init>":()V
+   #28 = Methodref          #133.#134     // javax/management/ObjectName.quote:(Ljava/lang/String;)Ljava/lang/String;
+   #29 = Methodref          #26.#135      // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #30 = String             #136          // :type=
+   #31 = String             #137          // ,scope=
+   #32 = Methodref          #113.#138     // java/lang/String.length:()I
+   #33 = String             #139          // ,name=
+   #34 = Methodref          #26.#140      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #35 = Methodref          #113.#141     // java/lang/String.isEmpty:()Z
+   #36 = Methodref          #142.#110     // java/lang/reflect/Method.getName:()Ljava/lang/String;
+   #37 = Methodref          #22.#143      // com/yammer/metrics/core/MetricName.compareTo:(Lcom/yammer/metrics/core/MetricName;)I
+   #38 = Class              #144          // java/lang/Object
+   #39 = Class              #145          // java/lang/Comparable
+   #40 = Utf8               group
+   #41 = Utf8               Ljava/lang/String;
+   #42 = Utf8               type
+   #43 = Utf8               name
+   #44 = Utf8               scope
+   #45 = Utf8               mBeanName
+   #46 = Utf8               <init>
+   #47 = Utf8               (Ljava/lang/Class;Ljava/lang/String;)V
+   #48 = Utf8               Code
+   #49 = Utf8               LineNumberTable
+   #50 = Utf8               LocalVariableTable
+   #51 = Utf8               this
+   #52 = Utf8               Lcom/yammer/metrics/core/MetricName;
+   #53 = Utf8               klass
+   #54 = Utf8               Ljava/lang/Class;
+   #55 = Utf8               LocalVariableTypeTable
+   #56 = Utf8               Ljava/lang/Class<*>;
+   #57 = Utf8               Signature
+   #58 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;)V
+   #59 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+   #60 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)V
+   #61 = Utf8               StackMapTable
+   #62 = Class              #146          // java/lang/Class
+   #63 = Class              #147          // java/lang/String
+   #64 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;)V
+   #65 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+   #66 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+   #67 = Class              #128          // com/yammer/metrics/core/MetricName
+   #68 = Utf8               getGroup
+   #69 = Utf8               ()Ljava/lang/String;
+   #70 = Utf8               getType
+   #71 = Utf8               getName
+   #72 = Utf8               getScope
+   #73 = Utf8               hasScope
+   #74 = Utf8               ()Z
+   #75 = Utf8               getMBeanName
+   #76 = Utf8               equals
+   #77 = Utf8               (Ljava/lang/Object;)Z
+   #78 = Utf8               o
+   #79 = Utf8               Ljava/lang/Object;
+   #80 = Utf8               that
+   #81 = Utf8               hashCode
+   #82 = Utf8               ()I
+   #83 = Utf8               toString
+   #84 = Utf8               compareTo
+   #85 = Utf8               (Lcom/yammer/metrics/core/MetricName;)I
+   #86 = Utf8               createMBeanName
+   #87 = Utf8               (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+   #88 = Utf8               nameBuilder
+   #89 = Utf8               Ljava/lang/StringBuilder;
+   #90 = Class              #132          // java/lang/StringBuilder
+   #91 = Utf8               chooseGroup
+   #92 = Utf8               (Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/String;
+   #93 = Utf8               (Ljava/lang/String;Ljava/lang/Class<*>;)Ljava/lang/String;
+   #94 = Utf8               chooseType
+   #95 = Utf8               chooseName
+   #96 = Utf8               (Ljava/lang/String;Ljava/lang/reflect/Method;)Ljava/lang/String;
+   #97 = Utf8               method
+   #98 = Utf8               Ljava/lang/reflect/Method;
+   #99 = Utf8               (Ljava/lang/Object;)I
+  #100 = Utf8               x0
+  #101 = Utf8               Ljava/lang/Object;Ljava/lang/Comparable<Lcom/yammer/metrics/core/MetricName;>;
+  #102 = Utf8               SourceFile
+  #103 = Utf8               MetricName.java
+  #104 = NameAndType        #46:#60       // "<init>":(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)V
+  #105 = NameAndType        #46:#65       // "<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  #106 = Class              #146          // java/lang/Class
+  #107 = NameAndType        #148:#149     // getPackage:()Ljava/lang/Package;
+  #108 = Utf8
+  #109 = Class              #150          // java/lang/Package
+  #110 = NameAndType        #71:#69       // getName:()Ljava/lang/String;
+  #111 = NameAndType        #151:#69      // getSimpleName:()Ljava/lang/String;
+  #112 = Utf8               \\$$
+  #113 = Class              #147          // java/lang/String
+  #114 = NameAndType        #152:#153     // replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #115 = NameAndType        #86:#87       // createMBeanName:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #116 = NameAndType        #46:#66       // "<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+  #117 = NameAndType        #46:#154      // "<init>":()V
+  #118 = Utf8               java/lang/IllegalArgumentException
+  #119 = Utf8               Both group and type need to be specified
+  #120 = NameAndType        #46:#155      // "<init>":(Ljava/lang/String;)V
+  #121 = Utf8               Name needs to be specified
+  #122 = NameAndType        #40:#41       // group:Ljava/lang/String;
+  #123 = NameAndType        #42:#41       // type:Ljava/lang/String;
+  #124 = NameAndType        #43:#41       // name:Ljava/lang/String;
+  #125 = NameAndType        #44:#41       // scope:Ljava/lang/String;
+  #126 = NameAndType        #45:#41       // mBeanName:Ljava/lang/String;
+  #127 = NameAndType        #156:#157     // getClass:()Ljava/lang/Class;
+  #128 = Utf8               com/yammer/metrics/core/MetricName
+  #129 = NameAndType        #76:#77       // equals:(Ljava/lang/Object;)Z
+  #130 = NameAndType        #81:#82       // hashCode:()I
+  #131 = NameAndType        #84:#158      // compareTo:(Ljava/lang/String;)I
+  #132 = Utf8               java/lang/StringBuilder
+  #133 = Class              #159          // javax/management/ObjectName
+  #134 = NameAndType        #160:#161     // quote:(Ljava/lang/String;)Ljava/lang/String;
+  #135 = NameAndType        #162:#163     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #136 = Utf8               :type=
+  #137 = Utf8               ,scope=
+  #138 = NameAndType        #164:#82      // length:()I
+  #139 = Utf8               ,name=
+  #140 = NameAndType        #83:#69       // toString:()Ljava/lang/String;
+  #141 = NameAndType        #165:#74      // isEmpty:()Z
+  #142 = Class              #166          // java/lang/reflect/Method
+  #143 = NameAndType        #84:#85       // compareTo:(Lcom/yammer/metrics/core/MetricName;)I
+  #144 = Utf8               java/lang/Object
+  #145 = Utf8               java/lang/Comparable
+  #146 = Utf8               java/lang/Class
+  #147 = Utf8               java/lang/String
+  #148 = Utf8               getPackage
+  #149 = Utf8               ()Ljava/lang/Package;
+  #150 = Utf8               java/lang/Package
+  #151 = Utf8               getSimpleName
+  #152 = Utf8               replaceAll
+  #153 = Utf8               (Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+  #154 = Utf8               ()V
+  #155 = Utf8               (Ljava/lang/String;)V
+  #156 = Utf8               getClass
+  #157 = Utf8               ()Ljava/lang/Class;
+  #158 = Utf8               (Ljava/lang/String;)I
+  #159 = Utf8               javax/management/ObjectName
+  #160 = Utf8               quote
+  #161 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #162 = Utf8               append
+  #163 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #164 = Utf8               length
+  #165 = Utf8               isEmpty
+  #166 = Utf8               java/lang/reflect/Method
+{
+  private final java.lang.String group;
+    descriptor: Ljava/lang/String;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private final java.lang.String type;
+    descriptor: Ljava/lang/String;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private final java.lang.String name;
+    descriptor: Ljava/lang/String;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private final java.lang.String scope;
+    descriptor: Ljava/lang/String;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private final java.lang.String mBeanName;
+    descriptor: Ljava/lang/String;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  public com.yammer.metrics.core.MetricName(java.lang.Class<?>, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aconst_null
+         4: invokespecial #1                  // Method "<init>":(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)V
+         7: return
+      LineNumberTable:
+        line 23: 0
+        line 24: 7
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lcom/yammer/metrics/core/MetricName;
+            0       8     1 klass   Ljava/lang/Class;
+            0       8     2  name   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       8     1 klass   Ljava/lang/Class<*>;
+    Signature: #58                          // (Ljava/lang/Class<*>;Ljava/lang/String;)V
+
+  public com.yammer.metrics.core.MetricName(java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aconst_null
+         5: invokespecial #2                  // Method "<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+         8: return
+      LineNumberTable:
+        line 34: 0
+        line 35: 8
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lcom/yammer/metrics/core/MetricName;
+            0       9     1 group   Ljava/lang/String;
+            0       9     2  type   Ljava/lang/String;
+            0       9     3  name   Ljava/lang/String;
+
+  public com.yammer.metrics.core.MetricName(java.lang.Class<?>, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: invokevirtual #3                  // Method java/lang/Class.getPackage:()Ljava/lang/Package;
+         5: ifnonnull     13
+         8: ldc           #4                  // String
+        10: goto          20
+        13: aload_1
+        14: invokevirtual #3                  // Method java/lang/Class.getPackage:()Ljava/lang/Package;
+        17: invokevirtual #5                  // Method java/lang/Package.getName:()Ljava/lang/String;
+        20: aload_1
+        21: invokevirtual #6                  // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+        24: ldc           #7                  // String \\$$
+        26: ldc           #4                  // String
+        28: invokevirtual #8                  // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        31: aload_2
+        32: aload_3
+        33: invokespecial #2                  // Method "<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+        36: return
+      LineNumberTable:
+        line 45: 0
+        line 49: 36
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      37     0  this   Lcom/yammer/metrics/core/MetricName;
+            0      37     1 klass   Ljava/lang/Class;
+            0      37     2  name   Ljava/lang/String;
+            0      37     3 scope   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      37     1 klass   Ljava/lang/Class<*>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 77 /* same_locals_1_stack_item */
+          stack = [ this ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 6
+          locals = [ this, class java/lang/Class, class java/lang/String, class java/lang/String ]
+          stack = [ this, class java/lang/String ]
+    Signature: #64                          // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;)V
+
+  public com.yammer.metrics.core.MetricName(java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=9, locals=5, args_size=5
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: aload_1
+         7: aload_2
+         8: aload_3
+         9: aload         4
+        11: invokestatic  #9                  // Method createMBeanName:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        14: invokespecial #10                 // Method "<init>":(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+        17: return
+      LineNumberTable:
+        line 60: 0
+        line 61: 17
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      18     0  this   Lcom/yammer/metrics/core/MetricName;
+            0      18     1 group   Ljava/lang/String;
+            0      18     2  type   Ljava/lang/String;
+            0      18     3  name   Ljava/lang/String;
+            0      18     4 scope   Ljava/lang/String;
+
+  public com.yammer.metrics.core.MetricName(java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=6, args_size=6
+         0: aload_0
+         1: invokespecial #11                 // Method java/lang/Object."<init>":()V
+         4: aload_1
+         5: ifnull        12
+         8: aload_2
+         9: ifnonnull     22
+        12: new           #12                 // class java/lang/IllegalArgumentException
+        15: dup
+        16: ldc           #13                 // String Both group and type need to be specified
+        18: invokespecial #14                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        21: athrow
+        22: aload_3
+        23: ifnonnull     36
+        26: new           #12                 // class java/lang/IllegalArgumentException
+        29: dup
+        30: ldc           #15                 // String Name needs to be specified
+        32: invokespecial #14                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;)V
+        35: athrow
+        36: aload_0
+        37: aload_1
+        38: putfield      #16                 // Field group:Ljava/lang/String;
+        41: aload_0
+        42: aload_2
+        43: putfield      #17                 // Field type:Ljava/lang/String;
+        46: aload_0
+        47: aload_3
+        48: putfield      #18                 // Field name:Ljava/lang/String;
+        51: aload_0
+        52: aload         4
+        54: putfield      #19                 // Field scope:Ljava/lang/String;
+        57: aload_0
+        58: aload         5
+        60: putfield      #20                 // Field mBeanName:Ljava/lang/String;
+        63: return
+      LineNumberTable:
+        line 73: 0
+        line 74: 4
+        line 75: 12
+        line 77: 22
+        line 78: 26
+        line 80: 36
+        line 81: 41
+        line 82: 46
+        line 83: 51
+        line 84: 57
+        line 85: 63
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      64     0  this   Lcom/yammer/metrics/core/MetricName;
+            0      64     1 group   Ljava/lang/String;
+            0      64     2  type   Ljava/lang/String;
+            0      64     3  name   Ljava/lang/String;
+            0      64     4 scope   Ljava/lang/String;
+            0      64     5 mBeanName   Ljava/lang/String;
+      StackMapTable: number_of_entries = 3
+        frame_type = 255 /* full_frame */
+          offset_delta = 12
+          locals = [ class com/yammer/metrics/core/MetricName, class java/lang/String, class java/lang/String, class java/lang/String, class java/lang/String, class java/lang/String ]
+          stack = []
+        frame_type = 9 /* same */
+        frame_type = 13 /* same */
+
+  public java.lang.String getGroup();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #16                 // Field group:Ljava/lang/String;
+         4: areturn
+      LineNumberTable:
+        line 94: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/yammer/metrics/core/MetricName;
+
+  public java.lang.String getType();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #17                 // Field type:Ljava/lang/String;
+         4: areturn
+      LineNumberTable:
+        line 104: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/yammer/metrics/core/MetricName;
+
+  public java.lang.String getName();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #18                 // Field name:Ljava/lang/String;
+         4: areturn
+      LineNumberTable:
+        line 113: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/yammer/metrics/core/MetricName;
+
+  public java.lang.String getScope();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #19                 // Field scope:Ljava/lang/String;
+         4: areturn
+      LineNumberTable:
+        line 122: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/yammer/metrics/core/MetricName;
+
+  public boolean hasScope();
+    descriptor: ()Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #19                 // Field scope:Ljava/lang/String;
+         4: ifnull        11
+         7: iconst_1
+         8: goto          12
+        11: iconst_0
+        12: ireturn
+      LineNumberTable:
+        line 131: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0  this   Lcom/yammer/metrics/core/MetricName;
+      StackMapTable: number_of_entries = 2
+        frame_type = 11 /* same */
+        frame_type = 64 /* same_locals_1_stack_item */
+          stack = [ int ]
+
+  public java.lang.String getMBeanName();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #20                 // Field mBeanName:Ljava/lang/String;
+         4: areturn
+      LineNumberTable:
+        line 140: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/yammer/metrics/core/MetricName;
+
+  public boolean equals(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Z
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: aload_1
+         2: if_acmpne     7
+         5: iconst_1
+         6: ireturn
+         7: aload_1
+         8: ifnull        22
+        11: aload_0
+        12: invokevirtual #21                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        15: aload_1
+        16: invokevirtual #21                 // Method java/lang/Object.getClass:()Ljava/lang/Class;
+        19: if_acmpeq     24
+        22: iconst_0
+        23: ireturn
+        24: aload_1
+        25: checkcast     #22                 // class com/yammer/metrics/core/MetricName
+        28: astore_2
+        29: aload_0
+        30: getfield      #20                 // Field mBeanName:Ljava/lang/String;
+        33: aload_2
+        34: getfield      #20                 // Field mBeanName:Ljava/lang/String;
+        37: invokevirtual #23                 // Method java/lang/String.equals:(Ljava/lang/Object;)Z
+        40: ireturn
+      LineNumberTable:
+        line 145: 0
+        line 146: 7
+        line 147: 24
+        line 148: 29
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      41     0  this   Lcom/yammer/metrics/core/MetricName;
+            0      41     1     o   Ljava/lang/Object;
+           29      12     2  that   Lcom/yammer/metrics/core/MetricName;
+      StackMapTable: number_of_entries = 3
+        frame_type = 7 /* same */
+        frame_type = 14 /* same */
+        frame_type = 1 /* same */
+
+  public int hashCode();
+    descriptor: ()I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #20                 // Field mBeanName:Ljava/lang/String;
+         4: invokevirtual #24                 // Method java/lang/String.hashCode:()I
+         7: ireturn
+      LineNumberTable:
+        line 153: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lcom/yammer/metrics/core/MetricName;
+
+  public java.lang.String toString();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #20                 // Field mBeanName:Ljava/lang/String;
+         4: areturn
+      LineNumberTable:
+        line 158: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/yammer/metrics/core/MetricName;
+
+  public int compareTo(com.yammer.metrics.core.MetricName);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;)I
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #20                 // Field mBeanName:Ljava/lang/String;
+         4: aload_1
+         5: getfield      #20                 // Field mBeanName:Ljava/lang/String;
+         8: invokevirtual #25                 // Method java/lang/String.compareTo:(Ljava/lang/String;)I
+        11: ireturn
+      LineNumberTable:
+        line 163: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Lcom/yammer/metrics/core/MetricName;
+            0      12     1     o   Lcom/yammer/metrics/core/MetricName;
+
+  private static java.lang.String createMBeanName(java.lang.String, java.lang.String, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=5, args_size=4
+         0: new           #26                 // class java/lang/StringBuilder
+         3: dup
+         4: invokespecial #27                 // Method java/lang/StringBuilder."<init>":()V
+         7: astore        4
+         9: aload         4
+        11: aload_0
+        12: invokestatic  #28                 // Method javax/management/ObjectName.quote:(Ljava/lang/String;)Ljava/lang/String;
+        15: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        18: pop
+        19: aload         4
+        21: ldc           #30                 // String :type=
+        23: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: pop
+        27: aload         4
+        29: aload_1
+        30: invokestatic  #28                 // Method javax/management/ObjectName.quote:(Ljava/lang/String;)Ljava/lang/String;
+        33: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        36: pop
+        37: aload_3
+        38: ifnull        59
+        41: aload         4
+        43: ldc           #31                 // String ,scope=
+        45: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        48: pop
+        49: aload         4
+        51: aload_3
+        52: invokestatic  #28                 // Method javax/management/ObjectName.quote:(Ljava/lang/String;)Ljava/lang/String;
+        55: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        58: pop
+        59: aload_2
+        60: invokevirtual #32                 // Method java/lang/String.length:()I
+        63: ifle          84
+        66: aload         4
+        68: ldc           #33                 // String ,name=
+        70: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        73: pop
+        74: aload         4
+        76: aload_2
+        77: invokestatic  #28                 // Method javax/management/ObjectName.quote:(Ljava/lang/String;)Ljava/lang/String;
+        80: invokevirtual #29                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        83: pop
+        84: aload         4
+        86: invokevirtual #34                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        89: areturn
+      LineNumberTable:
+        line 167: 0
+        line 168: 9
+        line 169: 19
+        line 170: 27
+        line 171: 37
+        line 172: 41
+        line 173: 49
+        line 175: 59
+        line 176: 66
+        line 177: 74
+        line 179: 84
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      90     0 group   Ljava/lang/String;
+            0      90     1  type   Ljava/lang/String;
+            0      90     2  name   Ljava/lang/String;
+            0      90     3 scope   Ljava/lang/String;
+            9      81     4 nameBuilder   Ljava/lang/StringBuilder;
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 59
+          locals = [ class java/lang/StringBuilder ]
+        frame_type = 24 /* same */
+
+  public static java.lang.String chooseGroup(java.lang.String, java.lang.Class<?>);
+    descriptor: (Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_0
+         1: ifnull        11
+         4: aload_0
+         5: invokevirtual #35                 // Method java/lang/String.isEmpty:()Z
+         8: ifeq          31
+        11: aload_1
+        12: invokevirtual #3                  // Method java/lang/Class.getPackage:()Ljava/lang/Package;
+        15: ifnonnull     23
+        18: ldc           #4                  // String
+        20: goto          30
+        23: aload_1
+        24: invokevirtual #3                  // Method java/lang/Class.getPackage:()Ljava/lang/Package;
+        27: invokevirtual #5                  // Method java/lang/Package.getName:()Ljava/lang/String;
+        30: astore_0
+        31: aload_0
+        32: areturn
+      LineNumberTable:
+        line 189: 0
+        line 190: 11
+        line 192: 31
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      33     0 group   Ljava/lang/String;
+            0      33     1 klass   Ljava/lang/Class;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      33     1 klass   Ljava/lang/Class<*>;
+      StackMapTable: number_of_entries = 4
+        frame_type = 11 /* same */
+        frame_type = 11 /* same */
+        frame_type = 70 /* same_locals_1_stack_item */
+          stack = [ class java/lang/String ]
+        frame_type = 0 /* same */
+    Signature: #93                          // (Ljava/lang/String;Ljava/lang/Class<*>;)Ljava/lang/String;
+
+  public static java.lang.String chooseType(java.lang.String, java.lang.Class<?>);
+    descriptor: (Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: ifnull        11
+         4: aload_0
+         5: invokevirtual #35                 // Method java/lang/String.isEmpty:()Z
+         8: ifeq          23
+        11: aload_1
+        12: invokevirtual #6                  // Method java/lang/Class.getSimpleName:()Ljava/lang/String;
+        15: ldc           #7                  // String \\$$
+        17: ldc           #4                  // String
+        19: invokevirtual #8                  // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+        22: astore_0
+        23: aload_0
+        24: areturn
+      LineNumberTable:
+        line 202: 0
+        line 203: 11
+        line 205: 23
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      25     0  type   Ljava/lang/String;
+            0      25     1 klass   Ljava/lang/Class;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      25     1 klass   Ljava/lang/Class<*>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 11 /* same */
+        frame_type = 11 /* same */
+    Signature: #93                          // (Ljava/lang/String;Ljava/lang/Class<*>;)Ljava/lang/String;
+
+  public static java.lang.String chooseName(java.lang.String, java.lang.reflect.Method);
+    descriptor: (Ljava/lang/String;Ljava/lang/reflect/Method;)Ljava/lang/String;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=2, args_size=2
+         0: aload_0
+         1: ifnull        11
+         4: aload_0
+         5: invokevirtual #35                 // Method java/lang/String.isEmpty:()Z
+         8: ifeq          16
+        11: aload_1
+        12: invokevirtual #36                 // Method java/lang/reflect/Method.getName:()Ljava/lang/String;
+        15: astore_0
+        16: aload_0
+        17: areturn
+      LineNumberTable:
+        line 215: 0
+        line 216: 11
+        line 218: 16
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      18     0  name   Ljava/lang/String;
+            0      18     1 method   Ljava/lang/reflect/Method;
+      StackMapTable: number_of_entries = 2
+        frame_type = 11 /* same */
+        frame_type = 4 /* same */
+
+  public int compareTo(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)I
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: checkcast     #22                 // class com/yammer/metrics/core/MetricName
+         5: invokevirtual #37                 // Method compareTo:(Lcom/yammer/metrics/core/MetricName;)I
+         8: ireturn
+      LineNumberTable:
+        line 9: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lcom/yammer/metrics/core/MetricName;
+            0       9     1    x0   Ljava/lang/Object;
+}
+Signature: #101                         // Ljava/lang/Object;Ljava/lang/Comparable<Lcom/yammer/metrics/core/MetricName;>;
+SourceFile: "MetricName.java"

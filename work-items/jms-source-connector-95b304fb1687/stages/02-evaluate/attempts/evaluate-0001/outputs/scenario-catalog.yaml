@@ -1,0 +1,129 @@
+schema_version: 1
+scenarios:
+  - id: jms-source-data-mapping
+    dimension: data_mapping
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: 原始 Connector 已把固定 TextMessage 与 JMS metadata 映射为预期 Connect key/value schema。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: >-
+      key/value messageID 等于 broker 生成的 ID，text=hello-jms，correlationID=corr-1，
+      type=fixture-text，fixture property 保持 string 类型和值 alpha。
+    actual: >-
+      所有关系和值均匹配；destinationType=queue，destination name 为固定测试 queue。
+    evidence:
+      - evidence/scenarios/jms-source-data-mapping/result.json
+      - evidence/scenarios/jms-source-data-mapping/connect-status.json
+  - id: jms-source-task-assignment
+    dimension: task_assignment
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: 原始 Connector 已用两个运行中的 task 作为同一 queue 的竞争消费者。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: 两个 task 均 RUNNING，task-1 至 task-6 全部进入 Kafka。
+    actual: REST 返回 task 0/1 均 RUNNING，六条消息出现在 offset 0..5。
+    evidence:
+      - evidence/scenarios/jms-source-task-assignment/result.json
+      - evidence/scenarios/jms-source-task-assignment/connect-status.json
+  - id: jms-source-offset-recovery
+    dimension: offset_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: 原始 Task 重启后继续消费，并记录本次观察到的重复数。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: before-restart 和 after-restart 都可消费，且本次观察无 before-restart 重复。
+    actual: 两条消息位于 Kafka offset 0/1，duplicates_after_restart=0。
+    evidence:
+      - evidence/scenarios/jms-source-offset-recovery/result.json
+      - evidence/scenarios/jms-source-offset-recovery/connect-status.json
+  - id: jms-source-delivery-ordering
+    dimension: delivery_ordering
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: 单 queue 和单 task 提供可定位的顺序基线。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: first、second、third 按发布顺序进入 Kafka。
+    actual: Kafka offset 0/1/2 分别为 first/second/third。
+    evidence:
+      - evidence/scenarios/jms-source-delivery-ordering/result.json
+      - evidence/scenarios/jms-source-delivery-ordering/connect-status.json
+  - id: jms-source-error-retry-dlq
+    dimension: error_retry_dlq
+    status: NOT_APPLICABLE
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: >-
+      该 source connector 没有自有 DLQ destination/topic/record schema；可重试 JMS 连接故障已由
+      external_system_recovery 单独验证，Connect worker 通用 DLQ 不属于插件自身语义。
+    evidence:
+      - evidence/scenarios/jms-source-error-retry-dlq/static-rationale.txt
+      - evidence/static/configdef.txt
+  - id: jms-source-batching-backpressure
+    dimension: batching_backpressure
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: 原始 Task 在最小 batch/pending 窗口下完成多批交付。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: batch.size=2、max.pending.messages=2 时五条消息均到达且无丢失。
+    actual: batch-1..batch-5 全部到达，Kafka offset 连续为 0..4。
+    evidence:
+      - evidence/scenarios/jms-source-batching-backpressure/result.json
+      - evidence/scenarios/jms-source-batching-backpressure/connect-status.json
+  - id: jms-source-schema-evolution
+    dimension: schema_evolution
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: 原始 Connector 的固定 union-like schema 能容纳多种 JMS message subtype。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: TextMessage 与 BytesMessage schema 完全相等，并分别填充 text/bytes 字段。
+    actual: schema_equal=true，messageType 依次为 text/bytes，bytes 为 schema-bytes 的 Base64 值。
+    evidence:
+      - evidence/scenarios/jms-source-schema-evolution/result.json
+      - evidence/scenarios/jms-source-schema-evolution/connect-status.json
+  - id: jms-source-observability-operations
+    dimension: observability_operations
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: REST 状态和 worker 日志共同提供运行状态证据。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: Connector/Task RUNNING，worker 日志包含实例名，且一条消息成功投递。
+    actual: 三项均满足，log_contains_connector=true。
+    evidence:
+      - evidence/scenarios/jms-source-observability-operations/result.json
+      - evidence/scenarios/jms-source-observability-operations/connect-status.json
+      - evidence/environment/connect-worker.log
+  - id: jms-source-external-system-recovery
+    dimension: external_system_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: ActiveMQ failover transport 在有界 broker outage 后恢复。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: broker 暂停 5 秒后，after-broker-outage 仍进入 Kafka。
+    actual: 恢复前后两条消息位于 offset 0/1，后置消息成功投递。
+    evidence:
+      - evidence/scenarios/jms-source-external-system-recovery/result.json
+      - evidence/scenarios/jms-source-external-system-recovery/connect-status.json
+      - evidence/environment/activemq.log
+  - id: jms-source-connect-worker-recovery
+    dimension: connect_worker_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: 分布式 worker 重启后从 Kafka config/offset/status topics 恢复 Connector 与 Task。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: worker 重启后 Connector/Task 恢复 RUNNING，并投递 after-worker-restart。
+    actual: before/after 两条消息位于 offset 0/1，重启后消息成功投递。
+    evidence:
+      - evidence/scenarios/jms-source-connect-worker-recovery/result.json
+      - evidence/scenarios/jms-source-connect-worker-recovery/connect-status.json
+      - evidence/environment/connect-worker.log
+  - id: jms-source-kafka-recovery
+    dimension: kafka_recovery
+    status: BASELINE_PASSED
+    connector_class: io.confluent.connect.jms.JmsSourceConnector
+    rationale: Kafka 短暂不可用时 JMS pending/ack 窗口保留待提交消息。
+    test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    expected: Kafka 暂停 5 秒并恢复后，after-kafka-outage 最终进入目标 topic。
+    actual: 恢复前后两条消息位于 offset 0/1，暂停期间消息最终成功写入。
+    evidence:
+      - evidence/scenarios/jms-source-kafka-recovery/result.json
+      - evidence/scenarios/jms-source-kafka-recovery/connect-status.json
+      - evidence/environment/kafka.log

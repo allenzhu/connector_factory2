@@ -1,0 +1,24 @@
+包与运行契约迁移核验（2026-09-28）
+
+入口：
+- io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+  -> io.automq.connect.azure.blob.AzureBlobStorageSinkConnector
+- io.confluent.connect.azure.blob.AzureBlobStorageSinkTask
+  -> io.automq.connect.azure.blob.AzureBlobStorageSinkTask
+
+其他私有包：connect.azure.storage、connect.utils、common.utils、connect.ak.util、
+credentialproviders.azure 和 provider.integration 均保留 io.confluent 后缀并迁移到
+io.automq。生产源码没有旧 io.confluent package 声明，也没有旧私有 FQCN wrapper。
+
+动态引用：
+- quickstart connector.class 使用新 Connector FQCN。
+- quickstart format.class 使用 io.automq.connect.azure.storage Format FQCN。
+- quickstart 的工作负载身份示例使用新 AzureICredentialsTokenProvider FQCN。
+- storage.class 默认值直接指向迁移后的 AzureBlobStorage class。
+- credentials.provider.class 的两处 Class.forName 路径保持无参构造、Configurable 和
+  ICredentials 校验语义。
+- e2e-tests 仅在 original profile 保留原入口；rewritten profile 使用 io.automq 入口。
+
+扫描结果：生产 Java/资源中旧私有实现 FQCN 为 0；E2E 的唯一旧 Connector FQCN 是
+original profile 的预期基线常量。公开 io.confluent.connect.storage、Avro 与 serializer
+依赖使用其真实公开包名，不属于私有包迁移。

@@ -1,0 +1,18 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: 顶层 manifest、厂商 JAR Manifest、商业支持声明和许可组件共同证明该 ZIP 是 Confluent 发行包。
+  evidence:
+    - evidence/static/package-origin.txt
+    - evidence/source-verification.yaml
+connectors:
+  - class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    type: sink
+    task_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkTask
+    version: 1.8.11
+    discovery:
+      mechanisms: [plugin_path_class_scan]
+      evidence:
+        - evidence/static/service-loader.txt
+        - evidence/environment/plugin-discovery.json
+        - evidence/static/connector-bytecode.txt

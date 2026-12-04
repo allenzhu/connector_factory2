@@ -1,0 +1,19 @@
+-------------------------------------------------------------------------------
+Test set: io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest
+-------------------------------------------------------------------------------
+Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 186.7 s <<< FAILURE! -- in io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest
+io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.offsetRecovery -- Time elapsed: 110.4 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: timed out consuming 1 records from offset-recovery-source_items ==> expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.consumeJson(JdbcConnectorE2ETest.java:562)
+	at io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.lambda$offsetRecovery$7(JdbcConnectorE2ETest.java:261)
+	at io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.runScenario(JdbcConnectorE2ETest.java:402)
+	at io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.offsetRecovery(JdbcConnectorE2ETest.java:249)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

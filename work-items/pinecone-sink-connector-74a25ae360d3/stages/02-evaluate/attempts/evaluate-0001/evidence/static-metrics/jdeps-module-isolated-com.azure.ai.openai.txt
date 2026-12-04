@@ -1,0 +1,13 @@
+$ jdeps --multi-release 17 --ignore-missing-deps -verbose:class --module-path <bundled public JARs; excludes Confluent/Connect integration JARs> -m com.azure.ai.openai
+exit=1
+Exception in thread "main" java.lang.module.FindException: Module org.slf4j not found, required by com.azure.core
+	at java.base/java.lang.module.Resolver.findFail(Resolver.java:893)
+	at java.base/java.lang.module.Resolver.resolve(Resolver.java:192)
+	at java.base/java.lang.module.Resolver.resolve(Resolver.java:141)
+	at java.base/java.lang.module.Configuration.resolve(Configuration.java:421)
+	at java.base/java.lang.module.Configuration.resolve(Configuration.java:255)
+	at jdk.jdeps/com.sun.tools.jdeps.JdepsConfiguration$Builder.build(JdepsConfiguration.java:564)
+	at jdk.jdeps/com.sun.tools.jdeps.JdepsTask.buildConfig(JdepsTask.java:603)
+	at jdk.jdeps/com.sun.tools.jdeps.JdepsTask.run(JdepsTask.java:557)
+	at jdk.jdeps/com.sun.tools.jdeps.JdepsTask.run(JdepsTask.java:533)
+	at jdk.jdeps/com.sun.tools.jdeps.Main.main(Main.java:49)

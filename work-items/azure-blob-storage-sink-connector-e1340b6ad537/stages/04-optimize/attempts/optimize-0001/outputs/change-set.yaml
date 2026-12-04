@@ -1,0 +1,229 @@
+schema_version: 1
+before_project_fingerprint: 4562b095aaae9ffb139a47677ad69fc68c0492dbcfe1404b5a78b7a72fc64bd2
+after_project_fingerprint: 95c64aef3f0d8e8ed35016f293bff30100a45002bc1adb486def75e6ff413293
+changes:
+  - path: azure-storage-common/src/main/java/io/automq/connect/ak/util/Utils.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorage.java
+    action: modified
+    rationale: 用语义化参数名替换反编译占位名并收敛格式。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorageCommonConfig.java
+    action: modified
+    rationale: 补全存储类型泛型并移除冗余转换。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/spotbugs-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorageSinkConnectorConfig.java
+    action: modified
+    rationale: 清理 raw generic、合成赋值和冗余转换，保持配置语义不变。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorageSinkTask.java
+    action: modified
+    rationale: 收紧泛型并移除反编译转换，同时保留异常 cause 与日志堆栈。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/changes/exception-logging-review.md]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/CompressionType.java
+    action: modified
+    rationale: 移除构造异常时的冗余 Throwable 转换。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/TopicPartitionWriter.java
+    action: modified
+    rationale: 补全存储泛型、清理合成变量与日志转换，并保留异常完整堆栈。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/changes/exception-logging-review.md]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/avro/AvroFormat.java
+    action: modified
+    rationale: 补全 Avro format 的存储泛型并收敛格式。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/spotbugs-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/avro/AvroRecordWriterProvider.java
+    action: modified
+    rationale: 清理 Avro writer 的 raw generic 与冗余转换。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/bytearray/AzureByteArrayConverter.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/bytearray/ByteArrayFormat.java
+    action: modified
+    rationale: 补全 ByteArray format 的存储泛型并移除冗余转换。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/bytearray/ByteArrayRecordWriterProvider.java
+    action: modified
+    rationale: 补全 ByteArray writer 泛型并清理反编译转换。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/spotbugs-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/json/JsonFormat.java
+    action: modified
+    rationale: 补全 JSON format 的存储泛型并移除冗余转换。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/json/JsonRecordWriterProvider.java
+    action: modified
+    rationale: 补全 JSON writer 泛型并清理反编译转换。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/spotbugs-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/parquet/ParquetFormat.java
+    action: modified
+    rationale: 补全 Parquet format 的存储泛型并移除冗余转换。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/format/parquet/ParquetRecordWriterProvider.java
+    action: modified
+    rationale: 还原可读的 Parquet builder 链并补全泛型，保持 writer 行为不变。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/spotbugs-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/validation/Validations.java
+    action: modified
+    rationale: 清理反编译产生的冗余转换并收敛格式。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/utils/Version.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/utils/collect/ImmutableMap.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/utils/recommenders/Recommenders.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/utils/validators/Validators.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/utils/validators/all/ConfigValidation.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: azure-storage-common/src/main/java/io/automq/connect/utils/validators/all/ConfigValidationResult.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: e2e-tests/pom.xml
+    action: modified
+    rationale: 将 Jackson 测试依赖改用父 POM 统一版本属性以保证依赖收敛。
+    issue_ids: []
+    evidence: [evidence/changes/baseline-review.md, evidence/build/dependency-convergence-final.log]
+  - path: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    action: modified
+    rationale: 仅收敛 MagicFormatting；场景、断言、超时与容差语义不变。
+    issue_ids: []
+    evidence: [evidence/changes/baseline-review.md, evidence/changes/formatting-review.md]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/AzureBlobStorageSinkConnector.java
+    action: modified
+    rationale: 清理反编译转换并收敛 Connector 源码格式，保留动态入口。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/compatibility/dynamic-loading-jshell.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/AzureBlobStorageSinkConnectorConfig.java
+    action: modified
+    rationale: 清理合成变量、冗余转换和空反射参数数组，保持配置校验行为。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/spotbugs-final.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/AzureBlobStorageSinkTask.java
+    action: modified
+    rationale: 清理反编译转换并收敛 Task 源码格式，保留动态入口。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/compatibility/dynamic-loading-jshell.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/storage/AzureBlobStorage.java
+    action: modified
+    rationale: 清理反射与异常转换并补全类型，同时保留异常 cause 和日志堆栈。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/changes/exception-logging-review.md]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/storage/BlobStorageOutputStream.java
+    action: modified
+    rationale: 清理上传异常路径的反编译转换和合成异常名，保留完整 cause。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/changes/exception-logging-review.md]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/storage/BlobStorageParquetOutputStream.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/storage/BlobStorageProxy.java
+    action: modified
+    rationale: 修正 MessageFormat 占位符并保留无效 URI 的原始异常 cause。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/credentialproviders/azure/AzureICredentialsTokenProvider.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/azure/AzureCredentialsProvider.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化，异常日志保留 Throwable 末参。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/changes/exception-logging-review.md]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/azure/AzureCredentialsProviderConfig.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/azure/AzureTokenClient.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化，异常日志保留 Throwable 末参。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/changes/exception-logging-review.md]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/CredentialProviderConfig.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/client/KubernetesTokenClient.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/util/RetryUtils.java
+    action: modified
+    rationale: 中断时恢复线程 interrupt 状态并重新抛出原 InterruptedException。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/common/util/StringUtils.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-format-dry-run-final.log]
+  - path: kafka-connect-azure-blob-storage/src/test/java/io/automq/connect/azure/blob/storage/BlobStorageProxyTest.java
+    action: added
+    rationale: 增加无效代理 URI 消息与原始 cause 的定向回归测试。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-azure-blob-storage/src/test/java/io/automq/credentialproviders/azure/AzureICredentialsTokenProviderTest.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-azure-blob-storage/src/test/java/io/automq/provider/integration/azure/AzureCredentialsProviderTest.java
+    action: modified
+    rationale: 收敛 MagicFormatting；非空白 token 未变化。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-azure-blob-storage/src/test/java/io/automq/provider/integration/common/util/RetryUtilsTest.java
+    action: added
+    rationale: 增加中断位恢复及原始 InterruptedException 传播的定向回归测试。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: pom.xml
+    action: modified
+    rationale: 集中锁定与原始 ZIP 一致的传递依赖版本，消除全模块依赖冲突。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/dependency-convergence-final.log]

@@ -1,0 +1,18 @@
+RabbitMQSourceConnectorConfig.config() was invoked against the original classes.
+Required source keys are confluent.topic.bootstrap.servers (LIST), kafka.topic
+(STRING), and rabbitmq.queue (LIST). Important defaults and validators observed:
+
+- rabbitmq.host STRING localhost; rabbitmq.port INT 5672 [1,65535]
+- rabbitmq.username STRING guest; rabbitmq.password PASSWORD [hidden]
+- rabbitmq.virtual.host STRING /; rabbitmq.automatic.recovery.enabled BOOLEAN true
+- rabbitmq.topology.recovery.enabled BOOLEAN true; rabbitmq.network.recovery.interval.ms INT 10000
+- rabbitmq.prefetch.count INT 500 >=0; rabbitmq.prefetch.global BOOLEAN false
+- batch.size INT 1024 >=1; backoff.time.ms INT 100 >=1
+- rabbitmq.queue.failure.tolerance {fail-fast,skip-and-continue}; default fail-fast
+- rabbitmq.max.queue.per.task INT 10 >=1; rabbitmq.queue.consumer.mode {dedicated,shared}
+- rabbitmq.queue.topic.map STRING, default empty object/map representation
+- confluent.topic STRING _confluent-command; confluent.topic.replication.factor INT 3
+
+The embedded rabbitmq.https.ssl.* group contains the Kafka Connect SSL engine
+settings; password/keystore/truststore values are sensitive. Full ConfigDef output
+was captured during the static inspection and no credential values are persisted.

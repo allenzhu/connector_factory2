@@ -1,0 +1,99 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent                         [pom]
+[INFO] kafka-connect-gcs                                                  [jar]
+[INFO] distribution                                                       [pom]
+[INFO] gcs-sink-e2e                                                       [jar]
+[INFO] 
+[INFO] ----< io.automq.connect:google-cloud-storage-sink-connector-parent >----
+[INFO] Building google-cloud-storage-sink-connector-parent 11.0.20        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ google-cloud-storage-sink-connector-parent ---
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-gcs >-----------------
+[INFO] Building kafka-connect-gcs 11.0.20                                 [2/4]
+[INFO]   from kafka-connect-gcs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-gcs ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-gcs ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-gcs ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 26 source files with javac [debug release 17] to target/classes
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkTask.java: /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkTask.java?????????? API?
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkTask.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkConnectorConfig.java: ?????????????????????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkConnectorConfig.java: ??????, ??? -Xlint:unchecked ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-gcs ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-gcs ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ kafka-connect-gcs ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-gcs ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/target/kafka-connect-gcs-11.0.20.jar
+[INFO] 
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 11.0.20                                      [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ distribution ---
+[INFO] 
+[INFO] --- assembly:3.7.1:single (distribution) @ distribution ---
+[INFO] Reading assembly descriptor: src/assembly/distribution.xml
+[WARNING] The following patterns were never triggered in this artifact exclusion filter:
+o  'org.apache.kafka'
+
+[INFO] Building zip: /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/distribution/target/google-cloud-storage-sink-connector-11.0.20.zip
+[INFO] 
+[INFO] -------------------< io.automq.connect:gcs-sink-e2e >-------------------
+[INFO] Building gcs-sink-e2e 11.0.20                                      [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ gcs-sink-e2e ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ gcs-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ gcs-sink-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ gcs-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ gcs-sink-e2e ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ gcs-sink-e2e ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ gcs-sink-e2e ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/e2e-tests/target/gcs-sink-e2e-11.0.20.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for google-cloud-storage-sink-connector-parent 11.0.20:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent ......... SUCCESS [  0.067 s]
+[INFO] kafka-connect-gcs .................................. SUCCESS [  1.844 s]
+[INFO] distribution ....................................... SUCCESS [  0.866 s]
+[INFO] gcs-sink-e2e ....................................... SUCCESS [  0.321 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.157 s
+[INFO] Finished at: 2026-10-03T14:45:27+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,336 @@
+schema_version: 1
+connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+configurations:
+  - name: rabbitmq.host
+    type: STRING
+    required: false
+    default: localhost
+    importance: HIGH
+    sensitive: false
+    validators: [hostname_or_ip]
+    recommended_values: [rabbitmq]
+    evidence: [evidence/static/configdef.txt, evidence/environment/connector-config-definition.json]
+  - name: rabbitmq.port
+    type: INT
+    required: false
+    default: 5672
+    importance: MEDIUM
+    sensitive: false
+    validators: [port_number]
+    recommended_values: [5672]
+    evidence: [evidence/static/configdef.txt, evidence/environment/connector-config-definition.json]
+  - name: rabbitmq.username
+    type: STRING
+    required: false
+    default: guest
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.password
+    type: PASSWORD
+    required: false
+    default: redacted
+    importance: HIGH
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json]
+  - name: rabbitmq.virtual.host
+    type: STRING
+    required: false
+    default: '/'
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: ['/']
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.requested.channel.max
+    type: INT
+    required: false
+    default: 2047
+    importance: LOW
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [2047]
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.requested.frame.max
+    type: INT
+    required: false
+    default: 0
+    importance: LOW
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [0]
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.connection.timeout.ms
+    type: INT
+    required: false
+    default: 60000
+    importance: LOW
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [60000]
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.handshake.timeout.ms
+    type: INT
+    required: false
+    default: 10000
+    importance: LOW
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [10000]
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.shutdown.timeout.ms
+    type: INT
+    required: false
+    default: 10000
+    importance: LOW
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [10000]
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.requested.heartbeat.seconds
+    type: INT
+    required: false
+    default: 60
+    importance: LOW
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [60]
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.automatic.recovery.enabled
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [true]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-external-system-recovery/result.json]
+  - name: rabbitmq.topology.recovery.enabled
+    type: BOOLEAN
+    required: false
+    default: true
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [true]
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.network.recovery.interval.ms
+    type: INT
+    required: false
+    default: 10000
+    importance: LOW
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [1000, 10000]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-external-system-recovery/result.json]
+  - name: rabbitmq.security.protocol
+    type: STRING
+    required: false
+    default: PLAINTEXT
+    importance: MEDIUM
+    sensitive: false
+    validators: [one_of_PLAINTEXT_SSL]
+    recommended_values: [PLAINTEXT, SSL]
+    evidence: [evidence/static/configdef.txt]
+  - name: rabbitmq.sasl.mechanism
+    type: STRING
+    required: false
+    default: PLAIN
+    importance: MEDIUM
+    sensitive: false
+    validators: [one_of_PLAIN_EXTERNAL]
+    recommended_values: [PLAIN, EXTERNAL]
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+  - name: rabbitmq.https.ssl.keystore.location
+    type: STRING
+    required: false
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json, evidence/static/dynamic-loading.txt]
+  - name: rabbitmq.https.ssl.keystore.password
+    type: PASSWORD
+    required: false
+    default: null
+    importance: HIGH
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json]
+  - name: rabbitmq.https.ssl.truststore.location
+    type: STRING
+    required: false
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json]
+  - name: rabbitmq.https.ssl.truststore.password
+    type: PASSWORD
+    required: false
+    default: null
+    importance: HIGH
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json]
+  - name: rabbitmq.exchange
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [passive_exchange_exists]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-data-mapping/result.json]
+  - name: rabbitmq.routing.key
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-data-mapping/result.json]
+  - name: rabbitmq.delivery.mode
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [one_of_PERSISTENT_TRANSIENT]
+    recommended_values: [PERSISTENT]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-data-mapping/result.json]
+  - name: rabbitmq.forward.kafka.key
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [true]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-data-mapping/result.json]
+  - name: rabbitmq.forward.kafka.metadata
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [true]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-data-mapping/result.json]
+  - name: rabbitmq.forward.kafka.headers
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: LOW
+    sensitive: false
+    validators: []
+    recommended_values: [true]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-data-mapping/result.json]
+  - name: rabbitmq.topic.queue.map
+    type: STRING
+    required: false
+    default: ''
+    importance: MEDIUM
+    sensitive: false
+    validators: [json_string_map, mapped_queue_exists]
+    recommended_values: []
+    evidence: [evidence/static/configdef.txt, evidence/static/connector-bytecode.txt]
+  - name: rabbitmq.publish.max.batch.size
+    type: INT
+    required: false
+    default: 100
+    importance: MEDIUM
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [2, 100]
+    evidence: [evidence/static/configdef.txt, evidence/scenarios/rabbitmq-batching-backpressure/result.json]
+  - name: rabbitmq.publish.ack.timeout
+    type: INT
+    required: false
+    default: 10000
+    importance: MEDIUM
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [10000, 30000]
+    evidence: [evidence/static/configdef.txt, evidence/static/connector-bytecode.txt]
+  - name: rabbitmq.publish.max.retries
+    type: INT
+    required: false
+    default: 1
+    importance: MEDIUM
+    sensitive: false
+    validators: [at_least_zero]
+    recommended_values: [1]
+    evidence: [evidence/static/configdef.txt, evidence/static/connector-bytecode.txt]
+  - name: confluent.license
+    type: PASSWORD
+    required: false
+    default: redacted
+    importance: HIGH
+    sensitive: true
+    validators: []
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json, evidence/static/package-origin.txt]
+  - name: confluent.topic.bootstrap.servers
+    type: LIST
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [bootstrap_servers]
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json]
+  - name: confluent.topic.replication.factor
+    type: INT
+    required: false
+    default: 3
+    importance: LOW
+    sensitive: false
+    validators: [positive]
+    recommended_values: [1, 3]
+    evidence: [evidence/environment/connector-config-definition.json]
+  - name: topics
+    type: LIST
+    required: false
+    default: ''
+    importance: HIGH
+    sensitive: false
+    validators: [mutually_exclusive_with_topics_regex]
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json]
+  - name: tasks.max
+    type: INT
+    required: false
+    default: 1
+    importance: HIGH
+    sensitive: false
+    validators: [positive]
+    recommended_values: [1, 2]
+    evidence: [evidence/environment/connector-config-definition.json, evidence/scenarios/rabbitmq-task-assignment/result.json]
+  - name: errors.tolerance
+    type: STRING
+    required: false
+    default: none
+    importance: MEDIUM
+    sensitive: false
+    validators: [one_of_none_all]
+    recommended_values: [none, all]
+    evidence: [evidence/environment/connector-config-definition.json, evidence/scenarios/rabbitmq-error-retry-dlq/result.json]
+  - name: errors.deadletterqueue.topic.name
+    type: STRING
+    required: false
+    default: ''
+    importance: MEDIUM
+    sensitive: false
+    validators: []
+    recommended_values: []
+    evidence: [evidence/environment/connector-config-definition.json, evidence/scenarios/rabbitmq-error-retry-dlq/result.json]

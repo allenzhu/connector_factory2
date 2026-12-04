@@ -1,0 +1,56 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    implementation_class: io.automq.connect.azure.blob.AzureBlobStorageSinkConnector
+    type: connector
+    verified: true
+  - original_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkTask
+    implementation_class: io.automq.connect.azure.blob.AzureBlobStorageSinkTask
+    type: task
+    verified: true
+package_migration:
+  original_prefix: io.confluent
+  rewritten_prefix: io.automq
+  mappings:
+    - from: io.confluent.connect.azure.storage
+      to: io.automq.connect.azure.storage
+      source_module: azure-storage-common
+    - from: io.confluent.connect.utils
+      to: io.automq.connect.utils
+      source_module: azure-storage-common
+    - from: io.confluent.common.utils
+      to: io.automq.common.utils
+      source_module: azure-storage-common
+    - from: io.confluent.connect.ak.util
+      to: io.automq.connect.ak.util
+      source_module: azure-storage-common
+    - from: io.confluent.connect.azure.blob
+      to: io.automq.connect.azure.blob
+      source_module: kafka-connect-azure-blob-storage
+    - from: io.confluent.credentialproviders.azure
+      to: io.automq.credentialproviders.azure
+      source_module: kafka-connect-azure-blob-storage
+    - from: io.confluent.provider.integration
+      to: io.automq.provider.integration
+      source_module: kafka-connect-azure-blob-storage
+dynamic_references:
+  - kind: resource_configuration
+    original: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    rewritten: io.automq.connect.azure.blob.AzureBlobStorageSinkConnector
+    verified: true
+  - kind: class_name_configuration
+    original: io.confluent.connect.azure.storage.format.bytearray.ByteArrayFormat
+    rewritten: io.automq.connect.azure.storage.format.bytearray.ByteArrayFormat
+    verified: true
+  - kind: reflection_configuration
+    original: io.confluent.credentialproviders.azure.AzureICredentialsTokenProvider
+    rewritten: io.automq.credentialproviders.azure.AzureICredentialsTokenProvider
+    verified: true
+  - kind: configuration_default
+    original: io.confluent.connect.azure.blob.storage.AzureBlobStorage
+    rewritten: io.automq.connect.azure.blob.storage.AzureBlobStorage
+    verified: true
+breaking_changes:
+  - 原 io.confluent Connector、Task、Format 与凭据提供器入口不再保留，部署配置必须使用对应 io.automq 类名。
+unresolved: []
+evidence: [evidence/compatibility/package-migration.txt]

@@ -1,0 +1,90 @@
+schema_version: 1
+service_loaders:
+  - owner: lib/apache-client-2.28.23.jar
+    interfaces: [software.amazon.awssdk.http.SdkHttpService]
+    required_for: AWS SDK synchronous HTTP transport
+    evidence: [evidence/static/dynamic-loading.txt]
+  - owner: lib/netty-nio-client-2.28.23.jar
+    interfaces: [software.amazon.awssdk.http.async.SdkAsyncHttpService]
+    required_for: AWS SDK asynchronous HTTP transport
+    evidence: [evidence/static/dynamic-loading.txt]
+  - owner: bundled Jackson modules
+    interfaces:
+      - com.fasterxml.jackson.core.JsonFactory
+      - com.fasterxml.jackson.core.ObjectCodec
+      - com.fasterxml.jackson.databind.Module
+      - software.amazon.awssdk.thirdparty.jackson.core.JsonFactory
+    required_for: JSON, CBOR, schema and AWS protocol handling
+    evidence: [evidence/static/dynamic-loading.txt]
+  - owner: bundled Hadoop modules
+    interfaces:
+      - org.apache.hadoop.fs.FileSystem
+      - org.apache.hadoop.io.compress.CompressionCodec
+      - org.apache.hadoop.security.token.TokenIdentifier
+      - org.apache.hadoop.security.token.TokenRenewer
+    required_for: Parquet/Hadoop filesystem and codec resolution
+    evidence: [evidence/static/dynamic-loading.txt]
+reflection_sites:
+  - owner: io.confluent.connect.s3.source.S3SourceConnector
+    mechanism: mode-dependent delegate construction
+    purpose: Select GenericS3SourceConnector or RestoreS3SourceConnector.
+    evidence: [evidence/static/connector-bytecode.txt, evidence/static/dynamic-loading.txt]
+  - owner: source format initialization
+    mechanism: getConstructor(StorageSourceConnectorConfig).newInstance(config)
+    purpose: Instantiate format.class as StorageObjectFormat.
+    evidence: [evidence/static/connector-bytecode.txt, evidence/static/dynamic-loading.txt]
+  - owner: source partitioner initialization
+    mechanism: getConstructor(StorageSourceConnectorConfig, SourceStorage).newInstance(config, storage)
+    purpose: Instantiate partitioner.class.
+    evidence: [evidence/static/connector-bytecode.txt, evidence/static/dynamic-loading.txt]
+  - owner: S3 credentials provider initialization
+    mechanism: configuredClass.getMethod(create).invoke(null)
+    purpose: Instantiate s3.credentials.provider.class through static create().
+    evidence: [evidence/static/dynamic-loading.txt]
+class_name_configs:
+  - name: format.class
+    expected_type: io.confluent.connect.cloud.storage.source.StorageObjectFormat
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+  - name: partitioner.class
+    expected_type: io.confluent.connect.storage.partitioner.Partitioner
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+  - name: s3.credentials.provider.class
+    expected_type: software.amazon.awssdk.auth.credentials.AwsCredentialsProvider
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+manifest_entries:
+  - name: archive manifest.json
+    value: owner=confluentinc, component_type=source, version=3.1.9
+    evidence: [evidence/static/package-origin.txt]
+  - name: main JAR Maven identity
+    value: io.confluent:kafka-connect-s3-source:3.1.9
+    evidence: [evidence/static/package-origin.txt]
+resources:
+  - path: confluentinc-kafka-connect-s3-source-3.1.9/manifest.json
+    purpose: Confluent Hub package identity
+  - path: META-INF/services/*
+    purpose: AWS, Jackson, Hadoop and other dependency provider discovery
+  - path: META-INF/maven/*/pom.properties
+    purpose: component identity and dependency reconstruction
+risks:
+  - id: connector_service_loader_absent
+    impact: service_load-only Kafka Connect discovery cannot find the advertised connector.
+    mitigation: Retain plugin.path class scanning or add and validate a Connector service descriptor.
+    evidence: [evidence/static/connector-bytecode.txt, evidence/static/dynamic-loading.txt]
+  - id: service_descriptor_loss
+    impact: Shading that overwrites META-INF/services can break AWS HTTP, Jackson or Hadoop providers.
+    mitigation: Merge and verify all service descriptors during packaging.
+    evidence: [evidence/static/dynamic-loading.txt]
+  - id: duplicate_partitioner_classes
+    impact: Six non-identical classes make partitioning behavior dependent on JAR order.
+    mitigation: Preserve the cloud-storage-source-common variants and resolve the storage-partitioner copies.
+    evidence: [evidence/static/dependencies.txt]
+  - id: kafka_3_9_binary_incompatibility
+    impact: Apache Kafka 3.9.1 throws NoSuchMethodError for Utils.join(Object[], String).
+    mitigation: Replace or adapt the binary call in the rewritten implementation.
+    evidence: [evidence/static/connector-bytecode.txt, evidence/static/dynamic-loading.txt]
+  - id: reflective_api_compatibility
+    impact: Relocation or constructor changes can break configured format, partitioner and credential provider loading.
+    mitigation: Preserve configured class names, interfaces, constructor signatures and provider create().
+    evidence: [evidence/static/dynamic-loading.txt]
+inspection_evidence:
+  - evidence/static/dynamic-loading.txt

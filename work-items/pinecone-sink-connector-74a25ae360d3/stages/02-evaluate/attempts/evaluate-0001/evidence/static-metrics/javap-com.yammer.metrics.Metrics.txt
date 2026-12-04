@@ -1,0 +1,694 @@
+$ javap -classpath <all bundled JARs> -p -c -verbose com.yammer.metrics.Metrics
+exit=0
+Classfile jar:file:///var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-li8row4_/unpacked/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/metrics-core-2.2.0.jar!/com/yammer/metrics/Metrics.class
+  Last modified 2012?11?26?; size 7567 bytes
+  SHA-256 checksum d1384c0e544c1681eb00ba8f049c651ae693f4dabb3a074114cdf1d55e39f03c
+  Compiled from "Metrics.java"
+public class com.yammer.metrics.Metrics
+  minor version: 0
+  major version: 50
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #34                         // com/yammer/metrics/Metrics
+  super_class: #35                        // java/lang/Object
+  interfaces: 0, fields: 2, methods: 24, attributes: 2
+Constant pool:
+    #1 = Methodref          #35.#115      // java/lang/Object."<init>":()V
+    #2 = Fieldref           #34.#116      // com/yammer/metrics/Metrics.DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+    #3 = Methodref          #28.#117      // com/yammer/metrics/core/MetricsRegistry.newGauge:(Ljava/lang/Class;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+    #4 = Methodref          #28.#118      // com/yammer/metrics/core/MetricsRegistry.newGauge:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+    #5 = Methodref          #28.#119      // com/yammer/metrics/core/MetricsRegistry.newGauge:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+    #6 = Methodref          #28.#120      // com/yammer/metrics/core/MetricsRegistry.newCounter:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+    #7 = Methodref          #28.#121      // com/yammer/metrics/core/MetricsRegistry.newCounter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+    #8 = Methodref          #28.#122      // com/yammer/metrics/core/MetricsRegistry.newCounter:(Lcom/yammer/metrics/core/MetricName;)Lcom/yammer/metrics/core/Counter;
+    #9 = Methodref          #28.#123      // com/yammer/metrics/core/MetricsRegistry.newHistogram:(Ljava/lang/Class;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+   #10 = Methodref          #28.#124      // com/yammer/metrics/core/MetricsRegistry.newHistogram:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+   #11 = Methodref          #28.#125      // com/yammer/metrics/core/MetricsRegistry.newHistogram:(Lcom/yammer/metrics/core/MetricName;Z)Lcom/yammer/metrics/core/Histogram;
+   #12 = Methodref          #28.#126      // com/yammer/metrics/core/MetricsRegistry.newHistogram:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+   #13 = Methodref          #28.#127      // com/yammer/metrics/core/MetricsRegistry.newHistogram:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+   #14 = Methodref          #34.#125      // com/yammer/metrics/Metrics.newHistogram:(Lcom/yammer/metrics/core/MetricName;Z)Lcom/yammer/metrics/core/Histogram;
+   #15 = Methodref          #28.#128      // com/yammer/metrics/core/MetricsRegistry.newMeter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+   #16 = Methodref          #28.#129      // com/yammer/metrics/core/MetricsRegistry.newMeter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+   #17 = Methodref          #28.#130      // com/yammer/metrics/core/MetricsRegistry.newMeter:(Lcom/yammer/metrics/core/MetricName;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+   #18 = Methodref          #28.#131      // com/yammer/metrics/core/MetricsRegistry.newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+   #19 = Methodref          #28.#132      // com/yammer/metrics/core/MetricsRegistry.newTimer:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+   #20 = Methodref          #28.#133      // com/yammer/metrics/core/MetricsRegistry.newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+   #21 = Methodref          #28.#134      // com/yammer/metrics/core/MetricsRegistry.newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+   #22 = Methodref          #28.#135      // com/yammer/metrics/core/MetricsRegistry.newTimer:(Lcom/yammer/metrics/core/MetricName;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+   #23 = Methodref          #28.#136      // com/yammer/metrics/core/MetricsRegistry.shutdown:()V
+   #24 = Methodref          #137.#138     // com/yammer/metrics/reporting/JmxReporter.shutdownDefault:()V
+   #25 = Methodref          #139.#140     // java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+   #26 = Fieldref           #34.#141      // com/yammer/metrics/Metrics.SHUTDOWN_HOOK:Ljava/lang/Thread;
+   #27 = Methodref          #139.#142     // java/lang/Runtime.removeShutdownHook:(Ljava/lang/Thread;)Z
+   #28 = Class              #143          // com/yammer/metrics/core/MetricsRegistry
+   #29 = Methodref          #28.#115      // com/yammer/metrics/core/MetricsRegistry."<init>":()V
+   #30 = Class              #144          // com/yammer/metrics/Metrics$1
+   #31 = Methodref          #30.#115      // com/yammer/metrics/Metrics$1."<init>":()V
+   #32 = Methodref          #137.#145     // com/yammer/metrics/reporting/JmxReporter.startDefault:(Lcom/yammer/metrics/core/MetricsRegistry;)V
+   #33 = Methodref          #139.#146     // java/lang/Runtime.addShutdownHook:(Ljava/lang/Thread;)V
+   #34 = Class              #147          // com/yammer/metrics/Metrics
+   #35 = Class              #148          // java/lang/Object
+   #36 = Utf8
+   #37 = Utf8               InnerClasses
+   #38 = Utf8               DEFAULT_REGISTRY
+   #39 = Utf8               Lcom/yammer/metrics/core/MetricsRegistry;
+   #40 = Utf8               SHUTDOWN_HOOK
+   #41 = Utf8               Ljava/lang/Thread;
+   #42 = Utf8               <init>
+   #43 = Utf8               ()V
+   #44 = Utf8               Code
+   #45 = Utf8               LineNumberTable
+   #46 = Utf8               LocalVariableTable
+   #47 = Utf8               this
+   #48 = Utf8               Lcom/yammer/metrics/Metrics;
+   #49 = Utf8               newGauge
+   #50 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+   #51 = Utf8               klass
+   #52 = Utf8               Ljava/lang/Class;
+   #53 = Utf8               name
+   #54 = Utf8               Ljava/lang/String;
+   #55 = Utf8               metric
+   #56 = Utf8               Lcom/yammer/metrics/core/Gauge;
+   #57 = Utf8               LocalVariableTypeTable
+   #58 = Utf8               Ljava/lang/Class<*>;
+   #59 = Utf8               Lcom/yammer/metrics/core/Gauge<TT;>;
+   #60 = Utf8               Signature
+   #61 = Utf8               <T:Ljava/lang/Object;>(Ljava/lang/Class<*>;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge<TT;>;)Lcom/yammer/metrics/core/Gauge<TT;>;
+   #62 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+   #63 = Utf8               scope
+   #64 = Utf8               <T:Ljava/lang/Object;>(Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge<TT;>;)Lcom/yammer/metrics/core/Gauge<TT;>;
+   #65 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+   #66 = Utf8               metricName
+   #67 = Utf8               Lcom/yammer/metrics/core/MetricName;
+   #68 = Utf8               <T:Ljava/lang/Object;>(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge<TT;>;)Lcom/yammer/metrics/core/Gauge<TT;>;
+   #69 = Utf8               newCounter
+   #70 = Utf8               (Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+   #71 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+   #72 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+   #73 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+   #74 = Utf8               (Lcom/yammer/metrics/core/MetricName;)Lcom/yammer/metrics/core/Counter;
+   #75 = Utf8               newHistogram
+   #76 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+   #77 = Utf8               biased
+   #78 = Utf8               Z
+   #79 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+   #80 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+   #81 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+   #82 = Utf8               (Lcom/yammer/metrics/core/MetricName;Z)Lcom/yammer/metrics/core/Histogram;
+   #83 = Utf8               (Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+   #84 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+   #85 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+   #86 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+   #87 = Utf8               (Lcom/yammer/metrics/core/MetricName;)Lcom/yammer/metrics/core/Histogram;
+   #88 = Utf8               newMeter
+   #89 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+   #90 = Utf8               eventType
+   #91 = Utf8               unit
+   #92 = Utf8               Ljava/util/concurrent/TimeUnit;
+   #93 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+   #94 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+   #95 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+   #96 = Utf8               (Lcom/yammer/metrics/core/MetricName;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+   #97 = Utf8               newTimer
+   #98 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+   #99 = Utf8               durationUnit
+  #100 = Utf8               rateUnit
+  #101 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+  #102 = Utf8               (Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+  #103 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+  #104 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+  #105 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+  #106 = Utf8               (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+  #107 = Utf8               (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+  #108 = Utf8               (Lcom/yammer/metrics/core/MetricName;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+  #109 = Utf8               defaultRegistry
+  #110 = Utf8               ()Lcom/yammer/metrics/core/MetricsRegistry;
+  #111 = Utf8               shutdown
+  #112 = Utf8               <clinit>
+  #113 = Utf8               SourceFile
+  #114 = Utf8               Metrics.java
+  #115 = NameAndType        #42:#43       // "<init>":()V
+  #116 = NameAndType        #38:#39       // DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+  #117 = NameAndType        #49:#50       // newGauge:(Ljava/lang/Class;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+  #118 = NameAndType        #49:#62       // newGauge:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+  #119 = NameAndType        #49:#65       // newGauge:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+  #120 = NameAndType        #69:#70       // newCounter:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+  #121 = NameAndType        #69:#72       // newCounter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+  #122 = NameAndType        #69:#74       // newCounter:(Lcom/yammer/metrics/core/MetricName;)Lcom/yammer/metrics/core/Counter;
+  #123 = NameAndType        #75:#76       // newHistogram:(Ljava/lang/Class;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+  #124 = NameAndType        #75:#80       // newHistogram:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+  #125 = NameAndType        #75:#82       // newHistogram:(Lcom/yammer/metrics/core/MetricName;Z)Lcom/yammer/metrics/core/Histogram;
+  #126 = NameAndType        #75:#83       // newHistogram:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+  #127 = NameAndType        #75:#85       // newHistogram:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+  #128 = NameAndType        #88:#89       // newMeter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+  #129 = NameAndType        #88:#94       // newMeter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+  #130 = NameAndType        #88:#96       // newMeter:(Lcom/yammer/metrics/core/MetricName;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+  #131 = NameAndType        #97:#98       // newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+  #132 = NameAndType        #97:#102      // newTimer:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+  #133 = NameAndType        #97:#104      // newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+  #134 = NameAndType        #97:#106      // newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+  #135 = NameAndType        #97:#108      // newTimer:(Lcom/yammer/metrics/core/MetricName;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+  #136 = NameAndType        #111:#43      // shutdown:()V
+  #137 = Class              #149          // com/yammer/metrics/reporting/JmxReporter
+  #138 = NameAndType        #150:#43      // shutdownDefault:()V
+  #139 = Class              #151          // java/lang/Runtime
+  #140 = NameAndType        #152:#153     // getRuntime:()Ljava/lang/Runtime;
+  #141 = NameAndType        #40:#41       // SHUTDOWN_HOOK:Ljava/lang/Thread;
+  #142 = NameAndType        #154:#155     // removeShutdownHook:(Ljava/lang/Thread;)Z
+  #143 = Utf8               com/yammer/metrics/core/MetricsRegistry
+  #144 = Utf8               com/yammer/metrics/Metrics$1
+  #145 = NameAndType        #156:#157     // startDefault:(Lcom/yammer/metrics/core/MetricsRegistry;)V
+  #146 = NameAndType        #158:#159     // addShutdownHook:(Ljava/lang/Thread;)V
+  #147 = Utf8               com/yammer/metrics/Metrics
+  #148 = Utf8               java/lang/Object
+  #149 = Utf8               com/yammer/metrics/reporting/JmxReporter
+  #150 = Utf8               shutdownDefault
+  #151 = Utf8               java/lang/Runtime
+  #152 = Utf8               getRuntime
+  #153 = Utf8               ()Ljava/lang/Runtime;
+  #154 = Utf8               removeShutdownHook
+  #155 = Utf8               (Ljava/lang/Thread;)Z
+  #156 = Utf8               startDefault
+  #157 = Utf8               (Lcom/yammer/metrics/core/MetricsRegistry;)V
+  #158 = Utf8               addShutdownHook
+  #159 = Utf8               (Ljava/lang/Thread;)V
+{
+  private static final com.yammer.metrics.core.MetricsRegistry DEFAULT_REGISTRY;
+    descriptor: Lcom/yammer/metrics/core/MetricsRegistry;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private static final java.lang.Thread SHUTDOWN_HOOK;
+    descriptor: Ljava/lang/Thread;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private com.yammer.metrics.Metrics();
+    descriptor: ()V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=1, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: return
+      LineNumberTable:
+        line 24: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       5     0  this   Lcom/yammer/metrics/Metrics;
+
+  public static <T extends java.lang.Object> com.yammer.metrics.core.Gauge<T> newGauge(java.lang.Class<?>, java.lang.String, com.yammer.metrics.core.Gauge<T>);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #3                  // Method com/yammer/metrics/core/MetricsRegistry.newGauge:(Ljava/lang/Class;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+         9: areturn
+      LineNumberTable:
+        line 39: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class;
+            0      10     1  name   Ljava/lang/String;
+            0      10     2 metric   Lcom/yammer/metrics/core/Gauge;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class<*>;
+            0      10     2 metric   Lcom/yammer/metrics/core/Gauge<TT;>;
+    Signature: #61                          // <T:Ljava/lang/Object;>(Ljava/lang/Class<*>;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge<TT;>;)Lcom/yammer/metrics/core/Gauge<TT;>;
+
+  public static <T extends java.lang.Object> com.yammer.metrics.core.Gauge<T> newGauge(java.lang.Class<?>, java.lang.String, java.lang.String, com.yammer.metrics.core.Gauge<T>);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=5, locals=4, args_size=4
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: aload_3
+         7: invokevirtual #4                  // Method com/yammer/metrics/core/MetricsRegistry.newGauge:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+        10: areturn
+      LineNumberTable:
+        line 57: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 klass   Ljava/lang/Class;
+            0      11     1  name   Ljava/lang/String;
+            0      11     2 scope   Ljava/lang/String;
+            0      11     3 metric   Lcom/yammer/metrics/core/Gauge;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 klass   Ljava/lang/Class<*>;
+            0      11     3 metric   Lcom/yammer/metrics/core/Gauge<TT;>;
+    Signature: #64                          // <T:Ljava/lang/Object;>(Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Lcom/yammer/metrics/core/Gauge<TT;>;)Lcom/yammer/metrics/core/Gauge<TT;>;
+
+  public static <T extends java.lang.Object> com.yammer.metrics.core.Gauge<T> newGauge(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Gauge<T>);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: invokevirtual #5                  // Method com/yammer/metrics/core/MetricsRegistry.newGauge:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;)Lcom/yammer/metrics/core/Gauge;
+         8: areturn
+      LineNumberTable:
+        line 70: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 metricName   Lcom/yammer/metrics/core/MetricName;
+            0       9     1 metric   Lcom/yammer/metrics/core/Gauge;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       9     1 metric   Lcom/yammer/metrics/core/Gauge<TT;>;
+    Signature: #68                          // <T:Ljava/lang/Object;>(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge<TT;>;)Lcom/yammer/metrics/core/Gauge<TT;>;
+
+  public static com.yammer.metrics.core.Counter newCounter(java.lang.Class<?>, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: invokevirtual #6                  // Method com/yammer/metrics/core/MetricsRegistry.newCounter:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+         8: areturn
+      LineNumberTable:
+        line 82: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 klass   Ljava/lang/Class;
+            0       9     1  name   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 klass   Ljava/lang/Class<*>;
+    Signature: #71                          // (Ljava/lang/Class<*>;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+
+  public static com.yammer.metrics.core.Counter newCounter(java.lang.Class<?>, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #7                  // Method com/yammer/metrics/core/MetricsRegistry.newCounter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+         9: areturn
+      LineNumberTable:
+        line 97: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class;
+            0      10     1  name   Ljava/lang/String;
+            0      10     2 scope   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class<*>;
+    Signature: #73                          // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Counter;
+
+  public static com.yammer.metrics.core.Counter newCounter(com.yammer.metrics.core.MetricName);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;)Lcom/yammer/metrics/core/Counter;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: invokevirtual #8                  // Method com/yammer/metrics/core/MetricsRegistry.newCounter:(Lcom/yammer/metrics/core/MetricName;)Lcom/yammer/metrics/core/Counter;
+         7: areturn
+      LineNumberTable:
+        line 108: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0 metricName   Lcom/yammer/metrics/core/MetricName;
+
+  public static com.yammer.metrics.core.Histogram newHistogram(java.lang.Class<?>, java.lang.String, boolean);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: iload_2
+         6: invokevirtual #9                  // Method com/yammer/metrics/core/MetricsRegistry.newHistogram:(Ljava/lang/Class;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+         9: areturn
+      LineNumberTable:
+        line 123: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class;
+            0      10     1  name   Ljava/lang/String;
+            0      10     2 biased   Z
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class<*>;
+    Signature: #79                          // (Ljava/lang/Class<*>;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+
+  public static com.yammer.metrics.core.Histogram newHistogram(java.lang.Class<?>, java.lang.String, java.lang.String, boolean);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=5, locals=4, args_size=4
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: iload_3
+         7: invokevirtual #10                 // Method com/yammer/metrics/core/MetricsRegistry.newHistogram:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+        10: areturn
+      LineNumberTable:
+        line 140: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 klass   Ljava/lang/Class;
+            0      11     1  name   Ljava/lang/String;
+            0      11     2 scope   Ljava/lang/String;
+            0      11     3 biased   Z
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 klass   Ljava/lang/Class<*>;
+    Signature: #81                          // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Z)Lcom/yammer/metrics/core/Histogram;
+
+  public static com.yammer.metrics.core.Histogram newHistogram(com.yammer.metrics.core.MetricName, boolean);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Z)Lcom/yammer/metrics/core/Histogram;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: iload_1
+         5: invokevirtual #11                 // Method com/yammer/metrics/core/MetricsRegistry.newHistogram:(Lcom/yammer/metrics/core/MetricName;Z)Lcom/yammer/metrics/core/Histogram;
+         8: areturn
+      LineNumberTable:
+        line 153: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 metricName   Lcom/yammer/metrics/core/MetricName;
+            0       9     1 biased   Z
+
+  public static com.yammer.metrics.core.Histogram newHistogram(java.lang.Class<?>, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: invokevirtual #12                 // Method com/yammer/metrics/core/MetricsRegistry.newHistogram:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+         8: areturn
+      LineNumberTable:
+        line 165: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 klass   Ljava/lang/Class;
+            0       9     1  name   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 klass   Ljava/lang/Class<*>;
+    Signature: #84                          // (Ljava/lang/Class<*>;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+
+  public static com.yammer.metrics.core.Histogram newHistogram(java.lang.Class<?>, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #13                 // Method com/yammer/metrics/core/MetricsRegistry.newHistogram:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+         9: areturn
+      LineNumberTable:
+        line 180: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class;
+            0      10     1  name   Ljava/lang/String;
+            0      10     2 scope   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class<*>;
+    Signature: #86                          // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Histogram;
+
+  public static com.yammer.metrics.core.Histogram newHistogram(com.yammer.metrics.core.MetricName);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;)Lcom/yammer/metrics/core/Histogram;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: iconst_0
+         2: invokestatic  #14                 // Method newHistogram:(Lcom/yammer/metrics/core/MetricName;Z)Lcom/yammer/metrics/core/Histogram;
+         5: areturn
+      LineNumberTable:
+        line 191: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       6     0 metricName   Lcom/yammer/metrics/core/MetricName;
+
+  public static com.yammer.metrics.core.Meter newMeter(java.lang.Class<?>, java.lang.String, java.lang.String, java.util.concurrent.TimeUnit);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=5, locals=4, args_size=4
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: aload_3
+         7: invokevirtual #15                 // Method com/yammer/metrics/core/MetricsRegistry.newMeter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+        10: areturn
+      LineNumberTable:
+        line 209: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 klass   Ljava/lang/Class;
+            0      11     1  name   Ljava/lang/String;
+            0      11     2 eventType   Ljava/lang/String;
+            0      11     3  unit   Ljava/util/concurrent/TimeUnit;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 klass   Ljava/lang/Class<*>;
+    Signature: #93                          // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+
+  public static com.yammer.metrics.core.Meter newMeter(java.lang.Class<?>, java.lang.String, java.lang.String, java.lang.String, java.util.concurrent.TimeUnit);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=5, args_size=5
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: aload_3
+         7: aload         4
+         9: invokevirtual #16                 // Method com/yammer/metrics/core/MetricsRegistry.newMeter:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+        12: areturn
+      LineNumberTable:
+        line 229: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0 klass   Ljava/lang/Class;
+            0      13     1  name   Ljava/lang/String;
+            0      13     2 scope   Ljava/lang/String;
+            0      13     3 eventType   Ljava/lang/String;
+            0      13     4  unit   Ljava/util/concurrent/TimeUnit;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0 klass   Ljava/lang/Class<*>;
+    Signature: #95                          // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+
+  public static com.yammer.metrics.core.Meter newMeter(com.yammer.metrics.core.MetricName, java.lang.String, java.util.concurrent.TimeUnit);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #17                 // Method com/yammer/metrics/core/MetricsRegistry.newMeter:(Lcom/yammer/metrics/core/MetricName;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Meter;
+         9: areturn
+      LineNumberTable:
+        line 245: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 metricName   Lcom/yammer/metrics/core/MetricName;
+            0      10     1 eventType   Ljava/lang/String;
+            0      10     2  unit   Ljava/util/concurrent/TimeUnit;
+
+  public static com.yammer.metrics.core.Timer newTimer(java.lang.Class<?>, java.lang.String, java.util.concurrent.TimeUnit, java.util.concurrent.TimeUnit);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=5, locals=4, args_size=4
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: aload_3
+         7: invokevirtual #18                 // Method com/yammer/metrics/core/MetricsRegistry.newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+        10: areturn
+      LineNumberTable:
+        line 262: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 klass   Ljava/lang/Class;
+            0      11     1  name   Ljava/lang/String;
+            0      11     2 durationUnit   Ljava/util/concurrent/TimeUnit;
+            0      11     3 rateUnit   Ljava/util/concurrent/TimeUnit;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0 klass   Ljava/lang/Class<*>;
+    Signature: #101                         // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+
+  public static com.yammer.metrics.core.Timer newTimer(java.lang.Class<?>, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: invokevirtual #19                 // Method com/yammer/metrics/core/MetricsRegistry.newTimer:(Ljava/lang/Class;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+         8: areturn
+      LineNumberTable:
+        line 275: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 klass   Ljava/lang/Class;
+            0       9     1  name   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0 klass   Ljava/lang/Class<*>;
+    Signature: #103                         // (Ljava/lang/Class<*>;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+
+  public static com.yammer.metrics.core.Timer newTimer(java.lang.Class<?>, java.lang.String, java.lang.String, java.util.concurrent.TimeUnit, java.util.concurrent.TimeUnit);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=6, locals=5, args_size=5
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: aload_3
+         7: aload         4
+         9: invokevirtual #20                 // Method com/yammer/metrics/core/MetricsRegistry.newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+        12: areturn
+      LineNumberTable:
+        line 294: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0 klass   Ljava/lang/Class;
+            0      13     1  name   Ljava/lang/String;
+            0      13     2 scope   Ljava/lang/String;
+            0      13     3 durationUnit   Ljava/util/concurrent/TimeUnit;
+            0      13     4 rateUnit   Ljava/util/concurrent/TimeUnit;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0 klass   Ljava/lang/Class<*>;
+    Signature: #105                         // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+
+  public static com.yammer.metrics.core.Timer newTimer(java.lang.Class<?>, java.lang.String, java.lang.String);
+    descriptor: (Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #21                 // Method com/yammer/metrics/core/MetricsRegistry.newTimer:(Ljava/lang/Class;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+         9: areturn
+      LineNumberTable:
+        line 309: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class;
+            0      10     1  name   Ljava/lang/String;
+            0      10     2 scope   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 klass   Ljava/lang/Class<*>;
+    Signature: #107                         // (Ljava/lang/Class<*>;Ljava/lang/String;Ljava/lang/String;)Lcom/yammer/metrics/core/Timer;
+
+  public static com.yammer.metrics.core.Timer newTimer(com.yammer.metrics.core.MetricName, java.util.concurrent.TimeUnit, java.util.concurrent.TimeUnit);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: aload_0
+         4: aload_1
+         5: aload_2
+         6: invokevirtual #22                 // Method com/yammer/metrics/core/MetricsRegistry.newTimer:(Lcom/yammer/metrics/core/MetricName;Ljava/util/concurrent/TimeUnit;Ljava/util/concurrent/TimeUnit;)Lcom/yammer/metrics/core/Timer;
+         9: areturn
+      LineNumberTable:
+        line 324: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      10     0 metricName   Lcom/yammer/metrics/core/MetricName;
+            0      10     1 durationUnit   Ljava/util/concurrent/TimeUnit;
+            0      10     2 rateUnit   Ljava/util/concurrent/TimeUnit;
+
+  public static com.yammer.metrics.core.MetricsRegistry defaultRegistry();
+    descriptor: ()Lcom/yammer/metrics/core/MetricsRegistry;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: areturn
+      LineNumberTable:
+        line 333: 0
+
+  public static void shutdown();
+    descriptor: ()V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+         3: invokevirtual #23                 // Method com/yammer/metrics/core/MetricsRegistry.shutdown:()V
+         6: invokestatic  #24                 // Method com/yammer/metrics/reporting/JmxReporter.shutdownDefault:()V
+         9: invokestatic  #25                 // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+        12: getstatic     #26                 // Field SHUTDOWN_HOOK:Ljava/lang/Thread;
+        15: invokevirtual #27                 // Method java/lang/Runtime.removeShutdownHook:(Ljava/lang/Thread;)Z
+        18: pop
+        19: return
+      LineNumberTable:
+        line 340: 0
+        line 341: 6
+        line 342: 9
+        line 343: 19
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=2, locals=0, args_size=0
+         0: new           #28                 // class com/yammer/metrics/core/MetricsRegistry
+         3: dup
+         4: invokespecial #29                 // Method com/yammer/metrics/core/MetricsRegistry."<init>":()V
+         7: putstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+        10: new           #30                 // class com/yammer/metrics/Metrics$1
+        13: dup
+        14: invokespecial #31                 // Method com/yammer/metrics/Metrics$1."<init>":()V
+        17: putstatic     #26                 // Field SHUTDOWN_HOOK:Ljava/lang/Thread;
+        20: getstatic     #2                  // Field DEFAULT_REGISTRY:Lcom/yammer/metrics/core/MetricsRegistry;
+        23: invokestatic  #32                 // Method com/yammer/metrics/reporting/JmxReporter.startDefault:(Lcom/yammer/metrics/core/MetricsRegistry;)V
+        26: invokestatic  #25                 // Method java/lang/Runtime.getRuntime:()Ljava/lang/Runtime;
+        29: getstatic     #26                 // Field SHUTDOWN_HOOK:Ljava/lang/Thread;
+        32: invokevirtual #33                 // Method java/lang/Runtime.addShutdownHook:(Ljava/lang/Thread;)V
+        35: return
+      LineNumberTable:
+        line 12: 0
+        line 13: 10
+        line 20: 20
+        line 21: 26
+        line 22: 35
+}
+SourceFile: "Metrics.java"
+InnerClasses:
+  static #30;                             // class com/yammer/metrics/Metrics$1

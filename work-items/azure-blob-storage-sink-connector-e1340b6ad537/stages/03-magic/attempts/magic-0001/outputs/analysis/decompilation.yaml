@@ -1,0 +1,56 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: "0.152"
+  command: java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+classes:
+  - archive_path: lib/azure-storage-common-2.2.10.jar
+    original_class: io.confluent.connect.azure.storage.AzureStorage
+    source_module: azure-storage-common
+    source_path: azure-storage-common/src/main/java/io/automq/connect/azure/storage/AzureStorage.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: lib/kafka-connect-azure-blob-storage-2.2.10.jar
+    original_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkConnector
+    source_module: kafka-connect-azure-blob-storage
+    source_path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/AzureBlobStorageSinkConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: lib/kafka-connect-azure-blob-storage-2.2.10.jar
+    original_class: io.confluent.connect.azure.blob.AzureBlobStorageSinkTask
+    source_module: kafka-connect-azure-blob-storage
+    source_path: kafka-connect-azure-blob-storage/src/main/java/io/automq/connect/azure/blob/AzureBlobStorageSinkTask.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: lib/connect-utils-0.6.6.jar
+    original_class: io.confluent.connect.utils.Strings
+    source_module: azure-storage-common
+    source_path: azure-storage-common/src/main/java/io/automq/connect/utils/Strings.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: lib/common-utils-7.5.17-2.jar
+    original_class: io.confluent.common.utils.Time
+    source_module: azure-storage-common
+    source_path: azure-storage-common/src/main/java/io/automq/common/utils/Time.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: lib/connect-ak-non-public-0.24.0.jar
+    original_class: io.confluent.connect.ak.util.Utils
+    source_module: azure-storage-common
+    source_path: azure-storage-common/src/main/java/io/automq/connect/ak/util/Utils.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: lib/credential-providers-0.180.0.jar
+    original_class: io.confluent.credentialproviders.azure.AzureICredentialsTokenProvider
+    source_module: kafka-connect-azure-blob-storage
+    source_path: kafka-connect-azure-blob-storage/src/main/java/io/automq/credentialproviders/azure/AzureICredentialsTokenProvider.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+  - archive_path: lib/provider-integration-0.194.0.jar
+    original_class: io.confluent.provider.integration.azure.AzureCredentialsProvider
+    source_module: kafka-connect-azure-blob-storage
+    source_path: kafka-connect-azure-blob-storage/src/main/java/io/automq/provider/integration/azure/AzureCredentialsProvider.java
+    status: recovered
+    evidence: [evidence/decompilation/source-recovery.txt]
+source_recovery_complete: true
+unresolved_classes: []

@@ -1,0 +1,38 @@
+schema_version: 1
+service_loaders:
+  - owner: bundled serialization and storage dependencies
+    interfaces:
+      - com.fasterxml.jackson.core.JsonFactory
+      - com.fasterxml.jackson.core.ObjectCodec
+      - com.fasterxml.jackson.databind.Module
+      - org.apache.hadoop.fs.FileSystem
+      - org.apache.hadoop.io.compress.CompressionCodec
+    evidence: [evidence/static/dynamic-loading.txt]
+reflection_sites:
+  - owner: io.confluent.connect.gcs.GcsSinkTask
+    mechanism: StorageFactory.createStorage and Class constructor invocation
+    purpose: Instantiate configured storage.class, format.class and partitioner.class.
+    evidence: [evidence/static/connector-bytecode.txt, evidence/static/dynamic-loading.txt]
+  - owner: io.confluent.connect.gcs.GcsSinkConnectorConfig
+    mechanism: configured class construction and Configurable.configure
+    purpose: Instantiate gcs.credentials.provider.class and pass provider-prefixed properties.
+    evidence: [evidence/static/configdef.txt, evidence/static/dynamic-loading.txt]
+class_name_configs:
+  - storage.class
+  - format.class
+  - partitioner.class
+  - gcs.credentials.provider.class
+manifest_entries:
+  - name: plugin manifest.json
+    value: component_types=[sink], owner=Confluent Inc., version=11.0.20
+    evidence: [evidence/static/package-origin.txt]
+resources:
+  - kafka-connect-gcs-version.properties
+  - META-INF/maven/io.confluent/kafka-connect-gcs/pom.properties
+risks:
+  - 自定义 storage、format、partitioner 与 credentials provider 必须兼容插件隔离类加载器中的接口版本。
+  - 发行包同时携带 Google 客户端、Hadoop、Jackson 和日志实现，多版本共存时存在类路径冲突风险。
+  - 主 Connector 无 ServiceLoader 描述，由 Kafka Connect plugin.path 类扫描发现。
+inspection_evidence:
+  - evidence/static/dynamic-loading.txt
+  - evidence/environment/plugin-discovery.json

@@ -1,0 +1,72 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0002
+source_zip_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+baseline_scenario_ids:
+  - s3-basic-write
+  - s3-task-assignment
+  - s3-offset-recovery
+  - s3-delivery-ordering
+  - s3-batching-backpressure
+  - s3-schema-evolution
+  - s3-observability-operations
+  - s3-external-system-recovery
+  - s3-connect-worker-recovery
+  - s3-kafka-recovery
+scenario_migrations:
+  - scenario_id: s3-basic-write
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [Connector 与 ByteArrayFormat 类名迁移到 io.automq.connect。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [Connector、DefaultPartitioner 及双任务配置迁移到重写入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [Task 重启场景使用 io.automq.connect.s3.S3SinkConnector。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-delivery-ordering
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [保持批次和顺序断言并迁移 Connector 入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-batching-backpressure
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [保持 flush.size 阈值和观察窗口，迁移重写 Connector。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-schema-evolution
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [JSON format 默认类名迁移到 io.automq.connect.s3.format.json。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-observability-operations
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [保持 REST、日志和对象断言，更新 Connector 类名。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-external-system-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [保持 MinIO 故障恢复操作，更新 S3Storage 配置类名。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-connect-worker-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [保持 worker 重启行为和对象断言，迁移 Connector 入口。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+  - scenario_id: s3-kafka-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+    adaptations: [保持 Kafka 故障恢复行为，更新 Connector 与 S3Storage 类名。]
+    evidence: [evidence/e2e/all-scenarios.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/S3SinkE2ETest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

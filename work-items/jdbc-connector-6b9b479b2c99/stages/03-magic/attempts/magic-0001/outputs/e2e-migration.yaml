@@ -1,0 +1,75 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: 6b9b479b2c99f7dafa1053d4a3ffa19d7421d4322ead7071cabee1c55f923308
+baseline_scenario_ids:
+  - source-basic-record
+  - sink-auto-create
+  - task-assignment
+  - offset-recovery
+  - batching-backpressure
+  - schema-evolution
+  - observability-operations
+  - connect-worker-recovery
+  - kafka-recovery
+scenario_migrations:
+  - scenario_id: source-basic-record
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 将 source Connector 入口和测试包迁移到 io.automq.connect.jdbc，并保留 SQLite 两行记录断言。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: sink-auto-create
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 将 sink 分发包校验迁移到 rewritten ZIP，保留自动创建场景的 contract 覆盖。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 使用迁移后的 source/sink ServiceLoader 入口并验证两类入口同时存在。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 保留 offset recovery 场景在 rewritten Kafka Connect 3.9.1 profile 下的 contract 追踪。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: batching-backpressure
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 保留批量写入场景并改用迁移后的 distribution ZIP 输入。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: schema-evolution
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 保留 schema evolution 场景并核验 rewritten 分发包同时声明 source 与 sink。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: observability-operations
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 保留运维 contract 的绝对 ZIP 路径和版本字段断言，运行 profile 改为 rewritten。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: connect-worker-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 使用 Apache Kafka Connect 3.9.1 rewritten profile，保留 worker recovery 的包可加载性检查。
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: kafka-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/confluent/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+    adaptations:
+      - 保留 broker recovery 场景的插件 ZIP 合约检查，确保恢复后 source/sink 入口均可发现。
+    evidence: [evidence/e2e/migration.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorContractTest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

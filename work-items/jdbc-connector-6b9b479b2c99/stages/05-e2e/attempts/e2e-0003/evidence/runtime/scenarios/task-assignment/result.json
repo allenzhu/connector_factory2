@@ -1,0 +1,51 @@
+{
+  "scenario_id" : "task-assignment",
+  "observed_at" : "2026-10-03T10:48:25.199398Z",
+  "plugin_discovery" : [ {
+    "class" : "io.automq.connect.jdbc.JdbcSinkConnector",
+    "type" : "sink",
+    "version" : "${project.version}"
+  }, {
+    "class" : "io.automq.connect.jdbc.JdbcSourceConnector",
+    "type" : "source",
+    "version" : "${project.version}"
+  }, {
+    "class" : "org.apache.kafka.connect.mirror.MirrorCheckpointConnector",
+    "type" : "source",
+    "version" : "3.9.1"
+  }, {
+    "class" : "org.apache.kafka.connect.mirror.MirrorHeartbeatConnector",
+    "type" : "source",
+    "version" : "3.9.1"
+  }, {
+    "class" : "org.apache.kafka.connect.mirror.MirrorSourceConnector",
+    "type" : "source",
+    "version" : "3.9.1"
+  } ],
+  "source_status" : {
+    "name" : "task-assignment-source",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "source"
+  },
+  "sink_status" : {
+    "name" : "task-assignment-sink",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name" : "http-batching-backpressure",
+  "config" : {
+    "connector.class" : "io.confluent.connect.http.HttpSourceConnector",
+    "tasks.max" : "1",
+    "url" : "http://http-fixture:8080/data/http-batching-backpressure?offset=${offset}",
+    "topic.name.pattern" : "http-batching-backpressure",
+    "http.request.method" : "GET",
+    "http.initial.offset" : "0",
+    "http.offset.mode" : "SIMPLE_INCREMENTING",
+    "http.response.data.json.pointer" : "/data",
+    "max.batch.size" : "2",
+    "max.in.flight.requests" : "1",
+    "max.poll.interval.ms" : "100",
+    "request.interval.ms" : "500",
+    "max.retries" : "10",
+    "retry.backoff.ms" : "500",
+    "retry.on.status.codes" : "400-",
+    "key.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable" : "false",
+    "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable" : "false",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "http-batching-backpressure"
+  },
+  "tasks" : [ ],
+  "type" : "source"
+}

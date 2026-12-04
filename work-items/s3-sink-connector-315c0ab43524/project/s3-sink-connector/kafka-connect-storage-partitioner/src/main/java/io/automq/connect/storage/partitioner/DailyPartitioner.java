@@ -1,0 +1,21 @@
+package io.automq.connect.storage.partitioner;
+
+import io.automq.connect.storage.common.StorageCommonConfig;
+
+import java.util.Map;
+import java.util.concurrent.TimeUnit;
+
+public class DailyPartitioner<T> extends TimeBasedPartitioner<T> {
+    @Override
+    public void configure(Map<String, Object> config) {
+        long partitionDurationMs = TimeUnit.DAYS.toMillis(1);
+
+        String delim = (String) config.get(StorageCommonConfig.DIRECTORY_DELIM_CONFIG);
+        String pathFormat = "'year'=YYYY" + delim + "'month'=MM" + delim + "'day'=dd";
+
+        config.put(PartitionerConfig.PARTITION_DURATION_MS_CONFIG, partitionDurationMs);
+        config.put(PartitionerConfig.PATH_FORMAT_CONFIG, pathFormat);
+
+        super.configure(config);
+    }
+}

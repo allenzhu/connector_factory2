@@ -1,0 +1,10 @@
+Connector discovery remains Kafka Connect plugin-path class scanning; no Connector ServiceLoader
+provider exists in the original package.
+
+Evaluate recorded one reflection site in RabbitMQConnectorConfig for Kafka SslFactory internal
+method compatibility. The caller migrated to io.automq.connect.rabbitmq.common, while the reflected
+targets (sslEngineBuilder, sslEngineFactory, and sslContext) are Kafka API method names and do not
+refer to a migrated implementation package. Class-name converter configs remain worker-owned.
+
+The rewritten manifest names io.automq.connect.rabbitmq.sink.RabbitMQSinkConnector. No migrated old
+FQCN remains in production source or runtime resources.

@@ -1,0 +1,94 @@
+schema_version: 1
+issues:
+  - id: E2E-JDBC-COVERAGE-001
+    category: test_coverage
+    severity: critical
+    scenario: task-assignment
+    summary: 迁移后的 E2E 工程没有执行 task-assignment 行为基线。
+    expected: 发现 source/sink 插件并验证每类 Connector 至少启动一个 RUNNING Task。
+    actual: Surefire 只执行两个 ZIP/manifest 合约测试，没有 task-assignment 场景断言。
+    reproducible: true
+    evidence:
+      - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+      - evidence/scenarios/task-assignment/not-run.txt
+    suggested_action: 将 Evaluate 的 task-assignment 操作和状态断言迁移到 rewritten Testcontainers E2E 测试。
+  - id: E2E-JDBC-COVERAGE-002
+    category: test_coverage
+    severity: critical
+    scenario: offset-recovery
+    summary: 迁移后的 E2E 工程没有执行 offset-recovery 行为基线。
+    expected: 重启 source task 后复用 offset，并只发出新增 id=4。
+    actual: 没有执行该场景的固定配置、重启操作或重复记录断言。
+    reproducible: true
+    evidence:
+      - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+      - evidence/scenarios/offset-recovery/not-run.txt
+    suggested_action: 迁移 offset 持久化、task restart 和唯一 id=4 断言。
+  - id: E2E-JDBC-COVERAGE-003
+    category: test_coverage
+    severity: high
+    scenario: batching-backpressure
+    summary: 迁移后的 E2E 工程没有执行 batching-backpressure 行为基线。
+    expected: batch.size=2 的 sink 无丢失完成批处理且保持 RUNNING。
+    actual: 没有执行批量阈值、完整行数或 task 状态断言。
+    reproducible: true
+    evidence:
+      - evidence/scenarios/batching-backpressure/not-run.txt
+    suggested_action: 增加 batch.size=2 的 source/sink 操作和行数检查。
+  - id: E2E-JDBC-COVERAGE-004
+    category: test_coverage
+    severity: high
+    scenario: schema-evolution
+    summary: 迁移后的 E2E 工程没有执行 schema-evolution 行为基线。
+    expected: source 增加 category 列后 sink auto.evolve 并保留新值。
+    actual: 没有执行 ALTER、增量记录或目标表 schema 断言。
+    reproducible: true
+    evidence:
+      - evidence/scenarios/schema-evolution/not-run.txt
+    suggested_action: 迁移 category 列演进操作并检查目标 SQLite schema/values。
+  - id: E2E-JDBC-COVERAGE-005
+    category: test_coverage
+    severity: high
+    scenario: observability-operations
+    summary: 迁移后的 E2E 工程没有执行 observability-operations 行为基线。
+    expected: REST、Connector/Task 状态和 worker 日志提供版本化可观测信息。
+    actual: 没有执行完整运维接口和日志断言。
+    reproducible: true
+    evidence:
+      - evidence/scenarios/observability-operations/not-run.txt
+      - evidence/runtime/plugin-discovery.json
+    suggested_action: 增加 REST discovery/status、worker log 和版本断言。
+  - id: E2E-JDBC-COVERAGE-006
+    category: test_coverage
+    severity: high
+    scenario: connect-worker-recovery
+    summary: 迁移后的 E2E 工程没有执行 Connect worker recovery 行为基线。
+    expected: 重启 worker 后 Connector/Task 和 source offset 恢复。
+    actual: 没有执行 worker 容器重启、rebalance 或 offset 恢复断言。
+    reproducible: true
+    evidence:
+      - evidence/scenarios/connect-worker-recovery/not-run.txt
+    suggested_action: 迁移 worker restart 操作并检查配置、状态和 offset。
+  - id: E2E-JDBC-COVERAGE-007
+    category: test_coverage
+    severity: high
+    scenario: kafka-recovery
+    summary: 迁移后的 E2E 工程没有执行 Kafka recovery 行为基线。
+    expected: broker 重启后 worker 恢复并将 id=5 写入 sink。
+    actual: 没有执行 broker 故障注入、rebalance 或最终 sink 行断言。
+    reproducible: true
+    evidence:
+      - evidence/scenarios/kafka-recovery/not-run.txt
+    suggested_action: 迁移 Kafka broker restart 操作并保留 20 秒 eventual consistency 容差。
+  - id: E2E-JDBC-COVERAGE-008
+    category: test_coverage
+    severity: critical
+    summary: 九个行为基线中只有两个 ZIP/manifest smoke test 被迁移执行。
+    expected: e2e-tests 应覆盖 Evaluate 中全部 9 个 BASELINE_PASSED scenario_id。
+    actual: "Maven/Surefire 报告仅为 Tests run: 2，且其余 7 个场景没有可执行测试方法。"
+    reproducible: true
+    evidence:
+      - evidence/runtime/maven-e2e.log
+      - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+      - evidence/runtime/connect-version.json
+    suggested_action: 补齐 7 个场景的 rewritten Testcontainers 测试后重跑完整 E2E。

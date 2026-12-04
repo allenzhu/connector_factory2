@@ -1,0 +1,12 @@
+Dynamic-loading inspection:
+  - No META-INF/services entry was present in the connector archive.
+  - Connect REST plugin scanning discovered io.confluent.connect.http.HttpSinkConnector;
+    discovery evidence is evidence/environment/plugin-discovery.json.
+  - HttpSinkConnector.taskClass returns HttpSinkTask (connector-bytecode.txt).
+  - Configurable class names are used for Kafka converters and reporter/formatter components;
+    all class-name values used in scenarios are recorded in connector-create.json.
+  - HttpSinkTask installs a Log4j logging filter and constructs HttpWriterImpl; missing worker
+    Log4j Core was detected and resolved only in the temporary test runtime.
+  - URL templates, regex replacements, OAuth/JWT keystore paths and SSL provider settings are
+    configuration-driven dynamic-loading risks. No reflection site beyond framework/config
+    loading was identified from bytecode and archive resources.

@@ -1,0 +1,33 @@
+{
+  "scenario_id" : "http-observability",
+  "observed_at" : "2026-10-05T19:10:38.730841Z",
+  "requests" : [ {
+    "at" : "2026-10-05T19:10:38.654183Z",
+    "body" : "observable",
+    "headers" : {
+      "accept-encoding" : "gzip,deflate",
+      "connection" : "Keep-Alive",
+      "content-length" : "10",
+      "content-type" : "text/plain; charset=UTF-8",
+      "host" : "http:18080",
+      "user-agent" : "Apache-HttpClient/4.5.13 (Java/21.0.7)"
+    },
+    "method" : "POST",
+    "path" : "/record",
+    "status" : 200
+  } ],
+  "log_contains_connector" : true,
+  "status" : {
+    "name" : "http-observability",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  }
+}

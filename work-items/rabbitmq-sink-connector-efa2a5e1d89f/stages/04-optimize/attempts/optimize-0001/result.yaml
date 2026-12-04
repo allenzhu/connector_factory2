@@ -1,0 +1,46 @@
+schema_version: 1
+work_item_id: rabbitmq-sink-connector-efa2a5e1d89f
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-05T18:27:38.884382Z'
+finished_at: '2026-10-05T18:50:29.018415Z'
+summary: 已修复零批次死循环和零重试策略构造异常，补充定向单元测试并通过全部工程检查。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: cfba5f2d7d5c2f16d4c19a56f5b995bedf78022e65b50a8d019dbb5c85594e0f
+- path: outputs/change-set.yaml
+  sha256: 4992954fea40ccab8f60d9d5d362037084cd2a326acc95ef03264184a540ec68
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 87db1dfc8f476fa4a6e641ce8da9db2aae6abbc351a86d400123d4a679821853
+- path: outputs/project-fingerprint-after.txt
+  sha256: 52b5087c1dcd5683abba90f6e665c575c828c7042dec06942574f8a468d70f31
+- path: outputs/project-fingerprint-before.txt
+  sha256: f5f31af08c71cea109ff6089c915c881cd1ad99e3432cd16642ce3dea7d3987e
+- path: outputs/verification-summary.yaml
+  sha256: 409282ee6c5dae282d34c70f9ad9b1090b295f5b88982af2bf39f880dfd4acdb
+evidence:
+- path: evidence/build/dependency-convergence-final.log
+- path: evidence/build/dependency-tree.log
+- path: evidence/build/maven-clean-verify-final.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/build/residual-scan.log
+- path: evidence/changes/boundary-fixes.md
+- path: evidence/changes/formatting-review.md
+- path: evidence/compatibility/dynamic-loading.jsh
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/distribution/distribution-validation.log
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/formatting-whitespace-check.log
+- path: evidence/static/maven-install-for-spotbugs.log
+- path: evidence/static/openrewrite-format-dry-run-after-fixes.log
+- path: evidence/static/spotbugs-common-final.log
+- path: evidence/static/spotbugs-sink-final.log
+- path: evidence/tests/targeted-boundary-tests.log
+- path: evidence/tests/unit-tests-final.log
+issues: []
+project_fingerprint: e4fa084d33b3065b82f7c66fe6e5b6be2c8effea1d959e5f3cc88197ab3a2e70

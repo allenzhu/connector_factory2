@@ -1,0 +1,50 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: '0.152'
+  command: java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+classes:
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/kafka-connect-rabbitmq-common-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.common.RabbitMQConnectorConfig
+    source_module: kafka-connect-rabbitmq-common
+    source_path: kafka-connect-rabbitmq-common/src/main/java/io/automq/connect/rabbitmq/common/RabbitMQConnectorConfig.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq-common.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/kafka-connect-rabbitmq-sink-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    source_module: kafka-connect-rabbitmq-sink
+    source_path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/rabbitmq/sink/RabbitMQSinkConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq-sink.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/kafka-connect-rabbitmq-sink-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkTask
+    source_module: kafka-connect-rabbitmq-sink
+    source_path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/rabbitmq/sink/RabbitMQSinkTask.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq-sink.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/connect-utils-0.3.2.jar
+    original_class: io.confluent.connect.utils.retry.RetryPolicy
+    source_module: kafka-connect-rabbitmq-sink
+    source_path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-utils-retry.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/connect-utils-0.3.2.jar
+    original_class: io.confluent.connect.utils.retry.RetryCondition
+    source_module: kafka-connect-rabbitmq-sink
+    source_path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/utils/retry/RetryCondition.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-utils-retry.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/connect-utils-0.3.2.jar
+    original_class: io.confluent.connect.utils.retry.RetryPolicyException
+    source_module: kafka-connect-rabbitmq-sink
+    source_path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/utils/retry/RetryPolicyException.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-utils-retry.txt]
+  - archive_path: confluentinc-kafka-connect-rabbitmq-sink-1.8.11/lib/connect-utils-0.3.2.jar
+    original_class: io.confluent.connect.utils.retry.RetryCountExceeded
+    source_module: kafka-connect-rabbitmq-sink
+    source_path: kafka-connect-rabbitmq-sink/src/main/java/io/automq/connect/utils/retry/RetryCountExceeded.java
+    status: recovered
+    evidence: [evidence/decompilation/connect-utils-retry.txt]
+source_recovery_complete: true
+unresolved_classes: []

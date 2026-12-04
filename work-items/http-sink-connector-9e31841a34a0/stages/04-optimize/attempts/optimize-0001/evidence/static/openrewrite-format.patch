@@ -1,0 +1,37 @@
+diff --git a/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/WriterUtil.java b/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/WriterUtil.java
+index 07f5fa1..20e57d7 100644
+--- a/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/WriterUtil.java
++++ b/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/WriterUtil.java
+@@ -32,7 +32,7 @@ org.openrewrite.config.CompositeRecipe
+         StringBuilder stringBuilder = new StringBuilder();
+         if (stream != null) {
+             try (BufferedReader in =
+-                    new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8));) {
++                         new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8));) {
+                 String inputLine;
+                 while ((inputLine = in.readLine()) != null) {
+                     stringBuilder.append(inputLine);
+
+diff --git a/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java b/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java
+index 9a3d220..2ce81f5 100644
+--- a/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java
++++ b/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java
+@@ -429,7 +429,7 @@ org.openrewrite.config.CompositeRecipe
+             String payloadString,
+             HttpAsyncReporter reporter) {
+         try (CloseableHttpResponse httpResponse =
+-                this.httpClient.execute((HttpUriRequest) this.request);) {
++                     this.httpClient.execute((HttpUriRequest) this.request);) {
+             int status = httpResponse.getStatusLine().getStatusCode();
+             String responseContent = WriterUtil.getResponseContentAsString(httpResponse);
+             if (!WriterUtil.isSuccess(status)) {
+@@ -557,7 +557,7 @@
+     private RequestFailureException executeDeleteRequest(
+             SinkRecord record, String formattedUrl, HttpAsyncReporter reporter) {
+         try (CloseableHttpResponse httpResponse =
+-                this.httpClient.execute((HttpUriRequest) this.deleteRequest);) {
++                     this.httpClient.execute((HttpUriRequest) this.deleteRequest);) {
+             int status = httpResponse.getStatusLine().getStatusCode();
+             String responseContent = WriterUtil.getResponseContentAsString(httpResponse);
+             if (!WriterUtil.isSuccess(status)) {
+

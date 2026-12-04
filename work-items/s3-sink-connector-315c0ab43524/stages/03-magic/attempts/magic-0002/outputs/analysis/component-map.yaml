@@ -1,0 +1,72 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-s3-12.1.13.jar
+    classification: plugin_owned
+    source_module: kafka-connect-s3
+    rationale: JAR 元数据、Connector/Task 入口和 39 个插件顶层类均与该源码模块一一对应。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-common-12.0.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-storage-common
+    rationale: S3、core 和 partitioner 直接引用该 JAR 的公共配置类，六个顶层类均已源码化。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-format-12.0.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-storage-format
+    rationale: 四个插件格式接口已源码化；JAR 中的 shaded 公共实现由公开 Maven 依赖替代。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-core-12.0.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-storage-core
+    rationale: Storage、schema compatibility 和辅助入口的十三个顶层类均已恢复到独立模块。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-partitioner-12.0.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-storage-partitioner
+    rationale: 十个分区器顶层类均已恢复到独立模块并由 S3 模块直接使用。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/common-utils-7.7.11-34.jar
+    classification: public_dependency
+    coordinates: io.confluent:common-utils:7.7.11
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: 保留代码使用 Time/SystemTime；ZIP 构建后缀坐标不可公开解析，公开 7.7.11 API 已经编译和打包验证。
+    evidence: [evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-common-hadoop-shaded-guava-12.0.14.jar
+    classification: public_dependency
+    coordinates: org.apache.hadoop.thirdparty:hadoop-shaded-guava:1.4.0
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: shaded Guava 由公开 Hadoop 坐标替代，重复的 common-utils 类由公开 common-utils 依赖提供，不带回原 JAR。
+    evidence: [evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-avro-data-7.7.11-42.jar
+    classification: public_dependency
+    coordinates: io.confluent:kafka-connect-avro-data:7.7.11
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Avro 和 Parquet 保留路径直接使用 AvroData；公开 7.7.11 API 已完成编译和 distribution 打包验证。
+    evidence: [evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-avro-serializer-7.7.11-42.jar
+    classification: public_dependency
+    coordinates: io.confluent:kafka-avro-serializer:7.7.11
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: Avro writer 直接使用 NonRecordContainer，公开 7.7.11 实现通过传递依赖进入 distribution。
+    evidence: [evidence/dependencies/retained-usage.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-schema-serializer-7.7.11-42.jar
+    classification: public_dependency
+    coordinates: io.confluent:kafka-schema-serializer:7.7.11
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence: [evidence/dependencies/public-resolution.txt]
+    rationale: schema serializer 是保留 Avro 路径的显式公共运行时依赖，已由 Maven 和 distribution 清单验证。
+    evidence: [evidence/dependencies/retained-usage.txt]

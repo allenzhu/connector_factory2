@@ -1,0 +1,36 @@
+GcsSinkConnectorConfig inspection
+=================================
+
+Command:
+  java -cp '<plugin>/lib/*:<Kafka Connect API 3.9.1>' io.confluent.connect.gcs.GcsSinkConnectorConfig
+
+The command completed successfully and emitted the connector ConfigDef documentation.
+Selected exact fields used by the baseline:
+
+  format.class                 CLASS    required, HIGH
+  flush.size                   INT      required, HIGH
+  rotate.interval.ms           LONG     default -1, HIGH
+  rotate.schedule.interval.ms  LONG     default -1, MEDIUM
+  retry.backoff.ms             LONG     default 5000, LOW
+  schema.compatibility         STRING   default NONE, HIGH
+  gcs.bucket.name              STRING   required, HIGH
+  gcs.part.size                INT      default 26214400, minimum 5242880, HIGH
+  gcs.part.retries             INT      default 3, minimum 0, MEDIUM
+  gcs.retry.backoff.ms         LONG     default 200, minimum 0, LOW
+  format.bytearray.extension   STRING   default .bin, LOW
+  format.bytearray.separator   STRING   default platform line separator, LOW
+  gcs.credentials.path         STRING   default empty, LOW
+  gcs.credentials.json         PASSWORD default null, HIGH, sensitive
+  gcs.credentials.provider.class CLASS  default DefaultSinkCredentialsProvider, LOW
+  gcs.compression.type         STRING   default none, values none/gzip, LOW
+  behavior.on.null.values      STRING   default fail, values ignore/fail, LOW
+  max.write.duration.ms        LONG     default Long.MAX_VALUE, LOW
+  enable.conditional.writes    BOOLEAN  default true, LOW
+  storage.class                CLASS    required, HIGH
+  store.url                    STRING   default null, HIGH
+  partitioner.class            CLASS    DefaultPartitioner, HIGH
+
+The baseline uses a runtime-generated GcsStorage subclass solely to route the original
+client to fake-gcs-server with NoCredentials. It is built under the temporary extraction
+directory, copied into that temporary plugin path, and removed after each test run.
+No credentials or generated JAR are persisted in outputs/ or evidence/.

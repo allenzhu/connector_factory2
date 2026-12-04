@@ -1,0 +1,382 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent                         [pom]
+[INFO] kafka-connect-gcs                                                  [jar]
+[INFO] distribution                                                       [pom]
+[INFO] gcs-sink-e2e                                                       [jar]
+[INFO] 
+[INFO] ----< io.automq.connect:google-cloud-storage-sink-connector-parent >----
+[INFO] Building google-cloud-storage-sink-connector-parent 11.0.20        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ google-cloud-storage-sink-connector-parent ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-gcs >-----------------
+[INFO] Building kafka-connect-gcs 11.0.20                                 [2/4]
+[INFO]   from kafka-connect-gcs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-gcs ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for google-cloud-storage-sink-connector-parent 11.0.20:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent ......... SUCCESS [  0.140 s]
+[INFO] kafka-connect-gcs .................................. FAILURE [  0.586 s]
+[INFO] distribution ....................................... SKIPPED
+[INFO] gcs-sink-e2e ....................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.814 s
+[INFO] Finished at: 2026-10-03T14:18:34+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (default-cli) on project kafka-connect-gcs: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for org.codehaus.woodstox:stax2-api:jar:4.2.1 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.codehaus.woodstox:stax2-api:jar:4.2.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-com.fasterxml.woodstox:woodstox-core:jar:5.4.0:compile
+[ERROR]       +-org.codehaus.woodstox:stax2-api:jar:4.2:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.guava:guava:jar:32.0.1-jre paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]       +-com.google.guava:guava:jar:32.0.1-jre:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-com.google.guava:guava:jar:32.0.1-jre:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.cloud:google-cloud-storage:jar:1.112.0:compile
+[ERROR]     +-com.google.guava:guava:jar:29.0-android:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.auth:google-auth-library-oauth2-http:jar:1.19.0:compile
+[ERROR]     +-com.google.guava:guava:jar:32.0.0-android:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-com.google.guava:guava:jar:32.0.1-jre:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.apache.commons:commons-compress:jar:1.26.1 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]       +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.avro:avro:jar:1.11.5:compile
+[ERROR]     +-org.apache.commons:commons-compress:jar:1.26.2:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.xerial.snappy:snappy-java:jar:1.1.10.7 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.parquet:parquet-avro:jar:1.15.2:compile
+[ERROR]     +-org.apache.parquet:parquet-hadoop:jar:1.15.2:compile
+[ERROR]       +-org.xerial.snappy:snappy-java:jar:1.1.10.7:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.xerial.snappy:snappy-java:jar:1.1.10.4:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.j2objc:j2objc-annotations:jar:2.8 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-com.google.guava:guava:jar:32.0.1-jre:compile
+[ERROR]       +-com.google.j2objc:j2objc-annotations:jar:2.8:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.cloud:google-cloud-storage:jar:1.112.0:compile
+[ERROR]     +-com.google.j2objc:j2objc-annotations:jar:1.3:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.apache.commons:commons-lang3:jar:3.14.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR]       +-org.apache.commons:commons-lang3:jar:3.14.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.commons:commons-configuration2:jar:2.10.1:compile
+[ERROR]       +-org.apache.commons:commons-lang3:jar:3.14.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.commons:commons-lang3:jar:3.18.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.commons:commons-lang3:jar:3.18.0:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.code.gson:gson:jar:2.8.6 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.cloud:google-cloud-storage:jar:1.112.0:compile
+[ERROR]     +-com.google.code.gson:gson:jar:2.8.6:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.auth:google-auth-library-oauth2-http:jar:1.19.0:compile
+[ERROR]     +-com.google.http-client:google-http-client-gson:jar:1.42.3:compile
+[ERROR]       +-com.google.code.gson:gson:jar:2.10:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-com.google.code.gson:gson:jar:2.9.0:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.fasterxml.jackson.core:jackson-core:jar:2.16.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-serializer:jar:7.9.6:compile
+[ERROR]       +-com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.16.0:compile
+[ERROR]         +-com.fasterxml.jackson.core:jackson-core:jar:2.16.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]       +-com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.16.0:compile
+[ERROR]         +-com.fasterxml.jackson.core:jackson-core:jar:2.16.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.cloud:google-cloud-storage:jar:1.112.0:compile
+[ERROR]     +-com.fasterxml.jackson.core:jackson-core:jar:2.11.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.avro:avro:jar:1.11.5:compile
+[ERROR]     +-com.fasterxml.jackson.core:jackson-core:jar:2.14.3:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for ch.qos.reload4j:reload4j:jar:1.2.22 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-ch.qos.reload4j:reload4j:jar:1.2.22:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.slf4j:slf4j-reload4j:jar:1.7.36:compile
+[ERROR]       +-ch.qos.reload4j:reload4j:jar:1.2.19:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.hadoop:hadoop-auth:jar:3.4.3:compile
+[ERROR]       +-ch.qos.reload4j:reload4j:jar:1.2.22:runtime
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for commons-codec:commons-codec:jar:1.16.1 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR]       +-commons-codec:commons-codec:jar:1.16.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.httpcomponents:httpclient:jar:4.5.13:compile
+[ERROR]       +-commons-codec:commons-codec:jar:1.11:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-commons-codec:commons-codec:jar:1.15:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.hadoop:hadoop-auth:jar:3.4.3:compile
+[ERROR]       +-commons-codec:commons-codec:jar:1.15:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.errorprone:error_prone_annotations:jar:2.18.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-com.google.guava:guava:jar:32.0.1-jre:compile
+[ERROR]       +-com.google.errorprone:error_prone_annotations:jar:2.18.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.cloud:google-cloud-storage:jar:1.112.0:compile
+[ERROR]     +-com.google.errorprone:error_prone_annotations:jar:2.3.4:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.auto.value:auto-value-annotations:jar:1.7.2 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.cloud:google-cloud-storage:jar:1.112.0:compile
+[ERROR]     +-com.google.auto.value:auto-value-annotations:jar:1.7.2:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.auth:google-auth-library-oauth2-http:jar:1.19.0:compile
+[ERROR]     +-com.google.auto.value:auto-value-annotations:jar:1.10.1:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for io.confluent:common-utils:jar:7.7.8 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-connect-storage-common:jar:12.0.12:compile
+[ERROR]     +-io.confluent:common-utils:jar:7.7.8:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-connect-storage-core:jar:12.0.12:compile
+[ERROR]     +-io.confluent:common-utils:jar:7.7.8:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-connect-storage-format:jar:12.0.12:compile
+[ERROR]     +-io.confluent:common-utils:jar:7.7.8:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-connect-storage-partitioner:jar:12.0.12:compile
+[ERROR]     +-io.confluent:common-utils:jar:7.7.8:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-converter:jar:7.9.6:compile
+[ERROR]       +-io.confluent:common-utils:jar:7.9.6:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[ERROR]     +-io.confluent:common-utils:jar:7.9.6:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-serializer:jar:7.9.6:compile
+[ERROR]       +-io.confluent:common-utils:jar:7.9.6:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]       +-io.confluent:common-utils:jar:7.9.6:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:common-utils:jar:7.9.6:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for commons-logging:commons-logging:jar:1.2 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.httpcomponents:httpclient:jar:4.5.13:compile
+[ERROR]       +-commons-logging:commons-logging:jar:1.2:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.commons:commons-configuration2:jar:2.10.1:compile
+[ERROR]       +-commons-logging:commons-logging:jar:1.3.0:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for commons-io:commons-io:jar:2.15.1 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR]       +-commons-io:commons-io:jar:2.15.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-commons-io:commons-io:jar:2.16.1:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.re2j:re2j:jar:1.6 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:logredactor:jar:1.0.17:compile
+[ERROR]       +-com.google.re2j:re2j:jar:1.6:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-com.google.re2j:re2j:jar:1.1:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.auth:google-auth-library-credentials:jar:0.21.1 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.cloud:google-cloud-storage:jar:1.112.0:compile
+[ERROR]     +-com.google.auth:google-auth-library-credentials:jar:0.21.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.auth:google-auth-library-oauth2-http:jar:1.19.0:compile
+[ERROR]     +-com.google.auth:google-auth-library-credentials:jar:1.19.0:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.fasterxml.jackson.core:jackson-databind:jar:2.16.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-serializer:jar:7.9.6:compile
+[ERROR]       +-com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.16.0:compile
+[ERROR]         +-com.fasterxml.jackson.core:jackson-databind:jar:2.16.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]       +-com.fasterxml.jackson.core:jackson-databind:jar:2.16.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]       +-com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.16.0:compile
+[ERROR]         +-com.fasterxml.jackson.core:jackson-databind:jar:2.16.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.avro:avro:jar:1.11.5:compile
+[ERROR]     +-com.fasterxml.jackson.core:jackson-databind:jar:2.14.3:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-com.fasterxml.jackson.core:jackson-databind:jar:2.12.7.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.fasterxml.jackson.core:jackson-databind:jar:2.21.5:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.apache.commons:commons-text:jar:1.11.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.commons:commons-configuration2:jar:2.10.1:compile
+[ERROR]       +-org.apache.commons:commons-text:jar:1.11.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]     +-org.apache.commons:commons-text:jar:1.14.0:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.http-client:google-http-client:jar:1.36.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.cloud:google-cloud-storage:jar:1.112.0:compile
+[ERROR]     +-com.google.http-client:google-http-client:jar:1.36.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.auth:google-auth-library-oauth2-http:jar:1.19.0:compile
+[ERROR]     +-com.google.http-client:google-http-client:jar:1.42.3:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-gcs:jar:11.0.20
+[ERROR]   +-com.google.auth:google-auth-library-oauth2-http:jar:1.19.0:compile
+[ERROR]     +-com.google.http-client:google-http-client-gson:jar:1.42.3:compile
+[ERROR]       +-com.google.http-client:google-http-client:jar:1.42.3:compile
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-gcs

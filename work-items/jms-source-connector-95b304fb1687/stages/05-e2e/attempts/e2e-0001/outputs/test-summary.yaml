@@ -1,0 +1,131 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 10 个已验证行为基线场景全部通过；插件发现、Connector/Task 启动、Apache Kafka Connect 3.9.1 运行时和故障恢复检查均成功。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0001
+evaluate_attempt: evaluate-0001
+project_root: project/jms-source-connector
+project_fingerprint: 4c55bb7eff3230611bbcd30038ed4e3bd831c440eb7dedb0a87b7ebb372655b6
+test_command: >-
+  mvn -B -pl e2e-tests -am verify
+  -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/stages/05-e2e/attempts/e2e-0001/outputs/tested-artifact.zip
+  -Dconnector.runtime.profile=rewritten
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/stages/05-e2e/attempts/e2e-0001/evidence/runtime
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1
+  evidence:
+    - evidence/runtime/environment/runtime.json
+    - evidence/runtime/environment/connect-version.json
+    - evidence/runtime/environment/plugin-discovery.json
+    - evidence/runtime/environment/cleanup.json
+build:
+  status: SUCCEEDED
+  command: mvn -B clean verify
+  exit_code: 0
+  evidence:
+    - evidence/build/maven.log
+    - evidence/build/dependency-tree.log
+    - evidence/build/zip-integrity.log
+    - evidence/build/zip-listing.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 10
+  FAILED: 0
+  BLOCKED: 0
+  NOT_RUN: 0
+scenarios:
+  - scenario_id: jms-source-batching-backpressure
+    status: PASSED
+    expected: batch.size=2、max.pending.messages=2 时五条消息跨多个 poll 全部到达且无丢失。
+    actual: batch-1 至 batch-5 全部到达，Kafka offset 连续为 0..4。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-batching-backpressure/result.json
+      - evidence/runtime/scenarios/jms-source-batching-backpressure/connect-status.json
+      - evidence/runtime/scenarios/jms-source-batching-backpressure/timeline.json
+  - scenario_id: jms-source-connect-worker-recovery
+    status: PASSED
+    expected: Connect worker 重启后恢复 Connector/Task，并继续消费新的 JMS 消息。
+    actual: worker 重启后 before-worker-restart 与 after-worker-restart 位于 offset 0/1，后置消息成功投递。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-connect-worker-recovery/result.json
+      - evidence/runtime/scenarios/jms-source-connect-worker-recovery/connect-status.json
+      - evidence/runtime/scenarios/jms-source-connect-worker-recovery/timeline.json
+      - evidence/runtime/environment/connect-worker.log
+  - scenario_id: jms-source-data-mapping
+    status: PASSED
+    expected: JMS identifier、正文、destination 和 typed metadata 映射到固定 Connect schema。
+    actual: hello-jms 记录到达 offset 0，message ID、correlation ID、JMSType、destination 和 fixture property 断言全部通过。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-data-mapping/result.json
+      - evidence/runtime/scenarios/jms-source-data-mapping/connect-status.json
+      - evidence/runtime/scenarios/jms-source-data-mapping/timeline.json
+  - scenario_id: jms-source-delivery-ordering
+    status: PASSED
+    expected: 单 queue、单 task 保持 first、second、third 的发布顺序。
+    actual: first、second、third 分别位于 Kafka offset 0、1、2。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-delivery-ordering/result.json
+      - evidence/runtime/scenarios/jms-source-delivery-ordering/connect-status.json
+      - evidence/runtime/scenarios/jms-source-delivery-ordering/timeline.json
+  - scenario_id: jms-source-external-system-recovery
+    status: PASSED
+    expected: ActiveMQ 暂停 5 秒并恢复后，failover JMS connection 继续投递后置消息。
+    actual: before-broker-outage 与 after-broker-outage 位于 offset 0/1，恢复后消息成功投递。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-external-system-recovery/result.json
+      - evidence/runtime/scenarios/jms-source-external-system-recovery/connect-status.json
+      - evidence/runtime/scenarios/jms-source-external-system-recovery/timeline.json
+      - evidence/runtime/environment/activemq.log
+  - scenario_id: jms-source-kafka-recovery
+    status: PASSED
+    expected: Kafka 暂停 5 秒并恢复后，pending JMS 消息最终写入目标 topic。
+    actual: before-kafka-outage 与 after-kafka-outage 位于 offset 0/1，恢复后 pending 消息成功写入。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-kafka-recovery/result.json
+      - evidence/runtime/scenarios/jms-source-kafka-recovery/connect-status.json
+      - evidence/runtime/scenarios/jms-source-kafka-recovery/timeline.json
+      - evidence/runtime/environment/kafka.log
+  - scenario_id: jms-source-observability-operations
+    status: PASSED
+    expected: Connector/Task 为 RUNNING，worker 日志可定位实例，且消息成功投递。
+    actual: Connector 和 Task 均为 RUNNING，observable 到达 offset 0，日志包含 connector 实例名。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-observability-operations/result.json
+      - evidence/runtime/scenarios/jms-source-observability-operations/connect-status.json
+      - evidence/runtime/scenarios/jms-source-observability-operations/timeline.json
+      - evidence/runtime/environment/connect-worker.log
+  - scenario_id: jms-source-offset-recovery
+    status: PASSED
+    expected: Task 重启后继续投递新消息，且本次观察不重复已提交的前置消息。
+    actual: before-restart 与 after-restart 位于 offset 0/1，duplicates_after_restart=0。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-offset-recovery/result.json
+      - evidence/runtime/scenarios/jms-source-offset-recovery/connect-status.json
+      - evidence/runtime/scenarios/jms-source-offset-recovery/timeline.json
+  - scenario_id: jms-source-schema-evolution
+    status: PASSED
+    expected: TextMessage 与 BytesMessage 共用稳定 schema，并按 messageType 填充对应 payload 分支。
+    actual: 两条记录 schema 完全相同，messageType 为 text/bytes，bytes payload 精确匹配固定 fixture。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-schema-evolution/result.json
+      - evidence/runtime/scenarios/jms-source-schema-evolution/connect-status.json
+      - evidence/runtime/scenarios/jms-source-schema-evolution/timeline.json
+  - scenario_id: jms-source-task-assignment
+    status: PASSED
+    expected: 两个竞争 consumer task 均运行，并共同完整投递六条消息。
+    actual: task 0/1 均为 RUNNING，task-1 至 task-6 全部到达 offset 0..5。
+    evidence:
+      - evidence/runtime/scenarios/jms-source-task-assignment/result.json
+      - evidence/runtime/scenarios/jms-source-task-assignment/connect-status.json
+      - evidence/runtime/scenarios/jms-source-task-assignment/timeline.json
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: 2780b634028495839c9c282fe03f9af3c9b4d5ed4b23b534d2c3de9140838a5f
+  available: true
+issues: []

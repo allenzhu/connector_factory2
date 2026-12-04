@@ -1,0 +1,25 @@
+schema_version: 1
+work_item_id: rabbitmq-source-connector-5521f7d05624
+attempt_id: publish-0001
+stage: publish
+status: NEEDS_HUMAN
+started_at: '2026-10-05T19:51:14.660544Z'
+finished_at: '2026-10-05T19:51:14.799106Z'
+summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+outputs:
+- path: outputs/release-summary.yaml
+  sha256: df4dad8b435afe0e20e5ab0d813589b03493740d4f893de570d241db0d4dd6e7
+evidence:
+- path: evidence/publish-verification.yaml
+issues:
+- id: PUBLISH-GITHUB-AUTHORIZATION-001
+  category: github_authorization
+  severity: high
+  summary: 本地 release 已写入，但当前请求未明确授权 GitHub 写操作。
+  expected: null
+  actual: github_write_authorized=false
+  reproducible: true
+  evidence:
+  - evidence/publish-verification.yaml
+  suggested_action: 确认要把该工作项发布到固定 GitHub 仓库后，使用 --confirm-github-write 重新运行 Publish。
+project_fingerprint: e470191b7013dd6aa46bbf39a4066b25f3b4acbe5cd39a6dac9b2f5ece5f505a

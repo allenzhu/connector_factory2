@@ -1,0 +1,37 @@
+|  ???? JShell -- ?? 17.0.14
+|  ????????, ???: /help intro
+
+jshell> 
+jshell> 
+jshell> var c = Class.forName("io.automq.connect.rabbitmq.RabbitMQSourceConnector")SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+c ==> class io.automq.connect.rabbitmq.RabbitMQSourceConnector
+
+jshell> var connector = (SourceConnector)c.getDeclaredConstructor().newInstance()connector ==> io.automq.connect.rabbitmq.RabbitMQSourceConnector@1e965684
+
+jshell> var settings = new HashMap<String,String>()settings ==> {}
+
+jshell> settings.put("kafka.topic", "dynamic-loading-topic")$6 ==> null
+
+jshell> settings.put("rabbitmq.queue", "dynamic-loading-queue")$7 ==> null
+
+jshell> connector.start(settings)
+jshell> System.out.println("connector=" + c.getName())connector=io.automq.connect.rabbitmq.RabbitMQSourceConnector
+
+jshell> System.out.println("version=" + connector.version())version=1.8.11
+
+jshell> System.out.println("taskClass=" + connector.taskClass().getName())taskClass=io.automq.connect.rabbitmq.RabbitMQSourceTask
+
+jshell> System.out.println("taskConfigs=" + connector.taskConfigs(1).size())taskConfigs=1
+
+jshell> System.out.println("configKeys=" + connector.config().names().size())configKeys=45
+
+jshell> System.out.println("extractKey=" + Class.forName("io.automq.connect.rabbitmq.ExtractHeader$Key").getName())extractKey=io.automq.connect.rabbitmq.ExtractHeader$Key
+
+jshell> System.out.println("extractValue=" + Class.forName("io.automq.connect.rabbitmq.ExtractHeader$Value").getName())extractValue=io.automq.connect.rabbitmq.ExtractHeader$Value
+
+jshell> connector.stop()
+jshell> |  ??
+
+COMMAND_EXIT_CODE=0

@@ -1,0 +1,29 @@
+{
+  "name" : "rabbitmq-source-task-assignment",
+  "config" : {
+    "connector.class" : "io.confluent.connect.rabbitmq.RabbitMQSourceConnector",
+    "tasks.max" : "2",
+    "rabbitmq.host" : "rabbitmq",
+    "rabbitmq.port" : "5672",
+    "rabbitmq.username" : "[REDACTED_CREDENTIAL]",
+    "rabbitmq.password" : "[REDACTED_CREDENTIAL]",
+    "rabbitmq.virtual.host" : "/",
+    "rabbitmq.queue" : "evaluate.rabbitmq.source.task.assignment.a,evaluate.rabbitmq.source.task.assignment.b",
+    "kafka.topic" : "rabbitmq-source-task-assignment-a",
+    "batch.size" : "100",
+    "backoff.time.ms" : "100",
+    "rabbitmq.prefetch.count" : "100",
+    "rabbitmq.automatic.recovery.enabled" : "true",
+    "rabbitmq.topology.recovery.enabled" : "true",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "rabbitmq.max.queue.per.task" : "1",
+    "rabbitmq.queue.topic.map" : "{\"evaluate.rabbitmq.source.task.assignment.a\":\"rabbitmq-source-task-assignment-a\",\"evaluate.rabbitmq.source.task.assignment.b\":\"rabbitmq-source-task-assignment-b\"}",
+    "name" : "rabbitmq-source-task-assignment"
+  },
+  "tasks" : [ ],
+  "type" : "source"
+}

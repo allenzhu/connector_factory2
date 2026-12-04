@@ -1,0 +1,47 @@
+type: specs.openrewrite.org/v1beta/style
+name: io.automq.magic.MagicFormatting
+displayName: Magic formatting
+description: Conservative Java source normalization.
+styleConfigs:
+  - org.openrewrite.java.style.TabsAndIndentsStyle:
+      useTabCharacter: false
+      tabSize: 4
+      indentSize: 4
+      continuationIndent: 4
+  - org.openrewrite.java.style.WrappingAndBracesStyle:
+      hardWrapAt: 120
+      extendsImplementsPermitsList:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      extendsImplementsPermitsKeyword:
+        wrap: DoNotWrap
+      throwsList:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+        alignThrowsToMethodStart: false
+      methodDeclarationParameters:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      methodCallArguments:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      forStatement:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      tryWithResources:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      arrayInitializer:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      annotationParameters:
+        wrap: ChopIfTooLong
+        alignWhenMultiline: false
+      recordComponents:
+        wrap: ChopIfTooLong
+      textBlocks:
+        alignWhenMultiline: false
+      chainedMethodCalls:
+        wrap: ChopIfTooLong
+        wrapFirstCall: false
+        alignWhenMultiline: true

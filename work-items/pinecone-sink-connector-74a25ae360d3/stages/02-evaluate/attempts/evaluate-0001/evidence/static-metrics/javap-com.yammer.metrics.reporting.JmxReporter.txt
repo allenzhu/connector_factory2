@@ -1,0 +1,966 @@
+$ javap -classpath <all bundled JARs> -p -c -verbose com.yammer.metrics.reporting.JmxReporter
+exit=0
+Classfile jar:file:///var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-li8row4_/unpacked/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/metrics-core-2.2.0.jar!/com/yammer/metrics/reporting/JmxReporter.class
+  Last modified 2012?11?26?; size 9716 bytes
+  SHA-256 checksum 260a866fd03861d1e1b917a95d1c57ae8ad185fb6e2020a5e8949ebbb9d4bac0
+  Compiled from "JmxReporter.java"
+public class com.yammer.metrics.reporting.JmxReporter extends com.yammer.metrics.reporting.AbstractReporter implements com.yammer.metrics.core.MetricsRegistryListener, com.yammer.metrics.core.MetricProcessor<com.yammer.metrics.reporting.JmxReporter$Context>
+  minor version: 0
+  major version: 50
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #1                          // com/yammer/metrics/reporting/JmxReporter
+  super_class: #60                        // com/yammer/metrics/reporting/AbstractReporter
+  interfaces: 2, fields: 4, methods: 21, attributes: 3
+Constant pool:
+    #1 = Class              #179          // com/yammer/metrics/reporting/JmxReporter
+    #2 = Methodref          #1.#180       // com/yammer/metrics/reporting/JmxReporter."<init>":(Lcom/yammer/metrics/core/MetricsRegistry;)V
+    #3 = Fieldref           #1.#181       // com/yammer/metrics/reporting/JmxReporter.INSTANCE:Lcom/yammer/metrics/reporting/JmxReporter;
+    #4 = Methodref          #1.#182       // com/yammer/metrics/reporting/JmxReporter.start:()V
+    #5 = Methodref          #1.#183       // com/yammer/metrics/reporting/JmxReporter.shutdown:()V
+    #6 = Methodref          #60.#180      // com/yammer/metrics/reporting/AbstractReporter."<init>":(Lcom/yammer/metrics/core/MetricsRegistry;)V
+    #7 = Class              #184          // java/util/concurrent/ConcurrentHashMap
+    #8 = Methodref          #7.#185       // java/util/concurrent/ConcurrentHashMap."<init>":(I)V
+    #9 = Fieldref           #1.#186       // com/yammer/metrics/reporting/JmxReporter.registeredBeans:Ljava/util/Map;
+   #10 = Methodref          #187.#188     // java/lang/management/ManagementFactory.getPlatformMBeanServer:()Ljavax/management/MBeanServer;
+   #11 = Fieldref           #1.#189       // com/yammer/metrics/reporting/JmxReporter.server:Ljavax/management/MBeanServer;
+   #12 = Class              #190          // com/yammer/metrics/reporting/JmxReporter$Context
+   #13 = Class              #191          // javax/management/ObjectName
+   #14 = Methodref          #192.#193     // com/yammer/metrics/core/MetricName.getMBeanName:()Ljava/lang/String;
+   #15 = Methodref          #13.#194      // javax/management/ObjectName."<init>":(Ljava/lang/String;)V
+   #16 = Methodref          #12.#195      // com/yammer/metrics/reporting/JmxReporter$Context."<init>":(Lcom/yammer/metrics/core/MetricName;Ljavax/management/ObjectName;)V
+   #17 = InterfaceMethodref #196.#197     // com/yammer/metrics/core/Metric.processWith:(Lcom/yammer/metrics/core/MetricProcessor;Lcom/yammer/metrics/core/MetricName;Ljava/lang/Object;)V
+   #18 = Class              #198          // java/lang/Exception
+   #19 = Fieldref           #1.#199       // com/yammer/metrics/reporting/JmxReporter.LOGGER:Lorg/slf4j/Logger;
+   #20 = String             #200          // Error processing {}
+   #21 = InterfaceMethodref #201.#202     // org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+   #22 = InterfaceMethodref #203.#204     // java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+   #23 = Methodref          #1.#205       // com/yammer/metrics/reporting/JmxReporter.unregisterBean:(Ljavax/management/ObjectName;)V
+   #24 = Methodref          #12.#206      // com/yammer/metrics/reporting/JmxReporter$Context.getMetricName:()Lcom/yammer/metrics/core/MetricName;
+   #25 = Class              #207          // com/yammer/metrics/reporting/JmxReporter$Meter
+   #26 = Methodref          #12.#208      // com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+   #27 = Methodref          #25.#209      // com/yammer/metrics/reporting/JmxReporter$Meter."<init>":(Lcom/yammer/metrics/core/Metered;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+   #28 = Methodref          #1.#210       // com/yammer/metrics/reporting/JmxReporter.registerBean:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+   #29 = Class              #211          // com/yammer/metrics/reporting/JmxReporter$Counter
+   #30 = Methodref          #29.#212      // com/yammer/metrics/reporting/JmxReporter$Counter."<init>":(Lcom/yammer/metrics/core/Counter;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+   #31 = Class              #213          // com/yammer/metrics/reporting/JmxReporter$Histogram
+   #32 = Methodref          #31.#214      // com/yammer/metrics/reporting/JmxReporter$Histogram."<init>":(Lcom/yammer/metrics/core/Histogram;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+   #33 = Class              #215          // com/yammer/metrics/reporting/JmxReporter$Timer
+   #34 = Methodref          #33.#216      // com/yammer/metrics/reporting/JmxReporter$Timer."<init>":(Lcom/yammer/metrics/core/Timer;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+   #35 = Class              #217          // com/yammer/metrics/reporting/JmxReporter$Gauge
+   #36 = Methodref          #35.#218      // com/yammer/metrics/reporting/JmxReporter$Gauge."<init>":(Lcom/yammer/metrics/core/Gauge;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+   #37 = Methodref          #1.#219       // com/yammer/metrics/reporting/JmxReporter.getMetricsRegistry:()Lcom/yammer/metrics/core/MetricsRegistry;
+   #38 = Methodref          #220.#221     // com/yammer/metrics/core/MetricsRegistry.removeListener:(Lcom/yammer/metrics/core/MetricsRegistryListener;)V
+   #39 = InterfaceMethodref #203.#222     // java/util/Map.values:()Ljava/util/Collection;
+   #40 = InterfaceMethodref #223.#224     // java/util/Collection.iterator:()Ljava/util/Iterator;
+   #41 = InterfaceMethodref #225.#226     // java/util/Iterator.hasNext:()Z
+   #42 = InterfaceMethodref #225.#227     // java/util/Iterator.next:()Ljava/lang/Object;
+   #43 = InterfaceMethodref #203.#228     // java/util/Map.clear:()V
+   #44 = Methodref          #220.#229     // com/yammer/metrics/core/MetricsRegistry.addListener:(Lcom/yammer/metrics/core/MetricsRegistryListener;)V
+   #45 = InterfaceMethodref #230.#231     // javax/management/MBeanServer.isRegistered:(Ljavax/management/ObjectName;)Z
+   #46 = InterfaceMethodref #230.#232     // javax/management/MBeanServer.unregisterMBean:(Ljavax/management/ObjectName;)V
+   #47 = InterfaceMethodref #230.#233     // javax/management/MBeanServer.registerMBean:(Ljava/lang/Object;Ljavax/management/ObjectName;)Ljavax/management/ObjectInstance;
+   #48 = InterfaceMethodref #203.#234     // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #49 = Class              #235          // javax/management/InstanceNotFoundException
+   #50 = String             #236          // Error unregistering {}
+   #51 = InterfaceMethodref #201.#237     // org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+   #52 = Class              #238          // javax/management/MBeanRegistrationException
+   #53 = InterfaceMethodref #201.#239     // org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+   #54 = Methodref          #1.#240       // com/yammer/metrics/reporting/JmxReporter.processGauge:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+   #55 = Methodref          #1.#241       // com/yammer/metrics/reporting/JmxReporter.processTimer:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Timer;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+   #56 = Methodref          #1.#242       // com/yammer/metrics/reporting/JmxReporter.processHistogram:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Histogram;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+   #57 = Methodref          #1.#243       // com/yammer/metrics/reporting/JmxReporter.processCounter:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Counter;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+   #58 = Methodref          #1.#244       // com/yammer/metrics/reporting/JmxReporter.processMeter:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metered;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+   #59 = Methodref          #245.#246     // org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+   #60 = Class              #247          // com/yammer/metrics/reporting/AbstractReporter
+   #61 = Class              #248          // com/yammer/metrics/core/MetricsRegistryListener
+   #62 = Class              #249          // com/yammer/metrics/core/MetricProcessor
+   #63 = Class              #250          // com/yammer/metrics/reporting/JmxReporter$1
+   #64 = Utf8
+   #65 = Utf8               InnerClasses
+   #66 = Utf8               Context
+   #67 = Utf8               Timer
+   #68 = Class              #251          // com/yammer/metrics/reporting/JmxReporter$TimerMBean
+   #69 = Utf8               TimerMBean
+   #70 = Utf8               Histogram
+   #71 = Class              #252          // com/yammer/metrics/reporting/JmxReporter$HistogramMBean
+   #72 = Utf8               HistogramMBean
+   #73 = Utf8               Meter
+   #74 = Class              #253          // com/yammer/metrics/reporting/JmxReporter$MeterMBean
+   #75 = Utf8               MeterMBean
+   #76 = Utf8               Counter
+   #77 = Class              #254          // com/yammer/metrics/reporting/JmxReporter$CounterMBean
+   #78 = Utf8               CounterMBean
+   #79 = Utf8               Gauge
+   #80 = Class              #255          // com/yammer/metrics/reporting/JmxReporter$GaugeMBean
+   #81 = Utf8               GaugeMBean
+   #82 = Class              #256          // com/yammer/metrics/reporting/JmxReporter$AbstractBean
+   #83 = Utf8               AbstractBean
+   #84 = Class              #257          // com/yammer/metrics/reporting/JmxReporter$MetricMBean
+   #85 = Utf8               MetricMBean
+   #86 = Utf8               LOGGER
+   #87 = Utf8               Lorg/slf4j/Logger;
+   #88 = Utf8               registeredBeans
+   #89 = Utf8               Ljava/util/Map;
+   #90 = Utf8               Signature
+   #91 = Utf8               Ljava/util/Map<Lcom/yammer/metrics/core/MetricName;Ljavax/management/ObjectName;>;
+   #92 = Utf8               server
+   #93 = Utf8               Ljavax/management/MBeanServer;
+   #94 = Utf8               INSTANCE
+   #95 = Utf8               Lcom/yammer/metrics/reporting/JmxReporter;
+   #96 = Utf8               startDefault
+   #97 = Utf8               (Lcom/yammer/metrics/core/MetricsRegistry;)V
+   #98 = Utf8               Code
+   #99 = Utf8               LineNumberTable
+  #100 = Utf8               LocalVariableTable
+  #101 = Utf8               registry
+  #102 = Utf8               Lcom/yammer/metrics/core/MetricsRegistry;
+  #103 = Utf8               getDefault
+  #104 = Utf8               ()Lcom/yammer/metrics/reporting/JmxReporter;
+  #105 = Utf8               shutdownDefault
+  #106 = Utf8               ()V
+  #107 = Utf8               StackMapTable
+  #108 = Utf8               <init>
+  #109 = Utf8               this
+  #110 = Utf8               onMetricAdded
+  #111 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metric;)V
+  #112 = Utf8               e
+  #113 = Utf8               Ljava/lang/Exception;
+  #114 = Utf8               name
+  #115 = Utf8               Lcom/yammer/metrics/core/MetricName;
+  #116 = Utf8               metric
+  #117 = Utf8               Lcom/yammer/metrics/core/Metric;
+  #118 = Class              #198          // java/lang/Exception
+  #119 = Utf8               onMetricRemoved
+  #120 = Utf8               (Lcom/yammer/metrics/core/MetricName;)V
+  #121 = Utf8               objectName
+  #122 = Utf8               Ljavax/management/ObjectName;
+  #123 = Class              #191          // javax/management/ObjectName
+  #124 = Utf8               processMeter
+  #125 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metered;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #126 = Utf8               meter
+  #127 = Utf8               Lcom/yammer/metrics/core/Metered;
+  #128 = Utf8               context
+  #129 = Utf8               Lcom/yammer/metrics/reporting/JmxReporter$Context;
+  #130 = Utf8               Exceptions
+  #131 = Utf8               processCounter
+  #132 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Counter;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #133 = Utf8               counter
+  #134 = Utf8               Lcom/yammer/metrics/core/Counter;
+  #135 = Utf8               processHistogram
+  #136 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Histogram;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #137 = Utf8               histogram
+  #138 = Utf8               Lcom/yammer/metrics/core/Histogram;
+  #139 = Utf8               processTimer
+  #140 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Timer;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #141 = Utf8               timer
+  #142 = Utf8               Lcom/yammer/metrics/core/Timer;
+  #143 = Utf8               processGauge
+  #144 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #145 = Utf8               gauge
+  #146 = Utf8               Lcom/yammer/metrics/core/Gauge;
+  #147 = Utf8               LocalVariableTypeTable
+  #148 = Utf8               Lcom/yammer/metrics/core/Gauge<*>;
+  #149 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge<*>;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #150 = Utf8               shutdown
+  #151 = Utf8               i$
+  #152 = Utf8               Ljava/util/Iterator;
+  #153 = Class              #258          // java/util/Iterator
+  #154 = Utf8               start
+  #155 = Utf8               registerBean
+  #156 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+  #157 = Utf8               bean
+  #158 = Utf8               Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;
+  #159 = Class              #259          // javax/management/OperationsException
+  #160 = Utf8               unregisterBean
+  #161 = Utf8               (Ljavax/management/ObjectName;)V
+  #162 = Utf8               Ljavax/management/InstanceNotFoundException;
+  #163 = Utf8               Ljavax/management/MBeanRegistrationException;
+  #164 = Class              #235          // javax/management/InstanceNotFoundException
+  #165 = Class              #238          // javax/management/MBeanRegistrationException
+  #166 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;Ljava/lang/Object;)V
+  #167 = Utf8               x0
+  #168 = Utf8               x1
+  #169 = Utf8               x2
+  #170 = Utf8               Ljava/lang/Object;
+  #171 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Timer;Ljava/lang/Object;)V
+  #172 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Histogram;Ljava/lang/Object;)V
+  #173 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Counter;Ljava/lang/Object;)V
+  #174 = Utf8               (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metered;Ljava/lang/Object;)V
+  #175 = Utf8               <clinit>
+  #176 = Utf8               Lcom/yammer/metrics/reporting/AbstractReporter;Lcom/yammer/metrics/core/MetricsRegistryListener;Lcom/yammer/metrics/core/MetricProcessor<Lcom/yammer/metrics/reporting/JmxReporter$Context;>;
+  #177 = Utf8               SourceFile
+  #178 = Utf8               JmxReporter.java
+  #179 = Utf8               com/yammer/metrics/reporting/JmxReporter
+  #180 = NameAndType        #108:#97      // "<init>":(Lcom/yammer/metrics/core/MetricsRegistry;)V
+  #181 = NameAndType        #94:#95       // INSTANCE:Lcom/yammer/metrics/reporting/JmxReporter;
+  #182 = NameAndType        #154:#106     // start:()V
+  #183 = NameAndType        #150:#106     // shutdown:()V
+  #184 = Utf8               java/util/concurrent/ConcurrentHashMap
+  #185 = NameAndType        #108:#260     // "<init>":(I)V
+  #186 = NameAndType        #88:#89       // registeredBeans:Ljava/util/Map;
+  #187 = Class              #261          // java/lang/management/ManagementFactory
+  #188 = NameAndType        #262:#263     // getPlatformMBeanServer:()Ljavax/management/MBeanServer;
+  #189 = NameAndType        #92:#93       // server:Ljavax/management/MBeanServer;
+  #190 = Utf8               com/yammer/metrics/reporting/JmxReporter$Context
+  #191 = Utf8               javax/management/ObjectName
+  #192 = Class              #264          // com/yammer/metrics/core/MetricName
+  #193 = NameAndType        #265:#266     // getMBeanName:()Ljava/lang/String;
+  #194 = NameAndType        #108:#267     // "<init>":(Ljava/lang/String;)V
+  #195 = NameAndType        #108:#268     // "<init>":(Lcom/yammer/metrics/core/MetricName;Ljavax/management/ObjectName;)V
+  #196 = Class              #269          // com/yammer/metrics/core/Metric
+  #197 = NameAndType        #270:#271     // processWith:(Lcom/yammer/metrics/core/MetricProcessor;Lcom/yammer/metrics/core/MetricName;Ljava/lang/Object;)V
+  #198 = Utf8               java/lang/Exception
+  #199 = NameAndType        #86:#87       // LOGGER:Lorg/slf4j/Logger;
+  #200 = Utf8               Error processing {}
+  #201 = Class              #272          // org/slf4j/Logger
+  #202 = NameAndType        #273:#274     // warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #203 = Class              #275          // java/util/Map
+  #204 = NameAndType        #276:#277     // remove:(Ljava/lang/Object;)Ljava/lang/Object;
+  #205 = NameAndType        #160:#161     // unregisterBean:(Ljavax/management/ObjectName;)V
+  #206 = NameAndType        #278:#279     // getMetricName:()Lcom/yammer/metrics/core/MetricName;
+  #207 = Utf8               com/yammer/metrics/reporting/JmxReporter$Meter
+  #208 = NameAndType        #280:#281     // getObjectName:()Ljavax/management/ObjectName;
+  #209 = NameAndType        #108:#282     // "<init>":(Lcom/yammer/metrics/core/Metered;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #210 = NameAndType        #155:#156     // registerBean:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+  #211 = Utf8               com/yammer/metrics/reporting/JmxReporter$Counter
+  #212 = NameAndType        #108:#283     // "<init>":(Lcom/yammer/metrics/core/Counter;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #213 = Utf8               com/yammer/metrics/reporting/JmxReporter$Histogram
+  #214 = NameAndType        #108:#284     // "<init>":(Lcom/yammer/metrics/core/Histogram;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #215 = Utf8               com/yammer/metrics/reporting/JmxReporter$Timer
+  #216 = NameAndType        #108:#285     // "<init>":(Lcom/yammer/metrics/core/Timer;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #217 = Utf8               com/yammer/metrics/reporting/JmxReporter$Gauge
+  #218 = NameAndType        #108:#286     // "<init>":(Lcom/yammer/metrics/core/Gauge;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #219 = NameAndType        #287:#288     // getMetricsRegistry:()Lcom/yammer/metrics/core/MetricsRegistry;
+  #220 = Class              #289          // com/yammer/metrics/core/MetricsRegistry
+  #221 = NameAndType        #290:#291     // removeListener:(Lcom/yammer/metrics/core/MetricsRegistryListener;)V
+  #222 = NameAndType        #292:#293     // values:()Ljava/util/Collection;
+  #223 = Class              #294          // java/util/Collection
+  #224 = NameAndType        #295:#296     // iterator:()Ljava/util/Iterator;
+  #225 = Class              #258          // java/util/Iterator
+  #226 = NameAndType        #297:#298     // hasNext:()Z
+  #227 = NameAndType        #299:#300     // next:()Ljava/lang/Object;
+  #228 = NameAndType        #301:#106     // clear:()V
+  #229 = NameAndType        #302:#291     // addListener:(Lcom/yammer/metrics/core/MetricsRegistryListener;)V
+  #230 = Class              #303          // javax/management/MBeanServer
+  #231 = NameAndType        #304:#305     // isRegistered:(Ljavax/management/ObjectName;)Z
+  #232 = NameAndType        #306:#161     // unregisterMBean:(Ljavax/management/ObjectName;)V
+  #233 = NameAndType        #307:#308     // registerMBean:(Ljava/lang/Object;Ljavax/management/ObjectName;)Ljavax/management/ObjectInstance;
+  #234 = NameAndType        #309:#310     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #235 = Utf8               javax/management/InstanceNotFoundException
+  #236 = Utf8               Error unregistering {}
+  #237 = NameAndType        #311:#274     // trace:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #238 = Utf8               javax/management/MBeanRegistrationException
+  #239 = NameAndType        #312:#274     // debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #240 = NameAndType        #143:#144     // processGauge:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #241 = NameAndType        #139:#140     // processTimer:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Timer;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #242 = NameAndType        #135:#136     // processHistogram:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Histogram;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #243 = NameAndType        #131:#132     // processCounter:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Counter;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #244 = NameAndType        #124:#125     // processMeter:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metered;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+  #245 = Class              #313          // org/slf4j/LoggerFactory
+  #246 = NameAndType        #314:#315     // getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+  #247 = Utf8               com/yammer/metrics/reporting/AbstractReporter
+  #248 = Utf8               com/yammer/metrics/core/MetricsRegistryListener
+  #249 = Utf8               com/yammer/metrics/core/MetricProcessor
+  #250 = Utf8               com/yammer/metrics/reporting/JmxReporter$1
+  #251 = Utf8               com/yammer/metrics/reporting/JmxReporter$TimerMBean
+  #252 = Utf8               com/yammer/metrics/reporting/JmxReporter$HistogramMBean
+  #253 = Utf8               com/yammer/metrics/reporting/JmxReporter$MeterMBean
+  #254 = Utf8               com/yammer/metrics/reporting/JmxReporter$CounterMBean
+  #255 = Utf8               com/yammer/metrics/reporting/JmxReporter$GaugeMBean
+  #256 = Utf8               com/yammer/metrics/reporting/JmxReporter$AbstractBean
+  #257 = Utf8               com/yammer/metrics/reporting/JmxReporter$MetricMBean
+  #258 = Utf8               java/util/Iterator
+  #259 = Utf8               javax/management/OperationsException
+  #260 = Utf8               (I)V
+  #261 = Utf8               java/lang/management/ManagementFactory
+  #262 = Utf8               getPlatformMBeanServer
+  #263 = Utf8               ()Ljavax/management/MBeanServer;
+  #264 = Utf8               com/yammer/metrics/core/MetricName
+  #265 = Utf8               getMBeanName
+  #266 = Utf8               ()Ljava/lang/String;
+  #267 = Utf8               (Ljava/lang/String;)V
+  #268 = Utf8               (Lcom/yammer/metrics/core/MetricName;Ljavax/management/ObjectName;)V
+  #269 = Utf8               com/yammer/metrics/core/Metric
+  #270 = Utf8               processWith
+  #271 = Utf8               (Lcom/yammer/metrics/core/MetricProcessor;Lcom/yammer/metrics/core/MetricName;Ljava/lang/Object;)V
+  #272 = Utf8               org/slf4j/Logger
+  #273 = Utf8               warn
+  #274 = Utf8               (Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+  #275 = Utf8               java/util/Map
+  #276 = Utf8               remove
+  #277 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #278 = Utf8               getMetricName
+  #279 = Utf8               ()Lcom/yammer/metrics/core/MetricName;
+  #280 = Utf8               getObjectName
+  #281 = Utf8               ()Ljavax/management/ObjectName;
+  #282 = Utf8               (Lcom/yammer/metrics/core/Metered;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #283 = Utf8               (Lcom/yammer/metrics/core/Counter;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #284 = Utf8               (Lcom/yammer/metrics/core/Histogram;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #285 = Utf8               (Lcom/yammer/metrics/core/Timer;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #286 = Utf8               (Lcom/yammer/metrics/core/Gauge;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+  #287 = Utf8               getMetricsRegistry
+  #288 = Utf8               ()Lcom/yammer/metrics/core/MetricsRegistry;
+  #289 = Utf8               com/yammer/metrics/core/MetricsRegistry
+  #290 = Utf8               removeListener
+  #291 = Utf8               (Lcom/yammer/metrics/core/MetricsRegistryListener;)V
+  #292 = Utf8               values
+  #293 = Utf8               ()Ljava/util/Collection;
+  #294 = Utf8               java/util/Collection
+  #295 = Utf8               iterator
+  #296 = Utf8               ()Ljava/util/Iterator;
+  #297 = Utf8               hasNext
+  #298 = Utf8               ()Z
+  #299 = Utf8               next
+  #300 = Utf8               ()Ljava/lang/Object;
+  #301 = Utf8               clear
+  #302 = Utf8               addListener
+  #303 = Utf8               javax/management/MBeanServer
+  #304 = Utf8               isRegistered
+  #305 = Utf8               (Ljavax/management/ObjectName;)Z
+  #306 = Utf8               unregisterMBean
+  #307 = Utf8               registerMBean
+  #308 = Utf8               (Ljava/lang/Object;Ljavax/management/ObjectName;)Ljavax/management/ObjectInstance;
+  #309 = Utf8               put
+  #310 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #311 = Utf8               trace
+  #312 = Utf8               debug
+  #313 = Utf8               org/slf4j/LoggerFactory
+  #314 = Utf8               getLogger
+  #315 = Utf8               (Ljava/lang/Class;)Lorg/slf4j/Logger;
+{
+  private static final org.slf4j.Logger LOGGER;
+    descriptor: Lorg/slf4j/Logger;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private final java.util.Map<com.yammer.metrics.core.MetricName, javax.management.ObjectName> registeredBeans;
+    descriptor: Ljava/util/Map;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Signature: #91                          // Ljava/util/Map<Lcom/yammer/metrics/core/MetricName;Ljavax/management/ObjectName;>;
+
+  private final javax.management.MBeanServer server;
+    descriptor: Ljavax/management/MBeanServer;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private static com.yammer.metrics.reporting.JmxReporter INSTANCE;
+    descriptor: Lcom/yammer/metrics/reporting/JmxReporter;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+
+  public static void startDefault(com.yammer.metrics.core.MetricsRegistry);
+    descriptor: (Lcom/yammer/metrics/core/MetricsRegistry;)V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: new           #1                  // class com/yammer/metrics/reporting/JmxReporter
+         3: dup
+         4: aload_0
+         5: invokespecial #2                  // Method "<init>":(Lcom/yammer/metrics/core/MetricsRegistry;)V
+         8: putstatic     #3                  // Field INSTANCE:Lcom/yammer/metrics/reporting/JmxReporter;
+        11: getstatic     #3                  // Field INSTANCE:Lcom/yammer/metrics/reporting/JmxReporter;
+        14: invokevirtual #4                  // Method start:()V
+        17: return
+      LineNumberTable:
+        line 340: 0
+        line 341: 11
+        line 342: 17
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      18     0 registry   Lcom/yammer/metrics/core/MetricsRegistry;
+
+  public static com.yammer.metrics.reporting.JmxReporter getDefault();
+    descriptor: ()Lcom/yammer/metrics/reporting/JmxReporter;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #3                  // Field INSTANCE:Lcom/yammer/metrics/reporting/JmxReporter;
+         3: areturn
+      LineNumberTable:
+        line 350: 0
+
+  public static void shutdownDefault();
+    descriptor: ()V
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: getstatic     #3                  // Field INSTANCE:Lcom/yammer/metrics/reporting/JmxReporter;
+         3: ifnull        12
+         6: getstatic     #3                  // Field INSTANCE:Lcom/yammer/metrics/reporting/JmxReporter;
+         9: invokevirtual #5                  // Method shutdown:()V
+        12: return
+      LineNumberTable:
+        line 357: 0
+        line 358: 6
+        line 360: 12
+      StackMapTable: number_of_entries = 1
+        frame_type = 12 /* same */
+
+  public com.yammer.metrics.reporting.JmxReporter(com.yammer.metrics.core.MetricsRegistry);
+    descriptor: (Lcom/yammer/metrics/core/MetricsRegistry;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokespecial #6                  // Method com/yammer/metrics/reporting/AbstractReporter."<init>":(Lcom/yammer/metrics/core/MetricsRegistry;)V
+         5: aload_0
+         6: new           #7                  // class java/util/concurrent/ConcurrentHashMap
+         9: dup
+        10: bipush        100
+        12: invokespecial #8                  // Method java/util/concurrent/ConcurrentHashMap."<init>":(I)V
+        15: putfield      #9                  // Field registeredBeans:Ljava/util/Map;
+        18: aload_0
+        19: invokestatic  #10                 // Method java/lang/management/ManagementFactory.getPlatformMBeanServer:()Ljavax/management/MBeanServer;
+        22: putfield      #11                 // Field server:Ljavax/management/MBeanServer;
+        25: return
+      LineNumberTable:
+        line 386: 0
+        line 387: 5
+        line 388: 18
+        line 389: 25
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      26     1 registry   Lcom/yammer/metrics/core/MetricsRegistry;
+
+  public void onMetricAdded(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Metric);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metric;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=9, locals=4, args_size=3
+         0: aload_2
+         1: ifnull        47
+         4: aload_2
+         5: aload_0
+         6: aload_1
+         7: new           #12                 // class com/yammer/metrics/reporting/JmxReporter$Context
+        10: dup
+        11: aload_1
+        12: new           #13                 // class javax/management/ObjectName
+        15: dup
+        16: aload_1
+        17: invokevirtual #14                 // Method com/yammer/metrics/core/MetricName.getMBeanName:()Ljava/lang/String;
+        20: invokespecial #15                 // Method javax/management/ObjectName."<init>":(Ljava/lang/String;)V
+        23: invokespecial #16                 // Method com/yammer/metrics/reporting/JmxReporter$Context."<init>":(Lcom/yammer/metrics/core/MetricName;Ljavax/management/ObjectName;)V
+        26: invokeinterface #17,  4           // InterfaceMethod com/yammer/metrics/core/Metric.processWith:(Lcom/yammer/metrics/core/MetricProcessor;Lcom/yammer/metrics/core/MetricName;Ljava/lang/Object;)V
+        31: goto          47
+        34: astore_3
+        35: getstatic     #19                 // Field LOGGER:Lorg/slf4j/Logger;
+        38: ldc           #20                 // String Error processing {}
+        40: aload_1
+        41: aload_3
+        42: invokeinterface #21,  4           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        47: return
+      Exception table:
+         from    to  target type
+             4    31    34   Class java/lang/Exception
+      LineNumberTable:
+        line 393: 0
+        line 395: 4
+        line 398: 31
+        line 396: 34
+        line 397: 35
+        line 400: 47
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           35      12     3     e   Ljava/lang/Exception;
+            0      48     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      48     1  name   Lcom/yammer/metrics/core/MetricName;
+            0      48     2 metric   Lcom/yammer/metrics/core/Metric;
+      StackMapTable: number_of_entries = 2
+        frame_type = 98 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 12 /* same */
+
+  public void onMetricRemoved(com.yammer.metrics.core.MetricName);
+    descriptor: (Lcom/yammer/metrics/core/MetricName;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #9                  // Field registeredBeans:Ljava/util/Map;
+         4: aload_1
+         5: invokeinterface #22,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+        10: checkcast     #13                 // class javax/management/ObjectName
+        13: astore_2
+        14: aload_2
+        15: ifnull        23
+        18: aload_0
+        19: aload_2
+        20: invokespecial #23                 // Method unregisterBean:(Ljavax/management/ObjectName;)V
+        23: return
+      LineNumberTable:
+        line 404: 0
+        line 405: 14
+        line 406: 18
+        line 408: 23
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      24     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      24     1  name   Lcom/yammer/metrics/core/MetricName;
+           14      10     2 objectName   Ljavax/management/ObjectName;
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 23
+          locals = [ class javax/management/ObjectName ]
+
+  public void processMeter(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Metered, com.yammer.metrics.reporting.JmxReporter$Context) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metered;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=7, locals=4, args_size=4
+         0: aload_0
+         1: aload_3
+         2: invokevirtual #24                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getMetricName:()Lcom/yammer/metrics/core/MetricName;
+         5: new           #25                 // class com/yammer/metrics/reporting/JmxReporter$Meter
+         8: dup
+         9: aload_2
+        10: aload_3
+        11: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        14: aconst_null
+        15: invokespecial #27                 // Method com/yammer/metrics/reporting/JmxReporter$Meter."<init>":(Lcom/yammer/metrics/core/Metered;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+        18: aload_3
+        19: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        22: invokespecial #28                 // Method registerBean:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+        25: return
+      LineNumberTable:
+        line 412: 0
+        line 414: 25
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      26     1  name   Lcom/yammer/metrics/core/MetricName;
+            0      26     2 meter   Lcom/yammer/metrics/core/Metered;
+            0      26     3 context   Lcom/yammer/metrics/reporting/JmxReporter$Context;
+    Exceptions:
+      throws java.lang.Exception
+
+  public void processCounter(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Counter, com.yammer.metrics.reporting.JmxReporter$Context) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Counter;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=7, locals=4, args_size=4
+         0: aload_0
+         1: aload_3
+         2: invokevirtual #24                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getMetricName:()Lcom/yammer/metrics/core/MetricName;
+         5: new           #29                 // class com/yammer/metrics/reporting/JmxReporter$Counter
+         8: dup
+         9: aload_2
+        10: aload_3
+        11: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        14: aconst_null
+        15: invokespecial #30                 // Method com/yammer/metrics/reporting/JmxReporter$Counter."<init>":(Lcom/yammer/metrics/core/Counter;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+        18: aload_3
+        19: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        22: invokespecial #28                 // Method registerBean:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+        25: return
+      LineNumberTable:
+        line 418: 0
+        line 421: 25
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      26     1  name   Lcom/yammer/metrics/core/MetricName;
+            0      26     2 counter   Lcom/yammer/metrics/core/Counter;
+            0      26     3 context   Lcom/yammer/metrics/reporting/JmxReporter$Context;
+    Exceptions:
+      throws java.lang.Exception
+
+  public void processHistogram(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Histogram, com.yammer.metrics.reporting.JmxReporter$Context) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Histogram;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=7, locals=4, args_size=4
+         0: aload_0
+         1: aload_3
+         2: invokevirtual #24                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getMetricName:()Lcom/yammer/metrics/core/MetricName;
+         5: new           #31                 // class com/yammer/metrics/reporting/JmxReporter$Histogram
+         8: dup
+         9: aload_2
+        10: aload_3
+        11: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        14: aconst_null
+        15: invokespecial #32                 // Method com/yammer/metrics/reporting/JmxReporter$Histogram."<init>":(Lcom/yammer/metrics/core/Histogram;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+        18: aload_3
+        19: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        22: invokespecial #28                 // Method registerBean:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+        25: return
+      LineNumberTable:
+        line 425: 0
+        line 428: 25
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      26     1  name   Lcom/yammer/metrics/core/MetricName;
+            0      26     2 histogram   Lcom/yammer/metrics/core/Histogram;
+            0      26     3 context   Lcom/yammer/metrics/reporting/JmxReporter$Context;
+    Exceptions:
+      throws java.lang.Exception
+
+  public void processTimer(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Timer, com.yammer.metrics.reporting.JmxReporter$Context) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Timer;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=7, locals=4, args_size=4
+         0: aload_0
+         1: aload_3
+         2: invokevirtual #24                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getMetricName:()Lcom/yammer/metrics/core/MetricName;
+         5: new           #33                 // class com/yammer/metrics/reporting/JmxReporter$Timer
+         8: dup
+         9: aload_2
+        10: aload_3
+        11: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        14: aconst_null
+        15: invokespecial #34                 // Method com/yammer/metrics/reporting/JmxReporter$Timer."<init>":(Lcom/yammer/metrics/core/Timer;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+        18: aload_3
+        19: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        22: invokespecial #28                 // Method registerBean:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+        25: return
+      LineNumberTable:
+        line 432: 0
+        line 434: 25
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      26     1  name   Lcom/yammer/metrics/core/MetricName;
+            0      26     2 timer   Lcom/yammer/metrics/core/Timer;
+            0      26     3 context   Lcom/yammer/metrics/reporting/JmxReporter$Context;
+    Exceptions:
+      throws java.lang.Exception
+
+  public void processGauge(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Gauge<?>, com.yammer.metrics.reporting.JmxReporter$Context) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=7, locals=4, args_size=4
+         0: aload_0
+         1: aload_3
+         2: invokevirtual #24                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getMetricName:()Lcom/yammer/metrics/core/MetricName;
+         5: new           #35                 // class com/yammer/metrics/reporting/JmxReporter$Gauge
+         8: dup
+         9: aload_2
+        10: aload_3
+        11: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        14: aconst_null
+        15: invokespecial #36                 // Method com/yammer/metrics/reporting/JmxReporter$Gauge."<init>":(Lcom/yammer/metrics/core/Gauge;Ljavax/management/ObjectName;Lcom/yammer/metrics/reporting/JmxReporter$1;)V
+        18: aload_3
+        19: invokevirtual #26                 // Method com/yammer/metrics/reporting/JmxReporter$Context.getObjectName:()Ljavax/management/ObjectName;
+        22: invokespecial #28                 // Method registerBean:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+        25: return
+      LineNumberTable:
+        line 438: 0
+        line 440: 25
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      26     1  name   Lcom/yammer/metrics/core/MetricName;
+            0      26     2 gauge   Lcom/yammer/metrics/core/Gauge;
+            0      26     3 context   Lcom/yammer/metrics/reporting/JmxReporter$Context;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      26     2 gauge   Lcom/yammer/metrics/core/Gauge<*>;
+    Exceptions:
+      throws java.lang.Exception
+    Signature: #149                         // (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge<*>;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+
+  public void shutdown();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=3, args_size=1
+         0: aload_0
+         1: invokevirtual #37                 // Method getMetricsRegistry:()Lcom/yammer/metrics/core/MetricsRegistry;
+         4: aload_0
+         5: invokevirtual #38                 // Method com/yammer/metrics/core/MetricsRegistry.removeListener:(Lcom/yammer/metrics/core/MetricsRegistryListener;)V
+         8: aload_0
+         9: getfield      #9                  // Field registeredBeans:Ljava/util/Map;
+        12: invokeinterface #39,  1           // InterfaceMethod java/util/Map.values:()Ljava/util/Collection;
+        17: invokeinterface #40,  1           // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+        22: astore_1
+        23: aload_1
+        24: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        29: ifeq          50
+        32: aload_1
+        33: invokeinterface #42,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        38: checkcast     #13                 // class javax/management/ObjectName
+        41: astore_2
+        42: aload_0
+        43: aload_2
+        44: invokespecial #23                 // Method unregisterBean:(Ljavax/management/ObjectName;)V
+        47: goto          23
+        50: aload_0
+        51: getfield      #9                  // Field registeredBeans:Ljava/util/Map;
+        54: invokeinterface #43,  1           // InterfaceMethod java/util/Map.clear:()V
+        59: return
+      LineNumberTable:
+        line 444: 0
+        line 445: 8
+        line 446: 42
+        line 447: 47
+        line 448: 50
+        line 449: 59
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           42       5     2  name   Ljavax/management/ObjectName;
+           23      27     1    i$   Ljava/util/Iterator;
+            0      60     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 23
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 26
+
+  public final void start();
+    descriptor: ()V
+    flags: (0x0011) ACC_PUBLIC, ACC_FINAL
+    Code:
+      stack=2, locals=1, args_size=1
+         0: aload_0
+         1: invokevirtual #37                 // Method getMetricsRegistry:()Lcom/yammer/metrics/core/MetricsRegistry;
+         4: aload_0
+         5: invokevirtual #44                 // Method com/yammer/metrics/core/MetricsRegistry.addListener:(Lcom/yammer/metrics/core/MetricsRegistryListener;)V
+         8: return
+      LineNumberTable:
+        line 455: 0
+        line 456: 8
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+
+  private void registerBean(com.yammer.metrics.core.MetricName, com.yammer.metrics.reporting.JmxReporter$MetricMBean, javax.management.ObjectName) throws javax.management.MBeanRegistrationException, javax.management.OperationsException;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;Ljavax/management/ObjectName;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=4, args_size=4
+         0: aload_0
+         1: getfield      #11                 // Field server:Ljavax/management/MBeanServer;
+         4: aload_3
+         5: invokeinterface #45,  2           // InterfaceMethod javax/management/MBeanServer.isRegistered:(Ljavax/management/ObjectName;)Z
+        10: ifeq          23
+        13: aload_0
+        14: getfield      #11                 // Field server:Ljavax/management/MBeanServer;
+        17: aload_3
+        18: invokeinterface #46,  2           // InterfaceMethod javax/management/MBeanServer.unregisterMBean:(Ljavax/management/ObjectName;)V
+        23: aload_0
+        24: getfield      #11                 // Field server:Ljavax/management/MBeanServer;
+        27: aload_2
+        28: aload_3
+        29: invokeinterface #47,  3           // InterfaceMethod javax/management/MBeanServer.registerMBean:(Ljava/lang/Object;Ljavax/management/ObjectName;)Ljavax/management/ObjectInstance;
+        34: pop
+        35: aload_0
+        36: getfield      #9                  // Field registeredBeans:Ljava/util/Map;
+        39: aload_1
+        40: aload_3
+        41: invokeinterface #48,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        46: pop
+        47: return
+      LineNumberTable:
+        line 461: 0
+        line 462: 13
+        line 464: 23
+        line 465: 35
+        line 466: 47
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      48     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      48     1  name   Lcom/yammer/metrics/core/MetricName;
+            0      48     2  bean   Lcom/yammer/metrics/reporting/JmxReporter$MetricMBean;
+            0      48     3 objectName   Ljavax/management/ObjectName;
+      StackMapTable: number_of_entries = 1
+        frame_type = 23 /* same */
+    Exceptions:
+      throws javax.management.MBeanRegistrationException, javax.management.OperationsException
+
+  private void unregisterBean(javax.management.ObjectName);
+    descriptor: (Ljavax/management/ObjectName;)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=4, locals=3, args_size=2
+         0: aload_0
+         1: getfield      #11                 // Field server:Ljavax/management/MBeanServer;
+         4: aload_1
+         5: invokeinterface #46,  2           // InterfaceMethod javax/management/MBeanServer.unregisterMBean:(Ljavax/management/ObjectName;)V
+        10: goto          42
+        13: astore_2
+        14: getstatic     #19                 // Field LOGGER:Lorg/slf4j/Logger;
+        17: ldc           #50                 // String Error unregistering {}
+        19: aload_1
+        20: aload_2
+        21: invokeinterface #51,  4           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        26: goto          42
+        29: astore_2
+        30: getstatic     #19                 // Field LOGGER:Lorg/slf4j/Logger;
+        33: ldc           #50                 // String Error unregistering {}
+        35: aload_1
+        36: aload_2
+        37: invokeinterface #53,  4           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+        42: return
+      Exception table:
+         from    to  target type
+             0    10    13   Class javax/management/InstanceNotFoundException
+             0    10    29   Class javax/management/MBeanRegistrationException
+      LineNumberTable:
+        line 470: 0
+        line 478: 10
+        line 471: 13
+        line 475: 14
+        line 478: 26
+        line 476: 29
+        line 477: 30
+        line 479: 42
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           14      12     2     e   Ljavax/management/InstanceNotFoundException;
+           30      12     2     e   Ljavax/management/MBeanRegistrationException;
+            0      43     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      43     1  name   Ljavax/management/ObjectName;
+      StackMapTable: number_of_entries = 3
+        frame_type = 77 /* same_locals_1_stack_item */
+          stack = [ class javax/management/InstanceNotFoundException ]
+        frame_type = 79 /* same_locals_1_stack_item */
+          stack = [ class javax/management/MBeanRegistrationException ]
+        frame_type = 12 /* same */
+
+  public void processGauge(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Gauge, java.lang.Object) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;Ljava/lang/Object;)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: checkcast     #12                 // class com/yammer/metrics/reporting/JmxReporter$Context
+         7: invokevirtual #54                 // Method processGauge:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Gauge;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+        10: return
+      LineNumberTable:
+        line 16: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      11     1    x0   Lcom/yammer/metrics/core/MetricName;
+            0      11     2    x1   Lcom/yammer/metrics/core/Gauge;
+            0      11     3    x2   Ljava/lang/Object;
+    Exceptions:
+      throws java.lang.Exception
+
+  public void processTimer(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Timer, java.lang.Object) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Timer;Ljava/lang/Object;)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: checkcast     #12                 // class com/yammer/metrics/reporting/JmxReporter$Context
+         7: invokevirtual #55                 // Method processTimer:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Timer;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+        10: return
+      LineNumberTable:
+        line 16: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      11     1    x0   Lcom/yammer/metrics/core/MetricName;
+            0      11     2    x1   Lcom/yammer/metrics/core/Timer;
+            0      11     3    x2   Ljava/lang/Object;
+    Exceptions:
+      throws java.lang.Exception
+
+  public void processHistogram(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Histogram, java.lang.Object) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Histogram;Ljava/lang/Object;)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: checkcast     #12                 // class com/yammer/metrics/reporting/JmxReporter$Context
+         7: invokevirtual #56                 // Method processHistogram:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Histogram;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+        10: return
+      LineNumberTable:
+        line 16: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      11     1    x0   Lcom/yammer/metrics/core/MetricName;
+            0      11     2    x1   Lcom/yammer/metrics/core/Histogram;
+            0      11     3    x2   Ljava/lang/Object;
+    Exceptions:
+      throws java.lang.Exception
+
+  public void processCounter(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Counter, java.lang.Object) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Counter;Ljava/lang/Object;)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: checkcast     #12                 // class com/yammer/metrics/reporting/JmxReporter$Context
+         7: invokevirtual #57                 // Method processCounter:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Counter;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+        10: return
+      LineNumberTable:
+        line 16: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      11     1    x0   Lcom/yammer/metrics/core/MetricName;
+            0      11     2    x1   Lcom/yammer/metrics/core/Counter;
+            0      11     3    x2   Ljava/lang/Object;
+    Exceptions:
+      throws java.lang.Exception
+
+  public void processMeter(com.yammer.metrics.core.MetricName, com.yammer.metrics.core.Metered, java.lang.Object) throws java.lang.Exception;
+    descriptor: (Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metered;Ljava/lang/Object;)V
+    flags: (0x1041) ACC_PUBLIC, ACC_BRIDGE, ACC_SYNTHETIC
+    Code:
+      stack=4, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: checkcast     #12                 // class com/yammer/metrics/reporting/JmxReporter$Context
+         7: invokevirtual #58                 // Method processMeter:(Lcom/yammer/metrics/core/MetricName;Lcom/yammer/metrics/core/Metered;Lcom/yammer/metrics/reporting/JmxReporter$Context;)V
+        10: return
+      LineNumberTable:
+        line 16: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      11     0  this   Lcom/yammer/metrics/reporting/JmxReporter;
+            0      11     1    x0   Lcom/yammer/metrics/core/MetricName;
+            0      11     2    x1   Lcom/yammer/metrics/core/Metered;
+            0      11     3    x2   Ljava/lang/Object;
+    Exceptions:
+      throws java.lang.Exception
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: ldc_w         #1                  // class com/yammer/metrics/reporting/JmxReporter
+         3: invokestatic  #59                 // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+         6: putstatic     #19                 // Field LOGGER:Lorg/slf4j/Logger;
+         9: return
+      LineNumberTable:
+        line 19: 0
+}
+Signature: #176                         // Lcom/yammer/metrics/reporting/AbstractReporter;Lcom/yammer/metrics/core/MetricsRegistryListener;Lcom/yammer/metrics/core/MetricProcessor<Lcom/yammer/metrics/reporting/JmxReporter$Context;>;
+SourceFile: "JmxReporter.java"
+InnerClasses:
+  static #63 of #1;                       // class com/yammer/metrics/reporting/JmxReporter$1 of class com/yammer/metrics/reporting/JmxReporter
+  static final #66= #12 of #1;            // Context=class com/yammer/metrics/reporting/JmxReporter$Context of class com/yammer/metrics/reporting/JmxReporter
+  static #67= #33 of #1;                  // Timer=class com/yammer/metrics/reporting/JmxReporter$Timer of class com/yammer/metrics/reporting/JmxReporter
+  public static #69= #68 of #1;           // TimerMBean=class com/yammer/metrics/reporting/JmxReporter$TimerMBean of class com/yammer/metrics/reporting/JmxReporter
+  private static #70= #31 of #1;          // Histogram=class com/yammer/metrics/reporting/JmxReporter$Histogram of class com/yammer/metrics/reporting/JmxReporter
+  public static #72= #71 of #1;           // HistogramMBean=class com/yammer/metrics/reporting/JmxReporter$HistogramMBean of class com/yammer/metrics/reporting/JmxReporter
+  private static #73= #25 of #1;          // Meter=class com/yammer/metrics/reporting/JmxReporter$Meter of class com/yammer/metrics/reporting/JmxReporter
+  public static #75= #74 of #1;           // MeterMBean=class com/yammer/metrics/reporting/JmxReporter$MeterMBean of class com/yammer/metrics/reporting/JmxReporter
+  private static #76= #29 of #1;          // Counter=class com/yammer/metrics/reporting/JmxReporter$Counter of class com/yammer/metrics/reporting/JmxReporter
+  public static #78= #77 of #1;           // CounterMBean=class com/yammer/metrics/reporting/JmxReporter$CounterMBean of class com/yammer/metrics/reporting/JmxReporter
+  private static #79= #35 of #1;          // Gauge=class com/yammer/metrics/reporting/JmxReporter$Gauge of class com/yammer/metrics/reporting/JmxReporter
+  public static #81= #80 of #1;           // GaugeMBean=class com/yammer/metrics/reporting/JmxReporter$GaugeMBean of class com/yammer/metrics/reporting/JmxReporter
+  private static abstract #83= #82 of #1; // AbstractBean=class com/yammer/metrics/reporting/JmxReporter$AbstractBean of class com/yammer/metrics/reporting/JmxReporter
+  public static #85= #84 of #1;           // MetricMBean=class com/yammer/metrics/reporting/JmxReporter$MetricMBean of class com/yammer/metrics/reporting/JmxReporter

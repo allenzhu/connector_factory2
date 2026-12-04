@@ -1,0 +1,108 @@
+schema_version: 1
+work_item_id: azure-blob-storage-sink-connector-e1340b6ad537
+attempt_id: e2e-0002
+stage: e2e
+status: FAILED
+started_at: '2026-09-29T14:20:24.192761Z'
+finished_at: '2026-09-29T14:58:32.044288Z'
+summary: 构建成功且插件可发现，但 rewritten Apache Connect 运行时遗漏所需的 JVM 模块开放参数，11 个行为基线场景的 Task
+  均无法启动。
+outputs:
+- path: outputs/issues.yaml
+  sha256: e786c918dddda3b448152400a1bcaa32fceb498e7fc69e8ec631e1000328594d
+- path: outputs/project-fingerprint.txt
+  sha256: f7723e4a90dd2c5bc23f7633b8f30059ec750806ecd56a0ba39e46a0d2457be0
+- path: outputs/test-summary.yaml
+  sha256: 2052a0c92431376f067b668d304a7206f29ebd6b7a956a34853ac178c1a09279
+- path: outputs/tested-artifact.zip
+  sha256: 91ec463688b979f82dc6377212accb948f9a8fe440fe39e8e1b5423d5f8b3889
+- path: outputs/tested-artifact.zip.sha256
+  sha256: ae0bea736cab15bbff2c5751353561e940d500e13a2d78161c1b5ef58e32a497
+evidence:
+- path: evidence/build/build-command.txt
+- path: evidence/build/build-summary.txt
+- path: evidence/build/dependency-tree-exit-code.txt
+- path: evidence/build/dependency-tree.log
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/distribution-integrity.log
+- path: evidence/build/distribution-sha256.txt
+- path: evidence/build/exit-code.txt
+- path: evidence/build/maven.log
+- path: evidence/cleanup/exit-code.txt
+- path: evidence/cleanup/maven-clean.log
+- path: evidence/cleanup/project-fingerprint-after.txt
+- path: evidence/cleanup/residual-binary-scan.txt
+- path: evidence/cleanup/symlink-scan.txt
+- path: evidence/project-before.yaml
+- path: evidence/runtime/environment/apache-runtime-version.txt
+- path: evidence/runtime/environment/azurite.log
+- path: evidence/runtime/environment/cleanup.json
+- path: evidence/runtime/environment/connect-process-command.txt
+- path: evidence/runtime/environment/connect-version.txt
+- path: evidence/runtime/environment/connect-worker.log
+- path: evidence/runtime/environment/kafka.log
+- path: evidence/runtime/environment/plugin-discovery.json
+- path: evidence/runtime/environment/runtime.json
+- path: evidence/runtime/exit-code.txt
+- path: evidence/runtime/jvm-option-comparison.txt
+- path: evidence/runtime/maven-e2e.log
+- path: evidence/runtime/scenarios/azure-basic-write/connect-status.json
+- path: evidence/runtime/scenarios/azure-basic-write/connector-create.json
+- path: evidence/runtime/scenarios/azure-batching-backpressure/connector-create.json
+- path: evidence/runtime/scenarios/azure-batching-backpressure/failure.json
+- path: evidence/runtime/scenarios/azure-batching-backpressure/timeline.json
+- path: evidence/runtime/scenarios/azure-connect-worker-recovery/connector-create.json
+- path: evidence/runtime/scenarios/azure-connect-worker-recovery/failure.json
+- path: evidence/runtime/scenarios/azure-connect-worker-recovery/timeline.json
+- path: evidence/runtime/scenarios/azure-delivery-ordering/connector-create.json
+- path: evidence/runtime/scenarios/azure-delivery-ordering/failure.json
+- path: evidence/runtime/scenarios/azure-delivery-ordering/timeline.json
+- path: evidence/runtime/scenarios/azure-error-retry-dlq/connector-create.json
+- path: evidence/runtime/scenarios/azure-error-retry-dlq/failure.json
+- path: evidence/runtime/scenarios/azure-error-retry-dlq/timeline.json
+- path: evidence/runtime/scenarios/azure-external-system-recovery/connector-create.json
+- path: evidence/runtime/scenarios/azure-external-system-recovery/failure.json
+- path: evidence/runtime/scenarios/azure-external-system-recovery/timeline.json
+- path: evidence/runtime/scenarios/azure-kafka-recovery/connector-create.json
+- path: evidence/runtime/scenarios/azure-kafka-recovery/failure.json
+- path: evidence/runtime/scenarios/azure-kafka-recovery/timeline.json
+- path: evidence/runtime/scenarios/azure-observability-operations/connector-create.json
+- path: evidence/runtime/scenarios/azure-observability-operations/failure.json
+- path: evidence/runtime/scenarios/azure-observability-operations/timeline.json
+- path: evidence/runtime/scenarios/azure-offset-recovery/connector-create.json
+- path: evidence/runtime/scenarios/azure-offset-recovery/failure.json
+- path: evidence/runtime/scenarios/azure-offset-recovery/timeline.json
+- path: evidence/runtime/scenarios/azure-schema-evolution/connector-create.json
+- path: evidence/runtime/scenarios/azure-schema-evolution/failure.json
+- path: evidence/runtime/scenarios/azure-schema-evolution/timeline.json
+- path: evidence/runtime/scenarios/azure-task-assignment/connector-create.json
+- path: evidence/runtime/scenarios/azure-task-assignment/failure.json
+- path: evidence/runtime/scenarios/azure-task-assignment/timeline.json
+- path: evidence/runtime/surefire-reports/TEST-io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.xml
+- path: evidence/runtime/surefire-reports/io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.txt
+- path: evidence/runtime/test-summary.txt
+issues:
+- id: E2E-AZURE-JVM-MODULE-001
+  category: runtime_compatibility
+  severity: critical
+  summary: rewritten Apache Connect 运行时遗漏 JVM 模块开放参数，全部 Task 无法启动。
+  expected: 在 Apache Kafka Connect 3.9.1 的 rewritten profile 中，已发现的连接器应成功启动至少一个 Task，并执行全部
+    11 个行为基线场景。
+  actual: 插件可发现且 Connector 为 RUNNING，但 11/11 场景的 Task 均在 Azure 存储初始化时失败。 Apache Kafka
+    3.9.1 镜像实际使用 OpenJDK 21.0.7，com.microsoft.rest.v2.Validator 反射访问 java.util.HashMap.serialVersionUID
+    时抛出 InaccessibleObjectException；实际 Connect JVM 命令未包含 Evaluate 原夹具使用的 java.util
+    与 java.lang 模块开放参数。
+  reproducible: true
+  evidence:
+  - evidence/runtime/maven-e2e.log
+  - evidence/runtime/surefire-reports/io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.txt
+  - evidence/runtime/environment/plugin-discovery.json
+  - evidence/runtime/scenarios/azure-basic-write/connect-status.json
+  - evidence/runtime/environment/connect-worker.log
+  - evidence/runtime/environment/apache-runtime-version.txt
+  - evidence/runtime/environment/connect-process-command.txt
+  - evidence/runtime/jvm-option-comparison.txt
+  suggested_action: 在 rewritten 夹具的 Apache Connect 容器启动配置中恢复或合并 Evaluate 已验证的 KAFKA_OPTS：
+    --add-opens=java.base/java.util=ALL-UNNAMED 与 --add-opens=java.base/java.lang=ALL-UNNAMED，然后重新执行全部
+    11 个行为基线场景。
+project_fingerprint: 95c64aef3f0d8e8ed35016f293bff30100a45002bc1adb486def75e6ff413293

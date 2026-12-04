@@ -1,0 +1,184 @@
+schema_version: 1
+source_zip_sha256: 5521f7d056245c9e8b0a3adeee92ecc044d68b12f06349f78f523dbe87e2e855
+scenarios:
+  - scenario_id: rabbitmq-source-data-mapping
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+      rabbitmq.queue: evaluate.rabbitmq.source.data.mapping
+      kafka.topic: rabbitmq-source-data-mapping
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: one RabbitMQ message with messageId, contentType and custom header
+    operations: [declare queue, publish message, start connector, consume one Kafka record]
+    fault_injection: []
+    expected: messageId key, bytes payload and RabbitMQ metadata headers are preserved
+    normalization_rules: []
+    tolerance: exact key/value/header mapping; generated delivery tags are recorded, not asserted
+    actual: 已通过；message-1、hello-rabbit 和 rabbitmq.headers.fixture 均观察到。
+    evidence: [evidence/scenarios/rabbitmq-source-data-mapping/result.json]
+  - scenario_id: rabbitmq-source-task-assignment
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '2'
+      rabbitmq.max.queue.per.task: '1'
+      rabbitmq.queue.consumer.mode: dedicated
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: one message in each of two queues
+    operations: [declare two queues, publish two messages, start two tasks, consume both topics]
+    fault_injection: []
+    expected: each queue is consumed by one task and routed to its mapped topic
+    normalization_rules: []
+    tolerance: exact payload routing; task worker IDs may vary
+    actual: 已通过；两个 task RUNNING，from-a/from-b 分别进入两个 topic。
+    evidence: [evidence/scenarios/rabbitmq-source-task-assignment/result.json]
+  - scenario_id: rabbitmq-source-offset-recovery
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+      rabbitmq.queue: evaluate.rabbitmq.source.offset.recovery
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: before-restart message followed by after-restart message
+    operations: [consume first, restart task 0, await RUNNING, publish second, consume both]
+    fault_injection: [Connect REST task restart]
+    expected: new message is delivered after task restart without an observed duplicate
+    normalization_rules: []
+    tolerance: at-least-once delivery is recorded; duplicate count is measured
+    actual: 已通过；before-restart 和 after-restart 均收到，duplicates_after_restart=0。
+    evidence: [evidence/scenarios/rabbitmq-source-offset-recovery/result.json]
+  - scenario_id: rabbitmq-source-delivery-ordering
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+      rabbitmq.queue.consumer.mode: dedicated
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: first, second and third published in order
+    operations: [declare queue, publish ordered messages, start connector, consume three records]
+    fault_injection: []
+    expected: Kafka values retain first/second/third order
+    normalization_rules: []
+    tolerance: exact order within one queue and one Kafka partition
+    actual: 已通过；Kafka offsets 0,1,2 对应 first,second,third。
+    evidence: [evidence/scenarios/rabbitmq-source-delivery-ordering/result.json]
+  - scenario_id: rabbitmq-source-batching-backpressure
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+      batch.size: '2'
+      rabbitmq.prefetch.count: '2'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: five batch-1..batch-5 messages
+    operations: [declare queue, publish five messages, start connector, consume five records]
+    fault_injection: []
+    expected: all five records are eventually delivered with batch and prefetch limits
+    normalization_rules: []
+    tolerance: exact record count; poll grouping is internal and not exposed by Kafka
+    actual: 已通过；五条消息全部进入 Kafka。
+    evidence: [evidence/scenarios/rabbitmq-source-batching-backpressure/result.json]
+  - scenario_id: rabbitmq-source-observability-operations
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: one observable message
+    operations: [create connector, inspect REST status, consume one record, inspect worker log]
+    fault_injection: []
+    expected: connector and task report RUNNING and worker log contains connector name
+    normalization_rules: []
+    tolerance: worker ID and timestamps are runtime-specific
+    actual: 已通过；REST status 和 worker log 均包含可定位运行信息。
+    evidence: [evidence/scenarios/rabbitmq-source-observability-operations/result.json, evidence/environment/connect-worker.log]
+  - scenario_id: rabbitmq-source-external-system-recovery
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+      rabbitmq.requested.heartbeat.seconds: '2'
+      rabbitmq.network.recovery.interval.ms: '1000'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: before-rabbit-outage and after-rabbit-outage messages
+    operations: [consume first, pause RabbitMQ 5s, unpause, publish second, consume both]
+    fault_injection: [Docker pause/unpause RabbitMQ]
+    expected: connector reconnects and consumes the post-outage message
+    normalization_rules: []
+    tolerance: recovery window includes RabbitMQ heartbeat and network recovery intervals
+    actual: 已通过；暂停 5 秒后 after-rabbit-outage 成功投递。
+    evidence: [evidence/scenarios/rabbitmq-source-external-system-recovery/result.json, evidence/environment/rabbitmq.log]
+  - scenario_id: rabbitmq-source-connect-worker-recovery
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: before-worker-restart and after-worker-restart messages
+    operations: [consume first, restart Connect container, await REST/task RUNNING, consume second]
+    fault_injection: [Docker restart Connect worker]
+    expected: connector state and task recover, then consume post-restart message
+    normalization_rules: []
+    tolerance: worker ID may change after restart; payload identity is exact
+    actual: 已通过；worker 重启后 after-worker-restart 成功投递。
+    evidence: [evidence/scenarios/rabbitmq-source-connect-worker-recovery/result.json, evidence/environment/connect-worker.log]
+  - scenario_id: rabbitmq-source-kafka-recovery
+    connector_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment:
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:4.1.8-management-alpine
+    initial_data: before-kafka-outage and after-kafka-outage messages
+    operations: [consume first, pause Kafka 5s, publish second, unpause, consume both]
+    fault_injection: [Docker pause/unpause Kafka]
+    expected: uncommitted message is delivered after Kafka recovers
+    normalization_rules: []
+    tolerance: recovery timing may vary; payload occurrence is exact
+    actual: 已通过；Kafka 恢复后 after-kafka-outage 成功投递。
+    evidence: [evidence/scenarios/rabbitmq-source-kafka-recovery/result.json, evidence/environment/kafka.log]

@@ -1,0 +1,24 @@
+schema_version: 1
+work_item_id: rabbitmq-sink-connector-efa2a5e1d89f
+attempt_id: init-0001
+stage: init
+created_at: '2026-10-05T16:57:26.450153Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:rabbitmq-20261006T005511-8510e166
+  stage: init
+  attempt_id: init-0001
+skill:
+  name: connector-init
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/01-init/attempts/init-0001
+inputs:
+  source:
+    metadata: work-item.yaml
+    expected_sha256: efa2a5e1d89fc5920bf14cd0f2a104e09cd302f79476202dfc6ebc64d31d6d23
+prerequisites: []
+runtime:
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

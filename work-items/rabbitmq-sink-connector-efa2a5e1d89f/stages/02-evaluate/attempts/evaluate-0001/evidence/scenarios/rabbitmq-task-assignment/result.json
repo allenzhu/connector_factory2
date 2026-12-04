@@ -1,0 +1,40 @@
+{
+  "scenario_id" : "rabbitmq-task-assignment",
+  "observed_at" : "2026-10-05T17:37:44.728371Z",
+  "messages" : [ {
+    "body" : "partition-zero",
+    "correlationId" : null,
+    "deliveryMode" : 2,
+    "headers" : {
+      "KAFKA_OFFSET" : 0,
+      "KAFKA_PARTITION" : 0,
+      "KAFKA_TOPIC" : "rabbitmq-task-assignment"
+    }
+  }, {
+    "body" : "partition-one",
+    "correlationId" : null,
+    "deliveryMode" : 2,
+    "headers" : {
+      "KAFKA_OFFSET" : 0,
+      "KAFKA_PARTITION" : 1,
+      "KAFKA_TOPIC" : "rabbitmq-task-assignment"
+    }
+  } ],
+  "status" : {
+    "name" : "rabbitmq-task-assignment",
+    "connector" : {
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    },
+    "tasks" : [ {
+      "id" : 0,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    }, {
+      "id" : 1,
+      "state" : "RUNNING",
+      "worker_id" : "connect:8083"
+    } ],
+    "type" : "sink"
+  }
+}

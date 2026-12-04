@@ -1,0 +1,289 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ HTTP Source Connector                                       [pom]
+[INFO] AutoMQ Kafka Connect HTTP Source                                   [jar]
+[INFO] http-source-connector-distribution                                 [pom]
+[INFO] http-source-connector-e2e                                          [jar]
+[INFO] 
+[INFO] ------------------< io.automq:http-source-connector >-------------------
+[INFO] Building AutoMQ HTTP Source Connector 1.0.5                        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ http-source-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:http-source-connector:1.0.5
+[INFO] 
+[INFO] ----------------< io.automq:kafka-connect-http-source >-----------------
+[INFO] Building AutoMQ Kafka Connect HTTP Source 1.0.5                    [2/4]
+[INFO]   from kafka-connect-http-source/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-http-source ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:kafka-connect-http-source:1.0.5
+[INFO] 
+[INFO] ------------< io.automq:http-source-connector-distribution >------------
+[INFO] Building http-source-connector-distribution 1.0.5                  [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ http-source-connector-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:http-source-connector-distribution:1.0.5
+[INFO] 
+[INFO] ----------------< io.automq:http-source-connector-e2e >-----------------
+[INFO] Building http-source-connector-e2e 1.0.5                           [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ http-source-connector-e2e ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [AutoMQ HTTP Source Connector] Resolving Poms...
+[INFO] Project [AutoMQ HTTP Source Connector] Parsing source files
+[INFO] Project [AutoMQ Kafka Connect HTTP Source] Parsing source files
+[INFO] Project [http-source-connector-distribution] Parsing source files
+[INFO] Project [http-source-connector-e2e] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/collect/ImmutableSet.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/collect/ImmutableIterator.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/collect/ImmutableList.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/BackoffPolicies.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/RetryPolicy.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/ConstantBackoffPolicy.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/ExponentialJitterBackoffPolicy.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/RetryPolicyException.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/RetryCountExceeded.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/NoBackoffPolicy.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/RetryCounter.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/RetriableHttpStatusCodes.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/RetryCondition.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/RetryTimeoutExceeded.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/retry/RetryBackoffInterrupted.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/ConfigUtil.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/network/FilteringDnsResolver.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/ConfigKeys.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/IsoLogicalTypeMatcher.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/SchemaValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/SchemaDefault.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/PathMatcher.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/InvalidSchemaChangeException.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/SchemaNameFormatters.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/SchemaDetector.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/FieldPath.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/SchemaValidators.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/SchemaDefaults.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/schema/InvalidFieldPathException.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/recommenders/Recommenders.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/recommenders/EnumRecommender.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/recommenders/CharsetRecommender.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/recommenders/VisibleIfRecommender.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/TimeZoneValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/TopicNameValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/DateTimeFormatValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/InterpolatedStringValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/RegexValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/template/Template.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/template/VariableResolver.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/NonEmptyListValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/all/ConfigValidationCheck.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/all/ConfigValidationResult.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/all/ConfigValidation.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/all/NoOpValidationCheck.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/DateTimeValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/UriValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/Validators.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/StringAsTypeValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/MapValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/validators/StringLengthValidator.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/utils/Version.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/OperationFuture.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/SimpleOperationExecutorListener.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/OperationExecutor.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/OperationPriority.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/OperationExecutorListener.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/Operation.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/OperationOrder.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/OperationContext.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/OAuthException.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/HttpOperationConfig.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/HttpOperationContext.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/JsonResponseParser.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/HttpOperation.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/operation/HttpResponseParser.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/json/JsonParser.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/json/JsonSchemaDetector.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/http/client/HttpClientFactory.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/OperationConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/OperationResult.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/rest/RestServiceSourceConnector.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/rest/RestServiceSourceConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/operations/rest/RestServiceSourceTask.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/operation/LastPageJsonResponseParser.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/operation/GenericJsonResponseParser.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/operation/PaginationJsonResponseParser.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/operation/PaginationHttpOperation.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/operation/GenericHttpOperationContext.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/operation/LastPageHttpOperation.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/operation/GenericHttpOperation.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/config/HttpSourceConfigValidation.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/config/HttpSourceConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/HttpSourceTask.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/kafka-connect-http-source/src/main/java/io/automq/connect/http/HttpSourceConnector.java by:
+[WARNING]     org.openrewrite.java.RemoveUnusedImports
+[WARNING]         org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-source-connector-107c36121cec/project/http-source-connector/e2e-tests/src/test/java/io/automq/connectorfactory/e2e/HttpSourceE2ETest.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 11h 40m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ HTTP Source Connector 1.0.5:
+[INFO] 
+[INFO] AutoMQ HTTP Source Connector ....................... SUCCESS [  0.282 s]
+[INFO] AutoMQ Kafka Connect HTTP Source ................... SUCCESS [  0.091 s]
+[INFO] http-source-connector-distribution ................. SUCCESS [  0.007 s]
+[INFO] http-source-connector-e2e .......................... SUCCESS [  8.018 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.495 s
+[INFO] Finished at: 2026-10-06T02:16:24+08:00
+[INFO] ------------------------------------------------------------------------

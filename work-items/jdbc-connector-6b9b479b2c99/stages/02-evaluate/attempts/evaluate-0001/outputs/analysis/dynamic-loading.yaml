@@ -1,0 +1,27 @@
+schema_version: 1
+service_loaders:
+  - resource: META-INF/services/org.apache.kafka.connect.sink.SinkConnector
+    classes: [io.confluent.connect.jdbc.JdbcSinkConnector]
+    evidence: [evidence/static/service-loader.txt]
+  - resource: META-INF/services/org.apache.kafka.connect.source.SourceConnector
+    classes: [io.confluent.connect.jdbc.JdbcSourceConnector]
+    evidence: [evidence/static/service-loader.txt]
+  - resource: META-INF/services/io.confluent.connect.jdbc.dialect.DatabaseDialectProvider
+    classes: [GenericDatabaseDialect.Provider, SqliteDatabaseDialect.Provider, PostgreSqlDatabaseDialect.Provider, MySqlDatabaseDialect.Provider, OracleDatabaseDialect.Provider]
+    evidence: [evidence/static/service-loader.txt]
+reflection_sites: []
+class_name_configs:
+  - key: connector.class
+    use: Connect worker plugin discovery
+    evidence: [evidence/static/source-quickstart.properties, evidence/static/sink-quickstart.properties]
+manifest_entries:
+  - key: component_types
+    value: [sink, source]
+    evidence: [evidence/static/package-origin.json]
+  - key: docker_image
+    value: confluentinc/cp-kafka-connect:10.9.9
+    evidence: [evidence/static/package-origin.json]
+risks:
+  - JDBC driver selection depends on plugin classloader visibility and ServiceLoader providers.
+  - Multiple vendor JDBC drivers are packaged together; rewritten distribution must preserve isolated plugin loading.
+inspection_evidence: [evidence/static/dynamic-loading.txt, evidence/static/jar-classes.txt]

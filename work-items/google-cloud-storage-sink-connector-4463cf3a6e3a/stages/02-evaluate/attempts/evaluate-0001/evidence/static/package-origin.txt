@@ -1,0 +1,39 @@
+Package-origin inspection
+=========================
+
+Source URI:
+https://hub-downloads.confluent.io/api/plugins/confluentinc/kafka-connect-gcs/versions/11.0.20/confluentinc-kafka-connect-gcs-11.0.20.zip
+
+Commands:
+  unzip -p <runtime>/source.zip confluentinc-kafka-connect-gcs-11.0.20/manifest.json
+  unzip -p <plugin>/lib/kafka-connect-gcs-11.0.20.jar META-INF/maven/io.confluent/kafka-connect-gcs/pom.properties
+  unzip -p <plugin>/lib/kafka-connect-gcs-11.0.20.jar META-INF/MANIFEST.MF
+
+Archive manifest facts:
+  name: kafka-connect-gcs
+  version: 11.0.20
+  title: Kafka Connect GCS
+  owner.username: confluentinc
+  owner.name: Confluent, Inc.
+  support.provider_name: Confluent, Inc.
+  license.name: Confluent Software Evaluation License
+  component_types: [sink]
+  documentation_url: https://docs.confluent.io/kafka-connect-gcs-sink/current/
+
+Main component Maven metadata:
+  groupId=io.confluent
+  artifactId=kafka-connect-gcs
+  version=11.0.20
+
+Main component Manifest:
+  Built-By: semaphore
+  Created-By: Apache Maven 3.9.4.1
+  Build-Jdk: 1.8.0_504
+
+Dynamic corroboration:
+  GET /connector-plugins in confluentinc/cp-kafka-connect:7.9.6 returned
+  io.confluent.connect.gcs.GcsSinkConnector, type=sink, version=11.0.20.
+
+Conclusion: this ZIP is a Confluent-distributed commercial connector package. The
+classification relies on publisher metadata, licensing, Maven coordinates, download
+origin, and runtime discovery together; it is not inferred merely from io.confluent classes.

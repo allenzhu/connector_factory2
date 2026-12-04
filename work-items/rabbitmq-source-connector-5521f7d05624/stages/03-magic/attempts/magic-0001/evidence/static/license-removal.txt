@@ -1,0 +1,13 @@
+Static dependency and bytecode review evidence.
+
+Removed from the rewritten project because they are only part of the original
+license path or have no remaining static/dynamic references:
+- connect-ak-non-public-0.73.0.jar
+- connect-licensing-extensions-0.11.8.jar
+- common-utils-7.9.6-143.jar
+- connect-utils-1.0.4.jar
+- connect-utils-0.3.2.jar
+
+The implementation does not call Confluent licensing APIs. Queue buffering is
+implemented locally by RecordBuffer, and wall-clock timestamps use the JDK.
+No removed archive appears in the generated distribution ZIP.

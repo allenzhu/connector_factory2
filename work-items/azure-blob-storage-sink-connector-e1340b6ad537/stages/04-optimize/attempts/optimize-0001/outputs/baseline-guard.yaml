@@ -1,0 +1,37 @@
+schema_version: 1
+mode: initial
+evaluate_attempt: evaluate-0001
+baseline_scenario_ids:
+  - azure-basic-write
+  - azure-batching-backpressure
+  - azure-connect-worker-recovery
+  - azure-delivery-ordering
+  - azure-error-retry-dlq
+  - azure-external-system-recovery
+  - azure-kafka-recovery
+  - azure-observability-operations
+  - azure-offset-recovery
+  - azure-schema-evolution
+  - azure-task-assignment
+changed_test_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+reviews:
+  - path: e2e-tests/pom.xml
+    kind: test_dependency_configuration
+    effect: ENVIRONMENT_ONLY
+    rationale: jackson-databind 改用父 POM 统一版本属性以满足依赖收敛，不改变场景或断言。
+    evidence:
+      - evidence/changes/baseline-review.md
+      - evidence/build/dependency-convergence-final.log
+  - path: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    kind: baseline_test_formatting
+    effect: UNCHANGED
+    rationale: 仅调整缩进和换行；场景、操作、故障注入、断言、超时与容差均未改变。
+    evidence:
+      - evidence/changes/baseline-review.md
+      - evidence/static/openrewrite-format-dry-run-final.log
+removed_scenario_ids: []
+weakened_assertions: []
+expanded_tolerances: []
+baseline_revalidation_required: false

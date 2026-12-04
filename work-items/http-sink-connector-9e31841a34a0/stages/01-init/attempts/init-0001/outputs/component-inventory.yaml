@@ -1,0 +1,634 @@
+schema_version: 1
+archive_sha256: 9e31841a34a0ce7264db295599aa01bda4c7498ab10ba9ecb02001beb142711a
+components:
+- path: <archive>
+  kind: archive
+  size_bytes: 7837771
+  sha256: 9e31841a34a0ce7264db295599aa01bda4c7498ab10ba9ecb02001beb142711a
+  manifest: {}
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files:
+  - confluentinc-kafka-connect-http-1.7.14/manifest.json
+- path: confluentinc-kafka-connect-http-1.7.14/lib/connect-licensing-extensions-0.9.47.jar
+  kind: nested-jar
+  size_bytes: 12569
+  sha256: 63037f9698ec53cdbd17c567e30b43c5d41cc228662440072b1c0032e2dea655
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-licensing-extensions
+    Implementation-Version: 0.9.47
+    Built-By: semaphore
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-licensing-extensions
+    Implementation-Vendor-Id: io.confluent
+    Commit-ID: 52fa599b04ded9e902c44ff3d9211afea3ad4691
+    Implementation-Vendor: Confluent, Inc.
+    Created-By: Apache Maven 3.9.4.1
+    Build-Jdk: 1.8.0_482
+    Specification-Version: '0.9'
+    Implementation-URL: http://confluent.io/connect-licensing-extensions
+  pom_properties:
+  - version: 0.9.47
+    groupId: io.confluent
+    artifactId: connect-licensing-extensions
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/protobuf-java-3.25.5.jar
+  kind: nested-jar
+  size_bytes: 1875414
+  sha256: 8540247fad9e06baefa8fb45eb313802d019f485f14300e0f9d6b556ed88e753
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: mergejars
+    Automatic-Module-Name: com.google.protobuf
+    Bnd-LastModified: '1726689439980'
+    Bundle-Description: Core Protocol Buffers library. Protocol Buffers are a way
+      of encoding structured data in an efficient yet extensible format.
+    Bundle-DocURL: https://developers.google.com/protocol-buffers/
+    Bundle-License: https://opensource.org/licenses/BSD-3-Clause
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Protocol Buffers [Core]
+    Bundle-SymbolicName: com.google.protobuf
+    Bundle-Version: 3.25.5
+    Export-Package: com.google.protobuf;version="3.25.5",com.google.protobuf.compiler;version="3.25.5";uses:="com.google.protobuf"
+    Import-Package: com.google.protobuf;version="[3.25,4)",sun.misc;resolution:=optional
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.4.0.202211291949
+    Target-Label: //java/core:lite_runtime_only
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/jsr305-3.0.2.jar
+  kind: nested-jar
+  size_bytes: 19936
+  sha256: 766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7
+  manifest:
+    Manifest-Version: '1.0'
+    Bundle-Description: JSR305 Annotations for Findbugs
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-SymbolicName: org.jsr-305
+    Archiver-Version: Plexus Archiver
+    Built-By: lan
+    Bnd-LastModified: '1490936130302'
+    Bundle-ManifestVersion: '2'
+    Tool: Bnd-2.1.0.20130426-122213
+    Export-Package: javax.annotation;uses:="javax.annotation.meta";version="3.0.2",javax.annotation.concurrent;version="3.0.2",javax.annotation.meta;uses:="javax.annotation";version="3.0.2"
+    Bundle-Name: FindBugs-jsr305
+    Bundle-Version: 3.0.2
+    Created-By: Apache Maven Bundle Plugin
+    Build-Jdk: 1.8.0_101
+  pom_properties:
+  - version: 3.0.2
+    groupId: com.google.code.findbugs
+    artifactId: jsr305
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/error_prone_annotations-2.18.0.jar
+  kind: nested-jar
+  size_bytes: 16017
+  sha256: 9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Maven JAR Plugin 3.2.2
+    Build-Jdk-Spec: '11'
+    Automatic-Module-Name: com.google.errorprone.annotations
+  pom_properties:
+  - artifactId: error_prone_annotations
+    groupId: com.google.errorprone
+    version: 2.18.0
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/guava-32.1.1-jre.jar
+  kind: nested-jar
+  size_bytes: 3041245
+  sha256: 91fbba37f1c8b251cf9ea9e7d3a369eb79eb1e6a5df1d4bbf483dd0380740281
+  manifest:
+    Manifest-Version: '1.0'
+    Automatic-Module-Name: com.google.common
+    Build-Jdk-Spec: '11'
+    Bundle-Description: Guava is a suite of core and expanded libraries that include    utility
+      classes, Google's collections, I/O classes, and    much more.
+    Bundle-DocURL: https://github.com/google/guava/
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: 'Guava: Google Core Libraries for Java'
+    Bundle-SymbolicName: com.google.guava
+    Bundle-Version: 32.1.1.jre
+    Created-By: Apache Maven Bundle Plugin 5.1.8
+    Export-Package: com.google.common.annotations;version="32.1.1",com.google.common.base;version="32.1.1";uses:="javax.annotation",com.google.common.cache;version="32.1.1";uses:="com.google.common.base,com.google.common.collect,com.google.common.util.concurrent,javax.annotation",com.google.common.collect;version="32.1.1";uses:="com.google.common.base,javax.annotation",com.google.common.escape;version="32.1.1";uses:="com.google.common.base,javax.annotation",com.google.common.eventbus;version="32.1.1",com.google.common.graph;version="32.1.1";uses:="com.google.common.collect,javax.annotation",com.google.common.hash;version="32.1.1";uses:="com.google.common.base,javax.annotation",com.google.common.html;version="32.1.1";uses:="com.google.common.escape",com.google.common.io;version="32.1.1";uses:="com.google.common.base,com.google.common.collect,com.google.common.graph,com.google.common.hash,javax.annotation",com.google.common.math;version="32.1.1";uses:="javax.annotation",com.google.common.net;version="32.1.1";uses:="com.google.common.base,com.google.common.collect,com.google.common.escape,javax.annotation",com.google.common.primitives;version="32.1.1";uses:="com.google.common.base,javax.annotation",com.google.common.reflect;version="32.1.1";uses:="com.google.common.collect,com.google.common.io,javax.annotation",com.google.common.util.concurrent;version="32.1.1";uses:="com.google.common.base,com.google.common.collect,com.google.common.util.concurrent.internal,javax.annotation",com.google.common.xml;version="32.1.1";uses:="com.google.common.escape"
+    Import-Package: com.google.common.util.concurrent.internal;version="[1.0,2)",javax.annotation;resolution:=optional;version="[3.0,4)",javax.crypto;resolution:=optional,javax.crypto.spec;resolution:=optional,sun.misc;resolution:=optional
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.3.1.202206071316
+  pom_properties:
+  - groupId: com.google.guava
+    artifactId: guava
+    version: 32.1.1-jre
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/protobuf-java-util-3.25.5.jar
+  kind: nested-jar
+  size_bytes: 73140
+  sha256: dacc58b2c3d2fa8d4bddc1acb881e78d6cf7c137dd78bc1d67f6aca732436a8d
+  manifest:
+    Manifest-Version: '1.0'
+    Automatic-Module-Name: com.google.protobuf.util
+    Bnd-LastModified: '1726689423746'
+    Bundle-Description: Utilities for Protocol Buffers
+    Bundle-DocURL: https://developers.google.com/protocol-buffers/
+    Bundle-License: https://opensource.org/licenses/BSD-3-Clause
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Protocol Buffers [Util]
+    Bundle-SymbolicName: com.google.protobuf.util
+    Bundle-Version: 3.25.5
+    Export-Package: com.google.protobuf.util;version="3.25.5";uses:="com.google.protobuf,javax.annotation"
+    Import-Package: com.google.common.base;version="[32.0,33)",com.google.common.io;version="[32.0,33)",com.google.common.math;version="[32.0,33)",com.google.common.primitives;version="[32.0,33)",com.google.gson;version="[2.8,3)",com.google.gson.stream;version="[2.8,3)",com.google.protobuf,javax.annotation;version="[3.0,4)",sun.misc;resolution:=optional
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.4.0.202211291949
+    Created-By: mergejars
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/failureaccess-1.0.2.jar
+  kind: nested-jar
+  size_bytes: 4740
+  sha256: 8a8f81cf9b359e3f6dfa691a1e776985c061ef2f223c9b2c80753e1b458e8064
+  manifest:
+    Manifest-Version: '1.0'
+    Automatic-Module-Name: com.google.common.util.concurrent.internal
+    Bnd-LastModified: '1697548556686'
+    Build-Jdk-Spec: '11'
+    Bundle-Description: Contains    com.google.common.util.concurrent.internal.InternalFutureFailureAccess
+      and    InternalFutures. Most users will never need to use this artifact. Its    classes
+      are conceptually a part of Guava, but they're in this separate    artifact so
+      that Android libraries can use them without pulling in all of    Guava (just
+      as they can use ListenableFuture by depending on the    listenablefuture artifact).
+    Bundle-DocURL: https://github.com/google/guava/
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Guava InternalFutureFailureAccess and InternalFutures
+    Bundle-SymbolicName: com.google.guava.failureaccess
+    Bundle-Version: 1.0.2
+    Created-By: Apache Maven Bundle Plugin 5.1.8
+    Export-Package: com.google.common.util.concurrent.internal;version="1.0.2"
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.7))"
+    Tool: Bnd-6.3.1.202206071316
+  pom_properties:
+  - groupId: com.google.guava
+    artifactId: failureaccess
+    version: 1.0.2
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+  kind: nested-jar
+  size_bytes: 2199
+  sha256: b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Apache Maven 3.5.0
+    Built-By: cpovirk
+    Build-Jdk: 1.8.0_151-google-v7
+  pom_properties:
+  - version: 9999.0-empty-to-avoid-conflict-with-guava
+    groupId: com.google.guava
+    artifactId: listenablefuture
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/checker-qual-3.42.0.jar
+  kind: nested-jar
+  size_bytes: 230830
+  sha256: ccaedd33af0b7894d9f2f3b644f4d19e43928e32902e61ac4d10777830f5aac7
+  manifest:
+    Manifest-Version: '1.0'
+    Automatic-Module-Name: org.checkerframework.checker.qual
+    Bnd-LastModified: '1702668802613'
+    Bundle-License: MIT
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: checker-qual
+    Bundle-SymbolicName: checker-qual
+    Bundle-Version: 3.42.0
+    Created-By: 17.0.9 (Red Hat, Inc.)
+    Export-Package: org.checkerframework.checker.builder.qual;version="3.42.0",org.checkerframework.checker.calledmethods.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.compilermsgs.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.fenum.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.formatter.qual;uses:="org.checkerframework.checker.nullness.qual,org.checkerframework.dataflow.qual,org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.guieffect.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.i18n.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.i18nformatter.qual;uses:="org.checkerframework.checker.nullness.qual,org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.index.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.initialization.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.interning.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.lock.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.mustcall.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.nullness.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.optional.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.propkey.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.regex.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.signature.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.signedness.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.tainting.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.checker.units.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.common.aliasing.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.common.initializedfields.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.common.reflection.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.common.returnsreceiver.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.common.subtyping.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.common.util.count.report.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.common.value.qual;uses:="org.checkerframework.framework.qual";version="3.42.0",org.checkerframework.dataflow.qual;version="3.42.0",org.checkerframework.framework.qual;version="3.42.0"
+    Implementation-URL: https://checkerframework.org
+    Implementation-Version: 3.42.0
+    Import-Package: org.checkerframework.checker.nullness.qual,org.checkerframework.dataflow.qual,org.checkerframework.framework.qual
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.4.0.202211291949
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/connect-reporter-0.2.1.jar
+  kind: nested-jar
+  size_bytes: 16190
+  sha256: 0a8289858ae4de0d221f09c83299fd90191b1fd20346f685a8629caf7ba2f760
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-reporter
+    Implementation-Version: 0.2.1
+    Built-By: semaphore
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-reporter
+    Implementation-Vendor-Id: io.confluent
+    Commit-ID: 150729da3f1563286b072945fde62be212ed3d98
+    Implementation-Vendor: Confluent, Inc.
+    Created-By: Apache Maven 3.9.4.1
+    Build-Jdk: 1.8.0_442
+    Specification-Version: '0.2'
+    Implementation-URL: https://github.com/confluentinc/connect-reporter
+  pom_properties:
+  - version: 0.2.1
+    groupId: io.confluent
+    artifactId: connect-reporter
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-json-0.2.5.jar
+  kind: nested-jar
+  size_bytes: 7595
+  sha256: 431611585e043e4acf14841db1fe1f92114243c09772b4afddf3b759590ccd5f
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-formatters-json
+    Implementation-Version: 0.2.5
+    Built-By: jenkins
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-formatters-json
+    Implementation-Vendor-Id: io.confluent
+    Commit-ID: fa2890d0d10f9f11ab433d6a3fa8fcac47b4262d
+    Implementation-Vendor: Confluent, Inc.
+    Created-By: Apache Maven 3.8.1.2
+    Build-Jdk: 1.8.0_202
+    Specification-Version: '0.2'
+    Implementation-URL: https://github.com/confluentinc/connect-formatters
+  pom_properties:
+  - version: 0.2.5
+    groupId: io.confluent
+    artifactId: connect-formatters-json
+  service_loader_files:
+  - META-INF/services/io.confluent.connect.formatter.api.FormatterProvider
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-api-0.2.5.jar
+  kind: nested-jar
+  size_bytes: 16033
+  sha256: da1233dc7c1ca10b12c0b3f37a2209761086912eddaef0540f63de11ab15768f
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-formatters-api
+    Implementation-Version: 0.2.5
+    Built-By: jenkins
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-formatters-api
+    Implementation-Vendor-Id: io.confluent
+    Commit-ID: fa2890d0d10f9f11ab433d6a3fa8fcac47b4262d
+    Implementation-Vendor: Confluent, Inc.
+    Created-By: Apache Maven 3.8.1.2
+    Build-Jdk: 1.8.0_202
+    Specification-Version: '0.2'
+    Implementation-URL: https://github.com/confluentinc/connect-formatters
+  pom_properties:
+  - version: 0.2.5
+    groupId: io.confluent
+    artifactId: connect-formatters-api
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-string-0.2.5.jar
+  kind: nested-jar
+  size_bytes: 5945
+  sha256: 238a65a4b42e8724ea8975ccda511f580eb88d8deb600681ad1905509ea0f454
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-formatters-string
+    Implementation-Version: 0.2.5
+    Built-By: jenkins
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-formatters-string
+    Implementation-Vendor-Id: io.confluent
+    Commit-ID: fa2890d0d10f9f11ab433d6a3fa8fcac47b4262d
+    Implementation-Vendor: Confluent, Inc.
+    Created-By: Apache Maven 3.8.1.2
+    Build-Jdk: 1.8.0_202
+    Specification-Version: '0.2'
+    Implementation-URL: https://github.com/confluentinc/connect-formatters
+  pom_properties:
+  - version: 0.2.5
+    groupId: io.confluent
+    artifactId: connect-formatters-string
+  service_loader_files:
+  - META-INF/services/io.confluent.connect.formatter.api.FormatterProvider
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/httpclient-4.5.13.jar
+  kind: nested-jar
+  size_bytes: 780321
+  sha256: 6fe9026a566c6a5001608cf3fc32196641f6c1e5e1986d1037ccdbd5f31ef743
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: Apache HttpClient
+    Automatic-Module-Name: org.apache.httpcomponents.httpclient
+    Implementation-Version: 4.5.13
+    Built-By: oleg
+    Specification-Vendor: The Apache Software Foundation
+    Specification-Title: Apache HttpClient
+    Implementation-Vendor-Id: org.apache.httpcomponents
+    Implementation-Vendor: The Apache Software Foundation
+    Created-By: Apache Maven 3.5.4
+    Build-Jdk: 1.8.0_251
+    Specification-Version: '4.5'
+    Implementation-URL: http://hc.apache.org/httpcomponents-client
+  pom_properties:
+  - version: 4.5.13
+    groupId: org.apache.httpcomponents
+    artifactId: httpclient
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/jcl-over-slf4j-1.7.36.jar
+  kind: nested-jar
+  size_bytes: 16555
+  sha256: ab57ca8fd223772c17365d121f59e94ecbf0ae59d08c03a3cb5b81071c019195
+  manifest:
+    Manifest-Version: '1.0'
+    Bundle-Description: JCL 1.2 implemented over SLF4J
+    Implementation-Title: jcl-over-slf4j
+    Automatic-Module-Name: org.apache.commons.logging
+    Bundle-SymbolicName: jcl.over.slf4j
+    Implementation-Version: 1.7.36
+    Bundle-ManifestVersion: '2'
+    Bundle-RequiredExecutionEnvironment: J2SE-1.5
+    Bundle-Vendor: SLF4J.ORG
+    Import-Package: org.slf4j;version=1.7.36, org.slf4j.spi;version=1.7.36
+    Export-Package: org.apache.commons.logging;version=1.2,  org.apache.commons.logging.impl;version=1.2
+    Bundle-Version: 1.7.36
+    Bundle-Name: jcl-over-slf4j
+    X-Compile-Target-JDK: '1.5'
+    X-Compile-Source-JDK: '1.5'
+    Build-Jdk-Spec: '1.8'
+    Created-By: Maven Jar Plugin 3.2.0
+  pom_properties:
+  - artifactId: jcl-over-slf4j
+    groupId: org.slf4j
+    version: 1.7.36
+  service_loader_files:
+  - META-INF/services/org.apache.commons.logging.LogFactory
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/commons-text-1.14.0.jar
+  kind: nested-jar
+  size_bytes: 259876
+  sha256: 121fce2282910c8f0c3ba793a5436b31beb710423cbe2d574a3fb7a73c508e92
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Apache Maven Bundle Plugin 6.0.0
+    Build-Jdk-Spec: '21'
+    Specification-Title: Apache Commons Text
+    Specification-Version: '1.14'
+    Specification-Vendor: The Apache Software Foundation
+    Implementation-Title: Apache Commons Text
+    Implementation-Version: 1.14.0
+    Implementation-Vendor: The Apache Software Foundation
+    Automatic-Module-Name: org.apache.commons.text
+    Bundle-Description: Apache Commons Text is a set of utility functions and reusable
+      components for processing    and manipulating text in a Java environment.
+    Bundle-DocURL: https://commons.apache.org/proper/commons-text
+    Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Apache Commons Text
+    Bundle-SymbolicName: org.apache.commons.text
+    Bundle-Vendor: The Apache Software Foundation
+    Bundle-Version: 1.14.0
+    Export-Package: org.apache.commons.text;version="1.14.0";uses:="org.apache.commons.text.lookup,org.apache.commons.text.matcher,org.apache.commons.text.translate",org.apache.commons.text.diff;version="1.14.0",org.apache.commons.text.io;version="1.14.0";uses:="org.apache.commons.text",org.apache.commons.text.lookup;version="1.14.0",org.apache.commons.text.matcher;version="1.14.0",org.apache.commons.text.numbers;version="1.14.0",org.apache.commons.text.similarity;version="1.14.0",org.apache.commons.text.translate;version="1.14.0"
+    Import-Package: org.apache.commons.lang3;version="3.18.0",org.apache.commons.lang3.function;version="3.18.0",org.apache.commons.lang3.time;version="3.18.0",java.io,java.lang,java.lang.invoke,java.lang.reflect,java.net,java.nio,java.nio.charset,java.nio.file,java.text,java.util,java.util.concurrent,java.util.function,java.util.regex,java.util.stream,javax.script,javax.xml.xpath,org.xml.sax
+    Include-Resource: META-INF/LICENSE.txt=LICENSE.txt,META-INF/NOTICE.txt=NOTICE.txt
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-7.1.0.202411251545
+    Multi-Release: 'true'
+  pom_properties:
+  - artifactId: commons-text
+    groupId: org.apache.commons
+    version: 1.14.0
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/kafka-connect-http-1.7.14.jar
+  kind: nested-jar
+  size_bytes: 99165
+  sha256: 5718d93f66bff20c67d2e2a199f6e2848b266224aed37ed2d13397da721c28a9
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Built-By: semaphore
+    Created-By: Apache Maven 3.9.4.1
+    Build-Jdk: 1.8.0_504
+  pom_properties:
+  - version: 1.7.14
+    groupId: io.confluent
+    artifactId: kafka-connect-http
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/gson-2.9.0.jar
+  kind: nested-jar
+  size_bytes: 249277
+  sha256: c96d60551331a196dac54b745aa642cd078ef89b6f267146b705f2c2cbef052d
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: 11.0.12 (Azul Systems, Inc.)
+    Build-Jdk-Spec: '11'
+    Bnd-LastModified: '1644606872024'
+    Bundle-ContactAddress: https://github.com/google/gson
+    Bundle-Description: Gson JSON library
+    Bundle-DocURL: https://github.com/google/gson/gson
+    Bundle-License: '"Apache-2.0";link="https://www.apache.org/licenses/LICENSE-2.0.txt"'
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Gson
+    Bundle-RequiredExecutionEnvironment: JavaSE-1.7, JavaSE-1.8
+    Bundle-SCM: url="https://github.com/google/gson/gson/",connection="scm:git:https://github.com/google/gson.git/gson",developer-connection="scm:git:git@github.com:google/gson.git/gson",tag="gson-parent-2.9.0"
+    Bundle-SymbolicName: com.google.gson
+    Bundle-Vendor: Google Gson Project
+    Bundle-Version: 2.9.0
+    Export-Package: com.google.gson;uses:="com.google.gson.reflect,com.google.gson.stream";version="2.9.0",com.google.gson.annotations;version="2.9.0",com.google.gson.reflect;version="2.9.0",com.google.gson.stream;version="2.9.0"
+    Import-Package: sun.misc;resolution:=optional,com.google.gson.annotations
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.7))"
+    Tool: Bnd-6.1.0.202111221555
+    Multi-Release: 'true'
+  pom_properties:
+  - artifactId: gson
+    groupId: com.google.code.gson
+    version: 2.9.0
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/j2objc-annotations-2.8.jar
+  kind: nested-jar
+  size_bytes: 9301
+  sha256: f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Created-By: Apache Maven 3.8.5
+    Built-By: tball
+    Build-Jdk: 11.0.16.1
+  pom_properties:
+  - groupId: com.google.j2objc
+    artifactId: j2objc-annotations
+    version: '2.8'
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/connect-utils-0.6.3.jar
+  kind: nested-jar
+  size_bytes: 184125
+  sha256: 6670c560a21653990003245f3a316b1e7f171b6378ebb9c27c6b9a58e1851362
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-utils
+    Implementation-Version: 0.6.3
+    Built-By: semaphore
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-utils
+    Implementation-Vendor-Id: io.confluent
+    Commit-ID: aacf6b6ded30aa5fc3b800974f4a687821d77c8f
+    Implementation-Vendor: Confluent, Inc.
+    Created-By: Apache Maven 3.9.4.1
+    Build-Jdk: 1.8.0_392
+    Specification-Version: '0.6'
+    Implementation-URL: https://github.com/confluentinc/connect-utils
+  pom_properties:
+  - version: 0.6.3
+    groupId: io.confluent
+    artifactId: connect-utils
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/commons-net-3.9.0.jar
+  kind: nested-jar
+  size_bytes: 316431
+  sha256: e3c1566f821b84489308cd933f57e8c00dd8714dc96b898bef844386510d3461
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: Apache Commons Net
+    Bundle-Description: 'Apache Commons Net library contains a collection of network
+      utilities and protocol implementations.Supported protocols include: Echo, Finger,
+      FTP, NNTP, NTP, POP3(S), SMTP(S), Telnet, Whois'
+    Automatic-Module-Name: org.apache.commons.net
+    Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-SymbolicName: org.apache.commons.commons-net
+    Implementation-Version: 3.9.0
+    Specification-Vendor: The Apache Software Foundation
+    Bundle-ManifestVersion: '2'
+    Specification-Title: Apache Commons Net
+    Bundle-DocURL: https://commons.apache.org/proper/commons-net/
+    Bundle-Vendor: The Apache Software Foundation
+    Include-Resource: org/apache/commons/net/examples/examples.properties=src/main/resources/org/apache/commons/net/examples/examples.properties,META-INF/NOTICE.txt=NOTICE.txt,META-INF/LICENSE.txt=LICENSE.txt
+    Import-Package: javax.crypto,javax.crypto.spec,javax.net,javax.net.ssl
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.3.1.202206071316
+    Implementation-Vendor: The Apache Software Foundation
+    Export-Package: org.apache.commons.net;version="3.9.0",org.apache.commons.net.bsd;version="3.9.0",org.apache.commons.net.chargen;version="3.9.0",org.apache.commons.net.daytime;version="3.9.0",org.apache.commons.net.discard;version="3.9.0",org.apache.commons.net.echo;version="3.9.0",org.apache.commons.net.examples;version="3.9.0",org.apache.commons.net.examples.cidr;version="3.9.0",org.apache.commons.net.examples.ftp;version="3.9.0",org.apache.commons.net.examples.mail;version="3.9.0",org.apache.commons.net.examples.nntp;version="3.9.0",org.apache.commons.net.examples.ntp;version="3.9.0",org.apache.commons.net.examples.telnet;version="3.9.0",org.apache.commons.net.examples.unix;version="3.9.0",org.apache.commons.net.examples.util;version="3.9.0",org.apache.commons.net.finger;version="3.9.0",org.apache.commons.net.ftp;version="3.9.0",org.apache.commons.net.ftp.parser;version="3.9.0",org.apache.commons.net.imap;version="3.9.0",org.apache.commons.net.io;version="3.9.0",org.apache.commons.net.nntp;version="3.9.0",org.apache.commons.net.ntp;version="3.9.0",org.apache.commons.net.pop3;version="3.9.0",org.apache.commons.net.smtp;version="3.9.0",org.apache.commons.net.telnet;version="3.9.0",org.apache.commons.net.tftp;version="3.9.0",org.apache.commons.net.time;version="3.9.0",org.apache.commons.net.util;version="3.9.0",org.apache.commons.net.whois;version="3.9.0"
+    Bundle-Name: Apache Commons Net
+    Bundle-Version: 3.9.0
+    Build-Jdk-Spec: '1.8'
+    Created-By: Apache Maven Bundle Plugin 5.1.8
+    Specification-Version: '3.9'
+  pom_properties:
+  - artifactId: commons-net
+    groupId: commons-net
+    version: 3.9.0
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/httpcore-4.4.13.jar
+  kind: nested-jar
+  size_bytes: 328593
+  sha256: e06e89d40943245fcfa39ec537cdbfce3762aecde8f9c597780d2b00c2b43424
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: HttpComponents Apache HttpCore
+    Automatic-Module-Name: org.apache.httpcomponents.httpcore
+    Implementation-Version: 4.4.13
+    Built-By: oleg
+    Specification-Vendor: The Apache Software Foundation
+    Implementation-Vendor-Id: org.apache
+    Specification-Title: HttpComponents Apache HttpCore
+    url: http://hc.apache.org/httpcomponents-core-ga
+    Implementation-Vendor: The Apache Software Foundation
+    X-Compile-Target-JDK: '1.6'
+    Implementation-Build: ${scmBranch}@r${buildNumber}; 2020-01-09 12:56:55+0000
+    X-Compile-Source-JDK: '1.6'
+    Created-By: Apache Maven 3.5.4
+    Build-Jdk: 1.8.0_181
+    Implementation-URL: http://hc.apache.org/httpcomponents-core-ga
+    Specification-Version: 4.4.13
+  pom_properties:
+  - version: 4.4.13
+    groupId: org.apache.httpcomponents
+    artifactId: httpcore
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/commons-codec-1.15.jar
+  kind: nested-jar
+  size_bytes: 353793
+  sha256: b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: Apache Commons Codec
+    Bundle-Description: The Apache Commons Codec package contains simple encoder and
+      decoders for     various formats such as Base64 and Hexadecimal.  In addition
+      to these     widely used encoders and decoders, the codec package also maintains
+      a     collection of phonetic encoding utilities.
+    Automatic-Module-Name: org.apache.commons.codec
+    Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-SymbolicName: org.apache.commons.commons-codec
+    Implementation-Version: '1.15'
+    Specification-Vendor: The Apache Software Foundation
+    Bnd-LastModified: '1598616113793'
+    Bundle-ManifestVersion: '2'
+    Specification-Title: Apache Commons Codec
+    Bundle-DocURL: https://commons.apache.org/proper/commons-codec/
+    Bundle-Vendor: The Apache Software Foundation
+    Include-Resource: org/apache/commons/codec/language/dmrules.txt=src/main/resources/org/apache/commons/codec/language/dmrules.txt,org/apache/commons/codec/language/bm/ash_exact_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_spanish.txt,org/apache/commons/codec/language/bm/gen_exact_hungarian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_hungarian.txt,org/apache/commons/codec/language/bm/ash_approx_romanian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_romanian.txt,org/apache/commons/codec/language/bm/sep_approx_any.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_approx_any.txt,org/apache/commons/codec/language/bm/sep_rules_french.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_rules_french.txt,org/apache/commons/codec/language/bm/ash_rules_hungarian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_hungarian.txt,org/apache/commons/codec/language/bm/sep_lang.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_lang.txt,org/apache/commons/codec/language/bm/ash_approx_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_hebrew.txt,org/apache/commons/codec/language/bm/sep_languages.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_languages.txt,org/apache/commons/codec/language/bm/ash_rules_russian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_russian.txt,org/apache/commons/codec/language/bm/gen_exact_french.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_french.txt,org/apache/commons/codec/language/bm/gen_exact_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_hebrew.txt,org/apache/commons/codec/language/bm/gen_exact_english.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_english.txt,org/apache/commons/codec/language/bm/ash_exact_approx_common.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_approx_common.txt,org/apache/commons/codec/language/bm/sep_rules_portuguese.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_rules_portuguese.txt,org/apache/commons/codec/language/bm/ash_languages.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_languages.txt,org/apache/commons/codec/language/bm/sep_approx_portuguese.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_approx_portuguese.txt,org/apache/commons/codec/language/bm/ash_rules_english.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_english.txt,org/apache/commons/codec/language/bm/ash_exact_french.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_french.txt,org/apache/commons/codec/language/bm/gen_exact_turkish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_turkish.txt,org/apache/commons/codec/language/bm/ash_rules_any.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_any.txt,org/apache/commons/codec/language/bm/gen_rules_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_hebrew.txt,org/apache/commons/codec/language/bm/gen_rules_italian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_italian.txt,org/apache/commons/codec/language/bm/gen_rules_any.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_any.txt,org/apache/commons/codec/language/bm/ash_rules_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_spanish.txt,org/apache/commons/codec/language/bm/sep_rules_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_rules_hebrew.txt,org/apache/commons/codec/language/bm/gen_approx_german.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_german.txt,org/apache/commons/codec/language/bm/gen_rules_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_spanish.txt,org/apache/commons/codec/language/bm/sep_exact_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_exact_hebrew.txt,org/apache/commons/codec/language/bm/gen_languages.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_languages.txt,org/apache/commons/codec/language/bm/gen_approx_greek.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_greek.txt,org/apache/commons/codec/language/bm/gen_rules_hungarian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_hungarian.txt,org/apache/commons/codec/language/bm/gen_exact_arabic.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_arabic.txt,org/apache/commons/codec/language/bm/gen_lang.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_lang.txt,org/apache/commons/codec/language/bm/gen_approx_turkish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_turkish.txt,org/apache/commons/codec/language/bm/gen_exact_greek.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_greek.txt,org/apache/commons/codec/language/bm/gen_rules_greeklatin.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_greeklatin.txt,org/apache/commons/codec/language/bm/lang.txt=src/main/resources/org/apache/commons/codec/language/bm/lang.txt,org/apache/commons/codec/language/bm/gen_approx_czech.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_czech.txt,org/apache/commons/codec/language/bm/sep_exact_any.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_exact_any.txt,org/apache/commons/codec/language/bm/gen_approx_dutch.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_dutch.txt,org/apache/commons/codec/language/bm/gen_approx_cyrillic.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_cyrillic.txt,org/apache/commons/codec/language/bm/gen_rules_greek.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_greek.txt,org/apache/commons/codec/language/bm/sep_rules_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_rules_spanish.txt,org/apache/commons/codec/language/bm/gen_rules_czech.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_czech.txt,org/apache/commons/codec/language/bm/gen_approx_hungarian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_hungarian.txt,org/apache/commons/codec/language/bm/ash_exact_common.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_common.txt,org/apache/commons/codec/language/bm/gen_exact_czech.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_czech.txt,org/apache/commons/codec/language/bm/ash_approx_english.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_english.txt,org/apache/commons/codec/language/bm/ash_exact_romanian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_romanian.txt,org/apache/commons/codec/language/bm/ash_rules_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_hebrew.txt,org/apache/commons/codec/language/bm/gen_exact_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_spanish.txt,org/apache/commons/codec/language/bm/gen_exact_german.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_german.txt,org/apache/commons/codec/language/bm/gen_rules_german.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_german.txt,org/apache/commons/codec/language/bm/gen_exact_russian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_russian.txt,org/apache/commons/codec/language/bm/ash_exact_hungarian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_hungarian.txt,org/apache/commons/codec/language/bm/gen_approx_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_hebrew.txt,org/apache/commons/codec/language/bm/gen_approx_romanian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_romanian.txt,org/apache/commons/codec/language/bm/gen_exact_cyrillic.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_cyrillic.txt,org/apache/commons/codec/language/bm/gen_rules_turkish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_turkish.txt,org/apache/commons/codec/language/bm/gen_rules_english.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_english.txt,org/apache/commons/codec/language/bm/ash_approx_common.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_common.txt,org/apache/commons/codec/language/bm/gen_rules_arabic.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_arabic.txt,org/apache/commons/codec/language/bm/gen_rules_romanian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_romanian.txt,org/apache/commons/codec/language/bm/ash_approx_hungarian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_hungarian.txt,org/apache/commons/codec/language/bm/ash_approx_french.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_french.txt,org/apache/commons/codec/language/bm/ash_exact_german.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_german.txt,org/apache/commons/codec/language/bm/sep_exact_common.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_exact_common.txt,org/apache/commons/codec/language/bm/gen_approx_polish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_polish.txt,org/apache/commons/codec/language/bm/gen_exact_polish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_polish.txt,org/apache/commons/codec/language/bm/ash_exact_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_hebrew.txt,org/apache/commons/codec/language/bm/gen_exact_dutch.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_dutch.txt,org/apache/commons/codec/language/bm/sep_rules_italian.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_rules_italian.txt,org/apache/commons/codec/language/bm/gen_exact_any.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_any.txt,org/apache/commons/codec/language/bm/gen_approx_english.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_english.txt,org/apache/commons/codec/language/bm/gen_approx_portuguese.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_portuguese.txt,org/apache/commons/codec/language/bm/gen_approx_russian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_russian.txt,org/apache/commons/codec/language/bm/gen_approx_italian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_italian.txt,org/apache/commons/codec/language/bm/ash_rules_french.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_french.txt,org/apache/commons/codec/language/bm/ash_approx_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_spanish.txt,org/apache/commons/codec/language/bm/gen_exact_common.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_common.txt,org/apache/commons/codec/language/bm/gen_rules_french.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_french.txt,org/apache/commons/codec/language/bm/gen_rules_russian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_russian.txt,org/apache/commons/codec/language/bm/gen_hebrew_common.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_hebrew_common.txt,org/apache/commons/codec/language/bm/gen_rules_dutch.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_dutch.txt,org/apache/commons/codec/language/bm/ash_approx_russian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_russian.txt,org/apache/commons/codec/language/bm/sep_approx_italian.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_approx_italian.txt,org/apache/commons/codec/language/bm/sep_rules_any.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_rules_any.txt,org/apache/commons/codec/language/bm/ash_approx_polish.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_polish.txt,org/apache/commons/codec/language/bm/ash_lang.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_lang.txt,org/apache/commons/codec/language/bm/sep_exact_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_exact_spanish.txt,org/apache/commons/codec/language/bm/ash_approx_any.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_any.txt,org/apache/commons/codec/language/bm/sep_hebrew_common.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_hebrew_common.txt,org/apache/commons/codec/language/bm/sep_exact_italian.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_exact_italian.txt,org/apache/commons/codec/language/bm/ash_exact_any.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_any.txt,org/apache/commons/codec/language/bm/sep_approx_french.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_approx_french.txt,org/apache/commons/codec/language/bm/sep_exact_portuguese.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_exact_portuguese.txt,org/apache/commons/codec/language/bm/ash_exact_english.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_english.txt,org/apache/commons/codec/language/bm/sep_approx_hebrew.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_approx_hebrew.txt,org/apache/commons/codec/language/bm/ash_hebrew_common.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_hebrew_common.txt,org/apache/commons/codec/language/bm/ash_exact_russian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_russian.txt,org/apache/commons/codec/language/bm/sep_approx_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_approx_spanish.txt,org/apache/commons/codec/language/bm/sep_approx_common.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_approx_common.txt,org/apache/commons/codec/language/bm/gen_approx_common.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_common.txt,org/apache/commons/codec/language/bm/ash_rules_german.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_german.txt,org/apache/commons/codec/language/bm/ash_rules_polish.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_polish.txt,org/apache/commons/codec/language/bm/gen_exact_approx_common.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_approx_common.txt,org/apache/commons/codec/language/bm/gen_approx_arabic.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_arabic.txt,org/apache/commons/codec/language/bm/sep_exact_french.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_exact_french.txt,org/apache/commons/codec/language/bm/gen_exact_italian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_italian.txt,org/apache/commons/codec/language/bm/gen_exact_greeklatin.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_greeklatin.txt,org/apache/commons/codec/language/bm/ash_exact_polish.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_polish.txt,org/apache/commons/codec/language/bm/sep_exact_approx_common.txt=src/main/resources/org/apache/commons/codec/language/bm/sep_exact_approx_common.txt,org/apache/commons/codec/language/bm/gen_approx_greeklatin.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_greeklatin.txt,org/apache/commons/codec/language/bm/gen_approx_any.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_any.txt,org/apache/commons/codec/language/bm/ash_approx_german.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_german.txt,org/apache/commons/codec/language/bm/gen_approx_french.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_french.txt,org/apache/commons/codec/language/bm/gen_rules_portuguese.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_portuguese.txt,org/apache/commons/codec/language/bm/ash_rules_romanian.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_romanian.txt,org/apache/commons/codec/language/bm/gen_rules_cyrillic.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_cyrillic.txt,org/apache/commons/codec/language/bm/gen_exact_portuguese.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_portuguese.txt,org/apache/commons/codec/language/bm/ash_exact_cyrillic.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_exact_cyrillic.txt,org/apache/commons/codec/language/bm/gen_exact_romanian.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_exact_romanian.txt,org/apache/commons/codec/language/bm/ash_rules_cyrillic.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_rules_cyrillic.txt,org/apache/commons/codec/language/bm/gen_rules_polish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_rules_polish.txt,org/apache/commons/codec/language/bm/gen_approx_spanish.txt=src/main/resources/org/apache/commons/codec/language/bm/gen_approx_spanish.txt,org/apache/commons/codec/language/bm/ash_approx_cyrillic.txt=src/main/resources/org/apache/commons/codec/language/bm/ash_approx_cyrillic.txt,META-INF/LICENSE.txt=LICENSE.txt,META-INF/NOTICE.txt=NOTICE.txt
+    Import-Package: javax.crypto,javax.crypto.spec
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.7))"
+    Tool: Bnd-5.1.2.202007211702
+    Implementation-Vendor: The Apache Software Foundation
+    Export-Package: org.apache.commons.codec;version="1.15",org.apache.commons.codec.binary;version="1.15",org.apache.commons.codec.cli;version="1.15",org.apache.commons.codec.digest;version="1.15",org.apache.commons.codec.language;version="1.15",org.apache.commons.codec.language.bm;version="1.15",org.apache.commons.codec.net;version="1.15"
+    Bundle-Name: Apache Commons Codec
+    Bundle-Version: 1.15.0
+    Build-Jdk-Spec: '1.8'
+    Created-By: Apache Maven Bundle Plugin
+    Specification-Version: '1.15'
+  pom_properties:
+  - artifactId: commons-codec
+    groupId: commons-codec
+    version: '1.15'
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-http-1.7.14/lib/commons-lang3-3.18.0.jar
+  kind: nested-jar
+  size_bytes: 702952
+  sha256: 4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Apache Maven Bundle Plugin 6.0.0
+    Build-Jdk-Spec: '21'
+    Specification-Title: Apache Commons Lang
+    Specification-Version: '3.18'
+    Specification-Vendor: The Apache Software Foundation
+    Implementation-Title: Apache Commons Lang
+    Implementation-Version: 3.18.0
+    Implementation-Vendor: The Apache Software Foundation
+    Automatic-Module-Name: org.apache.commons.lang3
+    Bundle-Description: 'Apache Commons Lang, a package of Java utility classes for
+      the  classes that are in java.lang''s hierarchy, or are considered to be so  standard
+      as to justify existence in java.lang.  The code is tested using the latest revision
+      of the JDK for supported  LTS releases: 8, 11, 17 and 21 currently.  See https://github.com/apache/commons-lang/blob/master/.github/workflows/maven.yml    Please
+      ensure your build environment is up-to-date and kindly report any build issues.'
+    Bundle-DocURL: https://commons.apache.org/proper/commons-lang/
+    Bundle-License: https://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Apache Commons Lang
+    Bundle-SymbolicName: org.apache.commons.lang3
+    Bundle-Vendor: The Apache Software Foundation
+    Bundle-Version: 3.18.0
+    Export-Package: org.apache.commons.lang3;version="3.18.0";uses:="org.apache.commons.lang3.arch,org.apache.commons.lang3.builder,org.apache.commons.lang3.function,org.apache.commons.lang3.text,org.apache.commons.lang3.text.translate",org.apache.commons.lang3.arch;version="3.18.0",org.apache.commons.lang3.builder;version="3.18.0";uses:="org.apache.commons.lang3.function,org.apache.commons.lang3.tuple",org.apache.commons.lang3.compare;version="3.18.0",org.apache.commons.lang3.concurrent;version="3.18.0";uses:="org.apache.commons.lang3.builder,org.apache.commons.lang3.exception,org.apache.commons.lang3.function",org.apache.commons.lang3.concurrent.locks;version="3.18.0";uses:="org.apache.commons.lang3.builder,org.apache.commons.lang3.function",org.apache.commons.lang3.event;version="3.18.0";uses:="org.apache.commons.lang3.function",org.apache.commons.lang3.exception;version="3.18.0";uses:="org.apache.commons.lang3.tuple",org.apache.commons.lang3.function;version="3.18.0";uses:="org.apache.commons.lang3.stream",org.apache.commons.lang3.math;version="3.18.0",org.apache.commons.lang3.mutable;version="3.18.0",org.apache.commons.lang3.reflect;version="3.18.0";uses:="org.apache.commons.lang3,org.apache.commons.lang3.builder",org.apache.commons.lang3.stream;version="3.18.0";uses:="org.apache.commons.lang3.function",org.apache.commons.lang3.text;version="3.18.0";uses:="org.apache.commons.lang3.builder",org.apache.commons.lang3.text.translate;version="3.18.0",org.apache.commons.lang3.time;version="3.18.0";uses:="org.apache.commons.lang3.function",org.apache.commons.lang3.tuple;version="3.18.0";uses:="org.apache.commons.lang3.function",org.apache.commons.lang3.util;version="3.18.0"
+    Import-Package: java.beans,java.io,java.lang,java.lang.annotation,java.lang.invoke,java.lang.reflect,java.math,java.net,java.nio,java.nio.charset,java.nio.file,java.security,java.text,java.time,java.time.temporal,java.util,java.util.concurrent,java.util.concurrent.atomic,java.util.concurrent.locks,java.util.function,java.util.regex,java.util.stream
+    Include-Resource: META-INF/LICENSE.txt=LICENSE.txt,META-INF/NOTICE.txt=NOTICE.txt
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-7.1.0.202411251545
+    Multi-Release: 'true'
+  pom_properties:
+  - artifactId: commons-lang3
+    groupId: org.apache.commons
+    version: 3.18.0
+  service_loader_files: []
+  descriptor_files: []

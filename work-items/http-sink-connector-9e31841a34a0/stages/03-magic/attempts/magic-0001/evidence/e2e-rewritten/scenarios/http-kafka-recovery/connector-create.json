@@ -1,0 +1,33 @@
+{
+  "name" : "http-kafka-recovery",
+  "config" : {
+    "connector.class" : "io.automq.connect.http.HttpSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "http-kafka-recovery",
+    "http.api.url" : "http://http:18080/record",
+    "request.method" : "POST",
+    "request.body.format" : "string",
+    "batch.max.size" : "1",
+    "batch.separator" : "\\n",
+    "behavior.on.null.values" : "ignore",
+    "max.retries" : "2",
+    "retry.backoff.ms" : "200",
+    "retry.on.status.codes" : "500",
+    "http.connect.timeout.ms" : "3000",
+    "http.request.timeout.ms" : "10000",
+    "auth.type" : "none",
+    "connection.disallow.local.ips" : "false",
+    "connection.disallow.private.ips" : "false",
+    "connection.disallow.class.e.ips" : "false",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "reporter.bootstrap.servers" : "kafka:19092",
+    "reporter.error.topic.replication.factor" : "1",
+    "reporter.result.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "http-kafka-recovery"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

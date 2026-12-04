@@ -1,0 +1,99 @@
+schema_version: 1
+before_project_fingerprint: 46dcddc615e1ead0af32ee58cb15ff02a507002e3d3893e7d501c102de0835e5
+after_project_fingerprint: 4c55bb7eff3230611bbcd30038ed4e3bd831c440eb7dedb0a87b7ebb372655b6
+changes:
+  - path: e2e-tests/pom.xml
+    action: modified
+    rationale: 默认隔离完整容器 E2E，并在提供插件 ZIP 时启用既有场景；同时对齐 SLF4J test binding。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+    action: modified
+    rationale: 应用 Magic 相同 OpenRewrite 样式修复 try-with-resources 缩进，不改变场景或断言。
+    issue_ids: []
+    evidence: [evidence/changes/openrewrite-apply.log, evidence/static/openrewrite-final-dry-run.log]
+  - path: kafka-connect-jms-source-base/pom.xml
+    action: modified
+    rationale: 增加 JUnit 5 与兼容 SLF4J binding，用于非容器回归测试。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceConnectorConfig.java
+    action: modified
+    rationale: 清理反编译产生的无用链式局部变量，保持配置值语义不变。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/pmd-priority-2-check.log]
+  - path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsSourceTask.java
+    action: modified
+    rationale: 让初始化失败后的 stop 安全判空，并记录 pending 上限立即返回的窄 PMD 例外。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsConnection.java
+    action: modified
+    rationale: 清理无用循环变量并应用一致格式，不改变 consumer session 数量逻辑。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/openrewrite-final-dry-run.log]
+  - path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageChannel.java
+    action: modified
+    rationale: 有界队列改用阻塞 put 并保留中断状态，恢复 max.pending.messages 背压语义。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/MessageProcessor.java
+    action: modified
+    rationale: 配合阻塞消息通道恢复中断状态，并清理 raw collection 恢复残余。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/RecordConverter.java
+    action: modified
+    rationale: 安全分块读取 BytesMessage，拒绝非法长度，并移除可能暴露消息正文的完整对象日志。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/config/ConfigUtils.java
+    action: modified
+    rationale: 以受检泛型替代 raw Class/List，消除恢复源码的 unchecked warning。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/pmd-priority-2-check.log]
+  - path: kafka-connect-jms-source-base/src/main/java/io/automq/connect/utils/config/ValidHostnameAndPort.java
+    action: modified
+    rationale: 移除反编译标签并使用受检 List 泛型，保留相同的主机端口校验规则。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/static/pmd-priority-2-check.log]
+  - path: kafka-connect-jms-source-base/src/test/java/io/automq/connect/jms/core/source/MessageChannelTest.java
+    action: added
+    rationale: 覆盖有界消息队列在容量释放前阻塞 producer 的背压行为。
+    issue_ids: []
+    evidence: [evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-jms-source-base/src/test/java/io/automq/connect/jms/core/source/RecordConverterTest.java
+    action: added
+    rationale: 覆盖 BytesMessage partial read 数据完整性和 negative body length 拒绝路径。
+    issue_ids: []
+    evidence: [evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-jms/pom.xml
+    action: modified
+    rationale: 增加入口、ServiceLoader 与生命周期非容器单测依赖。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/tests/unit-tests-final.log]
+  - path: kafka-connect-jms/src/main/java/io/automq/connect/jms/JmsSourceConnectorConfig.java
+    action: modified
+    rationale: 为 JNDI 环境使用受检 Map/Hashtable 泛型，消除 unchecked 恢复残余。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: kafka-connect-jms/src/main/java/io/automq/connect/jms/JmsSourceTask.java
+    action: modified
+    rationale: lookup ConnectionFactory 后关闭 JNDI Context，并在关闭失败时保留完整异常链。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/maven-clean-verify-final.log]
+  - path: kafka-connect-jms/src/main/resources/META-INF/services/org.apache.kafka.connect.connector.Connector
+    action: added
+    rationale: 支持 Kafka 3.9 service_load 插件发现模式，仅注册迁移后的 io.automq Connector。
+    issue_ids: []
+    evidence: [evidence/compatibility/dynamic-loading.log, evidence/compatibility/DynamicLoadingSmoke.java]
+  - path: kafka-connect-jms/src/test/java/io/automq/connect/jms/JmsSourceConnectorTest.java
+    action: added
+    rationale: 覆盖迁移入口版本、Task/Config、ServiceLoader 注册及初始化前 stop 安全性。
+    issue_ids: []
+    evidence: [evidence/tests/unit-tests-final.log]
+  - path: pom.xml
+    action: modified
+    rationale: 在 reactor 父 POM 统一 JUnit 版本，供两个源码模块共享。
+    issue_ids: []
+    evidence: [evidence/changes/change-review.md, evidence/build/dependency-convergence-final.log]

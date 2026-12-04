@@ -1,0 +1,17 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: 根 manifest 将该 ZIP 标识为 Confluent 商业连接器，且主 JAR 的内嵌 Maven 坐标为 io.confluent:kafka-connect-http-source:1.0.5。
+  evidence:
+  - evidence/static/package-origin.txt
+connectors:
+- class: io.confluent.connect.http.HttpSourceConnector
+  type: source
+  task_class: io.confluent.connect.http.HttpSourceTask
+  discovery:
+    mechanisms: [classpath_scan]
+    evidence:
+    - evidence/static/connector-bytecode.txt
+    - evidence/environment/plugin-discovery.json
+  version: 1.0.5
+  bytecode_target: Java 8

@@ -1,0 +1,31 @@
+{
+  "name" : "gcs-error-retry-dlq",
+  "config" : {
+    "connector.class" : "io.confluent.connect.gcs.GcsSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "gcs-error-retry-dlq",
+    "gcs.bucket.name" : "evaluate-bucket",
+    "store.url" : "http://fake-gcs:4443",
+    "gcs.credentials.provider.class" : "com.google.api.gax.core.NoCredentialsProvider",
+    "gcs.part.size" : "5242880",
+    "flush.size" : "1",
+    "storage.class" : "io.automq.connectorfactory.evaluate.EmulatorGcsStorage",
+    "format.class" : "io.confluent.connect.gcs.format.bytearray.ByteArrayFormat",
+    "partitioner.class" : "io.confluent.connect.storage.partitioner.DefaultPartitioner",
+    "format.bytearray.extension" : ".txt",
+    "format.bytearray.separator" : "\n",
+    "schema.compatibility" : "NONE",
+    "behavior.on.null.values" : "FAIL",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "errors.tolerance" : "all",
+    "errors.deadletterqueue.topic.name" : "gcs-error-retry-dlq-dlq",
+    "errors.deadletterqueue.context.headers.enable" : "true",
+    "name" : "gcs-error-retry-dlq"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

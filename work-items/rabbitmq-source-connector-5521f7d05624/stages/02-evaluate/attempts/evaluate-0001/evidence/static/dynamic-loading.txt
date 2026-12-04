@@ -1,0 +1,11 @@
+Inspection methods: ZIP entry listing, JAR MANIFEST and pom.properties extraction,
+META-INF/services scan, ConfigDef reflection, javap bytecode inspection, and the
+Kafka Connect /connector-plugins REST discovery endpoint.
+
+No connector ServiceLoader descriptor was present. Dynamic class names include the
+connector.class worker configuration, taskClass() return, and optional SMT names
+io.confluent.connect.rabbitmq.ExtractHeader$Key and ExtractHeader$Value. The task
+uses RabbitMQ ConnectionFactory and basicConsume; queue/topic map JSON is parsed by
+Jackson. License classes are loaded from the Confluent worker. Risks are classpath
+isolation (worker-provided Kafka/Jackson/license APIs), JSON queue-map validation,
+and channel-local delivery-tag offsets after channel recovery.

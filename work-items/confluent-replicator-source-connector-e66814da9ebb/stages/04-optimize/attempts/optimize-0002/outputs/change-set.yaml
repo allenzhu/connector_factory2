@@ -1,0 +1,45 @@
+schema_version: 1
+before_project_fingerprint: 48aa801f6bf9850aed39b369a0a0f47cc370b21e90b2caf24dafc72aa6aa4395
+after_project_fingerprint: 8d17499cda130041669a12080a71996d92d54c3df3f1bff545cad0cd14593f59
+changes:
+  - path: connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnector.java
+    action: modified
+    rationale: 在生成 Task 配置前创建、扩展并验证目标 topic 分区，防止缺失分区阻塞同一 Task。
+    issue_ids:
+      - E2E-REPLICATOR-PARTITION-PRESERVATION-001
+      - E2E-REPLICATOR-TASK-STARVATION-001
+    evidence:
+      - evidence/changes/E2E-REPLICATOR-PARTITION-PRESERVATION-001.md
+      - evidence/changes/E2E-REPLICATOR-TASK-STARVATION-001.md
+  - path: connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceConnectorConfig.java
+    action: modified
+    rationale: 为目标集群、topic 自动创建、分区保留和 Connect offset 策略提供类型安全访问器。
+    issue_ids:
+      - E2E-REPLICATOR-OFFSET-RECOVERY-001
+      - E2E-REPLICATOR-PARTITION-PRESERVATION-001
+      - E2E-REPLICATOR-TASK-STARVATION-001
+    evidence:
+      - evidence/changes/E2E-REPLICATOR-OFFSET-RECOVERY-001.md
+      - evidence/changes/E2E-REPLICATOR-PARTITION-PRESERVATION-001.md
+      - evidence/changes/E2E-REPLICATOR-TASK-STARVATION-001.md
+  - path: connect-replicator/src/main/java/io/automq/connect/replicator/ReplicatorSourceTask.java
+    action: modified
+    rationale: 按 Connect 已提交 offset 恢复消费位置，并按 topic.preserve.partitions 控制目标分区。
+    issue_ids:
+      - E2E-REPLICATOR-OFFSET-RECOVERY-001
+      - E2E-REPLICATOR-PARTITION-PRESERVATION-001
+    evidence:
+      - evidence/changes/E2E-REPLICATOR-OFFSET-RECOVERY-001.md
+      - evidence/changes/E2E-REPLICATOR-PARTITION-PRESERVATION-001.md
+  - path: e2e-tests/src/test/java/io/automq/connect/replicator/ReplicatorRepairRegressionTest.java
+    action: added
+    rationale: 固定目标分区规划与 offset+1 恢复语义，且不修改既有基线断言。
+    issue_ids:
+      - E2E-REPLICATOR-OFFSET-RECOVERY-001
+      - E2E-REPLICATOR-PARTITION-PRESERVATION-001
+      - E2E-REPLICATOR-TASK-STARVATION-001
+    evidence:
+      - evidence/tests/unit-tests.log
+      - evidence/changes/E2E-REPLICATOR-OFFSET-RECOVERY-001.md
+      - evidence/changes/E2E-REPLICATOR-PARTITION-PRESERVATION-001.md
+      - evidence/changes/E2E-REPLICATOR-TASK-STARVATION-001.md

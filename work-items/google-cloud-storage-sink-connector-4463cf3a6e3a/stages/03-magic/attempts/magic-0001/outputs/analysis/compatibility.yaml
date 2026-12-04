@@ -1,0 +1,69 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.gcs.GcsSinkConnector
+    implementation_class: io.automq.connect.gcs.GcsSinkConnector
+    type: connector
+    verified: true
+  - original_class: io.confluent.connect.gcs.GcsSinkTask
+    implementation_class: io.automq.connect.gcs.GcsSinkTask
+    type: task
+    verified: true
+package_migration:
+  original_prefix: io.confluent.connect.gcs
+  rewritten_prefix: io.automq.connect.gcs
+  mappings:
+    - from: io.confluent.connect.gcs
+      to: io.automq.connect.gcs
+      source_module: kafka-connect-gcs
+    - from: io.confluent.connect.ak.util
+      to: io.automq.connect.ak.util
+      source_module: kafka-connect-gcs
+    - from: io.confluent.connect.utils.gcp
+      to: io.automq.connect.utils.gcp
+      source_module: kafka-connect-gcs
+    - from: io.confluent.common.utils
+      to: io.automq.common.utils
+      source_module: kafka-connect-gcs
+  evidence:
+    - evidence/compatibility/package-and-dynamic-references.txt
+dynamic_references:
+  - kind: class_name_config
+    configuration_key: storage.class
+    original: io.confluent.connect.gcs.storage.GcsStorage
+    rewritten: io.automq.connect.gcs.storage.GcsStorage
+    verified: true
+    evidence: [evidence/compatibility/package-and-dynamic-references.txt]
+  - kind: class_name_config
+    configuration_key: format.class
+    original: io.confluent.connect.gcs.format.bytearray.ByteArrayFormat
+    rewritten: io.automq.connect.gcs.format.bytearray.ByteArrayFormat
+    verified: true
+    evidence: [evidence/compatibility/package-and-dynamic-references.txt]
+  - kind: class_name_config
+    configuration_key: format.class
+    original: io.confluent.connect.gcs.format.json.JsonFormat
+    rewritten: io.automq.connect.gcs.format.json.JsonFormat
+    verified: true
+    evidence: [evidence/compatibility/package-and-dynamic-references.txt]
+  - kind: class_name_config
+    configuration_key: format.class
+    original: io.confluent.connect.gcs.format.avro.AvroFormat
+    rewritten: io.automq.connect.gcs.format.avro.AvroFormat
+    verified: true
+    evidence: [evidence/compatibility/package-and-dynamic-references.txt]
+  - kind: class_name_config
+    configuration_key: format.class
+    original: io.confluent.connect.gcs.format.parquet.ParquetFormat
+    rewritten: io.automq.connect.gcs.format.parquet.ParquetFormat
+    verified: true
+    evidence: [evidence/compatibility/package-and-dynamic-references.txt]
+  - kind: class_name_config
+    configuration_key: gcs.credentials.provider.class
+    original: io.confluent.connect.gcs.auth.DefaultSinkCredentialsProvider
+    rewritten: io.automq.connect.gcs.auth.DefaultSinkCredentialsProvider
+    verified: true
+    evidence: [evidence/compatibility/package-and-dynamic-references.txt]
+breaking_changes:
+  - 原 io.confluent.connect.gcs Connector 与 Task 入口不再保留，部署配置必须使用 io.automq 对应入口。
+  - 显式配置插件自有 storage、format 或 credentials provider 类名时必须改用迁移后的 io.automq 类名。
+unresolved: []

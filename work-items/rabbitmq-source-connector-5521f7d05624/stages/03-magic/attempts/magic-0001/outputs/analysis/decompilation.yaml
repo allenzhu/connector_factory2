@@ -1,0 +1,68 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: '0.152'
+  command: java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+classes:
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.ConnectConsumer
+    source_module: kafka-connect-rabbitmq
+    source_path: kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/ConnectConsumer.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.ExtractHeader
+    source_module: kafka-connect-rabbitmq
+    source_path: kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/ExtractHeader.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.ExtractHeaderConfig
+    source_module: kafka-connect-rabbitmq
+    source_path: kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/ExtractHeaderConfig.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.MessageConverter
+    source_module: kafka-connect-rabbitmq
+    source_path: kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/MessageConverter.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    source_module: kafka-connect-rabbitmq
+    source_path: kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnectorConfig
+    source_module: kafka-connect-rabbitmq
+    source_path: kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceConnectorConfig.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.RabbitMQSourceTask
+    source_module: kafka-connect-rabbitmq
+    source_path: kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/RabbitMQSourceTask.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.SourceRecordBuilder
+    source_module: kafka-connect-rabbitmq
+    source_path: kafka-connect-rabbitmq/src/main/java/io/automq/connect/rabbitmq/SourceRecordBuilder.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-common-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.common.RabbitMQConnectorConfig
+    source_module: kafka-connect-rabbitmq-common
+    source_path: kafka-connect-rabbitmq-common/src/main/java/io/automq/connect/rabbitmq/common/RabbitMQConnectorConfig.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq-common.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-common-1.8.11.jar
+    original_class: io.confluent.connect.rabbitmq.common.SecurityProtocol
+    source_module: kafka-connect-rabbitmq-common
+    source_path: kafka-connect-rabbitmq-common/src/main/java/io/automq/connect/rabbitmq/common/SecurityProtocol.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-rabbitmq-common.txt]
+source_recovery_complete: true
+unresolved_classes: []

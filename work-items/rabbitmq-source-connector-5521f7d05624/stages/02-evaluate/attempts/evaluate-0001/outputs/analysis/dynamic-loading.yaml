@@ -1,0 +1,27 @@
+schema_version: 1
+service_loaders: []
+reflection_sites:
+  - class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    operation: Kafka Connect plugin classpath scan and configured connector.class lookup
+    evidence: [evidence/static/service-loader.txt, evidence/environment/plugin-discovery.json]
+class_name_configs:
+  - name: connector.class
+    value: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    evidence: [evidence/static/configdef.txt]
+  - name: transforms.*.type
+    values:
+      - io.confluent.connect.rabbitmq.ExtractHeader$Key
+      - io.confluent.connect.rabbitmq.ExtractHeader$Value
+    evidence: [evidence/static/dynamic-loading.txt]
+manifest_entries:
+  - path: manifest.json
+    fields: [name, version, owner, support, component_types, documentation_url]
+    evidence: [evidence/static/package-origin.txt]
+risks:
+  - id: worker-provided-license-api
+    description: Confluent licensing classes are provided by the Confluent worker image.
+  - id: channel-local-delivery-offset
+    description: Source offsets contain only AMQP deliveryTag and can repeat after channel recovery.
+  - id: queue-topic-map-json
+    description: Queue/topic routing is parsed and validated from JSON at connector startup.
+inspection_evidence: [evidence/static/dynamic-loading.txt, evidence/static/bytecode-observations.txt]

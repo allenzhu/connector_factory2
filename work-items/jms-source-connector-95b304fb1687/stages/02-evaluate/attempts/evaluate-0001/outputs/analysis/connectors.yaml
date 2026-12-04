@@ -1,0 +1,29 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: >-
+    包内 manifest.json 将 owner/provider 标为 Confluent, Inc.，明确声明这是
+    Confluent Commercial Connector，并使用 Confluent Software Evaluation License；
+    插件坐标 io.confluent:kafka-connect-jms:13.0.12 与动态发现结果一致。
+  evidence:
+    - evidence/static/package-origin.txt
+    - evidence/environment/plugin-discovery.json
+connectors:
+  - class: io.confluent.connect.jms.JmsSourceConnector
+    type: source
+    task_class: io.confluent.connect.jms.JmsSourceTask
+    version: 13.0.12
+    discovery:
+      mechanisms:
+        - plugin_classpath_scan
+        - connector_class_configuration
+      evidence:
+        - evidence/static/service-loader.txt
+        - evidence/environment/plugin-discovery.json
+    related_classes:
+      - io.confluent.connect.jms.JmsSourceConnectorConfig
+      - io.confluent.connect.jms.GenericRecordConverter
+      - io.confluent.connect.jms.core.source.BaseJmsSourceConnector
+      - io.confluent.connect.jms.core.source.BaseJmsSourceTask
+      - io.confluent.connect.jms.core.source.JmsClientHelper
+      - io.confluent.connect.jms.core.source.RecordConverter

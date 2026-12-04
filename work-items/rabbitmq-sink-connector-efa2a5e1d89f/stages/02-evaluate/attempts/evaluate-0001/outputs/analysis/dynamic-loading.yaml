@@ -1,0 +1,31 @@
+schema_version: 1
+service_loaders:
+  - service: org.apache.kafka.connect.connector.Connector
+    providers: []
+    result: absent
+reflection_sites:
+  - class: io.confluent.connect.rabbitmq.common.RabbitMQConnectorConfig
+    methods: [sslEngineBuilder, sslEngineFactory, sslContext]
+    purpose: 兼容不同 Kafka SslFactory 内部 API。
+class_name_configs:
+  - key: key.converter
+    owner: kafka_connect
+  - key: value.converter
+    owner: kafka_connect
+  - key: header.converter
+    owner: kafka_connect
+  - key: rabbitmq.https.ssl.engine.factory.class
+    owner: kafka_ssl
+manifest_entries:
+  - jar: kafka-connect-rabbitmq-sink-1.8.11.jar
+    main_class: null
+  - jar: kafka-connect-rabbitmq-common-1.8.11.jar
+    main_class: null
+risks:
+  - id: kafka_ssl_internal_reflection
+    severity: medium
+    summary: SSL 路径反射 Kafka 内部 SslFactory，需在 Apache Kafka Connect 3.9.1 改写运行时继续验证。
+inspection_evidence:
+  - evidence/static/dynamic-loading.txt
+  - evidence/static/service-loader.txt
+  - evidence/environment/plugin-discovery.json

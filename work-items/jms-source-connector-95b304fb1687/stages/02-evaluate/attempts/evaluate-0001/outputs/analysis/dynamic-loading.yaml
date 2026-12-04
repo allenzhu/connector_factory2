@@ -1,0 +1,27 @@
+schema_version: 1
+service_loaders:
+  - interface: org.apache.kafka.server.license.LicenseValidator
+    provider_source: lib/confluent-licensing-new-8.0.0-170-ce.jar
+  - interface: org.slf4j.spi.SLF4JServiceProvider
+    provider_source: lib/slf4j-reload4j-2.0.3.jar
+  - interface: org.apache.activemq.transport.TransportFactory
+    provider_source: lib/activemq-client-5.19.4.jar META-INF/services transport entries
+reflection_sites:
+  - class: io.confluent.connect.jms.JmsSourceConnectorConfig
+    method: initialContext
+    mechanism: JNDI InitialContext loads the configured factory class and provider resources
+class_name_configs:
+  - name: java.naming.factory.initial
+    purpose: broker-specific javax.naming.spi.InitialContextFactory implementation
+manifest_entries: []
+resource_files:
+  - kafka-connect-jms-version.properties
+  - kafka-connect-jms-source-base-version.properties
+  - META-INF/services/org.apache.kafka.server.license.LicenseValidator
+risks:
+  - Broker-specific JNDI factory and client classes must remain visible in the plugin classloader.
+  - ActiveMQ protocol transports are selected through META-INF/services resources.
+  - The distribution carries both javax.jms-api and jakarta.jms-api artifacts; package identity and classloader isolation must be preserved.
+inspection_evidence:
+  - evidence/static/dynamic-loading.txt
+  - evidence/static/service-loader.txt

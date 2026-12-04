@@ -74,7 +74,7 @@ def read_yaml(path: Path) -> dict[str, Any]:
     try:
         with path.open("r", encoding="utf-8") as handle:
             value = yaml.safe_load(handle) or {}
-    except OSError as exc:
+    except (OSError, UnicodeError, yaml.YAMLError) as exc:
         raise ContractError(f"无法读取 YAML 文件：{path}") from exc
     if not isinstance(value, dict):
         raise ContractError(f"YAML 根节点必须是映射：{path}")

@@ -1,0 +1,27 @@
+{
+  "name" : "rabbitmq-data-mapping",
+  "config" : {
+    "connector.class" : "io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "rabbitmq-data-mapping",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.converters.ByteArrayConverter",
+    "rabbitmq.host" : "rabbitmq",
+    "rabbitmq.port" : "5672",
+    "rabbitmq.username" : "evaluate",
+    "rabbitmq.password" : "[REDACTED_FIXTURE_PASSWORD]",
+    "rabbitmq.exchange" : "evaluate.rabbitmq-data-mapping",
+    "rabbitmq.routing.key" : "route.rabbitmq-data-mapping",
+    "rabbitmq.delivery.mode" : "PERSISTENT",
+    "rabbitmq.publish.ack.timeout" : "30000",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "rabbitmq.forward.kafka.key" : "true",
+    "rabbitmq.forward.kafka.metadata" : "true",
+    "rabbitmq.forward.kafka.headers" : "true",
+    "name" : "rabbitmq-data-mapping"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

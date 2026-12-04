@@ -1,0 +1,108 @@
+schema_version: 1
+work_item_id: confluent-replicator-source-connector-e66814da9ebb
+attempt_id: e2e-0002
+stage: e2e
+status: SUCCEEDED
+started_at: '2026-10-06T08:20:20.110475Z'
+finished_at: '2026-10-06T08:45:20.302253Z'
+summary: Apache Kafka 与 Kafka Connect 3.9.1 上的 8 个行为基线场景全部通过，三个修复项均已在真实运行时验证。
+outputs:
+- path: outputs/issues.yaml
+  sha256: 8087a6f16b334ea7ec64ddada3eaf81bc4e31663998dc773c5ff0ecc7e4bef02
+- path: outputs/project-fingerprint.txt
+  sha256: 43e4dfcc20b27f2df4c70cb51c19b7b5b13b1020c9b2b0e857d0ac1d8911dcf8
+- path: outputs/test-summary.yaml
+  sha256: 838ea39549758951385c03d6e4d1512ab6a66040d3a534d873192ceeeebca984
+- path: outputs/tested-artifact.zip
+  sha256: 92a344fef30b968957248484c8d67da7a1f29a15bae44762d4ea017cf31a1efb
+- path: outputs/tested-artifact.zip.sha256
+  sha256: 92bdd6106479449e305106c004f06c887e9c2aaea6acff3fcfeed4ad3fd93b42
+evidence:
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-e2e-module.log
+- path: evidence/build/zip-integrity.log
+- path: evidence/cleanup/attempt-binary-scan.txt
+- path: evidence/cleanup/broker-container-remove.log
+- path: evidence/cleanup/connect-container-remove.log
+- path: evidence/cleanup/maven-clean.log
+- path: evidence/cleanup/network-remove.log
+- path: evidence/cleanup/project-binary-scan.txt
+- path: evidence/cleanup/project-fingerprint-after.txt
+- path: evidence/cleanup/remaining-containers.txt
+- path: evidence/cleanup/remaining-networks.txt
+- path: evidence/cleanup/runtime-cleanup-success.json
+- path: evidence/cleanup/runtime-cleanup.json
+- path: evidence/project-before.yaml
+- path: evidence/runtime/assert-baselines.log
+- path: evidence/runtime/assert-baselines.sh
+- path: evidence/runtime/broker-api-versions.log
+- path: evidence/runtime/broker-start.log
+- path: evidence/runtime/broker-startup.log
+- path: evidence/runtime/connect-distributed.properties
+- path: evidence/runtime/connect-root.json
+- path: evidence/runtime/connect-start.log
+- path: evidence/runtime/connect-startup.log
+- path: evidence/runtime/connector-create-request.json
+- path: evidence/runtime/connector-create-response.json
+- path: evidence/runtime/connector-plugins.json
+- path: evidence/runtime/connector-status-start.json
+- path: evidence/runtime/docker-inspect-start.json
+- path: evidence/runtime/java-source-launcher-failure.log
+- path: evidence/runtime/network-create.log
+- path: evidence/runtime/runtime-metadata.yaml
+- path: evidence/runtime/topic-source-batch-create.log
+- path: evidence/runtime/topic-source-ordered-create.log
+- path: evidence/runtime/topic-source-orders-create.log
+- path: evidence/scenarios/replicator-batch-twenty/consume.log
+- path: evidence/scenarios/replicator-batch-twenty/destination-end-offsets.txt
+- path: evidence/scenarios/replicator-batch-twenty/input.log
+- path: evidence/scenarios/replicator-batch-twenty/produce.log
+- path: evidence/scenarios/replicator-batch-twenty/status.json
+- path: evidence/scenarios/replicator-byte-mapping/consume.log
+- path: evidence/scenarios/replicator-byte-mapping/produce.log
+- path: evidence/scenarios/replicator-kafka-restart/broker-api-versions-after.log
+- path: evidence/scenarios/replicator-kafka-restart/broker.log
+- path: evidence/scenarios/replicator-kafka-restart/connect.log
+- path: evidence/scenarios/replicator-kafka-restart/consume-after.log
+- path: evidence/scenarios/replicator-kafka-restart/docker-restart.log
+- path: evidence/scenarios/replicator-kafka-restart/end-offsets-after.txt
+- path: evidence/scenarios/replicator-kafka-restart/end-offsets-before-seq7.txt
+- path: evidence/scenarios/replicator-kafka-restart/final-status.json
+- path: evidence/scenarios/replicator-kafka-restart/produce-seq7.log
+- path: evidence/scenarios/replicator-kafka-restart/recovered-at.txt
+- path: evidence/scenarios/replicator-kafka-restart/restart-started-at.txt
+- path: evidence/scenarios/replicator-kafka-restart/status-after.json
+- path: evidence/scenarios/replicator-offset-recovery/after-restart-consume.log
+- path: evidence/scenarios/replicator-offset-recovery/after-restart-produce.log
+- path: evidence/scenarios/replicator-offset-recovery/before-restart-consume.log
+- path: evidence/scenarios/replicator-offset-recovery/destination-end-offsets.txt
+- path: evidence/scenarios/replicator-offset-recovery/offsets-before-restart.json
+- path: evidence/scenarios/replicator-offset-recovery/restart-http-status.txt
+- path: evidence/scenarios/replicator-offset-recovery/restart-response.json
+- path: evidence/scenarios/replicator-offset-recovery/status-after-restart.json
+- path: evidence/scenarios/replicator-partition-ordering/consume.log
+- path: evidence/scenarios/replicator-partition-ordering/destination-end-offsets.txt
+- path: evidence/scenarios/replicator-partition-ordering/produce.log
+- path: evidence/scenarios/replicator-status-and-logs/config.json
+- path: evidence/scenarios/replicator-status-and-logs/connect-worker.log
+- path: evidence/scenarios/replicator-status-and-logs/connector-plugins.json
+- path: evidence/scenarios/replicator-status-and-logs/key-log-events.txt
+- path: evidence/scenarios/replicator-status-and-logs/status.json
+- path: evidence/scenarios/replicator-task-assignment/destination-topic.txt
+- path: evidence/scenarios/replicator-task-assignment/partition-one-produce.log
+- path: evidence/scenarios/replicator-task-assignment/status.json
+- path: evidence/scenarios/replicator-task-assignment/task-configs.json
+- path: evidence/scenarios/replicator-worker-restart/connect.log
+- path: evidence/scenarios/replicator-worker-restart/consume-after.log
+- path: evidence/scenarios/replicator-worker-restart/docker-restart.log
+- path: evidence/scenarios/replicator-worker-restart/end-offsets-after.txt
+- path: evidence/scenarios/replicator-worker-restart/end-offsets-before-seq6.txt
+- path: evidence/scenarios/replicator-worker-restart/offsets-after.json
+- path: evidence/scenarios/replicator-worker-restart/offsets-before.json
+- path: evidence/scenarios/replicator-worker-restart/produce-seq6.log
+- path: evidence/scenarios/replicator-worker-restart/recovered-at.txt
+- path: evidence/scenarios/replicator-worker-restart/restart-started-at.txt
+- path: evidence/scenarios/replicator-worker-restart/status-after.json
+issues: []
+project_fingerprint: 8d17499cda130041669a12080a71996d92d54c3df3f1bff545cad0cd14593f59

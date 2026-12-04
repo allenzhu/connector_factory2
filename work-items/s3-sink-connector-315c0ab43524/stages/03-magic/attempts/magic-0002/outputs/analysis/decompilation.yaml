@@ -1,0 +1,44 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: '0.152'
+  command: java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+classes:
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-s3-12.1.13.jar
+    original_class: io.confluent.connect.s3.S3SinkConnector
+    source_module: kafka-connect-s3
+    source_path: kafka-connect-s3/src/main/java/io/automq/connect/s3/S3SinkConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-s3.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-s3-12.1.13.jar
+    original_class: io.confluent.connect.s3.S3SinkTask
+    source_module: kafka-connect-s3
+    source_path: kafka-connect-s3/src/main/java/io/automq/connect/s3/S3SinkTask.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-s3.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-common-12.0.14.jar
+    original_class: io.confluent.connect.storage.common.ComposableConfig
+    source_module: kafka-connect-storage-common
+    source_path: kafka-connect-storage-common/src/main/java/io/automq/connect/storage/common/ComposableConfig.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-storage-common.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-format-12.0.14.jar
+    original_class: io.confluent.connect.storage.format.Format
+    source_module: kafka-connect-storage-format
+    source_path: kafka-connect-storage-format/src/main/java/io/automq/connect/storage/format/Format.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-storage-format.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-core-12.0.14.jar
+    original_class: io.confluent.connect.storage.Storage
+    source_module: kafka-connect-storage-core
+    source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/Storage.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-storage-core.txt]
+  - archive_path: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-partitioner-12.0.14.jar
+    original_class: io.confluent.connect.storage.partitioner.DefaultPartitioner
+    source_module: kafka-connect-storage-partitioner
+    source_path: kafka-connect-storage-partitioner/src/main/java/io/automq/connect/storage/partitioner/DefaultPartitioner.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-storage-partitioner.txt]
+source_recovery_complete: true
+unresolved_classes: []

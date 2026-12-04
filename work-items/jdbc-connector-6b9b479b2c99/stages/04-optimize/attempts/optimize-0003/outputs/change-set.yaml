@@ -1,0 +1,11 @@
+schema_version: 1
+before_project_fingerprint: 2dc7a1a961c5bbc7167de9a9d530a7bd4774e82d09ba3aaed140d7ccd0be8a84
+after_project_fingerprint: f1583baafec75dce045b2295b52032a76bea3a41c2facc8e9f6d7df7ccb4ec9c
+changes:
+  - path: kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/source/JdbcSourceTask.java
+    action: modified
+    rationale: 在等待 RecordQueue executor 终止前关闭 active TableQuerier，确保 task restart 时先释放 JDBC ResultSet、事务和连接。
+    issue_ids:
+      - E2E-JDBC-OFFSET-001
+    evidence:
+      - evidence/changes/E2E-JDBC-OFFSET-001.md

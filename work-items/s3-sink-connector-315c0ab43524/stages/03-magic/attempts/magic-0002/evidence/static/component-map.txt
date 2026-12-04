@@ -1,0 +1,11 @@
+Source ZIP SHA-256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+CFR 0.152 and jar inventory verification completed in the attempt runtime.
+
+Original top-level class counts and generated production Java counts:
+- kafka-connect-s3-12.1.13.jar: 39 / kafka-connect-s3: 39
+- kafka-connect-storage-common-12.0.14.jar: 6 / kafka-connect-storage-common: 6
+- kafka-connect-storage-format-12.0.14.jar plugin package: 4 / kafka-connect-storage-format: 4
+- kafka-connect-storage-core-12.0.14.jar: 13 / kafka-connect-storage-core: 13
+- kafka-connect-storage-partitioner-12.0.14.jar: 10 / kafka-connect-storage-partitioner: 10
+
+storage-common is required by direct retained references from S3, core and partitioner. The format JAR's shaded public classes are not plugin-owned source and are replaced by public dependencies.

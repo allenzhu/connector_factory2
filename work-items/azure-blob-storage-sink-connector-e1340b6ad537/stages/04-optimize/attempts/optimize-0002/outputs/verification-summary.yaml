@@ -1,0 +1,91 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipTests
+    exit_code: 0
+    summary: 五个 Maven 模块完成干净编译和 verify，未执行完整 E2E。
+    evidence:
+      - evidence/build/maven-clean-verify.log
+      - evidence/build/maven-clean-verify.exit-code
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Drules=dependencyConvergence
+    exit_code: 0
+    summary: 五模块 reactor 的 Maven Enforcer dependencyConvergence 规则通过。
+    evidence:
+      - evidence/build/dependency-convergence.log
+      - evidence/build/dependency-convergence.exit-code
+  - id: formatting
+    status: PASSED
+    method: mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:dryRunNoFork with MagicFormatting
+    exit_code: 0
+    summary: OpenRewrite 使用 Magic 生成阶段的 recipe/style dry-run 无 patch；保留已知上游 warning 诊断。
+    evidence:
+      - evidence/static/openrewrite-format-dry-run.log
+      - evidence/static/openrewrite-format-dry-run.exit-code
+      - evidence/changes/formatting-review.md
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B -pl azure-storage-common,kafka-connect-azure-blob-storage -am test
+    exit_code: 0
+    summary: 两个生产模块共执行 4 个单元测试，失败、错误和跳过均为零。
+    evidence:
+      - evidence/tests/unit-tests.log
+      - evidence/tests/unit-tests.exit-code
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B -pl azure-storage-common,kafka-connect-azure-blob-storage -am com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:check -Dspotbugs.effort=Max -Dspotbugs.threshold=High
+    exit_code: 0
+    summary: 两个生产模块 SpotBugs 均为零 BugInstance 和分析错误。
+    evidence:
+      - evidence/static/spotbugs.log
+      - evidence/static/spotbugs.exit-code
+  - id: dynamic_loading
+    status: PASSED
+    method: JShell 17 reflection checks against distribution ZIP-only plugin classpath and Kafka Connect worker dependencies
+    exit_code: 0
+    summary: Connector、Task、四个 Format、两个 credentials provider 及 taskClass 链接通过，旧入口不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading-jshell.log
+      - evidence/compatibility/dynamic-loading-jshell.exit-code
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus SHA-256, entry safety, duplicate, symlink, required class and quickstart checks
+    exit_code: 0
+    summary: distribution ZIP 共 173 个条目，单一根目录且无重复、不安全路径或符号链接；必需类和 quickstart 均存在。
+    evidence:
+      - evidence/distribution/distribution-validation.log
+      - evidence/distribution/distribution-validation.exit-code
+      - evidence/distribution/zip-listing.txt
+      - evidence/distribution/zip-entries.txt
+      - evidence/distribution/sha256.txt
+  - id: jvm_option_propagation
+    status: PASSED
+    method: source-level comparison of rewritten and Evaluate KAFKA_OPTS container configuration
+    exit_code: 0
+    summary: rewritten fixture 恢复且仅配置一个 KAFKA_OPTS，包含 java.util 与 java.lang 两个必要参数。
+    evidence:
+      - evidence/compatibility/jvm-option-propagation.log
+      - evidence/compatibility/jvm-option-propagation.exit-code
+  - id: cleanup
+    status: PASSED
+    method: mvn -B clean followed by target, JAR, class, ZIP and symlink residual scan
+    exit_code: 0
+    summary: Maven clean 成功，项目中没有残留 target、JAR、class、ZIP 或符号链接。
+    evidence:
+      - evidence/build/maven-cleanup.log
+      - evidence/build/maven-cleanup.exit-code
+      - evidence/build/residual-scan.log
+      - evidence/build/residual-scan.exit-code
+distribution:
+  path: distribution/target/azure-blob-storage-sink-connector-2.2.10.zip
+  sha256: e3662559aae6caa48fe3e697482b9cc5c81c3dc63a48c4c7e267dd6e77914d8d
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/distribution-validation.log
+    - evidence/distribution/sha256.txt
+    - evidence/build/maven-cleanup.log

@@ -1,0 +1,30 @@
+$ jshell ServiceLoader dynamic checks
+|  ???? JShell -- ?? 17.0.14
+|  ????????, ???: /help intro
+
+jshell> 
+jshell> 
+jshell> 
+jshell> 
+jshell> 
+jshell> var sinks = ServiceLoader.load(SinkConnector.class).stream().map(p -> p.type().getName()).sorted().toList()sinks ==> [io.automq.connect.jdbc.JdbcSinkConnector]
+
+jshell> var sources = ServiceLoader.load(SourceConnector.class).stream().map(p -> p.type().getName()).sorted().toList()sources ==> [io.automq.connect.jdbc.JdbcSourceConnector]
+
+jshell> var dialects = ServiceLoader.load(DatabaseDialectProvider.class).stream().map(p -> p.type().getName()).sorted().toList()dialects ==> [io.automq.connect.jdbc.dialect.Db2DatabaseDialec ... aDatabaseDialect$Provider]
+
+jshell> System.out.println("SINKS=" + sinks)SINKS=[io.automq.connect.jdbc.JdbcSinkConnector]
+
+jshell> System.out.println("SOURCES=" + sources)SOURCES=[io.automq.connect.jdbc.JdbcSourceConnector]
+
+jshell> System.out.println("DIALECT_PROVIDER_COUNT=" + dialects.size())DIALECT_PROVIDER_COUNT=11
+
+jshell> System.out.println("DIALECTS=" + dialects)DIALECTS=[io.automq.connect.jdbc.dialect.Db2DatabaseDialect$Provider, io.automq.connect.jdbc.dialect.DerbyDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.GenericDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.MySqlDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.OracleDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.PostgreSqlDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.SapHanaDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.SqlServerDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.SqliteDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.SybaseDatabaseDialect$Provider, io.automq.connect.jdbc.dialect.VerticaDatabaseDialect$Provider]
+
+jshell> if (!sinks.contains("io.automq.connect.jdbc.JdbcSinkConnector")
+   ...>     || !sources.contains("io.automq.connect.jdbc.JdbcSourceConnector")
+   ...>     || dialects.isEmpty()) {
+   ...>       throw new IllegalStateException("dynamic loading contract failed");
+   ...>     }
+jshell> |  ??
+EXIT_CODE=0

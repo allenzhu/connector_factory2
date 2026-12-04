@@ -1,0 +1,80 @@
+schema_version: 1
+work_item_id: s3-source-connector-8d75f1e59868
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-03T06:14:32.764041Z'
+finished_at: '2026-10-03T07:02:20.944717Z'
+summary: 已完成依赖收敛、Magic 格式残余收敛、动态入口与 distribution 验证。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: c62bfa4051600820b34cb7e23c1f40af8d87f2a9d5d565f42f87ae66bdf56b9a
+- path: outputs/change-set.yaml
+  sha256: 87e25f02265fd4a3d987da33b0f531bec8cb36d0967fb7a09674c2e2312cae65
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: cdadd3b4ede943b45e06bd29f49ac81c147f9f8b90196b2fba21af859f02b3fb
+- path: outputs/project-fingerprint-after.txt
+  sha256: 3d10069eb09ee751b64e15fc47e1d1f9de349665d18497edf13a2d7ab048f4a7
+- path: outputs/project-fingerprint-before.txt
+  sha256: a9fb2ae4dd808abd4f56791ae4a51c98ba5170000101885a12950c3c7749e117
+- path: outputs/verification-summary.yaml
+  sha256: 5a9fe299c54c82b0a03a8a9c70fff256fb3a57ff3f568e1851acb68093c7396f
+evidence:
+- path: evidence/build/maven-clean-package-before-dependency-pins.log
+- path: evidence/build/maven-clean-package-before-format-convergence.log
+- path: evidence/build/maven-clean-package.log
+- path: evidence/build/maven-cleanup-before-format-convergence.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/build/post-refactor-cleanup.log
+- path: evidence/build/pre-final-verification-cleanup.log
+- path: evidence/changes/baseline-review.md
+- path: evidence/changes/dependency-convergence-review.md
+- path: evidence/changes/formatting-review.md
+- path: evidence/changes/verification-command-index.md
+- path: evidence/compatibility/DynamicLoadingCheck.java
+- path: evidence/compatibility/dynamic-loading-before-format-convergence.log
+- path: evidence/compatibility/dynamic-loading-compile-before-format-convergence.log
+- path: evidence/compatibility/dynamic-loading-compile.log
+- path: evidence/compatibility/dynamic-loading-jshell-local-engine.log
+- path: evidence/compatibility/dynamic-loading-without-host-api.log
+- path: evidence/compatibility/dynamic-loading.jsh
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/distribution/sha256-before-format-convergence.txt
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-integrity-before-format-convergence.log
+- path: evidence/distribution/zip-integrity.log
+- path: evidence/distribution/zip-listing-before-format-convergence.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/dependency-convergence-after-commons-pins.log
+- path: evidence/static/dependency-convergence-after-core-pins.log
+- path: evidence/static/dependency-convergence-before-format-convergence.log
+- path: evidence/static/dependency-convergence-before-netty-bom.log
+- path: evidence/static/dependency-convergence-initial.log
+- path: evidence/static/dependency-convergence-pre-annotation-coordinate-fix.log
+- path: evidence/static/dependency-convergence.log
+- path: evidence/static/formatting-core-check.log
+- path: evidence/static/formatting-core-check.sh
+- path: evidence/static/openrewrite-autoformat-diagnostic.log
+- path: evidence/static/openrewrite-autoformat-final-dry-run.log
+- path: evidence/static/openrewrite-autoformat-first-apply.log
+- path: evidence/static/openrewrite-autoformat-first-pass.patch
+- path: evidence/static/openrewrite-autoformat-second-apply.log
+- path: evidence/static/openrewrite-autoformat-second-pass.patch
+- path: evidence/static/openrewrite-format-check-invalid-annotation-version.log
+- path: evidence/static/openrewrite-format-check.log
+- path: evidence/static/openrewrite-idempotence-apply.log
+- path: evidence/static/openrewrite-idempotence-dry-run.log
+- path: evidence/static/openrewrite-idempotence-second-apply.log
+- path: evidence/static/openrewrite-idempotence-second-dry-run.log
+- path: evidence/static/openrewrite-post-refactor-dry-run.log
+- path: evidence/static/openrewrite-tabs-indents-final.log
+- path: evidence/static/openrewrite-unused-imports-final.log
+- path: evidence/static/spotbugs-before-format-convergence.log
+- path: evidence/static/spotbugs.log
+- path: evidence/tests/unit-tests-before-format-convergence.log
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: 169b4c50d6c78ef6b5d5cac14d4ad170e6ee8643649fd5ee58c19604c1e4d9fa

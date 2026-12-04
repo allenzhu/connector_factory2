@@ -1,0 +1,168 @@
+Compiled from "PineconeConfig.java"
+public class io.pinecone.configs.PineconeConfig {
+  private java.lang.String apiKey;
+
+  private java.lang.String host;
+
+  private java.lang.String sourceTag;
+
+  private io.grpc.ManagedChannel customManagedChannel;
+
+  public io.pinecone.configs.PineconeConfig(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: aconst_null
+       3: invokespecial #1                  // Method "<init>":(Ljava/lang/String;Ljava/lang/String;)V
+       6: return
+
+  public io.pinecone.configs.PineconeConfig(java.lang.String, java.lang.String);
+    Code:
+       0: aload_0
+       1: invokespecial #2                  // Method java/lang/Object."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: putfield      #3                  // Field apiKey:Ljava/lang/String;
+       9: aload_0
+      10: aload_2
+      11: putfield      #4                  // Field sourceTag:Ljava/lang/String;
+      14: return
+
+  public java.lang.String getApiKey();
+    Code:
+       0: aload_0
+       1: getfield      #3                  // Field apiKey:Ljava/lang/String;
+       4: areturn
+
+  public void setApiKey(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #3                  // Field apiKey:Ljava/lang/String;
+       5: return
+
+  public java.lang.String getHost();
+    Code:
+       0: aload_0
+       1: getfield      #5                  // Field host:Ljava/lang/String;
+       4: areturn
+
+  public void setHost(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #5                  // Field host:Ljava/lang/String;
+       5: return
+
+  public java.lang.String getSourceTag();
+    Code:
+       0: aload_0
+       1: getfield      #4                  // Field sourceTag:Ljava/lang/String;
+       4: areturn
+
+  public void setSourceTag(java.lang.String);
+    Code:
+       0: aload_0
+       1: aload_0
+       2: aload_1
+       3: invokespecial #6                  // Method normalizeSourceTag:(Ljava/lang/String;)Ljava/lang/String;
+       6: putfield      #4                  // Field sourceTag:Ljava/lang/String;
+       9: return
+
+  public io.grpc.ManagedChannel getCustomManagedChannel();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field customManagedChannel:Lio/grpc/ManagedChannel;
+       4: areturn
+
+  public void setCustomManagedChannel(io.grpc.ManagedChannel);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #7                  // Field customManagedChannel:Lio/grpc/ManagedChannel;
+       5: return
+
+  public void validate();
+    Code:
+       0: aload_0
+       1: getfield      #3                  // Field apiKey:Ljava/lang/String;
+       4: ifnull        17
+       7: aload_0
+       8: getfield      #3                  // Field apiKey:Ljava/lang/String;
+      11: invokevirtual #8                  // Method java/lang/String.isEmpty:()Z
+      14: ifeq          27
+      17: new           #9                  // class io/pinecone/exceptions/PineconeConfigurationException
+      20: dup
+      21: ldc           #10                 // String The API key is required and must not be empty or null
+      23: invokespecial #11                 // Method io/pinecone/exceptions/PineconeConfigurationException."<init>":(Ljava/lang/String;)V
+      26: athrow
+      27: return
+
+  public java.lang.String getUserAgent();
+    Code:
+       0: aload_0
+       1: ldc           #12                 // String pineconeClientVersion
+       3: invokespecial #13                 // Method buildUserAgent:(Ljava/lang/String;)Ljava/lang/String;
+       6: areturn
+
+  public java.lang.String getUserAgentGrpc();
+    Code:
+       0: aload_0
+       1: ldc           #14                 // String pineconeClientVersion[grpc]
+       3: invokespecial #13                 // Method buildUserAgent:(Ljava/lang/String;)Ljava/lang/String;
+       6: areturn
+
+  private java.lang.String buildUserAgent(java.lang.String);
+    Code:
+       0: ldc           #15                 // String lang=java; %s=%s
+       2: iconst_2
+       3: anewarray     #16                 // class java/lang/Object
+       6: dup
+       7: iconst_0
+       8: aload_1
+       9: aastore
+      10: dup
+      11: iconst_1
+      12: ldc           #17                 // String v1.0.0
+      14: aastore
+      15: invokestatic  #18                 // Method java/lang/String.format:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+      18: astore_2
+      19: aload_0
+      20: invokevirtual #19                 // Method getSourceTag:()Ljava/lang/String;
+      23: ifnull        63
+      26: aload_0
+      27: invokevirtual #19                 // Method getSourceTag:()Ljava/lang/String;
+      30: invokevirtual #8                  // Method java/lang/String.isEmpty:()Z
+      33: ifne          63
+      36: new           #20                 // class java/lang/StringBuilder
+      39: dup
+      40: invokespecial #21                 // Method java/lang/StringBuilder."<init>":()V
+      43: aload_2
+      44: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      47: ldc           #23                 // String ; source_tag=
+      49: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      52: aload_0
+      53: invokevirtual #19                 // Method getSourceTag:()Ljava/lang/String;
+      56: invokevirtual #22                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      59: invokevirtual #24                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      62: astore_2
+      63: aload_2
+      64: areturn
+
+  private java.lang.String normalizeSourceTag(java.lang.String);
+    Code:
+       0: aload_1
+       1: ifnonnull     6
+       4: aconst_null
+       5: areturn
+       6: aload_1
+       7: invokevirtual #25                 // Method java/lang/String.toLowerCase:()Ljava/lang/String;
+      10: ldc           #26                 // String [^a-z0-9_ ]
+      12: ldc           #27                 // String
+      14: invokevirtual #28                 // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      17: invokevirtual #29                 // Method java/lang/String.trim:()Ljava/lang/String;
+      20: ldc           #30                 // String \\s+
+      22: ldc           #31                 // String _
+      24: invokevirtual #28                 // Method java/lang/String.replaceAll:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+      27: areturn
+}

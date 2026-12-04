@@ -1,0 +1,2373 @@
+{
+  "schema_version": 1,
+  "connector_class": "io.confluent.connect.replicator.ReplicatorSourceConnector",
+  "captured_via": "Kafka Connect REST /connector-plugins/{class}/config",
+  "configurations": [
+    {
+      "name": "confluent.license",
+      "type": "PASSWORD",
+      "required": false,
+      "default": "[hidden]",
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.regex",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.whitelist",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.blacklist",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.poll.interval.ms",
+      "type": "INT",
+      "required": false,
+      "default": "120000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "consumer.poll.timeout.interval.ms",
+      "type": "INT",
+      "required": false,
+      "default": "5000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.key.converter",
+      "type": "CLASS",
+      "required": false,
+      "default": "io.confluent.connect.replicator.util.ByteArrayConverter",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.value.converter",
+      "type": "CLASS",
+      "required": false,
+      "default": "io.confluent.connect.replicator.util.ByteArrayConverter",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.header.converter",
+      "type": "CLASS",
+      "required": false,
+      "default": "io.confluent.connect.replicator.util.ByteArrayConverter",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "key.converter",
+      "type": "CLASS",
+      "required": false,
+      "default": "io.confluent.connect.replicator.util.ByteArrayConverter",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "value.converter",
+      "type": "CLASS",
+      "required": false,
+      "default": "io.confluent.connect.replicator.util.ByteArrayConverter",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "header.converter",
+      "type": "CLASS",
+      "required": false,
+      "default": "io.confluent.connect.replicator.util.ByteArrayConverter",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.bootstrap.servers",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.client.id",
+      "type": "STRING",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.request.timeout.ms",
+      "type": "INT",
+      "required": false,
+      "default": "30000",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.retry.backoff.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "100",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.connections.max.idle.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "540000",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.reconnect.backoff.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "50",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.metric.reporters",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.metrics.num.samples",
+      "type": "INT",
+      "required": false,
+      "default": "2",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.metrics.sample.window.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "30000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.send.buffer.bytes",
+      "type": "INT",
+      "required": false,
+      "default": "131072",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.receive.buffer.bytes",
+      "type": "INT",
+      "required": false,
+      "default": "65536",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.security.protocol",
+      "type": "STRING",
+      "required": false,
+      "default": "PLAINTEXT",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.kerberos.service.name",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.kerberos.kinit.cmd",
+      "type": "STRING",
+      "required": false,
+      "default": "/usr/bin/kinit",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.kerberos.ticket.renew.window.factor",
+      "type": "DOUBLE",
+      "required": false,
+      "default": "0.8",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.kerberos.ticket.renew.jitter",
+      "type": "DOUBLE",
+      "required": false,
+      "default": "0.05",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.kerberos.min.time.before.relogin",
+      "type": "LONG",
+      "required": false,
+      "default": "60000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.refresh.window.factor",
+      "type": "DOUBLE",
+      "required": false,
+      "default": "0.8",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.refresh.window.jitter",
+      "type": "DOUBLE",
+      "required": false,
+      "default": "0.05",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.refresh.min.period.seconds",
+      "type": "SHORT",
+      "required": false,
+      "default": "60",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.refresh.buffer.seconds",
+      "type": "SHORT",
+      "required": false,
+      "default": "300",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.mechanism",
+      "type": "STRING",
+      "required": false,
+      "default": "GSSAPI",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.jaas.config",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.client.callback.handler.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.callback.handler.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.connect.timeout.ms",
+      "type": "INT",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.read.timeout.ms",
+      "type": "INT",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.retry.backoff.max.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "10000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.login.retry.backoff.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "100",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.scope.claim.name",
+      "type": "STRING",
+      "required": false,
+      "default": "scope",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.sub.claim.name",
+      "type": "STRING",
+      "required": false,
+      "default": "sub",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.token.endpoint.url",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.jwks.endpoint.url",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.jwks.endpoint.refresh.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "3600000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "10000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.jwks.endpoint.retry.backoff.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "100",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.clock.skew.seconds",
+      "type": "INT",
+      "required": false,
+      "default": "30",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.expected.audience",
+      "type": "LIST",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.expected.issuer",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.sasl.oauthbearer.header.urlencode",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "false",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.protocol",
+      "type": "STRING",
+      "required": false,
+      "default": "TLSv1.3",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.provider",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.cipher.suites",
+      "type": "LIST",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.enabled.protocols",
+      "type": "LIST",
+      "required": false,
+      "default": "TLSv1.2,TLSv1.3",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.keystore.type",
+      "type": "STRING",
+      "required": false,
+      "default": "JKS",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.keystore.location",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.keystore.password",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.key.password",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.keystore.key",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.keystore.certificate.chain",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.truststore.certificates",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.truststore.type",
+      "type": "STRING",
+      "required": false,
+      "default": "JKS",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.truststore.location",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.truststore.password",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.keymanager.algorithm",
+      "type": "STRING",
+      "required": false,
+      "default": "SunX509",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.trustmanager.algorithm",
+      "type": "STRING",
+      "required": false,
+      "default": "PKIX",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.endpoint.identification.algorithm",
+      "type": "STRING",
+      "required": false,
+      "default": "https",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.secure.random.implementation",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.kafka.ssl.engine.factory.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.security.protocol",
+      "type": "STRING",
+      "required": false,
+      "default": "PLAINTEXT",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.kerberos.service.name",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.kerberos.kinit.cmd",
+      "type": "STRING",
+      "required": false,
+      "default": "/usr/bin/kinit",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.kerberos.ticket.renew.window.factor",
+      "type": "DOUBLE",
+      "required": false,
+      "default": "0.8",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.kerberos.ticket.renew.jitter",
+      "type": "DOUBLE",
+      "required": false,
+      "default": "0.05",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.kerberos.min.time.before.relogin",
+      "type": "LONG",
+      "required": false,
+      "default": "60000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.refresh.window.factor",
+      "type": "DOUBLE",
+      "required": false,
+      "default": "0.8",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.refresh.window.jitter",
+      "type": "DOUBLE",
+      "required": false,
+      "default": "0.05",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.refresh.min.period.seconds",
+      "type": "SHORT",
+      "required": false,
+      "default": "60",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.refresh.buffer.seconds",
+      "type": "SHORT",
+      "required": false,
+      "default": "300",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.mechanism",
+      "type": "STRING",
+      "required": false,
+      "default": "GSSAPI",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.jaas.config",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.client.callback.handler.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.callback.handler.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.connect.timeout.ms",
+      "type": "INT",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.read.timeout.ms",
+      "type": "INT",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.retry.backoff.max.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "10000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.login.retry.backoff.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "100",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.scope.claim.name",
+      "type": "STRING",
+      "required": false,
+      "default": "scope",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.sub.claim.name",
+      "type": "STRING",
+      "required": false,
+      "default": "sub",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.token.endpoint.url",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.jwks.endpoint.url",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.jwks.endpoint.refresh.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "3600000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "10000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.jwks.endpoint.retry.backoff.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "100",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.clock.skew.seconds",
+      "type": "INT",
+      "required": false,
+      "default": "30",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.expected.audience",
+      "type": "LIST",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.expected.issuer",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.sasl.oauthbearer.header.urlencode",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "false",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.protocol",
+      "type": "STRING",
+      "required": false,
+      "default": "TLSv1.3",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.provider",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.cipher.suites",
+      "type": "LIST",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.enabled.protocols",
+      "type": "LIST",
+      "required": false,
+      "default": "TLSv1.2,TLSv1.3",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.keystore.type",
+      "type": "STRING",
+      "required": false,
+      "default": "JKS",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.keystore.location",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.keystore.password",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.key.password",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.keystore.key",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.keystore.certificate.chain",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.truststore.certificates",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.truststore.type",
+      "type": "STRING",
+      "required": false,
+      "default": "JKS",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.truststore.location",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.truststore.password",
+      "type": "PASSWORD",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.keymanager.algorithm",
+      "type": "STRING",
+      "required": false,
+      "default": "SunX509",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.trustmanager.algorithm",
+      "type": "STRING",
+      "required": false,
+      "default": "PKIX",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.endpoint.identification.algorithm",
+      "type": "STRING",
+      "required": false,
+      "default": "https",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.secure.random.implementation",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.ssl.engine.factory.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.consumer.interceptor.classes",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.consumer.fetch.max.wait.ms",
+      "type": "INT",
+      "required": false,
+      "default": "500",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.consumer.fetch.min.bytes",
+      "type": "INT",
+      "required": false,
+      "default": "1",
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.consumer.fetch.max.bytes",
+      "type": "INT",
+      "required": false,
+      "default": "52428800",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.consumer.max.partition.fetch.bytes",
+      "type": "INT",
+      "required": false,
+      "default": "1048576",
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.consumer.max.poll.interval.ms",
+      "type": "INT",
+      "required": false,
+      "default": "300000",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.consumer.max.poll.records",
+      "type": "INT",
+      "required": false,
+      "default": "500",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "src.consumer.check.crcs",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "true",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.bootstrap.servers",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.client.id",
+      "type": "STRING",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.request.timeout.ms",
+      "type": "INT",
+      "required": false,
+      "default": "30000",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.retry.backoff.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "100",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.connections.max.idle.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "540000",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.reconnect.backoff.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "50",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.metric.reporters",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.metrics.num.samples",
+      "type": "INT",
+      "required": false,
+      "default": "2",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.metrics.sample.window.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "30000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.send.buffer.bytes",
+      "type": "INT",
+      "required": false,
+      "default": "131072",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.kafka.receive.buffer.bytes",
+      "type": "INT",
+      "required": false,
+      "default": "65536",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.rename.format",
+      "type": "STRING",
+      "required": false,
+      "default": "${topic}",
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.auto.create",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "true",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.preserve.partitions",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "true",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.create.backoff.ms",
+      "type": "INT",
+      "required": false,
+      "default": "120000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.config.sync",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "true",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.config.sync.interval.ms",
+      "type": "INT",
+      "required": false,
+      "default": "120000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.timestamp.type",
+      "type": "STRING",
+      "required": false,
+      "default": "CreateTime",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "confluent.topic",
+      "type": "STRING",
+      "required": false,
+      "default": "_confluent-command",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "provenance.header.enable",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "false",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "provenance.header.filter.overrides",
+      "type": "STRING",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "dest.topic.replication.factor",
+      "type": "INT",
+      "required": false,
+      "default": "0",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offset.start",
+      "type": "STRING",
+      "required": false,
+      "default": "connect",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offset.topic.commit",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "true",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offset.topic.commit.batch.period.ms",
+      "type": "INT",
+      "required": false,
+      "default": "60000",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offset.translator.tasks.max",
+      "type": "INT",
+      "required": false,
+      "default": "-1",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offset.translator.tasks.separate",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "false",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offset.translator.batch.period.ms",
+      "type": "INT",
+      "required": false,
+      "default": "60000",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offset.translator.batch.size",
+      "type": "INT",
+      "required": false,
+      "default": "2147483647",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offset.timestamps.commit",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "true",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "schema.registry.topic",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "schema.registry.url",
+      "type": "LIST",
+      "required": false,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "schema.registry.max.schemas.per.subject",
+      "type": "INT",
+      "required": false,
+      "default": "1000",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "schema.registry.client.basic.auth.credentials.source",
+      "type": "STRING",
+      "required": false,
+      "default": "URL",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "schema.registry.client.basic.auth.user.info",
+      "type": "PASSWORD",
+      "required": false,
+      "default": "[hidden]",
+      "importance": "MEDIUM",
+      "sensitive": true,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "schema.subject.translator.class",
+      "type": "CLASS",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "name",
+      "type": "STRING",
+      "required": true,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "connector.class",
+      "type": "STRING",
+      "required": true,
+      "default": null,
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "tasks.max",
+      "type": "INT",
+      "required": false,
+      "default": "1",
+      "importance": "HIGH",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "tasks.max.enforce",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "true",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "transforms",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "predicates",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "config.action.reload",
+      "type": "STRING",
+      "required": false,
+      "default": "restart",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "errors.retry.timeout",
+      "type": "LONG",
+      "required": false,
+      "default": "0",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "errors.retry.delay.max.ms",
+      "type": "LONG",
+      "required": false,
+      "default": "60000",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "errors.tolerance",
+      "type": "STRING",
+      "required": false,
+      "default": "none",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "errors.log.enable",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "false",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "errors.log.include.messages",
+      "type": "BOOLEAN",
+      "required": false,
+      "default": "false",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "topic.creation.groups",
+      "type": "LIST",
+      "required": false,
+      "default": "",
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "exactly.once.support",
+      "type": "STRING",
+      "required": false,
+      "default": "requested",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "transaction.boundary",
+      "type": "STRING",
+      "required": false,
+      "default": "poll",
+      "importance": "MEDIUM",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "transaction.boundary.interval.ms",
+      "type": "LONG",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    },
+    {
+      "name": "offsets.storage.topic",
+      "type": "STRING",
+      "required": false,
+      "default": null,
+      "importance": "LOW",
+      "sensitive": false,
+      "validators": [],
+      "recommended_values": [],
+      "evidence": [
+        "evidence/environment/config-validation.json"
+      ]
+    }
+  ]
+}

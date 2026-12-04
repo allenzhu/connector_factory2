@@ -1,0 +1,29 @@
+schema_version: 1
+mode: repair
+evaluate_attempt: evaluate-0001
+baseline_scenario_ids:
+  - azure-basic-write
+  - azure-batching-backpressure
+  - azure-connect-worker-recovery
+  - azure-delivery-ordering
+  - azure-error-retry-dlq
+  - azure-external-system-recovery
+  - azure-kafka-recovery
+  - azure-observability-operations
+  - azure-offset-recovery
+  - azure-schema-evolution
+  - azure-task-assignment
+changed_test_paths:
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+reviews:
+  - path: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    kind: runtime_fixture_configuration
+    effect: ENVIRONMENT_ONLY
+    rationale: 仅恢复 Evaluate 已验证的 KAFKA_OPTS；11 个场景、操作、断言、超时和容差均未改变。
+    evidence:
+      - evidence/changes/baseline-review.md
+      - evidence/changes/E2E-AZURE-JVM-MODULE-001.md
+removed_scenario_ids: []
+weakened_assertions: []
+expanded_tolerances: []
+baseline_revalidation_required: false

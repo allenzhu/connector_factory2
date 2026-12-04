@@ -1,0 +1,38 @@
+Magic 组件处置核验（2026-09-28）
+
+范围来源：Evaluate dependencies.yaml 中 2 个 plugin_owned、8 个
+confluent_shared_dependency、1 个 non_public_dependency，以及 1 个
+license_component，共 12 个必须处置的 JAR。
+
+plugin_owned：
+- lib/azure-storage-common-2.2.10.jar -> source module azure-storage-common
+- lib/kafka-connect-azure-blob-storage-2.2.10.jar -> source module kafka-connect-azure-blob-storage
+
+public_dependency（Confluent Public 可解析）：
+- lib/kafka-connect-storage-core-12.0.14.jar
+- lib/kafka-connect-storage-common-12.0.14.jar
+- lib/kafka-connect-storage-format-12.0.14.jar
+- lib/kafka-connect-storage-partitioner-12.0.14.jar
+
+private_rewritten：
+- lib/connect-utils-0.6.6.jar -> azure-storage-common
+- lib/common-utils-7.5.17-2.jar -> azure-storage-common
+- lib/connect-ak-non-public-0.24.0.jar -> azure-storage-common
+- lib/credential-providers-0.180.0.jar -> kafka-connect-azure-blob-storage
+- lib/provider-integration-0.194.0.jar -> kafka-connect-azure-blob-storage
+
+license：
+- lib/connect-licensing-extensions-0.8.22.jar
+  原 Connector 仅以 ConnectLicenseManager/LicenseConfigUtil 创建并校验 License，
+  原公共配置类仅以 LicenseConfigUtil 增加 License 配置。迁移后生产源码、POM、资源
+  对 License API 和配置均为零引用，最终 ZIP 不含该 JAR。
+
+重复接口核验：原 azure-storage-common 内嵌的 Format、RecordWriter、
+RecordWriterProvider、SchemaFileReader 四个 class 与
+kafka-connect-storage-format:12.0.14 中对应 class 逐字节 cmp 一致；工程删除重复源码，
+直接使用公开依赖。
+
+最终 ZIP 清单确认：两个源码模块 JAR 与四个 storage 12.0.14 JAR 均存在；
+connect-utils-0.6.6、common-utils-7.5.17-2、connect-ak-non-public、
+credential-providers、provider-integration、connect-licensing-extensions 均不存在。
+详见 evidence/build/distribution-contents.txt。

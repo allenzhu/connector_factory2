@@ -1,0 +1,56 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+attempt_id: optimize-0001
+stage: optimize
+created_at: '2026-10-03T06:28:49.588103Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:jdbc-connector-20261003T122018-23c7e8f2-c4d0-47a3-bfc2-e8a9aed79f1e
+  stage: optimize
+  attempt_id: optimize-0001
+skill:
+  name: connector-optimize
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/04-optimize/attempts/optimize-0001
+inputs:
+  mode: initial
+  magic_attempt: magic-0001
+  magic_result: stages/03-magic/attempts/magic-0001/result.yaml
+  magic_outputs:
+    project_manifest: stages/03-magic/attempts/magic-0001/outputs/project-manifest.yaml
+    compatibility: stages/03-magic/attempts/magic-0001/outputs/analysis/compatibility.yaml
+    dependencies: stages/03-magic/attempts/magic-0001/outputs/analysis/dependencies.yaml
+    e2e_migration: stages/03-magic/attempts/magic-0001/outputs/e2e-migration.yaml
+    build_summary: stages/03-magic/attempts/magic-0001/outputs/build-summary.yaml
+    project_fingerprint: stages/03-magic/attempts/magic-0001/outputs/project-fingerprint.txt
+  evaluate_attempt: evaluate-0001
+  evaluate_baseline: stages/02-evaluate/attempts/evaluate-0001/outputs/behavior-baseline.yaml
+  baseline_scenario_ids:
+  - batching-backpressure
+  - connect-worker-recovery
+  - kafka-recovery
+  - observability-operations
+  - offset-recovery
+  - schema-evolution
+  - sink-auto-create
+  - source-basic-record
+  - task-assignment
+  project_root: project/jdbc-connector
+  project_fingerprint_before: 697f9d9c03706b8d85c0bf69aaa8c6c23a73c7621187dee8f2318c51f2b365a6
+  e2e_tests_path: e2e-tests
+  distribution_path: distribution
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 6b9b479b2c99f7dafa1053d4a3ffa19d7421d4322ead7071cabee1c55f923308
+prerequisites:
+- stage: magic
+  attempt_id: magic-0001
+  result: stages/03-magic/attempts/magic-0001/result.yaml
+runtime:
+  mode: initial
+  java_version: '17'
+  maven_required: true
+  project_writable: true
+  full_e2e_deferred: true

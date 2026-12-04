@@ -1,0 +1,27 @@
+|  ???? JShell -- ?? 17.0.14
+|  ????????, ???: /help intro
+
+jshell> 
+jshell> 
+jshell> var connector = Class.forName("io.automq.connect.http.HttpSinkConnector")SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+connector ==> class io.automq.connect.http.HttpSinkConnector
+
+jshell> System.out.println("connector=" + connector.getName())connector=io.automq.connect.http.HttpSinkConnector
+
+jshell> var task = Class.forName("io.automq.connect.http.HttpSinkTask")task ==> class io.automq.connect.http.HttpSinkTask
+
+jshell> System.out.println("task=" + task.getName())task=io.automq.connect.http.HttpSinkTask
+
+jshell> var providers = ServiceLoader.load(FormatterProvider.class).stream().map(p -> p.type().getName()).sorted().toList()providers ==> [io.automq.connect.formatter.json.JsonFormatterPr ... g.StringFormatterProvider]
+
+jshell> System.out.println("formatter_providers=" + providers)formatter_providers=[io.automq.connect.formatter.json.JsonFormatterProvider, io.automq.connect.formatter.string.StringFormatterProvider]
+
+jshell> try { Class.forName("io.confluent.connect.http.HttpSinkConnector"); throw new IllegalStateException("legacy class unexpectedly loadable"); }} catch (ClassNotFoundException expected) { System.out.println("legacy_class=absent"); }legacy_class=absent
+
+jshell> /System.exit(0)|  ?????: /System.exit(0)
+|  ?? /help ????????
+
+jshell> 
+JSHELL_EXIT_CODE=0

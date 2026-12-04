@@ -1,0 +1,167 @@
+schema_version: 1
+tool:
+  name: CFR
+  version: "0.152"
+  command: >-
+    java -jar /Users/jiezhu/.m2/repository/org/benf/cfr/0.152/cfr-0.152.jar
+    <runtime>/lib/kafka-connect-gcs-11.0.20.jar
+    --outputdir <temporary-analysis-dir>/decompiled-gcs --silent true
+classes:
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.GcsSinkConnector
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkConnector.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.GcsSinkConnectorConfig
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkConnectorConfig.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.GcsSinkTask
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkTask.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.TopicPartitionWriter
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/TopicPartitionWriter.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.auth.DefaultSinkCredentialsProvider
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/auth/DefaultSinkCredentialsProvider.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.errors.FileExistsException
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/errors/FileExistsException.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.GcsRetriableRecordWriter
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/GcsRetriableRecordWriter.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.IORecordWriter
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/IORecordWriter.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.avro.AvroFormat
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/avro/AvroFormat.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.avro.AvroRecordWriterProvider
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/avro/AvroRecordWriterProvider.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.bytearray.ByteArrayFormat
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/bytearray/ByteArrayFormat.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.bytearray.ByteArrayRecordWriterProvider
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/bytearray/ByteArrayRecordWriterProvider.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.json.JsonFormat
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/json/JsonFormat.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.json.JsonRecordWriterProvider
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/json/JsonRecordWriterProvider.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.parquet.ParquetFormat
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/parquet/ParquetFormat.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.format.parquet.ParquetRecordWriterProvider
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/format/parquet/ParquetRecordWriterProvider.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.storage.CompressionType
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/storage/CompressionType.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.storage.GcsOutputStream
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/storage/GcsOutputStream.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.storage.GcsParquetOutputStream
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/storage/GcsParquetOutputStream.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.storage.GcsStorage
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/storage/GcsStorage.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.util.GcsErrorUtils
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/util/GcsErrorUtils.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    original_class: io.confluent.connect.gcs.util.Version
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/gcs/util/Version.java
+    status: recovered
+    evidence: [evidence/decompilation/kafka-connect-gcs-cfr.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/connect-ak-non-public-0.24.0.jar
+    original_class: io.confluent.connect.ak.util.Utils
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/ak/util/Utils.java
+    status: recovered
+    evidence: [evidence/dependencies/private-rewrites.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/connect-utils-0.6.8.jar
+    original_class: io.confluent.connect.utils.gcp.GcpCredentials
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/connect/utils/gcp/GcpCredentials.java
+    status: recovered
+    evidence: [evidence/dependencies/private-rewrites.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/common-utils-7.5.17-2.jar
+    original_class: io.confluent.common.utils.Time
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/common/utils/Time.java
+    status: recovered
+    evidence: [evidence/dependencies/private-rewrites.txt]
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/common-utils-7.5.17-2.jar
+    original_class: io.confluent.common.utils.SystemTime
+    source_module: kafka-connect-gcs
+    source_path: kafka-connect-gcs/src/main/java/io/automq/common/utils/SystemTime.java
+    status: recovered
+    evidence: [evidence/dependencies/private-rewrites.txt]
+source_recovery_complete: true
+unresolved_classes: []

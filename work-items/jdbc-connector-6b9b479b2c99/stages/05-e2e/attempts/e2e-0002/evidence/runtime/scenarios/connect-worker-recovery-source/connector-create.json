@@ -1,0 +1,22 @@
+{
+  "name" : "connect-worker-recovery-source",
+  "config" : {
+    "connector.class" : "io.automq.connect.jdbc.JdbcSourceConnector",
+    "tasks.max" : "1",
+    "connection.url" : "jdbc:sqlite:/data/jdbc-e2e.db",
+    "mode" : "incrementing",
+    "incrementing.column.name" : "id",
+    "table.whitelist" : "source_items",
+    "topic.prefix" : "connect-worker-recovery-",
+    "poll.interval.ms" : "500",
+    "batch.max.rows" : "100",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable" : "true",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "connect-worker-recovery-source"
+  },
+  "tasks" : [ ],
+  "type" : "source"
+}

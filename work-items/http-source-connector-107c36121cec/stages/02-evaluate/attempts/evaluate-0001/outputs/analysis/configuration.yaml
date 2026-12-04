@@ -1,0 +1,53 @@
+schema_version: 1
+connector_class: io.confluent.connect.http.HttpSourceConnector
+configurations:
+- {name: topic.name.pattern, type: STRING, required: true, default: null, importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: url, type: STRING, required: true, default: null, importance: HIGH, sensitive: false, validators: [http_or_https_uri], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: entity.names, type: LIST, required: false, default: '', importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.request.method, type: STRING, required: false, default: get, importance: HIGH, sensitive: false, validators: [enum], recommended_values: [get, post], evidence: [evidence/environment/config-validation.json]}
+- {name: http.request.headers, type: STRING, required: false, default: '', importance: MEDIUM, sensitive: false, validators: [header_pairs], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.request.sensitive.headers, type: PASSWORD, required: false, default: '[hidden]', importance: MEDIUM, sensitive: true, validators: [header_pairs], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: sensitive.headers.list, type: LIST, required: false, default: authorization, importance: MEDIUM, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: sensitive.headers.validation.enabled, type: BOOLEAN, required: false, default: true, importance: MEDIUM, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.request.headers.separator, type: STRING, required: false, default: '|', importance: MEDIUM, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.request.parameters, type: STRING, required: false, default: '', importance: MEDIUM, sensitive: false, validators: [name_value_pairs], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.request.parameters.separator, type: STRING, required: false, default: '&', importance: MEDIUM, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.request.body, type: STRING, required: false, default: '', importance: MEDIUM, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.initial.offset, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [integer_when_simple_incrementing], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.offset.mode, type: STRING, required: false, default: simple_incrementing, importance: HIGH, sensitive: false, validators: [enum], recommended_values: [simple_incrementing, chaining, cursor_pagination], evidence: [evidence/environment/config-validation.json]}
+- {name: http.response.data.json.pointer, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [json_pointer], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.offset.json.pointer, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [json_pointer_when_chaining], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: use.http.offset.json.pointer.as.string, type: BOOLEAN, required: false, default: true, importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.next.page.json.pointer, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [json_pointer_when_cursor_pagination], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: max.retries, type: INT, required: false, default: 10, importance: MEDIUM, sensitive: false, validators: ['0..2147483647'], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: retry.backoff.ms, type: INT, required: false, default: 3000, importance: MEDIUM, sensitive: false, validators: ['0..2147483647'], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: retry.on.status.codes, type: STRING, required: false, default: 400-, importance: MEDIUM, sensitive: false, validators: [status_code_ranges], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: max.in.flight.requests, type: INT, required: false, default: 10, importance: HIGH, sensitive: false, validators: ['1..200'], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: request.interval.ms, type: LONG, required: false, default: null, importance: MEDIUM, sensitive: false, validators: ['1..2147483647'], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: auth.type, type: STRING, required: false, default: none, importance: HIGH, sensitive: false, validators: [enum], recommended_values: [none, basic, bearer, oauth2], evidence: [evidence/environment/config-validation.json]}
+- {name: connection.user, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: connection.password, type: PASSWORD, required: false, default: '[hidden]', importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: bearer.token, type: PASSWORD, required: false, default: '[hidden]', importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: oauth2.token.url, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [uri], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: oauth2.client.id, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: oauth2.client.secret, type: PASSWORD, required: false, default: '[hidden]', importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: oauth2.token.property, type: STRING, required: false, default: access_token, importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: oauth2.client.mode, type: STRING, required: false, default: header, importance: LOW, sensitive: false, validators: [enum], recommended_values: [header, url], evidence: [evidence/environment/config-validation.json]}
+- {name: oauth2.client.scope, type: STRING, required: false, default: any, importance: LOW, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.proxy.host, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.proxy.port, type: INT, required: false, default: 0, importance: HIGH, sensitive: false, validators: ['0..65535'], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.proxy.user, type: STRING, required: false, default: '', importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: http.proxy.password, type: PASSWORD, required: false, default: '[hidden]', importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: https.ssl.enabled, type: BOOLEAN, required: false, default: false, importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: https.ssl.keystore.location, type: STRING, required: false, default: null, importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: https.ssl.keystore.password, type: PASSWORD, required: false, default: null, importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: https.ssl.key.password, type: PASSWORD, required: false, default: null, importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: https.ssl.truststore.location, type: STRING, required: false, default: null, importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: https.ssl.truststore.password, type: PASSWORD, required: false, default: null, importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: confluent.license, type: PASSWORD, required: false, default: '[hidden]', importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: confluent.topic.bootstrap.servers, type: LIST, required: true, default: null, importance: HIGH, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: confluent.topic, type: STRING, required: false, default: _confluent-command, importance: LOW, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+- {name: confluent.topic.replication.factor, type: INT, required: false, default: 3, importance: LOW, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/environment/config-validation.json]}
+notes:
+- 完整 ConfigDef（包括 Kafka Connect 通用 converter、错误处理、SMT、SSL 和 exactly-once 键）保存在动态 evidence 中。
+- max.batch.size 与 max.poll.interval.ms 在 OperationConfig 中存在但从最终 Connector ConfigDef 删除；Task 内部固定使用 100 条和 100ms。

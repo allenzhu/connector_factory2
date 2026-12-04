@@ -1,0 +1,22 @@
+cwd: /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector
+command: ["uv", "run", "python", "/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/compatibility/check_distribution.py"]
+command: ["/Users/jiezhu/setup/tools/java/jdk-17.0.14.jdk/Contents/Home/bin/javac", "-d", "/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-gk76c5xp", "/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/compatibility/DistributionLoadCheck.java"]
+/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/compatibility/DistributionLoadCheck.java:45: ??: ??????: ??????
+                    .map(ServiceLoader.Provider::get).filter(value -> value.getClass().getName()
+                         ^
+    ??? ?? Provider<S>?? ?? get???????
+      ??: ????
+      ??:    Object
+      ??: ?????????????????
+  ??, S?????:
+    S?????? Provider????Object
+?: ?????????; ??? -Xdiags:verbose ???????????
+1 ???
+Traceback (most recent call last):
+  File "/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/compatibility/check_distribution.py", line 70, in <module>
+    subprocess.run(command, check=True)
+  File "/Users/jiezhu/.local/share/uv/python/cpython-3.12.12-macos-aarch64-none/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/jiezhu/setup/tools/java/jdk-17.0.14.jdk/Contents/Home/bin/javac', '-d', '/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/pinecone-optimize-loader-gk76c5xp', '/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/compatibility/DistributionLoadCheck.java']' returned non-zero exit status 1.
+
+exit_code: 1

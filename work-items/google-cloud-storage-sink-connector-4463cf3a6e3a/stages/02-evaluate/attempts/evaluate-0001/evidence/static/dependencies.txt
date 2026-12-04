@@ -1,0 +1,35 @@
+Dependency inspection
+=====================
+
+Commands:
+  find <plugin>/lib -maxdepth 1 -type f -name '*.jar'
+  unzip -p <jar> 'META-INF/maven/*/*/pom.properties'
+  jdeps -summary <plugin>/lib/kafka-connect-gcs-11.0.20.jar
+
+The distribution bundles 235 JAR files. High-confidence components and coordinates:
+  kafka-connect-gcs-11.0.20.jar
+    io.confluent:kafka-connect-gcs:11.0.20
+  kafka-connect-storage-core-12.0.12.jar
+    io.confluent:kafka-connect-storage-core:12.0.12
+  kafka-connect-storage-format-12.0.12.jar
+    io.confluent:kafka-connect-storage-format:12.0.12
+  kafka-connect-storage-partitioner-12.0.12.jar
+    io.confluent:kafka-connect-storage-partitioner:12.0.12
+  google-cloud-storage-1.112.0.jar
+    com.google.cloud:google-cloud-storage:1.112.0
+  google-auth-library-oauth2-http-1.16.0.jar
+    com.google.auth:google-auth-library-oauth2-http:1.16.0
+  gax-1.58.2.jar
+    com.google.api:gax:1.58.2 (filename/version corroboration)
+  parquet-avro-1.15.2.jar
+    org.apache.parquet:parquet-avro:1.15.2
+  avro-1.11.5.jar
+    org.apache.avro:avro:1.11.5 (filename/version corroboration)
+
+Kafka Connect API and Kafka clients are worker-provided at runtime. jdeps reports the
+main connector JAR depends on java.base and unresolved external packages; those packages
+are satisfied by the bundled libraries plus the worker-provided Connect API.
+
+The archive includes doc/licenses and doc/notices entries for bundled third-party
+components. The remaining JARs are conservatively retained as unclassified dependencies
+in the machine-readable analysis rather than guessed from filenames alone.

@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/jsr305-3.0.2.jar",
+  "coordinate_candidate": "com.google.code.findbugs:jsr305:3.0.2",
+  "classifier": "",
+  "candidate_source": "embedded_pom_properties",
+  "evaluate_classification": "public_dependency",
+  "original_sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "4286",
+        "result": "available",
+        "sha256": "19889dbdf1b254b2601a5ee645b8147a974644882297684c798afe5d63d78dfe",
+        "bytes": 4286,
+        "pom_text": "<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\r\n  <modelVersion>4.0.0</modelVersion>\r\n  <parent>\r\n    <groupId>org.sonatype.oss</groupId>\r\n    <artifactId>oss-parent</artifactId>\r\n    <version>7</version>\r\n    <relativePath />\r\n  </parent>\r\n\r\n  <groupId>com.google.code.findbugs</groupId>\r\n  <artifactId>jsr305</artifactId>\r\n  <version>3.0.2</version>\r\n  <packaging>jar</packaging>\r\n\r\n  <url>http://findbugs.sourceforge.net/</url>\r\n  <name>FindBugs-jsr305</name>\r\n  <description>JSR305 Annotations for Findbugs</description>\r\n  <licenses>\r\n    <license>\r\n      <name>The Apache Software License, Version 2.0</name>\r\n      <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>\r\n      <distribution>repo</distribution>\r\n    </license>\r\n  </licenses>\r\n\r\n  <prerequisites>\r\n    <maven>3.0</maven>\r\n  </prerequisites>\r\n\r\n  <scm>\r\n    <connection>scm:git:https://code.google.com/p/jsr-305/</connection>\r\n    <developerConnection>scm:git:https://code.google.com/p/jsr-305/</developerConnection>\r\n    <url>https://code.google.com/p/jsr-305/</url>\r\n  </scm>\r\n\r\n  <build>\r\n    <plugins>\r\n      <plugin>\r\n        <groupId>org.apache.maven.plugins</groupId>\r\n        <artifactId>maven-javadoc-plugin</artifactId>\r\n        <version>2.9.1</version>\r\n        <executions>\r\n         <execution>\r\n          <phase>package</phase>\r\n          <goals>\r\n           <goal>jar</goal>\r\n          </goals>\r\n          <configuration>\r\n           <quiet>true</quiet>\r\n          </configuration>\r\n         </execution>\r\n        </executions>\r\n      </plugin>\r\n      <plugin>\r\n        <groupId>org.apache.maven.plugins</groupId>\r\n        <artifactId>maven-compiler-plugin</artifactId>\r\n        <version>3.0</version>\r\n        <configuration>\r\n          <source>1.5</source>\r\n          <target>1.5</target>\r\n        </configuration>\r\n      </plugin>\r\n      <plugin>\r\n       <groupId>org.apache.maven.plugins</groupId>\r\n       <artifactId>maven-source-plugin</artifactId>\r\n       <version>2.4</version>\r\n       <executions>\r\n        <execution>\r\n         <id>attach-sources</id>\r\n         <goals>\r\n          <goal>jar-no-fork</goal>\r\n         </goals>\r\n        </execution>\r\n       </executions>\r\n      </plugin>\r\n      <plugin>\r\n       <groupId>org.apache.felix</groupId>\r\n       <artifactId>maven-bundle-plugin</artifactId>\r\n       <version>2.4.0</version>\r\n       <extensions>true</extensions>\r\n       <executions>\r\n        <execution>\r\n         <id>bundle-manifest</id>\r\n         <phase>process-classes</phase>\r\n         <goals>\r\n          <goal>manifest</goal>\r\n         </goals>\r\n        </execution>\r\n       </executions>\r\n       <configuration>\r\n        <instructions>\r\n         <Bundle-SymbolicName>org.jsr-305</Bundle-SymbolicName>\r\n         <Bundle-Name>${project.name}</Bundle-Name>\r\n         <Export-Package>javax.annotation;javax.annotation.concurrent;javax.annotation.meta</Export-Package>\r\n        </instructions>\r\n       </configuration>\r\n      </plugin>\r\n      <plugin>\r\n       <groupId>org.apache.maven.plugins</groupId>\r\n       <artifactId>maven-jar-plugin</artifactId>\r\n       <version>2.4</version>\r\n       <configuration>\r\n        <archive>\r\n         <manifestFile>${project.build.outputDirectory}/META-INF/MANIFEST.MF</manifestFile>\r\n        </archive>\r\n       </configuration>\r\n      </plugin>\r\n      <plugin>\r\n       <groupId>org.sonatype.plugins</groupId>\r\n       <artifactId>nexus-staging-maven-plugin</artifactId>\r\n       <version>1.6.3</version>\r\n       <extensions>true</extensions>\r\n       <configuration>\r\n        <serverId>ossrh</serverId>\r\n        <nexusUrl>https://oss.sonatype.org/</nexusUrl>\r\n        <autoReleaseAfterClose>true</autoReleaseAfterClose>\r\n       </configuration>\r\n      </plugin>\r\n      <plugin>\r\n       <groupId>org.apache.maven.plugins</groupId>\r\n       <artifactId>maven-gpg-plugin</artifactId>\r\n       <version>1.5</version>\r\n       <executions>\r\n        <execution>\r\n         <id>sign-artifacts</id>\r\n         <phase>verify</phase>\r\n         <goals>\r\n          <goal>sign</goal>\r\n         </goals>\r\n        </execution>\r\n       </executions>\r\n      </plugin>\r\n    </plugins>\r\n  </build>\r\n</project>\r\n"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "19936",
+        "result": "available",
+        "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+        "bytes": 19936,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

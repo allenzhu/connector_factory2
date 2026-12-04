@@ -1,0 +1,34 @@
+schema_version: 1
+status: SUCCEEDED
+summary: >-
+  原始 Confluent ZIP 已在匹配发行来源的 Connect runtime 中被发现，Connector 与 Task
+  均成功启动；11 个行为维度完成分类，10 个场景通过并进入基线，1 个 tombstone/DLQ
+  场景记录为 ORIGINAL_FAILED，无 BLOCKED 场景。
+source_zip_sha256: 4463cf3a6e3aa12ae0e7a5466ee2e43b0a0384f8db85966002ab6a464b8199e8
+test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-r1dqwbfr/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/stages/02-evaluate/attempts/evaluate-0001/evidence
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: '3.9.1'
+  evidence:
+    - evidence/environment/runtime.json
+    - evidence/environment/connect-version.json
+    - evidence/environment/plugin-discovery.json
+    - evidence/environment/original-command-exit.txt
+    - evidence/environment/cleanup.json
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 10
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 1
+  BLOCKED: 0
+issues: []

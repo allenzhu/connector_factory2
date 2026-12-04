@@ -1,0 +1,149 @@
+schema_version: 1
+connector_class: io.confluent.connect.jdbc.JdbcSinkConnector
+configurations:
+  - name: connection.url
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [jdbc-url-and-driver-validation]
+    recommended_values: [jdbc:sqlite:/data/example.db]
+    evidence: [evidence/static/config-constants.txt, evidence/static/sink-quickstart.properties]
+  - name: topics
+    type: LIST
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [non-empty-topic-list]
+    recommended_values: [orders]
+    evidence: [evidence/static/sink-quickstart.properties]
+  - name: table.name.format
+    type: STRING
+    required: false
+    default: '${topic}'
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: ['${topic}']
+    evidence: [evidence/static/config-constants.txt]
+  - name: auto.create
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: [true]
+    evidence: [evidence/static/config-constants.txt, evidence/static/sink-quickstart.properties]
+  - name: auto.evolve
+    type: BOOLEAN
+    required: false
+    default: false
+    importance: HIGH
+    sensitive: false
+    validators: []
+    recommended_values: [true]
+    evidence: [evidence/static/config-constants.txt]
+  - name: insert.mode
+    type: ENUM
+    required: false
+    default: insert
+    importance: HIGH
+    sensitive: false
+    validators: [insert, upsert, update]
+    recommended_values: [insert, upsert]
+    evidence: [evidence/static/config-constants.txt]
+  - name: pk.mode
+    type: ENUM
+    required: false
+    default: none
+    importance: MEDIUM
+    sensitive: false
+    validators: [none, kafka, record_key, record_value]
+    recommended_values: [none, record_key]
+    evidence: [evidence/static/config-constants.txt]
+  - name: batch.size
+    type: INT
+    required: false
+    default: 3000
+    importance: MEDIUM
+    sensitive: false
+    validators: [non-negative-int]
+    recommended_values: [2, 3000]
+    evidence: [evidence/static/config-constants.txt]
+  - name: max.retries
+    type: INT
+    required: false
+    default: 10
+    importance: HIGH
+    sensitive: false
+    validators: [non-negative-int]
+    recommended_values: [10]
+    evidence: [evidence/static/config-constants.txt, evidence/scenarios/error-retry/connect-readonly-retry.log]
+source_connector_class: io.confluent.connect.jdbc.JdbcSourceConnector
+source_configurations:
+  - name: connection.url
+    type: STRING
+    required: true
+    default: ''
+    importance: HIGH
+    sensitive: false
+    validators: [jdbc-url-and-driver-validation]
+    recommended_values: [jdbc:sqlite:/data/example.db]
+    evidence: [evidence/static/config-constants.txt, evidence/static/source-quickstart.properties]
+  - name: mode
+    type: ENUM
+    required: true
+    default: bulk
+    importance: HIGH
+    sensitive: false
+    validators: [bulk, incrementing, timestamp, timestamp+incrementing, custom]
+    recommended_values: [incrementing, timestamp+incrementing]
+    evidence: [evidence/static/config-constants.txt, evidence/static/source-quickstart.properties]
+  - name: incrementing.column.name
+    type: STRING
+    required: false
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [required-when-mode-incrementing]
+    recommended_values: [id]
+    evidence: [evidence/static/config-constants.txt, evidence/static/source-quickstart.properties]
+  - name: table.whitelist
+    type: LIST
+    required: conditional
+    default: []
+    importance: HIGH
+    sensitive: false
+    validators: [at-least-one-table-filter-or-query]
+    recommended_values: [source_items]
+    evidence: [evidence/static/config-constants.txt, evidence/scenarios/source-basic-record/connect-status.json]
+  - name: topic.prefix
+    type: STRING
+    required: true
+    default: null
+    importance: HIGH
+    sensitive: false
+    validators: [non-empty]
+    recommended_values: [jdbc-eval-]
+    evidence: [evidence/static/source-quickstart.properties]
+  - name: poll.interval.ms
+    type: INT
+    required: false
+    default: 5000
+    importance: MEDIUM
+    sensitive: false
+    validators: [positive-int]
+    recommended_values: [500]
+    evidence: [evidence/static/config-constants.txt]
+  - name: batch.max.rows
+    type: INT
+    required: false
+    default: 0
+    importance: MEDIUM
+    sensitive: false
+    validators: [non-negative-int]
+    recommended_values: [100]
+    evidence: [evidence/static/config-constants.txt]

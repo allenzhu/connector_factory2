@@ -1,0 +1,12 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 源码恢复、依赖收敛、包迁移、行为基线迁移和工程构建均已完成。
+source_zip_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+evaluate_attempt: evaluate-0001
+project_root: project/s3-sink-connector
+project_fingerprint: 1797563cc436dd57a744e215f5aeae4c37fb045155ccad89d342afd6c9137fbd
+key_findings:
+  - 五个插件自有 JAR 已恢复为独立源码模块并迁移到 io.automq.connect 包。
+  - Confluent common-utils 保留为公共依赖，Kafka Connect API 和客户端按运行时提供。
+  - OpenRewrite 归一化、干净 Maven 构建和 distribution 内容收集均成功。
+issues: []

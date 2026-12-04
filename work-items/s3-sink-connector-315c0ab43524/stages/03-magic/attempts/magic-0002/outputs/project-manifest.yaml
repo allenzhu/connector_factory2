@@ -1,0 +1,36 @@
+schema_version: 1
+project_root: project/s3-sink-connector
+connector_name: s3-sink-connector
+version: 12.1.13
+modules:
+  - name: kafka-connect-storage-common
+    path: kafka-connect-storage-common
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-common-12.0.14.jar
+  - name: kafka-connect-storage-format
+    path: kafka-connect-storage-format
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-format-12.0.14.jar
+  - name: kafka-connect-storage-core
+    path: kafka-connect-storage-core
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-core-12.0.14.jar
+  - name: kafka-connect-storage-partitioner
+    path: kafka-connect-storage-partitioner
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-storage-partitioner-12.0.14.jar
+  - name: kafka-connect-s3
+    path: kafka-connect-s3
+    kind: source
+    source_jar: confluentinc-kafka-connect-s3-12.1.13/lib/kafka-connect-s3-12.1.13.jar
+  - name: distribution
+    path: distribution
+    kind: distribution
+  - name: e2e-tests
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: s3-sink-connector-12.1.13.zip
+e2e_tests:
+  path: e2e-tests

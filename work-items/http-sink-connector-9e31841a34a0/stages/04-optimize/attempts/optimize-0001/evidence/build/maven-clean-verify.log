@@ -1,0 +1,121 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ HTTP Sink Connector                                         [pom]
+[INFO] HTTP Sink Connector source                                         [jar]
+[INFO] http-sink-connector-distribution                                   [jar]
+[INFO] HTTP Sink behavior tests                                           [jar]
+[INFO] 
+[INFO] ---------------< io.automq.connect:http-sink-connector >----------------
+[INFO] Building AutoMQ HTTP Sink Connector 1.7.14                         [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ http-sink-connector ---
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-http >----------------
+[INFO] Building HTTP Sink Connector source 1.7.14                         [2/4]
+[INFO]   from connector/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-http ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-http ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-http ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 65 source files with javac [debug release 17] to target/classes
+[WARNING] /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/formatter/api/Formatters.java:[41,9] java.security ?? java.security.AccessController ???, ???????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/formatter/api/Formatters.java: ???????????????? API?
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/formatter/api/Formatters.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/formatter/api/Formatters.java: ?????????????????????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/formatter/api/Formatters.java: ??????, ??? -Xlint:unchecked ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-http ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-http ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ kafka-connect-http ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-http ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/target/kafka-connect-http-1.7.14.jar
+[INFO] 
+[INFO] ---------< io.automq.connect:http-sink-connector-distribution >---------
+[INFO] Building http-sink-connector-distribution 1.7.14                   [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ http-sink-connector-distribution ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/distribution/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ http-sink-connector-distribution ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/distribution/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ http-sink-connector-distribution ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ http-sink-connector-distribution ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/distribution/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ http-sink-connector-distribution ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ http-sink-connector-distribution ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ http-sink-connector-distribution ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/distribution/target/http-sink-connector-distribution-1.7.14.jar
+[INFO] 
+[INFO] --- assembly:3.7.1:single (distribution-zip) @ http-sink-connector-distribution ---
+[INFO] Reading assembly descriptor: src/main/assembly/distribution.xml
+[INFO] Building zip: /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/distribution/target/kafka-connect-http-1.7.14.zip
+[INFO] 
+[INFO] -------------< io.automq.connect:http-sink-connector-e2e >--------------
+[INFO] Building HTTP Sink behavior tests 1.7.14                           [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ http-sink-connector-e2e ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/e2e-tests/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ http-sink-connector-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ http-sink-connector-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ http-sink-connector-e2e ---
+[INFO] Copying 0 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ http-sink-connector-e2e ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ http-sink-connector-e2e ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ http-sink-connector-e2e ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/e2e-tests/target/http-sink-connector-e2e-1.7.14.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ HTTP Sink Connector 1.7.14:
+[INFO] 
+[INFO] AutoMQ HTTP Sink Connector ......................... SUCCESS [  0.078 s]
+[INFO] HTTP Sink Connector source ......................... SUCCESS [  2.027 s]
+[INFO] http-sink-connector-distribution ................... SUCCESS [  0.374 s]
+[INFO] HTTP Sink behavior tests ........................... SUCCESS [  0.358 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.902 s
+[INFO] Finished at: 2026-10-06T04:29:01+08:00
+[INFO] ------------------------------------------------------------------------
+
+EXIT_CODE=0

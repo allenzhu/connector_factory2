@@ -1,0 +1,307 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] RabbitMQ Source Connector                                          [pom]
+[INFO] RabbitMQ connector common                                          [jar]
+[INFO] RabbitMQ source connector implementation                           [jar]
+[INFO] RabbitMQ source connector distribution                             [pom]
+[INFO] RabbitMQ source connector E2E baseline                             [jar]
+[INFO] 
+[INFO] --------< io.automq.connect.rabbitmq:rabbitmq-source-connector >--------
+[INFO] Building RabbitMQ Source Connector 1.8.11                          [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ rabbitmq-source-connector ---
+[INFO] io.automq.connect.rabbitmq:rabbitmq-source-connector:pom:1.8.11
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common >------
+[INFO] Building RabbitMQ connector common 1.8.11                          [2/5]
+[INFO]   from kafka-connect-rabbitmq-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ kafka-connect-rabbitmq-common ---
+[INFO] io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:jar:1.8.11
+[INFO] +- org.apache.kafka:connect-api:jar:3.9.1:provided
+[INFO] |  +- (org.apache.kafka:kafka-clients:jar:3.9.1:provided - version managed from 3.9.1; omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:2.0.16:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  \- javax.ws.rs:javax.ws.rs-api:jar:2.1.1:provided
+[INFO] +- org.apache.kafka:kafka-clients:jar:3.9.1:provided (scope not updated to provided)
+[INFO] |  +- com.github.luben:zstd-jni:jar:1.5.6-4:provided
+[INFO] |  +- org.lz4:lz4-java:jar:1.8.0:provided
+[INFO] |  +- org.xerial.snappy:snappy-java:jar:1.1.10.5:provided
+[INFO] |  \- (org.slf4j:slf4j-api:jar:2.0.16:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- com.rabbitmq:amqp-client:jar:5.34.0:compile
+[INFO] |  +- (org.slf4j:slf4j-api:jar:2.0.16:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- io.netty:netty-transport:jar:4.2.16.Final:compile
+[INFO] |  |  +- io.netty:netty-common:jar:4.2.16.Final:compile
+[INFO] |  |  +- io.netty:netty-buffer:jar:4.2.16.Final:compile
+[INFO] |  |  |  \- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-resolver:jar:4.2.16.Final:compile
+[INFO] |  |     \- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  +- io.netty:netty-codec:jar:4.2.16.Final:compile
+[INFO] |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-base:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-compression:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-protobuf:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-codec-marshalling:jar:4.2.16.Final:compile
+[INFO] |  |     +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  \- io.netty:netty-handler:jar:4.2.16.Final:compile
+[INFO] |     +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-resolver:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     +- io.netty:netty-transport-native-unix-common:jar:4.2.16.Final:compile
+[INFO] |     |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] \- org.slf4j:slf4j-api:jar:2.0.16:compile
+[INFO] 
+[INFO] ---------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq >----------
+[INFO] Building RabbitMQ source connector implementation 1.8.11           [3/5]
+[INFO]   from kafka-connect-rabbitmq/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ kafka-connect-rabbitmq ---
+[INFO] io.automq.connect.rabbitmq:kafka-connect-rabbitmq:jar:1.8.11
+[INFO] +- io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:jar:1.8.11:compile
+[INFO] |  +- (com.rabbitmq:amqp-client:jar:5.34.0:compile - version managed from 5.34.0; omitted for duplicate)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:2.0.16:compile - version managed from 2.0.16; omitted for duplicate)
+[INFO] +- org.apache.kafka:connect-api:jar:3.9.1:provided
+[INFO] |  +- (org.apache.kafka:kafka-clients:jar:3.9.1:provided - version managed from 3.9.1; omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:2.0.16:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  \- javax.ws.rs:javax.ws.rs-api:jar:2.1.1:provided
+[INFO] +- org.apache.kafka:kafka-clients:jar:3.9.1:provided (scope not updated to provided)
+[INFO] |  +- com.github.luben:zstd-jni:jar:1.5.6-4:provided
+[INFO] |  +- org.lz4:lz4-java:jar:1.8.0:provided
+[INFO] |  +- org.xerial.snappy:snappy-java:jar:1.1.10.5:provided
+[INFO] |  \- (org.slf4j:slf4j-api:jar:2.0.16:provided - version managed from 1.7.36; omitted for duplicate)
+[INFO] +- com.rabbitmq:amqp-client:jar:5.34.0:compile
+[INFO] |  +- (org.slf4j:slf4j-api:jar:2.0.16:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- io.netty:netty-transport:jar:4.2.16.Final:compile
+[INFO] |  |  +- io.netty:netty-common:jar:4.2.16.Final:compile
+[INFO] |  |  +- io.netty:netty-buffer:jar:4.2.16.Final:compile
+[INFO] |  |  |  \- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-resolver:jar:4.2.16.Final:compile
+[INFO] |  |     \- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  +- io.netty:netty-codec:jar:4.2.16.Final:compile
+[INFO] |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-base:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-compression:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-protobuf:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-codec-marshalling:jar:4.2.16.Final:compile
+[INFO] |  |     +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  \- io.netty:netty-handler:jar:4.2.16.Final:compile
+[INFO] |     +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-resolver:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     +- io.netty:netty-transport-native-unix-common:jar:4.2.16.Final:compile
+[INFO] |     |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |     \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.18.2:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.18.2:compile
+[INFO] |  \- com.fasterxml.jackson.core:jackson-core:jar:2.18.2:compile
+[INFO] \- org.slf4j:slf4j-api:jar:2.0.16:compile
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:rabbitmq-source-distribution >-------
+[INFO] Building RabbitMQ source connector distribution 1.8.11             [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ rabbitmq-source-distribution ---
+[INFO] io.automq.connect.rabbitmq:rabbitmq-source-distribution:pom:1.8.11
+[INFO] +- io.automq.connect.rabbitmq:kafka-connect-rabbitmq:jar:1.8.11:compile
+[INFO] |  +- (io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:jar:1.8.11:compile - omitted for duplicate)
+[INFO] |  +- com.rabbitmq:amqp-client:jar:5.34.0:compile (version managed from 5.34.0)
+[INFO] |  |  +- (org.slf4j:slf4j-api:jar:2.0.16:compile - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-transport:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- io.netty:netty-common:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- io.netty:netty-buffer:jar:4.2.16.Final:compile
+[INFO] |  |  |  |  \- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  \- io.netty:netty-resolver:jar:4.2.16.Final:compile
+[INFO] |  |  |     \- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec:jar:4.2.16.Final:compile
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-codec-base:jar:4.2.16.Final:compile
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-codec-compression:jar:4.2.16.Final:compile
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-codec-protobuf:jar:4.2.16.Final:compile
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |  \- io.netty:netty-codec-marshalling:jar:4.2.16.Final:compile
+[INFO] |  |  |     +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |     +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  |     \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-handler:jar:4.2.16.Final:compile
+[INFO] |  |     +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-resolver:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     +- io.netty:netty-transport-native-unix-common:jar:4.2.16.Final:compile
+[INFO] |  |     |  +- (io.netty:netty-common:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     |  +- (io.netty:netty-buffer:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     |  \- (io.netty:netty-transport:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  |     \- (io.netty:netty-codec-base:jar:4.2.16.Final:compile - omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.core:jackson-databind:jar:2.18.2:compile (version managed from 2.18.2)
+[INFO] |  |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.18.2:compile
+[INFO] |  |  \- com.fasterxml.jackson.core:jackson-core:jar:2.18.2:compile
+[INFO] |  \- org.slf4j:slf4j-api:jar:2.0.16:compile (version managed from 2.0.16)
+[INFO] \- io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:jar:1.8.11:compile
+[INFO]    +- (com.rabbitmq:amqp-client:jar:5.34.0:compile - version managed from 5.34.0; omitted for duplicate)
+[INFO]    \- (org.slf4j:slf4j-api:jar:2.0.16:compile - version managed from 2.0.16; omitted for duplicate)
+[INFO] 
+[INFO] -----------< io.automq.connect.rabbitmq:rabbitmq-source-e2e >-----------
+[INFO] Building RabbitMQ source connector E2E baseline 1.8.11             [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ rabbitmq-source-e2e ---
+[INFO] io.automq.connect.rabbitmq:rabbitmq-source-e2e:jar:1.8.11
+[INFO] +- org.junit.jupiter:junit-jupiter:jar:5.11.4:test
+[INFO] |  +- org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test
+[INFO] |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  +- org.junit.platform:junit-platform-commons:jar:1.11.4:test
+[INFO] |  |  |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  +- org.junit.jupiter:junit-jupiter-params:jar:5.11.4:test
+[INFO] |  |  +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test - omitted for duplicate)
+[INFO] |  |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |  \- org.junit.jupiter:junit-jupiter-engine:jar:5.11.4:test
+[INFO] |     +- org.junit.platform:junit-platform-engine:jar:1.11.4:test
+[INFO] |     |  +- (org.opentest4j:opentest4j:jar:1.3.0:test - omitted for duplicate)
+[INFO] |     |  +- (org.junit.platform:junit-platform-commons:jar:1.11.4:test - omitted for duplicate)
+[INFO] |     |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |     +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.4:test - omitted for duplicate)
+[INFO] |     \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] +- org.testcontainers:junit-jupiter:jar:1.20.6:test
+[INFO] |  \- org.testcontainers:testcontainers:jar:1.20.6:test (version managed from 1.20.6)
+[INFO] |     +- junit:junit:jar:4.13.2:test
+[INFO] |     |  \- org.hamcrest:hamcrest-core:jar:1.3:test
+[INFO] |     +- (org.slf4j:slf4j-api:jar:2.0.16:test - version managed from 1.7.36; omitted for duplicate)
+[INFO] |     +- org.apache.commons:commons-compress:jar:1.24.0:test
+[INFO] |     +- org.rnorth.duct-tape:duct-tape:jar:1.0.8:test
+[INFO] |     |  \- org.jetbrains:annotations:jar:17.0.0:test
+[INFO] |     +- com.github.docker-java:docker-java-api:jar:3.4.1:test
+[INFO] |     |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.10.3:test - omitted for conflict with 2.18.2)
+[INFO] |     |  \- (org.slf4j:slf4j-api:jar:2.0.16:test - version managed from 1.7.30; omitted for duplicate)
+[INFO] |     \- com.github.docker-java:docker-java-transport-zerodep:jar:3.4.1:test
+[INFO] |        +- com.github.docker-java:docker-java-transport:jar:3.4.1:test
+[INFO] |        +- (org.slf4j:slf4j-api:jar:2.0.16:test - version managed from 1.7.25; omitted for duplicate)
+[INFO] |        \- net.java.dev.jna:jna:jar:5.13.0:test
+[INFO] +- org.testcontainers:kafka:jar:1.20.6:test
+[INFO] |  \- (org.testcontainers:testcontainers:jar:1.20.6:test - version managed from 1.20.6; omitted for duplicate)
+[INFO] +- org.apache.kafka:kafka-clients:jar:3.9.1:test
+[INFO] |  +- com.github.luben:zstd-jni:jar:1.5.6-4:test
+[INFO] |  +- org.lz4:lz4-java:jar:1.8.0:test
+[INFO] |  +- org.xerial.snappy:snappy-java:jar:1.1.10.5:test
+[INFO] |  \- org.slf4j:slf4j-api:jar:2.0.16:test (version managed from 1.7.36)
+[INFO] +- com.rabbitmq:amqp-client:jar:5.34.0:test
+[INFO] |  +- (org.slf4j:slf4j-api:jar:2.0.16:test - version managed from 1.7.36; omitted for duplicate)
+[INFO] |  +- io.netty:netty-transport:jar:4.2.16.Final:test
+[INFO] |  |  +- io.netty:netty-common:jar:4.2.16.Final:test
+[INFO] |  |  +- io.netty:netty-buffer:jar:4.2.16.Final:test
+[INFO] |  |  |  \- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-resolver:jar:4.2.16.Final:test
+[INFO] |  |     \- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  +- io.netty:netty-codec:jar:4.2.16.Final:test
+[INFO] |  |  +- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-base:jar:4.2.16.Final:test
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-transport:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-compression:jar:4.2.16.Final:test
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-base:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-protobuf:jar:4.2.16.Final:test
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-base:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |  \- io.netty:netty-codec-marshalling:jar:4.2.16.Final:test
+[INFO] |  |     +- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-buffer:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-transport:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  |     \- (io.netty:netty-codec-base:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |  \- io.netty:netty-handler:jar:4.2.16.Final:test
+[INFO] |     +- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-resolver:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-buffer:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |     +- (io.netty:netty-transport:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |     +- io.netty:netty-transport-native-unix-common:jar:4.2.16.Final:test
+[INFO] |     |  +- (io.netty:netty-common:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-buffer:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-transport:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] |     \- (io.netty:netty-codec-base:jar:4.2.16.Final:test - omitted for duplicate)
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.18.2:test
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.18.2:test
+[INFO] |  \- com.fasterxml.jackson.core:jackson-core:jar:2.18.2:test
+[INFO] \- org.slf4j:slf4j-simple:jar:2.0.16:test
+[INFO]    \- (org.slf4j:slf4j-api:jar:2.0.16:test - version managed from 2.0.16; omitted for duplicate)
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for RabbitMQ Source Connector 1.8.11:
+[INFO] 
+[INFO] RabbitMQ Source Connector .......................... SUCCESS [  0.390 s]
+[INFO] RabbitMQ connector common .......................... SUCCESS [  0.070 s]
+[INFO] RabbitMQ source connector implementation ........... SUCCESS [  0.016 s]
+[INFO] RabbitMQ source connector distribution ............. SUCCESS [  0.006 s]
+[INFO] RabbitMQ source connector E2E baseline ............. SUCCESS [  0.042 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.672 s
+[INFO] Finished at: 2026-10-06T03:06:10+08:00
+[INFO] ------------------------------------------------------------------------
+
+COMMAND_EXIT_CODE=0

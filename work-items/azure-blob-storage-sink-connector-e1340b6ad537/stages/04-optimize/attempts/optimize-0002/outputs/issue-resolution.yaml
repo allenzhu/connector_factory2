@@ -1,0 +1,20 @@
+schema_version: 1
+mode: repair
+source_e2e_attempt: e2e-0002
+source_issue_ids: [E2E-AZURE-JVM-MODULE-001]
+resolutions:
+  - issue_id: E2E-AZURE-JVM-MODULE-001
+    status: RESOLVED
+    summary: rewritten Apache Connect fixture 已恢复两个必要的 JVM module opens，阻止 Azure SDK Validator 的模块访问失败。
+    changed_files:
+      - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    regression_tests: []
+    verification_checks:
+      - jvm_option_propagation
+      - clean_build
+      - formatting
+      - dynamic_loading
+      - distribution
+    evidence:
+      - evidence/changes/E2E-AZURE-JVM-MODULE-001.md
+      - evidence/compatibility/jvm-option-propagation.log

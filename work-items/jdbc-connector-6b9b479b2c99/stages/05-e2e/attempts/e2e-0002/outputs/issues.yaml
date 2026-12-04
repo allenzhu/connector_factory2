@@ -1,0 +1,17 @@
+schema_version: 1
+issues:
+  - id: E2E-JDBC-OFFSET-001
+    category: offset_recovery
+    severity: high
+    scenario: offset-recovery
+    summary: Source task 重启后未在超时窗口内发送新增 id=4 记录。
+    expected: 重启后复用已提交 offset，新增 id=4 应在 topic 中只出现一次。
+    actual: 重启接口返回后任务曾进入 RUNNING，但 100 秒内未消费到新增记录；断言收到 0 条而预期 1 条。
+    reproducible: true
+    evidence:
+      - evidence/runtime/scenarios/offset-recovery/failure.json
+      - evidence/runtime/scenarios/offset-recovery-source/connect-status.json
+      - evidence/runtime/scenarios/offset-recovery-source/connector-create.json
+      - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.txt
+      - evidence/runtime/environment/connect-worker.log
+    suggested_action: 检查 rewritten source task 重启后的 offset flush、任务重新分配和增量轮询时序，确保恢复后能继续读取新增主键。

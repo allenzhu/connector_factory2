@@ -1,0 +1,52 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean package -DskipTests -DskipITs
+    exit_code: 0
+    summary: 四个 reactor 模块完成干净编译和 distribution 打包。
+    evidence: [evidence/build/maven-clean-package.log]
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Drules=dependencyConvergence -DskipTests
+    exit_code: 0
+    summary: 修复版本属性后四个模块的 Enforcer dependencyConvergence 全部通过。
+    evidence: [evidence/build/dependency-convergence.log, evidence/changes/dependency-convergence.md]
+  - id: formatting
+    status: PASSED
+    method: Magic OpenRewrite source audit plus isolated OpenRewrite 6.46.1 diagnostic dry-run
+    exit_code: 0
+    summary: Magic 格式审计门槛通过；自定义样式 dry-run 的 formatter warning 已保留，未将不稳定 patch 写回项目。
+    evidence: [evidence/static/openrewrite-format.log, evidence/static/openrewrite-format-summary.md, evidence/static/reference-audit.md]
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B -pl kafka-connect-http-source test
+    exit_code: 0
+    summary: 生产模块测试阶段成功完成且无失败测试；完整容器 E2E 按阶段契约延期。
+    evidence: [evidence/tests/unit-tests.log]
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B -pl kafka-connect-http-source com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:check -DskipTests -Dspotbugs.effort=Max -Dspotbugs.threshold=High
+    exit_code: 0
+    summary: SpotBugs 高阈值分析为 0 bugs，兼容包名和源码残留审计通过。
+    evidence: [evidence/static/spotbugs-high.log, evidence/static/reference-audit.md]
+  - id: dynamic_loading
+    status: PASSED
+    method: JShell Class.forName against distribution connector JAR and Kafka Connect dependency classpath
+    exit_code: 0
+    summary: io.automq Connector 和 Task 均可动态加载，Connector 版本返回 1.0.5。
+    evidence: [evidence/compatibility/dynamic-loading.md, evidence/compatibility/dependency-classpath.txt]
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP listing, SHA-256 and extracted entrypoint audit
+    exit_code: 0
+    summary: distribution ZIP 可完整解压，包含收敛后的 HTTP Core 依赖和迁移后入口类。
+    evidence: [evidence/distribution/zip-listing.txt, evidence/distribution/sha256.txt, evidence/distribution/extracted-files.txt]
+distribution:
+  path: distribution/target/http-source-connector-1.0.5.zip
+  sha256: 3d531af6535f19fe2282ddeb157bcee2c083da4ca3cbd52c950924d6886f5947
+  retained: false
+  cleaned: true
+  evidence: [evidence/distribution/zip-listing.txt, evidence/distribution/sha256.txt, evidence/distribution/extracted-files.txt]

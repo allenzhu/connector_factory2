@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/auto-value-annotations-1.10.2.jar",
+  "coordinate_candidate": "com.google.auto.value:auto-value-annotations:1.10.2",
+  "classifier": "",
+  "candidate_source": "embedded_pom_properties",
+  "evaluate_classification": "public_dependency",
+  "original_sha256": "3f3b7edfaf7fbbd88642f7bd5b09487b8dcf2b9e5f3a19f1eb7b3e53f20f14ba",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.10.2/auto-value-annotations-1.10.2.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "2745",
+        "result": "available",
+        "sha256": "724f95ecd445a300c4c77f4b20753ec5edab70b9ad8751decf709c81650a7721",
+        "bytes": 2745,
+        "pom_text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!--\n  Copyright 2012 Google LLC\n\n  Licensed under the Apache License, Version 2.0 (the \"License\");\n  you may not use this file except in compliance with the License.\n  You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n  Unless required by applicable law or agreed to in writing, software\n  distributed under the License is distributed on an \"AS IS\" BASIS,\n  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n  See the License for the specific language governing permissions and\n  limitations under the License.\n-->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n  xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n\n  <parent>\n    <groupId>com.google.auto.value</groupId>\n    <artifactId>auto-value-parent</artifactId>\n    <version>1.10.2</version>\n  </parent>\n\n  <artifactId>auto-value-annotations</artifactId>\n  <version>1.10.2</version>\n  <name>AutoValue Annotations</name>\n  <description>\n    Immutable value-type code generation for Java 1.7+.\n  </description>\n  <url>https://github.com/google/auto/tree/main/value</url>\n\n  <properties>\n    <java.version>1.7</java.version>\n  </properties>\n\n  <scm>\n    <url>http://github.com/google/auto</url>\n    <connection>scm:git:git://github.com/google/auto.git</connection>\n    <developerConnection>scm:git:ssh://git@github.com/google/auto.git</developerConnection>\n    <tag>HEAD</tag>\n  </scm>\n  <build>\n    <sourceDirectory>../src/main/java</sourceDirectory>\n    <plugins>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-compiler-plugin</artifactId>\n        <configuration>\n          <includes>\n            <include>com/google/auto/value/*</include>\n            <include>com/google/auto/value/extension/memoized/*</include>\n            <include>com/google/auto/value/extension/serializable/*</include>\n            <include>com/google/auto/value/extension/toprettystring/*</include>\n          </includes>\n        </configuration>\n      </plugin>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-jar-plugin</artifactId>\n      </plugin>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-invoker-plugin</artifactId>\n      </plugin>\n    </plugins>\n  </build>\n  <profiles>\n    <profile>\n      <id>disable-java8-doclint</id>\n      <activation>\n        <jdk>[1.8,)</jdk>\n      </activation>\n      <properties>\n        <additionalparam>-Xdoclint:none</additionalparam>\n      </properties>\n    </profile>\n  </profiles>\n</project>\n"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/com/google/auto/value/auto-value-annotations/1.10.2/auto-value-annotations-1.10.2.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "7492",
+        "result": "available",
+        "sha256": "3f3b7edfaf7fbbd88642f7bd5b09487b8dcf2b9e5f3a19f1eb7b3e53f20f14ba",
+        "bytes": 7492,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/com/google/auto/value/auto-value-annotations/1.10.2/auto-value-annotations-1.10.2.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/com/google/auto/value/auto-value-annotations/1.10.2/auto-value-annotations-1.10.2.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

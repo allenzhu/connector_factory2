@@ -1,0 +1,56 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-01T07:52:19.924293Z'
+finished_at: '2026-10-01T09:11:53.827656Z'
+summary: 已完成依赖版本收敛、资源版本过滤和 distribution 动态加载验证。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: a1002d941ad72a11aea4d4e0c7001d33e326b5e2b4ba3c56502b5c9f67e8491b
+- path: outputs/change-set.yaml
+  sha256: c837b8636054c0d3614c6f220be85f15bddfeaf87a95cd9887168bfe2d79ecd0
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 9e197516a2fcd8f616c6d1b8b220615428569a24e46fa2b69205015b4599aff5
+- path: outputs/project-fingerprint-after.txt
+  sha256: 9657b672573081e1c13899a82d7bca0acb8cd63fdef1080d968b6c0ad3984e13
+- path: outputs/project-fingerprint-before.txt
+  sha256: 7350af59b84140c48bf4be7a9b2e83393176bc8b5fd72c4c5d06717672e79510
+- path: outputs/verification-summary.yaml
+  sha256: 84ff8b841b582e23abd3d1b3b8af93a074b6a6636efbededae0ea38d30601e66
+evidence:
+- path: evidence/build/dependency-convergence-after.log
+- path: evidence/build/dependency-convergence-final.log
+- path: evidence/build/dependency-convergence-pass2.log
+- path: evidence/build/dependency-convergence-pass3.log
+- path: evidence/build/dependency-convergence-pass4.log
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/dependency-tree-command.log
+- path: evidence/build/dependency-tree.txt
+- path: evidence/build/maven-clean-verify-after.log
+- path: evidence/build/maven-clean-verify-final.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-cleanup-final.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/build/maven-package-final.log
+- path: evidence/compatibility/dynamic-loading-jshell.log
+- path: evidence/distribution/distribution-validation.log
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-entries.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/formatting-whitespace-check.log
+- path: evidence/static/openrewrite-autoformat-dry-run.log
+- path: evidence/static/openrewrite-autoformat-excluding-problem.log
+- path: evidence/static/openrewrite-format-dry-run.log
+- path: evidence/static/openrewrite-tabs-indents-dry-run.log
+- path: evidence/static/openrewrite-unused-imports-dry-run.log
+- path: evidence/static/spotbugs-final.log
+- path: evidence/static/spotbugs.log
+- path: evidence/tests/maven-test.log
+- path: evidence/tests/unit-tests-final.log
+issues: []
+project_fingerprint: b5cec64afade077cae42b7eed9504f303141819f30cd372c8e728425b0da0faa

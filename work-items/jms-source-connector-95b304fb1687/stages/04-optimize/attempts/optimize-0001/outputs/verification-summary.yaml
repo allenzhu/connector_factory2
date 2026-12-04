@@ -1,0 +1,52 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: MAVEN_OPTS='-Duser.language=en -Duser.country=US' mvn -B clean verify -DskipITs
+    exit_code: 0
+    summary: 五模块 reactor 干净 verify 成功；6 个非容器单测通过，迁移 E2E 编译成功并按阶段边界未运行。
+    evidence: [evidence/build/maven-clean-verify-final.log, evidence/build/maven-cleanup.log]
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Denforcer.rules=dependencyConvergence -DskipTests
+    exit_code: 0
+    summary: 五个模块的 Enforcer dependencyConvergence 全部通过，SLF4J test binding 已与 1.7.36 API 对齐。
+    evidence: [evidence/build/dependency-convergence-final.log]
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 dryRunNoFork with Magic recipes and io.automq.magic.MagicFormatting
+    exit_code: 0
+    summary: 修复两处残余缩进后，最终 OpenRewrite dry-run 为零变化。
+    evidence: [evidence/changes/openrewrite-apply.log, evidence/static/openrewrite-final-dry-run.log]
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B test -pl kafka-connect-jms-source-base,kafka-connect-jms -am
+    exit_code: 0
+    summary: 6 个单测全部通过，覆盖入口发现、生命周期、队列背压以及 BytesMessage partial/非法长度读取。
+    evidence: [evidence/tests/unit-tests-final.log]
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B org.apache.maven.plugins:maven-pmd-plugin:3.25.0:check -pl kafka-connect-jms-source-base,kafka-connect-jms -am -DminimumPriority=2 -DskipTests
+    exit_code: 0
+    summary: 两个生产源码模块的 PMD priority 1-2 gate 为零 violation；异常日志与迁移包名审计通过。
+    evidence: [evidence/static/pmd-priority-2-check.log, evidence/static/pmd-source-base.xml, evidence/static/pmd-connector.xml, evidence/static/static-review.md]
+  - id: dynamic_loading
+    status: PASSED
+    method: javac/java ServiceLoader smoke against extracted distribution ZIP and Kafka Connect 3.9.1 worker API
+    exit_code: 0
+    summary: 从实际 ZIP 通过 ServiceLoader 实例化 io.automq Connector，版本、Task 和 ConfigDef 正确，旧 io.confluent 入口不存在。
+    evidence: [evidence/compatibility/DynamicLoadingSmoke.java, evidence/compatibility/dynamic-loading.log]
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP listing, SHA-256 and Connector provider audit
+    exit_code: 0
+    summary: distribution ZIP 完整，包含两个插件 JAR、四个必要运行依赖和迁移后的 ServiceLoader provider。
+    evidence: [evidence/distribution/zip-integrity.log, evidence/distribution/zip-listing.txt, evidence/distribution/zip-sha256.txt, evidence/compatibility/dynamic-loading.log]
+distribution:
+  path: distribution/target/jms-source-connector-13.0.12.zip
+  sha256: f2ff957aee20bbad54f302562f5230a7233968d5b2f523ed11d1b2e098be54fe
+  retained: false
+  cleaned: true
+  evidence: [evidence/distribution/zip-integrity.log, evidence/distribution/zip-listing.txt, evidence/distribution/zip-sha256.txt]

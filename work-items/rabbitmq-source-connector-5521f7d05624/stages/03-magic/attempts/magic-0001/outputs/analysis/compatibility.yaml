@@ -1,0 +1,39 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    implementation_class: io.automq.connect.rabbitmq.RabbitMQSourceConnector
+    type: source_connector
+    verified: true
+  - original_class: io.confluent.connect.rabbitmq.RabbitMQSourceTask
+    implementation_class: io.automq.connect.rabbitmq.RabbitMQSourceTask
+    type: source_task
+    verified: true
+package_migration:
+  original_prefix: io.confluent.connect.rabbitmq
+  rewritten_prefix: io.automq.connect.rabbitmq
+  mappings:
+    - from: io.confluent.connect.rabbitmq
+      to: io.automq.connect.rabbitmq
+      source_module: kafka-connect-rabbitmq
+    - from: io.confluent.connect.rabbitmq.common
+      to: io.automq.connect.rabbitmq.common
+      source_module: kafka-connect-rabbitmq-common
+dynamic_references:
+  - kind: connector_class_lookup
+    evaluate_reference: reflection_sites[0]
+    original: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rewritten: io.automq.connect.rabbitmq.RabbitMQSourceConnector
+    verified: true
+  - kind: configuration_class_name
+    evaluate_reference: class_name_configs[0]
+    original: io.confluent.connect.rabbitmq.RabbitMQSourceConnector
+    rewritten: io.automq.connect.rabbitmq.RabbitMQSourceConnector
+    verified: true
+  - kind: transform_class_name
+    evaluate_reference: class_name_configs[1]
+    original: io.confluent.connect.rabbitmq.ExtractHeader$Key,io.confluent.connect.rabbitmq.ExtractHeader$Value
+    rewritten: io.automq.connect.rabbitmq.ExtractHeader$Key,io.automq.connect.rabbitmq.ExtractHeader$Value
+    verified: true
+breaking_changes:
+  - 原 io.confluent.connect.rabbitmq Connector/Task 入口不再保留，改写后的入口位于 io.automq.connect.rabbitmq。
+unresolved: []

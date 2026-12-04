@@ -1,0 +1,12 @@
+schema_version: 1
+rules:
+  - id: data-mapping-last-modified-semantic
+    applies_to: s3-source-data-mapping
+    field: records[*].headers.file.last.modified
+    operation: compare_presence_and_iso8601_format
+    rationale: file.last.modified 来自测试运行时写入 MinIO 的对象时间；基线约束其存在且为合法时间，而不固定墙上时钟值。
+  - id: error-topic-exception-context-semantic
+    applies_to: s3-source-error-retry-dlq
+    field: error_records[*].headers
+    operation: compare_non_empty_context_and_exception_classes
+    rationale: 错误 header 的完整文本包含依赖版本生成的异常措辞；基线固定存在 MalformedDataException 与 JsonParseException 上下文，不固定整段消息字节。

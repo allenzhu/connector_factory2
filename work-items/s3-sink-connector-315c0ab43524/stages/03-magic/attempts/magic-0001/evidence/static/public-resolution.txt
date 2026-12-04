@@ -1,0 +1,10 @@
+Public dependency resolution evidence.
+
+common-utils-7.7.11-34.jar resolves as io.confluent:common-utils:7.7.11-34
+from https://packages.confluent.io/maven/ (the same repository is declared in
+the generated root POM and the clean Maven build resolved it successfully).
+
+kafka-connect-storage-common-hadoop-shaded-guava-12.0.14.jar contains shaded
+Guava classes only. The generated distribution resolves the public coordinate
+org.apache.hadoop.thirdparty:hadoop-shaded-guava:1.4.0 and no production source
+references the original archive.

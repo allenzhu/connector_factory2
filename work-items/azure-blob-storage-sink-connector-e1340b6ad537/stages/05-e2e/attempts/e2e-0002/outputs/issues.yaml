@@ -1,0 +1,28 @@
+schema_version: 1
+issues:
+  - id: E2E-AZURE-JVM-MODULE-001
+    category: runtime_compatibility
+    severity: critical
+    summary: rewritten Apache Connect 运行时遗漏 JVM 模块开放参数，全部 Task 无法启动。
+    expected: >-
+      在 Apache Kafka Connect 3.9.1 的 rewritten profile 中，已发现的连接器应成功启动至少一个
+      Task，并执行全部 11 个行为基线场景。
+    actual: >-
+      插件可发现且 Connector 为 RUNNING，但 11/11 场景的 Task 均在 Azure 存储初始化时失败。
+      Apache Kafka 3.9.1 镜像实际使用 OpenJDK 21.0.7，com.microsoft.rest.v2.Validator 反射访问
+      java.util.HashMap.serialVersionUID 时抛出 InaccessibleObjectException；实际 Connect JVM 命令未包含
+      Evaluate 原夹具使用的 java.util 与 java.lang 模块开放参数。
+    reproducible: true
+    evidence:
+      - evidence/runtime/maven-e2e.log
+      - evidence/runtime/surefire-reports/io.automq.connectorfactory.evaluate.AzureBlobStorageSinkE2ETest.txt
+      - evidence/runtime/environment/plugin-discovery.json
+      - evidence/runtime/scenarios/azure-basic-write/connect-status.json
+      - evidence/runtime/environment/connect-worker.log
+      - evidence/runtime/environment/apache-runtime-version.txt
+      - evidence/runtime/environment/connect-process-command.txt
+      - evidence/runtime/jvm-option-comparison.txt
+    suggested_action: >-
+      在 rewritten 夹具的 Apache Connect 容器启动配置中恢复或合并 Evaluate 已验证的 KAFKA_OPTS：
+      --add-opens=java.base/java.util=ALL-UNNAMED 与
+      --add-opens=java.base/java.lang=ALL-UNNAMED，然后重新执行全部 11 个行为基线场景。

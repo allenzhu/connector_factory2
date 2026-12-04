@@ -1,0 +1,41 @@
+{
+  "scenario_id" : "http-schema-evolution",
+  "observed_at" : "2026-10-05T18:51:10.599840Z",
+  "records" : [ {
+    "topic" : "http-schema-evolution",
+    "partition" : 0,
+    "offset" : 0,
+    "key" : null,
+    "value" : "{\"schema\":{\"type\":\"struct\",\"fields\":[{\"type\":\"int32\",\"optional\":false,\"field\":\"id\"}],\"optional\":false},\"payload\":{\"id\":1}}",
+    "headers" : { }
+  }, {
+    "topic" : "http-schema-evolution",
+    "partition" : 0,
+    "offset" : 1,
+    "key" : null,
+    "value" : "{\"schema\":{\"type\":\"struct\",\"fields\":[{\"type\":\"int32\",\"optional\":false,\"field\":\"id\"},{\"type\":\"string\",\"optional\":true,\"field\":\"label\"}],\"optional\":false},\"payload\":{\"id\":2,\"label\":\"new\"}}",
+    "headers" : { }
+  } ],
+  "schema_v1" : {
+    "type" : "struct",
+    "fields" : [ {
+      "type" : "int32",
+      "optional" : false,
+      "field" : "id"
+    } ],
+    "optional" : false
+  },
+  "schema_v2" : {
+    "type" : "struct",
+    "fields" : [ {
+      "type" : "int32",
+      "optional" : false,
+      "field" : "id"
+    }, {
+      "type" : "string",
+      "optional" : true,
+      "field" : "label"
+    } ],
+    "optional" : false
+  }
+}

@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成 Replicator Source Connector 初始工程验证；依赖收敛、构建、格式诊断、单元测试、静态分析、动态加载和 distribution 检查均通过，未发现需要安全修改的残余问题。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/confluent-replicator-source-connector
+before_project_fingerprint: 48aa801f6bf9850aed39b369a0a0f47cc370b21e90b2caf24dafc72aa6aa4395
+after_project_fingerprint: 48aa801f6bf9850aed39b369a0a0f47cc370b21e90b2caf24dafc72aa6aa4395
+changed_file_count: 0
+key_findings:
+  - Magic 迁移后的四个插件模块和 distribution 可干净构建，依赖收敛规则全部通过。
+  - 迁移后的 Connector、Task、Converter 动态入口可加载；原始 io.confluent 入口未重新引入。
+  - 八个 Evaluate 基线场景、测试断言和入口源码未修改；OpenRewrite 已知格式化器 warning 保留完整证据。
+issues: []

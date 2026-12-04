@@ -1,0 +1,44 @@
+schema_version: 1
+entrypoints:
+- original_class: io.confluent.connect.pinecone.PineconeSinkConnector
+  implementation_class: io.automq.connect.pinecone.PineconeSinkConnector
+  type: sink
+  verified: true
+- original_class: io.confluent.connect.pinecone.PineconeSinkTask
+  implementation_class: io.automq.connect.pinecone.PineconeSinkTask
+  type: task
+  verified: true
+package_migration:
+  original_prefix: io.confluent.connect
+  rewritten_prefix: io.automq.connect
+  mappings:
+  - from: io.confluent.connect.pinecone
+    to: io.automq.connect.pinecone
+    source_module: kafka-connect-pinecone-sink
+  - from: io.confluent.connect.utils
+    to: io.automq.connect.utils
+    source_module: kafka-connect-pinecone-sink
+  - from: io.confluent.connect.formatter.api
+    to: io.automq.connect.formatter.api
+    source_module: kafka-connect-pinecone-sink
+  - from: io.confluent.connect.formatter.json
+    to: io.automq.connect.formatter.json
+    source_module: kafka-connect-pinecone-sink
+dynamic_references:
+- kind: service_loader
+  evaluate_reference: service_loaders[2]
+  original: io.confluent.connect.formatter.json.JsonFormatterProvider
+  rewritten: io.automq.connect.formatter.json.JsonFormatterProvider
+  verified: true
+- kind: connector_service_loader
+  original: io.confluent.connect.pinecone.PineconeSinkConnector
+  rewritten: io.automq.connect.pinecone.PineconeSinkConnector
+  verified: true
+- kind: version_resource
+  original: io/confluent/connect/pinecone/version.properties
+  rewritten: io/automq/connect/pinecone/version.properties
+  verified: true
+breaking_changes:
+- 原 io.confluent.connect.pinecone Connector/Task 入口不再保留，配置 connector.class 使用 io.automq.connect.pinecone.PineconeSinkConnector。
+- 许可专用配置和校验移除。
+unresolved: []

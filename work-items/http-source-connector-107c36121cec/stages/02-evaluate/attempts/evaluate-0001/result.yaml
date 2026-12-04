@@ -1,0 +1,110 @@
+schema_version: 1
+work_item_id: http-source-connector-107c36121cec
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-10-05T17:05:37.550401Z'
+finished_at: '2026-10-05T17:53:10.598538Z'
+summary: Confluent HTTP Source 1.0.5 已在 Confluent Connect 7.9.6 中被发现，Connector 和 Task
+  均成功启动；11 个行为维度的原包场景全部通过，测试与资源清理无失败。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: 231a98c20eaff997fd3b94c41b318ad7f6a40de1344c00187b88545df50f07b3
+- path: outputs/analysis/configuration.yaml
+  sha256: 47dda6016776f654b7d9c071495d50074539b2312e6e399b21c2dab6d43e232f
+- path: outputs/analysis/connectors.yaml
+  sha256: f981a84fa68529f1d4a1f9f607a0c615f20bfe6d57157358b993f43af0a95c8f
+- path: outputs/analysis/dependencies.yaml
+  sha256: 6800894e8d075fca3fc2ec3d3c33e09496db994cd74e92e4c01a6a8364677f46
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: 98aa0d405bb055bdce5ddb54b5b9a68ab3fb5360708e31975b71932723c71a33
+- path: outputs/behavior-baseline.yaml
+  sha256: 0de4f4b4f1baaf7b83c1e7498eb74a26bc3a59cfdc32f72669678a5236f69778
+- path: outputs/dimension-assessment.yaml
+  sha256: 10308ef97e25a8a00757812d500eabbbf68470ecafb31f6f8912656942f31ba5
+- path: outputs/e2e-tests/pom.xml
+  sha256: 26b6f8713bf2f0483951c743919b5018fa4ab3a45ae36526718903257749ca69
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSourceE2ETest.java
+  sha256: 4aef5a70e815734a33113d414c3b78106862e6fd7fa844e67b9d95df5af78b5e
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: e8d66f95e6f32d8a1deb01abe1c035fcb789e7e8433ba7c07dde7d74afa923b6
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: 9228cb0bccf531d13ee030e0d3dc05dfaac9b52816639de9595fe04190bb49c3
+- path: outputs/scenario-catalog.yaml
+  sha256: 85a52fc0a0055e52f3b12b12427623df763e94aa83bd0747270dd4a4858a2ff0
+evidence:
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/config-validation.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/http-fixture.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/original-command-exit.txt
+- path: evidence/environment/original-maven.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.json
+- path: evidence/scenarios/http-batching-backpressure/connect-status.json
+- path: evidence/scenarios/http-batching-backpressure/connector-create.json
+- path: evidence/scenarios/http-batching-backpressure/fixture-requests.json
+- path: evidence/scenarios/http-batching-backpressure/result.json
+- path: evidence/scenarios/http-batching-backpressure/timeline.json
+- path: evidence/scenarios/http-connect-worker-recovery/connect-status.json
+- path: evidence/scenarios/http-connect-worker-recovery/connector-create.json
+- path: evidence/scenarios/http-connect-worker-recovery/fixture-requests.json
+- path: evidence/scenarios/http-connect-worker-recovery/result.json
+- path: evidence/scenarios/http-connect-worker-recovery/timeline.json
+- path: evidence/scenarios/http-data-mapping/connect-status.json
+- path: evidence/scenarios/http-data-mapping/connector-create.json
+- path: evidence/scenarios/http-data-mapping/fixture-requests.json
+- path: evidence/scenarios/http-data-mapping/result.json
+- path: evidence/scenarios/http-data-mapping/timeline.json
+- path: evidence/scenarios/http-delivery-ordering/connect-status.json
+- path: evidence/scenarios/http-delivery-ordering/connector-create.json
+- path: evidence/scenarios/http-delivery-ordering/fixture-requests.json
+- path: evidence/scenarios/http-delivery-ordering/result.json
+- path: evidence/scenarios/http-delivery-ordering/timeline.json
+- path: evidence/scenarios/http-error-retry-dlq/connect-status.json
+- path: evidence/scenarios/http-error-retry-dlq/connector-create.json
+- path: evidence/scenarios/http-error-retry-dlq/fixture-requests.json
+- path: evidence/scenarios/http-error-retry-dlq/result.json
+- path: evidence/scenarios/http-error-retry-dlq/timeline.json
+- path: evidence/scenarios/http-external-system-recovery/connect-status.json
+- path: evidence/scenarios/http-external-system-recovery/connector-create.json
+- path: evidence/scenarios/http-external-system-recovery/fixture-requests.json
+- path: evidence/scenarios/http-external-system-recovery/result.json
+- path: evidence/scenarios/http-external-system-recovery/timeline.json
+- path: evidence/scenarios/http-kafka-recovery/connect-status.json
+- path: evidence/scenarios/http-kafka-recovery/connector-create.json
+- path: evidence/scenarios/http-kafka-recovery/fixture-requests.json
+- path: evidence/scenarios/http-kafka-recovery/result.json
+- path: evidence/scenarios/http-kafka-recovery/timeline.json
+- path: evidence/scenarios/http-observability-operations/connect-status.json
+- path: evidence/scenarios/http-observability-operations/connector-create.json
+- path: evidence/scenarios/http-observability-operations/fixture-requests.json
+- path: evidence/scenarios/http-observability-operations/result.json
+- path: evidence/scenarios/http-observability-operations/timeline.json
+- path: evidence/scenarios/http-offset-recovery/connect-status.json
+- path: evidence/scenarios/http-offset-recovery/connector-create.json
+- path: evidence/scenarios/http-offset-recovery/fixture-requests.json
+- path: evidence/scenarios/http-offset-recovery/result.json
+- path: evidence/scenarios/http-offset-recovery/timeline.json
+- path: evidence/scenarios/http-schema-evolution/connect-status.json
+- path: evidence/scenarios/http-schema-evolution/connector-create.json
+- path: evidence/scenarios/http-schema-evolution/fixture-requests.json
+- path: evidence/scenarios/http-schema-evolution/result.json
+- path: evidence/scenarios/http-schema-evolution/timeline.json
+- path: evidence/scenarios/http-task-assignment/connect-status.json
+- path: evidence/scenarios/http-task-assignment/connector-create.json
+- path: evidence/scenarios/http-task-assignment/fixture-requests.json
+- path: evidence/scenarios/http-task-assignment/result.json
+- path: evidence/scenarios/http-task-assignment/timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/configdef.txt
+- path: evidence/static/connector-bytecode.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+issues: []
+project_fingerprint: null

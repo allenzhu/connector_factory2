@@ -1,0 +1,34 @@
+|  ???? JShell -- ?? 17.0.14
+|  ????????, ???: /help intro
+
+jshell> try {
+   ...>       Class<?> connectorClass = Class.forName("io.automq.connect.s3.S3SinkConnector");
+   ...>       Object connector = connectorClass.getDeclaredConstructor().newInstance();
+   ...>       System.out.println("connector=" + connectorClass.getName());
+   ...>       String version = (String) connectorClass.getMethod("version").invoke(connector);
+   ...>       if (!"12.1.13".equals(version)) { System.err.println("unexpected version: " + version); System.exit(1); }}
+   ...>       System.out.println("version=" + version);
+   ...>       Class<?> taskClass = (Class<?>) connectorClass.getMethod("taskClass").invoke(connector);
+   ...>       if (!"io.automq.connect.s3.S3SinkTask".equals(taskClass.getName())) { System.err.println("unexpected task class"); System.exit(1); }}
+   ...>       System.out.println("taskClass=" + taskClass.getName());
+   ...>       String[] required = {"io.automq.connect.s3.S3SinkTask", "io.automq.connect.s3.storage.S3Storage", "io.automq.connect.s3.format.bytearray.ByteArrayFormat", "io.automq.connect.s3.format.json.JsonFormat", "io.automq.connect.s3.format.avro.AvroFormat", "io.automq.connect.s3.format.parquet.ParquetFormat", "io.automq.connect.s3.format.bytearray.ByteArrayRecordWriterProvider", "io.automq.connect.storage.partitioner.DefaultPartitioner"};
+   ...>       for (String name : required) { Class<?> c = Class.forName(name); System.out.println("load=" + c.getName()); }}
+   ...>       String[] removed = {"io.confluent.connect.s3.S3SinkConnector", "io.confluent.connect.s3.S3SinkTask", "io.confluent.connect.s3.storage.S3Storage"};
+   ...>       for (String name : removed) { try { Class.forName(name); System.err.println("legacy entrypoint loaded: " + name); System.exit(1); }} catch (ClassNotFoundException expected) { System.out.println("legacy-unload=" + name); }} }}
+   ...>     }} catch (Throwable t) { t.printStackTrace(); System.exit(1); }connector=io.automq.connect.s3.S3SinkConnector
+version=12.1.13
+taskClass=io.automq.connect.s3.S3SinkTask
+load=io.automq.connect.s3.S3SinkTask
+load=io.automq.connect.s3.storage.S3Storage
+load=io.automq.connect.s3.format.bytearray.ByteArrayFormat
+load=io.automq.connect.s3.format.json.JsonFormat
+load=io.automq.connect.s3.format.avro.AvroFormat
+load=io.automq.connect.s3.format.parquet.ParquetFormat
+load=io.automq.connect.s3.format.bytearray.ByteArrayRecordWriterProvider
+load=io.automq.connect.storage.partitioner.DefaultPartitioner
+legacy-unload=io.confluent.connect.s3.S3SinkConnector
+legacy-unload=io.confluent.connect.s3.S3SinkTask
+legacy-unload=io.confluent.connect.s3.storage.S3Storage
+
+jshell> 
+command_exit_code=0

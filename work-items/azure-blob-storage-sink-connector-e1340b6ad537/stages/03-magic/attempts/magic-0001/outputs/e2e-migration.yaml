@@ -1,0 +1,100 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: e1340b6ad5375fa1eb8057b8feedfb9e2bc05892869f7b4d96fdf905bbe2c467
+baseline_scenario_ids:
+  - azure-basic-write
+  - azure-task-assignment
+  - azure-offset-recovery
+  - azure-delivery-ordering
+  - azure-error-retry-dlq
+  - azure-batching-backpressure
+  - azure-schema-evolution
+  - azure-observability-operations
+  - azure-external-system-recovery
+  - azure-connect-worker-recovery
+  - azure-kafka-recovery
+scenario_migrations:
+  - scenario_id: azure-basic-write
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - Connector 和 ByteArray Format 类名改为依据 original/rewritten runtime profile 选择迁移前或 io.automq 入口。
+      - 保留三条 UTF-8 记录的批量写入、顺序读取和精确断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - Connector 和 Format 类名改为依据 runtime profile 选择，并移除 rewritten 配置不再需要的 Confluent License 字段。
+      - 保留双分区、双 Task 和分区 Blob 名称断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - Connector 和 Format 类名改为依据 runtime profile 选择，并保持 Task 重启操作不变。
+      - 保留重启前后记录各出现一次且顺序一致的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-delivery-ordering
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - Connector 和 ByteArray Format 类名改为依据 runtime profile 选择。
+      - 保留单分区 first、second、third 的精确顺序断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-error-retry-dlq
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - JSON Format 改为依据 runtime profile 选择 io.confluent 或 io.automq 类名。
+      - 保留无效 JSON 进入 DLQ、有效 JSON 写入 Blob 的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-batching-backpressure
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - Connector 和 ByteArray Format 类名改为依据 runtime profile 选择。
+      - 保留 flush.size=3 前无 Blob、达到阈值后一次提交三条记录的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-schema-evolution
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - JSON Format 改为依据 runtime profile 选择 io.confluent 或 io.automq 类名。
+      - 保留两个 schema 版本及新增 label 字段的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-observability-operations
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - Connector 入口和运行时容器改为由 runtime profile 选择。
+      - 保留 REST 状态、worker 日志标识和 Blob 输出断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-external-system-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - Connector 和 Format 类名改为依据 runtime profile 选择。
+      - 保留 Azurite 暂停、恢复及待写记录最终落盘的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-connect-worker-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - rewritten profile 使用 Apache Kafka Connect 3.9.1，原始 profile 继续使用 Confluent 7.9.6。
+      - 保留 worker 重启、REST 映射端口刷新和重启前后记录各一次的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+  - scenario_id: azure-kafka-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    adaptations:
+      - Connector 和 Format 类名改为依据 runtime profile 选择。
+      - 保留 Kafka 暂停、恢复及恢复后记录最终写入 Blob 的断言。
+    evidence: [evidence/e2e/scenario-mapping.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

@@ -1,0 +1,61 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent                         [pom]
+[INFO] kafka-connect-gcs                                                  [jar]
+[INFO] distribution                                                       [pom]
+[INFO] gcs-sink-e2e                                                       [jar]
+[INFO] 
+[INFO] ----< io.automq.connect:google-cloud-storage-sink-connector-parent >----
+[INFO] Building google-cloud-storage-sink-connector-parent 11.0.20        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ google-cloud-storage-sink-connector-parent ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:google-cloud-storage-sink-connector-parent:11.0.20
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-gcs >-----------------
+[INFO] Building kafka-connect-gcs 11.0.20                                 [2/4]
+[INFO]   from kafka-connect-gcs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-gcs ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-gcs:11.0.20
+[INFO] 
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 11.0.20                                      [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:distribution:11.0.20
+[INFO] 
+[INFO] -------------------< io.automq.connect:gcs-sink-e2e >-------------------
+[INFO] Building gcs-sink-e2e 11.0.20                                      [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ gcs-sink-e2e ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [google-cloud-storage-sink-connector-parent] Resolving Poms...
+[INFO] Project [google-cloud-storage-sink-connector-parent] Parsing source files
+[INFO] Project [kafka-connect-gcs] Parsing source files
+[INFO] Project [distribution] Parsing source files
+[INFO] Project [gcs-sink-e2e] Parsing source files
+[INFO] Running recipe(s)...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for google-cloud-storage-sink-connector-parent 11.0.20:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent ......... SUCCESS [  0.413 s]
+[INFO] kafka-connect-gcs .................................. SUCCESS [  0.587 s]
+[INFO] distribution ....................................... SUCCESS [  0.023 s]
+[INFO] gcs-sink-e2e ....................................... SUCCESS [  8.686 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.828 s
+[INFO] Finished at: 2026-10-03T13:57:57+08:00
+[INFO] ------------------------------------------------------------------------

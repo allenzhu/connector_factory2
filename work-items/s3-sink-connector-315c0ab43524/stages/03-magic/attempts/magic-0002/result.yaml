@@ -1,0 +1,47 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: magic-0002
+stage: magic
+status: SUCCEEDED
+started_at: '2026-10-02T06:54:37.325699Z'
+finished_at: '2026-10-02T07:13:52.393414Z'
+summary: 源码恢复、依赖收敛、包迁移、行为基线迁移和工程构建均已完成。
+outputs:
+- path: outputs/analysis/compatibility.yaml
+  sha256: cd484b5905a7220b8c8ae81b38d9c777f0d96d9e75016e9733c74d482574c3af
+- path: outputs/analysis/component-map.yaml
+  sha256: b055051a44517d519dd40435fd66d3bfed3fd8cdc8612a81c57b8a397be4b30d
+- path: outputs/analysis/decompilation.yaml
+  sha256: 84f6403e5e82cdfc82e85aaf96569e3b32cc27868c0e2174b1213c3b63464e2f
+- path: outputs/analysis/dependencies.yaml
+  sha256: 7f0b1ef958a18be88fd7332fc353ee267c70b152ec7ff544d59abd951087497e
+- path: outputs/build-summary.yaml
+  sha256: 4cdb777fcc57226fec35b3346d0b1e05883f825d82a37ec0194f9471b7d0cc77
+- path: outputs/e2e-migration.yaml
+  sha256: cd244a5282139edcf9b35f81d2b23d4377dd5a48f6c3aa7b8c32ccaee46b2ea8
+- path: outputs/magic-summary.yaml
+  sha256: 3698725784eeb55c884f17181d68a79acbc634a963bd75bb6612351ca3ce72a4
+- path: outputs/project-fingerprint.txt
+  sha256: 5d1f61902f5fae727afa9de2e57430a465d050197762a571d6d44ac64b424b3a
+- path: outputs/project-manifest.yaml
+  sha256: 8911c49d0e390c98e5d667692927f84c0b19d04b296a90c95e0941ad54b56eeb
+evidence:
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/maven.log
+- path: evidence/build/openrewrite.log
+- path: evidence/build/rewrite.yml
+- path: evidence/compatibility/dynamic-references.txt
+- path: evidence/decompilation/kafka-connect-s3.txt
+- path: evidence/decompilation/kafka-connect-storage-common.txt
+- path: evidence/decompilation/kafka-connect-storage-core.txt
+- path: evidence/decompilation/kafka-connect-storage-format.txt
+- path: evidence/decompilation/kafka-connect-storage-partitioner.txt
+- path: evidence/dependencies/public-resolution.txt
+- path: evidence/dependencies/retained-usage.txt
+- path: evidence/e2e/all-scenarios.txt
+- path: evidence/e2e/migration.txt
+- path: evidence/source-verification.yaml
+- path: evidence/static/component-map.txt
+- path: evidence/static/package-migration.txt
+issues: []
+project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437

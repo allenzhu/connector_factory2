@@ -1,0 +1,69 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ HTTP Sink Connector                                         [pom]
+[INFO] HTTP Sink Connector source                                         [jar]
+[INFO] http-sink-connector-distribution                                   [jar]
+[INFO] HTTP Sink behavior tests                                           [jar]
+[INFO] 
+[INFO] ---------------< io.automq.connect:http-sink-connector >----------------
+[INFO] Building AutoMQ HTTP Sink Connector 1.7.14                         [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ http-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:http-sink-connector:1.7.14
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-http >----------------
+[INFO] Building HTTP Sink Connector source 1.7.14                         [2/4]
+[INFO]   from connector/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-http ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-http:1.7.14
+[INFO] 
+[INFO] ---------< io.automq.connect:http-sink-connector-distribution >---------
+[INFO] Building http-sink-connector-distribution 1.7.14                   [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ http-sink-connector-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:http-sink-connector-distribution:1.7.14
+[INFO] 
+[INFO] -------------< io.automq.connect:http-sink-connector-e2e >--------------
+[INFO] Building HTTP Sink behavior tests 1.7.14                           [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ http-sink-connector-e2e ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [AutoMQ HTTP Sink Connector] Resolving Poms...
+[INFO] Project [AutoMQ HTTP Sink Connector] Parsing source files
+[INFO] Project [HTTP Sink Connector source] Parsing source files
+[INFO] Project [http-sink-connector-distribution] Parsing source files
+[INFO] Project [HTTP Sink behavior tests] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/WriterUtil.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/http-sink-connector-9e31841a34a0/project/http-sink-connector/connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 10m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ HTTP Sink Connector 1.7.14:
+[INFO] 
+[INFO] AutoMQ HTTP Sink Connector ......................... SUCCESS [  0.357 s]
+[INFO] HTTP Sink Connector source ......................... SUCCESS [  0.123 s]
+[INFO] http-sink-connector-distribution ................... SUCCESS [  0.005 s]
+[INFO] HTTP Sink behavior tests ........................... SUCCESS [  7.141 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.720 s
+[INFO] Finished at: 2026-10-06T04:32:53+08:00
+[INFO] ------------------------------------------------------------------------
+
+EXIT_CODE=0

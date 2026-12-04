@@ -1,0 +1,552 @@
+{
+  "scenario_id" : "jms-source-schema-evolution",
+  "observed_at" : "2026-10-06T07:46:34.231641Z",
+  "schema_equal" : true,
+  "records" : [ {
+    "topic" : "jms-source-schema-evolution",
+    "partition" : 0,
+    "offset" : 0,
+    "key" : {
+      "schema" : {
+        "type" : "struct",
+        "fields" : [ {
+          "type" : "string",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSMessageID() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSMessageID()>`_.",
+          "field" : "messageID"
+        } ],
+        "optional" : false,
+        "name" : "io.automq.connect.jms.Key",
+        "doc" : "This schema is used to store the incoming MessageID on the message interface. This will ensure that when that if the same message id arrives it will end up in the same partition. In practice this should never occur."
+      },
+      "payload" : {
+        "messageID" : "ID:jiedeMacBook-Pro-2.local-62734-1791272772043-13:1:1:1:1"
+      }
+    },
+    "value" : {
+      "schema" : {
+        "type" : "struct",
+        "fields" : [ {
+          "type" : "string",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSMessageID() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSMessageID()>`_.",
+          "field" : "messageID"
+        }, {
+          "type" : "string",
+          "optional" : false,
+          "doc" : "This field stores the type of message that was received. This corresponds to the subinterfaces of `Message <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html>`_. `BytesMessage <http://docs.oracle.com/javaee/6/api/javax/jms/BytesMessage.html>`_ = `bytes`, `MapMessage <http://docs.oracle.com/javaee/6/api/javax/jms/MapMessage.html>`_ = `map`, `ObjectMessage <http://docs.oracle.com/javaee/6/api/javax/jms/ObjectMessage.html>`_ = `object`, `StreamMessage <http://docs.oracle.com/javaee/6/api/javax/jms/StreamMessage.html>`_ = `stream` and `TextMessage <http://docs.oracle.com/javaee/6/api/javax/jms/TextMessage.html>`_ = `text`. The corresponding field will be populated with the values from the respective Message subinterface.",
+          "field" : "messageType"
+        }, {
+          "type" : "int64",
+          "optional" : false,
+          "doc" : "Data from the `getJMSTimestamp() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSTimestamp()>`_ method.",
+          "field" : "timestamp"
+        }, {
+          "type" : "int32",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSDeliveryMode() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSDeliveryMode()>`_.",
+          "field" : "deliveryMode"
+        }, {
+          "type" : "string",
+          "optional" : true,
+          "doc" : "This field stores the value of `Message.getJMSCorrelationID() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSCorrelationID()>`_.",
+          "field" : "correlationID"
+        }, {
+          "type" : "struct",
+          "fields" : [ {
+            "type" : "string",
+            "optional" : false,
+            "doc" : "The type of JMS Destination, and either ``queue`` or ``topic``.",
+            "field" : "destinationType"
+          }, {
+            "type" : "string",
+            "optional" : false,
+            "doc" : "The name of the destination. This will be the value of `Queue.getQueueName() <http://docs.oracle.com/javaee/6/api/javax/jms/Queue.html#getQueueName()>`_ or `Topic.getTopicName() <http://docs.oracle.com/javaee/6/api/javax/jms/Topic.html#getTopicName()>`_.",
+            "field" : "name"
+          } ],
+          "optional" : true,
+          "name" : "io.automq.connect.jms.Destination",
+          "doc" : "This schema is used to represent a JMS Destination, and is either `queue <http://docs.oracle.com/javaee/6/api/javax/jms/Queue.html>`_ or `topic <http://docs.oracle.com/javaee/6/api/javax/jms/Topic.html>`_.",
+          "field" : "replyTo"
+        }, {
+          "type" : "struct",
+          "fields" : [ {
+            "type" : "string",
+            "optional" : false,
+            "doc" : "The type of JMS Destination, and either ``queue`` or ``topic``.",
+            "field" : "destinationType"
+          }, {
+            "type" : "string",
+            "optional" : false,
+            "doc" : "The name of the destination. This will be the value of `Queue.getQueueName() <http://docs.oracle.com/javaee/6/api/javax/jms/Queue.html#getQueueName()>`_ or `Topic.getTopicName() <http://docs.oracle.com/javaee/6/api/javax/jms/Topic.html#getTopicName()>`_.",
+            "field" : "name"
+          } ],
+          "optional" : true,
+          "name" : "io.automq.connect.jms.Destination",
+          "doc" : "This schema is used to represent a JMS Destination, and is either `queue <http://docs.oracle.com/javaee/6/api/javax/jms/Queue.html>`_ or `topic <http://docs.oracle.com/javaee/6/api/javax/jms/Topic.html>`_.",
+          "field" : "destination"
+        }, {
+          "type" : "boolean",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSRedelivered() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSRedelivered()>`_.",
+          "field" : "redelivered"
+        }, {
+          "type" : "string",
+          "optional" : true,
+          "doc" : "This field stores the value of `Message.getJMSType() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSType()>`_.",
+          "field" : "type"
+        }, {
+          "type" : "int64",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSExpiration() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSExpiration()>`_.",
+          "field" : "expiration"
+        }, {
+          "type" : "int32",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSPriority() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSPriority()>`_.",
+          "field" : "priority"
+        }, {
+          "type" : "map",
+          "keys" : {
+            "type" : "string",
+            "optional" : false
+          },
+          "values" : {
+            "type" : "struct",
+            "fields" : [ {
+              "type" : "string",
+              "optional" : false,
+              "doc" : "The java type of the property on the Message. One of ``boolean``, ``byte``, ``short``, ``integer``, ``long``, ``float``, ``double``, or ``string``, or ``null-value``.",
+              "field" : "propertyType"
+            }, {
+              "type" : "boolean",
+              "optional" : true,
+              "doc" : "The value stored as a boolean. Null unless ``propertyType`` is set to ``boolean``.",
+              "field" : "boolean"
+            }, {
+              "type" : "int8",
+              "optional" : true,
+              "doc" : "The value stored as a byte. Null unless ``propertyType`` is set to ``byte``.",
+              "field" : "byte"
+            }, {
+              "type" : "int16",
+              "optional" : true,
+              "doc" : "The value stored as a short. Null unless ``propertyType`` is set to ``short``.",
+              "field" : "short"
+            }, {
+              "type" : "int32",
+              "optional" : true,
+              "doc" : "The value stored as a integer. Null unless ``propertyType`` is set to ``integer``.",
+              "field" : "integer"
+            }, {
+              "type" : "int64",
+              "optional" : true,
+              "doc" : "The value stored as a long. Null unless ``propertyType`` is set to ``long``.",
+              "field" : "long"
+            }, {
+              "type" : "float",
+              "optional" : true,
+              "doc" : "The value stored as a float. Null unless ``propertyType`` is set to ``float``.",
+              "field" : "float"
+            }, {
+              "type" : "double",
+              "optional" : true,
+              "doc" : "The value stored as a double. Null unless ``propertyType`` is set to ``double``.",
+              "field" : "double"
+            }, {
+              "type" : "string",
+              "optional" : true,
+              "doc" : "The value stored as a string. Null unless ``propertyType`` is set to ``string``.",
+              "field" : "string"
+            }, {
+              "type" : "bytes",
+              "optional" : true,
+              "doc" : "The value stored as a byte[]. Null unless ``propertyType`` is set to ``bytes``.",
+              "field" : "bytes"
+            } ],
+            "optional" : false,
+            "name" : "io.automq.connect.jms.PropertyValue",
+            "doc" : "This schema is used to store the data that is found in the properties of the message. To ensure that the proper type mappings are preserved field ``propertyType`` stores the value type for the field. The corresponding field in the schema will contain the data for the property. This ensures that the data is retrievable as the type returned by `Message.getObjectProperty() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getObjectProperty(java.lang.String)>`_."
+          },
+          "optional" : false,
+          "doc" : "This field stores the data from all of the properties for the Message indexed by their propertyName.",
+          "field" : "properties"
+        }, {
+          "type" : "bytes",
+          "optional" : true,
+          "doc" : "This field stores the value from `BytesMessage.html.readBytes(byte[]) <http://docs.oracle.com/javaee/6/api/javax/jms/BytesMessage.html#readBytes(byte[])>`_.",
+          "field" : "bytes"
+        }, {
+          "type" : "map",
+          "keys" : {
+            "type" : "string",
+            "optional" : false
+          },
+          "values" : {
+            "type" : "struct",
+            "fields" : [ {
+              "type" : "string",
+              "optional" : false,
+              "doc" : "The java type of the property on the Message. One of ``boolean``, ``byte``, ``short``, ``integer``, ``long``, ``float``, ``double``, or ``string``, or ``null-value``.",
+              "field" : "propertyType"
+            }, {
+              "type" : "boolean",
+              "optional" : true,
+              "doc" : "The value stored as a boolean. Null unless ``propertyType`` is set to ``boolean``.",
+              "field" : "boolean"
+            }, {
+              "type" : "int8",
+              "optional" : true,
+              "doc" : "The value stored as a byte. Null unless ``propertyType`` is set to ``byte``.",
+              "field" : "byte"
+            }, {
+              "type" : "int16",
+              "optional" : true,
+              "doc" : "The value stored as a short. Null unless ``propertyType`` is set to ``short``.",
+              "field" : "short"
+            }, {
+              "type" : "int32",
+              "optional" : true,
+              "doc" : "The value stored as a integer. Null unless ``propertyType`` is set to ``integer``.",
+              "field" : "integer"
+            }, {
+              "type" : "int64",
+              "optional" : true,
+              "doc" : "The value stored as a long. Null unless ``propertyType`` is set to ``long``.",
+              "field" : "long"
+            }, {
+              "type" : "float",
+              "optional" : true,
+              "doc" : "The value stored as a float. Null unless ``propertyType`` is set to ``float``.",
+              "field" : "float"
+            }, {
+              "type" : "double",
+              "optional" : true,
+              "doc" : "The value stored as a double. Null unless ``propertyType`` is set to ``double``.",
+              "field" : "double"
+            }, {
+              "type" : "string",
+              "optional" : true,
+              "doc" : "The value stored as a string. Null unless ``propertyType`` is set to ``string``.",
+              "field" : "string"
+            }, {
+              "type" : "bytes",
+              "optional" : true,
+              "doc" : "The value stored as a byte[]. Null unless ``propertyType`` is set to ``bytes``.",
+              "field" : "bytes"
+            } ],
+            "optional" : false,
+            "name" : "io.automq.connect.jms.PropertyValue",
+            "doc" : "This schema is used to store the data that is found in the properties of the message. To ensure that the proper type mappings are preserved field ``propertyType`` stores the value type for the field. The corresponding field in the schema will contain the data for the property. This ensures that the data is retrievable as the type returned by `Message.getObjectProperty() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getObjectProperty(java.lang.String)>`_."
+          },
+          "optional" : true,
+          "doc" : "This field stores the data from all of the map entries returned from `MapMessage.getMapNames() <http://docs.oracle.com/javaee/6/api/javax/jms/MapMessage.html#getMapNames()>`_ for the Message indexed by their key.",
+          "field" : "map"
+        }, {
+          "type" : "string",
+          "optional" : true,
+          "doc" : "This field stores the value from `TextMessage.html.getText() <http://docs.oracle.com/javaee/6/api/javax/jms/TextMessage.html#getText()>`_.",
+          "field" : "text"
+        } ],
+        "optional" : false,
+        "name" : "io.automq.connect.jms.Value",
+        "doc" : "This schema is used to store the value of the JMS message."
+      },
+      "payload" : {
+        "messageID" : "ID:jiedeMacBook-Pro-2.local-62734-1791272772043-13:1:1:1:1",
+        "messageType" : "text",
+        "timestamp" : 1791272791035,
+        "deliveryMode" : 2,
+        "correlationID" : null,
+        "replyTo" : null,
+        "destination" : {
+          "destinationType" : "queue",
+          "name" : "evaluate.jms.source.schema.evolution"
+        },
+        "redelivered" : false,
+        "type" : null,
+        "expiration" : 0,
+        "priority" : 4,
+        "properties" : { },
+        "bytes" : null,
+        "map" : null,
+        "text" : "schema-text"
+      }
+    },
+    "key_base64" : "eyJzY2hlbWEiOnsidHlwZSI6InN0cnVjdCIsImZpZWxkcyI6W3sidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU01lc3NhZ2VJRCgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldEpNU01lc3NhZ2VJRCgpPmBfLiIsImZpZWxkIjoibWVzc2FnZUlEIn1dLCJvcHRpb25hbCI6ZmFsc2UsIm5hbWUiOiJpby5hdXRvbXEuY29ubmVjdC5qbXMuS2V5IiwiZG9jIjoiVGhpcyBzY2hlbWEgaXMgdXNlZCB0byBzdG9yZSB0aGUgaW5jb21pbmcgTWVzc2FnZUlEIG9uIHRoZSBtZXNzYWdlIGludGVyZmFjZS4gVGhpcyB3aWxsIGVuc3VyZSB0aGF0IHdoZW4gdGhhdCBpZiB0aGUgc2FtZSBtZXNzYWdlIGlkIGFycml2ZXMgaXQgd2lsbCBlbmQgdXAgaW4gdGhlIHNhbWUgcGFydGl0aW9uLiBJbiBwcmFjdGljZSB0aGlzIHNob3VsZCBuZXZlciBvY2N1ci4ifSwicGF5bG9hZCI6eyJtZXNzYWdlSUQiOiJJRDpqaWVkZU1hY0Jvb2stUHJvLTIubG9jYWwtNjI3MzQtMTc5MTI3Mjc3MjA0My0xMzoxOjE6MToxIn19",
+    "value_base64" : "eyJzY2hlbWEiOnsidHlwZSI6InN0cnVjdCIsImZpZWxkcyI6W3sidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU01lc3NhZ2VJRCgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldEpNU01lc3NhZ2VJRCgpPmBfLiIsImZpZWxkIjoibWVzc2FnZUlEIn0seyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOmZhbHNlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdHlwZSBvZiBtZXNzYWdlIHRoYXQgd2FzIHJlY2VpdmVkLiBUaGlzIGNvcnJlc3BvbmRzIHRvIHRoZSBzdWJpbnRlcmZhY2VzIG9mIGBNZXNzYWdlIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sPmBfLiBgQnl0ZXNNZXNzYWdlIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvQnl0ZXNNZXNzYWdlLmh0bWw+YF8gPSBgYnl0ZXNgLCBgTWFwTWVzc2FnZSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL01hcE1lc3NhZ2UuaHRtbD5gXyA9IGBtYXBgLCBgT2JqZWN0TWVzc2FnZSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL09iamVjdE1lc3NhZ2UuaHRtbD5gXyA9IGBvYmplY3RgLCBgU3RyZWFtTWVzc2FnZSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL1N0cmVhbU1lc3NhZ2UuaHRtbD5gXyA9IGBzdHJlYW1gIGFuZCBgVGV4dE1lc3NhZ2UgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9UZXh0TWVzc2FnZS5odG1sPmBfID0gYHRleHRgLiBUaGUgY29ycmVzcG9uZGluZyBmaWVsZCB3aWxsIGJlIHBvcHVsYXRlZCB3aXRoIHRoZSB2YWx1ZXMgZnJvbSB0aGUgcmVzcGVjdGl2ZSBNZXNzYWdlIHN1YmludGVyZmFjZS4iLCJmaWVsZCI6Im1lc3NhZ2VUeXBlIn0seyJ0eXBlIjoiaW50NjQiLCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IkRhdGEgZnJvbSB0aGUgYGdldEpNU1RpbWVzdGFtcCgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldEpNU1RpbWVzdGFtcCgpPmBfIG1ldGhvZC4iLCJmaWVsZCI6InRpbWVzdGFtcCJ9LHsidHlwZSI6ImludDMyIiwib3B0aW9uYWwiOmZhbHNlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdmFsdWUgb2YgYE1lc3NhZ2UuZ2V0Sk1TRGVsaXZlcnlNb2RlKCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9NZXNzYWdlLmh0bWwjZ2V0Sk1TRGVsaXZlcnlNb2RlKCk+YF8uIiwiZmllbGQiOiJkZWxpdmVyeU1vZGUifSx7InR5cGUiOiJzdHJpbmciLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU0NvcnJlbGF0aW9uSUQoKSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL01lc3NhZ2UuaHRtbCNnZXRKTVNDb3JyZWxhdGlvbklEKCk+YF8uIiwiZmllbGQiOiJjb3JyZWxhdGlvbklEIn0seyJ0eXBlIjoic3RydWN0IiwiZmllbGRzIjpbeyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOmZhbHNlLCJkb2MiOiJUaGUgdHlwZSBvZiBKTVMgRGVzdGluYXRpb24sIGFuZCBlaXRoZXIgYGBxdWV1ZWBgIG9yIGBgdG9waWNgYC4iLCJmaWVsZCI6ImRlc3RpbmF0aW9uVHlwZSJ9LHsidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhlIG5hbWUgb2YgdGhlIGRlc3RpbmF0aW9uLiBUaGlzIHdpbGwgYmUgdGhlIHZhbHVlIG9mIGBRdWV1ZS5nZXRRdWV1ZU5hbWUoKSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL1F1ZXVlLmh0bWwjZ2V0UXVldWVOYW1lKCk+YF8gb3IgYFRvcGljLmdldFRvcGljTmFtZSgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvVG9waWMuaHRtbCNnZXRUb3BpY05hbWUoKT5gXy4iLCJmaWVsZCI6Im5hbWUifV0sIm9wdGlvbmFsIjp0cnVlLCJuYW1lIjoiaW8uYXV0b21xLmNvbm5lY3Quam1zLkRlc3RpbmF0aW9uIiwiZG9jIjoiVGhpcyBzY2hlbWEgaXMgdXNlZCB0byByZXByZXNlbnQgYSBKTVMgRGVzdGluYXRpb24sIGFuZCBpcyBlaXRoZXIgYHF1ZXVlIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvUXVldWUuaHRtbD5gXyBvciBgdG9waWMgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9Ub3BpYy5odG1sPmBfLiIsImZpZWxkIjoicmVwbHlUbyJ9LHsidHlwZSI6InN0cnVjdCIsImZpZWxkcyI6W3sidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhlIHR5cGUgb2YgSk1TIERlc3RpbmF0aW9uLCBhbmQgZWl0aGVyIGBgcXVldWVgYCBvciBgYHRvcGljYGAuIiwiZmllbGQiOiJkZXN0aW5hdGlvblR5cGUifSx7InR5cGUiOiJzdHJpbmciLCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IlRoZSBuYW1lIG9mIHRoZSBkZXN0aW5hdGlvbi4gVGhpcyB3aWxsIGJlIHRoZSB2YWx1ZSBvZiBgUXVldWUuZ2V0UXVldWVOYW1lKCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9RdWV1ZS5odG1sI2dldFF1ZXVlTmFtZSgpPmBfIG9yIGBUb3BpYy5nZXRUb3BpY05hbWUoKSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL1RvcGljLmh0bWwjZ2V0VG9waWNOYW1lKCk+YF8uIiwiZmllbGQiOiJuYW1lIn1dLCJvcHRpb25hbCI6dHJ1ZSwibmFtZSI6ImlvLmF1dG9tcS5jb25uZWN0Lmptcy5EZXN0aW5hdGlvbiIsImRvYyI6IlRoaXMgc2NoZW1hIGlzIHVzZWQgdG8gcmVwcmVzZW50IGEgSk1TIERlc3RpbmF0aW9uLCBhbmQgaXMgZWl0aGVyIGBxdWV1ZSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL1F1ZXVlLmh0bWw+YF8gb3IgYHRvcGljIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvVG9waWMuaHRtbD5gXy4iLCJmaWVsZCI6ImRlc3RpbmF0aW9uIn0seyJ0eXBlIjoiYm9vbGVhbiIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU1JlZGVsaXZlcmVkKCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9NZXNzYWdlLmh0bWwjZ2V0Sk1TUmVkZWxpdmVyZWQoKT5gXy4iLCJmaWVsZCI6InJlZGVsaXZlcmVkIn0seyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoaXMgZmllbGQgc3RvcmVzIHRoZSB2YWx1ZSBvZiBgTWVzc2FnZS5nZXRKTVNUeXBlKCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9NZXNzYWdlLmh0bWwjZ2V0Sk1TVHlwZSgpPmBfLiIsImZpZWxkIjoidHlwZSJ9LHsidHlwZSI6ImludDY0Iiwib3B0aW9uYWwiOmZhbHNlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdmFsdWUgb2YgYE1lc3NhZ2UuZ2V0Sk1TRXhwaXJhdGlvbigpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldEpNU0V4cGlyYXRpb24oKT5gXy4iLCJmaWVsZCI6ImV4cGlyYXRpb24ifSx7InR5cGUiOiJpbnQzMiIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU1ByaW9yaXR5KCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9NZXNzYWdlLmh0bWwjZ2V0Sk1TUHJpb3JpdHkoKT5gXy4iLCJmaWVsZCI6InByaW9yaXR5In0seyJ0eXBlIjoibWFwIiwia2V5cyI6eyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOmZhbHNlfSwidmFsdWVzIjp7InR5cGUiOiJzdHJ1Y3QiLCJmaWVsZHMiOlt7InR5cGUiOiJzdHJpbmciLCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IlRoZSBqYXZhIHR5cGUgb2YgdGhlIHByb3BlcnR5IG9uIHRoZSBNZXNzYWdlLiBPbmUgb2YgYGBib29sZWFuYGAsIGBgYnl0ZWBgLCBgYHNob3J0YGAsIGBgaW50ZWdlcmBgLCBgYGxvbmdgYCwgYGBmbG9hdGBgLCBgYGRvdWJsZWBgLCBvciBgYHN0cmluZ2BgLCBvciBgYG51bGwtdmFsdWVgYC4iLCJmaWVsZCI6InByb3BlcnR5VHlwZSJ9LHsidHlwZSI6ImJvb2xlYW4iLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJvb2xlYW4uIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgYm9vbGVhbmBgLiIsImZpZWxkIjoiYm9vbGVhbiJ9LHsidHlwZSI6ImludDgiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJ5dGUuIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgYnl0ZWBgLiIsImZpZWxkIjoiYnl0ZSJ9LHsidHlwZSI6ImludDE2Iiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoZSB2YWx1ZSBzdG9yZWQgYXMgYSBzaG9ydC4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBzaG9ydGBgLiIsImZpZWxkIjoic2hvcnQifSx7InR5cGUiOiJpbnQzMiIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGUgdmFsdWUgc3RvcmVkIGFzIGEgaW50ZWdlci4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBpbnRlZ2VyYGAuIiwiZmllbGQiOiJpbnRlZ2VyIn0seyJ0eXBlIjoiaW50NjQiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGxvbmcuIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgbG9uZ2BgLiIsImZpZWxkIjoibG9uZyJ9LHsidHlwZSI6ImZsb2F0Iiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoZSB2YWx1ZSBzdG9yZWQgYXMgYSBmbG9hdC4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBmbG9hdGBgLiIsImZpZWxkIjoiZmxvYXQifSx7InR5cGUiOiJkb3VibGUiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGRvdWJsZS4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBkb3VibGVgYC4iLCJmaWVsZCI6ImRvdWJsZSJ9LHsidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGUgdmFsdWUgc3RvcmVkIGFzIGEgc3RyaW5nLiBOdWxsIHVubGVzcyBgYHByb3BlcnR5VHlwZWBgIGlzIHNldCB0byBgYHN0cmluZ2BgLiIsImZpZWxkIjoic3RyaW5nIn0seyJ0eXBlIjoiYnl0ZXMiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJ5dGVbXS4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBieXRlc2BgLiIsImZpZWxkIjoiYnl0ZXMifV0sIm9wdGlvbmFsIjpmYWxzZSwibmFtZSI6ImlvLmF1dG9tcS5jb25uZWN0Lmptcy5Qcm9wZXJ0eVZhbHVlIiwiZG9jIjoiVGhpcyBzY2hlbWEgaXMgdXNlZCB0byBzdG9yZSB0aGUgZGF0YSB0aGF0IGlzIGZvdW5kIGluIHRoZSBwcm9wZXJ0aWVzIG9mIHRoZSBtZXNzYWdlLiBUbyBlbnN1cmUgdGhhdCB0aGUgcHJvcGVyIHR5cGUgbWFwcGluZ3MgYXJlIHByZXNlcnZlZCBmaWVsZCBgYHByb3BlcnR5VHlwZWBgIHN0b3JlcyB0aGUgdmFsdWUgdHlwZSBmb3IgdGhlIGZpZWxkLiBUaGUgY29ycmVzcG9uZGluZyBmaWVsZCBpbiB0aGUgc2NoZW1hIHdpbGwgY29udGFpbiB0aGUgZGF0YSBmb3IgdGhlIHByb3BlcnR5LiBUaGlzIGVuc3VyZXMgdGhhdCB0aGUgZGF0YSBpcyByZXRyaWV2YWJsZSBhcyB0aGUgdHlwZSByZXR1cm5lZCBieSBgTWVzc2FnZS5nZXRPYmplY3RQcm9wZXJ0eSgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldE9iamVjdFByb3BlcnR5KGphdmEubGFuZy5TdHJpbmcpPmBfLiJ9LCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IlRoaXMgZmllbGQgc3RvcmVzIHRoZSBkYXRhIGZyb20gYWxsIG9mIHRoZSBwcm9wZXJ0aWVzIGZvciB0aGUgTWVzc2FnZSBpbmRleGVkIGJ5IHRoZWlyIHByb3BlcnR5TmFtZS4iLCJmaWVsZCI6InByb3BlcnRpZXMifSx7InR5cGUiOiJieXRlcyIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdmFsdWUgZnJvbSBgQnl0ZXNNZXNzYWdlLmh0bWwucmVhZEJ5dGVzKGJ5dGVbXSkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9CeXRlc01lc3NhZ2UuaHRtbCNyZWFkQnl0ZXMoYnl0ZVtdKT5gXy4iLCJmaWVsZCI6ImJ5dGVzIn0seyJ0eXBlIjoibWFwIiwia2V5cyI6eyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOmZhbHNlfSwidmFsdWVzIjp7InR5cGUiOiJzdHJ1Y3QiLCJmaWVsZHMiOlt7InR5cGUiOiJzdHJpbmciLCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IlRoZSBqYXZhIHR5cGUgb2YgdGhlIHByb3BlcnR5IG9uIHRoZSBNZXNzYWdlLiBPbmUgb2YgYGBib29sZWFuYGAsIGBgYnl0ZWBgLCBgYHNob3J0YGAsIGBgaW50ZWdlcmBgLCBgYGxvbmdgYCwgYGBmbG9hdGBgLCBgYGRvdWJsZWBgLCBvciBgYHN0cmluZ2BgLCBvciBgYG51bGwtdmFsdWVgYC4iLCJmaWVsZCI6InByb3BlcnR5VHlwZSJ9LHsidHlwZSI6ImJvb2xlYW4iLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJvb2xlYW4uIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgYm9vbGVhbmBgLiIsImZpZWxkIjoiYm9vbGVhbiJ9LHsidHlwZSI6ImludDgiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJ5dGUuIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgYnl0ZWBgLiIsImZpZWxkIjoiYnl0ZSJ9LHsidHlwZSI6ImludDE2Iiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoZSB2YWx1ZSBzdG9yZWQgYXMgYSBzaG9ydC4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBzaG9ydGBgLiIsImZpZWxkIjoic2hvcnQifSx7InR5cGUiOiJpbnQzMiIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGUgdmFsdWUgc3RvcmVkIGFzIGEgaW50ZWdlci4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBpbnRlZ2VyYGAuIiwiZmllbGQiOiJpbnRlZ2VyIn0seyJ0eXBlIjoiaW50NjQiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGxvbmcuIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgbG9uZ2BgLiIsImZpZWxkIjoibG9uZyJ9LHsidHlwZSI6ImZsb2F0Iiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoZSB2YWx1ZSBzdG9yZWQgYXMgYSBmbG9hdC4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBmbG9hdGBgLiIsImZpZWxkIjoiZmxvYXQifSx7InR5cGUiOiJkb3VibGUiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGRvdWJsZS4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBkb3VibGVgYC4iLCJmaWVsZCI6ImRvdWJsZSJ9LHsidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGUgdmFsdWUgc3RvcmVkIGFzIGEgc3RyaW5nLiBOdWxsIHVubGVzcyBgYHByb3BlcnR5VHlwZWBgIGlzIHNldCB0byBgYHN0cmluZ2BgLiIsImZpZWxkIjoic3RyaW5nIn0seyJ0eXBlIjoiYnl0ZXMiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJ5dGVbXS4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBieXRlc2BgLiIsImZpZWxkIjoiYnl0ZXMifV0sIm9wdGlvbmFsIjpmYWxzZSwibmFtZSI6ImlvLmF1dG9tcS5jb25uZWN0Lmptcy5Qcm9wZXJ0eVZhbHVlIiwiZG9jIjoiVGhpcyBzY2hlbWEgaXMgdXNlZCB0byBzdG9yZSB0aGUgZGF0YSB0aGF0IGlzIGZvdW5kIGluIHRoZSBwcm9wZXJ0aWVzIG9mIHRoZSBtZXNzYWdlLiBUbyBlbnN1cmUgdGhhdCB0aGUgcHJvcGVyIHR5cGUgbWFwcGluZ3MgYXJlIHByZXNlcnZlZCBmaWVsZCBgYHByb3BlcnR5VHlwZWBgIHN0b3JlcyB0aGUgdmFsdWUgdHlwZSBmb3IgdGhlIGZpZWxkLiBUaGUgY29ycmVzcG9uZGluZyBmaWVsZCBpbiB0aGUgc2NoZW1hIHdpbGwgY29udGFpbiB0aGUgZGF0YSBmb3IgdGhlIHByb3BlcnR5LiBUaGlzIGVuc3VyZXMgdGhhdCB0aGUgZGF0YSBpcyByZXRyaWV2YWJsZSBhcyB0aGUgdHlwZSByZXR1cm5lZCBieSBgTWVzc2FnZS5nZXRPYmplY3RQcm9wZXJ0eSgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldE9iamVjdFByb3BlcnR5KGphdmEubGFuZy5TdHJpbmcpPmBfLiJ9LCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIGRhdGEgZnJvbSBhbGwgb2YgdGhlIG1hcCBlbnRyaWVzIHJldHVybmVkIGZyb20gYE1hcE1lc3NhZ2UuZ2V0TWFwTmFtZXMoKSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL01hcE1lc3NhZ2UuaHRtbCNnZXRNYXBOYW1lcygpPmBfIGZvciB0aGUgTWVzc2FnZSBpbmRleGVkIGJ5IHRoZWlyIGtleS4iLCJmaWVsZCI6Im1hcCJ9LHsidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdmFsdWUgZnJvbSBgVGV4dE1lc3NhZ2UuaHRtbC5nZXRUZXh0KCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9UZXh0TWVzc2FnZS5odG1sI2dldFRleHQoKT5gXy4iLCJmaWVsZCI6InRleHQifV0sIm9wdGlvbmFsIjpmYWxzZSwibmFtZSI6ImlvLmF1dG9tcS5jb25uZWN0Lmptcy5WYWx1ZSIsImRvYyI6IlRoaXMgc2NoZW1hIGlzIHVzZWQgdG8gc3RvcmUgdGhlIHZhbHVlIG9mIHRoZSBKTVMgbWVzc2FnZS4ifSwicGF5bG9hZCI6eyJtZXNzYWdlSUQiOiJJRDpqaWVkZU1hY0Jvb2stUHJvLTIubG9jYWwtNjI3MzQtMTc5MTI3Mjc3MjA0My0xMzoxOjE6MToxIiwibWVzc2FnZVR5cGUiOiJ0ZXh0IiwidGltZXN0YW1wIjoxNzkxMjcyNzkxMDM1LCJkZWxpdmVyeU1vZGUiOjIsImNvcnJlbGF0aW9uSUQiOm51bGwsInJlcGx5VG8iOm51bGwsImRlc3RpbmF0aW9uIjp7ImRlc3RpbmF0aW9uVHlwZSI6InF1ZXVlIiwibmFtZSI6ImV2YWx1YXRlLmptcy5zb3VyY2Uuc2NoZW1hLmV2b2x1dGlvbiJ9LCJyZWRlbGl2ZXJlZCI6ZmFsc2UsInR5cGUiOm51bGwsImV4cGlyYXRpb24iOjAsInByaW9yaXR5Ijo0LCJwcm9wZXJ0aWVzIjp7fSwiYnl0ZXMiOm51bGwsIm1hcCI6bnVsbCwidGV4dCI6InNjaGVtYS10ZXh0In19"
+  }, {
+    "topic" : "jms-source-schema-evolution",
+    "partition" : 0,
+    "offset" : 1,
+    "key" : {
+      "schema" : {
+        "type" : "struct",
+        "fields" : [ {
+          "type" : "string",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSMessageID() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSMessageID()>`_.",
+          "field" : "messageID"
+        } ],
+        "optional" : false,
+        "name" : "io.automq.connect.jms.Key",
+        "doc" : "This schema is used to store the incoming MessageID on the message interface. This will ensure that when that if the same message id arrives it will end up in the same partition. In practice this should never occur."
+      },
+      "payload" : {
+        "messageID" : "ID:jiedeMacBook-Pro-2.local-62734-1791272772043-15:1:1:1:1"
+      }
+    },
+    "value" : {
+      "schema" : {
+        "type" : "struct",
+        "fields" : [ {
+          "type" : "string",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSMessageID() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSMessageID()>`_.",
+          "field" : "messageID"
+        }, {
+          "type" : "string",
+          "optional" : false,
+          "doc" : "This field stores the type of message that was received. This corresponds to the subinterfaces of `Message <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html>`_. `BytesMessage <http://docs.oracle.com/javaee/6/api/javax/jms/BytesMessage.html>`_ = `bytes`, `MapMessage <http://docs.oracle.com/javaee/6/api/javax/jms/MapMessage.html>`_ = `map`, `ObjectMessage <http://docs.oracle.com/javaee/6/api/javax/jms/ObjectMessage.html>`_ = `object`, `StreamMessage <http://docs.oracle.com/javaee/6/api/javax/jms/StreamMessage.html>`_ = `stream` and `TextMessage <http://docs.oracle.com/javaee/6/api/javax/jms/TextMessage.html>`_ = `text`. The corresponding field will be populated with the values from the respective Message subinterface.",
+          "field" : "messageType"
+        }, {
+          "type" : "int64",
+          "optional" : false,
+          "doc" : "Data from the `getJMSTimestamp() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSTimestamp()>`_ method.",
+          "field" : "timestamp"
+        }, {
+          "type" : "int32",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSDeliveryMode() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSDeliveryMode()>`_.",
+          "field" : "deliveryMode"
+        }, {
+          "type" : "string",
+          "optional" : true,
+          "doc" : "This field stores the value of `Message.getJMSCorrelationID() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSCorrelationID()>`_.",
+          "field" : "correlationID"
+        }, {
+          "type" : "struct",
+          "fields" : [ {
+            "type" : "string",
+            "optional" : false,
+            "doc" : "The type of JMS Destination, and either ``queue`` or ``topic``.",
+            "field" : "destinationType"
+          }, {
+            "type" : "string",
+            "optional" : false,
+            "doc" : "The name of the destination. This will be the value of `Queue.getQueueName() <http://docs.oracle.com/javaee/6/api/javax/jms/Queue.html#getQueueName()>`_ or `Topic.getTopicName() <http://docs.oracle.com/javaee/6/api/javax/jms/Topic.html#getTopicName()>`_.",
+            "field" : "name"
+          } ],
+          "optional" : true,
+          "name" : "io.automq.connect.jms.Destination",
+          "doc" : "This schema is used to represent a JMS Destination, and is either `queue <http://docs.oracle.com/javaee/6/api/javax/jms/Queue.html>`_ or `topic <http://docs.oracle.com/javaee/6/api/javax/jms/Topic.html>`_.",
+          "field" : "replyTo"
+        }, {
+          "type" : "struct",
+          "fields" : [ {
+            "type" : "string",
+            "optional" : false,
+            "doc" : "The type of JMS Destination, and either ``queue`` or ``topic``.",
+            "field" : "destinationType"
+          }, {
+            "type" : "string",
+            "optional" : false,
+            "doc" : "The name of the destination. This will be the value of `Queue.getQueueName() <http://docs.oracle.com/javaee/6/api/javax/jms/Queue.html#getQueueName()>`_ or `Topic.getTopicName() <http://docs.oracle.com/javaee/6/api/javax/jms/Topic.html#getTopicName()>`_.",
+            "field" : "name"
+          } ],
+          "optional" : true,
+          "name" : "io.automq.connect.jms.Destination",
+          "doc" : "This schema is used to represent a JMS Destination, and is either `queue <http://docs.oracle.com/javaee/6/api/javax/jms/Queue.html>`_ or `topic <http://docs.oracle.com/javaee/6/api/javax/jms/Topic.html>`_.",
+          "field" : "destination"
+        }, {
+          "type" : "boolean",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSRedelivered() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSRedelivered()>`_.",
+          "field" : "redelivered"
+        }, {
+          "type" : "string",
+          "optional" : true,
+          "doc" : "This field stores the value of `Message.getJMSType() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSType()>`_.",
+          "field" : "type"
+        }, {
+          "type" : "int64",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSExpiration() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSExpiration()>`_.",
+          "field" : "expiration"
+        }, {
+          "type" : "int32",
+          "optional" : false,
+          "doc" : "This field stores the value of `Message.getJMSPriority() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getJMSPriority()>`_.",
+          "field" : "priority"
+        }, {
+          "type" : "map",
+          "keys" : {
+            "type" : "string",
+            "optional" : false
+          },
+          "values" : {
+            "type" : "struct",
+            "fields" : [ {
+              "type" : "string",
+              "optional" : false,
+              "doc" : "The java type of the property on the Message. One of ``boolean``, ``byte``, ``short``, ``integer``, ``long``, ``float``, ``double``, or ``string``, or ``null-value``.",
+              "field" : "propertyType"
+            }, {
+              "type" : "boolean",
+              "optional" : true,
+              "doc" : "The value stored as a boolean. Null unless ``propertyType`` is set to ``boolean``.",
+              "field" : "boolean"
+            }, {
+              "type" : "int8",
+              "optional" : true,
+              "doc" : "The value stored as a byte. Null unless ``propertyType`` is set to ``byte``.",
+              "field" : "byte"
+            }, {
+              "type" : "int16",
+              "optional" : true,
+              "doc" : "The value stored as a short. Null unless ``propertyType`` is set to ``short``.",
+              "field" : "short"
+            }, {
+              "type" : "int32",
+              "optional" : true,
+              "doc" : "The value stored as a integer. Null unless ``propertyType`` is set to ``integer``.",
+              "field" : "integer"
+            }, {
+              "type" : "int64",
+              "optional" : true,
+              "doc" : "The value stored as a long. Null unless ``propertyType`` is set to ``long``.",
+              "field" : "long"
+            }, {
+              "type" : "float",
+              "optional" : true,
+              "doc" : "The value stored as a float. Null unless ``propertyType`` is set to ``float``.",
+              "field" : "float"
+            }, {
+              "type" : "double",
+              "optional" : true,
+              "doc" : "The value stored as a double. Null unless ``propertyType`` is set to ``double``.",
+              "field" : "double"
+            }, {
+              "type" : "string",
+              "optional" : true,
+              "doc" : "The value stored as a string. Null unless ``propertyType`` is set to ``string``.",
+              "field" : "string"
+            }, {
+              "type" : "bytes",
+              "optional" : true,
+              "doc" : "The value stored as a byte[]. Null unless ``propertyType`` is set to ``bytes``.",
+              "field" : "bytes"
+            } ],
+            "optional" : false,
+            "name" : "io.automq.connect.jms.PropertyValue",
+            "doc" : "This schema is used to store the data that is found in the properties of the message. To ensure that the proper type mappings are preserved field ``propertyType`` stores the value type for the field. The corresponding field in the schema will contain the data for the property. This ensures that the data is retrievable as the type returned by `Message.getObjectProperty() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getObjectProperty(java.lang.String)>`_."
+          },
+          "optional" : false,
+          "doc" : "This field stores the data from all of the properties for the Message indexed by their propertyName.",
+          "field" : "properties"
+        }, {
+          "type" : "bytes",
+          "optional" : true,
+          "doc" : "This field stores the value from `BytesMessage.html.readBytes(byte[]) <http://docs.oracle.com/javaee/6/api/javax/jms/BytesMessage.html#readBytes(byte[])>`_.",
+          "field" : "bytes"
+        }, {
+          "type" : "map",
+          "keys" : {
+            "type" : "string",
+            "optional" : false
+          },
+          "values" : {
+            "type" : "struct",
+            "fields" : [ {
+              "type" : "string",
+              "optional" : false,
+              "doc" : "The java type of the property on the Message. One of ``boolean``, ``byte``, ``short``, ``integer``, ``long``, ``float``, ``double``, or ``string``, or ``null-value``.",
+              "field" : "propertyType"
+            }, {
+              "type" : "boolean",
+              "optional" : true,
+              "doc" : "The value stored as a boolean. Null unless ``propertyType`` is set to ``boolean``.",
+              "field" : "boolean"
+            }, {
+              "type" : "int8",
+              "optional" : true,
+              "doc" : "The value stored as a byte. Null unless ``propertyType`` is set to ``byte``.",
+              "field" : "byte"
+            }, {
+              "type" : "int16",
+              "optional" : true,
+              "doc" : "The value stored as a short. Null unless ``propertyType`` is set to ``short``.",
+              "field" : "short"
+            }, {
+              "type" : "int32",
+              "optional" : true,
+              "doc" : "The value stored as a integer. Null unless ``propertyType`` is set to ``integer``.",
+              "field" : "integer"
+            }, {
+              "type" : "int64",
+              "optional" : true,
+              "doc" : "The value stored as a long. Null unless ``propertyType`` is set to ``long``.",
+              "field" : "long"
+            }, {
+              "type" : "float",
+              "optional" : true,
+              "doc" : "The value stored as a float. Null unless ``propertyType`` is set to ``float``.",
+              "field" : "float"
+            }, {
+              "type" : "double",
+              "optional" : true,
+              "doc" : "The value stored as a double. Null unless ``propertyType`` is set to ``double``.",
+              "field" : "double"
+            }, {
+              "type" : "string",
+              "optional" : true,
+              "doc" : "The value stored as a string. Null unless ``propertyType`` is set to ``string``.",
+              "field" : "string"
+            }, {
+              "type" : "bytes",
+              "optional" : true,
+              "doc" : "The value stored as a byte[]. Null unless ``propertyType`` is set to ``bytes``.",
+              "field" : "bytes"
+            } ],
+            "optional" : false,
+            "name" : "io.automq.connect.jms.PropertyValue",
+            "doc" : "This schema is used to store the data that is found in the properties of the message. To ensure that the proper type mappings are preserved field ``propertyType`` stores the value type for the field. The corresponding field in the schema will contain the data for the property. This ensures that the data is retrievable as the type returned by `Message.getObjectProperty() <http://docs.oracle.com/javaee/6/api/javax/jms/Message.html#getObjectProperty(java.lang.String)>`_."
+          },
+          "optional" : true,
+          "doc" : "This field stores the data from all of the map entries returned from `MapMessage.getMapNames() <http://docs.oracle.com/javaee/6/api/javax/jms/MapMessage.html#getMapNames()>`_ for the Message indexed by their key.",
+          "field" : "map"
+        }, {
+          "type" : "string",
+          "optional" : true,
+          "doc" : "This field stores the value from `TextMessage.html.getText() <http://docs.oracle.com/javaee/6/api/javax/jms/TextMessage.html#getText()>`_.",
+          "field" : "text"
+        } ],
+        "optional" : false,
+        "name" : "io.automq.connect.jms.Value",
+        "doc" : "This schema is used to store the value of the JMS message."
+      },
+      "payload" : {
+        "messageID" : "ID:jiedeMacBook-Pro-2.local-62734-1791272772043-15:1:1:1:1",
+        "messageType" : "bytes",
+        "timestamp" : 1791272791068,
+        "deliveryMode" : 2,
+        "correlationID" : null,
+        "replyTo" : null,
+        "destination" : {
+          "destinationType" : "queue",
+          "name" : "evaluate.jms.source.schema.evolution"
+        },
+        "redelivered" : false,
+        "type" : null,
+        "expiration" : 0,
+        "priority" : 4,
+        "properties" : { },
+        "bytes" : "c2NoZW1hLWJ5dGVz",
+        "map" : null,
+        "text" : null
+      }
+    },
+    "key_base64" : "eyJzY2hlbWEiOnsidHlwZSI6InN0cnVjdCIsImZpZWxkcyI6W3sidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU01lc3NhZ2VJRCgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldEpNU01lc3NhZ2VJRCgpPmBfLiIsImZpZWxkIjoibWVzc2FnZUlEIn1dLCJvcHRpb25hbCI6ZmFsc2UsIm5hbWUiOiJpby5hdXRvbXEuY29ubmVjdC5qbXMuS2V5IiwiZG9jIjoiVGhpcyBzY2hlbWEgaXMgdXNlZCB0byBzdG9yZSB0aGUgaW5jb21pbmcgTWVzc2FnZUlEIG9uIHRoZSBtZXNzYWdlIGludGVyZmFjZS4gVGhpcyB3aWxsIGVuc3VyZSB0aGF0IHdoZW4gdGhhdCBpZiB0aGUgc2FtZSBtZXNzYWdlIGlkIGFycml2ZXMgaXQgd2lsbCBlbmQgdXAgaW4gdGhlIHNhbWUgcGFydGl0aW9uLiBJbiBwcmFjdGljZSB0aGlzIHNob3VsZCBuZXZlciBvY2N1ci4ifSwicGF5bG9hZCI6eyJtZXNzYWdlSUQiOiJJRDpqaWVkZU1hY0Jvb2stUHJvLTIubG9jYWwtNjI3MzQtMTc5MTI3Mjc3MjA0My0xNToxOjE6MToxIn19",
+    "value_base64" : "eyJzY2hlbWEiOnsidHlwZSI6InN0cnVjdCIsImZpZWxkcyI6W3sidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU01lc3NhZ2VJRCgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldEpNU01lc3NhZ2VJRCgpPmBfLiIsImZpZWxkIjoibWVzc2FnZUlEIn0seyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOmZhbHNlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdHlwZSBvZiBtZXNzYWdlIHRoYXQgd2FzIHJlY2VpdmVkLiBUaGlzIGNvcnJlc3BvbmRzIHRvIHRoZSBzdWJpbnRlcmZhY2VzIG9mIGBNZXNzYWdlIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sPmBfLiBgQnl0ZXNNZXNzYWdlIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvQnl0ZXNNZXNzYWdlLmh0bWw+YF8gPSBgYnl0ZXNgLCBgTWFwTWVzc2FnZSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL01hcE1lc3NhZ2UuaHRtbD5gXyA9IGBtYXBgLCBgT2JqZWN0TWVzc2FnZSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL09iamVjdE1lc3NhZ2UuaHRtbD5gXyA9IGBvYmplY3RgLCBgU3RyZWFtTWVzc2FnZSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL1N0cmVhbU1lc3NhZ2UuaHRtbD5gXyA9IGBzdHJlYW1gIGFuZCBgVGV4dE1lc3NhZ2UgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9UZXh0TWVzc2FnZS5odG1sPmBfID0gYHRleHRgLiBUaGUgY29ycmVzcG9uZGluZyBmaWVsZCB3aWxsIGJlIHBvcHVsYXRlZCB3aXRoIHRoZSB2YWx1ZXMgZnJvbSB0aGUgcmVzcGVjdGl2ZSBNZXNzYWdlIHN1YmludGVyZmFjZS4iLCJmaWVsZCI6Im1lc3NhZ2VUeXBlIn0seyJ0eXBlIjoiaW50NjQiLCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IkRhdGEgZnJvbSB0aGUgYGdldEpNU1RpbWVzdGFtcCgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldEpNU1RpbWVzdGFtcCgpPmBfIG1ldGhvZC4iLCJmaWVsZCI6InRpbWVzdGFtcCJ9LHsidHlwZSI6ImludDMyIiwib3B0aW9uYWwiOmZhbHNlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdmFsdWUgb2YgYE1lc3NhZ2UuZ2V0Sk1TRGVsaXZlcnlNb2RlKCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9NZXNzYWdlLmh0bWwjZ2V0Sk1TRGVsaXZlcnlNb2RlKCk+YF8uIiwiZmllbGQiOiJkZWxpdmVyeU1vZGUifSx7InR5cGUiOiJzdHJpbmciLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU0NvcnJlbGF0aW9uSUQoKSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL01lc3NhZ2UuaHRtbCNnZXRKTVNDb3JyZWxhdGlvbklEKCk+YF8uIiwiZmllbGQiOiJjb3JyZWxhdGlvbklEIn0seyJ0eXBlIjoic3RydWN0IiwiZmllbGRzIjpbeyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOmZhbHNlLCJkb2MiOiJUaGUgdHlwZSBvZiBKTVMgRGVzdGluYXRpb24sIGFuZCBlaXRoZXIgYGBxdWV1ZWBgIG9yIGBgdG9waWNgYC4iLCJmaWVsZCI6ImRlc3RpbmF0aW9uVHlwZSJ9LHsidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhlIG5hbWUgb2YgdGhlIGRlc3RpbmF0aW9uLiBUaGlzIHdpbGwgYmUgdGhlIHZhbHVlIG9mIGBRdWV1ZS5nZXRRdWV1ZU5hbWUoKSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL1F1ZXVlLmh0bWwjZ2V0UXVldWVOYW1lKCk+YF8gb3IgYFRvcGljLmdldFRvcGljTmFtZSgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvVG9waWMuaHRtbCNnZXRUb3BpY05hbWUoKT5gXy4iLCJmaWVsZCI6Im5hbWUifV0sIm9wdGlvbmFsIjp0cnVlLCJuYW1lIjoiaW8uYXV0b21xLmNvbm5lY3Quam1zLkRlc3RpbmF0aW9uIiwiZG9jIjoiVGhpcyBzY2hlbWEgaXMgdXNlZCB0byByZXByZXNlbnQgYSBKTVMgRGVzdGluYXRpb24sIGFuZCBpcyBlaXRoZXIgYHF1ZXVlIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvUXVldWUuaHRtbD5gXyBvciBgdG9waWMgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9Ub3BpYy5odG1sPmBfLiIsImZpZWxkIjoicmVwbHlUbyJ9LHsidHlwZSI6InN0cnVjdCIsImZpZWxkcyI6W3sidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhlIHR5cGUgb2YgSk1TIERlc3RpbmF0aW9uLCBhbmQgZWl0aGVyIGBgcXVldWVgYCBvciBgYHRvcGljYGAuIiwiZmllbGQiOiJkZXN0aW5hdGlvblR5cGUifSx7InR5cGUiOiJzdHJpbmciLCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IlRoZSBuYW1lIG9mIHRoZSBkZXN0aW5hdGlvbi4gVGhpcyB3aWxsIGJlIHRoZSB2YWx1ZSBvZiBgUXVldWUuZ2V0UXVldWVOYW1lKCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9RdWV1ZS5odG1sI2dldFF1ZXVlTmFtZSgpPmBfIG9yIGBUb3BpYy5nZXRUb3BpY05hbWUoKSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL1RvcGljLmh0bWwjZ2V0VG9waWNOYW1lKCk+YF8uIiwiZmllbGQiOiJuYW1lIn1dLCJvcHRpb25hbCI6dHJ1ZSwibmFtZSI6ImlvLmF1dG9tcS5jb25uZWN0Lmptcy5EZXN0aW5hdGlvbiIsImRvYyI6IlRoaXMgc2NoZW1hIGlzIHVzZWQgdG8gcmVwcmVzZW50IGEgSk1TIERlc3RpbmF0aW9uLCBhbmQgaXMgZWl0aGVyIGBxdWV1ZSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL1F1ZXVlLmh0bWw+YF8gb3IgYHRvcGljIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvVG9waWMuaHRtbD5gXy4iLCJmaWVsZCI6ImRlc3RpbmF0aW9uIn0seyJ0eXBlIjoiYm9vbGVhbiIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU1JlZGVsaXZlcmVkKCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9NZXNzYWdlLmh0bWwjZ2V0Sk1TUmVkZWxpdmVyZWQoKT5gXy4iLCJmaWVsZCI6InJlZGVsaXZlcmVkIn0seyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoaXMgZmllbGQgc3RvcmVzIHRoZSB2YWx1ZSBvZiBgTWVzc2FnZS5nZXRKTVNUeXBlKCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9NZXNzYWdlLmh0bWwjZ2V0Sk1TVHlwZSgpPmBfLiIsImZpZWxkIjoidHlwZSJ9LHsidHlwZSI6ImludDY0Iiwib3B0aW9uYWwiOmZhbHNlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdmFsdWUgb2YgYE1lc3NhZ2UuZ2V0Sk1TRXhwaXJhdGlvbigpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldEpNU0V4cGlyYXRpb24oKT5gXy4iLCJmaWVsZCI6ImV4cGlyYXRpb24ifSx7InR5cGUiOiJpbnQzMiIsIm9wdGlvbmFsIjpmYWxzZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIHZhbHVlIG9mIGBNZXNzYWdlLmdldEpNU1ByaW9yaXR5KCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9NZXNzYWdlLmh0bWwjZ2V0Sk1TUHJpb3JpdHkoKT5gXy4iLCJmaWVsZCI6InByaW9yaXR5In0seyJ0eXBlIjoibWFwIiwia2V5cyI6eyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOmZhbHNlfSwidmFsdWVzIjp7InR5cGUiOiJzdHJ1Y3QiLCJmaWVsZHMiOlt7InR5cGUiOiJzdHJpbmciLCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IlRoZSBqYXZhIHR5cGUgb2YgdGhlIHByb3BlcnR5IG9uIHRoZSBNZXNzYWdlLiBPbmUgb2YgYGBib29sZWFuYGAsIGBgYnl0ZWBgLCBgYHNob3J0YGAsIGBgaW50ZWdlcmBgLCBgYGxvbmdgYCwgYGBmbG9hdGBgLCBgYGRvdWJsZWBgLCBvciBgYHN0cmluZ2BgLCBvciBgYG51bGwtdmFsdWVgYC4iLCJmaWVsZCI6InByb3BlcnR5VHlwZSJ9LHsidHlwZSI6ImJvb2xlYW4iLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJvb2xlYW4uIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgYm9vbGVhbmBgLiIsImZpZWxkIjoiYm9vbGVhbiJ9LHsidHlwZSI6ImludDgiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJ5dGUuIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgYnl0ZWBgLiIsImZpZWxkIjoiYnl0ZSJ9LHsidHlwZSI6ImludDE2Iiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoZSB2YWx1ZSBzdG9yZWQgYXMgYSBzaG9ydC4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBzaG9ydGBgLiIsImZpZWxkIjoic2hvcnQifSx7InR5cGUiOiJpbnQzMiIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGUgdmFsdWUgc3RvcmVkIGFzIGEgaW50ZWdlci4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBpbnRlZ2VyYGAuIiwiZmllbGQiOiJpbnRlZ2VyIn0seyJ0eXBlIjoiaW50NjQiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGxvbmcuIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgbG9uZ2BgLiIsImZpZWxkIjoibG9uZyJ9LHsidHlwZSI6ImZsb2F0Iiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoZSB2YWx1ZSBzdG9yZWQgYXMgYSBmbG9hdC4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBmbG9hdGBgLiIsImZpZWxkIjoiZmxvYXQifSx7InR5cGUiOiJkb3VibGUiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGRvdWJsZS4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBkb3VibGVgYC4iLCJmaWVsZCI6ImRvdWJsZSJ9LHsidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGUgdmFsdWUgc3RvcmVkIGFzIGEgc3RyaW5nLiBOdWxsIHVubGVzcyBgYHByb3BlcnR5VHlwZWBgIGlzIHNldCB0byBgYHN0cmluZ2BgLiIsImZpZWxkIjoic3RyaW5nIn0seyJ0eXBlIjoiYnl0ZXMiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJ5dGVbXS4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBieXRlc2BgLiIsImZpZWxkIjoiYnl0ZXMifV0sIm9wdGlvbmFsIjpmYWxzZSwibmFtZSI6ImlvLmF1dG9tcS5jb25uZWN0Lmptcy5Qcm9wZXJ0eVZhbHVlIiwiZG9jIjoiVGhpcyBzY2hlbWEgaXMgdXNlZCB0byBzdG9yZSB0aGUgZGF0YSB0aGF0IGlzIGZvdW5kIGluIHRoZSBwcm9wZXJ0aWVzIG9mIHRoZSBtZXNzYWdlLiBUbyBlbnN1cmUgdGhhdCB0aGUgcHJvcGVyIHR5cGUgbWFwcGluZ3MgYXJlIHByZXNlcnZlZCBmaWVsZCBgYHByb3BlcnR5VHlwZWBgIHN0b3JlcyB0aGUgdmFsdWUgdHlwZSBmb3IgdGhlIGZpZWxkLiBUaGUgY29ycmVzcG9uZGluZyBmaWVsZCBpbiB0aGUgc2NoZW1hIHdpbGwgY29udGFpbiB0aGUgZGF0YSBmb3IgdGhlIHByb3BlcnR5LiBUaGlzIGVuc3VyZXMgdGhhdCB0aGUgZGF0YSBpcyByZXRyaWV2YWJsZSBhcyB0aGUgdHlwZSByZXR1cm5lZCBieSBgTWVzc2FnZS5nZXRPYmplY3RQcm9wZXJ0eSgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldE9iamVjdFByb3BlcnR5KGphdmEubGFuZy5TdHJpbmcpPmBfLiJ9LCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IlRoaXMgZmllbGQgc3RvcmVzIHRoZSBkYXRhIGZyb20gYWxsIG9mIHRoZSBwcm9wZXJ0aWVzIGZvciB0aGUgTWVzc2FnZSBpbmRleGVkIGJ5IHRoZWlyIHByb3BlcnR5TmFtZS4iLCJmaWVsZCI6InByb3BlcnRpZXMifSx7InR5cGUiOiJieXRlcyIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdmFsdWUgZnJvbSBgQnl0ZXNNZXNzYWdlLmh0bWwucmVhZEJ5dGVzKGJ5dGVbXSkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9CeXRlc01lc3NhZ2UuaHRtbCNyZWFkQnl0ZXMoYnl0ZVtdKT5gXy4iLCJmaWVsZCI6ImJ5dGVzIn0seyJ0eXBlIjoibWFwIiwia2V5cyI6eyJ0eXBlIjoic3RyaW5nIiwib3B0aW9uYWwiOmZhbHNlfSwidmFsdWVzIjp7InR5cGUiOiJzdHJ1Y3QiLCJmaWVsZHMiOlt7InR5cGUiOiJzdHJpbmciLCJvcHRpb25hbCI6ZmFsc2UsImRvYyI6IlRoZSBqYXZhIHR5cGUgb2YgdGhlIHByb3BlcnR5IG9uIHRoZSBNZXNzYWdlLiBPbmUgb2YgYGBib29sZWFuYGAsIGBgYnl0ZWBgLCBgYHNob3J0YGAsIGBgaW50ZWdlcmBgLCBgYGxvbmdgYCwgYGBmbG9hdGBgLCBgYGRvdWJsZWBgLCBvciBgYHN0cmluZ2BgLCBvciBgYG51bGwtdmFsdWVgYC4iLCJmaWVsZCI6InByb3BlcnR5VHlwZSJ9LHsidHlwZSI6ImJvb2xlYW4iLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJvb2xlYW4uIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgYm9vbGVhbmBgLiIsImZpZWxkIjoiYm9vbGVhbiJ9LHsidHlwZSI6ImludDgiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJ5dGUuIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgYnl0ZWBgLiIsImZpZWxkIjoiYnl0ZSJ9LHsidHlwZSI6ImludDE2Iiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoZSB2YWx1ZSBzdG9yZWQgYXMgYSBzaG9ydC4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBzaG9ydGBgLiIsImZpZWxkIjoic2hvcnQifSx7InR5cGUiOiJpbnQzMiIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGUgdmFsdWUgc3RvcmVkIGFzIGEgaW50ZWdlci4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBpbnRlZ2VyYGAuIiwiZmllbGQiOiJpbnRlZ2VyIn0seyJ0eXBlIjoiaW50NjQiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGxvbmcuIE51bGwgdW5sZXNzIGBgcHJvcGVydHlUeXBlYGAgaXMgc2V0IHRvIGBgbG9uZ2BgLiIsImZpZWxkIjoibG9uZyJ9LHsidHlwZSI6ImZsb2F0Iiwib3B0aW9uYWwiOnRydWUsImRvYyI6IlRoZSB2YWx1ZSBzdG9yZWQgYXMgYSBmbG9hdC4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBmbG9hdGBgLiIsImZpZWxkIjoiZmxvYXQifSx7InR5cGUiOiJkb3VibGUiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGRvdWJsZS4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBkb3VibGVgYC4iLCJmaWVsZCI6ImRvdWJsZSJ9LHsidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGUgdmFsdWUgc3RvcmVkIGFzIGEgc3RyaW5nLiBOdWxsIHVubGVzcyBgYHByb3BlcnR5VHlwZWBgIGlzIHNldCB0byBgYHN0cmluZ2BgLiIsImZpZWxkIjoic3RyaW5nIn0seyJ0eXBlIjoiYnl0ZXMiLCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhlIHZhbHVlIHN0b3JlZCBhcyBhIGJ5dGVbXS4gTnVsbCB1bmxlc3MgYGBwcm9wZXJ0eVR5cGVgYCBpcyBzZXQgdG8gYGBieXRlc2BgLiIsImZpZWxkIjoiYnl0ZXMifV0sIm9wdGlvbmFsIjpmYWxzZSwibmFtZSI6ImlvLmF1dG9tcS5jb25uZWN0Lmptcy5Qcm9wZXJ0eVZhbHVlIiwiZG9jIjoiVGhpcyBzY2hlbWEgaXMgdXNlZCB0byBzdG9yZSB0aGUgZGF0YSB0aGF0IGlzIGZvdW5kIGluIHRoZSBwcm9wZXJ0aWVzIG9mIHRoZSBtZXNzYWdlLiBUbyBlbnN1cmUgdGhhdCB0aGUgcHJvcGVyIHR5cGUgbWFwcGluZ3MgYXJlIHByZXNlcnZlZCBmaWVsZCBgYHByb3BlcnR5VHlwZWBgIHN0b3JlcyB0aGUgdmFsdWUgdHlwZSBmb3IgdGhlIGZpZWxkLiBUaGUgY29ycmVzcG9uZGluZyBmaWVsZCBpbiB0aGUgc2NoZW1hIHdpbGwgY29udGFpbiB0aGUgZGF0YSBmb3IgdGhlIHByb3BlcnR5LiBUaGlzIGVuc3VyZXMgdGhhdCB0aGUgZGF0YSBpcyByZXRyaWV2YWJsZSBhcyB0aGUgdHlwZSByZXR1cm5lZCBieSBgTWVzc2FnZS5nZXRPYmplY3RQcm9wZXJ0eSgpIDxodHRwOi8vZG9jcy5vcmFjbGUuY29tL2phdmFlZS82L2FwaS9qYXZheC9qbXMvTWVzc2FnZS5odG1sI2dldE9iamVjdFByb3BlcnR5KGphdmEubGFuZy5TdHJpbmcpPmBfLiJ9LCJvcHRpb25hbCI6dHJ1ZSwiZG9jIjoiVGhpcyBmaWVsZCBzdG9yZXMgdGhlIGRhdGEgZnJvbSBhbGwgb2YgdGhlIG1hcCBlbnRyaWVzIHJldHVybmVkIGZyb20gYE1hcE1lc3NhZ2UuZ2V0TWFwTmFtZXMoKSA8aHR0cDovL2RvY3Mub3JhY2xlLmNvbS9qYXZhZWUvNi9hcGkvamF2YXgvam1zL01hcE1lc3NhZ2UuaHRtbCNnZXRNYXBOYW1lcygpPmBfIGZvciB0aGUgTWVzc2FnZSBpbmRleGVkIGJ5IHRoZWlyIGtleS4iLCJmaWVsZCI6Im1hcCJ9LHsidHlwZSI6InN0cmluZyIsIm9wdGlvbmFsIjp0cnVlLCJkb2MiOiJUaGlzIGZpZWxkIHN0b3JlcyB0aGUgdmFsdWUgZnJvbSBgVGV4dE1lc3NhZ2UuaHRtbC5nZXRUZXh0KCkgPGh0dHA6Ly9kb2NzLm9yYWNsZS5jb20vamF2YWVlLzYvYXBpL2phdmF4L2ptcy9UZXh0TWVzc2FnZS5odG1sI2dldFRleHQoKT5gXy4iLCJmaWVsZCI6InRleHQifV0sIm9wdGlvbmFsIjpmYWxzZSwibmFtZSI6ImlvLmF1dG9tcS5jb25uZWN0Lmptcy5WYWx1ZSIsImRvYyI6IlRoaXMgc2NoZW1hIGlzIHVzZWQgdG8gc3RvcmUgdGhlIHZhbHVlIG9mIHRoZSBKTVMgbWVzc2FnZS4ifSwicGF5bG9hZCI6eyJtZXNzYWdlSUQiOiJJRDpqaWVkZU1hY0Jvb2stUHJvLTIubG9jYWwtNjI3MzQtMTc5MTI3Mjc3MjA0My0xNToxOjE6MToxIiwibWVzc2FnZVR5cGUiOiJieXRlcyIsInRpbWVzdGFtcCI6MTc5MTI3Mjc5MTA2OCwiZGVsaXZlcnlNb2RlIjoyLCJjb3JyZWxhdGlvbklEIjpudWxsLCJyZXBseVRvIjpudWxsLCJkZXN0aW5hdGlvbiI6eyJkZXN0aW5hdGlvblR5cGUiOiJxdWV1ZSIsIm5hbWUiOiJldmFsdWF0ZS5qbXMuc291cmNlLnNjaGVtYS5ldm9sdXRpb24ifSwicmVkZWxpdmVyZWQiOmZhbHNlLCJ0eXBlIjpudWxsLCJleHBpcmF0aW9uIjowLCJwcmlvcml0eSI6NCwicHJvcGVydGllcyI6e30sImJ5dGVzIjoiYzJOb1pXMWhMV0o1ZEdWeiIsIm1hcCI6bnVsbCwidGV4dCI6bnVsbH19"
+  } ]
+}

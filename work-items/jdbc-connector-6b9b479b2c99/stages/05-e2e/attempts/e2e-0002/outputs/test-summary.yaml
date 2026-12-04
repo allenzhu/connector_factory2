@@ -1,0 +1,126 @@
+schema_version: 1
+status: FAILED
+summary: >-
+  rewritten Apache Kafka Connect 3.9.1 runtime 中 9 个行为基线场景均已实际执行；8 个场景通过，
+  offset-recovery 在 task 重启后未收到新增记录，因此本次 E2E 失败。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0002
+evaluate_attempt: evaluate-0001
+project_root: project/jdbc-connector
+project_fingerprint: 2dc7a1a961c5bbc7167de9a9d530a7bd4774e82d09ba3aaed140d7ccd0be8a84
+test_command: >-
+  mvn -B -pl e2e-tests -am verify -Dconnector.integration=true
+  -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/stages/05-e2e/attempts/e2e-0002/outputs/tested-artifact.zip
+  -Dconnector.runtime.profile=rewritten
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/stages/05-e2e/attempts/e2e-0002/evidence/runtime
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1
+  evidence:
+    - evidence/runtime/environment/runtime.json
+    - evidence/runtime/environment/connect-version.json
+    - evidence/runtime/environment/plugin-discovery.json
+    - evidence/runtime/environment/connect-worker.log
+    - evidence/runtime/environment/cleanup.json
+    - evidence/runtime/maven-e2e.log
+    - evidence/runtime/surefire/TEST-io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.xml
+    - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.txt
+build:
+  status: SUCCEEDED
+  command: mvn -B clean package -DskipTests
+  exit_code: 0
+  evidence:
+    - evidence/build/maven-clean-package.log
+    - evidence/build/exit-code.txt
+    - evidence/build/distribution-integrity.log
+    - evidence/build/distribution-contents.txt
+    - evidence/build/distribution-sha256.txt
+    - evidence/build/artifact-source.txt
+    - evidence/build/artifact-copy.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 8
+  FAILED: 1
+  BLOCKED: 0
+  NOT_RUN: 0
+scenarios:
+  - scenario_id: source-basic-record
+    status: PASSED
+    expected: Source schema and payload should contain the two deterministic SQLite rows with ids 1 and 2.
+    actual: Rewritten source emitted ids 1 and 2 with the expected schema and values.
+    evidence:
+      - evidence/runtime/scenarios/source-basic-record/result.json
+      - evidence/runtime/scenarios/source-basic-record-source/connect-status.json
+  - scenario_id: sink-auto-create
+    status: PASSED
+    expected: Sink should auto-create the target table with source fields and persist two rows.
+    actual: sink_auto_create was created with id, name, amount, active, and note columns and two rows.
+    evidence:
+      - evidence/runtime/scenarios/sink-auto-create/result.json
+      - evidence/runtime/scenarios/sink-auto-create-sink/connect-status.json
+  - scenario_id: task-assignment
+    status: PASSED
+    expected: Both source and sink connectors and one task each should be RUNNING after startup.
+    actual: Discovery returned both rewritten JDBC classes and both connector/task status objects were RUNNING.
+    evidence:
+      - evidence/runtime/scenarios/task-assignment/result.json
+      - evidence/runtime/scenarios/task-assignment-source/connect-status.json
+      - evidence/runtime/scenarios/task-assignment-sink/connect-status.json
+  - scenario_id: offset-recovery
+    status: FAILED
+    expected: After source task restart, the committed offset should be reused and newly inserted id=4 should be emitted once.
+    actual: The task startup evidence was captured, but consuming one post-restart record timed out after 100 seconds with zero records.
+    evidence:
+      - evidence/runtime/scenarios/offset-recovery/failure.json
+      - evidence/runtime/scenarios/offset-recovery-source/connect-status.json
+      - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.txt
+  - scenario_id: batching-backpressure
+    status: PASSED
+    expected: Sink batches of two should complete without loss and the task should remain RUNNING.
+    actual: Five rows were persisted and the sink connector/task remained RUNNING.
+    evidence:
+      - evidence/runtime/scenarios/batching-backpressure/result.json
+      - evidence/runtime/scenarios/batching-backpressure-sink/connect-status.json
+  - scenario_id: schema-evolution
+    status: PASSED
+    expected: Adding category to the source should evolve the sink table and preserve the new value.
+    actual: The sink schema contained category and id=4 had category=new.
+    evidence:
+      - evidence/runtime/scenarios/schema-evolution/result.json
+      - evidence/runtime/scenarios/schema-evolution-source/connect-status.json
+      - evidence/runtime/scenarios/schema-evolution-sink/connect-status.json
+  - scenario_id: observability-operations
+    status: PASSED
+    expected: REST discovery, connector status, task status, and worker logs should be observable.
+    actual: Apache Connect 3.9.1 returned both JDBC classes, a RUNNING sink/task, and non-empty worker logs.
+    evidence:
+      - evidence/runtime/scenarios/observability-operations/result.json
+      - evidence/runtime/environment/plugin-discovery.json
+      - evidence/runtime/environment/connect-worker.log
+  - scenario_id: connect-worker-recovery
+    status: PASSED
+    expected: Connector configuration and source offsets should survive a Connect worker restart.
+    actual: The worker restarted, the source/task returned RUNNING, and id=4 was emitted once after recovery.
+    evidence:
+      - evidence/runtime/scenarios/connect-worker-recovery/result.json
+      - evidence/runtime/scenarios/connect-worker-recovery-source/connect-status.json
+      - evidence/runtime/scenarios/connect-worker-recovery/timeline.json
+  - scenario_id: kafka-recovery
+    status: PASSED
+    expected: After broker interruption, the worker/task should recover and persist id=5 to the sink.
+    actual: Kafka recovered, one row was persisted, and the sink/task status was RUNNING.
+    evidence:
+      - evidence/runtime/scenarios/kafka-recovery/result.json
+      - evidence/runtime/scenarios/kafka-recovery-sink/connect-status.json
+      - evidence/runtime/scenarios/kafka-recovery/timeline.json
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: 10006f2ec85d72c489d6d4aa4a8108932a5ee3fbe44950e8b354f81d4119183c
+  available: true
+issues:
+  - id: E2E-JDBC-OFFSET-001

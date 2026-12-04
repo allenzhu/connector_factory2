@@ -1,0 +1,14 @@
+{
+  "scenario_id": "replicator-batch-twenty",
+  "status": "FAILED",
+  "expected": "batch-1..batch-20 各出现一次，Task 持续 RUNNING。",
+  "actual": "源 topic 收到 20 条记录，但目标 topic 仍为 0 条；task 1 在处理 source.orders-1 的不可写目标 partition 时阻塞，未推进 source.batch-0。",
+  "source_records": 20,
+  "target_records": 0,
+  "evidence": [
+    "input.txt",
+    "source-output.txt",
+    "output.txt",
+    "connect-status.json"
+  ]
+}

@@ -1,0 +1,13 @@
+$ jdeps --multi-release base --ignore-missing-deps -verbose:class -cp <all bundled JARs> /var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-li8row4_/unpacked/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/azure-core-1.54.1.jar
+exit=1
+Exception in thread "main" java.lang.module.FindException: Module com.fasterxml.jackson.databind not found, required by com.azure.core
+	at java.base/java.lang.module.Resolver.findFail(Resolver.java:893)
+	at java.base/java.lang.module.Resolver.resolve(Resolver.java:192)
+	at java.base/java.lang.module.Resolver.resolve(Resolver.java:141)
+	at java.base/java.lang.module.Configuration.resolve(Configuration.java:421)
+	at java.base/java.lang.module.Configuration.resolve(Configuration.java:255)
+	at jdk.jdeps/com.sun.tools.jdeps.JdepsConfiguration$Builder.build(JdepsConfiguration.java:564)
+	at jdk.jdeps/com.sun.tools.jdeps.JdepsTask.buildConfig(JdepsTask.java:603)
+	at jdk.jdeps/com.sun.tools.jdeps.JdepsTask.run(JdepsTask.java:557)
+	at jdk.jdeps/com.sun.tools.jdeps.JdepsTask.run(JdepsTask.java:533)
+	at jdk.jdeps/com.sun.tools.jdeps.Main.main(Main.java:49)

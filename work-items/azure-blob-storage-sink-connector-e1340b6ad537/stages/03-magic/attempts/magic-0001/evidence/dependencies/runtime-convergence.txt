@@ -1,0 +1,22 @@
+最终分发依赖收敛核验（2026-09-28）
+
+初次打包复核发现 Netty core 4.1.28.Final 与 native transport 4.1.127.Final 混用；
+最终 ZIP classpath 加载 Epoll 时可复现 NoClassDefFoundError:
+io/netty/util/internal/ClassInitializerUtil。该问题在 Magic 提交前修复。
+
+工程使用 dependencyManagement 对齐到原发行包已验证版本：
+- Netty 全族：4.1.137.Final
+- Bouncy Castle bcprov/bcpkix/bcutil：1.86
+- Jackson annotations/core/databind/dataformat/datatype：2.21/2.21.5
+
+最终 ZIP 清单只包含上述版本，没有旧 Netty 4.1.28/4.1.127、Bouncy Castle
+1.80/1.80.2/1.82 或 Jackson 2.9/2.16/2.17/2.18 主族 JAR。
+
+最终 ZIP classpath 烟测：
+- Class.forName("io.netty.util.internal.ClassInitializerUtil")：成功。
+- Epoll.unavailabilityCause()：根因为 "Only supported on Linux"；当前宿主为 macOS，
+  未再出现缺类或版本链接错误。
+- BouncyCastleProvider.getVersionStr()：1.86。
+- Jackson PackageVersion.VERSION：2.21.5。
+
+Linux native transport 的真实可用性仍由后续 Apache Kafka Connect E2E 环境验证。

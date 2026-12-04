@@ -1,0 +1,1 @@
+Evaluate 的 8 个 BASELINE_PASSED 场景均迁移到 e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java。测试入口改为 io.automq.connect.http.HttpSinkConnector，运行 profile 固定 rewritten，Connect 使用 Apache Kafka 3.9.1；场景语义、输入、故障动作、规范化与断言保持一致。已有 rewritten 运行证据保留 8 个通过和 3 个原始失败场景，供后续 E2E 重新验证。

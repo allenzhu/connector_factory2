@@ -1,0 +1,14 @@
+schema_version: 1
+before_project_fingerprint: d2dffcaedd7e0b84dac2e0e9d15a2ec76809af361f9f9712537e763747018518
+after_project_fingerprint: e71d24bfb792e97f368ad7544b398bc35eae592ea6d55772c1b085ff49f866c6
+changes:
+  - path: pom.xml
+    action: modified
+    rationale: 在父 POM 统一 Apache HTTP Core 组件版本，消除传递依赖收敛冲突。
+    issue_ids: []
+    evidence: [evidence/changes/dependency-convergence.md]
+  - path: kafka-connect-http-source/pom.xml
+    action: modified
+    rationale: 让生产模块的 httpcore 和 httpcore-nio 直接依赖引用统一版本属性。
+    issue_ids: []
+    evidence: [evidence/changes/dependency-convergence.md]

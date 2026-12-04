@@ -1,0 +1,11 @@
+Retained private surface:
+- connect-utils supplies Version, Validators, Recommenders, Strings, and ConfigValidation APIs used by the restored source modules.
+- kafka-connect-storage-core supplies the incidental SchemaSourceConnector and SchemaSourceTask entrypoints reported by Evaluate.
+
+Runtime public surface:
+- cloud-storage-source-common and kafka-connect-parquet-formatter directly import io.confluent.connect.avro.AvroData and org.apache.avro APIs.
+- kafka-connect-parquet-formatter directly imports org.apache.parquet APIs.
+- kafka-connect-s3-source directly imports AWS SDK v2 S3, STS, and Apache HTTP client APIs.
+- distribution dependency:tree confirms all retained source modules and their transitive runtime dependencies.
+
+Removed dependencies have no remaining source imports. The six partitioner implementations are supplied only by cloud-storage-source-common to avoid conflicting bytecode.

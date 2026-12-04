@@ -1,0 +1,63 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ RabbitMQ Sink Connector                                     [pom]
+[INFO] kafka-connect-rabbitmq-common                                      [jar]
+[INFO] kafka-connect-rabbitmq-sink                                        [jar]
+[INFO] rabbitmq-sink-connector-distribution                               [pom]
+[INFO] rabbitmq-sink-connector-e2e-tests                                  [jar]
+[INFO] 
+[INFO] ---------< io.automq.connect.rabbitmq:rabbitmq-sink-connector >---------
+[INFO] Building AutoMQ RabbitMQ Sink Connector 1.8.11                     [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ rabbitmq-sink-connector ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common >------
+[INFO] Building kafka-connect-rabbitmq-common 1.8.11                      [2/5]
+[INFO]   from kafka-connect-rabbitmq-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-rabbitmq-common ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-sink >-------
+[INFO] Building kafka-connect-rabbitmq-sink 1.8.11                        [3/5]
+[INFO]   from kafka-connect-rabbitmq-sink/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-rabbitmq-sink ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] --< io.automq.connect.rabbitmq:rabbitmq-sink-connector-distribution >---
+[INFO] Building rabbitmq-sink-connector-distribution 1.8.11               [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ rabbitmq-sink-connector-distribution ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ----< io.automq.connect.rabbitmq:rabbitmq-sink-connector-e2e-tests >----
+[INFO] Building rabbitmq-sink-connector-e2e-tests 1.8.11                  [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ rabbitmq-sink-connector-e2e-tests ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ RabbitMQ Sink Connector 1.8.11:
+[INFO] 
+[INFO] AutoMQ RabbitMQ Sink Connector ..................... SUCCESS [  0.134 s]
+[INFO] kafka-connect-rabbitmq-common ...................... SUCCESS [  0.051 s]
+[INFO] kafka-connect-rabbitmq-sink ........................ SUCCESS [  0.031 s]
+[INFO] rabbitmq-sink-connector-distribution ............... SUCCESS [  0.005 s]
+[INFO] rabbitmq-sink-connector-e2e-tests .................. SUCCESS [  0.037 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.361 s
+[INFO] Finished at: 2026-10-06T02:45:59+08:00
+[INFO] ------------------------------------------------------------------------

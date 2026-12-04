@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已在不修改项目内容的前提下完成构建、依赖、格式、测试、静态分析、动态加载和 distribution 验证。
+magic_attempt: magic-0002
+e2e_attempt: null
+project_root: project/s3-sink-connector
+before_project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437
+after_project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437
+changed_file_count: 0
+key_findings:
+  - Magic 产物已包含依赖收敛、storage 模块版本和版本资源过滤配置，本次无需修改 project。
+  - 全部八个模块构建及 dependencyConvergence 通过，生产模块当前没有可运行单元测试。
+  - SpotBugs High 严重度门禁通过；默认 Medium 扫描的 22 条继承告警已完整保留并在报告中披露。
+  - 新入口仅从 distribution 加载且旧插件入口不可加载，ZIP 结构和 manifest 校验通过。
+issues: []

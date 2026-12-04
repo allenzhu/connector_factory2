@@ -1,0 +1,121 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] s3-source-connector                                                [pom]
+[INFO] connect-utils                                                      [jar]
+[INFO] cloud-storage-source-common                                        [jar]
+[INFO] kafka-connect-parquet-formatter                                    [jar]
+[INFO] kafka-connect-s3-source                                            [jar]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] distribution                                                       [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] ---------------< io.automq.connect:s3-source-connector >----------------
+[INFO] Building s3-source-connector 3.1.9                                 [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ s3-source-connector ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------------------< io.automq.connect:connect-utils >-------------------
+[INFO] Building connect-utils 0.6.8                                       [2/8]
+[INFO]   from connect-utils/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ connect-utils ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -----------< io.automq.connect:cloud-storage-source-common >------------
+[INFO] Building cloud-storage-source-common 3.1.9                         [3/8]
+[INFO]   from cloud-storage-source-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ cloud-storage-source-common ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] s3-source-connector 3.1.9 .......................... SUCCESS [  0.124 s]
+[INFO] connect-utils 0.6.8 ................................ SUCCESS [  0.011 s]
+[INFO] cloud-storage-source-common 3.1.9 .................. FAILURE [  0.320 s]
+[INFO] kafka-connect-parquet-formatter 3.1.9 .............. SKIPPED
+[INFO] kafka-connect-s3-source 3.1.9 ...................... SKIPPED
+[INFO] kafka-connect-storage-core 11.2.37 ................. SKIPPED
+[INFO] distribution 3.1.9 ................................. SKIPPED
+[INFO] e2e-tests 3.1.9 .................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.558 s
+[INFO] Finished at: 2026-10-03T14:16:32+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (default-cli) on project cloud-storage-source-common: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.guava:guava:jar:32.0.1-jre paths to dependency are:
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]       +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]         +-com.google.guava:guava:jar:32.0.1-jre:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]       +-com.google.guava:guava:jar:32.0.1-jre:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-com.github.jcustenborder.kafka.connect:connect-utils-jackson:jar:0.7.177:compile
+[ERROR]     +-com.github.jcustenborder.kafka.connect:connect-utils:jar:0.7.177:compile
+[ERROR]       +-com.google.guava:guava:jar:31.1-jre:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-com.google.guava:guava:jar:32.1.1-jre:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.fasterxml.jackson.core:jackson-annotations:jar:2.16.0 paths to dependency are:
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]       +-io.confluent:kafka-schema-serializer:jar:7.9.6:compile
+[ERROR]         +-com.fasterxml.jackson.dataformat:jackson-dataformat-csv:jar:2.16.0:compile
+[ERROR]           +-com.fasterxml.jackson.core:jackson-annotations:jar:2.16.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-com.fasterxml.jackson.core:jackson-databind:jar:2.22.1:compile
+[ERROR]     +-com.fasterxml.jackson.core:jackson-annotations:jar:2.22:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.apache.commons:commons-compress:jar:1.26.1 paths to dependency are:
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]       +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.9.6:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]       +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]         +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:cloud-storage-source-common:jar:3.1.9
+[ERROR]   +-org.apache.avro:avro:jar:1.12.0:compile
+[ERROR]     +-org.apache.commons:commons-compress:jar:1.26.2:compile
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :cloud-storage-source-common

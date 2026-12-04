@@ -1,0 +1,80 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipTests
+    exit_code: 0
+    summary: 五个模块完成干净编译与 verify；测试被跳过以遵守 Optimize 不运行 E2E 的边界。
+    evidence:
+      - evidence/build/maven-clean-verify-final.log
+      - evidence/changes/verification-command-index.md
+  - id: dependency_convergence
+    status: PASSED
+    method: Maven Enforcer 3.5.0 dependencyConvergence across all five modules
+    exit_code: 0
+    summary: 五个模块的依赖收敛规则全部通过。
+    evidence:
+      - evidence/build/dependency-convergence-final.log
+      - evidence/changes/verification-command-index.md
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 dryRunNoFork with MagicFormatting and focused convergence dry-runs
+    exit_code: 0
+    summary: 最终源码无待应用 patch；三个 classic-loop 上游 warning 已通过完整覆盖和独立 recipe 检查交叉验证并保留诊断。
+    evidence:
+      - evidence/static/openrewrite-format-dry-run-final.log
+      - evidence/static/openrewrite-autoformat-full-coverage-dry-run.log
+      - evidence/static/openrewrite-tabs-indents-dry-run-final.log
+      - evidence/static/openrewrite-unused-imports-dry-run-final.log
+      - evidence/static/openrewrite-recipe-stats.csv
+      - evidence/static/openrewrite-source-errors.csv
+      - evidence/changes/formatting-review.md
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B -pl azure-storage-common,kafka-connect-azure-blob-storage -am test
+    exit_code: 0
+    summary: 生产模块共执行四个测试，失败、错误和跳过均为零。
+    evidence:
+      - evidence/tests/unit-tests-final.log
+      - evidence/changes/verification-command-index.md
+  - id: static_analysis
+    status: PASSED
+    method: SpotBugs Maven Plugin 4.9.8.3 check with Max effort and High threshold
+    exit_code: 0
+    summary: 两个生产模块均为零 BugInstance、零分析错误。
+    evidence:
+      - evidence/static/spotbugs-final.log
+      - evidence/changes/exception-logging-review.md
+  - id: dynamic_loading
+    status: PASSED
+    method: JShell 17 reflection checks against distribution ZIP-only plugin classpath and Kafka Connect 3.9.1 worker dependencies
+    exit_code: 0
+    summary: Connector、Task、四个 Format、两个 provider 及 taskClass 链接通过，八个旧私有入口不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading-jshell.log
+      - evidence/changes/plugin-discovery-review.md
+      - evidence/changes/verification-command-index.md
+  - id: distribution
+    status: PASSED
+    method: unzip integrity, structured entry safety, SHA-256, required class and quickstart entry checks
+    exit_code: 0
+    summary: ZIP 共 173 个条目、单一根目录，且无重复、不安全路径或符号链接条目；验证后已清理。
+    evidence:
+      - evidence/distribution/distribution-validation.log
+      - evidence/distribution/sha256.txt
+      - evidence/distribution/zip-entries.txt
+      - evidence/distribution/zip-listing.txt
+      - evidence/build/maven-cleanup.log
+      - evidence/changes/verification-command-index.md
+distribution:
+  path: distribution/target/azure-blob-storage-sink-connector-2.2.10.zip
+  sha256: 8ca0c2272bbea28cac24afc3e00e467e644217a7fe78c9e8020db647ab9dcea5
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/distribution-validation.log
+    - evidence/distribution/sha256.txt
+    - evidence/distribution/zip-listing.txt
+    - evidence/build/maven-cleanup.log

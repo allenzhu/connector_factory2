@@ -1,0 +1,38 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+attempt_id: evaluate-0001
+stage: evaluate
+created_at: '2026-10-03T04:27:44.154724Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:jdbc-connector-20261003T122018-23c7e8f2-c4d0-47a3-bfc2-e8a9aed79f1e
+  stage: evaluate
+  attempt_id: evaluate-0001
+skill:
+  name: connector-evaluate
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/02-evaluate/attempts/evaluate-0001
+inputs:
+  archive_manifest: stages/01-init/attempts/init-0001/outputs/archive-manifest.yaml
+  component_inventory: stages/01-init/attempts/init-0001/outputs/component-inventory.yaml
+  source_resolution: stages/01-init/attempts/init-0001/outputs/source-resolution.yaml
+  version_detection: stages/01-init/attempts/init-0001/outputs/version-detection.yaml
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 6b9b479b2c99f7dafa1053d4a3ffa19d7421d4322ead7071cabee1c55f923308
+  init_result: stages/01-init/attempts/init-0001/result.yaml
+prerequisites:
+- stage: init
+  attempt_id: init-0001
+  result: stages/01-init/attempts/init-0001/result.yaml
+runtime:
+  original_evaluation:
+    selection: package_origin
+    confluent_image: confluentinc/cp-kafka-connect:7.9.6
+    open_source_kafka_version: 3.9.1
+    open_source_kafka_connect_version: 3.9.1
+  rewritten_e2e:
+    kafka_version: 3.9.1
+    kafka_connect_version: 3.9.1

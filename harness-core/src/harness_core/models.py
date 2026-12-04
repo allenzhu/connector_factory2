@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from enum import Enum
 from typing import Any, Dict, List, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 SCHEMA_VERSION = 1
+ORCHESTRATOR_REQUESTER = re.compile(
+    r"^connector-orchestrator:[A-Za-z0-9][A-Za-z0-9._-]*$"
+)
 
 
 def utc_now() -> datetime:
@@ -77,6 +81,19 @@ class Trigger(ContractModel):
     requested_by: Optional[str] = "user"
     stage: Optional[str] = None
     attempt_id: Optional[str] = None
+
+    @model_validator(mode="after")
+    def validate_orchestration_identity(self) -> "Trigger":
+        requester = self.requested_by or ""
+        if self.mode == "orchestrated":
+            if ORCHESTRATOR_REQUESTER.fullmatch(requester) is None:
+                raise ValueError(
+                    "orchestrated trigger.requested_by 必须使用 "
+                    "connector-orchestrator:<run_id>"
+                )
+        elif requester.startswith("connector-orchestrator:"):
+            raise ValueError("connector-orchestrator requester 必须使用 orchestrated mode")
+        return self
 
 
 class StageSummary(ContractModel):

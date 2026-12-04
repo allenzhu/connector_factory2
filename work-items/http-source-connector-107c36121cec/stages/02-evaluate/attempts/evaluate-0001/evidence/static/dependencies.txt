@@ -1,0 +1,42 @@
+Commands:
+  find <runtime>/unpacked/confluentinc-kafka-connect-http-source-1.0.5/lib -type f -name '*.jar' -print | sort
+  unzip -p <jar> 'META-INF/maven/*/*/pom.properties'
+
+Observed distribution: 27 JARs, 24 with embedded pom.properties.
+
+plugin_owned:
+  io.confluent:kafka-connect-http-source:1.0.5
+license_component:
+  io.confluent:connect-licensing-extensions:0.9.52
+confluent_dependency:
+  io.confluent:connect-operation-core:2.5.2
+  io.confluent:connect-operation-http:2.5.2
+  io.confluent:connect-operation-rest:2.5.2
+  io.confluent:connect-utils:0.6.3
+public_dependency:
+  org.checkerframework:checker-qual:3.21.4
+  commons-codec:commons-codec:1.15
+  commons-logging:commons-logging:1.2
+  commons-net:commons-net:3.9.0
+  com.google.errorprone:error_prone_annotations:2.18.0
+  com.google.guava:failureaccess:1.0.1
+  com.google.code.gson:gson:2.9.0
+  com.google.guava:guava:32.1.1-jre
+  org.apache.httpcomponents:httpasyncclient:4.1.5
+  org.apache.httpcomponents:httpclient:4.5.13
+  org.apache.httpcomponents:httpcore:4.4.11
+  org.apache.httpcomponents:httpcore-nio:4.4.11
+  com.google.j2objc:j2objc-annotations:2.8
+  com.fasterxml.jackson.core:jackson-annotations:2.22
+  com.fasterxml.jackson.core:jackson-core:2.22.1
+  com.fasterxml.jackson.core:jackson-databind:2.22.1
+  com.google.code.findbugs:jsr305:3.0.2
+  com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
+  com.google.protobuf:protobuf-java:3.25.5
+  com.google.protobuf:protobuf-java-util:3.25.5
+  ch.qos.reload4j:reload4j:1.2.25
+
+The plugin POM marks Kafka connect-api and kafka-clients as provided; they are correctly absent from
+the ZIP. Three coordinates without pom.properties were derived from filenames and Manifest identities.
+The bundled doc/licenses metadata contains multiple stale version names and must not be used as the
+dependency source of truth.

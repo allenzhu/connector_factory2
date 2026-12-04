@@ -1,0 +1,21 @@
+{
+  "name" : "rabbitmq-observability-operations",
+  "config" : {
+    "connector.class" : "io.automq.connect.rabbitmq.sink.RabbitMQSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "rabbitmq-observability-operations",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.converters.ByteArrayConverter",
+    "rabbitmq.host" : "rabbitmq",
+    "rabbitmq.port" : "5672",
+    "rabbitmq.username" : "evaluate",
+    "rabbitmq.password" : "[REDACTED_FIXTURE_PASSWORD]",
+    "rabbitmq.exchange" : "evaluate.rabbitmq-observability-operations",
+    "rabbitmq.routing.key" : "route.rabbitmq-observability-operations",
+    "rabbitmq.delivery.mode" : "PERSISTENT",
+    "rabbitmq.publish.ack.timeout" : "30000",
+    "name" : "rabbitmq-observability-operations"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

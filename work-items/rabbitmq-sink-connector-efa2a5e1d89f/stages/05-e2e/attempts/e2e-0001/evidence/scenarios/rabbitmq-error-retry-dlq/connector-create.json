@@ -1,0 +1,28 @@
+{
+  "name" : "rabbitmq-error-retry-dlq",
+  "config" : {
+    "connector.class" : "io.automq.connect.rabbitmq.sink.RabbitMQSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "rabbitmq-error-retry-dlq",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "rabbitmq.host" : "rabbitmq",
+    "rabbitmq.port" : "5672",
+    "rabbitmq.username" : "evaluate",
+    "rabbitmq.password" : "[REDACTED_FIXTURE_PASSWORD]",
+    "rabbitmq.exchange" : "evaluate.rabbitmq-error-retry-dlq",
+    "rabbitmq.routing.key" : "route.rabbitmq-error-retry-dlq",
+    "rabbitmq.delivery.mode" : "PERSISTENT",
+    "rabbitmq.publish.ack.timeout" : "30000",
+    "value.converter.schemas.enable" : "true",
+    "errors.tolerance" : "all",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "errors.deadletterqueue.topic.name" : "rabbitmq-error-retry-dlq-dlq",
+    "errors.deadletterqueue.topic.replication.factor" : "1",
+    "errors.deadletterqueue.context.headers.enable" : "true",
+    "name" : "rabbitmq-error-retry-dlq"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

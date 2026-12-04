@@ -1,0 +1,72 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipTests
+    exit_code: 0
+    summary: 三模块 reactor 干净构建成功。
+    evidence:
+      - evidence/build/maven-clean-verify-final.log
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B -pl connector -am dependency:tree -Dverbose && dependency:analyze -DignoreNonCompile=true
+    exit_code: 0
+    summary: 生产模块依赖树解析成功，显式 jsr305 依赖已补齐；保留的原运行时依赖警告不影响构建。
+    evidence:
+      - evidence/compatibility/dependency-convergence-final.log
+      - evidence/compatibility/dependency-analyze-final.log
+      - evidence/changes/dependency-convergence.md
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 MagicFormatting dry-run after fixed runNoFork plus Java whitespace/reference audit
+    exit_code: 0
+    summary: MagicFormatting 残余缩进已应用，最终 dry-run 无待应用 patch，行宽和旧包引用审计通过。
+    evidence:
+      - evidence/static/openrewrite-format-final.log
+      - evidence/static/formatting-whitespace-check.log
+      - evidence/static/MagicFormatting-rewrite.yml
+      - evidence/changes/format-normalization.md
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B test -pl connector -am
+    exit_code: 0
+    summary: 生产 connector 测试生命周期成功；当前生产模块无单元测试源但编译和 Surefire 阶段通过。
+    evidence:
+      - evidence/tests/unit-tests-final.log
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B -pl connector com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs -DskipTests -Dspotbugs.effort=Max -Dspotbugs.threshold=High
+    exit_code: 0
+    summary: SpotBugs 高阈值分析成功，旧包名、异常消息式日志和字面凭据审计通过。
+    evidence:
+      - evidence/static/spotbugs-final.log
+      - evidence/static/reference-audit.log
+  - id: dynamic_loading
+    status: PASSED
+    method: JShell 17 against distribution ZIP-only connector jars and Kafka Connect dependency classpath
+    exit_code: 0
+    summary: ZIP-only 动态加载确认迁移后的 Connector、Task、Formatter ServiceLoader 入口，旧 Confluent 类不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading-final.log
+      - evidence/compatibility/dependency-classpath-final.log
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP listing, SHA-256 and required entry audit
+    exit_code: 0
+    summary: distribution ZIP 完整可解压，包含迁移后的 connector JAR、ServiceLoader 资源和运行时依赖。
+    evidence:
+      - evidence/distribution/zip-integrity-final.log
+      - evidence/distribution/zip-listing-final.txt
+      - evidence/distribution/sha256-final.txt
+      - evidence/distribution/required-entry-audit-final.log
+distribution:
+  path: distribution/target/kafka-connect-http-1.7.14.zip
+  sha256: f3e49ea99184d589f513eb72c1d594a370b521131cdb2337c9e77d69e6dd5b83
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/zip-integrity-final.log
+    - evidence/distribution/zip-listing-final.txt
+    - evidence/distribution/sha256-final.txt

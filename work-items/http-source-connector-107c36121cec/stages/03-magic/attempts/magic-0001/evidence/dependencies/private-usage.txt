@@ -1,0 +1,9 @@
+Retained private dependency usage
+
+- The HTTP Source Connector extends the recovered REST source connector/task and creates the recovered operation executor.
+- The REST source layer uses operation-core scheduling, offsets, batching, and operation lifecycle types.
+- The HTTP operation layer uses the recovered HTTP client, JSON parser, retry, schema, recommender, and validator code.
+- Connector configuration and validation directly use recovered connect-utils ConfigKeys, Validators, and ConfigValidation.
+
+The retained dependency closure is compiled into kafka-connect-http-source-1.0.5.jar under io/automq/connect.
+The final distribution audit found no connect-operation-*.jar, connect-utils-*.jar, or old io/confluent classes.

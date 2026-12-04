@@ -1,0 +1,124 @@
+schema_version: 1
+status: FAILED
+summary: >-
+  构建和 rewritten Apache Kafka Connect 3.9.1 运行时 smoke 检查成功，插件可发现且
+  source/sink Connector 与 Task 均可启动；但迁移后的 e2e-tests 只包含两个 ZIP/manifest
+  合约测试，无法执行其余七个行为基线场景，因此本次 E2E 未达到完整门禁。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0001
+evaluate_attempt: evaluate-0001
+project_root: project/jdbc-connector
+project_fingerprint: 17b6bcd7acd5327218871b35ce3e691155ef467287c8262a11e5edfc873cf8cb
+test_command: >-
+  mvn -B -pl e2e-tests -am verify
+  -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/stages/05-e2e/attempts/e2e-0001/outputs/tested-artifact.zip
+  -Dconnector.runtime.profile=rewritten
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/jdbc-connector-6b9b479b2c99/stages/05-e2e/attempts/e2e-0001/evidence/runtime
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1
+  evidence:
+    - evidence/runtime/runtime.json
+    - evidence/runtime/connect-version.json
+    - evidence/runtime/plugin-discovery.json
+    - evidence/runtime/connect-root.json
+    - evidence/runtime/connect-worker-final.log
+    - evidence/runtime/kafka.log
+    - evidence/runtime/maven-e2e.log
+    - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+build:
+  status: SUCCEEDED
+  command: mvn -B clean package -DskipTests
+  exit_code: 0
+  evidence:
+    - evidence/build/maven-clean-package.log
+    - evidence/build/exit-code.txt
+    - evidence/build/distribution-integrity.log
+    - evidence/build/distribution-contents.txt
+    - evidence/build/distribution-sha256.txt
+    - evidence/build/artifact-copy.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 2
+  FAILED: 0
+  BLOCKED: 0
+  NOT_RUN: 7
+scenarios:
+  - scenario_id: source-basic-record
+    status: PASSED
+    expected: Source record schema and payload match the two SQLite fixture rows.
+    actual: rewritten runtime emitted id=1 and id=2 records with the expected schema and values.
+    evidence:
+      - evidence/scenarios/source-basic-record/records.json
+      - evidence/scenarios/source-basic-record/connect-status.json
+  - scenario_id: sink-auto-create
+    status: PASSED
+    expected: sink_items is auto-created and contains source fields and rows.
+    actual: sink_items was auto-created and contained the two expected rows and columns.
+    evidence:
+      - evidence/scenarios/sink-auto-create/database-schema.txt
+      - evidence/scenarios/sink-auto-create/database-result.txt
+      - evidence/scenarios/sink-auto-create/connect-status.json
+  - scenario_id: task-assignment
+    status: NOT_RUN
+    expected: Both connector classes and one task each are RUNNING.
+    actual: No migrated scenario-level task-assignment assertion was executed; only the two contract tests ran.
+    evidence:
+      - evidence/scenarios/task-assignment/not-run.txt
+      - evidence/scenarios/task-assignment/plugin-discovery.json
+  - scenario_id: offset-recovery
+    status: NOT_RUN
+    expected: Existing offset is reused and id=4 is emitted once.
+    actual: No migrated scenario-level offset-recovery assertion was executed.
+    evidence:
+      - evidence/scenarios/offset-recovery/not-run.txt
+      - evidence/scenarios/offset-recovery/status-after-restart.json
+  - scenario_id: batching-backpressure
+    status: NOT_RUN
+    expected: Batches complete without loss and task remains RUNNING.
+    actual: No migrated scenario-level batching/backpressure assertion was executed.
+    evidence:
+      - evidence/scenarios/batching-backpressure/not-run.txt
+  - scenario_id: schema-evolution
+    status: NOT_RUN
+    expected: New category field is added and persisted.
+    actual: No migrated scenario-level schema-evolution assertion was executed.
+    evidence:
+      - evidence/scenarios/schema-evolution/not-run.txt
+  - scenario_id: observability-operations
+    status: NOT_RUN
+    expected: Versioned plugin and task states are observable.
+    actual: No migrated scenario-level observability assertion was executed.
+    evidence:
+      - evidence/scenarios/observability-operations/not-run.txt
+      - evidence/scenarios/observability-operations/plugin-discovery.json
+  - scenario_id: connect-worker-recovery
+    status: NOT_RUN
+    expected: Connector configurations and source offsets survive worker restart.
+    actual: No migrated scenario-level Connect worker recovery assertion was executed.
+    evidence:
+      - evidence/scenarios/connect-worker-recovery/not-run.txt
+  - scenario_id: kafka-recovery
+    status: NOT_RUN
+    expected: Worker reconnects and id=5 reaches sink after broker recovery.
+    actual: No migrated scenario-level Kafka recovery assertion was executed.
+    evidence:
+      - evidence/scenarios/kafka-recovery/not-run.txt
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: 4da9b6ead2df9ce8bc584fff3205cdf78df9f9b8fe845e8bd25de31dc9d4952a
+  available: true
+issues:
+  - id: E2E-JDBC-COVERAGE-001
+  - id: E2E-JDBC-COVERAGE-002
+  - id: E2E-JDBC-COVERAGE-003
+  - id: E2E-JDBC-COVERAGE-004
+  - id: E2E-JDBC-COVERAGE-005
+  - id: E2E-JDBC-COVERAGE-006
+  - id: E2E-JDBC-COVERAGE-007
+  - id: E2E-JDBC-COVERAGE-008

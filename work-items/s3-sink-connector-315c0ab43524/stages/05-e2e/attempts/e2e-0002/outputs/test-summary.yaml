@@ -1,0 +1,117 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 重写插件在 Apache Kafka 和 Kafka Connect 3.9.1 上通过全部十个行为基线场景。
+magic_attempt: magic-0002
+optimize_attempt: optimize-0002
+evaluate_attempt: evaluate-0002
+project_root: project/s3-sink-connector
+project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437
+test_command: >-
+  mvn -B -pl e2e-tests -am verify
+  -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/05-e2e/attempts/e2e-0002/outputs/tested-artifact.zip
+  -Dconnector.runtime.profile=rewritten
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/05-e2e/attempts/e2e-0002/evidence
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1
+  evidence:
+    - evidence/environment/runtime.json
+    - evidence/environment/connect-version.json
+    - evidence/environment/plugin-discovery.json
+    - evidence/environment/cleanup.json
+build:
+  status: SUCCEEDED
+  command: >-
+    mvn -B clean package -DskipTests -DskipE2eTests=true
+  exit_code: 0
+  evidence:
+    - evidence/build/maven.log
+    - evidence/build/build-command.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 10
+  FAILED: 0
+  BLOCKED: 0
+  NOT_RUN: 0
+scenarios:
+  - scenario_id: s3-basic-write
+    status: PASSED
+    expected: 单个 partition=0 对象按输入顺序包含 alpha、beta、gamma。
+    actual: 单个 partition=0 对象包含按顺序写入的 alpha、beta、gamma。
+    evidence:
+      - evidence/scenarios/s3-basic-write/result.json
+      - evidence/scenarios/s3-basic-write/connect-status.json
+  - scenario_id: s3-task-assignment
+    status: PASSED
+    expected: 两个 Task RUNNING，且两个对象路径分别保留 partition=0 和 partition=1。
+    actual: 两个 Task 均为 RUNNING，两个对象路径分别包含 partition=0 和 partition=1。
+    evidence:
+      - evidence/scenarios/s3-task-assignment/result.json
+      - evidence/scenarios/s3-task-assignment/connect-status.json
+  - scenario_id: s3-offset-recovery
+    status: PASSED
+    expected: Task 重启前后两个连续 offset 的记录各写入一次且无重复。
+    actual: 观察到 offset 0 和 offset 1 两个对象，内容分别为 before-restart 和 after-restart。
+    evidence:
+      - evidence/scenarios/s3-offset-recovery/result.json
+      - evidence/scenarios/s3-offset-recovery/connect-status.json
+  - scenario_id: s3-delivery-ordering
+    status: PASSED
+    expected: 同一 Kafka 分区中的 first、second、third 在对象中保持输入顺序。
+    actual: 对象内容严格按 first、second、third 顺序写入。
+    evidence:
+      - evidence/scenarios/s3-delivery-ordering/result.json
+      - evidence/scenarios/s3-delivery-ordering/connect-status.json
+  - scenario_id: s3-batching-backpressure
+    status: PASSED
+    expected: 两条记录时不提交对象，第三条到达后提交包含三条记录的一个对象。
+    actual: 阈值前对象列表为空，第三条到达后一个对象包含 one、two、three。
+    evidence:
+      - evidence/scenarios/s3-batching-backpressure/result.json
+      - evidence/scenarios/s3-batching-backpressure/connect-status.json
+  - scenario_id: s3-schema-evolution
+    status: PASSED
+    expected: 两个 JSON 对象均保留字段和值，第二个对象包含新增 label 字段。
+    actual: 观察到 {"id":1} 和 {"id":2,"label":"new"} 两个 JSON 对象。
+    evidence:
+      - evidence/scenarios/s3-schema-evolution/result.json
+      - evidence/scenarios/s3-schema-evolution/connect-status.json
+  - scenario_id: s3-observability-operations
+    status: PASSED
+    expected: Connector 与 Task 状态均为 RUNNING，日志包含连接器名称并产生对象。
+    actual: REST 显示 Connector 与 Task 均为 RUNNING，日志断言通过并产生 observable 对象。
+    evidence:
+      - evidence/scenarios/s3-observability-operations/result.json
+      - evidence/scenarios/s3-observability-operations/connect-status.json
+      - evidence/environment/connect-worker.log
+  - scenario_id: s3-external-system-recovery
+    status: PASSED
+    expected: MinIO 暂停并恢复后，after-minio-outage 记录最终写入。
+    actual: MinIO 恢复后产生一个对象，内容为 after-minio-outage。
+    evidence:
+      - evidence/scenarios/s3-external-system-recovery/result.json
+      - evidence/scenarios/s3-external-system-recovery/connect-status.json
+  - scenario_id: s3-connect-worker-recovery
+    status: PASSED
+    expected: Connect worker 重启后恢复运行，重启前后两条记录各写入一次。
+    actual: worker 重启后 Connector 与 Task 恢复，两个对象内容分别为 before-worker-restart 和 after-worker-restart。
+    evidence:
+      - evidence/scenarios/s3-connect-worker-recovery/result.json
+      - evidence/scenarios/s3-connect-worker-recovery/connect-status.json
+  - scenario_id: s3-kafka-recovery
+    status: PASSED
+    expected: Kafka 暂停并恢复后，after-kafka-outage 记录写入 S3。
+    actual: Kafka 恢复后产生一个对象，内容为 after-kafka-outage。
+    evidence:
+      - evidence/scenarios/s3-kafka-recovery/result.json
+      - evidence/scenarios/s3-kafka-recovery/connect-status.json
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: d651d469e6e70c6574356ac6119ae2b3662dd275d3b8a256f12e89aafca1a5f0
+  available: true
+issues: []

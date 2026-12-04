@@ -1,0 +1,21 @@
+{
+  "scenario_id" : "s3-source-schema-evolution",
+  "observed_at" : "2026-10-03T07:10:32.097120Z",
+  "schema_versions" : [ 1, 2 ],
+  "evolved_field" : "label",
+  "records" : [ {
+    "topic" : "s3-source-schema-evolution",
+    "partition" : 0,
+    "offset" : 0,
+    "key" : null,
+    "value" : "{\"schema\":{\"type\":\"struct\",\"fields\":[{\"type\":\"int32\",\"optional\":false,\"field\":\"id\"}],\"optional\":false,\"name\":\"Fixture\",\"version\":1},\"payload\":{\"id\":1}}",
+    "headers" : { }
+  }, {
+    "topic" : "s3-source-schema-evolution",
+    "partition" : 0,
+    "offset" : 1,
+    "key" : null,
+    "value" : "{\"schema\":{\"type\":\"struct\",\"fields\":[{\"type\":\"int32\",\"optional\":false,\"field\":\"id\"},{\"type\":\"string\",\"optional\":true,\"field\":\"label\"}],\"optional\":false,\"name\":\"Fixture\",\"version\":2},\"payload\":{\"id\":2,\"label\":\"new\"}}",
+    "headers" : { }
+  } ]
+}

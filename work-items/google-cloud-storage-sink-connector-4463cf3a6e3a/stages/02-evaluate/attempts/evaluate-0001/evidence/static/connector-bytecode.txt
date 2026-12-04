@@ -1,0 +1,38 @@
+Connector bytecode inspection
+=============================
+
+Commands:
+  jar tf <plugin>/lib/kafka-connect-gcs-11.0.20.jar
+  javap -classpath '<plugin>/lib/*' -p -c io.confluent.connect.gcs.GcsSinkConnector
+  javap -classpath '<plugin>/lib/*' -p -c io.confluent.connect.gcs.GcsSinkTask
+  javap -classpath '<plugin>/lib/*' -p -c io.confluent.connect.gcs.storage.GcsStorage
+
+Observed classes:
+  Connector: io.confluent.connect.gcs.GcsSinkConnector
+  Connector base: org.apache.kafka.connect.sink.SinkConnector
+  Task: io.confluent.connect.gcs.GcsSinkTask
+  Task base: org.apache.kafka.connect.sink.SinkTask
+  Config: io.confluent.connect.gcs.GcsSinkConnectorConfig
+  Storage: io.confluent.connect.gcs.storage.GcsStorage
+
+Connector behavior:
+  version() delegates to io.confluent.connect.gcs.util.Version.
+  start(Map) constructs GcsSinkConnectorConfig and validates/registers the license.
+  taskClass() returns GcsSinkTask.
+  taskConfigs(int) copies the connector configuration once per requested task.
+
+Task behavior:
+  start(Map) constructs GcsSinkConnectorConfig, reads store.url and retry.backoff.ms,
+  and reflectively creates storage.class through StorageFactory.createStorage.
+  It rejects a non-existent bucket before constructing format.class and
+  partitioner.class. Format uses a constructor accepting GcsStorage; partitioner is
+  instantiated and configured reflectively. open() creates one TopicPartitionWriter
+  per assigned Kafka partition. put() applies tombstone policy before writing.
+
+Dynamic confirmation:
+  The original runtime discovered connector version 11.0.20. Ten scenarios created
+  RUNNING connectors and at least one RUNNING task; the two-partition scenario showed
+  two RUNNING tasks with objects under partition=0 and partition=1.
+
+This bytecode evidence is used only for identification and test design. Behavior
+classification comes from the dynamic scenario evidence.

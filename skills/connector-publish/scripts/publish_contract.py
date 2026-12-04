@@ -7,13 +7,18 @@ fingerprint tested by that attempt.
 
 from __future__ import annotations
 
+import os
 import re
+import shutil
 import sys
+import tempfile
 import zipfile
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+import yaml
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
@@ -24,6 +29,7 @@ if str(PACKAGE_ROOT) not in sys.path:
 from harness_core.core import HarnessCore  # noqa: E402
 from harness_core.errors import ContractError  # noqa: E402
 from harness_core.fingerprinting import fingerprint_project  # noqa: E402
+from harness_core.locking import exclusive_lock  # noqa: E402
 from harness_core.models import Result, ResultStatus, Task  # noqa: E402
 from harness_core.yamlio import (  # noqa: E402
     atomic_copy_file,
@@ -36,6 +42,9 @@ from harness_core.yamlio import (  # noqa: E402
 
 
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+GITHUB_OWNER = "allenzhu"
+GITHUB_BASE_BRANCH = "main"
+GITHUB_VISIBILITIES = {"private", "public"}
 
 
 class PublishContractError(ValueError):
@@ -82,6 +91,11 @@ class PublishContext:
     release_dir: Path
     release_relative: str
     artifact_name: str
+    github_owner: str
+    github_repository: str
+    github_base_branch: str
+    github_visibility: str
+    github_write_authorized: bool
 
 
 @dataclass(frozen=True)
@@ -92,8 +106,22 @@ class PublishedRelease:
     replaced_existing: bool
 
 
-def prepare_publish_task(core: HarnessCore, work_item_id: str) -> Task:
+def prepare_publish_task(
+    core: HarnessCore,
+    work_item_id: str,
+    *,
+    github_visibility: str = "private",
+    github_write_authorized: bool = False,
+    trigger_mode: str = "manual",
+    requested_by: str = "user",
+) -> Task:
     """Freeze the latest successful E2E references into a Publish task."""
+
+    if github_visibility not in GITHUB_VISIBILITIES:
+        raise ContractError(
+            "GitHub 仓库可见性必须是 private 或 public："
+            f"{github_visibility!r}"
+        )
 
     e2e_attempt = core.latest_successful_attempt(work_item_id, "e2e")
     if e2e_attempt is None:
@@ -128,15 +156,22 @@ def prepare_publish_task(core: HarnessCore, work_item_id: str) -> Task:
         )
         .relative_to(work_item_dir)
         .as_posix(),
+        "github_owner": GITHUB_OWNER,
+        "github_repository": f"{GITHUB_OWNER}/{work_item.connector.normalized_name}",
+        "github_base_branch": GITHUB_BASE_BRANCH,
+        "github_visibility": github_visibility,
     }
     task = core.prepare_attempt(
         work_item_id,
         "publish",
+        trigger={"mode": trigger_mode, "requested_by": requested_by},
         inputs=inputs,
         runtime={
             "project_writable": False,
             "rebuild_performed": False,
             "release_strategy": "replace_with_latest_e2e_artifact",
+            "github_publish_requested": True,
+            "github_write_authorized": github_write_authorized,
         },
     )
     prerequisite_ids = [
@@ -228,6 +263,9 @@ def validate_publish_task(core: HarnessCore, task: Task) -> PublishContext:
     project_relative = _input_string(task.inputs, "project_root")
     if project_relative != _input_string(e2e_task.inputs, "project_root"):
         _contract_failure("Publish task 的 project_root 与 E2E task 不一致")
+    declared_project_root = work_item_dir / Path(project_relative)
+    if declared_project_root.is_symlink():
+        _contract_failure("Publish task 的 project_root 不能是符号链接")
     project_root = _resolve_under(
         work_item_dir,
         project_relative,
@@ -236,6 +274,16 @@ def validate_publish_task(core: HarnessCore, task: Task) -> PublishContext:
     )
     if not project_root.is_dir():
         _contract_failure(f"E2E 引用的 project_root 不存在：{project_root}")
+    expected_project_root = core.paths.connector_project_dir(
+        task.work_item_id, connector_name
+    ).resolve()
+    if project_root != expected_project_root:
+        _contract_failure(
+            "Publish 只能发布 project/<normalized_name> 下的标准 Maven 工程"
+        )
+    root_pom = project_root / "pom.xml"
+    if not root_pom.is_file() or root_pom.is_symlink():
+        _contract_failure("待发布的 GitHub 工程缺少普通文件 pom.xml")
 
     project_fingerprint = _input_sha256(task.inputs, "e2e_project_fingerprint")
     if e2e_result.project_fingerprint != project_fingerprint:
@@ -306,6 +354,26 @@ def validate_publish_task(core: HarnessCore, task: Task) -> PublishContext:
     if Path(artifact_name).name != artifact_name:
         _contract_failure(f"发布文件名无效：{artifact_name!r}")
 
+    github_owner = _input_string(task.inputs, "github_owner")
+    if github_owner != GITHUB_OWNER:
+        _contract_failure(f"GitHub owner 必须固定为 {GITHUB_OWNER}")
+    github_repository = _input_string(task.inputs, "github_repository")
+    expected_github_repository = f"{GITHUB_OWNER}/{connector_name}"
+    if github_repository != expected_github_repository:
+        _contract_failure(
+            "GitHub repository 必须与规范化连接器名称一致："
+            f"{expected_github_repository}"
+        )
+    github_base_branch = _input_string(task.inputs, "github_base_branch")
+    if github_base_branch != GITHUB_BASE_BRANCH:
+        _contract_failure(f"GitHub base branch 必须固定为 {GITHUB_BASE_BRANCH}")
+    github_visibility = _input_string(task.inputs, "github_visibility")
+    if github_visibility not in GITHUB_VISIBILITIES:
+        _contract_failure("GitHub visibility 必须是 private 或 public")
+    github_write_authorized = task.runtime.get("github_write_authorized")
+    if not isinstance(github_write_authorized, bool):
+        _contract_failure("Publish task 的 github_write_authorized 必须是布尔值")
+
     return PublishContext(
         work_item_id=task.work_item_id,
         work_item_dir=work_item_dir,
@@ -325,6 +393,11 @@ def validate_publish_task(core: HarnessCore, task: Task) -> PublishContext:
         release_dir=release_dir,
         release_relative=release_relative,
         artifact_name=artifact_name,
+        github_owner=github_owner,
+        github_repository=github_repository,
+        github_base_branch=github_base_branch,
+        github_visibility=github_visibility,
+        github_write_authorized=github_write_authorized,
     )
 
 
@@ -335,29 +408,182 @@ def write_release(
 ) -> PublishedRelease:
     """Replace the connector release files with the validated E2E artifact."""
 
-    try:
-        current_fingerprint = fingerprint_project(context.project_root)
-    except (OSError, ValueError) as exc:
-        _contract_failure(f"写入发布目录前无法重新计算 project/ 指纹：{exc}")
-    if current_fingerprint != context.project_fingerprint:
-        raise PublishContractError(
-            issue_id="PUBLISH-PROJECT-001",
-            category="project_fingerprint",
-            summary="发布写入前 project/ 已发生变化。",
-            expected=context.project_fingerprint,
-            actual=current_fingerprint,
-            suggested_action="对当前 project/ 重新执行 E2E，成功后再运行 Publish。",
+    lock_path = (
+        context.work_item_dir.parent
+        / ".locks"
+        / f"{context.work_item_id}-publish-release.lock"
+    )
+    with exclusive_lock(lock_path):
+        try:
+            current_fingerprint = fingerprint_project(context.project_root)
+        except (OSError, ValueError) as exc:
+            _contract_failure(f"写入发布目录前无法重新计算 project/ 指纹：{exc}")
+        if current_fingerprint != context.project_fingerprint:
+            raise PublishContractError(
+                issue_id="PUBLISH-PROJECT-001",
+                category="project_fingerprint",
+                summary="发布写入前 project/ 已发生变化。",
+                expected=context.project_fingerprint,
+                actual=current_fingerprint,
+                suggested_action="对当前 project/ 重新执行 E2E，成功后再运行 Publish。",
+            )
+        return _replace_release_transaction(
+            context,
+            publish_attempt,
+            published_at,
         )
 
-    context.release_dir.mkdir(parents=True, exist_ok=True)
+
+def _replace_release_transaction(
+    context: PublishContext,
+    publish_attempt: str,
+    published_at: datetime,
+) -> PublishedRelease:
+    release_parent = context.release_dir.parent
+    release_parent.mkdir(parents=True, exist_ok=True)
     if context.release_dir.is_symlink():
         _contract_failure(f"发布目录不得是符号链接：{context.release_dir}")
+    if context.release_dir.exists() and not context.release_dir.is_dir():
+        _contract_failure(f"发布目录必须是普通目录：{context.release_dir}")
 
-    artifact_path = context.release_dir / context.artifact_name
-    checksum_path = context.release_dir / f"{context.artifact_name}.sha256"
-    metadata_path = context.release_dir / "release.yaml"
-    replaced_existing = artifact_path.exists() or checksum_path.exists() or metadata_path.exists()
-    metadata = {
+    replaced_existing = context.release_dir.exists() and any(
+        context.release_dir.iterdir()
+    )
+    staging_dir = Path(
+        tempfile.mkdtemp(
+            prefix=f".{context.connector_name}.publish-",
+            dir=release_parent,
+        )
+    )
+    backup_dir = Path(
+        tempfile.mkdtemp(
+            prefix=f".{context.connector_name}.backup-",
+            dir=release_parent,
+        )
+    )
+    backup_dir.rmdir()
+    old_release_moved = False
+    new_release_installed = False
+    transaction_committed = False
+    try:
+        staged_release = PublishedRelease(
+            artifact_path=staging_dir / context.artifact_name,
+            checksum_path=staging_dir / f"{context.artifact_name}.sha256",
+            metadata_path=staging_dir / "release.yaml",
+            replaced_existing=replaced_existing,
+        )
+        metadata = _release_metadata(context, publish_attempt, published_at)
+        atomic_copy_file(context.tested_artifact_path, staged_release.artifact_path)
+        atomic_write_text(
+            staged_release.checksum_path,
+            f"{context.artifact_sha256}\n",
+        )
+        atomic_write_yaml(staged_release.metadata_path, metadata)
+        _validate_release_contents(context, staged_release, metadata)
+
+        if context.release_dir.exists():
+            os.replace(context.release_dir, backup_dir)
+            old_release_moved = True
+        os.replace(staging_dir, context.release_dir)
+        new_release_installed = True
+
+        release = PublishedRelease(
+            artifact_path=context.release_dir / context.artifact_name,
+            checksum_path=context.release_dir / f"{context.artifact_name}.sha256",
+            metadata_path=context.release_dir / "release.yaml",
+            replaced_existing=replaced_existing,
+        )
+        validate_written_release(context, release, publish_attempt, published_at)
+        transaction_committed = True
+        if old_release_moved:
+            try:
+                shutil.rmtree(backup_dir)
+            except OSError:
+                # The new release is already verified. A stale temporary backup is
+                # safer than rolling back from a backup that may be partly deleted.
+                pass
+            else:
+                old_release_moved = False
+        return release
+    except Exception:
+        if not transaction_committed:
+            if new_release_installed and context.release_dir.exists():
+                shutil.rmtree(context.release_dir)
+                new_release_installed = False
+            if old_release_moved and backup_dir.exists():
+                os.replace(backup_dir, context.release_dir)
+                old_release_moved = False
+        raise
+    finally:
+        if staging_dir.exists():
+            shutil.rmtree(staging_dir)
+        if backup_dir.exists() and not old_release_moved:
+            shutil.rmtree(backup_dir)
+
+
+def validate_written_release(
+    context: PublishContext,
+    release: PublishedRelease,
+    publish_attempt: str,
+    published_at: datetime,
+) -> None:
+    """Revalidate the complete release after any long-running remote work."""
+
+    expected_paths = (
+        context.release_dir / context.artifact_name,
+        context.release_dir / f"{context.artifact_name}.sha256",
+        context.release_dir / "release.yaml",
+    )
+    actual_paths = (
+        release.artifact_path,
+        release.checksum_path,
+        release.metadata_path,
+    )
+    if actual_paths != expected_paths:
+        _release_failure("发布结果引用了非标准 release 路径")
+    _validate_release_contents(
+        context,
+        release,
+        _release_metadata(context, publish_attempt, published_at),
+    )
+
+
+def _validate_release_contents(
+    context: PublishContext,
+    release: PublishedRelease,
+    expected_metadata: dict[str, object],
+) -> None:
+    if not release.artifact_path.is_file() or release.artifact_path.is_symlink():
+        _release_failure("发布 ZIP 不存在、不是普通文件或已变为符号链接")
+    try:
+        artifact_sha256 = sha256_file(release.artifact_path)
+    except OSError as exc:
+        _release_failure(f"无法重新读取发布 ZIP：{exc}")
+    if artifact_sha256 != context.artifact_sha256:
+        _release_failure("发布 ZIP 的 SHA-256 不再匹配 E2E 测试产物")
+    if _read_release_sha256(release.checksum_path) != context.artifact_sha256:
+        _release_failure("发布 checksum 不再匹配 E2E 测试产物")
+    try:
+        _validate_zip(release.artifact_path)
+    except PublishContractError as exc:
+        _release_failure(exc.actual)
+    if not release.metadata_path.is_file() or release.metadata_path.is_symlink():
+        _release_failure("release.yaml 不存在、不是普通文件或已变为符号链接")
+    try:
+        written_metadata = read_yaml(release.metadata_path)
+    except (ContractError, OSError, ValueError, yaml.YAMLError) as exc:
+        _release_failure(f"无法重新读取 release.yaml：{exc}")
+    for key, value in expected_metadata.items():
+        if written_metadata.get(key) != value:
+            _release_failure(f"release.yaml 字段 {key} 不再匹配本次发布")
+
+
+def _release_metadata(
+    context: PublishContext,
+    publish_attempt: str,
+    published_at: datetime,
+) -> dict[str, object]:
+    return {
         "schema_version": 1,
         "connector_name": context.connector_name,
         "version": context.version,
@@ -371,26 +597,12 @@ def write_release(
         "publish_attempt": publish_attempt,
     }
 
-    atomic_copy_file(context.tested_artifact_path, artifact_path)
-    atomic_write_text(checksum_path, f"{context.artifact_sha256}\n")
-    atomic_write_yaml(metadata_path, metadata)
 
-    if sha256_file(artifact_path) != context.artifact_sha256:
-        _contract_failure("发布 ZIP 写入后的 SHA-256 与 E2E 测试产物不一致")
-    if _read_sha256_text(checksum_path, "发布 checksum") != context.artifact_sha256:
-        _contract_failure("发布 checksum 写入后与发布 ZIP 不一致")
-    _validate_zip(artifact_path)
-    written_metadata = read_yaml(metadata_path)
-    for key, value in metadata.items():
-        if written_metadata.get(key) != value:
-            _contract_failure(f"release.yaml 写入后字段 {key} 不一致")
-
-    return PublishedRelease(
-        artifact_path=artifact_path,
-        checksum_path=checksum_path,
-        metadata_path=metadata_path,
-        replaced_existing=replaced_existing,
-    )
+def _read_release_sha256(path: Path) -> str:
+    try:
+        return _read_sha256_text(path, "发布 checksum")
+    except PublishContractError as exc:
+        _release_failure(exc.actual)
 
 
 def _validate_zip(path: Path) -> None:
@@ -472,6 +684,18 @@ def _artifact_failure(actual: str) -> None:
         summary="最近一次成功 E2E 的测试产物无法通过发布校验。",
         actual=actual,
         suggested_action="重新执行 E2E 生成并提交完整的 tested-artifact.zip 后再运行 Publish。",
+    )
+
+
+def _release_failure(actual: str) -> None:
+    raise PublishContractError(
+        issue_id="PUBLISH-RELEASE-001",
+        category="release_integrity",
+        summary="本地 release 在 Publish 完成前未通过完整性复核。",
+        actual=actual,
+        suggested_action=(
+            "检查是否有并发 Publish 或人工修改 release，确认工作项状态后重新运行 Publish。"
+        ),
     )
 
 

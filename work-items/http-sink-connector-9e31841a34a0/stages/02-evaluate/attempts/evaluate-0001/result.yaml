@@ -1,0 +1,98 @@
+schema_version: 1
+work_item_id: http-sink-connector-9e31841a34a0
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-10-05T17:04:53.253244Z'
+finished_at: '2026-10-05T17:46:19.742885Z'
+summary: 原始 Confluent ZIP 已被 Connect worker 发现，Connector 和至少一个 Task 成功启动；8 个场景通过，3
+  个场景以 ORIGINAL_FAILED 保留证据，全部 11 个行为维度完成分类且没有 BLOCKED。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: c83fba916e132016d503712a9ec3b792c25774093547a9c23c9f3a13c5914736
+- path: outputs/analysis/configuration.yaml
+  sha256: 727f2f61054b1d9e213e6a30671534342bfcb60034b5d4a2c294581ca0b4ad36
+- path: outputs/analysis/connectors.yaml
+  sha256: 12d6b812eb82db450d597170864fb12c39f5171f4b8018e6cf2beb6d989ecf5c
+- path: outputs/analysis/dependencies.yaml
+  sha256: 18b2e0a3c65792ae548fa011222b9d6424a7b25f315eca53123dbeccc5f47e2f
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: c419da0779a8a949754645777a6854c6d4ea4cb8c0f2f8088b1047b89263c3e5
+- path: outputs/behavior-baseline.yaml
+  sha256: 4bde42f4e084327b75ae2d3c5a3174741107e997a7aace41d7c66115f8ab8567
+- path: outputs/dimension-assessment.yaml
+  sha256: dd369850cafcd0809eead645750ba87fdc03538d5d11ccc086f53b24a9bd18a2
+- path: outputs/e2e-tests/pom.xml
+  sha256: f5bd07855acf92f8b744a91dd8f76b51cb0d4af01ec486bfd93da2f3ca7b5940
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/HttpSinkE2ETest.java
+  sha256: 30ccff61319c2f34ff34d2f37fc3fc0e7f8f1ff763c494f835a2bb2285f29d5a
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: f161dddf3b18ed9165c3f3bf67ec4526e41160f154e951c5b4dd9cf14482f1ea
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: 05c6c6d5cb5991abeea4bf4bcd202223b0d2d055f3771102421d9156bac632a8
+- path: outputs/scenario-catalog.yaml
+  sha256: 302606e9e39eda5d8d68832c1a0c6b2d1dc015b34e953fd770d92ef0ca3acbc8
+evidence:
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.txt
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/http-server.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/original-command-exit.txt
+- path: evidence/environment/original-maven.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.yaml
+- path: evidence/scenarios/http-basic-mapping/connect-status.json
+- path: evidence/scenarios/http-basic-mapping/connector-create.json
+- path: evidence/scenarios/http-basic-mapping/result.json
+- path: evidence/scenarios/http-basic-mapping/timeline.json
+- path: evidence/scenarios/http-batching/connect-status.json
+- path: evidence/scenarios/http-batching/connector-create.json
+- path: evidence/scenarios/http-batching/failure.json
+- path: evidence/scenarios/http-batching/timeline.json
+- path: evidence/scenarios/http-delivery-ordering/connect-status.json
+- path: evidence/scenarios/http-delivery-ordering/connector-create.json
+- path: evidence/scenarios/http-delivery-ordering/failure.json
+- path: evidence/scenarios/http-delivery-ordering/timeline.json
+- path: evidence/scenarios/http-error-retry/connect-status.json
+- path: evidence/scenarios/http-error-retry/connector-create.json
+- path: evidence/scenarios/http-error-retry/result.json
+- path: evidence/scenarios/http-error-retry/timeline.json
+- path: evidence/scenarios/http-external-recovery/connect-status.json
+- path: evidence/scenarios/http-external-recovery/connector-create.json
+- path: evidence/scenarios/http-external-recovery/failure.json
+- path: evidence/scenarios/http-external-recovery/timeline.json
+- path: evidence/scenarios/http-kafka-recovery/connect-status.json
+- path: evidence/scenarios/http-kafka-recovery/connector-create.json
+- path: evidence/scenarios/http-kafka-recovery/result.json
+- path: evidence/scenarios/http-kafka-recovery/timeline.json
+- path: evidence/scenarios/http-observability/connect-status.json
+- path: evidence/scenarios/http-observability/connector-create.json
+- path: evidence/scenarios/http-observability/result.json
+- path: evidence/scenarios/http-observability/timeline.json
+- path: evidence/scenarios/http-offset-recovery/connect-status.json
+- path: evidence/scenarios/http-offset-recovery/connector-create.json
+- path: evidence/scenarios/http-offset-recovery/result.json
+- path: evidence/scenarios/http-offset-recovery/timeline.json
+- path: evidence/scenarios/http-schema-evolution/connect-status.json
+- path: evidence/scenarios/http-schema-evolution/connector-create.json
+- path: evidence/scenarios/http-schema-evolution/result.json
+- path: evidence/scenarios/http-schema-evolution/timeline.json
+- path: evidence/scenarios/http-task-assignment/connect-status.json
+- path: evidence/scenarios/http-task-assignment/connector-create.json
+- path: evidence/scenarios/http-task-assignment/result.json
+- path: evidence/scenarios/http-task-assignment/timeline.json
+- path: evidence/scenarios/http-worker-recovery/connect-status.json
+- path: evidence/scenarios/http-worker-recovery/connector-create.json
+- path: evidence/scenarios/http-worker-recovery/result.json
+- path: evidence/scenarios/http-worker-recovery/timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/configdef.txt
+- path: evidence/static/connector-bytecode.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+issues: []
+project_fingerprint: null

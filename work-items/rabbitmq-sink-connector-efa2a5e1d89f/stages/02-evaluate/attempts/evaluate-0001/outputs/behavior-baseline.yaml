@@ -1,0 +1,163 @@
+schema_version: 1
+source_zip_sha256: efa2a5e1d89fc5920bf14cd0f2a104e09cd302f79476202dfc6ebc64d31d6d23
+scenarios:
+  - scenario_id: rabbitmq-data-mapping
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+      rabbitmq.delivery.mode: PERSISTENT
+      rabbitmq.forward.kafka.key: 'true'
+      rabbitmq.forward.kafka.metadata: 'true'
+      rabbitmq.forward.kafka.headers: 'true'
+    environment: &runtime
+      kafka_version: '3.9.1'
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: rabbitmq:3.13.7-management
+    initial_data: one keyed byte[] record with one Kafka header
+    operations: [创建 Connector, 写入 Kafka, 从 RabbitMQ 队列读取]
+    fault_injection: []
+    expected: 正文、correlationId、delivery mode、Kafka metadata 与 kafka-trace-id 精确匹配。
+    normalization_rules: []
+    tolerance: 所有断言精确比较，不允许字段丢失或值差异。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-data-mapping/result.json]
+  - scenario_id: rabbitmq-task-assignment
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      tasks.max: '2'
+      rabbitmq.forward.kafka.metadata: 'true'
+    environment: *runtime
+    initial_data: two records on two Kafka partitions
+    operations: [创建两分区 topic, 启动两个 Task, 分区写入, 读取 RabbitMQ]
+    fault_injection: []
+    expected: 两个 Task RUNNING，partition 0 与 1 的消息均到达。
+    normalization_rules: []
+    tolerance: Task 数量和分区集合精确匹配。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-task-assignment/result.json]
+  - scenario_id: rabbitmq-offset-recovery
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment: *runtime
+    initial_data: one record before restart and one after restart
+    operations: [写入第一条记录, REST 重启 Task, 写入第二条记录, 读取 RabbitMQ]
+    fault_injection: [Kafka Connect Task restart]
+    expected: 两条记录按序各出现一次，Task 恢复 RUNNING。
+    normalization_rules: []
+    tolerance: 正文序列精确匹配；不接受缺失或重复。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-offset-recovery/result.json]
+  - scenario_id: rabbitmq-delivery-ordering
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment: *runtime
+    initial_data: [first, second, third]
+    operations: [单分区顺序写入, 顺序读取 RabbitMQ]
+    fault_injection: []
+    expected: RabbitMQ 消息顺序为 first、second、third。
+    normalization_rules: []
+    tolerance: 顺序与正文精确匹配。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-delivery-ordering/result.json]
+  - scenario_id: rabbitmq-error-retry-dlq
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      value.converter: org.apache.kafka.connect.json.JsonConverter
+      value.converter.schemas.enable: 'true'
+      errors.tolerance: all
+      errors.deadletterqueue.topic.replication.factor: '1'
+    environment: *runtime
+    initial_data: malformed JSON bytes named not-json
+    operations: [启用 DLQ, 写入无效 JSON, 消费 DLQ, 检查 RabbitMQ 队列]
+    fault_injection: [value converter failure]
+    expected: 原始值进入 DLQ，RabbitMQ 无消息，Task 保持 RUNNING。
+    normalization_rules: []
+    tolerance: DLQ 值与队列深度精确匹配。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-error-retry-dlq/result.json]
+  - scenario_id: rabbitmq-batching-backpressure
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      rabbitmq.publish.max.batch.size: '2'
+      consumer.override.max.poll.records: '5'
+    environment: *runtime
+    initial_data: [one, two, three, four, five]
+    operations: [批量写入 Kafka, 等待 publisher confirms, 读取五条 RabbitMQ 消息]
+    fault_injection: []
+    expected: 多批与最终不足批均成功，五条正文保持顺序。
+    normalization_rules: []
+    tolerance: 数量和顺序精确匹配。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-batching-backpressure/result.json]
+  - scenario_id: rabbitmq-schema-evolution
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      value.converter: org.apache.kafka.connect.converters.ByteArrayConverter
+    environment: *runtime
+    initial_data: JSON byte payloads with schemaVersion 1 and 2
+    operations: [顺序写入两个版本, 从 RabbitMQ 读取并逐字节比较]
+    fault_injection: []
+    expected: 两版本 payload 不被解释或改写。
+    normalization_rules: []
+    tolerance: UTF-8 payload 文本精确匹配。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-schema-evolution/result.json]
+  - scenario_id: rabbitmq-observability-operations
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment: *runtime
+    initial_data: one observable record
+    operations: [查询 Connect REST, 写入记录, 检查 worker 日志, 读取 RabbitMQ]
+    fault_injection: []
+    expected: Connector/Task RUNNING，日志可定位任务，消息成功到达。
+    normalization_rules: []
+    tolerance: 状态字符串精确为 RUNNING，日志至少包含类名或 Connector 名。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-observability-operations/result.json]
+  - scenario_id: rabbitmq-external-system-recovery
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      rabbitmq.automatic.recovery.enabled: 'true'
+      rabbitmq.network.recovery.interval.ms: '1000'
+      rabbitmq.publish.max.retries: '25'
+    environment: *runtime
+    initial_data: one record produced while RabbitMQ is paused
+    operations: [暂停 RabbitMQ, 写入 Kafka, 恢复 RabbitMQ, 等待消息与 RUNNING 状态]
+    fault_injection: [RabbitMQ container pause]
+    expected: 外部系统恢复后消息最终到达且 Task RUNNING。
+    normalization_rules: []
+    tolerance: 在 90 秒场景窗口内恢复；正文精确匹配。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-external-system-recovery/result.json]
+  - scenario_id: rabbitmq-connect-worker-recovery
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment: *runtime
+    initial_data: one record before worker restart and one after
+    operations: [写入第一条记录, 重启 Connect 容器, 等待 RUNNING, 写入第二条记录]
+    fault_injection: [Kafka Connect container restart]
+    expected: 配置与 Task 恢复，两条记录按序到达。
+    normalization_rules: []
+    tolerance: 在 90 秒场景窗口内恢复；不接受消息缺失或重复。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-connect-worker-recovery/result.json]
+  - scenario_id: rabbitmq-kafka-recovery
+    connector_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    fixed_configuration:
+      tasks.max: '1'
+    environment: *runtime
+    initial_data: one record after Kafka broker resumes
+    operations: [暂停 Kafka, 恢复 Kafka, 等待 RUNNING, 写入记录, 读取 RabbitMQ]
+    fault_injection: [Kafka broker container pause]
+    expected: worker group 恢复后继续消费并向 RabbitMQ 投递。
+    normalization_rules: []
+    tolerance: 在 90 秒场景窗口内恢复；正文精确匹配。
+    actual: 已通过。
+    evidence: [evidence/scenarios/rabbitmq-kafka-recovery/result.json]

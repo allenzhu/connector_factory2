@@ -1,0 +1,24 @@
+schema_version: 1
+work_item_id: pinecone-sink-connector-74a25ae360d3
+attempt_id: init-0001
+stage: init
+created_at: '2026-10-14T08:42:33.803291Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:pinecone-1.1.1-20261014T164142-9a34fefd
+  stage: init
+  attempt_id: init-0001
+skill:
+  name: connector-init
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/01-init/attempts/init-0001
+inputs:
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 74a25ae360d3e6a20833acffcaf9b4b20b5032c551faea1c8fffb1f80826b653
+prerequisites: []
+runtime:
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

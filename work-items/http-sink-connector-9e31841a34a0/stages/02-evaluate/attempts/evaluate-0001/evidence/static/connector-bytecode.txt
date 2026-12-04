@@ -1,0 +1,17 @@
+Static command: javap -classpath lib/kafka-connect-http-1.7.14.jar -private io.confluent.connect.http.HttpSinkConnector io.confluent.connect.http.HttpSinkTask
+
+Connector: io.confluent.connect.http.HttpSinkConnector
+  superclass: org.apache.kafka.connect.sink.SinkConnector
+  taskClass(): io.confluent.connect.http.HttpSinkTask
+  config(): io.confluent.connect.http.config.HttpSinkConfig.config()
+  version(): io.confluent.connect.utils.Version.forClass(...)
+
+Task: io.confluent.connect.http.HttpSinkTask
+  superclass: org.apache.kafka.connect.sink.SinkTask
+  start(): constructs HttpSinkConfig, configures Reporter, constructs HttpWriterImpl
+  put(): delegates a non-empty SinkRecord collection to HttpWriter.write
+  stop(): closes Reporter
+
+Dynamic runtime evidence is in evidence/environment/plugin-discovery.json and the scenario
+connect-status/result files. The original Connect worker reported connector version 1.7.14 and
+started both Connector and Task.

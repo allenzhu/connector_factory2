@@ -1,0 +1,31 @@
+Compiled from "ReplicatorSourceConnector.java"
+public class io.confluent.connect.replicator.ReplicatorSourceConnector extends org.apache.kafka.connect.source.SourceConnector {
+  public static final java.lang.String DEST_LICENSE_PRODUCER_PREFIX;
+  public static final java.lang.String DEST_LICENSE_CONSUMER_PREFIX;
+  public static final java.lang.String DEST_LICENSE_PREFIX;
+  public io.confluent.connect.replicator.ReplicatorSourceConnector();
+  public java.lang.String version();
+  public void start(java.util.Map<java.lang.String, java.lang.String>);
+  public java.lang.Class<? extends org.apache.kafka.connect.connector.Task> taskClass();
+  public java.util.List<java.util.Map<java.lang.String, java.lang.String>> taskConfigs(int);
+  public void stop();
+  public org.apache.kafka.common.config.ConfigDef config();
+  public static <T> java.util.Map<java.lang.String, T> filterOutInterceptorPropertiesInPlace(java.util.Map<java.lang.String, T>);
+  public void setConnectConfigProvider(io.confluent.connect.replicator.config.ConnectConfigProvider);
+}
+Compiled from "ReplicatorSourceTask.java"
+public class io.confluent.connect.replicator.ReplicatorSourceTask extends org.apache.kafka.connect.source.SourceTask {
+  public static final java.lang.String REPLICATOR_ID_HEADER;
+  public static final java.util.regex.Pattern PROVENANCE_HEADER_PATTERN;
+  public static final java.util.regex.Pattern FILTER_OVERRIDE_PATTERN;
+  public io.confluent.connect.replicator.ReplicatorSourceTask();
+  public void initialize(org.apache.kafka.connect.source.SourceTaskContext);
+  public java.lang.String version();
+  public synchronized void start(java.util.Map<java.lang.String, java.lang.String>);
+  public synchronized java.util.List<org.apache.kafka.connect.source.SourceRecord> poll();
+  public static org.apache.kafka.common.TopicPartition toDestPartition(org.apache.kafka.common.TopicPartition, io.confluent.connect.replicator.ReplicatorSourceTaskConfig);
+  public void commitRecord(org.apache.kafka.connect.source.SourceRecord, org.apache.kafka.clients.producer.RecordMetadata) throws java.lang.InterruptedException;
+  public void commit() throws java.lang.InterruptedException;
+  public void stop();
+  public static org.apache.kafka.clients.consumer.Consumer<byte[], byte[]> createConsumerHelper(java.util.Map<java.lang.String, ?>, java.lang.String, java.lang.String);
+}

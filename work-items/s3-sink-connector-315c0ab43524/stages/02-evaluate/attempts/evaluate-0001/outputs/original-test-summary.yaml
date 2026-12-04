@@ -1,0 +1,26 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 原始 Confluent ZIP 已在匹配发行来源的 Connect runtime 中发现并启动 Connector 和 Task；11 个行为维度均完成分类，10 个场景通过，1 个 null/DLQ 场景记录为 ORIGINAL_FAILED，无 BLOCKED 场景。
+source_zip_sha256: 315c0ab43524d75a078cb33780adbad90cc6c8aa648fd38712e848d14efea485
+test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-64xqzn1d/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/02-evaluate/attempts/evaluate-0001/evidence
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: '3.9.1'
+  evidence: [evidence/environment/runtime.json, evidence/environment/original-command-exit.txt]
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 10
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 1
+  BLOCKED: 0
+issues: []

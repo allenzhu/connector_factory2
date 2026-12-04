@@ -1,0 +1,49 @@
+schema_version: 1
+work_item_id: confluent-replicator-source-connector-e66814da9ebb
+attempt_id: optimize-0002
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-06T08:00:46.185438Z'
+finished_at: '2026-10-06T08:18:05.331060Z'
+summary: 已修复目标分区同步、Kafka Connect offset 恢复及其引发的 Task 饥饿问题，并通过全部工程检查。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: 8b505e3cfa3fd91ff02fbee3ec970389bb402cfa66e46fbb1b370aaecc4357bc
+- path: outputs/change-set.yaml
+  sha256: fffb16f20c6ec85ced77805873837cb3d4f937066776086162d78ba2f6fbe32a
+- path: outputs/issue-resolution.yaml
+  sha256: cfb46925b2c4bc2de09c363dd74a63cfee8eb1e74d67384d9cc4c65adb41e525
+- path: outputs/optimize-summary.yaml
+  sha256: e203809a7fd9646a51f1c2ab67868ce92cda710a45d42c2f67f071a4bf5ae01a
+- path: outputs/project-fingerprint-after.txt
+  sha256: 43e4dfcc20b27f2df4c70cb51c19b7b5b13b1020c9b2b0e857d0ac1d8911dcf8
+- path: outputs/project-fingerprint-before.txt
+  sha256: b1b40cc9392c1d5984306f53ba90f137c82f43c0c227f89a4fc758f4210dab90
+- path: outputs/verification-summary.yaml
+  sha256: ad46c8d6df236097d75be19e81d0fbf0d03e236e6a10f6504d657ad821569143
+evidence:
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/changes/E2E-REPLICATOR-OFFSET-RECOVERY-001.md
+- path: evidence/changes/E2E-REPLICATOR-PARTITION-PRESERVATION-001.md
+- path: evidence/changes/E2E-REPLICATOR-TASK-STARVATION-001.md
+- path: evidence/changes/verification-command-index.md
+- path: evidence/compatibility/dependency-classpath.txt
+- path: evidence/compatibility/dynamic-loading.log
+- path: evidence/compatibility/dynamic-loading.md
+- path: evidence/distribution/distribution-validation.log
+- path: evidence/distribution/extracted-files.txt
+- path: evidence/distribution/sha256-shasum-locale-failure.log
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-integrity.log
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/openrewrite-format-summary.md
+- path: evidence/static/openrewrite-format.log
+- path: evidence/static/openrewrite.patch
+- path: evidence/static/reference-audit.md
+- path: evidence/static/spotbugs-high.log
+- path: evidence/tests/regression-tests.log
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: 8d17499cda130041669a12080a71996d92d54c3df3f1bff545cad0cd14593f59

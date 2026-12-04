@@ -1,0 +1,24 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 原始 Confluent ZIP 已被 Connect worker 发现，Connector 和至少一个 Task 成功启动；8 个场景通过，3 个场景以 ORIGINAL_FAILED 保留证据，全部 11 个行为维度完成分类且没有 BLOCKED。
+source_zip_sha256: 9e31841a34a0ce7264db295599aa01bda4c7498ab10ba9ecb02001beb142711a
+test_command: >-
+  mvn -B verify -Dconnector.plugin.zip=/var/folders/.../connector-factory2-evaluate-evaluate-0001/source.zip
+  -Dconnector.runtime.profile=original
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: '3.9.1'
+  evidence: [evidence/environment/runtime.yaml, evidence/environment/plugin-discovery.json, evidence/environment/connect-worker.log]
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 8
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 3
+  BLOCKED: 0
+issues: []

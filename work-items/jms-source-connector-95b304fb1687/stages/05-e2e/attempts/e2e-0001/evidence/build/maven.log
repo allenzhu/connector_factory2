@@ -1,0 +1,150 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] jms-source-connector-parent                                        [pom]
+[INFO] kafka-connect-jms-source-base                                      [jar]
+[INFO] kafka-connect-jms                                                  [jar]
+[INFO] jms-source-distribution                                            [pom]
+[INFO] jms-source-e2e-tests                                               [jar]
+[INFO] 
+[INFO] -----------< io.automq.connect:jms-source-connector-parent >------------
+[INFO] Building jms-source-connector-parent 13.0.12                       [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jms-source-connector-parent ---
+[INFO] 
+[INFO] ----------< io.automq.connect:kafka-connect-jms-source-base >-----------
+[INFO] Building kafka-connect-jms-source-base 13.0.12                     [2/5]
+[INFO]   from kafka-connect-jms-source-base/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-jms-source-base ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-jms-source-base ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms-source-base/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-jms-source-base ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 35 source files with javac [debug release 17] to target/classes
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsAsyncSourceTask.java: /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsAsyncSourceTask.java?????????? API?
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/BaseJmsAsyncSourceTask.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-jms-source-base ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms-source-base/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-jms-source-base ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ kafka-connect-jms-source-base ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.automq.connect.jms.core.source.RecordConverterTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in io.automq.connect.jms.core.source.RecordConverterTest
+[INFO] Running io.automq.connect.jms.core.source.MessageChannelTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.108 s -- in io.automq.connect.jms.core.source.MessageChannelTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-jms-source-base ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms-source-base/target/kafka-connect-jms-source-base-13.0.12.jar
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-jms >-----------------
+[INFO] Building kafka-connect-jms 13.0.12                                 [3/5]
+[INFO]   from kafka-connect-jms/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-jms ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-jms ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] The encoding used to copy filtered properties files have not been set. This means that the same encoding will be used to copy filtered properties files as when copying other filtered resources. This might not be what you want! Run your build with --debug to see which files might be affected. Read more at https://maven.apache.org/plugins/maven-resources-plugin/examples/filtering-properties-files.html
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-jms ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-jms ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-jms ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ kafka-connect-jms ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.automq.connect.jms.JmsSourceConnectorTest
+[main] INFO io.automq.connect.jms.core.source.BaseJmsSourceTask - null JMS connection is null, skipping closing
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in io.automq.connect.jms.JmsSourceConnectorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-jms ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms/target/kafka-connect-jms-13.0.12.jar
+[INFO] 
+[INFO] -------------< io.automq.connect:jms-source-distribution >--------------
+[INFO] Building jms-source-distribution 13.0.12                           [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jms-source-distribution ---
+[INFO] 
+[INFO] --- assembly:3.7.1:single (plugin-distribution) @ jms-source-distribution ---
+[INFO] Reading assembly descriptor: src/assembly/plugin.xml
+[INFO] Building zip: /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/distribution/target/jms-source-connector-13.0.12.zip
+[INFO] 
+[INFO] ---------------< io.automq.connect:jms-source-e2e-tests >---------------
+[INFO] Building jms-source-e2e-tests 13.0.12                              [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ jms-source-e2e-tests ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ jms-source-e2e-tests ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ jms-source-e2e-tests ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ jms-source-e2e-tests ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ jms-source-e2e-tests ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ jms-source-e2e-tests ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ jms-source-e2e-tests ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/e2e-tests/target/jms-source-e2e-tests-13.0.12.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for jms-source-connector-parent 13.0.12:
+[INFO] 
+[INFO] jms-source-connector-parent ........................ SUCCESS [  0.078 s]
+[INFO] kafka-connect-jms-source-base ...................... SUCCESS [  2.839 s]
+[INFO] kafka-connect-jms .................................. SUCCESS [  0.491 s]
+[INFO] jms-source-distribution ............................ SUCCESS [  0.225 s]
+[INFO] jms-source-e2e-tests ............................... SUCCESS [  0.347 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.052 s
+[INFO] Finished at: 2026-10-06T15:44:47+08:00
+[INFO] ------------------------------------------------------------------------

@@ -1,0 +1,68 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    implementation_class: io.automq.connect.replicator.ReplicatorSourceConnector
+    type: source
+    verified: true
+  - original_class: io.confluent.connect.replicator.ReplicatorSourceTask
+    implementation_class: io.automq.connect.replicator.ReplicatorSourceTask
+    type: task
+    verified: true
+package_migration:
+  original_prefix: io.confluent.connect.replicator
+  rewritten_prefix: io.automq.connect.replicator
+  mappings:
+    - from: io.confluent.connect.replicator
+      to: io.automq.connect.replicator
+      source_module: connect-replicator
+    - from: io.confluent.connect.replicator.util
+      to: io.automq.connect.replicator.util
+      source_module: connect-replicator
+    - from: io.confluent.connect.replicator.util
+      to: io.automq.connect.replicator.util
+      source_module: replicator-common
+    - from: io.confluent.connect.replicator.monitoring
+      to: io.automq.connect.replicator.monitoring
+      source_module: replicator-rest-extension
+    - from: io.confluent.connect.replicator.offsets
+      to: io.automq.connect.replicator.offsets
+      source_module: timestamp-interceptor
+dynamic_references:
+  - kind: reflection
+    evaluate_reference: reflection_sites[0]
+    original: io.confluent.connect.replicator.ReplicatorSourceConnector
+    rewritten: io.automq.connect.replicator.ReplicatorSourceConnector
+    verified: true
+  - kind: class_name_config
+    evaluate_reference: class_name_configs[0]
+    original: io.confluent.connect.replicator.util.ByteArrayConverter
+    rewritten: io.automq.connect.replicator.util.ByteArrayConverter
+    verified: true
+  - kind: class_name_config
+    evaluate_reference: class_name_configs[1]
+    original: io.confluent.connect.replicator.util.ByteArrayConverter
+    rewritten: io.automq.connect.replicator.util.ByteArrayConverter
+    verified: true
+  - kind: class_name_config
+    evaluate_reference: class_name_configs[2]
+    original: io.confluent.connect.replicator.util.ByteArrayConverter
+    rewritten: io.automq.connect.replicator.util.ByteArrayConverter
+    verified: true
+  - kind: class_name_config
+    evaluate_reference: class_name_configs[3]
+    original: io.confluent.connect.replicator.util.ByteArrayConverter
+    rewritten: io.automq.connect.replicator.util.ByteArrayConverter
+    verified: true
+  - kind: class_name_config
+    evaluate_reference: class_name_configs[4]
+    original: io.confluent.connect.replicator.util.ByteArrayConverter
+    rewritten: io.automq.connect.replicator.util.ByteArrayConverter
+    verified: true
+  - kind: class_name_config
+    evaluate_reference: class_name_configs[5]
+    original: io.confluent.connect.replicator.util.ByteArrayConverter
+    rewritten: io.automq.connect.replicator.util.ByteArrayConverter
+    verified: true
+breaking_changes:
+  - 原 io.confluent.connect.replicator 入口不再保留，Connector/Task 直接使用 io.automq 实现。
+unresolved: []

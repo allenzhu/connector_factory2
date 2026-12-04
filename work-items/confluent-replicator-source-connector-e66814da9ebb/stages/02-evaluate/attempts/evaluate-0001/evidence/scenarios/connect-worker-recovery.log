@@ -1,0 +1,99 @@
+[2026-10-06 06:12:11,042] INFO Shutting down replicator connector eval-replicator-source (io.confluent.connect.replicator.ReplicatorSourceConnector)
+[2026-10-06 06:12:11,780] INFO Closing kafka replicator task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:11,785] INFO Closing kafka replicator task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:11,967] INFO Shutting down metrics recording for task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:11,968] INFO Unregistering Confluent Replicator metrics with JMX for task 'eval-replicator-source-0' (io.confluent.connect.replicator.metrics.ConfluentReplicatorMetrics)
+[2026-10-06 06:12:12,035] INFO Shutting down metrics recording for task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:12,035] INFO Unregistering Confluent Replicator metrics with JMX for task 'eval-replicator-source-1' (io.confluent.connect.replicator.metrics.ConfluentReplicatorMetrics)
+[2026-10-06 06:12:12,793] WARN [Worker clientId=connect-eval-replicator-connect:8083, groupId=eval-replicator-connect] Close timed out with 1 pending requests to coordinator, terminating client connections (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator)
+[2026-10-06 06:12:17,138] ERROR Failed to discover Transformation in /tmp/replicator/lib: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.PluginScanner)
+[2026-10-06 06:12:17,143] ERROR Failed to discover Transformation in /tmp/replicator/lib: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.PluginScanner)
+[2026-10-06 06:12:17,144] ERROR Failed to discover Transformation in /tmp/replicator/lib: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.PluginScanner)
+[2026-10-06 06:12:17,145] ERROR Failed to discover Transformation in /tmp/replicator/lib: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.PluginScanner)
+[2026-10-06 06:12:17,145] ERROR Failed to discover Transformation in /tmp/replicator/lib: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.PluginScanner)
+[2026-10-06 06:12:17,148] ERROR Failed to discover Transformation in /tmp/replicator/lib: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.PluginScanner)
+[2026-10-06 06:12:28,970] ERROR Failed to discover Transformation in /tmp/replicator/lib: Unable to instantiate ValueToKey: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.ReflectionScanner)
+[2026-10-06 06:12:28,971] ERROR Failed to discover Transformation in /tmp/replicator/lib: Unable to instantiate DropHeaders: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.ReflectionScanner)
+[2026-10-06 06:12:28,971] ERROR Failed to discover Transformation in /tmp/replicator/lib: Unable to instantiate Value: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.ReflectionScanner)
+[2026-10-06 06:12:28,971] ERROR Failed to discover Transformation in /tmp/replicator/lib: Unable to instantiate Key: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.ReflectionScanner)
+[2026-10-06 06:12:28,972] ERROR Failed to discover Transformation in /tmp/replicator/lib: Unable to instantiate Key: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.ReflectionScanner)
+[2026-10-06 06:12:28,972] ERROR Failed to discover Transformation in /tmp/replicator/lib: Unable to instantiate Value: Plugin class has a dependency which is missing or invalid (org.apache.kafka.connect.runtime.isolation.ReflectionScanner)
+[2026-10-06 06:12:30,538] WARN One or more plugins are missing ServiceLoader manifests may not be usable with plugin.discovery=service_load: [
+file:/tmp/replicator/lib/	io.confluent.connect.replicator.ReplicatorSourceConnector	source	8.3.2
+[2026-10-06 06:12:30,539] INFO Added plugin 'io.confluent.connect.replicator.ReplicatorSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader)
+[2026-10-06 06:12:30,548] INFO Added alias 'ReplicatorSource' to plugin 'io.confluent.connect.replicator.ReplicatorSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader)
+[2026-10-06 06:12:30,549] INFO Added alias 'ReplicatorSourceConnector' to plugin 'io.confluent.connect.replicator.ReplicatorSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader)
+[2026-10-06 06:12:30,577] WARN The worker has been configured with one or more internal converter properties ([internal.key.converter, schemas.enable, internal.value.converter, schemas.enable]). Support for these properties was deprecated in version 2.0 and removed in version 3.0, and specifying them will have no effect. Instead, an instance of the JsonConverter with schemas.enable set to false will be used. For more information, please visit https://kafka.apache.org/documentation/#upgrade and consult the upgrade notesfor the 3.0 release. (org.apache.kafka.connect.runtime.WorkerConfig)
+[2026-10-06 06:12:31,366] WARN [Worker clientId=connect-eval-replicator-connect:8083, groupId=eval-replicator-connect] Catching up to assignment's config offset. (org.apache.kafka.connect.runtime.distributed.DistributedHerder)
+[2026-10-06 06:12:31,372] INFO [Worker clientId=connect-eval-replicator-connect:8083, groupId=eval-replicator-connect] Starting task eval-replicator-source-0 (org.apache.kafka.connect.runtime.distributed.DistributedHerder)
+[2026-10-06 06:12:31,372] INFO [Worker clientId=connect-eval-replicator-connect:8083, groupId=eval-replicator-connect] Starting task eval-replicator-source-1 (org.apache.kafka.connect.runtime.distributed.DistributedHerder)
+[2026-10-06 06:12:31,375] INFO Creating connector eval-replicator-source of type io.confluent.connect.replicator.ReplicatorSourceConnector (org.apache.kafka.connect.runtime.Worker)
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	task.class = class io.confluent.connect.replicator.ReplicatorSourceTask
+[2026-10-06 06:12:31,383] INFO Instantiated connector eval-replicator-source with version 8.3.2 of type class io.confluent.connect.replicator.ReplicatorSourceConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-10-06 06:12:31,384] INFO Instantiated task eval-replicator-source-1 with version 8.3.2 of type io.confluent.connect.replicator.ReplicatorSourceTask (org.apache.kafka.connect.runtime.Worker)
+	task.class = class io.confluent.connect.replicator.ReplicatorSourceTask
+[2026-10-06 06:12:31,385] INFO Instantiated task eval-replicator-source-0 with version 8.3.2 of type io.confluent.connect.replicator.ReplicatorSourceTask (org.apache.kafka.connect.runtime.Worker)
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+[2026-10-06 06:12:31,389] INFO ReplicatorSourceConnectorConfig values: 
+ (io.confluent.connect.replicator.ReplicatorSourceConnectorConfig)
+[2026-10-06 06:12:31,389] INFO Starting replicator connector eval-replicator-source (io.confluent.connect.replicator.ReplicatorSourceConnector)
+[2026-10-06 06:12:31,408] INFO ReplicatorSourceTaskConfig values: 
+ (io.confluent.connect.replicator.ReplicatorSourceTaskConfig)
+[2026-10-06 06:12:31,408] INFO Starting Replicator source task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,408] INFO ReplicatorSourceTaskConfig values: 
+ (io.confluent.connect.replicator.ReplicatorSourceTaskConfig)
+[2026-10-06 06:12:31,408] INFO Starting Replicator source task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,409] INFO Creating destination admin client for task eval-replicator-source-1... (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,408] INFO Creating destination admin client for task eval-replicator-source-0... (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,414] INFO Creating source admin client for task eval-replicator-source-0... (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,416] INFO Creating source admin client for task eval-replicator-source-1... (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,427] WARN The source and destination cluster IDs match. This is normal when replicating to different topics in the same cluster. Otherwise, check your source and destination cluster properties. (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,427] INFO Source cluster ID: abcdefghijklmnopqrstuv (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,427] INFO Destination cluster ID: abcdefghijklmnopqrstuv (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,427] INFO provenance.header.enable is set to true for task eval-replicator-source-1. Setting up filter overrides (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,427] INFO Building source consumer for task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,428] WARN The source and destination cluster IDs match. This is normal when replicating to different topics in the same cluster. Otherwise, check your source and destination cluster properties. (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,428] INFO Source cluster ID: abcdefghijklmnopqrstuv (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,428] INFO Destination cluster ID: abcdefghijklmnopqrstuv (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,428] INFO provenance.header.enable is set to true for task eval-replicator-source-0. Setting up filter overrides (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,428] INFO Building source consumer for task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,434] INFO Building Consumer Offsets Translator for task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,434] INFO Building Consumer Offsets Translator for task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,436] INFO Fetching source assignments for task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,439] INFO Fetching source assignments for task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,441] INFO Watching topics for assigned partitions, Replicator source task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,442] INFO Requesting metadata refresh after 1 new topics were added (io.confluent.connect.replicator.util.ReplicatorAdminClient)
+[2026-10-06 06:12:31,443] INFO Initializing source partitions for Replicator source task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,442] INFO Watching topics for assigned partitions, Replicator source task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,443] INFO Requesting metadata refresh after 2 new topics were added (io.confluent.connect.replicator.util.ReplicatorAdminClient)
+[2026-10-06 06:12:31,443] INFO Initializing source partitions for Replicator source task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,479] INFO Started kafka replicator task eval-replicator-source-0 replicating topic partitions [source.ordered-0, source.orders-1] (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,479] INFO Setting up metrics recording for task eval-replicator-source-0... (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,480] INFO Registering Confluent Replicator metrics with JMX for task 'eval-replicator-source-0' (io.confluent.connect.replicator.metrics.ConfluentReplicatorMetrics)
+[2026-10-06 06:12:31,480] INFO Started kafka replicator task eval-replicator-source-1 replicating topic partitions [source.orders-0] (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,480] INFO Setting up metrics recording for task eval-replicator-source-1... (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,481] INFO Registering Confluent Replicator metrics with JMX for task 'eval-replicator-source-1' (io.confluent.connect.replicator.metrics.ConfluentReplicatorMetrics)
+[2026-10-06 06:12:31,480] INFO Successfully registered Confluent Replicator metrics with JMX for task 'eval-replicator-source-0' (io.confluent.connect.replicator.metrics.ConfluentReplicatorMetrics)
+[2026-10-06 06:12:31,481] INFO Successfully registered Confluent Replicator metrics with JMX for task 'eval-replicator-source-1' (io.confluent.connect.replicator.metrics.ConfluentReplicatorMetrics)
+[2026-10-06 06:12:31,490] INFO Successfully set up metrics recording for task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,490] INFO Successfully started up Replicator source task eval-replicator-source-1 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,491] INFO Successfully set up metrics recording for task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,491] INFO Successfully started up Replicator source task eval-replicator-source-0 (io.confluent.connect.replicator.ReplicatorSourceTask)
+[2026-10-06 06:12:31,526] INFO Validating Confluent Replicator License... (io.confluent.connect.replicator.ReplicatorSourceConnector)
+[2026-10-06 06:12:32,007] WARN No licenses available for selection (io.confluent.connect.replicator.LicenseSelectionStrategy)
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+	connector.class = io.confluent.connect.replicator.ReplicatorSourceConnector
+[2026-10-06 06:12:32,635] INFO Gathering task configs... (io.confluent.connect.replicator.ReplicatorSourceConnector)
+[2026-10-06 06:12:32,644] INFO ReplicatorSourceTaskConfig values: 
+ (io.confluent.connect.replicator.ReplicatorSourceTaskConfig)
+[2026-10-06 06:12:32,644] INFO ReplicatorSourceTaskConfig values: 
+ (io.confluent.connect.replicator.ReplicatorSourceTaskConfig)

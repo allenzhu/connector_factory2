@@ -1,0 +1,23 @@
+schema_version: 1
+dependencies:
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/connect-utils-0.6.8.jar
+    classification: private_rewritten
+    source_module: connect-utils
+    usage:
+      evidence: [evidence/dependencies/retained-usage.txt]
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence: [evidence/dependencies/private-resolution.txt]
+    rationale: Connector 保留代码仍使用该工具 API，且两个公共仓库均返回确定性的 404，因此按实际引用闭包源码化。
+  - archive_path: confluentinc-kafka-connect-s3-source-3.1.9/lib/kafka-connect-storage-core-11.2.37.jar
+    classification: private_rewritten
+    source_module: kafka-connect-storage-core
+    usage:
+      evidence: [evidence/dependencies/retained-usage.txt]
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence: [evidence/dependencies/private-resolution.txt]
+    rationale: Evaluate 要求保留两个 Schema Source 入口，且两个公共仓库均返回确定性的 404，因此恢复为最小源码模块。
+unresolved: []

@@ -1,0 +1,11 @@
+Archive dependency inventory was taken from Init archive-manifest/component-inventory outputs and
+jar/pom metadata. The plugin-owned component is lib/kafka-connect-http-1.7.14.jar
+(io.confluent:kafka-connect-http:1.7.14). Confluent support components include
+connect-licensing-extensions:0.9.47, connect-reporter:0.2.1, connect-formatters-{api,json,string}:0.2.5,
+and connect-utils:0.6.3. Public runtime dependencies include Apache HttpClient 4.5.13,
+HttpCore 4.4.13, Commons Codec 1.15, Commons Net 3.9.0, Commons Text 1.14.0,
+Commons Lang3 3.18.0, Gson 2.9.0, Guava 32.1.1-jre, Protobuf 3.25.5 and annotation jars.
+Kafka Connect API, Kafka clients, SLF4J and Log4j are worker-provided dependencies, not shipped as
+plugin-owned classes. The Confluent worker image did not expose Log4j Core to the isolated plugin
+classloader, so the test harness supplied the compatible worker runtime jars in its temporary
+extraction directory; no such binaries were persisted in this attempt.

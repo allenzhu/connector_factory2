@@ -1,0 +1,32 @@
+schema_version: 1
+components:
+  - archive_path: lib/kafka-connect-rabbitmq-1.8.11.jar
+    classification: plugin_owned
+    source_module: kafka-connect-rabbitmq
+    rationale: 插件主实现 JAR 包含 RabbitMQ Connector、Task 和转换器源码，已恢复为独立 source module。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: lib/kafka-connect-rabbitmq-common-1.8.11.jar
+    classification: plugin_owned
+    source_module: kafka-connect-rabbitmq-common
+    rationale: 插件 common JAR 包含 RabbitMQ 连接配置和安全协议实现，已恢复为独立 source module。
+    evidence: [evidence/static/component-map.txt]
+  - archive_path: lib/connect-utils-1.0.4.jar
+    classification: removed_unused
+    rationale: 保留源码及运行时均无该 JAR 的静态或动态引用；实际队列缓冲由本地 RecordBuffer 提供。
+    evidence: [evidence/static/license-removal.txt]
+  - archive_path: lib/connect-utils-0.3.2.jar
+    classification: removed_unused
+    rationale: 保留源码及运行时均无该 JAR 的静态或动态引用。
+    evidence: [evidence/static/license-removal.txt]
+  - archive_path: lib/connect-ak-non-public-0.73.0.jar
+    classification: license
+    rationale: 仅用于原始 Confluent License 路径，License 调用删除后不再需要。
+    evidence: [evidence/static/license-removal.txt]
+  - archive_path: lib/connect-licensing-extensions-0.11.8.jar
+    classification: license
+    rationale: 仅用于原始 Confluent License 校验，改写工程不保留其调用。
+    evidence: [evidence/static/license-removal.txt]
+  - archive_path: lib/common-utils-7.9.6-143.jar
+    classification: license
+    rationale: 仅由已删除的 License 辅助路径使用，最终源码和 distribution 均无引用。
+    evidence: [evidence/static/license-removal.txt]

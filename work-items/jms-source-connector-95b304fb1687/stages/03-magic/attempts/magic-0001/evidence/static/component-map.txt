@@ -1,0 +1,40 @@
+Magic component disposition audit
+source_zip_sha256=95b304fb1687b9aceacafede14d2ee7e369b944cdebc819ac25e541adf5829ae
+
+plugin_owned:
+- lib/kafka-connect-jms-source-base-13.0.12.jar -> kafka-connect-jms-source-base
+- lib/kafka-connect-jms-13.0.12.jar -> kafka-connect-jms
+
+private_rewritten:
+- lib/connect-utils-0.3.1.jar -> the eight retained utility/retry classes in kafka-connect-jms-source-base
+
+license:
+- lib/confluent-licensing-new-8.0.0-170-ce.jar
+- lib/confluent-serializers-new-8.0.0-170-ce.jar
+
+public_dependency retained by Maven coordinate:
+- lib/jakarta.jms-api-2.0.3.jar
+- lib/activemq-client-5.19.4.jar
+- lib/hawtbuf-1.11.jar
+- lib/proton-j-0.33.8.jar
+
+connect_provided:
+- lib/slf4j-api-1.7.36.jar
+
+removed_unused:
+- lib/javax.jms-api-2.0.1.jar
+- lib/jsr305-3.0.2.jar
+- lib/error_prone_annotations-2.18.0.jar
+- lib/j2objc-annotations-2.8.jar
+- lib/protobuf-java-util-3.25.6.jar
+- lib/protobuf-java-3.25.6.jar
+- lib/gson-2.8.9.jar
+- lib/slf4j-reload4j-2.0.3.jar
+- lib/reload4j-1.2.25.jar
+- lib/metrics-core-2.2.0.jar
+- lib/jakarta.xml.bind-api-2.3.3.jar
+- lib/jakarta.activation-api-1.2.2.jar
+- lib/jose4j-0.9.6.jar
+
+The final Maven dependency tree is evidence/dependencies/maven-dependency-tree.txt.
+The built ZIP inventory is evidence/build/distribution-contents.txt.

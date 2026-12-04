@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/httpcore-4.4.15.jar",
+  "coordinate_candidate": "org.apache.httpcomponents:httpcore:4.4.15",
+  "classifier": "",
+  "candidate_source": "embedded_pom_properties",
+  "evaluate_classification": "public_dependency",
+  "original_sha256": "3cbaed088c499a10f96dde58f39dc0e7985171abd88138ca1655a872011bb142",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "4967",
+        "result": "available",
+        "sha256": "29acfeaa8a88bb620fc34371a30b3d40328dc5a79cc74902cf446c0943c1be6b",
+        "bytes": 4967,
+        "pom_text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!--\n   ====================================================================\n   Licensed to the Apache Software Foundation (ASF) under one\n   or more contributor license agreements.  See the NOTICE file\n   distributed with this work for additional information\n   regarding copyright ownership.  The ASF licenses this file\n   to you under the Apache License, Version 2.0 (the\n   \"License\"); you may not use this file except in compliance\n   with the License.  You may obtain a copy of the License at\n\n     http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing,\n   software distributed under the License is distributed on an\n   \"AS IS\" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY\n   KIND, either express or implied.  See the License for the\n   specific language governing permissions and limitations\n   under the License.\n   ====================================================================\n\n   This software consists of voluntary contributions made by many\n   individuals on behalf of the Apache Software Foundation.  For more\n   information on the Apache Software Foundation, please see\n   <http://www.apache.org />.\n --><project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>org.apache.httpcomponents</groupId>\n    <artifactId>httpcomponents-core</artifactId>\n    <version>4.4.15</version>\n  </parent>\n  <artifactId>httpcore</artifactId>\n  <name>Apache HttpCore</name>\n  <inceptionYear>2005</inceptionYear>\n  <description>\n   Apache HttpComponents Core (blocking I/O)\n  </description>\n  <url>http://hc.apache.org/httpcomponents-core-ga</url>\n  <packaging>jar</packaging>\n\n  <dependencies>\n    <dependency>\n      <groupId>junit</groupId>\n      <artifactId>junit</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>org.mockito</groupId>\n      <artifactId>mockito-core</artifactId>\n      <scope>test</scope>\n    </dependency>\n    <dependency>\n      <groupId>commons-logging</groupId>\n      <artifactId>commons-logging</artifactId>\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n\n  <build>\n    <plugins>\n      <plugin>\n        <groupId>org.codehaus.mojo</groupId>\n        <artifactId>build-helper-maven-plugin</artifactId>\n        <executions>\n          <execution>\n          <id>add-source</id>\n          <phase>generate-sources</phase>\n          <goals>\n            <goal>add-source</goal>\n          </goals>\n          <configuration>\n            <sources>\n              <source>src/main/java-deprecated</source>\n            </sources>\n            </configuration>\n          </execution>\n        </executions>\n      </plugin>\n      <plugin>\n          <groupId>org.apache.maven.plugins</groupId>\n          <artifactId>maven-jar-plugin</artifactId>\n          <executions>\n              <execution>\n                  <goals>\n                      <goal>test-jar</goal>\n                  </goals>\n              </execution>\n          </executions>\n        <configuration>\n          <archive>\n            <manifestEntries combine.children=\"append\">\n              <Automatic-Module-Name>org.apache.httpcomponents.httpcore</Automatic-Module-Name>\n            </manifestEntries>\n          </archive>\n        </configuration>\n      </plugin>\n    </plugins>\n    <resources>\n      <resource>\n        <directory>src/main/resources</directory>\n        <filtering>true</filtering>\n        <includes>\n            <include>**/*.properties</include>\n        </includes>\n      </resource>\n    </resources>\n  </build>\n\n  <reporting>\n    <plugins>\n\n      <plugin>\n        <artifactId>maven-javadoc-plugin</artifactId>\n        <configuration>\n          <!-- reduce console output. Can override with -Dquiet=false -->\n          <quiet>true</quiet>\n          <source>${maven.compiler.source}</source>\n          <links>\n            <link>http://docs.oracle.com/javase/6/docs/api/</link>\n          </links>\n        </configuration>\n        <reportSets>\n          <reportSet>\n            <reports>\n              <report>javadoc</report>\n            </reports>\n          </reportSet>\n        </reportSets>\n      </plugin>\n\n      <plugin>\n        <artifactId>maven-project-info-reports-plugin</artifactId>\n        <inherited>false</inherited>\n        <reportSets>\n          <reportSet>\n            <reports>\n              <report>dependencies</report>\n              <report>dependency-info</report>\n              <report>summary</report>\n            </reports>\n          </reportSet>\n        </reportSets>\n      </plugin>\n\n      <plugin>\n        <artifactId>maven-jxr-plugin</artifactId>\n      </plugin>\n\n      <plugin>\n        <artifactId>maven-surefire-report-plugin</artifactId>\n      </plugin>\n\n    </plugins>\n  </reporting>\n\n</project>"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "328324",
+        "result": "available",
+        "sha256": "3cbaed088c499a10f96dde58f39dc0e7985171abd88138ca1655a872011bb142",
+        "bytes": 328324,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/org/apache/httpcomponents/httpcore/4.4.15/httpcore-4.4.15.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

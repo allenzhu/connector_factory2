@@ -1,0 +1,14 @@
+tool=CFR
+version=0.152
+command=java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+archive_path=lib/kafka-connect-jms-13.0.12.jar
+source_module=kafka-connect-jms
+
+Recovered and migrated all five top-level classes:
+- io.confluent.connect.jms.GenericRecordConverter -> io.automq.connect.jms.GenericRecordConverter
+- io.confluent.connect.jms.JmsSourceConnector -> io.automq.connect.jms.JmsSourceConnector
+- io.confluent.connect.jms.JmsSourceConnectorConfig -> io.automq.connect.jms.JmsSourceConnectorConfig
+- io.confluent.connect.jms.JmsSourceTask -> io.automq.connect.jms.JmsSourceTask
+- io.confluent.connect.jms.Version -> io.automq.connect.jms.Version
+
+Final source paths are under kafka-connect-jms/src/main/java.

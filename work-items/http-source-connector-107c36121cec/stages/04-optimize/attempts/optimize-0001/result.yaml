@@ -1,0 +1,41 @@
+schema_version: 1
+work_item_id: http-source-connector-107c36121cec
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-10-05T18:29:59.193772Z'
+finished_at: '2026-10-05T18:45:31.596989Z'
+summary: 已完成 HTTP Source Connector 初始工程收敛；依赖收敛、构建、测试、静态分析、动态加载和分发检查均通过。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: 6ee7ea4ed9bbc984d61d326492104919a16663a2714874d1bf70e2529339196a
+- path: outputs/change-set.yaml
+  sha256: 5d795ca3d4296bf02492d52f8884a7c375d2ce6174a5fbba92017e2ccc8198c0
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 6403fc581d3e975528d85987fc48733b5b14450a870ee05e6d0cda936609a5e5
+- path: outputs/project-fingerprint-after.txt
+  sha256: 907f6929e8179a7434554044de76e13717b6c8fd6e390c9af8946ada3288d92b
+- path: outputs/project-fingerprint-before.txt
+  sha256: c3ebeab2e3f96710567b88d64e34f85f8812ed1ac4545ffe735825b01f14846c
+- path: outputs/verification-summary.yaml
+  sha256: 4f474c499c686f52cb5544aac395070593ea462a055e008f49b723bf217a7363
+evidence:
+- path: evidence/build/dependency-convergence-initial.md
+- path: evidence/build/dependency-convergence.log
+- path: evidence/build/maven-clean-package.log
+- path: evidence/changes/dependency-convergence.md
+- path: evidence/compatibility/dependency-classpath.txt
+- path: evidence/compatibility/dynamic-loading.md
+- path: evidence/distribution/extracted-files.txt
+- path: evidence/distribution/sha256.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/openrewrite-format-summary.md
+- path: evidence/static/openrewrite-format.log
+- path: evidence/static/reference-audit.md
+- path: evidence/static/spotbugs-high.log
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: e71d24bfb792e97f368ad7544b398bc35eae592ea6d55772c1b085ff49f866c6

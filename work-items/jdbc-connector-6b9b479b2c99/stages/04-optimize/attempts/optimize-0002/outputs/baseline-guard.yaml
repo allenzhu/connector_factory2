@@ -1,0 +1,31 @@
+schema_version: 1
+mode: repair
+evaluate_attempt: evaluate-0001
+baseline_scenario_ids:
+  - batching-backpressure
+  - connect-worker-recovery
+  - kafka-recovery
+  - observability-operations
+  - offset-recovery
+  - schema-evolution
+  - sink-auto-create
+  - source-basic-record
+  - task-assignment
+changed_test_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java
+reviews:
+  - path: e2e-tests/pom.xml
+    kind: test_dependency
+    effect: ENVIRONMENT_ONLY
+    rationale: 仅补充 rewritten E2E 编译和 Testcontainers 运行依赖，不改变基线断言。
+    evidence: [evidence/changes/e2e-coverage-repair.md]
+  - path: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java
+    kind: regression_test
+    effect: REGRESSION_COVERAGE
+    rationale: 新增九个场景并保持 source/sink、精确行数、ID、schema 和 recovery 断言；未删除或放宽基线。
+    evidence: [evidence/changes/e2e-coverage-repair.md, evidence/tests/e2e-repair-command.txt]
+removed_scenario_ids: []
+weakened_assertions: []
+expanded_tolerances: []
+baseline_revalidation_required: false

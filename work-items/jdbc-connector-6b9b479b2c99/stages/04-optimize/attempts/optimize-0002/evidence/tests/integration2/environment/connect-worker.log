@@ -1,0 +1,1642 @@
+[2026-10-03 08:29:43,353] INFO Kafka Connect worker initializing ... (org.apache.kafka.connect.cli.AbstractConnectCli:114)
+[2026-10-03 08:29:43,356] INFO WorkerInfo values: 
+	jvm.args = -Xms256M, -Xmx2G, -XX:+UseG1GC, -XX:MaxGCPauseMillis=20, -XX:InitiatingHeapOccupancyPercent=35, -XX:+ExplicitGCInvokesConcurrent, -XX:MaxInlineLevel=15, -Djava.awt.headless=true, -Dcom.sun.management.jmxremote=true, -Dcom.sun.management.jmxremote.authenticate=false, -Dcom.sun.management.jmxremote.ssl=false, -Dkafka.logs.dir=/opt/kafka/bin/../logs, -Dlog4j.configuration=file:/opt/kafka/bin/../config/connect-log4j.properties
+	jvm.spec = Eclipse Adoptium, OpenJDK 64-Bit Server VM, 21.0.7, 21.0.7+6-LTS
+	jvm.classpath = /opt/kafka/bin/../libs/activation-1.1.1.jar:/opt/kafka/bin/../libs/aopalliance-repackaged-2.6.1.jar:/opt/kafka/bin/../libs/argparse4j-0.7.0.jar:/opt/kafka/bin/../libs/audience-annotations-0.12.0.jar:/opt/kafka/bin/../libs/caffeine-2.9.3.jar:/opt/kafka/bin/../libs/commons-beanutils-1.9.4.jar:/opt/kafka/bin/../libs/commons-cli-1.4.jar:/opt/kafka/bin/../libs/commons-collections-3.2.2.jar:/opt/kafka/bin/../libs/commons-digester-2.1.jar:/opt/kafka/bin/../libs/commons-io-2.14.0.jar:/opt/kafka/bin/../libs/commons-lang3-3.12.0.jar:/opt/kafka/bin/../libs/commons-logging-1.2.jar:/opt/kafka/bin/../libs/commons-validator-1.7.jar:/opt/kafka/bin/../libs/connect-api-3.9.1.jar:/opt/kafka/bin/../libs/connect-basic-auth-extension-3.9.1.jar:/opt/kafka/bin/../libs/connect-json-3.9.1.jar:/opt/kafka/bin/../libs/connect-mirror-3.9.1.jar:/opt/kafka/bin/../libs/connect-mirror-client-3.9.1.jar:/opt/kafka/bin/../libs/connect-runtime-3.9.1.jar:/opt/kafka/bin/../libs/connect-transforms-3.9.1.jar:/opt/kafka/bin/../libs/error_prone_annotations-2.10.0.jar:/opt/kafka/bin/../libs/hk2-api-2.6.1.jar:/opt/kafka/bin/../libs/hk2-locator-2.6.1.jar:/opt/kafka/bin/../libs/hk2-utils-2.6.1.jar:/opt/kafka/bin/../libs/jackson-annotations-2.16.2.jar:/opt/kafka/bin/../libs/jackson-core-2.16.2.jar:/opt/kafka/bin/../libs/jackson-databind-2.16.2.jar:/opt/kafka/bin/../libs/jackson-dataformat-csv-2.16.2.jar:/opt/kafka/bin/../libs/jackson-datatype-jdk8-2.16.2.jar:/opt/kafka/bin/../libs/jackson-jaxrs-base-2.16.2.jar:/opt/kafka/bin/../libs/jackson-jaxrs-json-provider-2.16.2.jar:/opt/kafka/bin/../libs/jackson-module-afterburner-2.16.2.jar:/opt/kafka/bin/../libs/jackson-module-jaxb-annotations-2.16.2.jar:/opt/kafka/bin/../libs/jackson-module-scala_2.13-2.16.2.jar:/opt/kafka/bin/../libs/jakarta.activation-api-1.2.2.jar:/opt/kafka/bin/../libs/jakarta.annotation-api-1.3.5.jar:/opt/kafka/bin/../libs/jakarta.inject-2.6.1.jar:/opt/kafka/bin/../libs/jakarta.validation-api-2.0.2.jar:/opt/kafka/bin/../libs/jakarta.ws.rs-api-2.1.6.jar:/opt/kafka/bin/../libs/jakarta.xml.bind-api-2.3.3.jar:/opt/kafka/bin/../libs/javassist-3.29.2-GA.jar:/opt/kafka/bin/../libs/javax.activation-api-1.2.0.jar:/opt/kafka/bin/../libs/javax.annotation-api-1.3.2.jar:/opt/kafka/bin/../libs/javax.servlet-api-3.1.0.jar:/opt/kafka/bin/../libs/javax.ws.rs-api-2.1.1.jar:/opt/kafka/bin/../libs/jaxb-api-2.3.1.jar:/opt/kafka/bin/../libs/jersey-client-2.39.1.jar:/opt/kafka/bin/../libs/jersey-common-2.39.1.jar:/opt/kafka/bin/../libs/jersey-container-servlet-2.39.1.jar:/opt/kafka/bin/../libs/jersey-container-servlet-core-2.39.1.jar:/opt/kafka/bin/../libs/jersey-hk2-2.39.1.jar:/opt/kafka/bin/../libs/jersey-server-2.39.1.jar:/opt/kafka/bin/../libs/jetty-client-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-continuation-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-http-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-io-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-security-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-server-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-servlet-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-servlets-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-util-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jetty-util-ajax-9.4.57.v20241219.jar:/opt/kafka/bin/../libs/jline-3.25.1.jar:/opt/kafka/bin/../libs/jopt-simple-5.0.4.jar:/opt/kafka/bin/../libs/jose4j-0.9.4.jar:/opt/kafka/bin/../libs/jsr305-3.0.2.jar:/opt/kafka/bin/../libs/kafka-clients-3.9.1.jar:/opt/kafka/bin/../libs/kafka-group-coordinator-3.9.1.jar:/opt/kafka/bin/../libs/kafka-group-coordinator-api-3.9.1.jar:/opt/kafka/bin/../libs/kafka-metadata-3.9.1.jar:/opt/kafka/bin/../libs/kafka-raft-3.9.1.jar:/opt/kafka/bin/../libs/kafka-server-3.9.1.jar:/opt/kafka/bin/../libs/kafka-server-common-3.9.1.jar:/opt/kafka/bin/../libs/kafka-shell-3.9.1.jar:/opt/kafka/bin/../libs/kafka-storage-3.9.1.jar:/opt/kafka/bin/../libs/kafka-storage-api-3.9.1.jar:/opt/kafka/bin/../libs/kafka-streams-3.9.1.jar:/opt/kafka/bin/../libs/kafka-streams-examples-3.9.1.jar:/opt/kafka/bin/../libs/kafka-streams-scala_2.13-3.9.1.jar:/opt/kafka/bin/../libs/kafka-streams-test-utils-3.9.1.jar:/opt/kafka/bin/../libs/kafka-tools-3.9.1.jar:/opt/kafka/bin/../libs/kafka-tools-api-3.9.1.jar:/opt/kafka/bin/../libs/kafka-transaction-coordinator-3.9.1.jar:/opt/kafka/bin/../libs/kafka_2.13-3.9.1.jar:/opt/kafka/bin/../libs/lz4-java-1.8.0.jar:/opt/kafka/bin/../libs/maven-artifact-3.9.6.jar:/opt/kafka/bin/../libs/metrics-core-2.2.0.jar:/opt/kafka/bin/../libs/metrics-core-4.1.12.1.jar:/opt/kafka/bin/../libs/netty-buffer-4.1.119.Final.jar:/opt/kafka/bin/../libs/netty-codec-4.1.119.Final.jar:/opt/kafka/bin/../libs/netty-common-4.1.119.Final.jar:/opt/kafka/bin/../libs/netty-handler-4.1.119.Final.jar:/opt/kafka/bin/../libs/netty-resolver-4.1.119.Final.jar:/opt/kafka/bin/../libs/netty-transport-4.1.119.Final.jar:/opt/kafka/bin/../libs/netty-transport-classes-epoll-4.1.119.Final.jar:/opt/kafka/bin/../libs/netty-transport-native-epoll-4.1.119.Final.jar:/opt/kafka/bin/../libs/netty-transport-native-unix-common-4.1.119.Final.jar:/opt/kafka/bin/../libs/opentelemetry-proto-1.0.0-alpha.jar:/opt/kafka/bin/../libs/osgi-resource-locator-1.0.3.jar:/opt/kafka/bin/../libs/paranamer-2.8.jar:/opt/kafka/bin/../libs/pcollections-4.0.1.jar:/opt/kafka/bin/../libs/plexus-utils-3.5.1.jar:/opt/kafka/bin/../libs/protobuf-java-3.25.5.jar:/opt/kafka/bin/../libs/reflections-0.10.2.jar:/opt/kafka/bin/../libs/reload4j-1.2.25.jar:/opt/kafka/bin/../libs/rocksdbjni-7.9.2.jar:/opt/kafka/bin/../libs/scala-collection-compat_2.13-2.10.0.jar:/opt/kafka/bin/../libs/scala-java8-compat_2.13-1.0.2.jar:/opt/kafka/bin/../libs/scala-library-2.13.15.jar:/opt/kafka/bin/../libs/scala-logging_2.13-3.9.5.jar:/opt/kafka/bin/../libs/scala-reflect-2.13.15.jar:/opt/kafka/bin/../libs/slf4j-api-1.7.36.jar:/opt/kafka/bin/../libs/slf4j-reload4j-1.7.36.jar:/opt/kafka/bin/../libs/snappy-java-1.1.10.5.jar:/opt/kafka/bin/../libs/swagger-annotations-2.2.8.jar:/opt/kafka/bin/../libs/trogdor-3.9.1.jar:/opt/kafka/bin/../libs/zookeeper-3.8.4.jar:/opt/kafka/bin/../libs/zookeeper-jute-3.8.4.jar:/opt/kafka/bin/../libs/zstd-jni-1.5.6-4.jar
+	os.spec = Linux, aarch64, 6.17.8-orbstack-00308-g8f9c941121b1
+	os.vcpus = 10
+ (org.apache.kafka.connect.runtime.WorkerInfo:72)
+[2026-10-03 08:29:43,356] INFO Scanning for plugin classes. This might take a moment ... (org.apache.kafka.connect.cli.AbstractConnectCli:120)
+[2026-10-03 08:29:43,376] INFO Loading plugin from: /opt/connectors/jdbc (org.apache.kafka.connect.runtime.isolation.PluginScanner:75)
+[2026-10-03 08:29:43,519] INFO Registered loader: PluginClassLoader{pluginLocation=file:/opt/connectors/jdbc/} (org.apache.kafka.connect.runtime.isolation.PluginScanner:80)
+[2026-10-03 08:29:43,619] INFO Loading plugin from: classpath (org.apache.kafka.connect.runtime.isolation.PluginScanner:75)
+[2026-10-03 08:29:43,623] INFO Registered loader: jdk.internal.loader.ClassLoaders$AppClassLoader@ef9296d (org.apache.kafka.connect.runtime.isolation.PluginScanner:80)
+[2026-10-03 08:29:43,623] INFO Scanning plugins with ServiceLoaderScanner took 248 ms (org.apache.kafka.connect.runtime.isolation.PluginScanner:70)
+[2026-10-03 08:29:43,624] INFO Loading plugin from: /opt/connectors/jdbc (org.apache.kafka.connect.runtime.isolation.PluginScanner:75)
+[2026-10-03 08:29:44,188] INFO Registered loader: PluginClassLoader{pluginLocation=file:/opt/connectors/jdbc/} (org.apache.kafka.connect.runtime.isolation.PluginScanner:80)
+[2026-10-03 08:29:44,195] INFO Loading plugin from: classpath (org.apache.kafka.connect.runtime.isolation.PluginScanner:75)
+[2026-10-03 08:29:44,998] INFO Registered loader: jdk.internal.loader.ClassLoaders$AppClassLoader@ef9296d (org.apache.kafka.connect.runtime.isolation.PluginScanner:80)
+[2026-10-03 08:29:44,998] INFO Scanning plugins with ReflectionScanner took 1374 ms (org.apache.kafka.connect.runtime.isolation.PluginScanner:70)
+[2026-10-03 08:29:45,000] WARN All plugins have ServiceLoader manifests, consider reconfiguring plugin.discovery=service_load (org.apache.kafka.connect.runtime.isolation.Plugins:106)
+[2026-10-03 08:29:45,000] INFO Added plugin 'org.apache.kafka.connect.transforms.ReplaceField$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,000] INFO Added plugin 'org.apache.kafka.connect.transforms.Filter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.mirror.MirrorSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.InsertField$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.converters.DoubleConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.connector.policy.AllConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.connector.policy.PrincipalConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.DropHeaders' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.Cast$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.storage.SimpleHeaderConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.InsertHeader' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.common.config.provider.DirectoryConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.Flatten$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.mirror.MirrorCheckpointConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.HeaderFrom$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.SetSchemaMetadata$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.predicates.TopicNameMatches' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,001] INFO Added plugin 'org.apache.kafka.connect.transforms.ReplaceField$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,002] INFO Added plugin 'org.apache.kafka.connect.transforms.SetSchemaMetadata$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,002] INFO Added plugin 'org.apache.kafka.connect.converters.IntegerConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,002] INFO Added plugin 'org.apache.kafka.connect.transforms.predicates.RecordIsTombstone' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,002] INFO Added plugin 'org.apache.kafka.connect.connector.policy.NoneConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,002] INFO Added plugin 'org.apache.kafka.connect.converters.ByteArrayConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.Cast$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.Flatten$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.rest.basic.auth.extension.BasicAuthSecurityRestExtension' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.ExtractField$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.TimestampConverter$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.converters.FloatConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.TimestampConverter$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.TimestampRouter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.RegexRouter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.HoistField$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.ValueToKey' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.converters.LongConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.common.config.provider.FileConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'io.automq.connect.jdbc.JdbcSinkConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.json.JsonConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.HeaderFrom$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.predicates.HasHeaderKey' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,003] INFO Added plugin 'org.apache.kafka.connect.transforms.MaskField$Value' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.common.config.provider.EnvVarConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'io.automq.connect.jdbc.JdbcSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.connect.storage.StringConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.connect.transforms.MaskField$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.connect.transforms.ExtractField$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.connect.transforms.InsertField$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.connect.converters.BooleanConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.connect.mirror.MirrorHeartbeatConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.connect.transforms.HoistField$Key' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,004] INFO Added plugin 'org.apache.kafka.connect.converters.ShortConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:105)
+[2026-10-03 08:29:45,005] INFO Added alias 'RecordIsTombstone' to plugin 'org.apache.kafka.connect.transforms.predicates.RecordIsTombstone' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,005] INFO Added alias 'String' to plugin 'org.apache.kafka.connect.storage.StringConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,005] INFO Added alias 'EnvVar' to plugin 'org.apache.kafka.common.config.provider.EnvVarConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'EnvVarConfigProvider' to plugin 'org.apache.kafka.common.config.provider.EnvVarConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'MirrorCheckpointConnector' to plugin 'org.apache.kafka.connect.mirror.MirrorCheckpointConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'Boolean' to plugin 'org.apache.kafka.connect.converters.BooleanConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'Json' to plugin 'org.apache.kafka.connect.json.JsonConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'StringConverter' to plugin 'org.apache.kafka.connect.storage.StringConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'IntegerConverter' to plugin 'org.apache.kafka.connect.converters.IntegerConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'Float' to plugin 'org.apache.kafka.connect.converters.FloatConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'JdbcSource' to plugin 'io.automq.connect.jdbc.JdbcSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'LongConverter' to plugin 'org.apache.kafka.connect.converters.LongConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'DropHeaders' to plugin 'org.apache.kafka.connect.transforms.DropHeaders' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'SimpleHeaderConverter' to plugin 'org.apache.kafka.connect.storage.SimpleHeaderConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'DirectoryConfigProvider' to plugin 'org.apache.kafka.common.config.provider.DirectoryConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'ShortConverter' to plugin 'org.apache.kafka.connect.converters.ShortConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'BasicAuthSecurityRestExtension' to plugin 'org.apache.kafka.connect.rest.basic.auth.extension.BasicAuthSecurityRestExtension' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'Simple' to plugin 'org.apache.kafka.connect.storage.SimpleHeaderConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'AllConnectorClientConfigOverridePolicy' to plugin 'org.apache.kafka.connect.connector.policy.AllConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'MirrorSource' to plugin 'org.apache.kafka.connect.mirror.MirrorSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'Directory' to plugin 'org.apache.kafka.common.config.provider.DirectoryConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'MirrorHeartbeat' to plugin 'org.apache.kafka.connect.mirror.MirrorHeartbeatConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'BooleanConverter' to plugin 'org.apache.kafka.connect.converters.BooleanConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'HasHeaderKey' to plugin 'org.apache.kafka.connect.transforms.predicates.HasHeaderKey' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,006] INFO Added alias 'MirrorCheckpoint' to plugin 'org.apache.kafka.connect.mirror.MirrorCheckpointConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'None' to plugin 'org.apache.kafka.connect.connector.policy.NoneConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'TimestampRouter' to plugin 'org.apache.kafka.connect.transforms.TimestampRouter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'Principal' to plugin 'org.apache.kafka.connect.connector.policy.PrincipalConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'All' to plugin 'org.apache.kafka.connect.connector.policy.AllConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'JsonConverter' to plugin 'org.apache.kafka.connect.json.JsonConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'JdbcSinkConnector' to plugin 'io.automq.connect.jdbc.JdbcSinkConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'JdbcSink' to plugin 'io.automq.connect.jdbc.JdbcSinkConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'RegexRouter' to plugin 'org.apache.kafka.connect.transforms.RegexRouter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'ByteArray' to plugin 'org.apache.kafka.connect.converters.ByteArrayConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'JdbcSourceConnector' to plugin 'io.automq.connect.jdbc.JdbcSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'NoneConnectorClientConfigOverridePolicy' to plugin 'org.apache.kafka.connect.connector.policy.NoneConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'Short' to plugin 'org.apache.kafka.connect.converters.ShortConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'Double' to plugin 'org.apache.kafka.connect.converters.DoubleConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'FileConfigProvider' to plugin 'org.apache.kafka.common.config.provider.FileConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'Long' to plugin 'org.apache.kafka.connect.converters.LongConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'File' to plugin 'org.apache.kafka.common.config.provider.FileConfigProvider' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'FloatConverter' to plugin 'org.apache.kafka.connect.converters.FloatConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'ByteArrayConverter' to plugin 'org.apache.kafka.connect.converters.ByteArrayConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'DoubleConverter' to plugin 'org.apache.kafka.connect.converters.DoubleConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'TopicNameMatches' to plugin 'org.apache.kafka.connect.transforms.predicates.TopicNameMatches' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'MirrorHeartbeatConnector' to plugin 'org.apache.kafka.connect.mirror.MirrorHeartbeatConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,007] INFO Added alias 'InsertHeader' to plugin 'org.apache.kafka.connect.transforms.InsertHeader' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,008] INFO Added alias 'MirrorSourceConnector' to plugin 'org.apache.kafka.connect.mirror.MirrorSourceConnector' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,008] INFO Added alias 'PrincipalConnectorClientConfigOverridePolicy' to plugin 'org.apache.kafka.connect.connector.policy.PrincipalConnectorClientConfigOverridePolicy' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,008] INFO Added alias 'ValueToKey' to plugin 'org.apache.kafka.connect.transforms.ValueToKey' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,008] INFO Added alias 'Integer' to plugin 'org.apache.kafka.connect.converters.IntegerConverter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,008] INFO Added alias 'Filter' to plugin 'org.apache.kafka.connect.transforms.Filter' (org.apache.kafka.connect.runtime.isolation.DelegatingClassLoader:109)
+[2026-10-03 08:29:45,034] INFO DistributedConfig values: 
+	access.control.allow.methods = 
+	access.control.allow.origin = 
+	admin.listeners = null
+	auto.include.jmx.reporter = true
+	bootstrap.servers = [kafka:19092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	config.providers = []
+	config.storage.replication.factor = 1
+	config.storage.topic = jdbc-e2e-configs
+	connect.protocol = sessioned
+	connections.max.idle.ms = 540000
+	connector.client.config.override.policy = All
+	exactly.once.source.support = disabled
+	group.id = jdbc-e2e-connect
+	header.converter = class org.apache.kafka.connect.storage.SimpleHeaderConverter
+	heartbeat.interval.ms = 3000
+	inter.worker.key.generation.algorithm = HmacSHA256
+	inter.worker.key.size = null
+	inter.worker.key.ttl.ms = 3600000
+	inter.worker.signature.algorithm = HmacSHA256
+	inter.worker.verification.algorithms = [HmacSHA256]
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	listeners = [http://0.0.0.0:8083]
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	offset.flush.interval.ms = 1000
+	offset.flush.timeout.ms = 10000
+	offset.storage.partitions = 1
+	offset.storage.replication.factor = 1
+	offset.storage.topic = jdbc-e2e-offsets
+	plugin.discovery = hybrid_warn
+	plugin.path = [/opt/connectors]
+	rebalance.timeout.ms = 60000
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 40000
+	response.http.headers.config = 
+	rest.advertised.host.name = connect
+	rest.advertised.listener = null
+	rest.advertised.port = null
+	rest.extension.classes = []
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	scheduled.rebalance.max.delay.ms = 300000
+	security.protocol = PLAINTEXT
+	send.buffer.bytes = 131072
+	session.timeout.ms = 10000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	status.storage.partitions = 1
+	status.storage.replication.factor = 1
+	status.storage.topic = jdbc-e2e-status
+	task.shutdown.graceful.timeout.ms = 5000
+	topic.creation.enable = true
+	topic.tracking.allow.reset = true
+	topic.tracking.enable = true
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+	worker.sync.timeout.ms = 3000
+	worker.unsync.backoff.ms = 300000
+ (org.apache.kafka.connect.runtime.distributed.DistributedConfig:371)
+[2026-10-03 08:29:45,036] INFO Creating Kafka admin client (org.apache.kafka.connect.runtime.WorkerConfig:281)
+[2026-10-03 08:29:45,038] INFO AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [kafka:19092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+ (org.apache.kafka.clients.admin.AdminClientConfig:371)
+[2026-10-03 08:29:45,068] INFO These configurations '[config.storage.topic, listeners, rest.advertised.host.name, status.storage.topic, group.id, plugin.path, offset.flush.timeout.ms, status.storage.partitions, config.storage.replication.factor, config.storage.partitions, offset.flush.interval.ms, status.storage.replication.factor, offset.storage.partitions, value.converter.schemas.enable, offset.storage.replication.factor, offset.storage.topic, value.converter, key.converter]' were supplied but are not used yet. (org.apache.kafka.clients.admin.AdminClientConfig:380)
+[2026-10-03 08:29:45,069] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,069] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,069] INFO Kafka startTimeMs: 1791016185068 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,255] INFO Kafka cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.connect.runtime.WorkerConfig:298)
+[2026-10-03 08:29:45,256] INFO App info kafka.admin.client for adminclient-1 unregistered (org.apache.kafka.common.utils.AppInfoParser:89)
+[2026-10-03 08:29:45,260] INFO Metrics scheduler closed (org.apache.kafka.common.metrics.Metrics:685)
+[2026-10-03 08:29:45,261] INFO Closing reporter org.apache.kafka.common.metrics.JmxReporter (org.apache.kafka.common.metrics.Metrics:689)
+[2026-10-03 08:29:45,261] INFO Metrics reporters closed (org.apache.kafka.common.metrics.Metrics:695)
+[2026-10-03 08:29:45,264] INFO PublicConfig values: 
+	access.control.allow.methods = 
+	access.control.allow.origin = 
+	admin.listeners = null
+	listeners = [http://0.0.0.0:8083]
+	response.http.headers.config = 
+	rest.advertised.host.name = connect
+	rest.advertised.listener = null
+	rest.advertised.port = null
+	rest.extension.classes = []
+	ssl.cipher.suites = null
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	topic.tracking.allow.reset = true
+	topic.tracking.enable = true
+ (org.apache.kafka.connect.runtime.rest.RestServerConfig$PublicConfig:371)
+[2026-10-03 08:29:45,270] INFO Logging initialized @2212ms to org.eclipse.jetty.util.log.Slf4jLog (org.eclipse.jetty.util.log:170)
+[2026-10-03 08:29:45,293] INFO Added connector for http://0.0.0.0:8083 (org.apache.kafka.connect.runtime.rest.RestServer:125)
+[2026-10-03 08:29:45,293] INFO Initializing REST server (org.apache.kafka.connect.runtime.rest.RestServer:196)
+[2026-10-03 08:29:45,307] INFO jetty-9.4.57.v20241219; built: 2025-01-08T21:24:30.412Z; git: df524e6b29271c2e09ba9aea83c18dc9db464a31; jvm 21.0.7+6-LTS (org.eclipse.jetty.server.Server:375)
+[2026-10-03 08:29:45,326] INFO Started http_0.0.0.08083@6d294ddc{HTTP/1.1, (http/1.1)}{0.0.0.0:8083} (org.eclipse.jetty.server.AbstractConnector:333)
+[2026-10-03 08:29:45,326] INFO Started @2268ms (org.eclipse.jetty.server.Server:415)
+[2026-10-03 08:29:45,342] INFO Advertised URI: http://connect:8083/ (org.apache.kafka.connect.runtime.rest.RestServer:416)
+[2026-10-03 08:29:45,342] INFO REST server listening at http://0.0.0.0:8083/, advertising URL http://connect:8083/ (org.apache.kafka.connect.runtime.rest.RestServer:216)
+[2026-10-03 08:29:45,342] INFO Advertised URI: http://connect:8083/ (org.apache.kafka.connect.runtime.rest.RestServer:416)
+[2026-10-03 08:29:45,342] INFO REST admin endpoints at http://connect:8083/ (org.apache.kafka.connect.runtime.rest.RestServer:219)
+[2026-10-03 08:29:45,342] INFO Advertised URI: http://connect:8083/ (org.apache.kafka.connect.runtime.rest.RestServer:416)
+[2026-10-03 08:29:45,342] INFO Setting up All Policy for ConnectorClientConfigOverride. This will allow all client configurations to be overridden (org.apache.kafka.connect.connector.policy.AllConnectorClientConfigOverridePolicy:45)
+[2026-10-03 08:29:45,354] INFO JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+ (org.apache.kafka.connect.json.JsonConverterConfig:371)
+[2026-10-03 08:29:45,367] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,367] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,367] INFO Kafka startTimeMs: 1791016185367 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,370] INFO JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+ (org.apache.kafka.connect.json.JsonConverterConfig:371)
+[2026-10-03 08:29:45,370] INFO JsonConverterConfig values: 
+	converter.type = value
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = false
+ (org.apache.kafka.connect.json.JsonConverterConfig:371)
+[2026-10-03 08:29:45,375] WARN Ignoring 'config.storage.partitions=1' setting, since config topic partitions is always 1 (org.apache.kafka.connect.runtime.distributed.DistributedConfig:621)
+[2026-10-03 08:29:45,380] INFO Advertised URI: http://connect:8083/ (org.apache.kafka.connect.runtime.rest.RestServer:416)
+[2026-10-03 08:29:45,393] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,393] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,393] INFO Kafka startTimeMs: 1791016185393 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,395] INFO Kafka Connect worker initialization took 2040ms (org.apache.kafka.connect.cli.AbstractConnectCli:141)
+[2026-10-03 08:29:45,395] INFO Kafka Connect starting (org.apache.kafka.connect.runtime.Connect:67)
+[2026-10-03 08:29:45,396] INFO Initializing REST resources (org.apache.kafka.connect.runtime.rest.RestServer:223)
+[2026-10-03 08:29:45,396] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Herder starting (org.apache.kafka.connect.runtime.distributed.DistributedHerder:377)
+[2026-10-03 08:29:45,397] INFO Worker starting (org.apache.kafka.connect.runtime.Worker:233)
+[2026-10-03 08:29:45,397] INFO Starting KafkaOffsetBackingStore (org.apache.kafka.connect.storage.KafkaOffsetBackingStore:232)
+[2026-10-03 08:29:45,397] INFO Starting KafkaBasedLog with topic jdbc-e2e-offsets reportErrorsToCallback=false (org.apache.kafka.connect.util.KafkaBasedLog:254)
+[2026-10-03 08:29:45,398] INFO AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [kafka:19092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = jdbc-e2e-connect-shared-admin
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+ (org.apache.kafka.clients.admin.AdminClientConfig:371)
+[2026-10-03 08:29:45,401] INFO These configurations '[config.storage.topic, listeners, metrics.context.connect.group.id, rest.advertised.host.name, status.storage.topic, group.id, plugin.path, offset.flush.timeout.ms, status.storage.partitions, config.storage.replication.factor, config.storage.partitions, offset.flush.interval.ms, metrics.context.connect.kafka.cluster.id, status.storage.replication.factor, offset.storage.partitions, value.converter.schemas.enable, offset.storage.replication.factor, offset.storage.topic, value.converter, key.converter]' were supplied but are not used yet. (org.apache.kafka.clients.admin.AdminClientConfig:380)
+[2026-10-03 08:29:45,402] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,402] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,402] INFO Kafka startTimeMs: 1791016185402 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,414] INFO Adding admin resources to main listener (org.apache.kafka.connect.runtime.rest.RestServer:238)
+[2026-10-03 08:29:45,432] INFO DefaultSessionIdManager workerName=node0 (org.eclipse.jetty.server.session:334)
+[2026-10-03 08:29:45,433] INFO No SessionScavenger set, using defaults (org.eclipse.jetty.server.session:339)
+[2026-10-03 08:29:45,434] INFO node0 Scavenging every 600000ms (org.eclipse.jetty.server.session:132)
+[2026-10-03 08:29:45,455] INFO Created topic (name=jdbc-e2e-offsets, numPartitions=1, replicationFactor=1, replicasAssignments=null, configs={cleanup.policy=compact}) on brokers at kafka:19092 (org.apache.kafka.connect.util.TopicAdmin:416)
+[2026-10-03 08:29:45,461] INFO ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [kafka:19092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = jdbc-e2e-connect-offsets
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 2147483647
+	enable.idempotence = false
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 1
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+ (org.apache.kafka.clients.producer.ProducerConfig:371)
+[2026-10-03 08:29:45,473] INFO initializing Kafka metrics collector (org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector:270)
+[2026-10-03 08:29:45,488] INFO These configurations '[group.id, plugin.path, status.storage.partitions, metrics.context.connect.kafka.cluster.id, status.storage.replication.factor, offset.storage.partitions, offset.storage.topic, value.converter, key.converter, config.storage.topic, listeners, metrics.context.connect.group.id, rest.advertised.host.name, status.storage.topic, offset.flush.timeout.ms, config.storage.replication.factor, config.storage.partitions, offset.flush.interval.ms, value.converter.schemas.enable, offset.storage.replication.factor]' were supplied but are not used yet. (org.apache.kafka.clients.producer.ProducerConfig:380)
+[2026-10-03 08:29:45,489] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,489] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,489] INFO Kafka startTimeMs: 1791016185488 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,493] INFO ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:19092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = jdbc-e2e-connect-offsets
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = jdbc-e2e-connect
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+ (org.apache.kafka.clients.consumer.ConsumerConfig:371)
+[2026-10-03 08:29:45,494] INFO [Producer clientId=jdbc-e2e-connect-offsets] Cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.clients.Metadata:365)
+[2026-10-03 08:29:45,502] INFO initializing Kafka metrics collector (org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector:270)
+[2026-10-03 08:29:45,522] INFO These configurations '[plugin.path, status.storage.partitions, metrics.context.connect.kafka.cluster.id, status.storage.replication.factor, offset.storage.partitions, offset.storage.topic, value.converter, key.converter, config.storage.topic, listeners, metrics.context.connect.group.id, rest.advertised.host.name, status.storage.topic, offset.flush.timeout.ms, config.storage.replication.factor, config.storage.partitions, offset.flush.interval.ms, value.converter.schemas.enable, offset.storage.replication.factor]' were supplied but are not used yet. (org.apache.kafka.clients.consumer.ConsumerConfig:380)
+[2026-10-03 08:29:45,523] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,523] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,523] INFO Kafka startTimeMs: 1791016185523 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,528] INFO [Consumer clientId=jdbc-e2e-connect-offsets, groupId=jdbc-e2e-connect] Cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.clients.Metadata:365)
+[2026-10-03 08:29:45,533] INFO [Consumer clientId=jdbc-e2e-connect-offsets, groupId=jdbc-e2e-connect] Assigned to partition(s): jdbc-e2e-offsets-0 (org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer:579)
+[2026-10-03 08:29:45,534] INFO [Consumer clientId=jdbc-e2e-connect-offsets, groupId=jdbc-e2e-connect] Seeking to earliest offset of partition jdbc-e2e-offsets-0 (org.apache.kafka.clients.consumer.internals.SubscriptionState:715)
+[2026-10-03 08:29:45,577] INFO [Consumer clientId=jdbc-e2e-connect-offsets, groupId=jdbc-e2e-connect] Resetting offset for partition jdbc-e2e-offsets-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:19092 (id: 1 rack: null)], epoch=0}}. (org.apache.kafka.clients.consumer.internals.SubscriptionState:407)
+[2026-10-03 08:29:45,579] INFO Finished reading KafkaBasedLog for topic jdbc-e2e-offsets (org.apache.kafka.connect.util.KafkaBasedLog:311)
+[2026-10-03 08:29:45,579] INFO Started KafkaBasedLog for topic jdbc-e2e-offsets (org.apache.kafka.connect.util.KafkaBasedLog:313)
+[2026-10-03 08:29:45,579] INFO Finished reading offsets topic and starting KafkaOffsetBackingStore (org.apache.kafka.connect.storage.KafkaOffsetBackingStore:249)
+[2026-10-03 08:29:45,580] INFO Worker started (org.apache.kafka.connect.runtime.Worker:243)
+[2026-10-03 08:29:45,580] INFO Starting KafkaBasedLog with topic jdbc-e2e-status reportErrorsToCallback=false (org.apache.kafka.connect.util.KafkaBasedLog:254)
+[2026-10-03 08:29:45,622] INFO Created topic (name=jdbc-e2e-status, numPartitions=1, replicationFactor=1, replicasAssignments=null, configs={cleanup.policy=compact}) on brokers at kafka:19092 (org.apache.kafka.connect.util.TopicAdmin:416)
+[2026-10-03 08:29:45,623] INFO ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [kafka:19092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = jdbc-e2e-connect-statuses
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = false
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 1
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 0
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+ (org.apache.kafka.clients.producer.ProducerConfig:371)
+[2026-10-03 08:29:45,623] INFO initializing Kafka metrics collector (org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector:270)
+[2026-10-03 08:29:45,627] INFO These configurations '[group.id, plugin.path, status.storage.partitions, metrics.context.connect.kafka.cluster.id, status.storage.replication.factor, offset.storage.partitions, offset.storage.topic, value.converter, key.converter, config.storage.topic, listeners, metrics.context.connect.group.id, rest.advertised.host.name, status.storage.topic, offset.flush.timeout.ms, config.storage.replication.factor, config.storage.partitions, offset.flush.interval.ms, value.converter.schemas.enable, offset.storage.replication.factor]' were supplied but are not used yet. (org.apache.kafka.clients.producer.ProducerConfig:380)
+[2026-10-03 08:29:45,627] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,627] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,627] INFO Kafka startTimeMs: 1791016185627 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,628] INFO ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:19092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = jdbc-e2e-connect-statuses
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = jdbc-e2e-connect
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+ (org.apache.kafka.clients.consumer.ConsumerConfig:371)
+[2026-10-03 08:29:45,628] INFO initializing Kafka metrics collector (org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector:270)
+[2026-10-03 08:29:45,631] INFO These configurations '[plugin.path, status.storage.partitions, metrics.context.connect.kafka.cluster.id, status.storage.replication.factor, offset.storage.partitions, offset.storage.topic, value.converter, key.converter, config.storage.topic, listeners, metrics.context.connect.group.id, rest.advertised.host.name, status.storage.topic, offset.flush.timeout.ms, config.storage.replication.factor, config.storage.partitions, offset.flush.interval.ms, value.converter.schemas.enable, offset.storage.replication.factor]' were supplied but are not used yet. (org.apache.kafka.clients.consumer.ConsumerConfig:380)
+[2026-10-03 08:29:45,632] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,633] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,633] INFO Kafka startTimeMs: 1791016185632 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,634] INFO [Producer clientId=jdbc-e2e-connect-statuses] Cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.clients.Metadata:365)
+[2026-10-03 08:29:45,637] INFO [Consumer clientId=jdbc-e2e-connect-statuses, groupId=jdbc-e2e-connect] Cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.clients.Metadata:365)
+[2026-10-03 08:29:45,638] INFO [Consumer clientId=jdbc-e2e-connect-statuses, groupId=jdbc-e2e-connect] Assigned to partition(s): jdbc-e2e-status-0 (org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer:579)
+[2026-10-03 08:29:45,638] INFO [Consumer clientId=jdbc-e2e-connect-statuses, groupId=jdbc-e2e-connect] Seeking to earliest offset of partition jdbc-e2e-status-0 (org.apache.kafka.clients.consumer.internals.SubscriptionState:715)
+[2026-10-03 08:29:45,649] INFO [Consumer clientId=jdbc-e2e-connect-statuses, groupId=jdbc-e2e-connect] Resetting offset for partition jdbc-e2e-status-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:19092 (id: 1 rack: null)], epoch=0}}. (org.apache.kafka.clients.consumer.internals.SubscriptionState:407)
+[2026-10-03 08:29:45,649] INFO Finished reading KafkaBasedLog for topic jdbc-e2e-status (org.apache.kafka.connect.util.KafkaBasedLog:311)
+[2026-10-03 08:29:45,650] INFO Started KafkaBasedLog for topic jdbc-e2e-status (org.apache.kafka.connect.util.KafkaBasedLog:313)
+[2026-10-03 08:29:45,651] INFO Starting KafkaConfigBackingStore (org.apache.kafka.connect.storage.KafkaConfigBackingStore:378)
+[2026-10-03 08:29:45,651] INFO Starting KafkaBasedLog with topic jdbc-e2e-configs reportErrorsToCallback=false (org.apache.kafka.connect.util.KafkaBasedLog:254)
+[2026-10-03 08:29:45,666] INFO Started o.e.j.s.ServletContextHandler@38c761e9{/,null,AVAILABLE} (org.eclipse.jetty.server.handler.ContextHandler:921)
+[2026-10-03 08:29:45,666] INFO REST resources initialized; server is started and ready to handle requests (org.apache.kafka.connect.runtime.rest.RestServer:303)
+[2026-10-03 08:29:45,666] INFO Kafka Connect started (org.apache.kafka.connect.runtime.Connect:77)
+[2026-10-03 08:29:45,685] INFO Created topic (name=jdbc-e2e-configs, numPartitions=1, replicationFactor=1, replicasAssignments=null, configs={cleanup.policy=compact}) on brokers at kafka:19092 (org.apache.kafka.connect.util.TopicAdmin:416)
+[2026-10-03 08:29:45,685] INFO ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [kafka:19092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = jdbc-e2e-connect-configs
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = none
+	compression.zstd.level = 3
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 2147483647
+	enable.idempotence = false
+	enable.metrics.push = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 1
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.ByteArraySerializer
+ (org.apache.kafka.clients.producer.ProducerConfig:371)
+[2026-10-03 08:29:45,686] INFO initializing Kafka metrics collector (org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector:270)
+[2026-10-03 08:29:45,689] INFO These configurations '[group.id, plugin.path, status.storage.partitions, metrics.context.connect.kafka.cluster.id, status.storage.replication.factor, offset.storage.partitions, offset.storage.topic, value.converter, key.converter, config.storage.topic, listeners, metrics.context.connect.group.id, rest.advertised.host.name, status.storage.topic, offset.flush.timeout.ms, config.storage.replication.factor, config.storage.partitions, offset.flush.interval.ms, value.converter.schemas.enable, offset.storage.replication.factor]' were supplied but are not used yet. (org.apache.kafka.clients.producer.ProducerConfig:380)
+[2026-10-03 08:29:45,690] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,690] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,690] INFO Kafka startTimeMs: 1791016185690 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,690] INFO ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:19092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = jdbc-e2e-connect-configs
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = jdbc-e2e-connect
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+ (org.apache.kafka.clients.consumer.ConsumerConfig:371)
+[2026-10-03 08:29:45,691] INFO initializing Kafka metrics collector (org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector:270)
+[2026-10-03 08:29:45,692] INFO These configurations '[plugin.path, status.storage.partitions, metrics.context.connect.kafka.cluster.id, status.storage.replication.factor, offset.storage.partitions, offset.storage.topic, value.converter, key.converter, config.storage.topic, listeners, metrics.context.connect.group.id, rest.advertised.host.name, status.storage.topic, offset.flush.timeout.ms, config.storage.replication.factor, config.storage.partitions, offset.flush.interval.ms, value.converter.schemas.enable, offset.storage.replication.factor]' were supplied but are not used yet. (org.apache.kafka.clients.consumer.ConsumerConfig:380)
+[2026-10-03 08:29:45,693] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:45,693] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:45,693] INFO Kafka startTimeMs: 1791016185693 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:45,693] INFO [Producer clientId=jdbc-e2e-connect-configs] Cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.clients.Metadata:365)
+[2026-10-03 08:29:45,697] INFO [Consumer clientId=jdbc-e2e-connect-configs, groupId=jdbc-e2e-connect] Cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.clients.Metadata:365)
+[2026-10-03 08:29:45,699] INFO [Consumer clientId=jdbc-e2e-connect-configs, groupId=jdbc-e2e-connect] Assigned to partition(s): jdbc-e2e-configs-0 (org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer:579)
+[2026-10-03 08:29:45,699] INFO [Consumer clientId=jdbc-e2e-connect-configs, groupId=jdbc-e2e-connect] Seeking to earliest offset of partition jdbc-e2e-configs-0 (org.apache.kafka.clients.consumer.internals.SubscriptionState:715)
+[2026-10-03 08:29:45,706] INFO [Consumer clientId=jdbc-e2e-connect-configs, groupId=jdbc-e2e-connect] Resetting offset for partition jdbc-e2e-configs-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:19092 (id: 1 rack: null)], epoch=0}}. (org.apache.kafka.clients.consumer.internals.SubscriptionState:407)
+[2026-10-03 08:29:45,707] INFO Finished reading KafkaBasedLog for topic jdbc-e2e-configs (org.apache.kafka.connect.util.KafkaBasedLog:311)
+[2026-10-03 08:29:45,707] INFO Started KafkaBasedLog for topic jdbc-e2e-configs (org.apache.kafka.connect.util.KafkaBasedLog:313)
+[2026-10-03 08:29:45,707] INFO Started KafkaConfigBackingStore (org.apache.kafka.connect.storage.KafkaConfigBackingStore:402)
+[2026-10-03 08:29:45,712] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.clients.Metadata:365)
+[2026-10-03 08:29:45,828] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Discovered group coordinator kafka:19092 (id: 2147483646 rack: null) (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:937)
+[2026-10-03 08:29:45,829] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Rebalance started (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:243)
+[2026-10-03 08:29:45,829] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] (Re-)joining group (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:605)
+[2026-10-03 08:29:45,837] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] (Re-)joining group (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:605)
+[2026-10-03 08:29:45,844] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully joined group with generation Generation{generationId=1, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:666)
+[2026-10-03 08:29:45,856] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully synced group in generation Generation{generationId=1, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:843)
+[2026-10-03 08:29:45,856] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Joined group at generation 1 with protocol version 2 and got assignment: Assignment{error=0, leader='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', leaderUrl='http://connect:8083/', offset=-1, connectorIds=[], taskIds=[], revokedConnectorIds=[], revokedTaskIds=[], delay=0} with rebalance delay: 0 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2650)
+[2026-10-03 08:29:45,856] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Herder started (org.apache.kafka.connect.runtime.distributed.DistributedHerder:389)
+[2026-10-03 08:29:45,856] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Starting connectors and tasks using config offset -1 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:1981)
+[2026-10-03 08:29:45,857] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Finished starting connectors and tasks (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2010)
+[2026-10-03 08:29:45,899] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Session key updated (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2512)
+[2026-10-03 08:29:46,062] INFO 192.168.164.1 - - [03/Oct/2026:08:29:46 +0000] "GET /connector-plugins HTTP/1.1" 200 508 "-" "Java/17.0.14" 49 (org.apache.kafka.connect.runtime.rest.RestServer:62)
+[2026-10-03 08:29:46,088] INFO 192.168.164.1 - - [03/Oct/2026:08:29:46 +0000] "GET /connector-plugins HTTP/1.1" 200 508 "-" "Java-http-client/17.0.14" 1 (org.apache.kafka.connect.runtime.rest.RestServer:62)
+[2026-10-03 08:29:46,111] INFO 192.168.164.1 - - [03/Oct/2026:08:29:46 +0000] "GET / HTTP/1.1" 200 91 "-" "Java-http-client/17.0.14" 2 (org.apache.kafka.connect.runtime.rest.RestServer:62)
+[2026-10-03 08:29:46,653] INFO JdbcSinkConfig values: 
+	auto.create = true
+	auto.evolve = true
+	batch.size = 2
+	connection.attempts = 3
+	connection.backoff.ms = 10000
+	connection.password = null
+	connection.url = jdbc:sqlite:/data/jdbc-e2e.db
+	connection.user = null
+	date.calendar.system = LEGACY
+	date.timezone = DB_TIMEZONE
+	db.timezone = UTC
+	delete.enabled = false
+	dialect.name = 
+	fields.whitelist = []
+	insert.mode = insert
+	jdbc.credentials.provider.class = class io.automq.connect.jdbc.util.DefaultJdbcCredentialsProvider
+	max.retries = 5
+	mssql.use.merge.holdlock = true
+	pk.fields = []
+	pk.mode = none
+	quote.sql.identifiers = ALWAYS
+	replace.null.with.default = true
+	retry.backoff.ms = 500
+	string.output.value.column.name = record_value
+	table.name.format = sink_auto_create
+	table.types = [TABLE]
+	timestamp.fields.list = []
+	timestamp.precision.mode = MICROSECONDS
+	trim.sensitive.log = false
+ (io.automq.connect.jdbc.sink.JdbcSinkConfig:371)
+[2026-10-03 08:29:46,716] INFO Validation succeeded (io.automq.connect.jdbc.validation.JdbcSinkConnectorValidation:56)
+[2026-10-03 08:29:46,718] INFO AbstractConfig values: 
+ (org.apache.kafka.common.config.AbstractConfig:371)
+[2026-10-03 08:29:46,727] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Connector sink-auto-create-sink config updated (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2450)
+[2026-10-03 08:29:46,728] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Rebalance started (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:243)
+[2026-10-03 08:29:46,728] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] (Re-)joining group (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:605)
+[2026-10-03 08:29:46,730] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully joined group with generation Generation{generationId=2, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:666)
+[2026-10-03 08:29:46,732] INFO 192.168.164.1 - - [03/Oct/2026:08:29:46 +0000] "POST /connectors HTTP/1.1" 201 670 "-" "Java-http-client/17.0.14" 131 (org.apache.kafka.connect.runtime.rest.RestServer:62)
+[2026-10-03 08:29:46,735] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully synced group in generation Generation{generationId=2, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:843)
+[2026-10-03 08:29:46,735] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Joined group at generation 2 with protocol version 2 and got assignment: Assignment{error=0, leader='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', leaderUrl='http://connect:8083/', offset=2, connectorIds=[sink-auto-create-sink], taskIds=[], revokedConnectorIds=[], revokedTaskIds=[], delay=0} with rebalance delay: 0 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2650)
+[2026-10-03 08:29:46,735] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Starting connectors and tasks using config offset 2 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:1981)
+[2026-10-03 08:29:46,736] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Starting connector sink-auto-create-sink (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2099)
+[2026-10-03 08:29:46,738] INFO [sink-auto-create-sink|worker] Creating connector sink-auto-create-sink of type io.automq.connect.jdbc.JdbcSinkConnector (org.apache.kafka.connect.runtime.Worker:313)
+[2026-10-03 08:29:46,738] INFO [sink-auto-create-sink|worker] SinkConnectorConfig values: 
+	config.action.reload = restart
+	connector.class = io.automq.connect.jdbc.JdbcSinkConnector
+	errors.deadletterqueue.context.headers.enable = false
+	errors.deadletterqueue.topic.name = 
+	errors.deadletterqueue.topic.replication.factor = 3
+	errors.log.enable = true
+	errors.log.include.messages = false
+	errors.retry.delay.max.ms = 60000
+	errors.retry.timeout = 0
+	errors.tolerance = none
+	header.converter = null
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	name = sink-auto-create-sink
+	predicates = []
+	tasks.max = 1
+	tasks.max.enforce = true
+	topics = [sink-auto-create]
+	topics.regex = 
+	transforms = []
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+ (org.apache.kafka.connect.runtime.SinkConnectorConfig:371)
+[2026-10-03 08:29:46,739] INFO [sink-auto-create-sink|worker] EnrichedConnectorConfig values: 
+	config.action.reload = restart
+	connector.class = io.automq.connect.jdbc.JdbcSinkConnector
+	errors.deadletterqueue.context.headers.enable = false
+	errors.deadletterqueue.topic.name = 
+	errors.deadletterqueue.topic.replication.factor = 3
+	errors.log.enable = true
+	errors.log.include.messages = false
+	errors.retry.delay.max.ms = 60000
+	errors.retry.timeout = 0
+	errors.tolerance = none
+	header.converter = null
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	name = sink-auto-create-sink
+	predicates = []
+	tasks.max = 1
+	tasks.max.enforce = true
+	topics = [sink-auto-create]
+	topics.regex = 
+	transforms = []
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+ (org.apache.kafka.connect.runtime.ConnectorConfig$EnrichedConnectorConfig:371)
+[2026-10-03 08:29:46,740] INFO [sink-auto-create-sink|worker] Instantiated connector sink-auto-create-sink with version ${project.version} of type class io.automq.connect.jdbc.JdbcSinkConnector (org.apache.kafka.connect.runtime.Worker:335)
+[2026-10-03 08:29:46,740] INFO [sink-auto-create-sink|worker] Finished creating connector sink-auto-create-sink (org.apache.kafka.connect.runtime.Worker:356)
+[2026-10-03 08:29:46,741] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Finished starting connectors and tasks (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2010)
+[2026-10-03 08:29:46,744] INFO 192.168.164.1 - - [03/Oct/2026:08:29:46 +0000] "GET /connectors/sink-auto-create-sink/status HTTP/1.1" 404 82 "-" "Java-http-client/17.0.14" 9 (org.apache.kafka.connect.runtime.rest.RestServer:62)
+[2026-10-03 08:29:46,745] INFO SinkConnectorConfig values: 
+	config.action.reload = restart
+	connector.class = io.automq.connect.jdbc.JdbcSinkConnector
+	errors.deadletterqueue.context.headers.enable = false
+	errors.deadletterqueue.topic.name = 
+	errors.deadletterqueue.topic.replication.factor = 3
+	errors.log.enable = true
+	errors.log.include.messages = false
+	errors.retry.delay.max.ms = 60000
+	errors.retry.timeout = 0
+	errors.tolerance = none
+	header.converter = null
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	name = sink-auto-create-sink
+	predicates = []
+	tasks.max = 1
+	tasks.max.enforce = true
+	topics = [sink-auto-create]
+	topics.regex = 
+	transforms = []
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+ (org.apache.kafka.connect.runtime.SinkConnectorConfig:371)
+[2026-10-03 08:29:46,745] INFO EnrichedConnectorConfig values: 
+	config.action.reload = restart
+	connector.class = io.automq.connect.jdbc.JdbcSinkConnector
+	errors.deadletterqueue.context.headers.enable = false
+	errors.deadletterqueue.topic.name = 
+	errors.deadletterqueue.topic.replication.factor = 3
+	errors.log.enable = true
+	errors.log.include.messages = false
+	errors.retry.delay.max.ms = 60000
+	errors.retry.timeout = 0
+	errors.tolerance = none
+	header.converter = null
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	name = sink-auto-create-sink
+	predicates = []
+	tasks.max = 1
+	tasks.max.enforce = true
+	topics = [sink-auto-create]
+	topics.regex = 
+	transforms = []
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+ (org.apache.kafka.connect.runtime.ConnectorConfig$EnrichedConnectorConfig:371)
+[2026-10-03 08:29:46,746] INFO [sink-auto-create-sink|worker] Setting task configurations for 1 workers. (io.automq.connect.jdbc.JdbcSinkConnector:30)
+[2026-10-03 08:29:46,760] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Tasks [sink-auto-create-sink-0] configs updated (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2469)
+[2026-10-03 08:29:46,762] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Rebalance started (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:243)
+[2026-10-03 08:29:46,762] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] (Re-)joining group (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:605)
+[2026-10-03 08:29:46,764] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully joined group with generation Generation{generationId=3, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:666)
+[2026-10-03 08:29:46,766] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully synced group in generation Generation{generationId=3, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:843)
+[2026-10-03 08:29:46,767] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Joined group at generation 3 with protocol version 2 and got assignment: Assignment{error=0, leader='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', leaderUrl='http://connect:8083/', offset=4, connectorIds=[sink-auto-create-sink], taskIds=[sink-auto-create-sink-0], revokedConnectorIds=[], revokedTaskIds=[], delay=0} with rebalance delay: 0 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2650)
+[2026-10-03 08:29:46,767] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Starting connectors and tasks using config offset 4 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:1981)
+[2026-10-03 08:29:46,767] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Starting task sink-auto-create-sink-0 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2024)
+[2026-10-03 08:29:46,769] INFO [sink-auto-create-sink|task-0] Creating task sink-auto-create-sink-0 (org.apache.kafka.connect.runtime.Worker:646)
+[2026-10-03 08:29:46,770] INFO [sink-auto-create-sink|task-0] ConnectorConfig values: 
+	config.action.reload = restart
+	connector.class = io.automq.connect.jdbc.JdbcSinkConnector
+	errors.log.enable = true
+	errors.log.include.messages = false
+	errors.retry.delay.max.ms = 60000
+	errors.retry.timeout = 0
+	errors.tolerance = none
+	header.converter = null
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	name = sink-auto-create-sink
+	predicates = []
+	tasks.max = 1
+	tasks.max.enforce = true
+	transforms = []
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+ (org.apache.kafka.connect.runtime.ConnectorConfig:371)
+[2026-10-03 08:29:46,770] INFO [sink-auto-create-sink|task-0] EnrichedConnectorConfig values: 
+	config.action.reload = restart
+	connector.class = io.automq.connect.jdbc.JdbcSinkConnector
+	errors.log.enable = true
+	errors.log.include.messages = false
+	errors.retry.delay.max.ms = 60000
+	errors.retry.timeout = 0
+	errors.tolerance = none
+	header.converter = null
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	name = sink-auto-create-sink
+	predicates = []
+	tasks.max = 1
+	tasks.max.enforce = true
+	transforms = []
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+ (org.apache.kafka.connect.runtime.ConnectorConfig$EnrichedConnectorConfig:371)
+[2026-10-03 08:29:46,771] INFO [sink-auto-create-sink|task-0] TaskConfig values: 
+	task.class = class io.automq.connect.jdbc.sink.JdbcSinkTask
+ (org.apache.kafka.connect.runtime.TaskConfig:371)
+[2026-10-03 08:29:46,771] INFO [sink-auto-create-sink|task-0] Instantiated task sink-auto-create-sink-0 with version ${project.version} of type io.automq.connect.jdbc.sink.JdbcSinkTask (org.apache.kafka.connect.runtime.Worker:665)
+[2026-10-03 08:29:46,771] INFO [sink-auto-create-sink|task-0] StringConverterConfig values: 
+	converter.encoding = UTF-8
+	converter.type = key
+ (org.apache.kafka.connect.storage.StringConverterConfig:371)
+[2026-10-03 08:29:46,772] INFO [sink-auto-create-sink|task-0] JsonConverterConfig values: 
+	converter.type = value
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 1000
+	schemas.enable = true
+ (org.apache.kafka.connect.json.JsonConverterConfig:371)
+[2026-10-03 08:29:46,772] INFO [sink-auto-create-sink|task-0] Set up the key converter class org.apache.kafka.connect.storage.StringConverter for task sink-auto-create-sink-0 using the connector config (org.apache.kafka.connect.runtime.Worker:680)
+[2026-10-03 08:29:46,772] INFO [sink-auto-create-sink|task-0] Set up the value converter class org.apache.kafka.connect.json.JsonConverter for task sink-auto-create-sink-0 using the connector config (org.apache.kafka.connect.runtime.Worker:686)
+[2026-10-03 08:29:46,772] INFO [sink-auto-create-sink|task-0] Set up the header converter class org.apache.kafka.connect.storage.SimpleHeaderConverter for task sink-auto-create-sink-0 using the worker config (org.apache.kafka.connect.runtime.Worker:691)
+[2026-10-03 08:29:46,773] INFO [sink-auto-create-sink|task-0] Initializing: org.apache.kafka.connect.runtime.TransformationChain{} (org.apache.kafka.connect.runtime.Worker:1795)
+[2026-10-03 08:29:46,774] INFO [sink-auto-create-sink|task-0] SinkConnectorConfig values: 
+	config.action.reload = restart
+	connector.class = io.automq.connect.jdbc.JdbcSinkConnector
+	errors.deadletterqueue.context.headers.enable = false
+	errors.deadletterqueue.topic.name = 
+	errors.deadletterqueue.topic.replication.factor = 3
+	errors.log.enable = true
+	errors.log.include.messages = false
+	errors.retry.delay.max.ms = 60000
+	errors.retry.timeout = 0
+	errors.tolerance = none
+	header.converter = null
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	name = sink-auto-create-sink
+	predicates = []
+	tasks.max = 1
+	tasks.max.enforce = true
+	topics = [sink-auto-create]
+	topics.regex = 
+	transforms = []
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+ (org.apache.kafka.connect.runtime.SinkConnectorConfig:371)
+[2026-10-03 08:29:46,774] INFO [sink-auto-create-sink|task-0] EnrichedConnectorConfig values: 
+	config.action.reload = restart
+	connector.class = io.automq.connect.jdbc.JdbcSinkConnector
+	errors.deadletterqueue.context.headers.enable = false
+	errors.deadletterqueue.topic.name = 
+	errors.deadletterqueue.topic.replication.factor = 3
+	errors.log.enable = true
+	errors.log.include.messages = false
+	errors.retry.delay.max.ms = 60000
+	errors.retry.timeout = 0
+	errors.tolerance = none
+	header.converter = null
+	key.converter = class org.apache.kafka.connect.storage.StringConverter
+	name = sink-auto-create-sink
+	predicates = []
+	tasks.max = 1
+	tasks.max.enforce = true
+	topics = [sink-auto-create]
+	topics.regex = 
+	transforms = []
+	value.converter = class org.apache.kafka.connect.json.JsonConverter
+ (org.apache.kafka.connect.runtime.ConnectorConfig$EnrichedConnectorConfig:371)
+[2026-10-03 08:29:46,775] INFO [sink-auto-create-sink|task-0] ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [kafka:19092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = connector-consumer-sink-auto-create-sink-0
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = connect-sink-auto-create-sink
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+ (org.apache.kafka.clients.consumer.ConsumerConfig:371)
+[2026-10-03 08:29:46,775] INFO [sink-auto-create-sink|task-0] initializing Kafka metrics collector (org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector:270)
+[2026-10-03 08:29:46,777] INFO [sink-auto-create-sink|task-0] These configurations '[metrics.context.connect.kafka.cluster.id, metrics.context.connect.group.id]' were supplied but are not used yet. (org.apache.kafka.clients.consumer.ConsumerConfig:380)
+[2026-10-03 08:29:46,777] INFO [sink-auto-create-sink|task-0] Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser:125)
+[2026-10-03 08:29:46,777] INFO [sink-auto-create-sink|task-0] Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser:126)
+[2026-10-03 08:29:46,777] INFO [sink-auto-create-sink|task-0] Kafka startTimeMs: 1791016186777 (org.apache.kafka.common.utils.AppInfoParser:127)
+[2026-10-03 08:29:46,782] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Subscribed to topic(s): sink-auto-create (org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer:481)
+[2026-10-03 08:29:46,782] INFO [sink-auto-create-sink|task-0] Starting JDBC Sink task (io.automq.connect.jdbc.sink.JdbcSinkTask:34)
+[2026-10-03 08:29:46,782] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Finished starting connectors and tasks (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2010)
+[2026-10-03 08:29:46,782] INFO [sink-auto-create-sink|task-0] JdbcSinkConfig values: 
+	auto.create = true
+	auto.evolve = true
+	batch.size = 2
+	connection.attempts = 3
+	connection.backoff.ms = 10000
+	connection.password = null
+	connection.url = jdbc:sqlite:/data/jdbc-e2e.db
+	connection.user = null
+	date.calendar.system = LEGACY
+	date.timezone = DB_TIMEZONE
+	db.timezone = UTC
+	delete.enabled = false
+	dialect.name = 
+	fields.whitelist = []
+	insert.mode = insert
+	jdbc.credentials.provider.class = class io.automq.connect.jdbc.util.DefaultJdbcCredentialsProvider
+	max.retries = 5
+	mssql.use.merge.holdlock = true
+	pk.fields = []
+	pk.mode = none
+	quote.sql.identifiers = ALWAYS
+	replace.null.with.default = true
+	retry.backoff.ms = 500
+	string.output.value.column.name = record_value
+	table.name.format = sink_auto_create
+	table.types = [TABLE]
+	timestamp.fields.list = []
+	timestamp.precision.mode = MICROSECONDS
+	trim.sensitive.log = false
+ (io.automq.connect.jdbc.sink.JdbcSinkConfig:371)
+[2026-10-03 08:29:46,782] INFO [sink-auto-create-sink|task-0] Initializing JDBC writer (io.automq.connect.jdbc.sink.JdbcSinkTask:47)
+[2026-10-03 08:29:46,783] INFO [sink-auto-create-sink|task-0] Initializing writer using SQL dialect: SqliteDatabaseDialect (io.automq.connect.jdbc.sink.JdbcSinkTask:54)
+[2026-10-03 08:29:46,784] INFO [sink-auto-create-sink|task-0] JDBC writer initialized (io.automq.connect.jdbc.sink.JdbcSinkTask:56)
+[2026-10-03 08:29:46,784] INFO [sink-auto-create-sink|task-0] WorkerSinkTask{id=sink-auto-create-sink-0} Sink task finished initialization and start (org.apache.kafka.connect.runtime.WorkerSinkTask:325)
+[2026-10-03 08:29:46,785] INFO [sink-auto-create-sink|task-0] WorkerSinkTask{id=sink-auto-create-sink-0} Executing sink task (org.apache.kafka.connect.runtime.WorkerSinkTask:211)
+[2026-10-03 08:29:46,789] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Cluster ID: 4L6g3nShT-eMCtK--X86sw (org.apache.kafka.clients.Metadata:365)
+[2026-10-03 08:29:46,790] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Discovered group coordinator kafka:19092 (id: 2147483646 rack: null) (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:937)
+[2026-10-03 08:29:46,791] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] (Re-)joining group (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:605)
+[2026-10-03 08:29:46,797] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Request joining group due to: need to re-join with the given member-id: connector-consumer-sink-auto-create-sink-0-8dd6a88c-0eaf-4257-8558-3ec8631ce61d (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:1103)
+[2026-10-03 08:29:46,797] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] (Re-)joining group (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:605)
+[2026-10-03 08:29:46,800] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Successfully joined group with generation Generation{generationId=1, memberId='connector-consumer-sink-auto-create-sink-0-8dd6a88c-0eaf-4257-8558-3ec8631ce61d', protocol='range'} (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:666)
+[2026-10-03 08:29:46,803] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Finished assignment for group at generation 1: {connector-consumer-sink-auto-create-sink-0-8dd6a88c-0eaf-4257-8558-3ec8631ce61d=Assignment(partitions=[sink-auto-create-0])} (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:664)
+[2026-10-03 08:29:46,806] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Successfully synced group in generation Generation{generationId=1, memberId='connector-consumer-sink-auto-create-sink-0-8dd6a88c-0eaf-4257-8558-3ec8631ce61d', protocol='range'} (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:843)
+[2026-10-03 08:29:46,806] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Notifying assignor about the new Assignment(partitions=[sink-auto-create-0]) (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:324)
+[2026-10-03 08:29:46,807] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Adding newly assigned partitions: sink-auto-create-0 (org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker:58)
+[2026-10-03 08:29:46,811] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Found no committed offset for partition sink-auto-create-0 (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:1508)
+[2026-10-03 08:29:46,815] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Resetting offset for partition sink-auto-create-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[kafka:19092 (id: 1 rack: null)], epoch=0}}. (org.apache.kafka.clients.consumer.internals.SubscriptionState:407)
+[2026-10-03 08:29:47,762] INFO 192.168.164.1 - - [03/Oct/2026:08:29:47 +0000] "GET /connectors/sink-auto-create-sink/status HTTP/1.1" 200 169 "-" "Java-http-client/17.0.14" 7 (org.apache.kafka.connect.runtime.rest.RestServer:62)
+[2026-10-03 08:29:47,940] ERROR [sink-auto-create-sink|task-0] Error encountered in task sink-auto-create-sink-0. Executing stage 'VALUE_CONVERTER' with class 'org.apache.kafka.connect.json.JsonConverter'. (org.apache.kafka.connect.runtime.errors.LogReporter:70)
+org.apache.kafka.connect.errors.DataException: Unknown schema type: float64
+	at org.apache.kafka.connect.json.JsonConverter.asConnectSchema(JsonConverter.java:520)
+	at org.apache.kafka.connect.json.JsonConverter.asConnectSchema(JsonConverter.java:516)
+	at org.apache.kafka.connect.json.JsonConverter.toConnectData(JsonConverter.java:363)
+	at org.apache.kafka.connect.storage.Converter.toConnectData(Converter.java:91)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.lambda$convertAndTransformRecord$4(WorkerSinkTask.java:541)
+	at org.apache.kafka.connect.runtime.errors.RetryWithToleranceOperator.execAndRetry(RetryWithToleranceOperator.java:208)
+	at org.apache.kafka.connect.runtime.errors.RetryWithToleranceOperator.execAndHandleError(RetryWithToleranceOperator.java:245)
+	at org.apache.kafka.connect.runtime.errors.RetryWithToleranceOperator.execute(RetryWithToleranceOperator.java:180)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.convertAndTransformRecord(WorkerSinkTask.java:541)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.convertMessages(WorkerSinkTask.java:518)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:344)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-10-03 08:29:47,941] ERROR [sink-auto-create-sink|task-0] WorkerSinkTask{id=sink-auto-create-sink-0} Task threw an uncaught and unrecoverable exception. Task is being killed and will not recover until manually restarted (org.apache.kafka.connect.runtime.WorkerTask:234)
+org.apache.kafka.connect.errors.ConnectException: Tolerance exceeded in error handler
+	at org.apache.kafka.connect.runtime.errors.RetryWithToleranceOperator.execAndHandleError(RetryWithToleranceOperator.java:261)
+	at org.apache.kafka.connect.runtime.errors.RetryWithToleranceOperator.execute(RetryWithToleranceOperator.java:180)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.convertAndTransformRecord(WorkerSinkTask.java:541)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.convertMessages(WorkerSinkTask.java:518)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:344)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.kafka.connect.errors.DataException: Unknown schema type: float64
+	at org.apache.kafka.connect.json.JsonConverter.asConnectSchema(JsonConverter.java:520)
+	at org.apache.kafka.connect.json.JsonConverter.asConnectSchema(JsonConverter.java:516)
+	at org.apache.kafka.connect.json.JsonConverter.toConnectData(JsonConverter.java:363)
+	at org.apache.kafka.connect.storage.Converter.toConnectData(Converter.java:91)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.lambda$convertAndTransformRecord$4(WorkerSinkTask.java:541)
+	at org.apache.kafka.connect.runtime.errors.RetryWithToleranceOperator.execAndRetry(RetryWithToleranceOperator.java:208)
+	at org.apache.kafka.connect.runtime.errors.RetryWithToleranceOperator.execAndHandleError(RetryWithToleranceOperator.java:245)
+	... 14 more
+[2026-10-03 08:29:47,942] INFO [sink-auto-create-sink|task-0] Stopping task (io.automq.connect.jdbc.sink.JdbcSinkTask:164)
+[2026-10-03 08:29:47,943] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Revoke previously assigned partitions sink-auto-create-0 (org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker:80)
+[2026-10-03 08:29:47,943] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Member connector-consumer-sink-auto-create-sink-0-8dd6a88c-0eaf-4257-8558-3ec8631ce61d sending LeaveGroup request to coordinator kafka:19092 (id: 2147483646 rack: null) due to the consumer is being closed (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:1174)
+[2026-10-03 08:29:47,944] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Resetting generation and member id due to: consumer pro-actively leaving the group (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:1056)
+[2026-10-03 08:29:47,944] INFO [sink-auto-create-sink|task-0] [Consumer clientId=connector-consumer-sink-auto-create-sink-0, groupId=connect-sink-auto-create-sink] Request joining group due to: consumer pro-actively leaving the group (org.apache.kafka.clients.consumer.internals.ConsumerCoordinator:1103)
+[2026-10-03 08:29:47,951] INFO [sink-auto-create-sink|task-0] Metrics scheduler closed (org.apache.kafka.common.metrics.Metrics:685)
+[2026-10-03 08:29:47,951] INFO [sink-auto-create-sink|task-0] Closing reporter org.apache.kafka.common.metrics.JmxReporter (org.apache.kafka.common.metrics.Metrics:689)
+[2026-10-03 08:29:47,951] INFO [sink-auto-create-sink|task-0] Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter (org.apache.kafka.common.metrics.Metrics:689)
+[2026-10-03 08:29:47,952] INFO [sink-auto-create-sink|task-0] Metrics reporters closed (org.apache.kafka.common.metrics.Metrics:695)
+[2026-10-03 08:29:47,954] INFO [sink-auto-create-sink|task-0] App info kafka.consumer for connector-consumer-sink-auto-create-sink-0 unregistered (org.apache.kafka.common.utils.AppInfoParser:89)
+[2026-10-03 08:31:28,957] INFO 192.168.164.1 - - [03/Oct/2026:08:31:28 +0000] "GET /connectors/sink-auto-create/status HTTP/1.1" 404 77 "-" "Java-http-client/17.0.14" 10 (org.apache.kafka.connect.runtime.rest.RestServer:62)
+[2026-10-03 08:31:28,973] INFO Successfully processed removal of connector 'sink-auto-create-sink' (org.apache.kafka.connect.storage.KafkaConfigBackingStore:1005)
+[2026-10-03 08:31:28,974] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Connector sink-auto-create-sink config removed (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2434)
+[2026-10-03 08:31:28,978] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Rebalance started (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:243)
+[2026-10-03 08:31:28,978] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] (Re-)joining group (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:605)
+[2026-10-03 08:31:28,979] INFO 192.168.164.1 - - [03/Oct/2026:08:31:28 +0000] "DELETE /connectors/sink-auto-create-sink HTTP/1.1" 204 0 "-" "Java-http-client/17.0.14" 18 (org.apache.kafka.connect.runtime.rest.RestServer:62)
+[2026-10-03 08:31:28,980] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully joined group with generation Generation{generationId=4, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:666)
+[2026-10-03 08:31:28,984] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully synced group in generation Generation{generationId=4, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:843)
+[2026-10-03 08:31:28,985] INFO [sink-auto-create-sink|worker] Stopping connector sink-auto-create-sink (org.apache.kafka.connect.runtime.Worker:452)
+[2026-10-03 08:31:28,985] INFO [sink-auto-create-sink|task-0] Stopping task sink-auto-create-sink-0 (org.apache.kafka.connect.runtime.Worker:1048)
+[2026-10-03 08:31:28,985] INFO [sink-auto-create-sink|worker] Scheduled shutdown for WorkerConnector{id=sink-auto-create-sink} (org.apache.kafka.connect.runtime.WorkerConnector:295)
+[2026-10-03 08:31:28,986] INFO [sink-auto-create-sink|worker] Completed shutdown for WorkerConnector{id=sink-auto-create-sink} (org.apache.kafka.connect.runtime.WorkerConnector:315)
+[2026-10-03 08:31:28,991] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Finished stopping tasks in preparation for rebalance (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2737)
+[2026-10-03 08:31:28,995] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Finished flushing status backing store in preparation for rebalance (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2758)
+[2026-10-03 08:31:28,995] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Joined group at generation 4 with protocol version 2 and got assignment: Assignment{error=0, leader='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', leaderUrl='http://connect:8083/', offset=6, connectorIds=[], taskIds=[], revokedConnectorIds=[sink-auto-create-sink], revokedTaskIds=[sink-auto-create-sink-0], delay=0} with rebalance delay: 0 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2650)
+[2026-10-03 08:31:28,996] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Starting connectors and tasks using config offset 6 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:1981)
+[2026-10-03 08:31:28,996] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Finished starting connectors and tasks (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2010)
+[2026-10-03 08:31:28,997] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Rebalance started (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:243)
+[2026-10-03 08:31:28,997] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] (Re-)joining group (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:605)
+[2026-10-03 08:31:28,999] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully joined group with generation Generation{generationId=5, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:666)
+[2026-10-03 08:31:29,001] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Successfully synced group in generation Generation{generationId=5, memberId='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', protocol='sessioned'} (org.apache.kafka.connect.runtime.distributed.WorkerCoordinator:843)
+[2026-10-03 08:31:29,001] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Joined group at generation 5 with protocol version 2 and got assignment: Assignment{error=0, leader='connect-connect:8083-72f3d8fa-9f44-4ff9-9e56-bb84556b09f7', leaderUrl='http://connect:8083/', offset=6, connectorIds=[], taskIds=[], revokedConnectorIds=[], revokedTaskIds=[], delay=0} with rebalance delay: 0 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2650)
+[2026-10-03 08:31:29,001] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Starting connectors and tasks using config offset 6 (org.apache.kafka.connect.runtime.distributed.DistributedHerder:1981)
+[2026-10-03 08:31:29,002] INFO [Worker clientId=connect-connect:8083, groupId=jdbc-e2e-connect] Finished starting connectors and tasks (org.apache.kafka.connect.runtime.distributed.DistributedHerder:2010)

@@ -1,0 +1,29 @@
+schema_version: 1
+work_item_id: s3-sink-connector-315c0ab43524
+attempt_id: publish-0004
+stage: publish
+status: NEEDS_HUMAN
+started_at: '2026-10-02T16:25:01.386447Z'
+finished_at: '2026-10-02T16:25:03.081463Z'
+summary: GitHub 认证不可用。
+outputs:
+- path: outputs/release-summary.yaml
+  sha256: b7347701fcbbfcb1db2c0abb3b29e38fb87e5531d98f787a4e4633acecc5330a
+evidence:
+- path: evidence/publish-verification.yaml
+issues:
+- id: PUBLISH-GITHUB-AUTH-001
+  category: github_auth
+  severity: high
+  summary: GitHub 认证不可用。
+  expected: null
+  actual: "Command failed (gh auth status --hostname github.com): github.com\n  X\
+    \ Failed to log in to github.com account allenzhu (keyring)\n  - Active account:\
+    \ true\n  - The token in keyring is invalid.\n  - To re-authenticate, run: gh\
+    \ auth login -h github.com\n  - To forget about this account, run: gh auth logout\
+    \ -h github.com -u allenzhu"
+  reproducible: true
+  evidence:
+  - evidence/publish-verification.yaml
+  suggested_action: 人工检查 GitHub 远端状态、认证和权限；确认不会覆盖已有状态后再重试。
+project_fingerprint: 40bc12ab7da071347051b1a8d4b882e1444847881a25d03a38b002dbea7e8437

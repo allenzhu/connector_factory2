@@ -1,0 +1,2663 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------< io.automq.connect.rabbitmq:rabbitmq-source-e2e >-----------
+[INFO] Building RabbitMQ source connector E2E baseline 1.8.11
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ rabbitmq-source-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ rabbitmq-source-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ rabbitmq-source-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/project/rabbitmq-source-connector/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ rabbitmq-source-e2e ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ rabbitmq-source-e2e ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [connector.runtime.profile], [connector.plugin.zip], [connector.evidence.dir] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.automq.connectorfactory.evaluate.RabbitMQSourceE2ETest
+[main] INFO org.testcontainers.images.PullPolicy - Image pull policy will be performed by: DefaultPullPolicy()
+[main] INFO org.testcontainers.utility.ImageNameSubstitutor - Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+[main] INFO org.testcontainers.DockerClientFactory - Testcontainers version: 1.20.6
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+[main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy - Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+[main] INFO org.testcontainers.DockerClientFactory - Docker host IP address is localhost
+[main] INFO org.testcontainers.DockerClientFactory - Connected to docker: 
+  Server Version: 28.5.2
+  API Version: 1.51
+  Operating System: OrbStack
+  Total Memory: 7994 MB
+[main] INFO tc.testcontainers/ryuk:0.11.0 - Creating container for image: testcontainers/ryuk:0.11.0
+[main] INFO tc.testcontainers/ryuk:0.11.0 - Container testcontainers/ryuk:0.11.0 is starting: bdb476351de4bfaec452e23969e1ee4bb532ef84e2632dfd07c589356ca36e3b
+[main] INFO tc.testcontainers/ryuk:0.11.0 - Container testcontainers/ryuk:0.11.0 started in PT0.492328S
+[main] INFO org.testcontainers.utility.RyukResourceReaper - Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+[main] INFO org.testcontainers.DockerClientFactory - Checking the system...
+[main] INFO org.testcontainers.DockerClientFactory - ?? Docker server version should be at least 1.6.0
+[main] INFO tc.apache/kafka:3.9.1 - Creating container for image: apache/kafka:3.9.1
+[main] INFO tc.apache/kafka:3.9.1 - Container apache/kafka:3.9.1 is starting: fd0062722c865f9acd95acb2cfd6dfc66ee26d93f78c1b3a16f929468ea073ff
+[main] INFO tc.apache/kafka:3.9.1 - Container apache/kafka:3.9.1 started in PT3.540201S
+[main] INFO tc.rabbitmq:4.1.8-management-alpine - Creating container for image: rabbitmq:4.1.8-management-alpine
+[main] INFO tc.rabbitmq:4.1.8-management-alpine - Container rabbitmq:4.1.8-management-alpine is starting: 6bafba994333acc819008c3967cb988e5b389e9a22fdfbd7ff521047f56adb97
+[main] INFO tc.rabbitmq:4.1.8-management-alpine - Container rabbitmq:4.1.8-management-alpine started in PT3.810887S
+[main] INFO tc.apache/kafka:3.9.1 - Creating container for image: apache/kafka:3.9.1
+[main] INFO tc.apache/kafka:3.9.1 - Container apache/kafka:3.9.1 is starting: 07893d0ad2ba30780e9ea66d6823de21d0a805c35cab02ef2623364025b3a55c
+[main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy - /eager_khayyam: Waiting for 480 seconds for URL: http://localhost:32894/connector-plugins (where port 32894 maps to container port 8083)
+[main] INFO tc.apache/kafka:3.9.1 - Container apache/kafka:3.9.1 started in PT3.445046S
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229230372
+[kafka-admin-client-thread | adminclient-1] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-1 unregistered
+[kafka-admin-client-thread | adminclient-1] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-1] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-1] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229232219
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Subscribed to topic(s): rabbitmq-source-data-mapping
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1-26c672c1-5449-4e49-bdb9-1507b2496668
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1-26c672c1-5449-4e49-bdb9-1507b2496668', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Finished assignment for group at generation 1: {consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1-26c672c1-5449-4e49-bdb9-1507b2496668=Assignment(partitions=[rabbitmq-source-data-mapping-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1-26c672c1-5449-4e49-bdb9-1507b2496668', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-data-mapping-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Adding newly assigned partitions: rabbitmq-source-data-mapping-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Found no committed offset for partition rabbitmq-source-data-mapping-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Resetting offset for partition rabbitmq-source-data-mapping-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Revoke previously assigned partitions rabbitmq-source-data-mapping-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Member consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1-26c672c1-5449-4e49-bdb9-1507b2496668 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1, groupId=evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-c7aa43a0-f137-46a2-ab3e-4af235ab2ee7-1 unregistered
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229234363
+[kafka-admin-client-thread | adminclient-2] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-2 unregistered
+[kafka-admin-client-thread | adminclient-2] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-2] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-2] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229234404
+[kafka-admin-client-thread | adminclient-3] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-3 unregistered
+[kafka-admin-client-thread | adminclient-3] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-3] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-3] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229235530
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Subscribed to topic(s): rabbitmq-source-task-assignment-a
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2-28687582-3a5b-4b90-aec8-795355cd826e
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2-28687582-3a5b-4b90-aec8-795355cd826e', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Finished assignment for group at generation 1: {consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2-28687582-3a5b-4b90-aec8-795355cd826e=Assignment(partitions=[rabbitmq-source-task-assignment-a-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2-28687582-3a5b-4b90-aec8-795355cd826e', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-task-assignment-a-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Adding newly assigned partitions: rabbitmq-source-task-assignment-a-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Found no committed offset for partition rabbitmq-source-task-assignment-a-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Resetting offset for partition rabbitmq-source-task-assignment-a-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Revoke previously assigned partitions rabbitmq-source-task-assignment-a-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Member consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2-28687582-3a5b-4b90-aec8-795355cd826e sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2, groupId=evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-e986f975-c493-4c12-bbbc-55c762ebeaf7-2 unregistered
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229237638
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Subscribed to topic(s): rabbitmq-source-task-assignment-b
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3-89d8854d-dea2-408e-9b6a-20552aaf3e77
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3-89d8854d-dea2-408e-9b6a-20552aaf3e77', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Finished assignment for group at generation 1: {consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3-89d8854d-dea2-408e-9b6a-20552aaf3e77=Assignment(partitions=[rabbitmq-source-task-assignment-b-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3-89d8854d-dea2-408e-9b6a-20552aaf3e77', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-task-assignment-b-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Adding newly assigned partitions: rabbitmq-source-task-assignment-b-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Found no committed offset for partition rabbitmq-source-task-assignment-b-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Resetting offset for partition rabbitmq-source-task-assignment-b-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Revoke previously assigned partitions rabbitmq-source-task-assignment-b-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Member consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3-89d8854d-dea2-408e-9b6a-20552aaf3e77 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3, groupId=evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-0d7cc2fd-5a9c-4426-93a6-e3cc44c1eb9d-3 unregistered
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229239766
+[kafka-admin-client-thread | adminclient-4] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-4 unregistered
+[kafka-admin-client-thread | adminclient-4] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-4] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-4] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-91313729-2c54-462f-9e8c-d50663c4f512
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229240869
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Subscribed to topic(s): rabbitmq-source-offset-recovery
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4-a6bc94f6-9953-4a47-87d1-b79fc94145af
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4-a6bc94f6-9953-4a47-87d1-b79fc94145af', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Finished assignment for group at generation 1: {consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4-a6bc94f6-9953-4a47-87d1-b79fc94145af=Assignment(partitions=[rabbitmq-source-offset-recovery-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4-a6bc94f6-9953-4a47-87d1-b79fc94145af', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-offset-recovery-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Adding newly assigned partitions: rabbitmq-source-offset-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Found no committed offset for partition rabbitmq-source-offset-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Resetting offset for partition rabbitmq-source-offset-recovery-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Revoke previously assigned partitions rabbitmq-source-offset-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Member consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4-a6bc94f6-9953-4a47-87d1-b79fc94145af sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4, groupId=evaluate-91313729-2c54-462f-9e8c-d50663c4f512] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-91313729-2c54-462f-9e8c-d50663c4f512-4 unregistered
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229242950
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Subscribed to topic(s): rabbitmq-source-offset-recovery
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5-d6dfe3d9-0110-440a-b5df-3a1a2c7d9dca
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5-d6dfe3d9-0110-440a-b5df-3a1a2c7d9dca', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Finished assignment for group at generation 1: {consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5-d6dfe3d9-0110-440a-b5df-3a1a2c7d9dca=Assignment(partitions=[rabbitmq-source-offset-recovery-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5-d6dfe3d9-0110-440a-b5df-3a1a2c7d9dca', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-offset-recovery-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Adding newly assigned partitions: rabbitmq-source-offset-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Found no committed offset for partition rabbitmq-source-offset-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Resetting offset for partition rabbitmq-source-offset-recovery-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Revoke previously assigned partitions rabbitmq-source-offset-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Member consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5-d6dfe3d9-0110-440a-b5df-3a1a2c7d9dca sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5, groupId=evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-7c5b7cbe-e6d6-4f15-acd3-d551d244d06d-5 unregistered
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229245009
+[kafka-admin-client-thread | adminclient-5] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-5 unregistered
+[kafka-admin-client-thread | adminclient-5] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-5] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-5] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229246092
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Subscribed to topic(s): rabbitmq-source-delivery-ordering
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6-b551277d-635b-4a84-a2d2-e5285847a838
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6-b551277d-635b-4a84-a2d2-e5285847a838', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Finished assignment for group at generation 1: {consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6-b551277d-635b-4a84-a2d2-e5285847a838=Assignment(partitions=[rabbitmq-source-delivery-ordering-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6-b551277d-635b-4a84-a2d2-e5285847a838', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-delivery-ordering-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Adding newly assigned partitions: rabbitmq-source-delivery-ordering-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Found no committed offset for partition rabbitmq-source-delivery-ordering-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Resetting offset for partition rabbitmq-source-delivery-ordering-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Revoke previously assigned partitions rabbitmq-source-delivery-ordering-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Member consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6-b551277d-635b-4a84-a2d2-e5285847a838 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6, groupId=evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-9f46ffd1-3ca1-4f14-8b52-5f4758877cc1-6 unregistered
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229248150
+[kafka-admin-client-thread | adminclient-6] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-6 unregistered
+[kafka-admin-client-thread | adminclient-6] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-6] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-6] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229249280
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Subscribed to topic(s): rabbitmq-source-batching-backpressure
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7-200e373a-ba40-4a46-99a2-318592eb6fde
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7-200e373a-ba40-4a46-99a2-318592eb6fde', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Finished assignment for group at generation 1: {consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7-200e373a-ba40-4a46-99a2-318592eb6fde=Assignment(partitions=[rabbitmq-source-batching-backpressure-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7-200e373a-ba40-4a46-99a2-318592eb6fde', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-batching-backpressure-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Adding newly assigned partitions: rabbitmq-source-batching-backpressure-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Found no committed offset for partition rabbitmq-source-batching-backpressure-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Resetting offset for partition rabbitmq-source-batching-backpressure-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Revoke previously assigned partitions rabbitmq-source-batching-backpressure-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Member consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7-200e373a-ba40-4a46-99a2-318592eb6fde sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7, groupId=evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-7f0f040a-fd0c-4b91-8a42-664ab4f16c10-7 unregistered
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229251444
+[kafka-admin-client-thread | adminclient-7] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-7 unregistered
+[kafka-admin-client-thread | adminclient-7] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-7] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-7] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229252568
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Subscribed to topic(s): rabbitmq-source-observability-operations
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8-24e3e369-5dcd-4e8f-b5a3-f8fd92467c32
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8-24e3e369-5dcd-4e8f-b5a3-f8fd92467c32', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Finished assignment for group at generation 1: {consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8-24e3e369-5dcd-4e8f-b5a3-f8fd92467c32=Assignment(partitions=[rabbitmq-source-observability-operations-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8-24e3e369-5dcd-4e8f-b5a3-f8fd92467c32', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-observability-operations-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Adding newly assigned partitions: rabbitmq-source-observability-operations-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Found no committed offset for partition rabbitmq-source-observability-operations-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Resetting offset for partition rabbitmq-source-observability-operations-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Revoke previously assigned partitions rabbitmq-source-observability-operations-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Member consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8-24e3e369-5dcd-4e8f-b5a3-f8fd92467c32 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8, groupId=evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-e080b525-ec2f-4cbd-af16-17a0bec6f1d9-8 unregistered
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229254678
+[kafka-admin-client-thread | adminclient-8] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-8 unregistered
+[kafka-admin-client-thread | adminclient-8] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-8] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-8] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-0d792c84-4db2-4d69-a925-5ac88904b800
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229255782
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Subscribed to topic(s): rabbitmq-source-external-system-recovery
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9-11b0f761-3742-4ef6-b569-5300314bb1e2
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9-11b0f761-3742-4ef6-b569-5300314bb1e2', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Finished assignment for group at generation 1: {consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9-11b0f761-3742-4ef6-b569-5300314bb1e2=Assignment(partitions=[rabbitmq-source-external-system-recovery-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9-11b0f761-3742-4ef6-b569-5300314bb1e2', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-external-system-recovery-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Adding newly assigned partitions: rabbitmq-source-external-system-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Found no committed offset for partition rabbitmq-source-external-system-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Resetting offset for partition rabbitmq-source-external-system-recovery-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Revoke previously assigned partitions rabbitmq-source-external-system-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Member consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9-11b0f761-3742-4ef6-b569-5300314bb1e2 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9, groupId=evaluate-0d792c84-4db2-4d69-a925-5ac88904b800] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-0d792c84-4db2-4d69-a925-5ac88904b800-9 unregistered
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229265946
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Subscribed to topic(s): rabbitmq-source-external-system-recovery
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10-1fbf6eba-a6e1-4df7-ba59-f1ec4435db27
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10-1fbf6eba-a6e1-4df7-ba59-f1ec4435db27', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Finished assignment for group at generation 1: {consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10-1fbf6eba-a6e1-4df7-ba59-f1ec4435db27=Assignment(partitions=[rabbitmq-source-external-system-recovery-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10-1fbf6eba-a6e1-4df7-ba59-f1ec4435db27', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-external-system-recovery-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Adding newly assigned partitions: rabbitmq-source-external-system-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Found no committed offset for partition rabbitmq-source-external-system-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Resetting offset for partition rabbitmq-source-external-system-recovery-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Revoke previously assigned partitions rabbitmq-source-external-system-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Member consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10-1fbf6eba-a6e1-4df7-ba59-f1ec4435db27 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10, groupId=evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-0f6e332a-3bbf-4d89-ac62-a7e5b0770cc7-10 unregistered
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229268064
+[kafka-admin-client-thread | adminclient-9] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-9 unregistered
+[kafka-admin-client-thread | adminclient-9] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-9] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-9] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-92eba271-bee8-4617-ab17-404028ee8fcc
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229269168
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Subscribed to topic(s): rabbitmq-source-connect-worker-recovery
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11-a39cef4a-819f-4abf-8d87-80ead1cb10c2
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11-a39cef4a-819f-4abf-8d87-80ead1cb10c2', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Finished assignment for group at generation 1: {consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11-a39cef4a-819f-4abf-8d87-80ead1cb10c2=Assignment(partitions=[rabbitmq-source-connect-worker-recovery-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11-a39cef4a-819f-4abf-8d87-80ead1cb10c2', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-connect-worker-recovery-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Adding newly assigned partitions: rabbitmq-source-connect-worker-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Found no committed offset for partition rabbitmq-source-connect-worker-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Resetting offset for partition rabbitmq-source-connect-worker-recovery-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Revoke previously assigned partitions rabbitmq-source-connect-worker-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Member consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11-a39cef4a-819f-4abf-8d87-80ead1cb10c2 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11, groupId=evaluate-92eba271-bee8-4617-ab17-404028ee8fcc] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-92eba271-bee8-4617-ab17-404028ee8fcc-11 unregistered
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-0e554733-f479-41e8-96af-d93a652f1ba0
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229276074
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Subscribed to topic(s): rabbitmq-source-connect-worker-recovery
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12-393c00ee-1635-4aed-8b58-e48bbd7f8323
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12-393c00ee-1635-4aed-8b58-e48bbd7f8323', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Finished assignment for group at generation 1: {consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12-393c00ee-1635-4aed-8b58-e48bbd7f8323=Assignment(partitions=[rabbitmq-source-connect-worker-recovery-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12-393c00ee-1635-4aed-8b58-e48bbd7f8323', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-connect-worker-recovery-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Adding newly assigned partitions: rabbitmq-source-connect-worker-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Found no committed offset for partition rabbitmq-source-connect-worker-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Resetting offset for partition rabbitmq-source-connect-worker-recovery-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Revoke previously assigned partitions rabbitmq-source-connect-worker-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Member consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12-393c00ee-1635-4aed-8b58-e48bbd7f8323 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12, groupId=evaluate-0e554733-f479-41e8-96af-d93a652f1ba0] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-0e554733-f479-41e8-96af-d93a652f1ba0-12 unregistered
+[main] INFO org.apache.kafka.clients.admin.AdminClientConfig - AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.controllers = []
+	bootstrap.servers = [localhost:32891]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	enable.metrics.push = true
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229278134
+[kafka-admin-client-thread | adminclient-10] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.admin.client for adminclient-10 unregistered
+[kafka-admin-client-thread | adminclient-10] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[kafka-admin-client-thread | adminclient-10] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[kafka-admin-client-thread | adminclient-10] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229279243
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Subscribed to topic(s): rabbitmq-source-kafka-recovery
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13-ed5749f5-bed2-448d-832b-311dc3b3a595
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13-ed5749f5-bed2-448d-832b-311dc3b3a595', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Finished assignment for group at generation 1: {consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13-ed5749f5-bed2-448d-832b-311dc3b3a595=Assignment(partitions=[rabbitmq-source-kafka-recovery-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13-ed5749f5-bed2-448d-832b-311dc3b3a595', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-kafka-recovery-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Adding newly assigned partitions: rabbitmq-source-kafka-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Found no committed offset for partition rabbitmq-source-kafka-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Resetting offset for partition rabbitmq-source-kafka-recovery-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Revoke previously assigned partitions rabbitmq-source-kafka-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Member consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13-ed5749f5-bed2-448d-832b-311dc3b3a595 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13, groupId=evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-6f6559e3-6246-4a14-af09-9fbd8b148767-13 unregistered
+[main] INFO org.apache.kafka.clients.consumer.ConsumerConfig - ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [localhost:32891]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = true
+	enable.metrics.push = true
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1
+	group.instance.id = null
+	group.protocol = classic
+	group.remote.assignor = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metadata.recovery.strategy = none
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 1000
+	reconnect.backoff.ms = 50
+	request.timeout.ms = 30000
+	retry.backoff.max.ms = 1000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.header.urlencode = false
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.ByteArrayDeserializer
+
+[main] INFO org.apache.kafka.common.telemetry.internals.KafkaMetricsCollector - initializing Kafka metrics collector
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka version: 3.9.1
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka commitId: f745dfdcee2b9851
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - Kafka startTimeMs: 1791229286524
+[main] INFO org.apache.kafka.clients.consumer.internals.ClassicKafkaConsumer - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Subscribed to topic(s): rabbitmq-source-kafka-recovery
+[main] INFO org.apache.kafka.clients.Metadata - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Cluster ID: 4L6g3nShT-eMCtK--X86sw
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Discovered group coordinator localhost:32891 (id: 2147483646 rack: null)
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Request joining group due to: need to re-join with the given member-id: consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14-d5ace483-2364-4dbe-b18b-a8cc33ee25e2
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] (Re-)joining group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Successfully joined group with generation Generation{generationId=1, memberId='consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14-d5ace483-2364-4dbe-b18b-a8cc33ee25e2', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Finished assignment for group at generation 1: {consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14-d5ace483-2364-4dbe-b18b-a8cc33ee25e2=Assignment(partitions=[rabbitmq-source-kafka-recovery-0])}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Successfully synced group in generation Generation{generationId=1, memberId='consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14-d5ace483-2364-4dbe-b18b-a8cc33ee25e2', protocol='range'}
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Notifying assignor about the new Assignment(partitions=[rabbitmq-source-kafka-recovery-0])
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Adding newly assigned partitions: rabbitmq-source-kafka-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Found no committed offset for partition rabbitmq-source-kafka-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.SubscriptionState - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Resetting offset for partition rabbitmq-source-kafka-recovery-0 to position FetchPosition{offset=0, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:32891 (id: 1 rack: null)], epoch=0}}.
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Revoke previously assigned partitions rabbitmq-source-kafka-recovery-0
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Member consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14-d5ace483-2364-4dbe-b18b-a8cc33ee25e2 sending LeaveGroup request to coordinator localhost:32891 (id: 2147483646 rack: null) due to the consumer is being closed
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Resetting generation and member id due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.clients.consumer.internals.ConsumerCoordinator - [Consumer clientId=consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14, groupId=evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1] Request joining group due to: consumer pro-actively leaving the group
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics scheduler closed
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
+[main] INFO org.apache.kafka.common.metrics.Metrics - Metrics reporters closed
+[main] INFO org.apache.kafka.common.utils.AppInfoParser - App info kafka.consumer for consumer-evaluate-bdd4b2f2-1406-4c2c-9849-42ad83f339b1-14 unregistered
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 71.47 s -- in io.automq.connectorfactory.evaluate.RabbitMQSourceE2ETest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ rabbitmq-source-e2e ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:12 min
+[INFO] Finished at: 2026-10-06T03:41:30+08:00
+[INFO] ------------------------------------------------------------------------

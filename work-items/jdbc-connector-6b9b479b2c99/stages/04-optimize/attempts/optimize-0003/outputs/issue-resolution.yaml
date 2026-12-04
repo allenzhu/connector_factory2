@@ -1,0 +1,22 @@
+schema_version: 1
+mode: repair
+source_e2e_attempt: e2e-0002
+source_issue_ids:
+  - E2E-JDBC-OFFSET-001
+resolutions:
+  - issue_id: E2E-JDBC-OFFSET-001
+    status: RESOLVED
+    summary: task stop 先关闭后台 querier 的 ResultSet、PreparedStatement、事务和连接，再等待 processor executor 终止；source task 重启后复用已提交 incrementing offset 并发送新增 id=4。
+    changed_files:
+      - kafka-connect-jdbc/src/main/java/io/automq/connect/jdbc/source/JdbcSourceTask.java
+    regression_tests:
+      - e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java
+    verification_checks:
+      - clean_build
+      - unit_tests
+      - distribution
+    evidence:
+      - evidence/changes/E2E-JDBC-OFFSET-001.md
+      - evidence/tests/maven-offset-recovery.log
+      - evidence/tests/offset-recovery/scenarios/offset-recovery/result.json
+      - evidence/tests/offset-recovery/environment/cleanup.json

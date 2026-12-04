@@ -1,0 +1,13 @@
+schema_version: 1
+dimensions:
+  - {id: data_mapping, assessment: 已在原始 ZIP 上观察到字符串值按 Kafka 记录发送为 HTTP POST body，返回 200。, scenario_ids: [http-basic-mapping]}
+  - {id: task_assignment, assessment: 两分区与 tasks.max=2 时启动两个 RUNNING Task，并分别发送两条记录。, scenario_ids: [http-task-assignment]}
+  - {id: offset_recovery, assessment: Task 重启后先前和重启后的记录均各发送一次，offset 恢复链路可用。, scenario_ids: [http-offset-recovery]}
+  - {id: delivery_ordering, assessment: 预设批内顺序断言未通过；原始运行记录保留为 ORIGINAL_FAILED。, scenario_ids: [http-delivery-ordering]}
+  - {id: error_retry_dlq, assessment: 500 按 retry.on.status.codes 触发重试，随后同一 body 获得 200；未覆盖 DLQ 写入。, scenario_ids: [http-error-retry]}
+  - {id: batching_backpressure, assessment: batch.max.size/prefix/separator 候选断言未通过，实际观察到单条 body 请求。, scenario_ids: [http-batching]}
+  - {id: schema_evolution, assessment: JSON schema v1/v2 记录均成功发送，v2 新增 label 字段保留。, scenario_ids: [http-schema-evolution]}
+  - {id: observability_operations, assessment: REST 状态与 Task RUNNING，worker 日志包含 connector 名称。, scenario_ids: [http-observability]}
+  - {id: external_system_recovery, assessment: 外部 HTTP 持续 500 后在测试窗口内未观察到恢复后的 200。, scenario_ids: [http-external-recovery]}
+  - {id: connect_worker_recovery, assessment: Connect worker 重启后状态恢复并继续发送记录。, scenario_ids: [http-worker-recovery]}
+  - {id: kafka_recovery, assessment: Kafka 暂停/恢复后仍成功发送恢复后的记录。, scenario_ids: [http-kafka-recovery]}

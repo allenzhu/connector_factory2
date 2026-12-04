@@ -1,0 +1,30 @@
+schema_version: 1
+plugin_zip_property: connector.plugin.zip
+runtime_profile_property: connector.runtime.profile
+original_test_command: >-
+  mvn -B verify -Dconnector.plugin.zip=/absolute/path/source.zip
+  -Dconnector.runtime.profile=original
+rewritten_test_command: >-
+  mvn -B verify -Dconnector.plugin.zip=/absolute/path/rewritten.zip
+  -Dconnector.runtime.profile=rewritten
+candidate_test_command: >-
+  mvn -B verify -Dconnector.plugin.zip=/absolute/path/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.include.original-failures=true
+default_gate:
+  selection: baseline_only
+  baseline_scenarios: 10
+  excluded_original_failed_scenarios: [gcs-error-retry-dlq]
+runtime_profiles:
+  original:
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: '3.9.1'
+    kafka_connect_version: '7.9.6'
+  rewritten:
+    package_origin: confluent
+    connect_distribution: apache
+    image: apache/kafka:3.9.1
+    kafka_version: '3.9.1'
+    kafka_connect_version: '3.9.1'

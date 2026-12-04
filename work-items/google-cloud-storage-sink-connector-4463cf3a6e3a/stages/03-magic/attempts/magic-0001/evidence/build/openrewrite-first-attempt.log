@@ -1,0 +1,58 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent                         [pom]
+[INFO] kafka-connect-gcs                                                  [jar]
+[INFO] distribution                                                       [pom]
+[INFO] gcs-sink-e2e                                                       [jar]
+[INFO] 
+[INFO] ----< io.automq.connect:google-cloud-storage-sink-connector-parent >----
+[INFO] Building google-cloud-storage-sink-connector-parent 11.0.20        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ google-cloud-storage-sink-connector-parent ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:google-cloud-storage-sink-connector-parent:11.0.20
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-gcs >-----------------
+[INFO] Building kafka-connect-gcs 11.0.20                                 [2/4]
+[INFO]   from kafka-connect-gcs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-gcs ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-gcs:11.0.20
+[INFO] 
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 11.0.20                                      [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/io/automq/connect/kafka-connect-gcs/11.0.20/kafka-connect-gcs-11.0.20.jar
+[INFO] Downloading from confluent: https://packages.confluent.io/maven/io/automq/connect/kafka-connect-gcs/11.0.20/kafka-connect-gcs-11.0.20.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for google-cloud-storage-sink-connector-parent 11.0.20:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent ......... SUCCESS [  0.364 s]
+[INFO] kafka-connect-gcs .................................. SUCCESS [  0.542 s]
+[INFO] distribution ....................................... FAILURE [  1.606 s]
+[INFO] gcs-sink-e2e ....................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.617 s
+[INFO] Finished at: 2026-10-03T13:41:21+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal on project distribution: Could not resolve dependencies for project io.automq.connect:distribution:pom:11.0.20
+[ERROR] dependency: io.automq.connect:kafka-connect-gcs:jar:11.0.20 (compile)
+[ERROR] 	Could not find artifact io.automq.connect:kafka-connect-gcs:jar:11.0.20 in aliyunmaven (https://maven.aliyun.com/repository/public)
+[ERROR] 	Could not find artifact io.automq.connect:kafka-connect-gcs:jar:11.0.20 in confluent (https://packages.confluent.io/maven/)
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :distribution

@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成 HTTP Sink Connector 初始工程收敛；依赖声明、格式归一化、异常堆栈日志、构建、测试、静态分析、动态入口和分发检查均通过。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/http-sink-connector
+before_project_fingerprint: 6b2a9fcea60c3a185152557f9f9ceb840c086a88afb4d91b1405c3363f653bf9
+after_project_fingerprint: 3c8e6e0f79963653468acc02000de45ae2c81383a2f92715da3536e87e3db62c
+changed_file_count: 5
+key_findings:
+  - 显式声明源码直接使用的 jsr305 3.0.2，并保留原运行时依赖集合。
+  - 用 MagicFormatting 修复两处残余 try-with-resources 缩进，最终 dry-run 无待应用 patch。
+  - 修复 ReporterAdminClient 四处异常日志的 Throwable 参数，保留完整堆栈。
+  - 干净 Maven 构建、生产单测生命周期、SpotBugs、ZIP-only 动态加载和 distribution 完整性检查均通过。
+issues: []

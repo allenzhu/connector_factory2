@@ -1,0 +1,32 @@
+schema_version: 1
+project_root: project/confluent-replicator-source-connector
+connector_name: confluent-replicator-source-connector
+version: 8.3.2
+modules:
+  - name: connect-replicator
+    path: connect-replicator
+    kind: source
+    source_jar: confluentinc-kafka-connect-replicator-8.3.2/lib/connect-replicator-8.3.2.jar
+  - name: replicator-common
+    path: replicator-common
+    kind: source
+    source_jar: confluentinc-kafka-connect-replicator-8.3.2/lib/replicator-common-8.3.2.jar
+  - name: replicator-rest-extension
+    path: replicator-rest-extension
+    kind: source
+    source_jar: confluentinc-kafka-connect-replicator-8.3.2/lib/replicator-rest-extension-8.3.2.jar
+  - name: timestamp-interceptor
+    path: timestamp-interceptor
+    kind: source
+    source_jar: confluentinc-kafka-connect-replicator-8.3.2/lib/timestamp-interceptor-8.3.2.jar
+  - name: distribution
+    path: distribution
+    kind: distribution
+  - name: e2e-tests
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: confluent-replicator-source-connector-8.3.2.zip
+e2e_tests:
+  path: e2e-tests

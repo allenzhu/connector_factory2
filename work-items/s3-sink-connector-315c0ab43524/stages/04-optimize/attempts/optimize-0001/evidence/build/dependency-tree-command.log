@@ -1,0 +1,111 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-common:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-common:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-common/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-format:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-format:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-format/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-core:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-core/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-partitioner:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-partitioner:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-partitioner/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector                                           [pom]
+[INFO] kafka-connect-storage-common                                       [jar]
+[INFO] kafka-connect-storage-format                                       [jar]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] kafka-connect-storage-partitioner                                  [jar]
+[INFO] kafka-connect-s3                                                   [jar]
+[INFO] s3-sink-connector-distribution                                     [pom]
+[INFO] s3-sink-connector-e2e-tests                                        [jar]
+[INFO] 
+[INFO] ----------------< io.automq.connect:s3-sink-connector >-----------------
+[INFO] Building AutoMQ S3 Sink Connector 12.1.13                          [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ s3-sink-connector ---
+[INFO] Wrote dependency tree to: /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/04-optimize/attempts/optimize-0001/evidence/build/dependency-tree.txt
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-common >-----------
+[INFO] Building kafka-connect-storage-common 12.0.14                      [2/8]
+[INFO]   from kafka-connect-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ kafka-connect-storage-common ---
+[INFO] Wrote dependency tree to: /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/04-optimize/attempts/optimize-0001/evidence/build/dependency-tree.txt
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-format >-----------
+[INFO] Building kafka-connect-storage-format 12.0.14                      [3/8]
+[INFO]   from kafka-connect-storage-format/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ kafka-connect-storage-format ---
+[INFO] Wrote dependency tree to: /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/04-optimize/attempts/optimize-0001/evidence/build/dependency-tree.txt
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-storage-core >------------
+[INFO] Building kafka-connect-storage-core 12.0.14                        [4/8]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ kafka-connect-storage-core ---
+[INFO] Wrote dependency tree to: /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/04-optimize/attempts/optimize-0001/evidence/build/dependency-tree.txt
+[INFO] 
+[INFO] --------< io.automq.connect:kafka-connect-storage-partitioner >---------
+[INFO] Building kafka-connect-storage-partitioner 12.0.14                 [5/8]
+[INFO]   from kafka-connect-storage-partitioner/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ kafka-connect-storage-partitioner ---
+[INFO] Wrote dependency tree to: /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/04-optimize/attempts/optimize-0001/evidence/build/dependency-tree.txt
+[INFO] 
+[INFO] -----------------< io.automq.connect:kafka-connect-s3 >-----------------
+[INFO] Building kafka-connect-s3 12.1.13                                  [6/8]
+[INFO]   from kafka-connect-s3/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ kafka-connect-s3 ---
+[INFO] Wrote dependency tree to: /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/04-optimize/attempts/optimize-0001/evidence/build/dependency-tree.txt
+[INFO] 
+[INFO] ----------< io.automq.connect:s3-sink-connector-distribution >----------
+[INFO] Building s3-sink-connector-distribution 12.1.13                    [7/8]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ s3-sink-connector-distribution ---
+[INFO] Wrote dependency tree to: /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/04-optimize/attempts/optimize-0001/evidence/build/dependency-tree.txt
+[INFO] 
+[INFO] -----------< io.automq.connect:s3-sink-connector-e2e-tests >------------
+[INFO] Building s3-sink-connector-e2e-tests 12.1.13                       [8/8]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- dependency:3.7.0:tree (default-cli) @ s3-sink-connector-e2e-tests ---
+[INFO] Wrote dependency tree to: /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/stages/04-optimize/attempts/optimize-0001/evidence/build/dependency-tree.txt
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector 12.1.13 ................... SUCCESS [  0.519 s]
+[INFO] kafka-connect-storage-common 12.0.14 ............... SUCCESS [  0.046 s]
+[INFO] kafka-connect-storage-format 12.0.14 ............... SUCCESS [  0.159 s]
+[INFO] kafka-connect-storage-core 12.0.14 ................. SUCCESS [  0.051 s]
+[INFO] kafka-connect-storage-partitioner 12.0.14 .......... SUCCESS [  0.012 s]
+[INFO] kafka-connect-s3 12.1.13 ........................... SUCCESS [  0.329 s]
+[INFO] s3-sink-connector-distribution 12.1.13 ............. SUCCESS [  0.015 s]
+[INFO] s3-sink-connector-e2e-tests 12.1.13 ................ SUCCESS [  0.026 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.334 s
+[INFO] Finished at: 2026-10-01T15:58:33+08:00
+[INFO] ------------------------------------------------------------------------
+exit_code=

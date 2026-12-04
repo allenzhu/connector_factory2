@@ -1,0 +1,14 @@
+{
+  "scenario_id": "replicator-offset-recovery",
+  "status": "FAILED",
+  "expected": "Connector/Task 重启后历史 order-1/order-2 不重复，新增 order-3 恰好复制一次。",
+  "actual": "重启后 target 中 order-1 出现两次；order-3 位于源 partition 1，未交付。",
+  "duplicates": ["order-1"],
+  "missing": ["order-3"],
+  "evidence": [
+    "input.txt",
+    "source-output.txt",
+    "target-output.txt",
+    "connect-status.json"
+  ]
+}

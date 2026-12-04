@@ -1,0 +1,33 @@
+{
+  "name" : "s3-schema-evolution",
+  "config" : {
+    "connector.class" : "io.confluent.connect.s3.S3SinkConnector",
+    "tasks.max" : "1",
+    "topics" : "s3-schema-evolution",
+    "s3.region" : "us-east-1",
+    "s3.bucket.name" : "evaluate-bucket",
+    "s3.path.style.access.enabled" : "true",
+    "aws.access.key.id" : "[REDACTED_SECRET]",
+    "aws.secret.access.key" : "[REDACTED_SECRET]",
+    "store.url" : "http://minio:9000",
+    "s3.part.size" : "5242880",
+    "flush.size" : "1",
+    "storage.class" : "io.confluent.connect.s3.storage.S3Storage",
+    "format.class" : "io.confluent.connect.s3.format.json.JsonFormat",
+    "partitioner.class" : "io.confluent.connect.storage.partitioner.DefaultPartitioner",
+    "format.bytearray.extension" : ".txt",
+    "format.bytearray.separator" : "\n",
+    "schema.compatibility" : "NONE",
+    "behavior.on.null.values" : "IGNORE",
+    "confluent.license" : "",
+    "confluent.topic.bootstrap.servers" : "kafka:19092",
+    "confluent.topic.replication.factor" : "1",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable" : "true",
+    "name" : "s3-schema-evolution"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

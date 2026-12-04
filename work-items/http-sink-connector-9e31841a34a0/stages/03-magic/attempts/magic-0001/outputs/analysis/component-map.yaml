@@ -1,0 +1,94 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/kafka-connect-http-1.7.14.jar
+    classification: plugin_owned
+    source_module: kafka-connect-http
+    rationale: Connector、Task 和 HTTP Sink 业务实现由该插件自有 JAR 提供，已恢复为独立源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-reporter-0.2.1.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    rationale: Reporter 配置、管理客户端和报告路径仍被 Connector 使用，相关类已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-api-0.2.5.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    rationale: Formatter API 是保留 body formatter 执行路径的必要接口，已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-json-0.2.5.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    rationale: JSON formatter 和 provider 仍被运行时 ServiceLoader 使用，已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-string-0.2.5.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    rationale: String formatter 和 provider 仍被运行时 ServiceLoader 使用，已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-utils-0.6.3.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http
+    rationale: 配置、校验、重试和网络工具仍被保留代码使用，已并入源码模块。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-licensing-extensions-0.9.47.jar
+    classification: license
+    rationale: 该 JAR 只服务已删除的原始 License 路径，未进入改写后的生产代码或 distribution。
+    evidence:
+      - evidence/static/license-removal.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/httpclient-4.5.13.jar
+    classification: public_dependency
+    coordinates: org.apache.httpcomponents:httpclient:4.5.13
+    rationale: HTTP client 是保留请求执行路径所需的公开依赖。
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence:
+        - evidence/static/public-resolution.txt
+    evidence:
+      - evidence/static/public-resolution.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/httpcore-4.4.13.jar
+    classification: public_dependency
+    coordinates: org.apache.httpcomponents:httpcore:4.4.13
+    rationale: HTTP core 是保留请求执行路径所需的公开依赖。
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence:
+        - evidence/static/public-resolution.txt
+    evidence:
+      - evidence/static/public-resolution.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/guava-32.1.1-jre.jar
+    classification: public_dependency
+    coordinates: com.google.guava:guava:32.1.1-jre
+    rationale: Guava 是保留工具和集合实现所需的公开依赖。
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence:
+        - evidence/static/public-resolution.txt
+    evidence:
+      - evidence/static/public-resolution.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/protobuf-java-3.25.5.jar
+    classification: public_dependency
+    coordinates: com.google.protobuf:protobuf-java:3.25.5
+    rationale: protobuf 坐标由原始 Manifest 和公开仓库元数据确认。
+    public_resolution:
+      status: available
+      repository: maven_central
+      evidence:
+        - evidence/static/public-resolution.txt
+    evidence:
+      - evidence/static/public-resolution.txt
+

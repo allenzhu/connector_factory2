@@ -1,0 +1,43 @@
+schema_version: 1
+dependencies:
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-core-2.5.2.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http-source
+    usage:
+      evidence: [evidence/dependencies/private-usage.txt]
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence: [evidence/dependencies/private-resolution.txt]
+    rationale: 保留的 REST Source 执行路径需要 operation-core，且两个公开仓库均确定返回 404。
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-http-2.5.2.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http-source
+    usage:
+      evidence: [evidence/dependencies/private-usage.txt]
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence: [evidence/dependencies/private-resolution.txt]
+    rationale: 保留的 HTTP 请求和解析路径需要 operation-http，且两个公开仓库均确定返回 404。
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-operation-rest-2.5.2.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http-source
+    usage:
+      evidence: [evidence/dependencies/private-usage.txt]
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence: [evidence/dependencies/private-resolution.txt]
+    rationale: Connector 与 Task 直接使用 operation-rest，且两个公开仓库均确定返回 404。
+  - archive_path: confluentinc-kafka-connect-http-source-1.0.5/lib/connect-utils-0.6.3.jar
+    classification: private_rewritten
+    source_module: kafka-connect-http-source
+    usage:
+      evidence: [evidence/dependencies/private-usage.txt]
+    public_resolution:
+      status: unavailable
+      repositories: [maven_central, confluent_public]
+      evidence: [evidence/dependencies/private-resolution.txt]
+    rationale: 保留代码需要配置、校验、schema、retry 和网络工具，且两个公开仓库均确定返回 404。
+unresolved: []

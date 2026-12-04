@@ -1,0 +1,11 @@
+schema_version: 1
+command: mvn -B test -Dtest=PineconeSinkE2ETest#metadataListPreservationCandidate
+  -Dconnector.include.original.failed=true -Dconnector.plugin.zip=<runtime>/source.zip
+  -Dconnector.runtime.profile=original -Dconnector.evidence.dir=<attempt>/evidence/diagnostic-metadata-list
+exit_code: 1
+tests: 1
+failures: 1
+errors: 0
+skipped: 0
+outcome: ORIGINAL_FAILED
+actual: metadata.tags stringifies List to "[a, b]" instead of preserving list

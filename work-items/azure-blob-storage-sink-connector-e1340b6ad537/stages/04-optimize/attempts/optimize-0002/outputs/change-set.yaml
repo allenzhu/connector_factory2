@@ -1,0 +1,11 @@
+schema_version: 1
+before_project_fingerprint: 95c64aef3f0d8e8ed35016f293bff30100a45002bc1adb486def75e6ff413293
+after_project_fingerprint: ab94fe4fa094dca4b8c543cac4b0b6e8073b2454a7e9f2da13991485df942a84
+changes:
+  - path: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+    action: modified
+    rationale: 在 rewritten Apache Connect 容器启动时恢复 Evaluate 已验证的 java.util 与 java.lang JVM 模块开放参数，避免 Azure SDK 反射初始化失败。
+    issue_ids: [E2E-AZURE-JVM-MODULE-001]
+    evidence:
+      - evidence/changes/E2E-AZURE-JVM-MODULE-001.md
+      - evidence/compatibility/jvm-option-propagation.log

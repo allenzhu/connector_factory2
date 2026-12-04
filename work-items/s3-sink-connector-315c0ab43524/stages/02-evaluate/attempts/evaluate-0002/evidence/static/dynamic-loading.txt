@@ -1,0 +1,29 @@
+Inspection timestamp: 2026-10-02T06:39:17Z
+Commands:
+  jar tf each lib/*.jar | rg '^META-INF/services/'
+  javap -classpath <main-jar> -p -c io.confluent.connect.s3.S3SinkTask
+
+Connector discovery:
+- The main connector JAR does not provide a Kafka Connector ServiceLoader entry.
+- Connect discovers io.confluent.connect.s3.S3SinkConnector by plugin.path class scan.
+
+Reflection and class-valued configuration:
+- storage.class -> StorageFactory.createStorage
+- format.class -> Class.getConstructor(S3Storage).newInstance
+- keys.format.class -> same format constructor path when enabled
+- headers.format.class -> same format constructor path when enabled
+- partitioner.class -> Class.newInstance
+- s3.credentials.provider.class -> AWS credentials provider implementation
+
+Selected dependency ServiceLoader resources:
+- software.amazon.awssdk.http.SdkHttpService
+- software.amazon.awssdk.http.async.SdkAsyncHttpService
+- com.fasterxml.jackson.core.JsonFactory
+- com.fasterxml.jackson.core.ObjectCodec
+- com.fasterxml.jackson.databind.Module
+- org.apache.kafka.common.config.provider.ConfigProvider
+
+Resources relevant to runtime identity include kafka-connect-s3-version.properties
+and META-INF/maven/*/pom.properties. Main risks are configured implementation class
+compatibility and collisions among bundled AWS SDK, Jackson, Kafka/Connect and
+worker-provided classes.

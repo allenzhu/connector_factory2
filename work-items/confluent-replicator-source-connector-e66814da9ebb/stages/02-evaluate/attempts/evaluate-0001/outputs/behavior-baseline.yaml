@@ -1,0 +1,144 @@
+schema_version: 1
+source_zip_sha256: e66814da9ebbc50ba455d9c34868f9a601fbadc01a6e933c6414ad4822d9536e
+scenarios:
+  - scenario_id: replicator-byte-mapping
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    fixed_configuration:
+      tasks.max: "2"
+      topic.whitelist: source.orders
+      topic.rename.format: replica.${topic}
+      provenance.header.enable: "true"
+      src.key.converter: io.confluent.connect.replicator.util.ByteArrayConverter
+      src.value.converter: io.confluent.connect.replicator.util.ByteArrayConverter
+    environment: &original_environment
+      kafka_version: "3.9.1"
+      runtime_profile: original
+      package_origin: confluent
+      connect_distribution: confluent
+      image: confluentinc/cp-kafka-connect:7.9.6
+      external_system: confluentinc/cp-kafka:7.9.6
+    initial_data: two records with byte key/value and trace header
+    operations: [创建两分区源 topic, 启动 Connector 与两个 Task, 写入并消费两条记录]
+    fault_injection: []
+    expected: key/value/user header 保留，目标 topic 重命名，并新增来源 provenance header。
+    normalization_rules: [provenance-runtime-timestamp]
+    tolerance: provenance 时间戳只要求为数字；其他字段逐字节相等。
+    actual: 已通过。
+    evidence:
+      - evidence/scenarios/data-mapping-consume.log
+      - evidence/scenarios/data-mapping-status.json
+  - scenario_id: replicator-task-assignment
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    fixed_configuration:
+      tasks.max: "2"
+      topic.whitelist: source.orders
+    environment: *original_environment
+    initial_data: source.orders with two partitions
+    operations: [启动 Connector, 等待 taskConfigs, 查询两个 Task 状态]
+    fault_injection: []
+    expected: 两个源分区分别分配给 task 0 和 task 1。
+    normalization_rules: []
+    tolerance: Task ID 可交换，但每个分区必须且只能出现一次。
+    actual: 已通过。
+    evidence:
+      - evidence/scenarios/task-assignment.log
+      - evidence/scenarios/task-assignment-status.json
+  - scenario_id: replicator-offset-recovery
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    fixed_configuration:
+      offset.start: connect
+      tasks.max: "2"
+      topic.whitelist: source.orders
+    environment: *original_environment
+    initial_data: order-1..order-3 已复制
+    operations: [重启 Connector 和 Task, 写入 order-4, 从目标 topic 读取全部记录]
+    fault_injection: [Connector/Task restart]
+    expected: 历史记录不重复且 order-4 继续复制。
+    normalization_rules: []
+    tolerance: 每个 order key 必须恰好出现一次。
+    actual: 已通过。
+    evidence:
+      - evidence/scenarios/offset-recovery-before.log
+      - evidence/scenarios/offset-recovery-after.log
+      - evidence/scenarios/offset-recovery-status.json
+  - scenario_id: replicator-partition-ordering
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    fixed_configuration:
+      topic.whitelist: source.ordered
+      topic.rename.format: replica.${topic}
+    environment: *original_environment
+    initial_data: seq-1..seq-5 in one source partition
+    operations: [顺序写入五条记录, 从目标 topic 起点消费五条]
+    fault_injection: []
+    expected: 目标单分区保持 seq-1..seq-5 顺序。
+    normalization_rules: []
+    tolerance: 不声明跨分区全局顺序，只比较单分区顺序。
+    actual: 已通过。
+    evidence: [evidence/scenarios/delivery-ordering-consume.log]
+  - scenario_id: replicator-batch-twenty
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    fixed_configuration:
+      topic.whitelist: source.batch
+      consumer.poll.timeout.interval.ms: "1000"
+    environment: *original_environment
+    initial_data: batch-1..batch-20
+    operations: [连续写入二十条记录, 等待目标 topic, 消费并计数]
+    fault_injection: []
+    expected: 二十条记录各出现一次且 Task 维持 RUNNING。
+    normalization_rules: []
+    tolerance: 记录集合和基数必须精确相等。
+    actual: 已通过。
+    evidence:
+      - evidence/scenarios/batching-consume.log
+      - evidence/scenarios/batching-status.json
+  - scenario_id: replicator-status-and-logs
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    fixed_configuration:
+      tasks.max: "2"
+    environment: *original_environment
+    initial_data: running baseline connector
+    operations: [查询 connector-plugins, 查询 connector status, 捕获 worker 日志]
+    fault_injection: []
+    expected: Connector 版本 8.3.2 且 Connector/两个 Task 均为 RUNNING。
+    normalization_rules: []
+    tolerance: worker_id 可变，只比较状态、类型、Task ID 和插件版本。
+    actual: 已通过。
+    evidence:
+      - evidence/environment/connector-plugins.json
+      - evidence/scenarios/task-assignment-status.json
+      - evidence/environment/connect-worker.log
+  - scenario_id: replicator-worker-restart
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    fixed_configuration:
+      tasks.max: "2"
+      offset.start: connect
+    environment: *original_environment
+    initial_data: seq-1..seq-5 已复制
+    operations: [重启 Connect 容器, 等待 Connector 和 Task RUNNING, 写入并验证 seq-6]
+    fault_injection: [Connect worker process restart]
+    expected: 恢复后 seq-1..seq-6 各出现一次。
+    normalization_rules: []
+    tolerance: 恢复时长上限 120 秒，记录不得重复或丢失。
+    actual: 已通过。
+    evidence:
+      - evidence/scenarios/connect-worker-recovery-status.json
+      - evidence/scenarios/connect-worker-recovery-consume.log
+      - evidence/scenarios/connect-worker-recovery.log
+  - scenario_id: replicator-kafka-restart
+    connector_class: io.confluent.connect.replicator.ReplicatorSourceConnector
+    fixed_configuration:
+      tasks.max: "2"
+      offset.start: connect
+    environment: *original_environment
+    initial_data: seq-1..seq-6 已复制
+    operations: [停止 Kafka broker, 重启并等待就绪, 写入并验证 seq-7]
+    fault_injection: [Kafka broker stop/start]
+    expected: 恢复后 seq-1..seq-7 各出现一次且 Connector/Task RUNNING。
+    normalization_rules: []
+    tolerance: 恢复时长上限 120 秒，记录不得重复或丢失。
+    actual: 已通过。
+    evidence:
+      - evidence/scenarios/kafka-recovery-status.json
+      - evidence/scenarios/kafka-recovery-consume.log
+      - evidence/scenarios/kafka-recovery-connect.log
+      - evidence/scenarios/kafka-recovery-broker.log

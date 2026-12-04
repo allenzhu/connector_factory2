@@ -1,0 +1,51 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+pipeline_version: 12
+updated_at: '2026-10-03T15:18:22.535803Z'
+last_trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:jdbc-connector-20261003T231252-d1044a2a-2be2-4932-9469-5661fb9bb269
+  stage: publish
+  attempt_id: publish-0002
+stages:
+  init:
+    latest_attempt: init-0001
+    latest_successful_attempt: init-0001
+    attempts:
+    - init-0001
+    status: SUCCEEDED
+  evaluate:
+    latest_attempt: evaluate-0001
+    latest_successful_attempt: evaluate-0001
+    attempts:
+    - evaluate-0001
+    status: SUCCEEDED
+  magic:
+    latest_attempt: magic-0001
+    latest_successful_attempt: magic-0001
+    attempts:
+    - magic-0001
+    status: SUCCEEDED
+  optimize:
+    latest_attempt: optimize-0003
+    latest_successful_attempt: optimize-0003
+    attempts:
+    - optimize-0001
+    - optimize-0002
+    - optimize-0003
+    status: SUCCEEDED
+  e2e:
+    latest_attempt: e2e-0003
+    latest_successful_attempt: e2e-0003
+    attempts:
+    - e2e-0001
+    - e2e-0002
+    - e2e-0003
+    status: SUCCEEDED
+  publish:
+    latest_attempt: publish-0002
+    latest_successful_attempt: publish-0002
+    attempts:
+    - publish-0001
+    - publish-0002
+    status: SUCCEEDED

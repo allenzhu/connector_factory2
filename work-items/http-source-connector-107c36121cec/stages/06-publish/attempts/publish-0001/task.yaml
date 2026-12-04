@@ -1,0 +1,46 @@
+schema_version: 1
+work_item_id: http-source-connector-107c36121cec
+attempt_id: publish-0001
+stage: publish
+created_at: '2026-10-05T18:57:11.614788Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:http-source-20261006T005744-55e802a4a1334514b6ddc27aab1f53f3
+  stage: publish
+  attempt_id: publish-0001
+skill:
+  name: connector-publish
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/06-publish/attempts/publish-0001
+inputs:
+  connector_name: http-source-connector
+  version: 1.0.5
+  source_zip_sha256: 107c36121cec7e445722c5a3e1817f8fc2e2e36e89d189404cbd6dcc56e66ff8
+  evaluate_attempt: evaluate-0001
+  e2e_attempt: e2e-0001
+  e2e_task: stages/05-e2e/attempts/e2e-0001/task.yaml
+  e2e_result: stages/05-e2e/attempts/e2e-0001/result.yaml
+  tested_artifact: stages/05-e2e/attempts/e2e-0001/outputs/tested-artifact.zip
+  tested_artifact_checksum: stages/05-e2e/attempts/e2e-0001/outputs/tested-artifact.zip.sha256
+  project_root: project/http-source-connector
+  e2e_project_fingerprint: e71d24bfb792e97f368ad7544b398bc35eae592ea6d55772c1b085ff49f866c6
+  release_directory: releases/http-source-connector
+  github_owner: allenzhu
+  github_repository: allenzhu/http-source-connector
+  github_base_branch: main
+  github_visibility: private
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 107c36121cec7e445722c5a3e1817f8fc2e2e36e89d189404cbd6dcc56e66ff8
+prerequisites:
+- stage: e2e
+  attempt_id: e2e-0001
+  result: stages/05-e2e/attempts/e2e-0001/result.yaml
+runtime:
+  project_writable: false
+  rebuild_performed: false
+  release_strategy: replace_with_latest_e2e_artifact
+  github_publish_requested: true
+  github_write_authorized: false

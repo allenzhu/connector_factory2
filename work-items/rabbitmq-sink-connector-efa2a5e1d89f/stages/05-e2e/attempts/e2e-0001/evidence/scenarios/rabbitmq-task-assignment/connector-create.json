@@ -1,0 +1,22 @@
+{
+  "name" : "rabbitmq-task-assignment",
+  "config" : {
+    "connector.class" : "io.automq.connect.rabbitmq.sink.RabbitMQSinkConnector",
+    "tasks.max" : "2",
+    "topics" : "rabbitmq-task-assignment",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.converters.ByteArrayConverter",
+    "rabbitmq.host" : "rabbitmq",
+    "rabbitmq.port" : "5672",
+    "rabbitmq.username" : "evaluate",
+    "rabbitmq.password" : "[REDACTED_FIXTURE_PASSWORD]",
+    "rabbitmq.exchange" : "evaluate.rabbitmq-task-assignment",
+    "rabbitmq.routing.key" : "route.rabbitmq-task-assignment",
+    "rabbitmq.delivery.mode" : "PERSISTENT",
+    "rabbitmq.publish.ack.timeout" : "30000",
+    "rabbitmq.forward.kafka.metadata" : "true",
+    "name" : "rabbitmq-task-assignment"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

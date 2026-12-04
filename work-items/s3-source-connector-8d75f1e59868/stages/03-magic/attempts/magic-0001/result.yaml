@@ -1,0 +1,50 @@
+schema_version: 1
+work_item_id: s3-source-connector-8d75f1e59868
+attempt_id: magic-0001
+stage: magic
+status: SUCCEEDED
+started_at: '2026-10-03T05:05:58.922633Z'
+finished_at: '2026-10-03T06:12:33.805286Z'
+summary: S3 Source Connector 3.1.9 的源码恢复、私有依赖改写、包迁移、基线测试迁移与干净构建均已完成。
+outputs:
+- path: outputs/analysis/compatibility.yaml
+  sha256: 97fa416d95389d3cba3d196d062d30d2a9151c585ba64b386671fc48d389ade7
+- path: outputs/analysis/component-map.yaml
+  sha256: 876a6c8f5300593d6b9dca17445d15a855d642cc445895b3ef5f69bd1f7dd48f
+- path: outputs/analysis/decompilation.yaml
+  sha256: 8d9c1fdc5968353d0349be7c5ff46c1c1a7fa512ba85a058e17b11bf6b8ac2b0
+- path: outputs/analysis/dependencies.yaml
+  sha256: bd9e2e2e282671e19525553f1d879f708a2148a512dd0f109f626ce533b158d9
+- path: outputs/build-summary.yaml
+  sha256: f0920a7ff48acd55cc0ff0eaaf6f0d3124c448440a453175d8a48588b491c079
+- path: outputs/e2e-migration.yaml
+  sha256: ace124ae92078823c1af8f0ef249bd1a3c7b7273047b1c8a09be9de477b31960
+- path: outputs/magic-summary.yaml
+  sha256: 7a62728f0503aa26cccdeeaaffc761b582b6d6448b414cc992585237f44b7945
+- path: outputs/project-fingerprint.txt
+  sha256: a9fb2ae4dd808abd4f56791ae4a51c98ba5170000101885a12950c3c7749e117
+- path: outputs/project-manifest.yaml
+  sha256: 2adbe7d8505d75b01730e22fc73cc7ca1500a2de989875f71ad8caef03290f9e
+evidence:
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/maven.log
+- path: evidence/build/openrewrite.log
+- path: evidence/build/rewrite.yml
+- path: evidence/compatibility/dynamic-references.txt
+- path: evidence/decompilation/cloud-storage-source-common.txt
+- path: evidence/decompilation/connect-utils.txt
+- path: evidence/decompilation/kafka-connect-parquet-formatter.txt
+- path: evidence/decompilation/kafka-connect-s3-source.txt
+- path: evidence/decompilation/kafka-connect-storage-core.txt
+- path: evidence/dependencies/private-resolution.txt
+- path: evidence/dependencies/public-resolution.txt
+- path: evidence/dependencies/retained-usage.txt
+- path: evidence/dependencies/runtime-tree.txt
+- path: evidence/dependencies/service-loaders.txt
+- path: evidence/e2e/all-scenarios.txt
+- path: evidence/e2e/migration.txt
+- path: evidence/source-verification.yaml
+- path: evidence/static/component-map.txt
+- path: evidence/static/exception-logging.txt
+issues: []
+project_fingerprint: 701d51398b5cdc642a84df96c74391ea260df0e83a74ac6d998a7339b0da767b

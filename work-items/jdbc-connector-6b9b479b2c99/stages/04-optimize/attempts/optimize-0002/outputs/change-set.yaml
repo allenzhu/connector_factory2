@@ -1,0 +1,22 @@
+schema_version: 1
+before_project_fingerprint: 17b6bcd7acd5327218871b35ce3e691155ef467287c8262a11e5edfc873cf8cb
+after_project_fingerprint: 2dc7a1a961c5bbc7167de9a9d530a7bd4774e82d09ba3aaed140d7ccd0be8a84
+changes:
+  - path: e2e-tests/pom.xml
+    action: modified
+    rationale: 为 rewritten Testcontainers E2E 场景补充 Kafka、Testcontainers、Jackson 和 SQLite 测试依赖。
+    issue_ids: []
+    evidence: [evidence/changes/e2e-coverage-repair.md]
+  - path: e2e-tests/src/test/java/io/automq/connect/jdbc/e2e/JdbcConnectorE2ETest.java
+    action: added
+    rationale: 迁移并执行九个 Evaluate 行为基线，覆盖 source/sink、恢复、批处理、演进和运维断言。
+    issue_ids:
+      - E2E-JDBC-COVERAGE-001
+      - E2E-JDBC-COVERAGE-002
+      - E2E-JDBC-COVERAGE-003
+      - E2E-JDBC-COVERAGE-004
+      - E2E-JDBC-COVERAGE-005
+      - E2E-JDBC-COVERAGE-006
+      - E2E-JDBC-COVERAGE-007
+      - E2E-JDBC-COVERAGE-008
+    evidence: [evidence/changes/e2e-coverage-repair.md]

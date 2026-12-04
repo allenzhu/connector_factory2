@@ -1,0 +1,4 @@
+组件映射依据：kafka-connect-jdbc-10.9.9.jar 的 pom.properties 和 manifest 与插件入口
+一致，归为 plugin_owned。sqlite、JSqlParser、JDBC 驱动、re2j 等均有 Maven Central
+坐标并在最终 distribution 中使用。common-utils 在生产源码和资源中无静态或动态引用，
+故归为 removed_unused。Kafka Connect API 与 slf4j-api 由 Connect worker 提供。

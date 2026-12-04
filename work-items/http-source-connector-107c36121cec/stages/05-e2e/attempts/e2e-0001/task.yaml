@@ -1,0 +1,66 @@
+schema_version: 1
+work_item_id: http-source-connector-107c36121cec
+attempt_id: e2e-0001
+stage: e2e
+created_at: '2026-10-05T18:47:41.357318Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:http-source-20261006T005744-55e802a4a1334514b6ddc27aab1f53f3
+  stage: e2e
+  attempt_id: e2e-0001
+skill:
+  name: connector-e2e
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/05-e2e/attempts/e2e-0001
+inputs:
+  magic_attempt: magic-0001
+  magic_result: stages/03-magic/attempts/magic-0001/result.yaml
+  magic_outputs:
+    project_manifest: stages/03-magic/attempts/magic-0001/outputs/project-manifest.yaml
+    e2e_migration: stages/03-magic/attempts/magic-0001/outputs/e2e-migration.yaml
+    build_summary: stages/03-magic/attempts/magic-0001/outputs/build-summary.yaml
+    project_fingerprint: stages/03-magic/attempts/magic-0001/outputs/project-fingerprint.txt
+  evaluate_attempt: evaluate-0001
+  evaluate_baseline: stages/02-evaluate/attempts/evaluate-0001/outputs/behavior-baseline.yaml
+  evaluate_outputs:
+    behavior_baseline: stages/02-evaluate/attempts/evaluate-0001/outputs/behavior-baseline.yaml
+    normalization_rules: stages/02-evaluate/attempts/evaluate-0001/outputs/normalization-rules.yaml
+    scenario_catalog: stages/02-evaluate/attempts/evaluate-0001/outputs/scenario-catalog.yaml
+    dimension_assessment: stages/02-evaluate/attempts/evaluate-0001/outputs/dimension-assessment.yaml
+  baseline_source_zip_sha256: 107c36121cec7e445722c5a3e1817f8fc2e2e36e89d189404cbd6dcc56e66ff8
+  baseline_scenario_ids:
+  - http-batching-backpressure
+  - http-connect-worker-recovery
+  - http-data-mapping
+  - http-delivery-ordering
+  - http-error-retry-dlq
+  - http-external-system-recovery
+  - http-kafka-recovery
+  - http-observability-operations
+  - http-offset-recovery
+  - http-schema-evolution
+  - http-task-assignment
+  project_root: project/http-source-connector
+  project_fingerprint_before: e71d24bfb792e97f368ad7544b398bc35eae592ea6d55772c1b085ff49f866c6
+  e2e_tests_path: e2e-tests
+  distribution_path: distribution
+  optimize_attempt: optimize-0001
+  optimize_result: stages/04-optimize/attempts/optimize-0001/result.yaml
+  optimize_project_fingerprint: e71d24bfb792e97f368ad7544b398bc35eae592ea6d55772c1b085ff49f866c6
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 107c36121cec7e445722c5a3e1817f8fc2e2e36e89d189404cbd6dcc56e66ff8
+prerequisites:
+- stage: magic
+  attempt_id: magic-0001
+  result: stages/03-magic/attempts/magic-0001/result.yaml
+runtime:
+  java_version: '17'
+  maven_required: true
+  docker_required: true
+  project_writable: false
+  runtime_profile: rewritten
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

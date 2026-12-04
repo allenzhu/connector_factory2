@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成依赖版本收敛、资源版本过滤和 distribution 动态加载验证。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/s3-sink-connector
+before_project_fingerprint: 1797563cc436dd57a744e215f5aeae4c37fb045155ccad89d342afd6c9137fbd
+after_project_fingerprint: b5cec64afade077cae42b7eed9504f303141819f30cd372c8e728425b0da0faa
+changed_file_count: 6
+key_findings:
+  - 根 POM 统一传递依赖版本并导入 Netty BOM，依赖收敛检查通过。
+  - 四个 storage 模块固定 storage.version 为 12.0.14，消除 Maven 模型警告。
+  - kafka-connect-s3 资源过滤使 Connector.version() 在 ZIP-only classpath 中返回 12.1.13。
+  - 新入口类可动态加载，旧 io.confluent 入口不可加载，distribution 结构检查通过。
+issues: []

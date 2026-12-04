@@ -1,0 +1,285 @@
+schema_version: 1
+source_zip_sha256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+environment_defaults: &original_environment
+  kafka_version: '3.9.1'
+  runtime_profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  external_system: minio/minio:RELEASE.2025-05-24T17-08-30Z
+configuration_defaults: &generic_bytearray_configuration
+  mode: GENERIC
+  tasks.max: '1'
+  s3.bucket.name: evaluate-source-bucket
+  s3.region: us-east-1
+  s3.path.style.access: 'true'
+  store.url: http://minio:9000
+  format.class: io.confluent.connect.s3.format.bytearray.ByteArrayFormat
+  format.bytearray.extension: .txt
+  file.discovery.starting.timestamp: '0'
+  s3.poll.interval.ms: '1000'
+  poll.interval.ms: '1000'
+scenarios:
+  - scenario_id: s3-source-data-mapping
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-data-mapping:topics/s3-source-data-mapping/.*\.txt'
+      file.metadata.headers.enable: 'true'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-data-mapping/input.txt
+        content: alpha
+    operations:
+      - 启动 Connector 并等待一个 RUNNING task
+      - 消费目标 topic 中恰好一条记录
+      - 校验 value 与文件元数据 headers
+    fault_injection: []
+    expected: key 为 null、value 为 alpha，且四个文件元数据 header 均存在。
+    normalization_rules: [data-mapping-last-modified-semantic]
+    tolerance: 除对象写入时间只比较语义格式外，其余字段精确匹配；75 秒内必须产出。
+    actual: 已通过；生成一条 alpha 记录，file.path、file.name、file.last.modified、file.size 均存在。
+    evidence:
+      - evidence/scenarios/s3-source-data-mapping/result.json
+      - evidence/scenarios/s3-source-data-mapping/connect-status.json
+  - scenario_id: s3-source-task-assignment
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      tasks.max: '2'
+      task.batch.size: '1'
+      topic.regex.list: 's3-source-task-assignment-a:topics/s3-source-task-assignment/a/.*\.txt,s3-source-task-assignment-b:topics/s3-source-task-assignment/b/.*\.txt'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-task-assignment/a/input.txt
+        content: from-a
+      - object: topics/s3-source-task-assignment/b/input.txt
+        content: from-b
+    operations:
+      - 启动 Connector 并等待两个 RUNNING task
+      - 分别消费两个映射后的 topic
+    fault_injection: []
+    expected: 两个 task 为 RUNNING，A/B 对象分别只出现在各自 topic。
+    normalization_rules: []
+    tolerance: 每个 topic 必须恰好一条记录，值精确匹配，75 秒内完成。
+    actual: 已通过；两个 RUNNING task 分别产生 from-a 与 from-b。
+    evidence:
+      - evidence/scenarios/s3-source-task-assignment/result.json
+      - evidence/scenarios/s3-source-task-assignment/connect-status.json
+  - scenario_id: s3-source-offset-recovery
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-offset-recovery:topics/s3-source-offset-recovery/.*\.txt'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-offset-recovery/0001.txt
+        content: before-restart
+    operations:
+      - 消费初始对象
+      - 通过 Connect REST 重启 task 0 并等待 RUNNING
+      - 写入第二个对象并从新 consumer group 读取完整 topic
+    fault_injection:
+      - restart connector task 0
+    expected: 顺序为 before-restart、after-restart，duplicates=0。
+    normalization_rules: []
+    tolerance: 必须恰好两条且无重复，task 恢复及消费在 75 秒门限内完成。
+    actual: 已通过；两条记录顺序正确，duplicates=0。
+    evidence:
+      - evidence/scenarios/s3-source-offset-recovery/result.json
+      - evidence/scenarios/s3-source-offset-recovery/timeline.json
+  - scenario_id: s3-source-delivery-ordering
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-delivery-ordering:topics/s3-source-delivery-ordering/.*\.txt'
+      format.bytearray.separator: '\n'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-delivery-ordering/ordered.txt
+        content: |-
+          first
+          second
+          third
+    operations:
+      - 启动 Connector
+      - 消费目标 topic 中恰好一条记录
+      - 比较完整 value 字节顺序
+    fault_injection: []
+    expected: 单个对象生成单条 value 为 first\nsecond\nthird 的记录，不按行拆分。
+    normalization_rules: []
+    tolerance: 对 record 数量和 value 字节执行精确匹配，75 秒内完成。
+    actual: 已通过；只收到一条完整保留三行顺序的记录。
+    evidence:
+      - evidence/scenarios/s3-source-delivery-ordering/result.json
+      - evidence/scenarios/s3-source-delivery-ordering/timeline.json
+  - scenario_id: s3-source-error-retry-dlq
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-error-retry-dlq:topics/s3-source-error-retry-dlq/.*\.json'
+      format.class: io.confluent.connect.s3.format.json.JsonFormat
+      format.json.schema.enable: 'false'
+      behavior.on.error: ignore
+      parse.error.topic.prefix: error
+      value.converter: org.apache.kafka.connect.json.JsonConverter
+      value.converter.schemas.enable: 'false'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-error-retry-dlq/0001-bad.json
+        content: not-json
+      - object: topics/s3-source-error-retry-dlq/0002-good.json
+        content: '{"ok":true}'
+    operations:
+      - 启动 Connector 并等待 RUNNING
+      - 消费目标 topic 的有效 JSON
+      - 消费 error topic 并检查错误上下文
+    fault_injection:
+      - 提供 malformed JSON 对象
+    expected: 有效记录保持 ok=true；malformed 对象产生一条带解析异常上下文的 error-topic 记录；Connector 不失败。
+    normalization_rules: [error-topic-exception-context-semantic]
+    tolerance: 错误消息只固定非空上下文和两个异常类，记录数量与有效 JSON 精确匹配，75 秒内完成。
+    actual: 已通过；有效记录与错误记录各一条，错误 header 含 MalformedDataException 和 JsonParseException，状态保持 RUNNING。
+    evidence:
+      - evidence/scenarios/s3-source-error-retry-dlq/result.json
+      - evidence/scenarios/s3-source-error-retry-dlq/connect-status.json
+  - scenario_id: s3-source-batching-backpressure
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-batching-backpressure:topics/s3-source-batching-backpressure/.*\.txt'
+      record.batch.max.size: '2'
+    environment: *original_environment
+    initial_data:
+      - {object: topics/s3-source-batching-backpressure/0001.txt, content: one}
+      - {object: topics/s3-source-batching-backpressure/0002.txt, content: two}
+      - {object: topics/s3-source-batching-backpressure/0003.txt, content: three}
+      - {object: topics/s3-source-batching-backpressure/0004.txt, content: four}
+      - {object: topics/s3-source-batching-backpressure/0005.txt, content: five}
+    operations:
+      - 以 record.batch.max.size=2 启动 Connector
+      - 等待并消费恰好五条记录
+    fault_injection: []
+    expected: 跨多个 source poll 最终按 one 到 five 顺序投递全部五条记录。
+    normalization_rules: []
+    tolerance: 恰好五条、值与顺序精确匹配，75 秒内完成。
+    actual: 已通过；configured_batch_max=2，record_count=5，五个值顺序正确。
+    evidence:
+      - evidence/scenarios/s3-source-batching-backpressure/result.json
+      - evidence/scenarios/s3-source-batching-backpressure/timeline.json
+  - scenario_id: s3-source-schema-evolution
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-schema-evolution:topics/s3-source-schema-evolution/.*\.json'
+      format.class: io.confluent.connect.s3.format.json.JsonFormat
+      format.json.schema.enable: 'true'
+      value.converter: org.apache.kafka.connect.json.JsonConverter
+      value.converter.schemas.enable: 'true'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-schema-evolution/schemas.json
+        content: two newline-delimited embedded-schema JSON records, Fixture versions 1 and 2
+    operations:
+      - 启动 Connector
+      - 消费两条记录
+      - 解析输出 JSON 并校验 schema version 与演进字段
+    fault_injection: []
+    expected: 第一条 schema.version=1 且 payload.id=1；第二条 schema.version=2 且 payload.label=new。
+    normalization_rules: []
+    tolerance: 两条 JSON 的版本、顺序及关键 payload 字段精确匹配，75 秒内完成。
+    actual: 已通过；schema_versions=[1,2]，evolved_field=label，第二条 label=new。
+    evidence:
+      - evidence/scenarios/s3-source-schema-evolution/result.json
+      - evidence/scenarios/s3-source-schema-evolution/timeline.json
+  - scenario_id: s3-source-observability-operations
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-observability-operations:topics/s3-source-observability-operations/.*\.txt'
+      errors.log.enable: 'true'
+      errors.log.include.messages: 'false'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-observability-operations/observable.txt
+        content: observable
+    operations:
+      - 启动 Connector 并读取 REST status
+      - 消费 observable 记录
+      - 检查 worker 日志包含 Connector 名称
+    fault_injection: []
+    expected: Connector/task 为 RUNNING，数据可消费，worker 日志可按 Connector 名称定位。
+    normalization_rules: []
+    tolerance: 状态和值精确匹配；日志只要求包含稳定 Connector 名称；75 秒内完成。
+    actual: 已通过；状态为 RUNNING、value=observable、log_contains_connector=true。
+    evidence:
+      - evidence/scenarios/s3-source-observability-operations/result.json
+      - evidence/environment/connect-worker.log
+  - scenario_id: s3-source-external-system-recovery
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-external-system-recovery:topics/s3-source-external-system-recovery/.*\.txt'
+      s3.part.retries: '10'
+      s3.retry.backoff.ms: '500'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-external-system-recovery/seed.txt
+        content: before-minio-outage
+    operations:
+      - 消费 outage 前对象
+      - 暂停并恢复 MinIO
+      - 写入恢复后对象并从新 consumer group 读取完整 topic
+    fault_injection:
+      - pause MinIO container for 3500ms
+    expected: MinIO 恢复后最终按顺序出现 outage 前后两条记录。
+    normalization_rules: []
+    tolerance: 故障持续 3500ms；恢复后消费必须在 75 秒门限内完成且恰好两条。
+    actual: 已通过；outage_ms=3500，收到 before-minio-outage、after-minio-outage。
+    evidence:
+      - evidence/scenarios/s3-source-external-system-recovery/result.json
+      - evidence/scenarios/s3-source-external-system-recovery/timeline.json
+  - scenario_id: s3-source-connect-worker-recovery
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-connect-worker-recovery:topics/s3-source-connect-worker-recovery/.*\.txt'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-connect-worker-recovery/0001.txt
+        content: before-worker-restart
+    operations:
+      - 消费 worker 重启前对象
+      - 重启 Connect worker 容器并等待 REST 与 task 恢复
+      - 写入第二对象并从新 consumer group 读取完整 topic
+    fault_injection:
+      - restart Connect worker container
+    expected: worker 恢复后顺序出现两条记录且 duplicates=0。
+    normalization_rules: []
+    tolerance: 恢复及消费在 75 秒门限内完成，记录和值精确匹配。
+    actual: 已通过；收到 before-worker-restart、after-worker-restart，duplicates=0。
+    evidence:
+      - evidence/scenarios/s3-source-connect-worker-recovery/result.json
+      - evidence/scenarios/s3-source-connect-worker-recovery/timeline.json
+  - scenario_id: s3-source-kafka-recovery
+    connector_class: io.confluent.connect.s3.source.S3SourceConnector
+    fixed_configuration:
+      <<: *generic_bytearray_configuration
+      topic.regex.list: 's3-source-kafka-recovery:topics/s3-source-kafka-recovery/.*\.txt'
+    environment: *original_environment
+    initial_data:
+      - object: topics/s3-source-kafka-recovery/seed.txt
+        content: before-kafka-outage
+    operations:
+      - 消费 Kafka outage 前对象
+      - 暂停 Kafka，写入第二个 S3 对象，再恢复 Kafka
+      - 从新 consumer group 读取完整 topic
+    fault_injection:
+      - pause Kafka container for 3500ms
+    expected: Kafka 恢复后按顺序出现 outage 前后两条记录。
+    normalization_rules: []
+    tolerance: 故障持续 3500ms；恢复后消费在 75 秒门限内完成且恰好两条。
+    actual: 已通过；outage_ms=3500，收到 before-kafka-outage、after-kafka-outage。
+    evidence:
+      - evidence/scenarios/s3-source-kafka-recovery/result.json
+      - evidence/scenarios/s3-source-kafka-recovery/timeline.json

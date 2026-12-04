@@ -1,0 +1,28 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkConnector
+    implementation_class: io.automq.connect.rabbitmq.sink.RabbitMQSinkConnector
+    type: sink
+    verified: true
+  - original_class: io.confluent.connect.rabbitmq.sink.RabbitMQSinkTask
+    implementation_class: io.automq.connect.rabbitmq.sink.RabbitMQSinkTask
+    type: task
+    verified: true
+package_migration:
+  original_prefix: io.confluent.connect
+  rewritten_prefix: io.automq.connect
+  mappings:
+    - from: io.confluent.connect.rabbitmq.common
+      to: io.automq.connect.rabbitmq.common
+      source_module: kafka-connect-rabbitmq-common
+    - from: io.confluent.connect.rabbitmq.sink
+      to: io.automq.connect.rabbitmq.sink
+      source_module: kafka-connect-rabbitmq-sink
+    - from: io.confluent.connect.utils.retry
+      to: io.automq.connect.utils.retry
+      source_module: kafka-connect-rabbitmq-sink
+dynamic_references: []
+breaking_changes:
+  - 原 io.confluent.connect.rabbitmq Connector/Task 入口不再保留，部署配置必须使用 io.automq.connect.rabbitmq 入口。
+  - 原 io.confluent.connect.utils.retry 实现不再保留，Task 直接使用迁移后的 io.automq.connect.utils.retry 类。
+unresolved: []

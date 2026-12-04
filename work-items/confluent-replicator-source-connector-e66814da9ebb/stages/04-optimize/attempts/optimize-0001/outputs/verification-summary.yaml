@@ -1,0 +1,73 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipTests -DskipITs
+    exit_code: 0
+    summary: 六个 Maven 模块完成干净编译、测试跳过的 verify 和 distribution 打包。
+    evidence:
+      - evidence/build/maven-clean-verify.log
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Drules=dependencyConvergence -DskipTests
+    exit_code: 0
+    summary: Reactor 中所有模块的 Enforcer dependencyConvergence 规则通过。
+    evidence:
+      - evidence/build/dependency-convergence.log
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite 6.46.1 dryRunNoFork with MagicFormatting plus source audit
+    exit_code: 0
+    summary: Magic 格式审计通过；OpenRewrite 已知链式调用诊断 warning 原样留存且未写回非语义 patch。
+    evidence:
+      - evidence/static/openrewrite-format.log
+      - evidence/static/openrewrite-format-summary.md
+      - evidence/static/reference-audit.md
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B -pl e2e-tests -am test
+    exit_code: 0
+    summary: 迁移后的 JUnit 基线测试 2 项全部通过，失败、错误和跳过均为零。
+    evidence:
+      - evidence/tests/unit-tests.log
+  - id: static_analysis
+    status: PASSED
+    method: SpotBugs Maven Plugin 4.9.8.3 check with Max effort and High threshold plus reference audit
+    exit_code: 0
+    summary: 四个生产模块 SpotBugs 均为零 BugInstance、零分析错误，旧包名和异常消息日志审计通过。
+    evidence:
+      - evidence/static/spotbugs-high.log
+      - evidence/static/reference-audit.md
+  - id: dynamic_loading
+    status: PASSED
+    method: Java 17 JShell Class.forName against distribution ZIP-only plugin jars and Kafka Connect dependencies
+    exit_code: 0
+    summary: 迁移后的 Connector/Task 可动态加载并链接，旧 Confluent Connector 入口不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading.log
+      - evidence/compatibility/dynamic-loading.md
+      - evidence/compatibility/dependency-classpath.txt
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP entry safety, required-entry audit, extracted-file listing and SHA-256
+    exit_code: 0
+    summary: ZIP 完整性、单一根目录、无不安全路径和必需模块/quickstart 条目检查通过，验证后清理。
+    evidence:
+      - evidence/distribution/zip-integrity.log
+      - evidence/distribution/distribution-validation.log
+      - evidence/distribution/zip-listing.txt
+      - evidence/distribution/extracted-files.txt
+      - evidence/distribution/sha256.txt
+distribution:
+  path: distribution/target/confluent-replicator-source-connector-8.3.2.zip
+  sha256: 8082e0e74c7b8c1a0bdf0c3c89137cf928dc1aa594f8c461a549a2d9a7bb5509
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/zip-integrity.log
+    - evidence/distribution/distribution-validation.log
+    - evidence/distribution/zip-listing.txt
+    - evidence/distribution/extracted-files.txt
+    - evidence/distribution/sha256.txt

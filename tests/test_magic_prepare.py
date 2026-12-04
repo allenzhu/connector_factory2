@@ -169,11 +169,18 @@ def test_prepare_magic_references_latest_evaluate_and_uses_temp_source(tmp_path:
         )
 
     core.acquire_source = acquire_source  # type: ignore[method-assign]
-    task_or_result, runtime_dir = prepare_magic(core, item.work_item_id)
+    task_or_result, runtime_dir = prepare_magic(
+        core,
+        item.work_item_id,
+        trigger_mode="orchestrated",
+        requested_by="connector-orchestrator:run-123",
+    )
 
     assert isinstance(task_or_result, type(evaluate_attempt))
     assert runtime_dir is not None
     task = task_or_result
+    assert task.trigger.mode == "orchestrated"
+    assert task.trigger.requested_by == "connector-orchestrator:run-123"
     task_payload = yaml.safe_load(
         (core.paths.attempt_dir(item.work_item_id, "magic", task.attempt_id) / "task.yaml").read_text(
             encoding="utf-8"

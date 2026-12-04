@@ -1,0 +1,67 @@
+CFR source recovery evidence
+============================
+
+Tool:
+  name: CFR
+  version: 0.152
+  executable_jar: /Users/jiezhu/.m2/repository/org/benf/cfr/0.152/cfr-0.152.jar
+
+Source component:
+  archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+  sha256: 1262f1f7d720eaf82c0de4aafa6f7191b9c23c4700d75fde176573c33f8d32e6
+  bytecode_major_version: 52 (Java 8)
+
+Analysis command:
+  java -jar /Users/jiezhu/.m2/repository/org/benf/cfr/0.152/cfr-0.152.jar \
+    <runtime>/lib/kafka-connect-gcs-11.0.20.jar \
+    --outputdir <temporary-analysis-dir>/decompiled-gcs \
+    --silent true
+
+Observed recovery:
+  input_class_files: 38
+  recovered_java_files: 22
+  cfr_exit_code: 0
+  cfr_summary: Decompiled with CFR 0.152
+  unsupported_bytecode: none observed
+  unresolved_plugin_classes: none observed
+
+Recovered source units:
+  io/confluent/connect/gcs/GcsSinkConnector.java
+  io/confluent/connect/gcs/GcsSinkConnectorConfig.java
+  io/confluent/connect/gcs/GcsSinkTask.java
+  io/confluent/connect/gcs/TopicPartitionWriter.java
+  io/confluent/connect/gcs/auth/DefaultSinkCredentialsProvider.java
+  io/confluent/connect/gcs/errors/FileExistsException.java
+  io/confluent/connect/gcs/format/GcsRetriableRecordWriter.java
+  io/confluent/connect/gcs/format/IORecordWriter.java
+  io/confluent/connect/gcs/format/avro/AvroFormat.java
+  io/confluent/connect/gcs/format/avro/AvroRecordWriterProvider.java
+  io/confluent/connect/gcs/format/bytearray/ByteArrayFormat.java
+  io/confluent/connect/gcs/format/bytearray/ByteArrayRecordWriterProvider.java
+  io/confluent/connect/gcs/format/json/JsonFormat.java
+  io/confluent/connect/gcs/format/json/JsonRecordWriterProvider.java
+  io/confluent/connect/gcs/format/parquet/ParquetFormat.java
+  io/confluent/connect/gcs/format/parquet/ParquetRecordWriterProvider.java
+  io/confluent/connect/gcs/storage/CompressionType.java
+  io/confluent/connect/gcs/storage/GcsOutputStream.java
+  io/confluent/connect/gcs/storage/GcsParquetOutputStream.java
+  io/confluent/connect/gcs/storage/GcsStorage.java
+  io/confluent/connect/gcs/util/GcsErrorUtils.java
+  io/confluent/connect/gcs/util/Version.java
+
+Recovery interpretation:
+  Inner and anonymous classes account for the difference between 38 class files
+  and 22 Java source units. CFR emitted the implementation structure needed for
+  the Connector, Task, storage, formats, and configuration. External symbols
+  reported in CFR header diagnostics are satisfied by declared public Maven or
+  Kafka Connect provided dependencies; they are not missing plugin-owned classes.
+
+Required cleanup before production use:
+  - Remove all CFR-generated decompilation comments.
+  - Migrate plugin-owned and private implementation packages to io.automq.*.
+  - Remove license-only code paths.
+  - Normalize imports and formatting with the required OpenRewrite recipes.
+  - Compile and run the migrated Evaluate baseline before claiming completeness.
+  - Audit catch-block logging so the Throwable is the final logger argument.
+
+No original JAR, class file, or decompiler output is stored in this evidence tree.

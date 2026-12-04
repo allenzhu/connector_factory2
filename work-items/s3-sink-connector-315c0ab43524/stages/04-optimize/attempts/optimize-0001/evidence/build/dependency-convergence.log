@@ -1,0 +1,118 @@
+[INFO] Scanning for projects...
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-common:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-common:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-common/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-format:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-format:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-format/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-core:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-core:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-core/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] Some problems were encountered while building the effective model for io.automq.connect:kafka-connect-storage-partitioner:jar:12.0.14
+[WARNING] 'version' contains an expression but should be a constant. @ io.automq.connect:kafka-connect-storage-partitioner:${storage.version}, /Users/jiezhu/github/connector_factory2/work-items/s3-sink-connector-315c0ab43524/project/s3-sink-connector/kafka-connect-storage-partitioner/pom.xml, line 12, column 14
+[WARNING] 
+[WARNING] It is highly recommended to fix these problems because they threaten the stability of your build.
+[WARNING] 
+[WARNING] For this reason, future Maven versions might no longer support building such malformed projects.
+[WARNING] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector                                           [pom]
+[INFO] kafka-connect-storage-common                                       [jar]
+[INFO] kafka-connect-storage-format                                       [jar]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] kafka-connect-storage-partitioner                                  [jar]
+[INFO] kafka-connect-s3                                                   [jar]
+[INFO] s3-sink-connector-distribution                                     [pom]
+[INFO] s3-sink-connector-e2e-tests                                        [jar]
+[INFO] 
+[INFO] ----------------< io.automq.connect:s3-sink-connector >-----------------
+[INFO] Building AutoMQ S3 Sink Connector 12.1.13                          [1/8]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ s3-sink-connector ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-common >-----------
+[INFO] Building kafka-connect-storage-common 12.0.14                      [2/8]
+[INFO]   from kafka-connect-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-storage-common ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-storage-format >-----------
+[INFO] Building kafka-connect-storage-format 12.0.14                      [3/8]
+[INFO]   from kafka-connect-storage-format/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-storage-format ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] AutoMQ S3 Sink Connector 12.1.13 ................... SUCCESS [  0.163 s]
+[INFO] kafka-connect-storage-common 12.0.14 ............... SUCCESS [  0.020 s]
+[INFO] kafka-connect-storage-format 12.0.14 ............... FAILURE [  0.209 s]
+[INFO] kafka-connect-storage-core 12.0.14 ................. SKIPPED
+[INFO] kafka-connect-storage-partitioner 12.0.14 .......... SKIPPED
+[INFO] kafka-connect-s3 12.1.13 ........................... SKIPPED
+[INFO] s3-sink-connector-distribution 12.1.13 ............. SKIPPED
+[INFO] s3-sink-connector-e2e-tests 12.1.13 ................ SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.505 s
+[INFO] Finished at: 2026-10-01T15:59:44+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (default-cli) on project kafka-connect-storage-format: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for com.github.luben:zstd-jni:jar:1.5.6-4 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-storage-format:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.7.11:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.7.11:compile
+[ERROR]       +-io.confluent:kafka-schema-registry-client:jar:7.7.11:compile
+[ERROR]         +-org.apache.kafka:kafka-clients:jar:3.9.1:compile
+[ERROR]           +-com.github.luben:zstd-jni:jar:1.5.6-4:runtime
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-format:jar:12.0.14
+[ERROR]   +-org.apache.parquet:parquet-avro:jar:1.15.2:compile
+[ERROR]     +-org.apache.parquet:parquet-hadoop:jar:1.15.2:compile
+[ERROR]       +-com.github.luben:zstd-jni:jar:1.5.6-6:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.apache.commons:commons-compress:jar:1.26.1 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-storage-format:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.7.11:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.7.11:compile
+[ERROR]       +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-format:jar:12.0.14
+[ERROR]   +-io.confluent:kafka-connect-avro-data:jar:7.7.11:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.7.11:compile
+[ERROR]       +-io.confluent:kafka-schema-registry-client:jar:7.7.11:compile
+[ERROR]         +-org.apache.commons:commons-compress:jar:1.26.1:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-storage-format:jar:12.0.14
+[ERROR]   +-org.apache.avro:avro:jar:1.11.5:compile
+[ERROR]     +-org.apache.commons:commons-compress:jar:1.26.2:compile
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-storage-format

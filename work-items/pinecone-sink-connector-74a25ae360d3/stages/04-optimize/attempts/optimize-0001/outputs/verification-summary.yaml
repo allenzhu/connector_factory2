@@ -1,0 +1,87 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+- id: clean_build
+  status: PASSED
+  method: mvn -B clean verify -Dtest=PineconeBehaviorTest -Dsurefire.failIfNoSpecifiedTests=false
+  exit_code: 0
+  summary: 全 reactor 干净构建成功；原 E2E 类编译，完整运行留给 E2E 阶段。
+  evidence:
+  - evidence/build/maven-clean-verify-final.log
+- id: dependency_convergence
+  status: PASSED
+  method: mvn -B clean verify; maven-enforcer-plugin:3.5.0 dependencyConvergence;
+    mvn -B dependency:tree -Dverbose
+  exit_code: 0
+  summary: 全部四个 reactor 节点依赖收敛通过，117 个生产坐标版本和作用域前后无变化。
+  evidence:
+  - evidence/build/maven-clean-verify-final.log
+  - evidence/build/dependency-tree-final.log
+  - evidence/build/runtime-dependency-comparison.json
+- id: formatting
+  status: PASSED
+  method: mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:dryRunNoFork; python
+    evidence/build/check_format.py
+  exit_code: 0
+  summary: 全部 17 个 Java 源被固定 OpenRewrite 解析，无未使用 import 残余；Magic 核心格式门禁通过。
+  evidence:
+  - evidence/build/openrewrite-dry-run-before.log
+  - evidence/build/rewrite.yml
+  - evidence/build/format-core.log
+  - evidence/build/format-review.md
+- id: unit_tests
+  status: PASSED
+  method: mvn -B clean verify -Dtest=PineconeBehaviorTest -Dsurefire.failIfNoSpecifiedTests=false
+  exit_code: 0
+  summary: 15 个真实局部单元测试通过，失败、错误、跳过均为 0。
+  evidence:
+  - evidence/build/maven-clean-verify-final.log
+  - evidence/tests/unit-tests-final.xml
+  - evidence/tests/unit-tests-final.txt
+  - evidence/tests/static-regressions-before.log
+- id: static_analysis
+  status: PASSED
+  method: mvn -B -pl kafka-connect-pinecone-sink com.github.spotbugs:spotbugs-maven-plugin:4.8.6.6:check
+    -Dspotbugs.effort=Max -Dspotbugs.threshold=Low -Dspotbugs.excludeFilterFile=evidence/static/spotbugs-accepted.xml;
+    JavaParser 3.26.2 AST audit
+  exit_code: 0
+  summary: 7 条修复、6 条精确接受；最终未过滤报告恰好仅包含接受集合，未解释发现与工具错误为 0；异常日志审计通过。
+  evidence:
+  - evidence/static/spotbugs-final.log
+  - evidence/static/spotbugs-unfiltered-final.xml
+  - evidence/static/remaining-findings.json
+  - evidence/static/spotbugs-accepted.xml
+  - evidence/static/spotbugs-triage.md
+  - evidence/static/logging-audit.log
+  - evidence/static/logging-review.md
+- id: dynamic_loading
+  status: PASSED
+  method: python evidence/compatibility/check_distribution.py; javac/java DistributionLoadCheck
+    with isolated worker/plugin URLClassLoader
+  exit_code: 0
+  summary: 21 个迁移类、两类 ServiceLoader、版本、formatter 序列化及 Azure/Pinecone SDK 链接通过，旧入口不存在。
+  evidence:
+  - evidence/compatibility/dynamic-loading-passed.log
+  - evidence/compatibility/DistributionLoadCheck.java
+  - evidence/compatibility/check_distribution.py
+- id: distribution
+  status: PASSED
+  method: python evidence/compatibility/check_distribution.py; ZIP/JAR entries, manifest,
+    resources and SHA-256 audit
+  exit_code: 0
+  summary: 116 个 JAR 装配完整，提供方和旧私有 JAR 未混入，清单和 SHA-256 已保存，ZIP 与 target 已删除。
+  evidence:
+  - evidence/distribution/zip-listing.txt
+  - evidence/distribution/source-jar-listing.txt
+  - evidence/distribution/distribution-audit.json
+  - evidence/build/cleanup.json
+distribution:
+  path: distribution/target/pinecone-sink-connector-1.1.1.zip
+  sha256: 1a611fbec1b0e21b07080ad867e53171fb148eef188df778ac6de07dadb8ad9f
+  retained: false
+  cleaned: true
+  evidence:
+  - evidence/distribution/zip-listing.txt
+  - evidence/distribution/distribution-audit.json
+  - evidence/build/cleanup.json

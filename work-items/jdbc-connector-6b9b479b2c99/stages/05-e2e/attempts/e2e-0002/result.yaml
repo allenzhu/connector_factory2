@@ -1,0 +1,110 @@
+schema_version: 1
+work_item_id: jdbc-connector-6b9b479b2c99
+attempt_id: e2e-0002
+stage: e2e
+status: FAILED
+started_at: '2026-10-03T09:26:53.534100Z'
+finished_at: '2026-10-03T09:51:23.785689Z'
+summary: rewritten Apache Kafka Connect 3.9.1 runtime 中 9 个行为基线场景均已实际执行；8 个场景通过， offset-recovery
+  在 task 重启后未收到新增记录，因此本次 E2E 失败。
+outputs:
+- path: outputs/issues.yaml
+  sha256: 057172a088af6298579edce6ba2e85facb68c0581a33edceb04d368ce0617e63
+- path: outputs/project-fingerprint.txt
+  sha256: 9f1bdcf1a4ec890cfa4d46b6d87514412f1c1a557ce31e4f0390b9cda08c4aa7
+- path: outputs/test-summary.yaml
+  sha256: 93e3e8549b9b31d44631b15f85c93c75561d4c2a7f65c5e175c387042c61cbbb
+- path: outputs/tested-artifact.zip
+  sha256: 10006f2ec85d72c489d6d4aa4a8108932a5ee3fbe44950e8b354f81d4119183c
+- path: outputs/tested-artifact.zip.sha256
+  sha256: 0ee4bf8bc4da407b4b96256dc0fedd3cd9333f4884716f07eeafaa204bd1f982
+evidence:
+- path: evidence/build/artifact-copy.txt
+- path: evidence/build/artifact-source.txt
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/distribution-integrity.log
+- path: evidence/build/distribution-sha256.txt
+- path: evidence/build/exit-code.txt
+- path: evidence/build/maven-clean-package.log
+- path: evidence/cleanup/binary-scan-before.txt
+- path: evidence/cleanup/binary-scan.txt
+- path: evidence/cleanup/cleanup-summary.txt
+- path: evidence/cleanup/maven-clean-exit-code.txt
+- path: evidence/cleanup/maven-clean.log
+- path: evidence/cleanup/project-fingerprint-after.txt
+- path: evidence/cleanup/resources-before.txt
+- path: evidence/cleanup/symlink-scan.txt
+- path: evidence/cleanup/target-scan-before.txt
+- path: evidence/cleanup/target-scan.txt
+- path: evidence/commit-dry-run.json
+- path: evidence/project-before.yaml
+- path: evidence/runtime/environment/cleanup.json
+- path: evidence/runtime/environment/connect-version.json
+- path: evidence/runtime/environment/connect-worker.log
+- path: evidence/runtime/environment/plugin-discovery.json
+- path: evidence/runtime/environment/runtime.json
+- path: evidence/runtime/exit-code.txt
+- path: evidence/runtime/maven-e2e.log
+- path: evidence/runtime/scenarios/batching-backpressure/result.json
+- path: evidence/runtime/scenarios/batching-backpressure/timeline.json
+- path: evidence/runtime/scenarios/batching-backpressure-sink/connect-status.json
+- path: evidence/runtime/scenarios/batching-backpressure-sink/connector-create.json
+- path: evidence/runtime/scenarios/connect-worker-recovery/result.json
+- path: evidence/runtime/scenarios/connect-worker-recovery/timeline.json
+- path: evidence/runtime/scenarios/connect-worker-recovery-source/connect-status.json
+- path: evidence/runtime/scenarios/connect-worker-recovery-source/connector-create.json
+- path: evidence/runtime/scenarios/kafka-recovery/result.json
+- path: evidence/runtime/scenarios/kafka-recovery/timeline.json
+- path: evidence/runtime/scenarios/kafka-recovery-sink/connect-status.json
+- path: evidence/runtime/scenarios/kafka-recovery-sink/connector-create.json
+- path: evidence/runtime/scenarios/observability-operations/result.json
+- path: evidence/runtime/scenarios/observability-operations/timeline.json
+- path: evidence/runtime/scenarios/observability-operations-sink/connect-status.json
+- path: evidence/runtime/scenarios/observability-operations-sink/connector-create.json
+- path: evidence/runtime/scenarios/offset-recovery/failure.json
+- path: evidence/runtime/scenarios/offset-recovery/timeline.json
+- path: evidence/runtime/scenarios/offset-recovery-source/connect-status.json
+- path: evidence/runtime/scenarios/offset-recovery-source/connector-create.json
+- path: evidence/runtime/scenarios/schema-evolution/result.json
+- path: evidence/runtime/scenarios/schema-evolution/timeline.json
+- path: evidence/runtime/scenarios/schema-evolution-sink/connect-status.json
+- path: evidence/runtime/scenarios/schema-evolution-sink/connector-create.json
+- path: evidence/runtime/scenarios/schema-evolution-source/connect-status.json
+- path: evidence/runtime/scenarios/schema-evolution-source/connector-create.json
+- path: evidence/runtime/scenarios/sink-auto-create/result.json
+- path: evidence/runtime/scenarios/sink-auto-create/timeline.json
+- path: evidence/runtime/scenarios/sink-auto-create-sink/connect-status.json
+- path: evidence/runtime/scenarios/sink-auto-create-sink/connector-create.json
+- path: evidence/runtime/scenarios/source-basic-record/result.json
+- path: evidence/runtime/scenarios/source-basic-record/timeline.json
+- path: evidence/runtime/scenarios/source-basic-record-source/connect-status.json
+- path: evidence/runtime/scenarios/source-basic-record-source/connector-create.json
+- path: evidence/runtime/scenarios/task-assignment/result.json
+- path: evidence/runtime/scenarios/task-assignment/timeline.json
+- path: evidence/runtime/scenarios/task-assignment-sink/connect-status.json
+- path: evidence/runtime/scenarios/task-assignment-sink/connector-create.json
+- path: evidence/runtime/scenarios/task-assignment-source/connect-status.json
+- path: evidence/runtime/scenarios/task-assignment-source/connector-create.json
+- path: evidence/runtime/surefire/TEST-io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.xml
+- path: evidence/runtime/surefire/TEST-io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.xml
+- path: evidence/runtime/surefire/copy-note.txt
+- path: evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorContractTest.txt
+- path: evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.txt
+- path: evidence/runtime/test-command.txt
+issues:
+- id: E2E-JDBC-OFFSET-001
+  category: offset_recovery
+  severity: high
+  summary: Source task 重启后未在超时窗口内发送新增 id=4 记录。
+  expected: 重启后复用已提交 offset，新增 id=4 应在 topic 中只出现一次。
+  actual: 重启接口返回后任务曾进入 RUNNING，但 100 秒内未消费到新增记录；断言收到 0 条而预期 1 条。
+  reproducible: true
+  evidence:
+  - evidence/runtime/scenarios/offset-recovery/failure.json
+  - evidence/runtime/scenarios/offset-recovery-source/connect-status.json
+  - evidence/runtime/scenarios/offset-recovery-source/connector-create.json
+  - evidence/runtime/surefire/io.automq.connect.jdbc.e2e.JdbcConnectorE2ETest.txt
+  - evidence/runtime/environment/connect-worker.log
+  suggested_action: 检查 rewritten source task 重启后的 offset flush、任务重新分配和增量轮询时序，确保恢复后能继续读取新增主键。
+  scenario: offset-recovery
+project_fingerprint: 2dc7a1a961c5bbc7167de9a9d530a7bd4774e82d09ba3aaed140d7ccd0be8a84

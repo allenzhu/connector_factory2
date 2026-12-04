@@ -1,0 +1,78 @@
+package io.automq.connect.s3;
+
+import io.automq.connect.s3.util.Version;
+import io.automq.connect.storage.partitioner.FieldPartitionerValidator;
+
+import org.apache.kafka.common.config.Config;
+import org.apache.kafka.common.config.ConfigDef;
+import org.apache.kafka.connect.connector.Task;
+import org.apache.kafka.connect.sink.SinkConnector;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Connector class for Amazon Simple Storage Service (S3). */
+public class S3SinkConnector extends SinkConnector {
+    private static final Logger log = LoggerFactory.getLogger(S3SinkConnector.class);
+    private Map<String, String> configProps;
+    private S3SinkConnectorConfig config;
+
+    /** No-arg constructor. It is instantiated by Connect framework. */
+    public S3SinkConnector() {
+        // no-arg constructor required by Connect framework.
+    }
+
+    // Visible for testing.
+    S3SinkConnector(S3SinkConnectorConfig config) {
+        this.config = config;
+    }
+
+    @Override
+    public String version() {
+        return Version.getVersion();
+    }
+
+    @Override
+    public void start(Map<String, String> props) {
+        configProps = new HashMap<>(props);
+        config = new S3SinkConnectorConfig(props);
+        log.info("Starting S3 connector {}", config.getName());
+    }
+
+    @Override
+    public Class<? extends Task> taskClass() {
+        return S3SinkTask.class;
+    }
+
+    @Override
+    public List<Map<String, String>> taskConfigs(int maxTasks) {
+        Map<String, String> taskProps = new HashMap<>(configProps);
+        List<Map<String, String>> taskConfigs = new ArrayList<>(maxTasks);
+        for (int i = 0; i < maxTasks; ++i) {
+            taskConfigs.add(taskProps);
+        }
+        return taskConfigs;
+    }
+
+    @Override
+    public void stop() {
+        log.info("Shutting down S3 connector {}", config.getName());
+    }
+
+    @Override
+    public ConfigDef config() {
+        return S3SinkConnectorConfig.getConfig();
+    }
+
+    @Override
+    public Config validate(Map<String, String> connectorConfigs) {
+        Config configs = super.validate(connectorConfigs);
+        configs = new FieldPartitionerValidator(connectorConfigs, configs).validate();
+        return new S3SinkConnectorValidator(config(), connectorConfigs, configs.configValues())
+                .validate();
+    }
+}

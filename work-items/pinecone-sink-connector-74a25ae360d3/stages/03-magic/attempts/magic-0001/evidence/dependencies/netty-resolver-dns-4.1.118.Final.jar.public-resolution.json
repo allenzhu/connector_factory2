@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/netty-resolver-dns-4.1.118.Final.jar",
+  "coordinate_candidate": "io.netty:netty-resolver-dns:4.1.118.Final",
+  "classifier": "",
+  "candidate_source": "embedded_pom_properties",
+  "evaluate_classification": "public_dependency",
+  "original_sha256": "c0e0fdaffaba849e3145b2b96288fc8fc6f3b2a623cf72aaba708288348e4938",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns/4.1.118.Final/netty-resolver-dns-4.1.118.Final.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "3725",
+        "result": "available",
+        "sha256": "d6a6c36e94772f70b86aab4cada5f8c56aedf924d0006735da42b35d5ef9c6f7",
+        "bytes": 3725,
+        "pom_text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!--\n  ~ Copyright 2014 The Netty Project\n  ~\n  ~ The Netty Project licenses this file to you under the Apache License,\n  ~ version 2.0 (the \"License\"); you may not use this file except in compliance\n  ~ with the License. You may obtain a copy of the License at:\n  ~\n  ~   https://www.apache.org/licenses/LICENSE-2.0\n  ~\n  ~ Unless required by applicable law or agreed to in writing, software\n  ~ distributed under the License is distributed on an \"AS IS\" BASIS, WITHOUT\n  ~ WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the\n  ~ License for the specific language governing permissions and limitations\n  ~ under the License.\n  -->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/maven-v4_0_0.xsd\">\n\n  <modelVersion>4.0.0</modelVersion>\n  <parent>\n    <groupId>io.netty</groupId>\n    <artifactId>netty-parent</artifactId>\n    <version>4.1.118.Final</version>\n  </parent>\n\n  <artifactId>netty-resolver-dns</artifactId>\n  <packaging>jar</packaging>\n\n  <name>Netty/Resolver/DNS</name>\n\n  <properties>\n    <javaModuleName>io.netty.resolver.dns</javaModuleName>\n  </properties>\n\n  <dependencies>\n    <dependency>\n      <groupId>${project.groupId}</groupId>\n      <artifactId>netty-common</artifactId>\n      <version>${project.version}</version>\n    </dependency>\n    <dependency>\n      <groupId>${project.groupId}</groupId>\n      <artifactId>netty-buffer</artifactId>\n      <version>${project.version}</version>\n    </dependency>\n    <dependency>\n      <groupId>${project.groupId}</groupId>\n      <artifactId>netty-resolver</artifactId>\n      <version>${project.version}</version>\n    </dependency>\n    <dependency>\n      <groupId>${project.groupId}</groupId>\n      <artifactId>netty-transport</artifactId>\n      <version>${project.version}</version>\n    </dependency>\n    <dependency>\n      <groupId>${project.groupId}</groupId>\n      <artifactId>netty-codec</artifactId>\n      <version>${project.version}</version>\n    </dependency>\n    <dependency>\n      <groupId>${project.groupId}</groupId>\n      <artifactId>netty-codec-dns</artifactId>\n      <version>${project.version}</version>\n    </dependency>\n    <dependency>\n      <groupId>${project.groupId}</groupId>\n      <artifactId>netty-handler</artifactId>\n      <version>${project.version}</version>\n    </dependency>\n    <dependency>\n      <groupId>org.apache.directory.server</groupId>\n      <artifactId>apacheds-protocol-dns</artifactId>\n      <scope>test</scope>\n      <exclusions>\n        <!--\n          We need to use commons-lang 2.6 to be able to run the tests with java9\n          See https://github.com/apache/bookkeeper/issues/385\n        -->\n        <exclusion>\n          <groupId>commons-lang</groupId>\n          <artifactId>commons-lang</artifactId>\n        </exclusion>\n      </exclusions>\n    </dependency>\n    <dependency>\n      <groupId>commons-lang</groupId>\n      <artifactId>commons-lang</artifactId>\n      <version>2.6</version>\n      <scope>test</scope>\n    </dependency>\n\n    <!-- Automatic native-image reflection metadata generation for handlers dependencies -->\n    <dependency>\n      <groupId>org.reflections</groupId>\n      <artifactId>reflections</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>com.google.code.gson</groupId>\n      <artifactId>gson</artifactId>\n    </dependency>\n    <dependency>\n      <groupId>${project.groupId}</groupId>\n      <artifactId>netty-transport</artifactId>\n      <version>${project.version}</version>\n      <type>test-jar</type>\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n</project>\n\n"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/io/netty/netty-resolver-dns/4.1.118.Final/netty-resolver-dns-4.1.118.Final.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "188360",
+        "result": "available",
+        "sha256": "c0e0fdaffaba849e3145b2b96288fc8fc6f3b2a623cf72aaba708288348e4938",
+        "bytes": 188360,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/io/netty/netty-resolver-dns/4.1.118.Final/netty-resolver-dns-4.1.118.Final.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/io/netty/netty-resolver-dns/4.1.118.Final/netty-resolver-dns-4.1.118.Final.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

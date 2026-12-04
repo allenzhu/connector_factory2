@@ -1,0 +1,90 @@
+schema_version: 1
+components:
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-gcs-11.0.20.jar
+    classification: plugin_owned
+    source_module: kafka-connect-gcs
+    rationale: 主 JAR 拥有 Connector、Task、GCS 存储与格式实现，且其 artifactId 与文件名共同支持无版本 module 名。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/decompilation/kafka-connect-gcs-cfr.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-storage-common-12.0.12.jar
+    classification: public_dependency
+    coordinates: io.confluent:kafka-connect-storage-common:12.0.12
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence:
+        - evidence/dependencies/storage-public-resolution.txt
+    rationale: 保留代码使用该组件，Confluent 公共仓库可解析，且公开 JAR 解包内容与内嵌 JAR 完全一致。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/storage-public-resolution.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-storage-core-12.0.12.jar
+    classification: public_dependency
+    coordinates: io.confluent:kafka-connect-storage-core:12.0.12
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence:
+        - evidence/dependencies/storage-public-resolution.txt
+    rationale: 保留代码使用其 Storage 与配置接口，Confluent 公共仓库可解析，且解包内容与内嵌 JAR 完全一致。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/storage-public-resolution.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-storage-format-12.0.12.jar
+    classification: public_dependency
+    coordinates: io.confluent:kafka-connect-storage-format:12.0.12
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence:
+        - evidence/dependencies/storage-public-resolution.txt
+    rationale: 保留代码使用格式与 RecordWriter 接口，Confluent 公共仓库可解析，且解包内容与内嵌 JAR 完全一致。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/storage-public-resolution.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/kafka-connect-storage-partitioner-12.0.12.jar
+    classification: public_dependency
+    coordinates: io.confluent:kafka-connect-storage-partitioner:12.0.12
+    public_resolution:
+      status: available
+      repository: confluent_public
+      evidence:
+        - evidence/dependencies/storage-public-resolution.txt
+    rationale: 保留代码使用分区器接口与实现，Confluent 公共仓库可解析，且解包内容与内嵌 JAR 完全一致。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/storage-public-resolution.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/connect-ak-non-public-0.24.0.jar
+    classification: private_rewritten
+    source_module: kafka-connect-gcs
+    rationale: 保留配置代码调用 Utils.join，而精确坐标在两个公共仓库均不可解析；只改写实际需要的 join 支撑代码。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/private-rewrites.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/connect-utils-0.6.8.jar
+    classification: private_rewritten
+    source_module: kafka-connect-gcs
+    rationale: 默认凭据提供器仍调用 GcpCredentials，精确坐标在两个公共仓库均不可解析；只改写凭据读取所需代码。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/private-rewrites.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/common-utils-7.5.17-2.jar
+    classification: private_rewritten
+    source_module: kafka-connect-gcs
+    rationale: Task 与分区写入器仍使用 Time 和 SystemTime，精确坐标在两个公共仓库均不可解析；仅改写所需时间抽象。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/private-rewrites.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/connect-licensing-extensions-0.9.54.jar
+    classification: license
+    rationale: 主 JAR 对该组件的静态引用仅用于商业许可证配置、注册与校验，改写实现会删除这些许可专用路径。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/license-and-unused.txt
+  - archive_path: confluentinc-kafka-connect-gcs-11.0.20/lib/provider-integration-0.185.0.jar
+    classification: removed_unused
+    rationale: 静态依赖、ServiceLoader、Manifest、配置默认值和 Evaluate 基线均未引用该组件，保留的扩展点不依赖它。
+    evidence:
+      - evidence/static/component-map.txt
+      - evidence/dependencies/license-and-unused.txt

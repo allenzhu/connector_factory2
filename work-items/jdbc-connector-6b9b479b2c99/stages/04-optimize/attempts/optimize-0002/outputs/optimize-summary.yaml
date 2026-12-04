@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+summary: 已补齐 JDBC source/sink 的九个 Evaluate 行为场景，并完成全部 Optimize 工程检查。
+magic_attempt: magic-0001
+e2e_attempt: e2e-0001
+project_root: project/jdbc-connector
+before_project_fingerprint: 17b6bcd7acd5327218871b35ce3e691155ef467287c8262a11e5edfc873cf8cb
+after_project_fingerprint: 2dc7a1a961c5bbc7167de9a9d530a7bd4774e82d09ba3aaed140d7ccd0be8a84
+changed_file_count: 2
+key_findings:
+  - 新增 rewritten Testcontainers E2E 测试，九个基线场景全部执行并通过。
+  - sink auto-create 与 worker recovery 使用确定性夹具和精确行数/ID 断言，未放宽基线。
+  - 干净构建、依赖收敛、格式、单元测试、静态分析、动态加载和 distribution 检查全部通过。
+issues: []

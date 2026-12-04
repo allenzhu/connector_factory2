@@ -1,0 +1,58 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: 0.152
+  command: java -jar /Users/jiezhu/.m2/repository/org/benf/cfr/0.152/cfr-0.152.jar <jar> --outputdir <temporary-dir> --silent true
+classes:
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/kafka-connect-http-1.7.14.jar
+    original_class: io.confluent.connect.http.HttpSinkConnector
+    source_module: kafka-connect-http
+    source_path: connector/src/main/java/io/automq/connect/http/HttpSinkConnector.java
+    status: recovered
+    evidence:
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/kafka-connect-http-1.7.14.jar
+    original_class: io.confluent.connect.http.HttpSinkTask
+    source_module: kafka-connect-http
+    source_path: connector/src/main/java/io/automq/connect/http/HttpSinkTask.java
+    status: recovered
+    evidence:
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-reporter-0.2.1.jar
+    original_class: io.confluent.connect.reporter.Reporter
+    source_module: kafka-connect-http
+    source_path: connector/src/main/java/io/automq/connect/reporter/Reporter.java
+    status: recovered
+    evidence:
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-api-0.2.5.jar
+    original_class: io.confluent.connect.formatter.api.Formatter
+    source_module: kafka-connect-http
+    source_path: connector/src/main/java/io/automq/connect/formatter/api/Formatter.java
+    status: recovered
+    evidence:
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-json-0.2.5.jar
+    original_class: io.confluent.connect.formatter.json.JsonFormatter
+    source_module: kafka-connect-http
+    source_path: connector/src/main/java/io/automq/connect/formatter/json/JsonFormatter.java
+    status: recovered
+    evidence:
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-formatters-string-0.2.5.jar
+    original_class: io.confluent.connect.formatter.string.StringFormatter
+    source_module: kafka-connect-http
+    source_path: connector/src/main/java/io/automq/connect/formatter/string/StringFormatter.java
+    status: recovered
+    evidence:
+      - evidence/decompilation/source-recovery.txt
+  - archive_path: confluentinc-kafka-connect-http-1.7.14/lib/connect-utils-0.6.3.jar
+    original_class: io.confluent.connect.utils.ConfigKeys
+    source_module: kafka-connect-http
+    source_path: connector/src/main/java/io/automq/connect/utils/ConfigKeys.java
+    status: recovered
+    evidence:
+      - evidence/decompilation/source-recovery.txt
+source_recovery_complete: true
+unresolved_classes: []
+

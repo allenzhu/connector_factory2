@@ -1,0 +1,39 @@
+schema_version: 1
+status: SUCCEEDED
+command: mvn -B clean package -DskipTests
+exit_code: 0
+cleaned: true
+source_normalization:
+  status: SUCCEEDED
+  tool: openrewrite
+  version: 6.46.1
+  recipes:
+    - org.openrewrite.java.RemoveUnusedImports
+    - org.openrewrite.java.format.AutoFormat
+  styles:
+    - io.automq.magic.MagicFormatting
+  command: >-
+    mvn -B org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork
+    -Drewrite.configLocation=rewrite.yml
+    -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,org.openrewrite.java.format.AutoFormat
+    -Drewrite.activeStyles=io.automq.magic.MagicFormatting
+    -Drewrite.checkstyleDetectionEnabled=false
+    -Drewrite.failOnInvalidActiveRecipes=true
+    -Drewrite.skip=false
+  exit_code: 0
+  parse_failures: 0
+  configuration_evidence: evidence/build/rewrite.yml
+  evidence:
+    - evidence/build/openrewrite-final.log
+    - evidence/build/java-source-audit.txt
+distribution_zip:
+  path: distribution/target/kafka-connect-http-1.7.14.zip
+  retained: false
+  sha256: 032baf96ddbfacc763fcbf00e1eca5d6c6752873715b7cd3f6f9c89abe83609b
+  included_source_modules:
+    - kafka-connect-http
+  contents_evidence:
+    - evidence/build/distribution-contents-final-4.txt
+evidence:
+  - evidence/build/maven-final-2.log
+  - evidence/build/distribution-sha256-final-4.txt

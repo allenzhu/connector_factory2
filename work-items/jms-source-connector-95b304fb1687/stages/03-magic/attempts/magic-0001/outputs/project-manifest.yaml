@@ -1,0 +1,24 @@
+schema_version: 1
+project_root: project/jms-source-connector
+connector_name: jms-source-connector
+version: 13.0.12
+modules:
+  - name: kafka-connect-jms-source-base
+    path: kafka-connect-jms-source-base
+    kind: source
+    source_jar: lib/kafka-connect-jms-source-base-13.0.12.jar
+  - name: kafka-connect-jms
+    path: kafka-connect-jms
+    kind: source
+    source_jar: lib/kafka-connect-jms-13.0.12.jar
+  - name: jms-source-distribution
+    path: distribution
+    kind: distribution
+  - name: jms-source-e2e-tests
+    path: e2e-tests
+    kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: jms-source-connector-13.0.12.zip
+e2e_tests:
+  path: e2e-tests

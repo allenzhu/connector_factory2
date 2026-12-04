@@ -1,0 +1,13 @@
+Reproducible javap observations from the original main JAR:
+
+- SourceRecordBuilder emits a null partition, STRING key from
+  AMQP.BasicProperties.messageId, BYTES value from the delivery body, timestamp
+  from BasicProperties.timestamp or the current clock, source partition
+  {queues:<comma-joined queues>} and source offset {deliveryTag:<long>}.
+- MessageConverter copies RabbitMQ basic properties, envelope fields and custom
+  headers under rabbitmq.* / rabbitmq.headers.*.
+- RabbitMQSourceTask uses manual acknowledgements (basicAck after Connect commits),
+  prefetch/QoS, bounded SourceRecordDeque batches, and channel recreation on
+  shutdown. Connection recovery is delegated to the RabbitMQ Java client.
+- RabbitMQSourceConnector splits dedicated queues round-robin across tasks; shared
+  mode repeats the full settings map for competing consumers.

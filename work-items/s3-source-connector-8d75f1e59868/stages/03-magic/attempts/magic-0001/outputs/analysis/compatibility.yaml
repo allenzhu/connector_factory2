@@ -1,0 +1,56 @@
+schema_version: 1
+entrypoints:
+  - original_class: io.confluent.connect.s3.source.S3SourceConnector
+    implementation_class: io.automq.connect.s3.source.S3SourceConnector
+    type: source
+    verified: true
+  - original_class: io.confluent.connect.s3.source.GenericS3SourceTask
+    implementation_class: io.automq.connect.s3.source.GenericS3SourceTask
+    type: source
+    verified: true
+  - original_class: io.confluent.connect.storage.tools.SchemaSourceConnector
+    implementation_class: io.automq.connect.storage.tools.SchemaSourceConnector
+    type: source
+    verified: true
+  - original_class: io.confluent.connect.storage.tools.SchemaSourceTask
+    implementation_class: io.automq.connect.storage.tools.SchemaSourceTask
+    type: source
+    verified: true
+package_migration:
+  original_prefix: io.confluent.connect
+  rewritten_prefix: io.automq.connect
+  mappings:
+    - from: io.confluent.connect.s3
+      to: io.automq.connect.s3
+      source_module: kafka-connect-s3-source
+    - from: io.confluent.connect.cloud.storage
+      to: io.automq.connect.cloud.storage
+      source_module: cloud-storage-source-common
+    - from: io.confluent.connect.storage.partitioner
+      to: io.automq.connect.storage.partitioner
+      source_module: cloud-storage-source-common
+    - from: io.confluent.connect.parquet
+      to: io.automq.connect.parquet
+      source_module: kafka-connect-parquet-formatter
+    - from: io.confluent.connect.utils
+      to: io.automq.connect.utils
+      source_module: connect-utils
+    - from: io.confluent.connect.storage.tools
+      to: io.automq.connect.storage.tools
+      source_module: kafka-connect-storage-core
+dynamic_references:
+  - kind: configured_class
+    original: io.confluent.connect.s3.format.bytearray.ByteArrayFormat
+    rewritten: io.automq.connect.s3.format.bytearray.ByteArrayFormat
+    verified: true
+  - kind: configured_class
+    original: io.confluent.connect.s3.format.json.JsonFormat
+    rewritten: io.automq.connect.s3.format.json.JsonFormat
+    verified: true
+  - kind: configured_class
+    original: io.confluent.connect.storage.partitioner.Partitioner
+    rewritten: io.automq.connect.storage.partitioner.Partitioner
+    verified: true
+breaking_changes:
+  - 原 io.confluent.connect.s3 与 io.confluent.connect.storage.tools 入口不再保留，运行配置和测试已迁移到 io.automq.connect。
+unresolved: []

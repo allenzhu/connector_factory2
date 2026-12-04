@@ -1,0 +1,78 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] jms-source-connector-parent                                        [pom]
+[INFO] kafka-connect-jms-source-base                                      [jar]
+[INFO] kafka-connect-jms                                                  [jar]
+[INFO] jms-source-distribution                                            [pom]
+[INFO] jms-source-e2e-tests                                               [jar]
+[INFO] 
+[INFO] -----------< io.automq.connect:jms-source-connector-parent >------------
+[INFO] Building jms-source-connector-parent 13.0.12                       [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ jms-source-connector-parent ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:jms-source-connector-parent:13.0.12
+[INFO] 
+[INFO] ----------< io.automq.connect:kafka-connect-jms-source-base >-----------
+[INFO] Building kafka-connect-jms-source-base 13.0.12                     [2/5]
+[INFO]   from kafka-connect-jms-source-base/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-jms-source-base ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-jms-source-base:13.0.12
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-jms >-----------------
+[INFO] Building kafka-connect-jms 13.0.12                                 [3/5]
+[INFO]   from kafka-connect-jms/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-jms ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-jms:13.0.12
+[INFO] 
+[INFO] -------------< io.automq.connect:jms-source-distribution >--------------
+[INFO] Building jms-source-distribution 13.0.12                           [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ jms-source-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:jms-source-distribution:13.0.12
+[INFO] 
+[INFO] ---------------< io.automq.connect:jms-source-e2e-tests >---------------
+[INFO] Building jms-source-e2e-tests 13.0.12                              [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ jms-source-e2e-tests ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [jms-source-connector-parent] Resolving Poms...
+[INFO] Project [jms-source-connector-parent] Parsing source files
+[INFO] Project [kafka-connect-jms-source-base] Parsing source files
+[INFO] Project [kafka-connect-jms] Parsing source files
+[INFO] Project [jms-source-distribution] Parsing source files
+[INFO] Project [jms-source-e2e-tests] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/kafka-connect-jms-source-base/src/main/java/io/automq/connect/jms/core/source/JmsConnection.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/jms-source-connector-95b304fb1687/project/jms-source-connector/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 10m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for jms-source-connector-parent 13.0.12:
+[INFO] 
+[INFO] jms-source-connector-parent ........................ SUCCESS [  0.367 s]
+[INFO] kafka-connect-jms-source-base ...................... SUCCESS [  0.018 s]
+[INFO] kafka-connect-jms .................................. SUCCESS [  0.007 s]
+[INFO] jms-source-distribution ............................ SUCCESS [  0.018 s]
+[INFO] jms-source-e2e-tests ............................... SUCCESS [  6.102 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.606 s
+[INFO] Finished at: 2026-10-06T15:17:23+08:00
+[INFO] ------------------------------------------------------------------------

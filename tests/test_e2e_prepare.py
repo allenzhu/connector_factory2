@@ -24,7 +24,15 @@ def _write_yaml(path: Path, value: dict) -> None:
     path.write_text(yaml.safe_dump(value, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
 
-def _commit_result(core: HarnessCore, work_item_id: str, stage: str, outputs: dict[str, object], inputs=None):
+def _commit_result(
+    core: HarnessCore,
+    work_item_id: str,
+    stage: str,
+    outputs: dict[str, object],
+    inputs=None,
+    *,
+    project_fingerprint: str | None = None,
+):
     task = core.prepare_attempt(work_item_id, stage, inputs=inputs)
     attempt_dir = core.paths.attempt_dir(work_item_id, stage, task.attempt_id)
     output_paths: list[Path] = []
@@ -56,6 +64,7 @@ def _commit_result(core: HarnessCore, work_item_id: str, stage: str, outputs: di
                 for path in output_paths
             ],
             evidence=[{"path": "evidence/fixture.txt"}],
+            project_fingerprint=project_fingerprint,
         )
     )
     return task.attempt_id
@@ -172,8 +181,15 @@ def _core_with_magic(tmp_path: Path) -> tuple[HarnessCore, str, str]:
 def test_prepare_e2e_records_project_state_and_baseline(tmp_path: Path) -> None:
     core, work_item_id, magic_attempt = _core_with_magic(tmp_path)
 
-    task = prepare_e2e(core, work_item_id)
+    task = prepare_e2e(
+        core,
+        work_item_id,
+        trigger_mode="orchestrated",
+        requested_by="connector-orchestrator:run-123",
+    )
 
+    assert task.trigger.mode == "orchestrated"
+    assert task.trigger.requested_by == "connector-orchestrator:run-123"
     assert task.attempt_id == "e2e-0001"
     assert task.inputs["magic_attempt"] == magic_attempt
     assert task.inputs["baseline_scenario_ids"] == ["basic"]
@@ -187,12 +203,23 @@ def test_prepare_e2e_records_project_state_and_baseline(tmp_path: Path) -> None:
 
 def test_prepare_e2e_references_latest_successful_optimize(tmp_path: Path) -> None:
     core, work_item_id, magic_attempt = _core_with_magic(tmp_path)
+    project = core.paths.connector_project_dir(work_item_id, "demo")
+    evaluate_attempt = core.load_task(work_item_id, magic_attempt, "magic").inputs[
+        "evaluate_attempt"
+    ]
     _commit_result(
         core,
         work_item_id,
         "optimize",
         {"outputs/optimize.txt": "optimized"},
-        inputs={"magic_attempt": magic_attempt, "project_root": "project/demo"},
+        inputs={
+            "mode": "initial",
+            "magic_attempt": magic_attempt,
+            "evaluate_attempt": evaluate_attempt,
+            "project_root": "project/demo",
+            "project_fingerprint_before": fingerprint_project(project),
+        },
+        project_fingerprint=fingerprint_project(project),
     )
 
     task = prepare_e2e(core, work_item_id)

@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成 HTTP Source Connector 初始工程收敛；依赖收敛、构建、测试、静态分析、动态加载和分发检查均通过。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/http-source-connector
+before_project_fingerprint: d2dffcaedd7e0b84dac2e0e9d15a2ec76809af361f9f9712537e763747018518
+after_project_fingerprint: e71d24bfb792e97f368ad7544b398bc35eae592ea6d55772c1b085ff49f866c6
+changed_file_count: 2
+key_findings:
+  - 统一 httpcore 和 httpcore-nio 到 4.4.15，消除 Apache HTTP Components 依赖冲突。
+  - 保留 io.automq Connector/Task 入口、配置和 Evaluate 行为基线不变。
+  - 干净构建、SpotBugs、动态类加载和 distribution ZIP 完整性检查均通过。
+issues: []

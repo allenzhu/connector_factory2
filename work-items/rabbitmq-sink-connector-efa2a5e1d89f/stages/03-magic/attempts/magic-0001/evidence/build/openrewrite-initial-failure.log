@@ -1,0 +1,60 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] AutoMQ RabbitMQ Sink Connector                                     [pom]
+[INFO] kafka-connect-rabbitmq-common                                      [jar]
+[INFO] kafka-connect-rabbitmq-sink                                        [jar]
+[INFO] rabbitmq-sink-connector-distribution                               [pom]
+[INFO] rabbitmq-sink-connector-e2e-tests                                  [jar]
+[INFO] 
+[INFO] ---------< io.automq.connect.rabbitmq:rabbitmq-sink-connector >---------
+[INFO] Building AutoMQ RabbitMQ Sink Connector 1.8.11                     [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ rabbitmq-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:rabbitmq-sink-connector:1.8.11
+[INFO] 
+[INFO] ------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common >------
+[INFO] Building kafka-connect-rabbitmq-common 1.8.11                      [2/5]
+[INFO]   from kafka-connect-rabbitmq-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-rabbitmq-common ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:1.8.11
+[INFO] 
+[INFO] -------< io.automq.connect.rabbitmq:kafka-connect-rabbitmq-sink >-------
+[INFO] Building kafka-connect-rabbitmq-sink 1.8.11                        [3/5]
+[INFO]   from kafka-connect-rabbitmq-sink/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Downloading from aliyunmaven: https://maven.aliyun.com/repository/public/io/automq/connect/rabbitmq/kafka-connect-rabbitmq-common/1.8.11/kafka-connect-rabbitmq-common-1.8.11.jar
+[INFO] Downloading from confluent: https://packages.confluent.io/maven/io/automq/connect/rabbitmq/kafka-connect-rabbitmq-common/1.8.11/kafka-connect-rabbitmq-common-1.8.11.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for AutoMQ RabbitMQ Sink Connector 1.8.11:
+[INFO] 
+[INFO] AutoMQ RabbitMQ Sink Connector ..................... SUCCESS [  0.394 s]
+[INFO] kafka-connect-rabbitmq-common ...................... SUCCESS [  0.042 s]
+[INFO] kafka-connect-rabbitmq-sink ........................ FAILURE [  1.661 s]
+[INFO] rabbitmq-sink-connector-distribution ............... SKIPPED
+[INFO] rabbitmq-sink-connector-e2e-tests .................. SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.208 s
+[INFO] Finished at: 2026-10-06T02:07:55+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal on project kafka-connect-rabbitmq-sink: Could not resolve dependencies for project io.automq.connect.rabbitmq:kafka-connect-rabbitmq-sink:jar:1.8.11
+[ERROR] dependency: io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:jar:1.8.11 (compile)
+[ERROR] 	Could not find artifact io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:jar:1.8.11 in aliyunmaven (https://maven.aliyun.com/repository/public)
+[ERROR] 	Could not find artifact io.automq.connect.rabbitmq:kafka-connect-rabbitmq-common:jar:1.8.11 in confluent (https://packages.confluent.io/maven/)
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-rabbitmq-sink

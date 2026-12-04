@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+summary: 修复 source task 重启时后台 querier 资源释放时序，offset-recovery 重启后仅继续发送新增 id=4，并完成全部工程检查。
+magic_attempt: magic-0001
+e2e_attempt: e2e-0002
+project_root: project/jdbc-connector
+before_project_fingerprint: 2dc7a1a961c5bbc7167de9a9d530a7bd4774e82d09ba3aaed140d7ccd0be8a84
+after_project_fingerprint: f1583baafec75dce045b2295b52032a76bea3a41c2facc8e9f6d7df7ccb4ec9c
+changed_file_count: 1
+key_findings:
+  - task stop 在等待后台 executor 前先关闭 active querier，避免 SQLite 连接/事务与 replacement task 启动重叠。
+  - offset-recovery 定向 rewritten Kafka Connect 3.9.1 回归通过，重启前为 [1, 2, 3]，重启后仅为 [4]。
+  - 干净构建、依赖收敛、格式、单元测试、静态分析、动态加载和 distribution 检查全部通过。
+issues: []

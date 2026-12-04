@@ -46,6 +46,7 @@ REQUIRED_OUTPUTS = (
     "outputs/analysis/dependencies.yaml",
     "outputs/analysis/dynamic-loading.yaml",
     "outputs/analysis/behavior-analysis.md",
+    "outputs/analysis/metrics-analysis.md",
     "outputs/dimension-assessment.yaml",
     "outputs/scenario-catalog.yaml",
     "outputs/behavior-baseline.yaml",
@@ -79,6 +80,7 @@ def validate_evaluate_attempt(attempt_dir: Path, expected_sha256: str) -> Evalua
     _load_contract(attempt_dir / "outputs/analysis/configuration.yaml")
     _load_contract(attempt_dir / "outputs/analysis/dependencies.yaml")
     _load_contract(attempt_dir / "outputs/analysis/dynamic-loading.yaml")
+    _validate_metrics_analysis(attempt_dir)
 
     dimensions = _validate_dimensions(attempt_dir)
     scenarios = _validate_scenarios(attempt_dir)
@@ -112,6 +114,38 @@ def iter_result_files(root: Path) -> list[Path]:
         if path.is_file():
             files.append(path)
     return files
+
+
+def _validate_metrics_analysis(attempt_dir: Path) -> None:
+    """Require a readable, non-empty metrics analysis audit attachment.
+
+    The analysis is intentionally Markdown rather than a rigid YAML schema so a connector
+    can document JMX, REST, Prometheus, or another exposition model. This check enforces the
+    required audit sections and an evidence reference while keeping table details extensible.
+    """
+
+    path = attempt_dir / "outputs/analysis/metrics-analysis.md"
+    try:
+        content = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise EvaluateContractError(f"无法读取监控指标分析：{path}") from exc
+    if not content.strip():
+        raise EvaluateContractError("outputs/analysis/metrics-analysis.md 不得为空")
+    required_headings = (
+        "## 指标清单",
+        "## 暴露方式",
+        "## 场景变化与问题诊断",
+        "## 证据与限制",
+    )
+    missing = [heading for heading in required_headings if heading not in content]
+    if missing:
+        raise EvaluateContractError(
+            "outputs/analysis/metrics-analysis.md 缺少必需章节：" + ", ".join(missing)
+        )
+    if "evidence/" not in content:
+        raise EvaluateContractError(
+            "outputs/analysis/metrics-analysis.md 必须引用至少一个 evidence/ 路径"
+        )
 
 
 def _validate_connectors(attempt_dir: Path, payload: dict[str, Any]) -> str:

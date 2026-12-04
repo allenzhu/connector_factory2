@@ -1,0 +1,25 @@
+{
+  "name" : "sink-auto-create-sink",
+  "config" : {
+    "connector.class" : "io.automq.connect.jdbc.JdbcSinkConnector",
+    "tasks.max" : "1",
+    "topics" : "sink-auto-create",
+    "connection.url" : "jdbc:sqlite:/data/jdbc-e2e.db",
+    "table.name.format" : "sink_auto_create",
+    "auto.create" : "true",
+    "auto.evolve" : "true",
+    "insert.mode" : "insert",
+    "pk.mode" : "none",
+    "batch.size" : "2",
+    "max.retries" : "5",
+    "retry.backoff.ms" : "500",
+    "key.converter" : "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable" : "false",
+    "errors.log.enable" : "true",
+    "errors.log.include.messages" : "false",
+    "name" : "sink-auto-create-sink"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

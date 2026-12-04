@@ -1,0 +1,131 @@
+schema_version: 1
+work_item_id: confluent-replicator-source-connector-e66814da9ebb
+attempt_id: e2e-0001
+stage: e2e
+status: FAILED
+started_at: '2026-10-06T07:31:35.789326Z'
+finished_at: '2026-10-06T07:58:49.226959Z'
+summary: 改写产物在 Apache Kafka/Connect 3.9.1 中成功加载并启动两个 Task；8 个基线场景中 3 个通过、5 个出现可复现行为差异。
+outputs:
+- path: outputs/issues.yaml
+  sha256: c03df2eba47f0a24c06383d60448b2770b08631e0784012e85be913651d3ea6b
+- path: outputs/project-fingerprint.txt
+  sha256: b1b40cc9392c1d5984306f53ba90f137c82f43c0c227f89a4fc758f4210dab90
+- path: outputs/test-summary.yaml
+  sha256: 5e36c6e0531914aa6216e4c2877a66773a59bd2114b24b6b70f3e78b57b5f3a0
+- path: outputs/tested-artifact.zip
+  sha256: 4580b5a226ac7fab4ed46953b2915dabc1639374e92c145ace9e0f14a599f6a2
+- path: outputs/tested-artifact.zip.sha256
+  sha256: 7ad564072037ac35b5a72a3578043b7f2e35dda8a67ea826388779a7bce5d60b
+evidence:
+- path: evidence/build/distribution-zip-listing.txt
+- path: evidence/build/distribution-zip-test.exit
+- path: evidence/build/distribution-zip-test.txt
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/cleanup/runtime-cleanup.json
+- path: evidence/environment/apache-image.txt
+- path: evidence/environment/broker-container.json
+- path: evidence/environment/connect-container.json
+- path: evidence/environment/connect-version.yaml
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/connector-create.json
+- path: evidence/environment/connector-status.json
+- path: evidence/environment/kafka-broker.log
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime-before-cleanup.txt
+- path: evidence/project-before.yaml
+- path: evidence/runtime/connector-request.json
+- path: evidence/runtime/maven-e2e.exit
+- path: evidence/runtime/maven-e2e.log
+- path: evidence/runtime/worker.properties
+- path: evidence/scenarios/replicator-batch-twenty/connect-status.json
+- path: evidence/scenarios/replicator-batch-twenty/input.txt
+- path: evidence/scenarios/replicator-batch-twenty/output.txt
+- path: evidence/scenarios/replicator-batch-twenty/result.json
+- path: evidence/scenarios/replicator-batch-twenty/source-output.txt
+- path: evidence/scenarios/replicator-byte-mapping/connect-status.json
+- path: evidence/scenarios/replicator-byte-mapping/input.txt
+- path: evidence/scenarios/replicator-byte-mapping/output.txt
+- path: evidence/scenarios/replicator-byte-mapping/result.json
+- path: evidence/scenarios/replicator-byte-mapping/source-output.txt
+- path: evidence/scenarios/replicator-kafka-restart/broker.log
+- path: evidence/scenarios/replicator-kafka-restart/connect-status.json
+- path: evidence/scenarios/replicator-kafka-restart/connect.log
+- path: evidence/scenarios/replicator-kafka-restart/input.txt
+- path: evidence/scenarios/replicator-kafka-restart/output.txt
+- path: evidence/scenarios/replicator-kafka-restart/result.json
+- path: evidence/scenarios/replicator-offset-recovery/connect-status.json
+- path: evidence/scenarios/replicator-offset-recovery/input.txt
+- path: evidence/scenarios/replicator-offset-recovery/result.json
+- path: evidence/scenarios/replicator-offset-recovery/source-output.txt
+- path: evidence/scenarios/replicator-offset-recovery/target-output.txt
+- path: evidence/scenarios/replicator-partition-ordering/connect-status.json
+- path: evidence/scenarios/replicator-partition-ordering/input.txt
+- path: evidence/scenarios/replicator-partition-ordering/output.txt
+- path: evidence/scenarios/replicator-partition-ordering/result.json
+- path: evidence/scenarios/replicator-status-and-logs/connector-plugins.json
+- path: evidence/scenarios/replicator-status-and-logs/result.json
+- path: evidence/scenarios/replicator-status-and-logs/status.txt
+- path: evidence/scenarios/replicator-status-and-logs/worker.log
+- path: evidence/scenarios/replicator-task-assignment/connect-status.json
+- path: evidence/scenarios/replicator-task-assignment/result.json
+- path: evidence/scenarios/replicator-task-assignment/result.txt
+- path: evidence/scenarios/replicator-task-assignment/task-assignment.log
+- path: evidence/scenarios/replicator-worker-restart/connect-status.json
+- path: evidence/scenarios/replicator-worker-restart/input.txt
+- path: evidence/scenarios/replicator-worker-restart/output.txt
+- path: evidence/scenarios/replicator-worker-restart/result.json
+- path: evidence/scenarios/replicator-worker-restart/worker.log
+issues:
+- id: E2E-REPLICATOR-PARTITION-PRESERVATION-001
+  category: data_mapping
+  severity: critical
+  summary: 目标 topic 未保留源 topic 分区，源 partition 1 的记录无法交付。
+  expected: source.orders 的两个 partition 应映射到 replica.source.orders 的相同 partition，order-1
+    和 order-2 都应保留 key/value/header。
+  actual: replica.source.orders 自动创建为单 partition；order-1 从源 partition 0 交付，order-2
+    位于源 partition 1 且未交付。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/replicator-byte-mapping/result.json
+  - evidence/scenarios/replicator-byte-mapping/source-output.txt
+  - evidence/scenarios/replicator-byte-mapping/output.txt
+  - evidence/environment/connect-worker.log
+  suggested_action: 在 Connector 建立/同步目标 topic 时按源 topic partition 数显式创建或扩展目标 topic，并在投递前保证目标
+    partition 可用。
+  scenario: replicator-byte-mapping
+- id: E2E-REPLICATOR-OFFSET-RECOVERY-001
+  category: offset_recovery
+  severity: critical
+  summary: Connector、Worker 或 Broker 重启后会从 earliest 重新消费并重复投递历史记录。
+  expected: 已成功交付的 source offset 应由 Kafka Connect 管理；重启后只继续新增记录。
+  actual: Connector 重启后 order-1 重复；Worker/Broker 恢复后 seq-1..seq-6 出现多轮重复。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/replicator-offset-recovery/result.json
+  - evidence/scenarios/replicator-offset-recovery/target-output.txt
+  - evidence/scenarios/replicator-worker-restart/result.json
+  - evidence/scenarios/replicator-worker-restart/output.txt
+  - evidence/scenarios/replicator-kafka-restart/result.json
+  - evidence/scenarios/replicator-kafka-restart/output.txt
+  suggested_action: 在 Task 启动时读取 SourceTaskContext 的已提交 source offset，并 seek 到 offset+1；不要仅依赖独立
+    KafkaConsumer group 的 auto.offset.reset。
+  scenario: replicator-offset-recovery
+- id: E2E-REPLICATOR-TASK-STARVATION-001
+  category: batching
+  severity: critical
+  summary: 同一 Task 的一个不可投递 partition 阻塞了另一个有效 partition 的批量复制。
+  expected: source.batch 的 batch-1..batch-20 应全部交付且各出现一次。
+  actual: source.batch 有 20 条输入，replica.source.batch 为 0 条；task 1 同时负责 source.orders-1
+    和 source.batch-0，前者无法写入缺失目标 partition 后后者没有推进。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/replicator-batch-twenty/result.json
+  - evidence/scenarios/replicator-batch-twenty/source-output.txt
+  - evidence/scenarios/replicator-batch-twenty/output.txt
+  - evidence/scenarios/replicator-task-assignment/task-assignment.log
+  - evidence/environment/connect-worker.log
+  suggested_action: 先修复目标 partition 建立；同时确保单条/单 partition 的异步发送阻塞不会长期饿死同一 poll 批次中的其他
+    partition。
+  scenario: replicator-batch-twenty
+project_fingerprint: 48aa801f6bf9850aed39b369a0a0f47cc370b21e90b2caf24dafc72aa6aa4395

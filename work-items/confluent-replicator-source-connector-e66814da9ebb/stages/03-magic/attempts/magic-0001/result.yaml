@@ -1,0 +1,44 @@
+schema_version: 1
+work_item_id: confluent-replicator-source-connector-e66814da9ebb
+attempt_id: magic-0001
+stage: magic
+status: SUCCEEDED
+started_at: '2026-10-06T06:48:16.334821Z'
+finished_at: '2026-10-06T07:12:40.565858Z'
+summary: 源码恢复、包迁移、依赖收敛、基线迁移和干净 Maven 构建均已完成。
+outputs:
+- path: outputs/analysis/compatibility.yaml
+  sha256: 689a05ff2f5d84937720ae59f5eda38ba65db3c925365ed33b0f21561051c48d
+- path: outputs/analysis/component-map.yaml
+  sha256: 27db0899e2cae384742d5bfd893d536047836aa4c4eb1e62fe4eed8613fee2c1
+- path: outputs/analysis/decompilation.yaml
+  sha256: 487fa08c291be7bb753b6d40b02be2851cb09bc5799fc1a13a24f77a9a31fa0a
+- path: outputs/analysis/dependencies.yaml
+  sha256: 48fd7a7c554f6571da29c752af088cf351e7f5a48601163ee654da2367bbe285
+- path: outputs/build-summary.yaml
+  sha256: 160379a4280b3237ab1a3b67e3b5b9c14e0215a2bc054a4a7c0eae0431a002e2
+- path: outputs/e2e-migration.yaml
+  sha256: 0d5ac63da61a1564c0aac59fb841fd39c055e7c19dfcf7f9fbfca769a2bf49bb
+- path: outputs/magic-summary.yaml
+  sha256: 30b2f0a9d9cd23d70825cd389e54fdc8648170a353791efc84beeb7c8c9010c5
+- path: outputs/project-fingerprint.txt
+  sha256: b1b40cc9392c1d5984306f53ba90f137c82f43c0c227f89a4fc758f4210dab90
+- path: outputs/project-manifest.yaml
+  sha256: a69ddbc8ac2f77014424ddf0307a4633e8bcbd0c80fc4fff40483beae0bffda9
+evidence:
+- path: evidence/build/distribution-contents.txt
+- path: evidence/build/maven.log
+- path: evidence/build/openrewrite.log
+- path: evidence/build/rewrite.yml
+- path: evidence/build/test.log
+- path: evidence/compatibility/package-migration.txt
+- path: evidence/decompilation/connect-replicator.txt
+- path: evidence/decompilation/replicator-common.txt
+- path: evidence/decompilation/replicator-rest-extension.txt
+- path: evidence/decompilation/timestamp-interceptor.txt
+- path: evidence/dependencies/public-dependencies.txt
+- path: evidence/e2e/migration.txt
+- path: evidence/source-verification.yaml
+- path: evidence/static/component-map.txt
+issues: []
+project_fingerprint: 48aa801f6bf9850aed39b369a0a0f47cc370b21e90b2caf24dafc72aa6aa4395

@@ -1,0 +1,962 @@
+===> User
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+===> Setting default values of environment variables if not already set.
+CLUSTER_ID not set. Setting it to default value: "5L6g3nShT-eMCtK--X86sw"
+===> Configuring ...
+Running in KRaft mode...
+===> Launching ... 
+===> Using provided cluster id 5L6g3nShT-eMCtK--X86sw ...
+[2026-10-06 08:25:47,074] INFO Registered kafka:type=kafka.Log4jController MBean (kafka.utils.Log4jControllerRegistration$)
+[2026-10-06 08:25:47,099] INFO Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation (org.apache.zookeeper.common.X509Util)
+[2026-10-06 08:25:47,142] INFO Registered signal handlers for TERM, INT, HUP (org.apache.kafka.common.utils.LoggingSignalHandler)
+[2026-10-06 08:25:47,142] INFO [ControllerServer id=1] Starting controller (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,223] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-06 08:25:47,232] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(CONTROLLER) (kafka.network.SocketServer)
+[2026-10-06 08:25:47,233] INFO CONTROLLER: resolved wildcard host to broker (org.apache.kafka.metadata.ListenerInfo)
+[2026-10-06 08:25:47,234] INFO authorizerStart completed for endpoint CONTROLLER. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-06 08:25:47,235] INFO [SharedServer id=1] Starting SharedServer (kafka.server.SharedServer)
+[2026-10-06 08:25:47,262] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:25:47,263] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Reloading from producer snapshot and rebuilding producer state from offset 0 (kafka.log.UnifiedLog$)
+[2026-10-06 08:25:47,263] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Producer state recovery took 0ms for snapshot load and 0ms for segment recovery from offset 0 (kafka.log.UnifiedLog$)
+[2026-10-06 08:25:47,268] INFO Initialized snapshots with IDs SortedSet() from /tmp/kafka-logs/__cluster_metadata-0 (kafka.raft.KafkaMetadataLog$)
+[2026-10-06 08:25:47,271] INFO [raft-expiration-reaper]: Starting (kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)
+[2026-10-06 08:25:47,273] INFO [RaftManager id=1] Reading KRaft snapshot and log as part of the initialization (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-06 08:25:47,275] INFO [RaftManager id=1] Starting voters are VoterSet(voters={1=VoterNode(voterKey=ReplicaKey(id=1, directoryId=Optional.empty), listeners=Endpoints(endpoints={ListenerName(CONTROLLER)=broker/192.168.164.2:9093}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:0])}) (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-06 08:25:47,275] INFO [RaftManager id=1] Starting request manager with static voters: [broker:9093 (id: 1 rack: null)] (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-06 08:25:47,277] INFO [RaftManager id=1] Attempting durable transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1604, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+[2026-10-06 08:25:47,293] INFO [RaftManager id=1] Completed transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1604, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+[2026-10-06 08:25:47,294] INFO [RaftManager id=1] Attempting durable transition to CandidateState(localId=1, localDirectoryId=LHeS5UOOBKv_tblwsexbRg,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@5b7a5baa}, highWatermark=Optional.empty, electionTimeoutMs=1427) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1604, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+[2026-10-06 08:25:47,300] INFO [RaftManager id=1] Completed transition to CandidateState(localId=1, localDirectoryId=LHeS5UOOBKv_tblwsexbRg,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@5b7a5baa}, highWatermark=Optional.empty, electionTimeoutMs=1427) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1604, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+[2026-10-06 08:25:47,301] INFO [RaftManager id=1] Attempting durable transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[LHeS5UOOBKv_tblwsexbRg]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=LHeS5UOOBKv_tblwsexbRg,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@5b7a5baa}, highWatermark=Optional.empty, electionTimeoutMs=1427) (org.apache.kafka.raft.QuorumState)
+[2026-10-06 08:25:47,307] INFO [RaftManager id=1] Completed transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[LHeS5UOOBKv_tblwsexbRg]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=LHeS5UOOBKv_tblwsexbRg,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@5b7a5baa}, highWatermark=Optional.empty, electionTimeoutMs=1427) (org.apache.kafka.raft.QuorumState)
+[2026-10-06 08:25:47,323] INFO [kafka-1-raft-outbound-request-thread]: Starting (org.apache.kafka.raft.KafkaNetworkChannel$SendThread)
+[2026-10-06 08:25:47,323] INFO [kafka-1-raft-io-thread]: Starting (org.apache.kafka.raft.KafkaRaftClientDriver)
+[2026-10-06 08:25:47,329] INFO [MetadataLoader id=1] initializeNewPublishers: the loader is still catching up because we still don't know the high water mark yet. (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,329] INFO [ControllerServer id=1] Waiting for controller quorum voters future (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,330] INFO [ControllerServer id=1] Finished waiting for controller quorum voters future (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,335] INFO [RaftManager id=1] High watermark set to LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)]) for the first time for epoch 1 based on indexOfHw 0 and voters [ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional[LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)])], lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)] (org.apache.kafka.raft.LeaderState)
+[2026-10-06 08:25:47,338] INFO [controller-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-06 08:25:47,339] INFO [controller-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-06 08:25:47,339] INFO [controller-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-06 08:25:47,340] INFO [controller-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-06 08:25:47,344] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,346] INFO [ControllerServer id=1] Waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,346] INFO [ControllerServer id=1] Finished waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,346] INFO [MetadataLoader id=1] initializeNewPublishers: The loader is still catching up because we have loaded up to offset -1, but the high water mark is 1 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,347] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+[2026-10-06 08:25:47,347] INFO [RaftManager id=1] Registered the listener org.apache.kafka.image.loader.MetadataLoader@1086664310 (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-06 08:25:47,347] INFO [RaftManager id=1] Registered the listener org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@359663802 (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-06 08:25:47,348] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.image.loader.MetadataLoader@1086664310 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-06 08:25:47,348] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@359663802 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-06 08:25:47,349] INFO [MetadataLoader id=1] maybePublishMetadata(LOG_DELTA): The loader is still catching up because we have not loaded a controller record as of offset 0 and high water mark is 1 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,349] INFO Awaiting socket connections on 0.0.0.0:9093. (kafka.network.DataPlaneAcceptor)
+[2026-10-06 08:25:47,353] INFO [controller-1-to-controller-registration-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,354] INFO [ControllerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,354] INFO [ControllerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,354] INFO [ControllerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,354] INFO [ControllerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+[2026-10-06 08:25:47,354] INFO [controller-1-to-controller-registration-channel-manager]: Recorded new KRaft controller, from now on will use node broker:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,354] INFO [ControllerRegistrationManager id=1 incarnation=WChU_eV-Sxix65RXHLlerA] initialized channel manager. (kafka.server.ControllerRegistrationManager)
+[2026-10-06 08:25:47,355] INFO [BrokerServer id=1] Transition from SHUTDOWN to STARTING (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,355] INFO [ControllerRegistrationManager id=1 incarnation=WChU_eV-Sxix65RXHLlerA] maybeSendControllerRegistration: cannot register yet because the metadata.version is still 3.0-IV1, which does not support KIP-919 controller registration. (kafka.server.ControllerRegistrationManager)
+[2026-10-06 08:25:47,355] INFO [BrokerServer id=1] Starting broker (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,360] INFO [broker-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-06 08:25:47,360] INFO [broker-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-06 08:25:47,360] INFO [broker-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-06 08:25:47,360] INFO [broker-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-06 08:25:47,368] INFO [BrokerServer id=1] Waiting for controller quorum voters future (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,368] INFO [BrokerServer id=1] Finished waiting for controller quorum voters future (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,381] INFO [broker-1-to-controller-forwarding-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,383] INFO [broker-1-to-controller-forwarding-channel-manager]: Recorded new KRaft controller, from now on will use node broker:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,384] INFO [client-metrics-reaper]: Starting (org.apache.kafka.server.util.timer.SystemTimerReaper$Reaper)
+[2026-10-06 08:25:47,386] INFO [MetadataLoader id=1] maybePublishMetadata(LOG_DELTA): The loader finished catching up to the current high water mark of 5 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,387] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing SnapshotGenerator with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,387] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing KRaftMetadataCachePublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,387] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing FeaturesPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,387] INFO [ControllerServer id=1] Loaded new metadata Features(metadataVersion=3.9-IV0, finalizedFeatures={metadata.version=21}, finalizedFeaturesEpoch=4). (org.apache.kafka.metadata.publisher.FeaturesPublisher)
+[2026-10-06 08:25:47,387] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationsPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,387] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationManager with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,387] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicConfigPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,388] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicClientQuotaPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,389] INFO [ControllerRegistrationManager id=1 incarnation=WChU_eV-Sxix65RXHLlerA] sendControllerRegistration: attempting to send ControllerRegistrationRequestData(controllerId=1, incarnationId=WChU_eV-Sxix65RXHLlerA, zkMigrationReady=false, listeners=[Listener(name='CONTROLLER', host='broker', port=9093, securityProtocol=0)], features=[Feature(name='kraft.version', minSupportedVersion=0, maxSupportedVersion=1), Feature(name='metadata.version', minSupportedVersion=1, maxSupportedVersion=21)]) (kafka.server.ControllerRegistrationManager)
+[2026-10-06 08:25:47,389] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ScramPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,390] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DelegationTokenPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,390] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerMetadataMetricsPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,391] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing AclPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,406] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-06 08:25:47,408] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(PLAINTEXT) (kafka.network.SocketServer)
+[2026-10-06 08:25:47,410] INFO [broker-1-to-controller-alter-partition-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,411] INFO [broker-1-to-controller-alter-partition-channel-manager]: Recorded new KRaft controller, from now on will use node broker:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,413] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,413] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Recorded new KRaft controller, from now on will use node broker:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,415] INFO [ExpirationReaper-1-Produce]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,415] INFO [ExpirationReaper-1-Fetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,416] INFO [ExpirationReaper-1-DeleteRecords]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,417] INFO [ExpirationReaper-1-ElectLeader]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,418] INFO [ExpirationReaper-1-RemoteFetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,424] INFO [ExpirationReaper-1-Heartbeat]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,425] INFO [ExpirationReaper-1-Rebalance]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,430] INFO Unable to read the broker epoch in /tmp/kafka-logs. (kafka.log.LogManager)
+[2026-10-06 08:25:47,430] INFO [broker-1-to-controller-heartbeat-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,430] INFO [broker-1-to-controller-heartbeat-channel-manager]: Recorded new KRaft controller, from now on will use node broker:9093 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-06 08:25:47,432] INFO [BrokerLifecycleManager id=1] Incarnation NvxgOFmDRSym7ok-eRhDSg of broker 1 in cluster 5L6g3nShT-eMCtK--X86sw is now STARTING. (kafka.server.BrokerLifecycleManager)
+[2026-10-06 08:25:47,434] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-06 08:25:47,440] INFO [BrokerServer id=1] Waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,441] INFO [BrokerServer id=1] Finished waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,441] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing MetadataVersionPublisher(id=1) with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,441] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerMetadataPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,441] INFO [BrokerServer id=1] Waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,442] INFO [BrokerMetadataPublisher id=1] Publishing initial metadata at offset OffsetAndEpoch(offset=4, epoch=1) with metadata.version 3.9-IV0. (kafka.server.metadata.BrokerMetadataPublisher)
+[2026-10-06 08:25:47,443] INFO Loading logs from log dirs ArrayBuffer(/tmp/kafka-logs) (kafka.log.LogManager)
+[2026-10-06 08:25:47,446] INFO No logs found to be loaded in /tmp/kafka-logs (kafka.log.LogManager)
+[2026-10-06 08:25:47,452] INFO [ControllerRegistrationManager id=1 incarnation=WChU_eV-Sxix65RXHLlerA] RegistrationResponseHandler: controller acknowledged ControllerRegistrationRequest. (kafka.server.ControllerRegistrationManager)
+[2026-10-06 08:25:47,453] INFO Loaded 0 logs in 9ms (kafka.log.LogManager)
+[2026-10-06 08:25:47,453] INFO [BrokerLifecycleManager id=1] Successfully registered broker 1 with broker epoch 6 (kafka.server.BrokerLifecycleManager)
+[2026-10-06 08:25:47,453] INFO Starting log cleanup with a period of 300000 ms. (kafka.log.LogManager)
+[2026-10-06 08:25:47,454] INFO Starting log flusher with a default period of 9223372036854775807 ms. (kafka.log.LogManager)
+[2026-10-06 08:25:47,517] INFO [kafka-log-cleaner-thread-0]: Starting (kafka.log.LogCleaner$CleanerThread)
+[2026-10-06 08:25:47,518] INFO [LogDirFailureHandler]: Starting (kafka.server.ReplicaManager$LogDirFailureHandler)
+[2026-10-06 08:25:47,519] INFO [AddPartitionsToTxnSenderThread-1]: Starting (kafka.server.AddPartitionsToTxnManager)
+[2026-10-06 08:25:47,520] INFO [GroupCoordinator 1]: Starting up. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:25:47,521] INFO [GroupCoordinator 1]: Startup complete. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:25:47,521] INFO [TransactionCoordinator id=1] Starting up. (kafka.coordinator.transaction.TransactionCoordinator)
+[2026-10-06 08:25:47,522] INFO [TxnMarkerSenderThread-1]: Starting (kafka.coordinator.transaction.TransactionMarkerChannelManager)
+[2026-10-06 08:25:47,522] INFO [TransactionCoordinator id=1] Startup complete. (kafka.coordinator.transaction.TransactionCoordinator)
+[2026-10-06 08:25:47,524] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerRegistrationTracker(id=1) with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-06 08:25:47,525] INFO [ControllerRegistrationManager id=1 incarnation=WChU_eV-Sxix65RXHLlerA] Our registration has been persisted to the metadata log. (kafka.server.ControllerRegistrationManager)
+[2026-10-06 08:25:47,534] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (kafka.server.BrokerLifecycleManager)
+[2026-10-06 08:25:47,534] INFO [BrokerServer id=1] Finished waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,534] INFO [BrokerServer id=1] Waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,534] INFO [BrokerServer id=1] Finished waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,537] INFO KafkaConfig values: 
+	advertised.listeners = PLAINTEXT://broker:9092
+	alter.config.policy.class.name = null
+	alter.log.dirs.replication.quota.window.num = 11
+	alter.log.dirs.replication.quota.window.size.seconds = 1
+	authorizer.class.name = 
+	auto.create.topics.enable = false
+	auto.include.jmx.reporter = true
+	auto.leader.rebalance.enable = true
+	background.threads = 10
+	broker.heartbeat.interval.ms = 2000
+	broker.id = 1
+	broker.id.generation.enable = true
+	broker.rack = null
+	broker.session.timeout.ms = 9000
+	client.quota.callback.class = null
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = producer
+	compression.zstd.level = 3
+	connection.failed.authentication.delay.ms = 100
+	connections.max.idle.ms = 600000
+	connections.max.reauth.ms = 0
+	control.plane.listener.name = null
+	controlled.shutdown.enable = true
+	controlled.shutdown.max.retries = 3
+	controlled.shutdown.retry.backoff.ms = 5000
+	controller.listener.names = CONTROLLER
+	controller.quorum.append.linger.ms = 25
+	controller.quorum.bootstrap.servers = []
+	controller.quorum.election.backoff.max.ms = 1000
+	controller.quorum.election.timeout.ms = 1000
+	controller.quorum.fetch.timeout.ms = 2000
+	controller.quorum.request.timeout.ms = 2000
+	controller.quorum.retry.backoff.ms = 20
+	controller.quorum.voters = [1@broker:9093]
+	controller.quota.window.num = 11
+	controller.quota.window.size.seconds = 1
+	controller.socket.timeout.ms = 30000
+	create.topic.policy.class.name = null
+	default.replication.factor = 1
+	delegation.token.expiry.check.interval.ms = 3600000
+	delegation.token.expiry.time.ms = 86400000
+	delegation.token.master.key = null
+	delegation.token.max.lifetime.ms = 604800000
+	delegation.token.secret.key = null
+	delete.records.purgatory.purge.interval.requests = 1
+	delete.topic.enable = true
+	early.start.listeners = null
+	eligible.leader.replicas.enable = false
+	fetch.max.bytes = 57671680
+	fetch.purgatory.purge.interval.requests = 1000
+	group.consumer.assignors = [org.apache.kafka.coordinator.group.assignor.UniformAssignor, org.apache.kafka.coordinator.group.assignor.RangeAssignor]
+	group.consumer.heartbeat.interval.ms = 5000
+	group.consumer.max.heartbeat.interval.ms = 15000
+	group.consumer.max.session.timeout.ms = 60000
+	group.consumer.max.size = 2147483647
+	group.consumer.migration.policy = disabled
+	group.consumer.min.heartbeat.interval.ms = 5000
+	group.consumer.min.session.timeout.ms = 45000
+	group.consumer.session.timeout.ms = 45000
+	group.coordinator.append.linger.ms = 10
+	group.coordinator.new.enable = false
+	group.coordinator.rebalance.protocols = [classic]
+	group.coordinator.threads = 1
+	group.initial.rebalance.delay.ms = 0
+	group.max.session.timeout.ms = 1800000
+	group.max.size = 2147483647
+	group.min.session.timeout.ms = 6000
+	group.share.delivery.count.limit = 5
+	group.share.enable = false
+	group.share.heartbeat.interval.ms = 5000
+	group.share.max.groups = 10
+	group.share.max.heartbeat.interval.ms = 15000
+	group.share.max.record.lock.duration.ms = 60000
+	group.share.max.session.timeout.ms = 60000
+	group.share.max.size = 200
+	group.share.min.heartbeat.interval.ms = 5000
+	group.share.min.record.lock.duration.ms = 15000
+	group.share.min.session.timeout.ms = 45000
+	group.share.partition.max.record.locks = 200
+	group.share.record.lock.duration.ms = 30000
+	group.share.session.timeout.ms = 45000
+	initial.broker.registration.timeout.ms = 60000
+	inter.broker.listener.name = null
+	inter.broker.protocol.version = 3.9-IV0
+	kafka.metrics.polling.interval.secs = 10
+	kafka.metrics.reporters = []
+	leader.imbalance.check.interval.seconds = 300
+	leader.imbalance.per.broker.percentage = 10
+	listener.security.protocol.map = CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+	listeners = PLAINTEXT://:9092,CONTROLLER://:9093
+	log.cleaner.backoff.ms = 15000
+	log.cleaner.dedupe.buffer.size = 134217728
+	log.cleaner.delete.retention.ms = 86400000
+	log.cleaner.enable = true
+	log.cleaner.io.buffer.load.factor = 0.9
+	log.cleaner.io.buffer.size = 524288
+	log.cleaner.io.max.bytes.per.second = 1.7976931348623157E308
+	log.cleaner.max.compaction.lag.ms = 9223372036854775807
+	log.cleaner.min.cleanable.ratio = 0.5
+	log.cleaner.min.compaction.lag.ms = 0
+	log.cleaner.threads = 1
+	log.cleanup.policy = [delete]
+	log.dir = /tmp/kafka-logs
+	log.dir.failure.timeout.ms = 30000
+	log.dirs = null
+	log.flush.interval.messages = 9223372036854775807
+	log.flush.interval.ms = null
+	log.flush.offset.checkpoint.interval.ms = 60000
+	log.flush.scheduler.interval.ms = 9223372036854775807
+	log.flush.start.offset.checkpoint.interval.ms = 60000
+	log.index.interval.bytes = 4096
+	log.index.size.max.bytes = 10485760
+	log.initial.task.delay.ms = 30000
+	log.local.retention.bytes = -2
+	log.local.retention.ms = -2
+	log.message.downconversion.enable = true
+	log.message.format.version = 3.0-IV1
+	log.message.timestamp.after.max.ms = 9223372036854775807
+	log.message.timestamp.before.max.ms = 9223372036854775807
+	log.message.timestamp.difference.max.ms = 9223372036854775807
+	log.message.timestamp.type = CreateTime
+	log.preallocate = false
+	log.retention.bytes = -1
+	log.retention.check.interval.ms = 300000
+	log.retention.hours = 168
+	log.retention.minutes = null
+	log.retention.ms = null
+	log.roll.hours = 168
+	log.roll.jitter.hours = 0
+	log.roll.jitter.ms = null
+	log.roll.ms = null
+	log.segment.bytes = 1073741824
+	log.segment.delete.delay.ms = 60000
+	max.connection.creation.rate = 2147483647
+	max.connections = 2147483647
+	max.connections.per.ip = 2147483647
+	max.connections.per.ip.overrides = 
+	max.incremental.fetch.session.cache.slots = 1000
+	max.request.partition.size.limit = 2000
+	message.max.bytes = 1048588
+	metadata.log.dir = null
+	metadata.log.max.record.bytes.between.snapshots = 20971520
+	metadata.log.max.snapshot.interval.ms = 3600000
+	metadata.log.segment.bytes = 1073741824
+	metadata.log.segment.min.bytes = 8388608
+	metadata.log.segment.ms = 604800000
+	metadata.max.idle.interval.ms = 500
+	metadata.max.retention.bytes = 104857600
+	metadata.max.retention.ms = 604800000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	min.insync.replicas = 1
+	node.id = 1
+	num.io.threads = 8
+	num.network.threads = 3
+	num.partitions = 1
+	num.recovery.threads.per.data.dir = 1
+	num.replica.alter.log.dirs.threads = null
+	num.replica.fetchers = 1
+	offset.metadata.max.bytes = 4096
+	offsets.commit.required.acks = -1
+	offsets.commit.timeout.ms = 5000
+	offsets.load.buffer.size = 5242880
+	offsets.retention.check.interval.ms = 600000
+	offsets.retention.minutes = 10080
+	offsets.topic.compression.codec = 0
+	offsets.topic.num.partitions = 50
+	offsets.topic.replication.factor = 1
+	offsets.topic.segment.bytes = 104857600
+	password.encoder.cipher.algorithm = AES/CBC/PKCS5Padding
+	password.encoder.iterations = 4096
+	password.encoder.key.length = 128
+	password.encoder.keyfactory.algorithm = null
+	password.encoder.old.secret = null
+	password.encoder.secret = null
+	principal.builder.class = class org.apache.kafka.common.security.authenticator.DefaultKafkaPrincipalBuilder
+	process.roles = [broker, controller]
+	producer.id.expiration.check.interval.ms = 600000
+	producer.id.expiration.ms = 86400000
+	producer.purgatory.purge.interval.requests = 1000
+	queued.max.request.bytes = -1
+	queued.max.requests = 500
+	quota.window.num = 11
+	quota.window.size.seconds = 1
+	remote.fetch.max.wait.ms = 500
+	remote.log.index.file.cache.total.size.bytes = 1073741824
+	remote.log.manager.copier.thread.pool.size = -1
+	remote.log.manager.copy.max.bytes.per.second = 9223372036854775807
+	remote.log.manager.copy.quota.window.num = 11
+	remote.log.manager.copy.quota.window.size.seconds = 1
+	remote.log.manager.expiration.thread.pool.size = -1
+	remote.log.manager.fetch.max.bytes.per.second = 9223372036854775807
+	remote.log.manager.fetch.quota.window.num = 11
+	remote.log.manager.fetch.quota.window.size.seconds = 1
+	remote.log.manager.task.interval.ms = 30000
+	remote.log.manager.task.retry.backoff.max.ms = 30000
+	remote.log.manager.task.retry.backoff.ms = 500
+	remote.log.manager.task.retry.jitter = 0.2
+	remote.log.manager.thread.pool.size = 10
+	remote.log.metadata.custom.metadata.max.bytes = 128
+	remote.log.metadata.manager.class.name = org.apache.kafka.server.log.remote.metadata.storage.TopicBasedRemoteLogMetadataManager
+	remote.log.metadata.manager.class.path = null
+	remote.log.metadata.manager.impl.prefix = rlmm.config.
+	remote.log.metadata.manager.listener.name = null
+	remote.log.reader.max.pending.tasks = 100
+	remote.log.reader.threads = 10
+	remote.log.storage.manager.class.name = null
+	remote.log.storage.manager.class.path = null
+	remote.log.storage.manager.impl.prefix = rsm.config.
+	remote.log.storage.system.enable = false
+	replica.fetch.backoff.ms = 1000
+	replica.fetch.max.bytes = 1048576
+	replica.fetch.min.bytes = 1
+	replica.fetch.response.max.bytes = 10485760
+	replica.fetch.wait.max.ms = 500
+	replica.high.watermark.checkpoint.interval.ms = 5000
+	replica.lag.time.max.ms = 30000
+	replica.selector.class = null
+	replica.socket.receive.buffer.bytes = 65536
+	replica.socket.timeout.ms = 30000
+	replication.quota.window.num = 11
+	replication.quota.window.size.seconds = 1
+	request.timeout.ms = 30000
+	reserved.broker.max.id = 1000
+	sasl.client.callback.handler.class = null
+	sasl.enabled.mechanisms = [GSSAPI]
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.principal.to.local.rules = [DEFAULT]
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism.controller.protocol = GSSAPI
+	sasl.mechanism.inter.broker.protocol = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	sasl.server.callback.handler.class = null
+	sasl.server.max.receive.size = 524288
+	security.inter.broker.protocol = PLAINTEXT
+	security.providers = null
+	server.max.startup.time.ms = 9223372036854775807
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	socket.listen.backlog.size = 50
+	socket.receive.buffer.bytes = 102400
+	socket.request.max.bytes = 104857600
+	socket.send.buffer.bytes = 102400
+	ssl.allow.dn.changes = false
+	ssl.allow.san.changes = false
+	ssl.cipher.suites = []
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.principal.mapping.rules = DEFAULT
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	telemetry.max.bytes = 1048576
+	transaction.abort.timed.out.transaction.cleanup.interval.ms = 10000
+	transaction.max.timeout.ms = 900000
+	transaction.partition.verification.enable = true
+	transaction.remove.expired.transaction.cleanup.interval.ms = 3600000
+	transaction.state.log.load.buffer.size = 5242880
+	transaction.state.log.min.isr = 1
+	transaction.state.log.num.partitions = 50
+	transaction.state.log.replication.factor = 1
+	transaction.state.log.segment.bytes = 104857600
+	transactional.id.expiration.ms = 604800000
+	unclean.leader.election.enable = false
+	unclean.leader.election.interval.ms = 300000
+	unstable.api.versions.enable = false
+	unstable.feature.versions.enable = false
+	zookeeper.clientCnxnSocket = null
+	zookeeper.connect = null
+	zookeeper.connection.timeout.ms = null
+	zookeeper.max.in.flight.requests = 10
+	zookeeper.metadata.migration.enable = false
+	zookeeper.metadata.migration.min.batch.size = 200
+	zookeeper.session.timeout.ms = 18000
+	zookeeper.set.acl = false
+	zookeeper.ssl.cipher.suites = null
+	zookeeper.ssl.client.enable = false
+	zookeeper.ssl.crl.enable = false
+	zookeeper.ssl.enabled.protocols = null
+	zookeeper.ssl.endpoint.identification.algorithm = HTTPS
+	zookeeper.ssl.keystore.location = null
+	zookeeper.ssl.keystore.password = null
+	zookeeper.ssl.keystore.type = null
+	zookeeper.ssl.ocsp.enable = false
+	zookeeper.ssl.protocol = TLSv1.2
+	zookeeper.ssl.truststore.location = null
+	zookeeper.ssl.truststore.password = null
+	zookeeper.ssl.truststore.type = null
+ (kafka.server.KafkaConfig)
+[2026-10-06 08:25:47,540] INFO [BrokerServer id=1] Waiting for the broker to be unfenced (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,576] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (kafka.server.BrokerLifecycleManager)
+[2026-10-06 08:25:47,576] INFO [BrokerServer id=1] Finished waiting for the broker to be unfenced (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,577] INFO authorizerStart completed for endpoint PLAINTEXT. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-06 08:25:47,578] INFO [SocketServer listenerType=BROKER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+[2026-10-06 08:25:47,578] INFO Awaiting socket connections on 0.0.0.0:9092. (kafka.network.DataPlaneAcceptor)
+[2026-10-06 08:25:47,579] INFO [BrokerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,579] INFO [BrokerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,579] INFO [BrokerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,579] INFO [BrokerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,579] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)
+[2026-10-06 08:25:47,579] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-06 08:25:47,579] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-06 08:25:47,579] INFO Kafka startTimeMs: 1791275147579 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-06 08:25:47,580] INFO [KafkaRaftServer nodeId=1] Kafka Server started (kafka.server.KafkaRaftServer)
+[2026-10-06 08:26:16,702] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(_cf2_e2e0002_connect_offsets-7, _cf2_e2e0002_connect_offsets-5, _cf2_e2e0002_connect_offsets-3, _cf2_e2e0002_connect_offsets-1, _cf2_e2e0002_connect_offsets-23, _cf2_e2e0002_connect_offsets-21, _cf2_e2e0002_connect_offsets-19, _cf2_e2e0002_connect_offsets-17, _cf2_e2e0002_connect_offsets-15, _cf2_e2e0002_connect_offsets-13, _cf2_e2e0002_connect_offsets-11, _cf2_e2e0002_connect_offsets-9, _cf2_e2e0002_connect_offsets-8, _cf2_e2e0002_connect_offsets-6, _cf2_e2e0002_connect_offsets-4, _cf2_e2e0002_connect_offsets-2, _cf2_e2e0002_connect_offsets-0, _cf2_e2e0002_connect_offsets-24, _cf2_e2e0002_connect_offsets-22, _cf2_e2e0002_connect_offsets-20, _cf2_e2e0002_connect_offsets-18, _cf2_e2e0002_connect_offsets-16, _cf2_e2e0002_connect_offsets-14, _cf2_e2e0002_connect_offsets-12, _cf2_e2e0002_connect_offsets-10) (kafka.server.ReplicaFetcherManager)
+[2026-10-06 08:26:16,726] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-7, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,729] INFO Created log for partition _cf2_e2e0002_connect_offsets-7 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-7 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,732] INFO [Partition _cf2_e2e0002_connect_offsets-7 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-7 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,733] INFO [Partition _cf2_e2e0002_connect_offsets-7 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-7 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,749] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-5, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,749] INFO Created log for partition _cf2_e2e0002_connect_offsets-5 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-5 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,749] INFO [Partition _cf2_e2e0002_connect_offsets-5 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-5 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,749] INFO [Partition _cf2_e2e0002_connect_offsets-5 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-5 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,765] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,767] INFO Created log for partition _cf2_e2e0002_connect_offsets-3 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-3 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,767] INFO [Partition _cf2_e2e0002_connect_offsets-3 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-3 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,767] INFO [Partition _cf2_e2e0002_connect_offsets-3 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,787] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,789] INFO Created log for partition _cf2_e2e0002_connect_offsets-1 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-1 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,790] INFO [Partition _cf2_e2e0002_connect_offsets-1 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-1 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,790] INFO [Partition _cf2_e2e0002_connect_offsets-1 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,808] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-23, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,808] INFO Created log for partition _cf2_e2e0002_connect_offsets-23 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-23 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,809] INFO [Partition _cf2_e2e0002_connect_offsets-23 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-23 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,810] INFO [Partition _cf2_e2e0002_connect_offsets-23 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-23 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,822] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-21, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,824] INFO Created log for partition _cf2_e2e0002_connect_offsets-21 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-21 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,824] INFO [Partition _cf2_e2e0002_connect_offsets-21 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-21 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,824] INFO [Partition _cf2_e2e0002_connect_offsets-21 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-21 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,834] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-19, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,835] INFO Created log for partition _cf2_e2e0002_connect_offsets-19 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-19 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,835] INFO [Partition _cf2_e2e0002_connect_offsets-19 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-19 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,835] INFO [Partition _cf2_e2e0002_connect_offsets-19 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-19 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,846] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-17, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,847] INFO Created log for partition _cf2_e2e0002_connect_offsets-17 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-17 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,847] INFO [Partition _cf2_e2e0002_connect_offsets-17 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-17 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,847] INFO [Partition _cf2_e2e0002_connect_offsets-17 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-17 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,862] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-15, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,863] INFO Created log for partition _cf2_e2e0002_connect_offsets-15 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-15 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,864] INFO [Partition _cf2_e2e0002_connect_offsets-15 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-15 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,864] INFO [Partition _cf2_e2e0002_connect_offsets-15 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-15 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,880] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-13, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,880] INFO Created log for partition _cf2_e2e0002_connect_offsets-13 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-13 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,881] INFO [Partition _cf2_e2e0002_connect_offsets-13 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-13 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,881] INFO [Partition _cf2_e2e0002_connect_offsets-13 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-13 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,891] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-11, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,892] INFO Created log for partition _cf2_e2e0002_connect_offsets-11 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-11 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,892] INFO [Partition _cf2_e2e0002_connect_offsets-11 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-11 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,892] INFO [Partition _cf2_e2e0002_connect_offsets-11 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-11 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,904] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-9, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,905] INFO Created log for partition _cf2_e2e0002_connect_offsets-9 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-9 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,906] INFO [Partition _cf2_e2e0002_connect_offsets-9 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-9 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,906] INFO [Partition _cf2_e2e0002_connect_offsets-9 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-9 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,916] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-8, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,917] INFO Created log for partition _cf2_e2e0002_connect_offsets-8 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-8 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,917] INFO [Partition _cf2_e2e0002_connect_offsets-8 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-8 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,917] INFO [Partition _cf2_e2e0002_connect_offsets-8 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-8 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,929] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-6, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,930] INFO Created log for partition _cf2_e2e0002_connect_offsets-6 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-6 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,930] INFO [Partition _cf2_e2e0002_connect_offsets-6 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-6 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,930] INFO [Partition _cf2_e2e0002_connect_offsets-6 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-6 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,939] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,940] INFO Created log for partition _cf2_e2e0002_connect_offsets-4 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-4 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,940] INFO [Partition _cf2_e2e0002_connect_offsets-4 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-4 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,940] INFO [Partition _cf2_e2e0002_connect_offsets-4 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,949] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,951] INFO Created log for partition _cf2_e2e0002_connect_offsets-2 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-2 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,951] INFO [Partition _cf2_e2e0002_connect_offsets-2 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-2 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,952] INFO [Partition _cf2_e2e0002_connect_offsets-2 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,962] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,963] INFO Created log for partition _cf2_e2e0002_connect_offsets-0 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,963] INFO [Partition _cf2_e2e0002_connect_offsets-0 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,963] INFO [Partition _cf2_e2e0002_connect_offsets-0 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,973] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-24, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,974] INFO Created log for partition _cf2_e2e0002_connect_offsets-24 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-24 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,974] INFO [Partition _cf2_e2e0002_connect_offsets-24 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-24 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,974] INFO [Partition _cf2_e2e0002_connect_offsets-24 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-24 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,986] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-22, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,987] INFO Created log for partition _cf2_e2e0002_connect_offsets-22 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-22 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,987] INFO [Partition _cf2_e2e0002_connect_offsets-22 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-22 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,987] INFO [Partition _cf2_e2e0002_connect_offsets-22 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-22 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,997] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-20, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:16,997] INFO Created log for partition _cf2_e2e0002_connect_offsets-20 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-20 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:16,997] INFO [Partition _cf2_e2e0002_connect_offsets-20 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-20 (kafka.cluster.Partition)
+[2026-10-06 08:26:16,997] INFO [Partition _cf2_e2e0002_connect_offsets-20 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-20 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,006] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-18, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,007] INFO Created log for partition _cf2_e2e0002_connect_offsets-18 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-18 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,007] INFO [Partition _cf2_e2e0002_connect_offsets-18 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-18 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,008] INFO [Partition _cf2_e2e0002_connect_offsets-18 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-18 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,018] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-16, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,018] INFO Created log for partition _cf2_e2e0002_connect_offsets-16 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-16 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,018] INFO [Partition _cf2_e2e0002_connect_offsets-16 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-16 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,018] INFO [Partition _cf2_e2e0002_connect_offsets-16 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-16 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,030] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-14, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,030] INFO Created log for partition _cf2_e2e0002_connect_offsets-14 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-14 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,031] INFO [Partition _cf2_e2e0002_connect_offsets-14 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-14 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,031] INFO [Partition _cf2_e2e0002_connect_offsets-14 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-14 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,038] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-12, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,038] INFO Created log for partition _cf2_e2e0002_connect_offsets-12 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-12 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,038] INFO [Partition _cf2_e2e0002_connect_offsets-12 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-12 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,038] INFO [Partition _cf2_e2e0002_connect_offsets-12 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-12 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,049] INFO [LogLoader partition=_cf2_e2e0002_connect_offsets-10, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,049] INFO Created log for partition _cf2_e2e0002_connect_offsets-10 in /tmp/kafka-logs/_cf2_e2e0002_connect_offsets-10 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,050] INFO [Partition _cf2_e2e0002_connect_offsets-10 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_offsets-10 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,050] INFO [Partition _cf2_e2e0002_connect_offsets-10 broker=1] Log loaded for partition _cf2_e2e0002_connect_offsets-10 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,057] INFO [DynamicConfigPublisher broker id=1] Updating topic _cf2_e2e0002_connect_offsets with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-06 08:26:17,278] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(_cf2_e2e0002_connect_status-0, _cf2_e2e0002_connect_status-2, _cf2_e2e0002_connect_status-1, _cf2_e2e0002_connect_status-4, _cf2_e2e0002_connect_status-3) (kafka.server.ReplicaFetcherManager)
+[2026-10-06 08:26:17,283] INFO [LogLoader partition=_cf2_e2e0002_connect_status-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,284] INFO Created log for partition _cf2_e2e0002_connect_status-0 in /tmp/kafka-logs/_cf2_e2e0002_connect_status-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,284] INFO [Partition _cf2_e2e0002_connect_status-0 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_status-0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,284] INFO [Partition _cf2_e2e0002_connect_status-0 broker=1] Log loaded for partition _cf2_e2e0002_connect_status-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,294] INFO [LogLoader partition=_cf2_e2e0002_connect_status-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,295] INFO Created log for partition _cf2_e2e0002_connect_status-2 in /tmp/kafka-logs/_cf2_e2e0002_connect_status-2 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,295] INFO [Partition _cf2_e2e0002_connect_status-2 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_status-2 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,296] INFO [Partition _cf2_e2e0002_connect_status-2 broker=1] Log loaded for partition _cf2_e2e0002_connect_status-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,309] INFO [LogLoader partition=_cf2_e2e0002_connect_status-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,310] INFO Created log for partition _cf2_e2e0002_connect_status-1 in /tmp/kafka-logs/_cf2_e2e0002_connect_status-1 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,310] INFO [Partition _cf2_e2e0002_connect_status-1 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_status-1 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,310] INFO [Partition _cf2_e2e0002_connect_status-1 broker=1] Log loaded for partition _cf2_e2e0002_connect_status-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,318] INFO [LogLoader partition=_cf2_e2e0002_connect_status-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,319] INFO Created log for partition _cf2_e2e0002_connect_status-4 in /tmp/kafka-logs/_cf2_e2e0002_connect_status-4 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,319] INFO [Partition _cf2_e2e0002_connect_status-4 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_status-4 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,319] INFO [Partition _cf2_e2e0002_connect_status-4 broker=1] Log loaded for partition _cf2_e2e0002_connect_status-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,327] INFO [LogLoader partition=_cf2_e2e0002_connect_status-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,328] INFO Created log for partition _cf2_e2e0002_connect_status-3 in /tmp/kafka-logs/_cf2_e2e0002_connect_status-3 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,328] INFO [Partition _cf2_e2e0002_connect_status-3 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_status-3 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,328] INFO [Partition _cf2_e2e0002_connect_status-3 broker=1] Log loaded for partition _cf2_e2e0002_connect_status-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,331] INFO [DynamicConfigPublisher broker id=1] Updating topic _cf2_e2e0002_connect_status with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-06 08:26:17,457] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(_cf2_e2e0002_connect_configs-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-06 08:26:17,461] INFO [LogLoader partition=_cf2_e2e0002_connect_configs-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,461] INFO Created log for partition _cf2_e2e0002_connect_configs-0 in /tmp/kafka-logs/_cf2_e2e0002_connect_configs-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-06 08:26:17,462] INFO [Partition _cf2_e2e0002_connect_configs-0 broker=1] No checkpointed highwatermark is found for partition _cf2_e2e0002_connect_configs-0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,462] INFO [Partition _cf2_e2e0002_connect_configs-0 broker=1] Log loaded for partition _cf2_e2e0002_connect_configs-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,470] INFO [DynamicConfigPublisher broker id=1] Updating topic _cf2_e2e0002_connect_configs with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-06 08:26:17,485] INFO Sent auto-creation request for Set(__consumer_offsets) to the active controller. (kafka.server.DefaultAutoTopicCreationManager)
+[2026-10-06 08:26:17,514] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(__consumer_offsets-13, __consumer_offsets-46, __consumer_offsets-9, __consumer_offsets-42, __consumer_offsets-21, __consumer_offsets-17, __consumer_offsets-30, __consumer_offsets-26, __consumer_offsets-5, __consumer_offsets-38, __consumer_offsets-1, __consumer_offsets-34, __consumer_offsets-16, __consumer_offsets-45, __consumer_offsets-12, __consumer_offsets-41, __consumer_offsets-24, __consumer_offsets-20, __consumer_offsets-49, __consumer_offsets-0, __consumer_offsets-29, __consumer_offsets-25, __consumer_offsets-8, __consumer_offsets-37, __consumer_offsets-4, __consumer_offsets-33, __consumer_offsets-15, __consumer_offsets-48, __consumer_offsets-11, __consumer_offsets-44, __consumer_offsets-23, __consumer_offsets-19, __consumer_offsets-32, __consumer_offsets-28, __consumer_offsets-7, __consumer_offsets-40, __consumer_offsets-3, __consumer_offsets-36, __consumer_offsets-47, __consumer_offsets-14, __consumer_offsets-43, __consumer_offsets-10, __consumer_offsets-22, __consumer_offsets-18, __consumer_offsets-31, __consumer_offsets-27, __consumer_offsets-39, __consumer_offsets-6, __consumer_offsets-35, __consumer_offsets-2) (kafka.server.ReplicaFetcherManager)
+[2026-10-06 08:26:17,520] INFO [LogLoader partition=__consumer_offsets-13, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,521] INFO Created log for partition __consumer_offsets-13 in /tmp/kafka-logs/__consumer_offsets-13 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,521] INFO [Partition __consumer_offsets-13 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-13 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,521] INFO [Partition __consumer_offsets-13 broker=1] Log loaded for partition __consumer_offsets-13 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,529] INFO [LogLoader partition=__consumer_offsets-46, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,530] INFO Created log for partition __consumer_offsets-46 in /tmp/kafka-logs/__consumer_offsets-46 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,530] INFO [Partition __consumer_offsets-46 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-46 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,530] INFO [Partition __consumer_offsets-46 broker=1] Log loaded for partition __consumer_offsets-46 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,538] INFO [LogLoader partition=__consumer_offsets-9, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,539] INFO Created log for partition __consumer_offsets-9 in /tmp/kafka-logs/__consumer_offsets-9 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,539] INFO [Partition __consumer_offsets-9 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-9 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,539] INFO [Partition __consumer_offsets-9 broker=1] Log loaded for partition __consumer_offsets-9 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,547] INFO [LogLoader partition=__consumer_offsets-42, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,547] INFO Created log for partition __consumer_offsets-42 in /tmp/kafka-logs/__consumer_offsets-42 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,547] INFO [Partition __consumer_offsets-42 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-42 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,547] INFO [Partition __consumer_offsets-42 broker=1] Log loaded for partition __consumer_offsets-42 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,555] INFO [LogLoader partition=__consumer_offsets-21, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,555] INFO Created log for partition __consumer_offsets-21 in /tmp/kafka-logs/__consumer_offsets-21 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,556] INFO [Partition __consumer_offsets-21 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-21 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,556] INFO [Partition __consumer_offsets-21 broker=1] Log loaded for partition __consumer_offsets-21 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,568] INFO [LogLoader partition=__consumer_offsets-17, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,568] INFO Created log for partition __consumer_offsets-17 in /tmp/kafka-logs/__consumer_offsets-17 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,568] INFO [Partition __consumer_offsets-17 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-17 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,568] INFO [Partition __consumer_offsets-17 broker=1] Log loaded for partition __consumer_offsets-17 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,577] INFO [LogLoader partition=__consumer_offsets-30, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,578] INFO Created log for partition __consumer_offsets-30 in /tmp/kafka-logs/__consumer_offsets-30 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,579] INFO [Partition __consumer_offsets-30 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-30 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,579] INFO [Partition __consumer_offsets-30 broker=1] Log loaded for partition __consumer_offsets-30 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,587] INFO [LogLoader partition=__consumer_offsets-26, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,588] INFO Created log for partition __consumer_offsets-26 in /tmp/kafka-logs/__consumer_offsets-26 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,588] INFO [Partition __consumer_offsets-26 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-26 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,588] INFO [Partition __consumer_offsets-26 broker=1] Log loaded for partition __consumer_offsets-26 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,597] INFO [LogLoader partition=__consumer_offsets-5, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,598] INFO Created log for partition __consumer_offsets-5 in /tmp/kafka-logs/__consumer_offsets-5 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,598] INFO [Partition __consumer_offsets-5 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-5 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,598] INFO [Partition __consumer_offsets-5 broker=1] Log loaded for partition __consumer_offsets-5 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,607] INFO [LogLoader partition=__consumer_offsets-38, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,608] INFO Created log for partition __consumer_offsets-38 in /tmp/kafka-logs/__consumer_offsets-38 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,608] INFO [Partition __consumer_offsets-38 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-38 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,608] INFO [Partition __consumer_offsets-38 broker=1] Log loaded for partition __consumer_offsets-38 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,618] INFO [LogLoader partition=__consumer_offsets-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,619] INFO Created log for partition __consumer_offsets-1 in /tmp/kafka-logs/__consumer_offsets-1 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,619] INFO [Partition __consumer_offsets-1 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-1 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,619] INFO [Partition __consumer_offsets-1 broker=1] Log loaded for partition __consumer_offsets-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,627] INFO [LogLoader partition=__consumer_offsets-34, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,628] INFO Created log for partition __consumer_offsets-34 in /tmp/kafka-logs/__consumer_offsets-34 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,628] INFO [Partition __consumer_offsets-34 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-34 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,628] INFO [Partition __consumer_offsets-34 broker=1] Log loaded for partition __consumer_offsets-34 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,637] INFO [LogLoader partition=__consumer_offsets-16, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,638] INFO Created log for partition __consumer_offsets-16 in /tmp/kafka-logs/__consumer_offsets-16 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,638] INFO [Partition __consumer_offsets-16 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-16 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,638] INFO [Partition __consumer_offsets-16 broker=1] Log loaded for partition __consumer_offsets-16 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,647] INFO [LogLoader partition=__consumer_offsets-45, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,647] INFO Created log for partition __consumer_offsets-45 in /tmp/kafka-logs/__consumer_offsets-45 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,647] INFO [Partition __consumer_offsets-45 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-45 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,647] INFO [Partition __consumer_offsets-45 broker=1] Log loaded for partition __consumer_offsets-45 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,660] INFO [LogLoader partition=__consumer_offsets-12, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,660] INFO Created log for partition __consumer_offsets-12 in /tmp/kafka-logs/__consumer_offsets-12 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,660] INFO [Partition __consumer_offsets-12 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-12 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,660] INFO [Partition __consumer_offsets-12 broker=1] Log loaded for partition __consumer_offsets-12 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,670] INFO [LogLoader partition=__consumer_offsets-41, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,670] INFO Created log for partition __consumer_offsets-41 in /tmp/kafka-logs/__consumer_offsets-41 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,670] INFO [Partition __consumer_offsets-41 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-41 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,670] INFO [Partition __consumer_offsets-41 broker=1] Log loaded for partition __consumer_offsets-41 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,678] INFO [LogLoader partition=__consumer_offsets-24, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,679] INFO Created log for partition __consumer_offsets-24 in /tmp/kafka-logs/__consumer_offsets-24 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,679] INFO [Partition __consumer_offsets-24 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-24 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,679] INFO [Partition __consumer_offsets-24 broker=1] Log loaded for partition __consumer_offsets-24 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,685] INFO [LogLoader partition=__consumer_offsets-20, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,686] INFO Created log for partition __consumer_offsets-20 in /tmp/kafka-logs/__consumer_offsets-20 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,686] INFO [Partition __consumer_offsets-20 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-20 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,686] INFO [Partition __consumer_offsets-20 broker=1] Log loaded for partition __consumer_offsets-20 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,696] INFO [LogLoader partition=__consumer_offsets-49, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,697] INFO Created log for partition __consumer_offsets-49 in /tmp/kafka-logs/__consumer_offsets-49 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,697] INFO [Partition __consumer_offsets-49 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-49 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,697] INFO [Partition __consumer_offsets-49 broker=1] Log loaded for partition __consumer_offsets-49 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,706] INFO [LogLoader partition=__consumer_offsets-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,706] INFO Created log for partition __consumer_offsets-0 in /tmp/kafka-logs/__consumer_offsets-0 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,706] INFO [Partition __consumer_offsets-0 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,706] INFO [Partition __consumer_offsets-0 broker=1] Log loaded for partition __consumer_offsets-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,714] INFO [LogLoader partition=__consumer_offsets-29, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,715] INFO Created log for partition __consumer_offsets-29 in /tmp/kafka-logs/__consumer_offsets-29 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,715] INFO [Partition __consumer_offsets-29 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-29 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,715] INFO [Partition __consumer_offsets-29 broker=1] Log loaded for partition __consumer_offsets-29 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,723] INFO [LogLoader partition=__consumer_offsets-25, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,724] INFO Created log for partition __consumer_offsets-25 in /tmp/kafka-logs/__consumer_offsets-25 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,724] INFO [Partition __consumer_offsets-25 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-25 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,724] INFO [Partition __consumer_offsets-25 broker=1] Log loaded for partition __consumer_offsets-25 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,734] INFO [LogLoader partition=__consumer_offsets-8, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,735] INFO Created log for partition __consumer_offsets-8 in /tmp/kafka-logs/__consumer_offsets-8 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,735] INFO [Partition __consumer_offsets-8 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-8 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,735] INFO [Partition __consumer_offsets-8 broker=1] Log loaded for partition __consumer_offsets-8 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,743] INFO [LogLoader partition=__consumer_offsets-37, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,744] INFO Created log for partition __consumer_offsets-37 in /tmp/kafka-logs/__consumer_offsets-37 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,744] INFO [Partition __consumer_offsets-37 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-37 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,744] INFO [Partition __consumer_offsets-37 broker=1] Log loaded for partition __consumer_offsets-37 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,751] INFO [LogLoader partition=__consumer_offsets-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,751] INFO Created log for partition __consumer_offsets-4 in /tmp/kafka-logs/__consumer_offsets-4 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,751] INFO [Partition __consumer_offsets-4 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-4 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,751] INFO [Partition __consumer_offsets-4 broker=1] Log loaded for partition __consumer_offsets-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,766] INFO [LogLoader partition=__consumer_offsets-33, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,766] INFO Created log for partition __consumer_offsets-33 in /tmp/kafka-logs/__consumer_offsets-33 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,766] INFO [Partition __consumer_offsets-33 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-33 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,766] INFO [Partition __consumer_offsets-33 broker=1] Log loaded for partition __consumer_offsets-33 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,775] INFO [LogLoader partition=__consumer_offsets-15, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,789] INFO Created log for partition __consumer_offsets-15 in /tmp/kafka-logs/__consumer_offsets-15 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,789] INFO [Partition __consumer_offsets-15 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-15 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,789] INFO [Partition __consumer_offsets-15 broker=1] Log loaded for partition __consumer_offsets-15 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,796] INFO [LogLoader partition=__consumer_offsets-48, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,796] INFO Created log for partition __consumer_offsets-48 in /tmp/kafka-logs/__consumer_offsets-48 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,796] INFO [Partition __consumer_offsets-48 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-48 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,796] INFO [Partition __consumer_offsets-48 broker=1] Log loaded for partition __consumer_offsets-48 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,806] INFO [LogLoader partition=__consumer_offsets-11, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,806] INFO Created log for partition __consumer_offsets-11 in /tmp/kafka-logs/__consumer_offsets-11 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,806] INFO [Partition __consumer_offsets-11 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-11 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,806] INFO [Partition __consumer_offsets-11 broker=1] Log loaded for partition __consumer_offsets-11 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,814] INFO [LogLoader partition=__consumer_offsets-44, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,814] INFO Created log for partition __consumer_offsets-44 in /tmp/kafka-logs/__consumer_offsets-44 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,814] INFO [Partition __consumer_offsets-44 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-44 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,814] INFO [Partition __consumer_offsets-44 broker=1] Log loaded for partition __consumer_offsets-44 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,821] INFO [LogLoader partition=__consumer_offsets-23, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,822] INFO Created log for partition __consumer_offsets-23 in /tmp/kafka-logs/__consumer_offsets-23 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,822] INFO [Partition __consumer_offsets-23 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-23 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,822] INFO [Partition __consumer_offsets-23 broker=1] Log loaded for partition __consumer_offsets-23 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,834] INFO [LogLoader partition=__consumer_offsets-19, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,834] INFO Created log for partition __consumer_offsets-19 in /tmp/kafka-logs/__consumer_offsets-19 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,834] INFO [Partition __consumer_offsets-19 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-19 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,834] INFO [Partition __consumer_offsets-19 broker=1] Log loaded for partition __consumer_offsets-19 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,844] INFO [LogLoader partition=__consumer_offsets-32, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,844] INFO Created log for partition __consumer_offsets-32 in /tmp/kafka-logs/__consumer_offsets-32 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,844] INFO [Partition __consumer_offsets-32 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-32 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,845] INFO [Partition __consumer_offsets-32 broker=1] Log loaded for partition __consumer_offsets-32 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,851] INFO [LogLoader partition=__consumer_offsets-28, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,852] INFO Created log for partition __consumer_offsets-28 in /tmp/kafka-logs/__consumer_offsets-28 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,852] INFO [Partition __consumer_offsets-28 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-28 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,852] INFO [Partition __consumer_offsets-28 broker=1] Log loaded for partition __consumer_offsets-28 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,858] INFO [LogLoader partition=__consumer_offsets-7, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,859] INFO Created log for partition __consumer_offsets-7 in /tmp/kafka-logs/__consumer_offsets-7 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,859] INFO [Partition __consumer_offsets-7 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-7 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,859] INFO [Partition __consumer_offsets-7 broker=1] Log loaded for partition __consumer_offsets-7 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,867] INFO [LogLoader partition=__consumer_offsets-40, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,868] INFO Created log for partition __consumer_offsets-40 in /tmp/kafka-logs/__consumer_offsets-40 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,868] INFO [Partition __consumer_offsets-40 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-40 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,868] INFO [Partition __consumer_offsets-40 broker=1] Log loaded for partition __consumer_offsets-40 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,876] INFO [LogLoader partition=__consumer_offsets-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,877] INFO Created log for partition __consumer_offsets-3 in /tmp/kafka-logs/__consumer_offsets-3 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,877] INFO [Partition __consumer_offsets-3 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-3 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,877] INFO [Partition __consumer_offsets-3 broker=1] Log loaded for partition __consumer_offsets-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,888] INFO [LogLoader partition=__consumer_offsets-36, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,888] INFO Created log for partition __consumer_offsets-36 in /tmp/kafka-logs/__consumer_offsets-36 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,888] INFO [Partition __consumer_offsets-36 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-36 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,888] INFO [Partition __consumer_offsets-36 broker=1] Log loaded for partition __consumer_offsets-36 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,896] INFO [LogLoader partition=__consumer_offsets-47, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,897] INFO Created log for partition __consumer_offsets-47 in /tmp/kafka-logs/__consumer_offsets-47 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,897] INFO [Partition __consumer_offsets-47 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-47 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,897] INFO [Partition __consumer_offsets-47 broker=1] Log loaded for partition __consumer_offsets-47 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,905] INFO [LogLoader partition=__consumer_offsets-14, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,905] INFO Created log for partition __consumer_offsets-14 in /tmp/kafka-logs/__consumer_offsets-14 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,906] INFO [Partition __consumer_offsets-14 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-14 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,906] INFO [Partition __consumer_offsets-14 broker=1] Log loaded for partition __consumer_offsets-14 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,916] INFO [LogLoader partition=__consumer_offsets-43, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,917] INFO Created log for partition __consumer_offsets-43 in /tmp/kafka-logs/__consumer_offsets-43 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,917] INFO [Partition __consumer_offsets-43 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-43 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,918] INFO [Partition __consumer_offsets-43 broker=1] Log loaded for partition __consumer_offsets-43 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,924] INFO [LogLoader partition=__consumer_offsets-10, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,924] INFO Created log for partition __consumer_offsets-10 in /tmp/kafka-logs/__consumer_offsets-10 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,925] INFO [Partition __consumer_offsets-10 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-10 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,925] INFO [Partition __consumer_offsets-10 broker=1] Log loaded for partition __consumer_offsets-10 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,932] INFO [LogLoader partition=__consumer_offsets-22, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,933] INFO Created log for partition __consumer_offsets-22 in /tmp/kafka-logs/__consumer_offsets-22 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,933] INFO [Partition __consumer_offsets-22 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-22 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,933] INFO [Partition __consumer_offsets-22 broker=1] Log loaded for partition __consumer_offsets-22 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,940] INFO [LogLoader partition=__consumer_offsets-18, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,941] INFO Created log for partition __consumer_offsets-18 in /tmp/kafka-logs/__consumer_offsets-18 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,941] INFO [Partition __consumer_offsets-18 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-18 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,941] INFO [Partition __consumer_offsets-18 broker=1] Log loaded for partition __consumer_offsets-18 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,950] INFO [LogLoader partition=__consumer_offsets-31, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,951] INFO Created log for partition __consumer_offsets-31 in /tmp/kafka-logs/__consumer_offsets-31 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,951] INFO [Partition __consumer_offsets-31 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-31 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,951] INFO [Partition __consumer_offsets-31 broker=1] Log loaded for partition __consumer_offsets-31 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,958] INFO [LogLoader partition=__consumer_offsets-27, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,959] INFO Created log for partition __consumer_offsets-27 in /tmp/kafka-logs/__consumer_offsets-27 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,959] INFO [Partition __consumer_offsets-27 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-27 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,959] INFO [Partition __consumer_offsets-27 broker=1] Log loaded for partition __consumer_offsets-27 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,966] INFO [LogLoader partition=__consumer_offsets-39, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,967] INFO Created log for partition __consumer_offsets-39 in /tmp/kafka-logs/__consumer_offsets-39 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,967] INFO [Partition __consumer_offsets-39 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-39 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,967] INFO [Partition __consumer_offsets-39 broker=1] Log loaded for partition __consumer_offsets-39 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,975] INFO [LogLoader partition=__consumer_offsets-6, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,976] INFO Created log for partition __consumer_offsets-6 in /tmp/kafka-logs/__consumer_offsets-6 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,976] INFO [Partition __consumer_offsets-6 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-6 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,976] INFO [Partition __consumer_offsets-6 broker=1] Log loaded for partition __consumer_offsets-6 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,985] INFO [LogLoader partition=__consumer_offsets-35, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,986] INFO Created log for partition __consumer_offsets-35 in /tmp/kafka-logs/__consumer_offsets-35 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,986] INFO [Partition __consumer_offsets-35 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-35 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,986] INFO [Partition __consumer_offsets-35 broker=1] Log loaded for partition __consumer_offsets-35 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,993] INFO [LogLoader partition=__consumer_offsets-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-06 08:26:17,994] INFO Created log for partition __consumer_offsets-2 in /tmp/kafka-logs/__consumer_offsets-2 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-06 08:26:17,994] INFO [Partition __consumer_offsets-2 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-2 (kafka.cluster.Partition)
+[2026-10-06 08:26:17,994] INFO [Partition __consumer_offsets-2 broker=1] Log loaded for partition __consumer_offsets-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-06 08:26:18,000] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 13 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,000] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-13 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 46 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-46 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 9 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-9 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 42 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-42 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 21 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-21 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 17 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-17 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 30 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-30 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 26 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-26 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 5 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-5 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 38 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-38 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 1 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-1 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 34 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-34 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 16 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-16 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 45 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-45 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 12 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-12 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 41 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-41 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 24 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-24 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 20 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-20 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 49 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-49 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 0 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-0 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 29 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-29 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 25 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-25 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 8 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-8 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 37 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-37 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,001] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 4 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,001] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-4 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 33 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-33 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 15 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-15 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 48 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-48 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 11 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-11 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 44 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-44 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 23 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-23 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 19 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-19 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 32 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-32 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 28 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-28 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 7 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-7 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 40 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-40 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 3 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-3 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 36 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-36 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 47 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-47 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 14 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-14 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 43 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-43 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 10 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-10 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 22 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-22 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 18 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-18 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 31 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-31 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 27 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-27 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 39 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-39 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 6 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-6 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 35 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-35 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,002] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 2 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,002] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-2 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,003] INFO [DynamicConfigPublisher broker id=1] Updating topic __consumer_offsets with new configuration : compression.type -> producer,cleanup.policy -> compact,segment.bytes -> 104857600 (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-06 08:26:18,003] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-13 in 2 milliseconds for epoch 0, of which 1 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,003] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-46 in 2 milliseconds for epoch 0, of which 2 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,003] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-9 in 2 milliseconds for epoch 0, of which 2 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-42 in 2 milliseconds for epoch 0, of which 2 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-21 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-17 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-30 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-26 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-5 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-38 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-1 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-34 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-16 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-45 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,004] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-12 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-41 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-24 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-20 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-49 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-0 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-29 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-25 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-8 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-37 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-4 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,005] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-33 in 3 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-15 in 4 milliseconds for epoch 0, of which 3 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-48 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-11 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-44 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-23 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-19 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-32 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-28 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-7 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-40 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,006] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-3 in 4 milliseconds for epoch 0, of which 4 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-36 in 5 milliseconds for epoch 0, of which 5 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-47 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-14 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-43 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-10 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-22 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-18 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-31 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-27 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-39 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-6 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-35 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,008] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-2 in 6 milliseconds for epoch 0, of which 6 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-06 08:26:18,034] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group cf2-replicator-e2e-0002 in Empty state. Created a new member id connect-connect:8083-71953806-9ef0-46e5-8d51-2a139497bdef and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,037] INFO [GroupCoordinator 1]: Preparing to rebalance group cf2-replicator-e2e-0002 in state PreparingRebalance with old generation 0 (__consumer_offsets-41) (reason: Adding new member connect-connect:8083-71953806-9ef0-46e5-8d51-2a139497bdef with group instance id None; client reason: rebalance failed due to NotCoordinatorException) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,040] INFO [GroupCoordinator 1]: Stabilized group cf2-replicator-e2e-0002 generation 1 (__consumer_offsets-41) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-06 08:26:18,051] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-71953806-9ef0-46e5-8d51-2a139497bdef for group cf2-replicator-e2e-0002 for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)

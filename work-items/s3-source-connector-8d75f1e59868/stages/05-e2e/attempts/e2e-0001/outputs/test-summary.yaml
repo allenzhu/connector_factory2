@@ -1,0 +1,125 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 在 Apache Kafka 和 Kafka Connect 3.9.1 上完成全部 11 个行为基线场景，插件发现、Connector/Task 启动及所有断言均通过。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0001
+evaluate_attempt: evaluate-0001
+project_root: project/s3-source-connector
+project_fingerprint: 169b4c50d6c78ef6b5d5cac14d4ad170e6ee8643649fd5ee58c19604c1e4d9fa
+test_command: >-
+  mvn -B -pl e2e-tests -am verify
+  -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/s3-source-connector-8d75f1e59868/project/s3-source-connector/distribution/target/s3-source-connector-3.1.9.zip
+  -Dconnector.runtime.profile=rewritten
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/s3-source-connector-8d75f1e59868/stages/05-e2e/attempts/e2e-0001/evidence
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: '3.9.1'
+  kafka_connect_version: '3.9.1'
+  evidence:
+    - evidence/environment/runtime.json
+    - evidence/environment/connect-version.json
+    - evidence/environment/plugin-discovery.json
+    - evidence/environment/cleanup.json
+build:
+  status: SUCCEEDED
+  command: mvn -B clean verify -DskipTests
+  exit_code: 0
+  evidence:
+    - evidence/build/maven.log
+    - evidence/build/build-summary.yaml
+    - evidence/build/distribution-contents.txt
+    - evidence/build/zip-integrity.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 11
+  FAILED: 0
+  BLOCKED: 0
+  NOT_RUN: 0
+scenarios:
+  - scenario_id: s3-source-data-mapping
+    status: PASSED
+    expected: key 为 null、value 为 alpha，且四个文件元数据 header 均存在；last-modified 只按语义格式比较。
+    actual: 产生一条 alpha 记录，file.path、file.name、file.last.modified 和 file.size 均存在且格式有效。
+    evidence:
+      - evidence/scenarios/s3-source-data-mapping/result.json
+      - evidence/scenarios/s3-source-data-mapping/connect-status.json
+  - scenario_id: s3-source-task-assignment
+    status: PASSED
+    expected: 两个 task 均为 RUNNING，A/B 对象分别只进入各自 topic。
+    actual: 两个 RUNNING task 分别向 A/B topic 产生 from-a 和 from-b，各一条。
+    evidence:
+      - evidence/scenarios/s3-source-task-assignment/result.json
+      - evidence/scenarios/s3-source-task-assignment/connect-status.json
+  - scenario_id: s3-source-offset-recovery
+    status: PASSED
+    expected: task 重启前后的对象依次投递一次且 duplicates=0。
+    actual: 按顺序收到 before-restart 和 after-restart，duplicates=0。
+    evidence:
+      - evidence/scenarios/s3-source-offset-recovery/result.json
+      - evidence/scenarios/s3-source-offset-recovery/timeline.json
+  - scenario_id: s3-source-delivery-ordering
+    status: PASSED
+    expected: 单对象产生单条 first\nsecond\nthird，完整保留对象内顺序。
+    actual: 只收到一条记录，value 精确为 first\nsecond\nthird。
+    evidence:
+      - evidence/scenarios/s3-source-delivery-ordering/result.json
+      - evidence/scenarios/s3-source-delivery-ordering/timeline.json
+  - scenario_id: s3-source-error-retry-dlq
+    status: PASSED
+    expected: malformed JSON 进入 error topic，有效 JSON 保留 ok=true，Connector/Task 继续 RUNNING。
+    actual: 有效记录和错误记录各一条，错误 header 含非空解析异常上下文，Connector/Task 保持 RUNNING。
+    evidence:
+      - evidence/scenarios/s3-source-error-retry-dlq/result.json
+      - evidence/scenarios/s3-source-error-retry-dlq/connect-status.json
+  - scenario_id: s3-source-batching-backpressure
+    status: PASSED
+    expected: record.batch.max.size=2 时按 one、two、three、four、five 顺序投递恰好五条。
+    actual: 跨多个 poll 收到恰好五条，值和顺序完全一致。
+    evidence:
+      - evidence/scenarios/s3-source-batching-backpressure/result.json
+      - evidence/scenarios/s3-source-batching-backpressure/timeline.json
+  - scenario_id: s3-source-schema-evolution
+    status: PASSED
+    expected: 顺序产生 schema version 1 和 2，第二条 payload.label=new。
+    actual: 观测 schema_versions=[1, 2]，第二条新增字段 label 的值为 new。
+    evidence:
+      - evidence/scenarios/s3-source-schema-evolution/result.json
+      - evidence/scenarios/s3-source-schema-evolution/timeline.json
+  - scenario_id: s3-source-observability-operations
+    status: PASSED
+    expected: Connector/Task 为 RUNNING、输出 observable，worker 日志可按 Connector 名定位。
+    actual: 状态和值精确匹配，log_contains_connector=true。
+    evidence:
+      - evidence/scenarios/s3-source-observability-operations/result.json
+      - evidence/scenarios/s3-source-observability-operations/connect-status.json
+      - evidence/environment/connect-worker.log
+  - scenario_id: s3-source-external-system-recovery
+    status: PASSED
+    expected: MinIO 暂停 3500ms 后恢复，停机前后对象依次各投递一次。
+    actual: outage_ms=3500，依次收到 before-minio-outage 和 after-minio-outage。
+    evidence:
+      - evidence/scenarios/s3-source-external-system-recovery/result.json
+      - evidence/scenarios/s3-source-external-system-recovery/timeline.json
+  - scenario_id: s3-source-connect-worker-recovery
+    status: PASSED
+    expected: Connect worker 重启后恢复 RUNNING，前后对象依次投递且无重复。
+    actual: worker 重启后恢复，依次收到 before-worker-restart 和 after-worker-restart，duplicates=0。
+    evidence:
+      - evidence/scenarios/s3-source-connect-worker-recovery/result.json
+      - evidence/scenarios/s3-source-connect-worker-recovery/timeline.json
+  - scenario_id: s3-source-kafka-recovery
+    status: PASSED
+    expected: Kafka 暂停 3500ms 后恢复，停机前后对象依次各投递一次。
+    actual: outage_ms=3500，依次收到 before-kafka-outage 和 after-kafka-outage。
+    evidence:
+      - evidence/scenarios/s3-source-kafka-recovery/result.json
+      - evidence/scenarios/s3-source-kafka-recovery/timeline.json
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: 21e4df32abbe3c5ae5c6060a52f64cae6946811d6f2db115fa59df0909eb8770
+  available: true
+issues: []

@@ -1,0 +1,42 @@
+INFO: Loading '/opt/apache-activemq/bin/env'
+INFO: Using java '/opt/java/openjdk/bin/java'
+INFO: Starting in foreground, this is just for debugging purposes (stop process by pressing CTRL+C)
+INFO: Creating pidfile /opt/apache-activemq/data/activemq.pid
+Java Runtime: Eclipse Adoptium 11.0.26 /opt/java/openjdk
+  Heap sizes: current=131072k  free=123266k  max=2048000k
+    JVM args: -Djetty.host=0.0.0.0 -Dcom.sun.management.jmxremote -Djava.awt.headless=true -Djava.io.tmpdir=/opt/apache-activemq/tmp --add-reads=java.xml=java.logging --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.naming/javax.naming.spi=ALL-UNNAMED --add-opens=java.rmi/sun.rmi.transport.tcp=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens=java.base/sun.nio.ch=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.http=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.https=ALL-UNNAMED --add-exports=java.base/sun.net.www.protocol.jar=ALL-UNNAMED --add-exports=jdk.xml.dom/org.w3c.dom.html=ALL-UNNAMED --add-exports=jdk.naming.rmi/com.sun.jndi.url.rmi=ALL-UNNAMED -Dactivemq.classpath=/opt/apache-activemq/conf:/opt/apache-activemq/../lib/: -Dactivemq.home=/opt/apache-activemq -Dactivemq.base=/opt/apache-activemq -Dactivemq.conf=/opt/apache-activemq/conf -Dactivemq.data=/opt/apache-activemq/data -Djolokia.conf=file:/opt/apache-activemq/conf/jolokia-access.xml
+Extensions classpath:
+  [/opt/apache-activemq/lib,/opt/apache-activemq/lib/camel,/opt/apache-activemq/lib/optional,/opt/apache-activemq/lib/web,/opt/apache-activemq/lib/extra]
+ACTIVEMQ_HOME: /opt/apache-activemq
+ACTIVEMQ_BASE: /opt/apache-activemq
+ACTIVEMQ_CONF: /opt/apache-activemq/conf
+ACTIVEMQ_DATA: /opt/apache-activemq/data
+Loading message broker from: xbean:activemq.xml
+ INFO | Using Persistence Adapter: KahaDBPersistenceAdapter[/opt/apache-activemq/data/kahadb]
+ INFO | Starting Persistence Adapter: KahaDBPersistenceAdapter[/opt/apache-activemq/data/kahadb]
+ INFO | Starting KahaDBStore
+ INFO | Opening MessageDatabase
+ INFO | Starting Temp Data Store
+ INFO | PListStore:[/opt/apache-activemq/data/localhost/tmp_storage] started
+ INFO | Starting Job Scheduler Store
+ INFO | Persistence Adapter successfully started
+ INFO | Apache ActiveMQ 5.18.7 (localhost, ID:6ea25e58d196-42535-1791266916954-0:1) is starting
+ INFO | Listening for connections at: tcp://6ea25e58d196:61616?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector openwire started
+ INFO | Listening for connections at: amqp://6ea25e58d196:5672?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector amqp started
+ INFO | Listening for connections at: stomp://6ea25e58d196:61613?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector stomp started
+ INFO | Listening for connections at: mqtt://6ea25e58d196:1883?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector mqtt started
+ INFO | Starting Jetty server
+ INFO | Creating Jetty connector
+ WARN | ServletContext@o.e.j.s.ServletContextHandler@62db3891{/,null,STARTING} has uncovered http methods for path: /
+ INFO | Listening for connections at ws://6ea25e58d196:61614?maximumConnections=1000&wireFormat.maxFrameSize=104857600
+ INFO | Connector ws started
+ INFO | Apache ActiveMQ 5.18.7 (localhost, ID:6ea25e58d196-42535-1791266916954-0:1) started
+ INFO | For help or more information please see: http://activemq.apache.org
+ WARN | Store limit is 102400 mb (current store usage is 0 mb). The data directory: /opt/apache-activemq/data/kahadb only has 12840 mb of usable space. - resetting to maximum available disk space: 12840 mb
+ WARN | Temporary Store limit is 51200 mb (current store usage is 0 mb). The data directory: /opt/apache-activemq/data only has 12840 mb of usable space. - resetting to maximum available disk space: 12840 mb
+ INFO | ActiveMQ WebConsole available at http://0.0.0.0:8161/
+ INFO | ActiveMQ Jolokia REST API available at http://0.0.0.0:8161/api/jolokia/

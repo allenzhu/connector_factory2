@@ -1,0 +1,38 @@
+schema_version: 1
+service_loaders:
+  - owner: bundled AWS SDK dependencies
+    interfaces:
+      - software.amazon.awssdk.http.SdkHttpService
+      - software.amazon.awssdk.http.async.SdkAsyncHttpService
+    evidence: [evidence/static/dynamic-loading.txt]
+  - owner: bundled Jackson and Confluent dependencies
+    interfaces:
+      - com.fasterxml.jackson.core.JsonFactory
+      - com.fasterxml.jackson.databind.Module
+      - org.apache.kafka.common.config.provider.ConfigProvider
+    evidence: [evidence/static/dynamic-loading.txt]
+reflection_sites:
+  - owner: io.confluent.connect.s3.S3SinkTask
+    mechanism: Class.getConstructor/newInstance
+    purpose: Instantiate configured storage, format and partitioner implementations.
+    evidence: [evidence/static/connector-bytecode.txt, evidence/static/dynamic-loading.txt]
+class_name_configs:
+  - storage.class
+  - format.class
+  - partitioner.class
+  - keys.format.class
+  - headers.format.class
+  - s3.credentials.provider.class
+manifest_entries:
+  - name: plugin manifest.json
+    value: component_types=[sink], version=12.1.13
+    evidence: [evidence/static/package-origin.txt]
+resources:
+  - kafka-connect-s3-version.properties
+  - META-INF/maven/*/pom.properties
+risks:
+  - 用户配置的实现类必须与插件类加载器和接口版本兼容。
+  - AWS SDK、Kafka/Connect 和 Jackson 多版本共存时可能发生类路径冲突。
+  - 主 Connector 没有 ServiceLoader 描述，由 Connect plugin.path 类扫描发现；依赖 SPI 仍会参与运行时加载。
+inspection_evidence:
+  - evidence/static/dynamic-loading.txt

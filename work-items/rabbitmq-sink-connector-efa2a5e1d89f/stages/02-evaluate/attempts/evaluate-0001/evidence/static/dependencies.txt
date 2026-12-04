@@ -1,0 +1,27 @@
+Coordinates were read from nested JAR pom.properties and manifests.
+
+Plugin components:
+- io.confluent:kafka-connect-rabbitmq-sink:1.8.11
+- io.confluent:kafka-connect-rabbitmq-common:1.8.11
+
+RabbitMQ/public runtime dependencies:
+- com.rabbitmq:amqp-client:5.34.0
+- com.google.guava:guava:33.1.0-jre
+- io.netty:netty-{common,buffer,codec,handler,resolver,transport}:4.1.137.Final
+- com.google.protobuf:protobuf-java:3.25.5
+- com.google.protobuf:protobuf-java-util:3.25.5
+- com.google.code.gson:gson:2.9.0
+- org.freemarker:freemarker:2.3.35
+- com.github.jcustenborder.kafka.connect:connect-utils:1.0.4
+
+Confluent/private or licensing components:
+- io.confluent:connect-licensing-extensions:0.11.8
+- io.confluent:common-utils:7.9.6-143
+- io.confluent:connect-utils:0.3.2
+- io.confluent:connect-ak-non-public:0.73.0
+
+Logging components include slf4j-api 1.7.15, slf4j-reload4j 1.7.36,
+reload4j 1.2.25, log4j-api/core 2.25.5, and log4j-slf4j2-impl 2.25.3.
+Kafka and Connect API JARs are worker-provided. Jackson ObjectMapper is used by
+the plugin but jackson-databind/core are also worker-provided; only
+jackson-annotations 2.21 is bundled.

@@ -1,0 +1,18 @@
+tool=CFR
+version=0.152
+command=java -jar cfr-0.152.jar --outputdir <temporary-dir> <jar>
+archive_path=lib/connect-utils-0.3.1.jar
+classification=private_rewritten
+source_module=kafka-connect-jms-source-base
+
+Only classes required by retained connector code and their necessary support were recovered:
+- io.confluent.connect.utils.Strings -> io.automq.connect.utils.Strings
+- io.confluent.connect.utils.recommenders.Recommenders -> io.automq.connect.utils.recommenders.Recommenders
+- io.confluent.connect.utils.retry.BackoffPolicies -> io.automq.connect.utils.retry.BackoffPolicies
+- io.confluent.connect.utils.retry.BackoffPolicy -> io.automq.connect.utils.retry.BackoffPolicy
+- io.confluent.connect.utils.retry.RetryBackoffInterrupted -> io.automq.connect.utils.retry.RetryBackoffInterrupted
+- io.confluent.connect.utils.retry.RetryCondition -> io.automq.connect.utils.retry.RetryCondition
+- io.confluent.connect.utils.retry.RetryPolicy -> io.automq.connect.utils.retry.RetryPolicy
+- io.confluent.connect.utils.validators.Validators -> io.automq.connect.utils.validators.Validators
+
+The original connect-utils binary is absent from the final distribution.

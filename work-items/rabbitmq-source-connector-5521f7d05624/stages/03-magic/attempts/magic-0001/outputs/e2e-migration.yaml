@@ -1,0 +1,66 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: 5521f7d056245c9e8b0a3adeee92ecc044d68b12f06349f78f523dbe87e2e855
+baseline_scenario_ids:
+  - rabbitmq-source-data-mapping
+  - rabbitmq-source-task-assignment
+  - rabbitmq-source-offset-recovery
+  - rabbitmq-source-delivery-ordering
+  - rabbitmq-source-batching-backpressure
+  - rabbitmq-source-observability-operations
+  - rabbitmq-source-external-system-recovery
+  - rabbitmq-source-connect-worker-recovery
+  - rabbitmq-source-kafka-recovery
+scenario_migrations:
+  - scenario_id: rabbitmq-source-data-mapping
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [将 Connector 入口迁移到 io.automq.connect.rabbitmq，并固定改写后的 Kafka Connect 3.9.1 runtime。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: rabbitmq-source-task-assignment
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [保留两个 task 的队列分配与 topic 路由断言，更新为改写后的插件装载布局。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: rabbitmq-source-offset-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [保留 task 重启、offset 延续和重复计数断言，使用改写后的 Connector 入口。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: rabbitmq-source-delivery-ordering
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [保留单队列顺序输入和 Kafka offset 顺序断言，更新插件路径。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: rabbitmq-source-batching-backpressure
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [保留 batch.size、prefetch 和五条消息完整交付断言。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: rabbitmq-source-observability-operations
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [保留 REST/task 状态和 worker 日志断言，更新 Connector 类名。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: rabbitmq-source-external-system-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [保留 RabbitMQ 暂停恢复、重连参数和恢复后消息断言。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: rabbitmq-source-connect-worker-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [保留 Apache Connect worker 重启和 task 恢复断言，移除原镜像执行依赖。]
+    evidence: [evidence/e2e/migration.txt]
+  - scenario_id: rabbitmq-source-kafka-recovery
+    evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+    adaptations: [保留 Kafka 暂停恢复和未提交消息重投递断言，使用 rewritten profile。]
+    evidence: [evidence/e2e/migration.txt]
+copied_paths:
+  - e2e-tests/pom.xml
+  - e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/RabbitMQSourceE2ETest.java
+  - e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence: [evidence/e2e/migration.txt]

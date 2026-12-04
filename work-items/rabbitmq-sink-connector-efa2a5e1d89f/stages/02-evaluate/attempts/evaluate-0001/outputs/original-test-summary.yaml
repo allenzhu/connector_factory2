@@ -1,0 +1,30 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 原始 RabbitMQ Sink 1.8.11 在匹配的 Confluent runtime 中被发现并启动，11 个行为维度的候选场景全部通过。
+source_zip_sha256: efa2a5e1d89fc5920bf14cd0f2a104e09cd302f79476202dfc6ebc64d31d6d23
+test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-r6uwj9rb/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-sink-connector-efa2a5e1d89f/stages/02-evaluate/attempts/evaluate-0001/evidence
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: '3.9.1'
+  evidence:
+    - evidence/environment/runtime.json
+    - evidence/environment/connect-root.json
+    - evidence/environment/maven-baseline-test.log
+    - evidence/environment/cleanup.json
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 11
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 0
+  BLOCKED: 0
+issues: []

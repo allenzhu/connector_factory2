@@ -1,0 +1,113 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 全部 9 个 Evaluate BASELINE_PASSED 行为场景在 rewritten Apache Kafka Connect 3.9.1 runtime 中通过。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0001
+evaluate_attempt: evaluate-0001
+project_root: project/rabbitmq-source-connector
+project_fingerprint: e470191b7013dd6aa46bbf39a4066b25f3b4acbe5cd39a6dac9b2f5ece5f505a
+test_command: >-
+  mvn -B -pl e2e-tests verify
+  -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/stages/05-e2e/attempts/e2e-0001/outputs/tested-artifact.zip
+  -Dconnector.runtime.profile=rewritten
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/rabbitmq-source-connector-5521f7d05624/stages/05-e2e/attempts/e2e-0001/evidence
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: '3.9.1'
+  kafka_connect_version: '3.9.1'
+  evidence:
+    - evidence/environment/runtime.json
+    - evidence/environment/connect-version.json
+    - evidence/environment/plugin-discovery.json
+    - evidence/environment/cleanup.json
+build:
+  status: SUCCEEDED
+  command: mvn -B clean verify -DskipTests
+  exit_code: 0
+  evidence:
+    - evidence/build/maven-clean-verify.log
+    - evidence/build/distribution-zip-test.txt
+    - evidence/build/distribution-zip-listing.txt
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 9
+  FAILED: 0
+  BLOCKED: 0
+  NOT_RUN: 0
+scenarios:
+  - scenario_id: rabbitmq-source-batching-backpressure
+    status: PASSED
+    expected: batch.size=2 且 prefetch=2 时五条消息全部进入 Kafka。
+    actual: batch-1 至 batch-5 五条消息均按顺序观察到。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-batching-backpressure/result.json
+      - evidence/scenarios/rabbitmq-source-batching-backpressure/connect-status.json
+  - scenario_id: rabbitmq-source-connect-worker-recovery
+    status: PASSED
+    expected: Connect worker 重启后 Connector/Task 恢复并消费 after-worker-restart。
+    actual: worker 重启后状态恢复，after-worker-restart 到达 Kafka。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-connect-worker-recovery/result.json
+      - evidence/scenarios/rabbitmq-source-connect-worker-recovery/connect-status.json
+      - evidence/environment/connect-worker.log
+  - scenario_id: rabbitmq-source-data-mapping
+    status: PASSED
+    expected: messageId key、bytes payload 及 RabbitMQ 标准/自定义 headers 保持映射。
+    actual: key=message-1、value=hello-rabbit，content.type、message.id 和 fixture headers 均保留。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-data-mapping/result.json
+      - evidence/scenarios/rabbitmq-source-data-mapping/connect-status.json
+  - scenario_id: rabbitmq-source-delivery-ordering
+    status: PASSED
+    expected: 单队列 first、second、third 按发布顺序进入 Kafka。
+    actual: Kafka offsets 0、1、2 分别对应 first、second、third。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-delivery-ordering/result.json
+      - evidence/scenarios/rabbitmq-source-delivery-ordering/connect-status.json
+  - scenario_id: rabbitmq-source-external-system-recovery
+    status: PASSED
+    expected: RabbitMQ 暂停 5 秒恢复后 Connector 继续消费 after-rabbit-outage。
+    actual: RabbitMQ 恢复后 before-rabbit-outage 和 after-rabbit-outage 均到达 Kafka。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-external-system-recovery/result.json
+      - evidence/scenarios/rabbitmq-source-external-system-recovery/connect-status.json
+      - evidence/environment/rabbitmq.log
+  - scenario_id: rabbitmq-source-kafka-recovery
+    status: PASSED
+    expected: Kafka 暂停 5 秒恢复后未提交消息继续进入目标 topic。
+    actual: before-kafka-outage 和 after-kafka-outage 均到达 Kafka。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-kafka-recovery/result.json
+      - evidence/scenarios/rabbitmq-source-kafka-recovery/connect-status.json
+      - evidence/environment/kafka.log
+  - scenario_id: rabbitmq-source-observability-operations
+    status: PASSED
+    expected: Connector/Task 状态为 RUNNING 且 worker 日志包含连接器名称。
+    actual: REST 状态和日志均满足要求，observable 消息成功消费。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-observability-operations/result.json
+      - evidence/scenarios/rabbitmq-source-observability-operations/connect-status.json
+      - evidence/environment/connect-worker.log
+  - scenario_id: rabbitmq-source-offset-recovery
+    status: PASSED
+    expected: Task 重启后继续投递新消息且不产生观察到的重复。
+    actual: before-restart 和 after-restart 均到达，duplicates_after_restart=0。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-offset-recovery/result.json
+      - evidence/scenarios/rabbitmq-source-offset-recovery/connect-status.json
+  - scenario_id: rabbitmq-source-task-assignment
+    status: PASSED
+    expected: 两个 task 分别消费两个队列并路由到对应 topic。
+    actual: 两个 task 均 RUNNING，from-a/from-b 分别进入 topic A/B。
+    evidence:
+      - evidence/scenarios/rabbitmq-source-task-assignment/result.json
+      - evidence/scenarios/rabbitmq-source-task-assignment/connect-status.json
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: c5222fefdbc7849df59de3022f714d4c1b28ef52314d46e8e07a1576354dc6e2
+  available: true
+issues: []

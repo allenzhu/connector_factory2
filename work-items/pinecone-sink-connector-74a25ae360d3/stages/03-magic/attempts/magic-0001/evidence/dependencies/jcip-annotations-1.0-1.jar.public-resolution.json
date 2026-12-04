@@ -1,0 +1,52 @@
+{
+  "archive_path": "lib/jcip-annotations-1.0-1.jar",
+  "coordinate_candidate": "com.github.stephenc.jcip:jcip-annotations:1.0-1",
+  "classifier": "",
+  "candidate_source": "embedded_pom_properties",
+  "evaluate_classification": "public_dependency",
+  "original_sha256": "4fccff8382aafc589962c4edb262f6aa595e34f1e11e61057d1c6a96e8fc7323",
+  "repositories": {
+    "maven_central": {
+      "pom": {
+        "url": "https://repo.maven.apache.org/maven2/com/github/stephenc/jcip/jcip-annotations/1.0-1/jcip-annotations-1.0-1.pom",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "text/xml",
+        "content_length": "5428",
+        "result": "available",
+        "sha256": "68c2a5aa6e8f345743093e52b5b9e0190ba4d5a5215c0a59b4d7d33647208cbb",
+        "bytes": 5428,
+        "pom_text": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<!--\n   Copyright 2013 Stephen Connolly.\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n-->\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd\">\n  <modelVersion>4.0.0</modelVersion>\n\n  <parent>\n    <groupId>org.sonatype.oss</groupId>\n    <artifactId>oss-parent</artifactId>\n    <version>7</version>\n  </parent>\n\n  <groupId>com.github.stephenc.jcip</groupId>\n  <artifactId>jcip-annotations</artifactId>\n  <version>1.0-1</version>\n\n  <name>JCIP Annotations under Apache License</name>\n  <description>\n    A clean room implementation of the JCIP Annotations based entirely on the specification provided by the javadocs.\n  </description>\n  <url>http://stephenc.github.com/jcip-annotations</url>\n  <inceptionYear>2013</inceptionYear>\n  <licenses>\n    <license>\n      <name>Apache License, Version 2.0</name>\n      <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>\n      <distribution>repo</distribution>\n    </license>\n  </licenses>\n\n  <developers>\n    <developer>\n      <id>stephenc</id>\n      <name>Stephen Connolly</name>\n      <roles>\n        <role>developer</role>\n      </roles>\n    </developer>\n  </developers>\n\n  <prerequisites>\n    <maven>2.2.1</maven>\n  </prerequisites>\n\n  <scm>\n    <connection>scm:git:git://github.com/stephenc/jcip-annotations.git</connection>\n    <developerConnection>scm:git:git@github.com:stephenc/jcip-annotations.git</developerConnection>\n    <url>http://github.com/stephenc/jcip-annotations/tree/master/</url>\n    <tag>jcip-annotations-1.0-1</tag>\n  </scm>\n  <issueManagement>\n    <system>github</system>\n    <url>http://github.com/stephenc/jcip-annotations/issues</url>\n  </issueManagement>\n  <distributionManagement>\n    <site>\n      <id>github.com</id>\n      <url>gitsite:git@github.com/stephenc/jcip-annotations.git</url>\n    </site>\n  </distributionManagement>\n\n  <properties>\n    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>\n    <project.build.outputEncoding>UTF-8</project.build.outputEncoding>\n    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>\n  </properties>\n\n  <dependencies>\n    <dependency>\n      <groupId>junit</groupId>\n      <artifactId>junit</artifactId>\n      <version>4.8.2</version>\n      <scope>test</scope>\n    </dependency>\n  </dependencies>\n\n  <build>\n    <pluginManagement>\n      <plugins>\n        <plugin>\n          <artifactId>maven-clean-plugin</artifactId>\n          <version>2.5</version>\n        </plugin>\n        <plugin>\n          <artifactId>maven-compiler-plugin</artifactId>\n          <version>3.0</version>\n        </plugin>\n        <plugin>\n          <artifactId>maven-deploy-plugin</artifactId>\n          <version>2.7</version>\n        </plugin>\n        <plugin>\n          <artifactId>maven-install-plugin</artifactId>\n          <version>2.4</version>\n        </plugin>\n        <plugin>\n          <artifactId>maven-jar-plugin</artifactId>\n          <version>2.4</version>\n        </plugin>\n        <plugin>\n          <artifactId>maven-release-plugin</artifactId>\n          <version>2.4</version>\n        </plugin>\n        <plugin>\n          <artifactId>maven-resources-plugin</artifactId>\n          <version>2.6</version>\n        </plugin>\n        <plugin>\n          <artifactId>maven-site-plugin</artifactId>\n          <version>3.2</version>\n          <dependencies>\n            <dependency>\n              <groupId>com.github.stephenc.wagon</groupId>\n              <artifactId>wagon-gitsite</artifactId>\n              <version>0.4.1</version>\n            </dependency>\n            <dependency>\n              <groupId>org.apache.maven.doxia</groupId>\n              <artifactId>doxia-module-markdown</artifactId>\n              <version>1.3</version>\n            </dependency>\n          </dependencies>\n        </plugin>\n        <plugin>\n          <artifactId>maven-surefire-plugin</artifactId>\n          <version>2.13</version>\n        </plugin>\n      </plugins>\n    </pluginManagement>\n    <plugins>\n      <plugin>\n        <artifactId>maven-compiler-plugin</artifactId>\n        <configuration>\n          <source>1.5</source>\n          <target>1.5</target>\n        </configuration>\n      </plugin>\n    </plugins>\n  </build>\n\n  <reporting>\n    <plugins>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-project-info-reports-plugin</artifactId>\n        <version>2.6</version>\n      </plugin>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-javadoc-plugin</artifactId>\n        <version>2.9</version>\n      </plugin>\n      <plugin>\n        <groupId>org.apache.maven.plugins</groupId>\n        <artifactId>maven-jxr-plugin</artifactId>\n        <version>2.3</version>\n      </plugin>\n    </plugins>\n  </reporting>\n\n</project>\n"
+      },
+      "jar": {
+        "url": "https://repo.maven.apache.org/maven2/com/github/stephenc/jcip/jcip-annotations/1.0-1/jcip-annotations-1.0-1.jar",
+        "method": "GET",
+        "http_status": 200,
+        "content_type": "application/java-archive",
+        "content_length": "4722",
+        "result": "available",
+        "sha256": "4fccff8382aafc589962c4edb262f6aa595e34f1e11e61057d1c6a96e8fc7323",
+        "bytes": 4722,
+        "original_bytes_match": true
+      }
+    },
+    "confluent_public": {
+      "pom": {
+        "url": "https://packages.confluent.io/maven/com/github/stephenc/jcip/jcip-annotations/1.0-1/jcip-annotations-1.0-1.pom",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      },
+      "jar": {
+        "url": "https://packages.confluent.io/maven/com/github/stephenc/jcip/jcip-annotations/1.0-1/jcip-annotations-1.0-1.jar",
+        "method": "HEAD",
+        "http_status": 404,
+        "result": "unavailable"
+      }
+    }
+  },
+  "status": "available",
+  "resolved_repositories": [
+    "maven_central"
+  ]
+}

@@ -1,0 +1,23 @@
+schema_version: 1
+connector_class: io.confluent.connect.http.HttpSinkConnector
+configurations:
+  - {name: http.api.url, type: STRING, required: true, default: null, importance: HIGH, sensitive: false, validators: [url], recommended_values: [], evidence: [evidence/static/configdef.txt]}
+  - {name: request.method, type: STRING, required: false, default: POST, importance: HIGH, sensitive: false, validators: [PUT, POST, PATCH], recommended_values: [POST], evidence: [evidence/static/configdef.txt]}
+  - {name: request.body.format, type: STRING, required: false, default: string, importance: HIGH, sensitive: false, validators: [string, json], recommended_values: [string, json], evidence: [evidence/static/configdef.txt]}
+  - {name: behavior.on.null.values, type: STRING, required: false, default: ignore, importance: MEDIUM, sensitive: false, validators: [ignore, delete, log, fail], recommended_values: [ignore], evidence: [evidence/static/configdef.txt]}
+  - {name: behavior.on.error, type: STRING, required: false, default: fail, importance: HIGH, sensitive: false, validators: [ignore, log, fail], recommended_values: [fail], evidence: [evidence/static/configdef.txt]}
+  - {name: batch.max.size, type: INT, required: false, default: 1, importance: HIGH, sensitive: false, validators: [positive], recommended_values: [1, 10], evidence: [evidence/static/configdef.txt]}
+  - {name: batch.key.pattern, type: STRING, required: false, default: someKey, importance: MEDIUM, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/static/configdef.txt]}
+  - {name: batch.separator, type: STRING, required: false, default: '\n', importance: MEDIUM, sensitive: false, validators: [], recommended_values: ['\n'], evidence: [evidence/static/configdef.txt]}
+  - {name: batch.prefix, type: STRING, required: false, default: '', importance: LOW, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/static/configdef.txt]}
+  - {name: batch.suffix, type: STRING, required: false, default: '', importance: LOW, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/static/configdef.txt]}
+  - {name: headers, type: STRING, required: false, default: '', importance: MEDIUM, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/static/configdef.txt]}
+  - {name: max.retries, type: INT, required: false, default: 2, importance: HIGH, sensitive: false, validators: [non_negative], recommended_values: [2, 4], evidence: [evidence/static/configdef.txt]}
+  - {name: retry.backoff.ms, type: INT, required: false, default: 200, importance: MEDIUM, sensitive: false, validators: [non_negative], recommended_values: [200], evidence: [evidence/static/configdef.txt]}
+  - {name: retry.on.status.codes, type: STRING, required: false, default: '400-', importance: HIGH, sensitive: false, validators: [], recommended_values: ['500'], evidence: [evidence/static/configdef.txt]}
+  - {name: http.connect.timeout.ms, type: INT, required: false, default: 30000, importance: MEDIUM, sensitive: false, validators: [non_negative], recommended_values: [3000], evidence: [evidence/static/configdef.txt]}
+  - {name: http.request.timeout.ms, type: INT, required: false, default: 30000, importance: MEDIUM, sensitive: false, validators: [non_negative], recommended_values: [10000], evidence: [evidence/static/configdef.txt]}
+  - {name: auth.type, type: STRING, required: false, default: none, importance: HIGH, sensitive: false, validators: [none, basic, oauth2], recommended_values: [none], evidence: [evidence/static/configdef.txt]}
+  - {name: connection.user, type: STRING, required: false, default: '', importance: MEDIUM, sensitive: false, validators: [], recommended_values: [], evidence: [evidence/static/configdef.txt]}
+  - {name: connection.password, type: PASSWORD, required: false, default: '', importance: HIGH, sensitive: true, validators: [], recommended_values: [], evidence: [evidence/static/configdef.txt]}
+  - {name: reporter.bootstrap.servers, type: LIST, required: false, default: [], importance: MEDIUM, sensitive: false, validators: [], recommended_values: [kafka:19092], evidence: [evidence/static/configdef.txt]}

@@ -1,0 +1,37 @@
+schema_version: 1
+before_project_fingerprint: 6b2a9fcea60c3a185152557f9f9ceb840c086a88afb4d91b1405c3363f653bf9
+after_project_fingerprint: 3c8e6e0f79963653468acc02000de45ae2c81383a2f92715da3536e87e3db62c
+changes:
+  - path: pom.xml
+    action: modified
+    rationale: 为源码直接使用的 jsr305 注解集中声明版本。
+    issue_ids: []
+    evidence:
+      - evidence/changes/dependency-convergence.md
+  - path: connector/pom.xml
+    action: modified
+    rationale: 将 jsr305 作为 connector 的显式编译依赖，避免依赖分析中的未声明依赖。
+    issue_ids: []
+    evidence:
+      - evidence/changes/dependency-convergence.md
+  - path: connector/src/main/java/io/automq/connect/http/writer/WriterUtil.java
+    action: modified
+    rationale: 应用 MagicFormatting 的 try-with-resources 缩进归一化。
+    issue_ids: []
+    evidence:
+      - evidence/changes/format-normalization.md
+      - evidence/static/openrewrite-format.patch
+  - path: connector/src/main/java/io/automq/connect/http/writer/HttpWriterImpl.java
+    action: modified
+    rationale: 应用 MagicFormatting 的 try-with-resources 缩进归一化。
+    issue_ids: []
+    evidence:
+      - evidence/changes/format-normalization.md
+      - evidence/static/openrewrite-format.patch
+  - path: connector/src/main/java/io/automq/connect/reporter/ReporterAdminClient.java
+    action: modified
+    rationale: 让异常日志最终参数使用 Throwable，保留完整堆栈。
+    issue_ids: []
+    evidence:
+      - evidence/changes/exception-logging.md
+      - evidence/static/reference-audit.log

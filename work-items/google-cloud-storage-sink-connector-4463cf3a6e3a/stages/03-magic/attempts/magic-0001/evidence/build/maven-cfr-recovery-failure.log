@@ -1,0 +1,66 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent                         [pom]
+[INFO] kafka-connect-gcs                                                  [jar]
+[INFO] distribution                                                       [pom]
+[INFO] gcs-sink-e2e                                                       [jar]
+[INFO] 
+[INFO] ----< io.automq.connect:google-cloud-storage-sink-connector-parent >----
+[INFO] Building google-cloud-storage-sink-connector-parent 11.0.20        [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ google-cloud-storage-sink-connector-parent ---
+[INFO] 
+[INFO] ----------------< io.automq.connect:kafka-connect-gcs >-----------------
+[INFO] Building kafka-connect-gcs 11.0.20                                 [2/4]
+[INFO]   from kafka-connect-gcs/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-gcs ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-gcs ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-gcs ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 26 source files with javac [debug release 17] to target/classes
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkTask.java: /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkTask.java?????????? API?
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkTask.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkConnectorConfig.java: ?????????????????????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/GcsSinkConnectorConfig.java: ??????, ??? -Xlint:unchecked ?????
+[INFO] ?????????; ??? -Xdiags:verbose ???????????
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/TopicPartitionWriter.java:[450,67] ??????: java.lang.Object?????io.automq.connect.gcs.GcsSinkConnectorConfig
+[INFO] 1 error
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for google-cloud-storage-sink-connector-parent 11.0.20:
+[INFO] 
+[INFO] google-cloud-storage-sink-connector-parent ......... SUCCESS [  0.077 s]
+[INFO] kafka-connect-gcs .................................. FAILURE [  1.768 s]
+[INFO] distribution ....................................... SKIPPED
+[INFO] gcs-sink-e2e ....................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.910 s
+[INFO] Finished at: 2026-10-03T13:56:39+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project kafka-connect-gcs: Compilation failure
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/google-cloud-storage-sink-connector-4463cf3a6e3a/project/google-cloud-storage-sink-connector/kafka-connect-gcs/src/main/java/io/automq/connect/gcs/TopicPartitionWriter.java:[450,67] ??????: java.lang.Object?????io.automq.connect.gcs.GcsSinkConnectorConfig
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-gcs

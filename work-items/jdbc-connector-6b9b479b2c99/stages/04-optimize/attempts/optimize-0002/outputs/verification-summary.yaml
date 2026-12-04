@@ -1,0 +1,52 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -Dconnector.plugin.zip=<absolute distribution ZIP> -Dconnector.runtime.profile=rewritten -Dconnector.integration=false -DskipITs
+    exit_code: 0
+    summary: 全模块干净构建成功，rewritten contract 测试通过，Testcontainers 场景按配置跳过。
+    evidence: [evidence/build/maven-clean-verify.log]
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B -pl kafka-connect-jdbc dependency:tree -Dverbose && mvn -B -pl kafka-connect-jdbc dependency:analyze -DignoreNonCompile=true
+    exit_code: 0
+    summary: 生产模块依赖树可解析，dependency:analyze 未发现问题。
+    evidence: [evidence/build/dependency-convergence-module.log, evidence/build/dependency-analyze.log]
+  - id: formatting
+    status: PASSED
+    method: mvn -B -pl kafka-connect-jdbc org.openrewrite.maven:rewrite-maven-plugin:6.46.1:dryRun -Drewrite.activeRecipes=org.openrewrite.java.format.AutoFormat
+    exit_code: 0
+    summary: OpenRewrite AutoFormat dry-run 报告不会产生补丁。
+    evidence: [evidence/static/openrewrite-format.log]
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B test -Dconnector.plugin.zip=<absolute distribution ZIP> -Dconnector.runtime.profile=rewritten -Dconnector.integration=false -DskipITs
+    exit_code: 0
+    summary: contract smoke 测试通过，集成场景由独立 repair E2E 命令完成并记录 9/9 通过。
+    evidence: [evidence/tests/unit-tests.log, evidence/tests/maven-e2e-repair.log]
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B -pl kafka-connect-jdbc com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs -DskipTests -Dspotbugs.effort=Max -Dspotbugs.threshold=High
+    exit_code: 0
+    summary: SpotBugs 高阈值分析通过，旧包名和异常消息式日志审计无命中。
+    evidence: [evidence/static/spotbugs-high.log, evidence/static/reference-audit.log]
+  - id: dynamic_loading
+    status: PASSED
+    method: jshell ServiceLoader check against kafka-connect-jdbc target/classes and compile dependency classpath
+    exit_code: 0
+    summary: ServiceLoader 动态加载到 rewritten sink、source 和 11 个 DatabaseDialectProvider。
+    evidence: [evidence/compatibility/dependency-classpath.log, evidence/compatibility/dynamic-loading.log, evidence/compatibility/dynamic-loading.jsh]
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP listing, nested connector service-file audit and SHA-256
+    exit_code: 0
+    summary: distribution ZIP 可解压，manifest 声明 sink/source，JAR 含两个 Connector ServiceLoader 入口。
+    evidence: [evidence/distribution/zip-test.log, evidence/distribution/zip-listing.txt, evidence/distribution/extracted-files.txt, evidence/distribution/sha256.txt]
+distribution:
+  path: distribution/target/jdbc-connector-10.9.9.zip
+  sha256: 59ad3d8deeeea3ce45dee37920e9f78689f4ff86b35c20a18fa1049673114a1e
+  retained: false
+  cleaned: true
+  evidence: [evidence/distribution/zip-listing.txt, evidence/distribution/extracted-files.txt, evidence/distribution/sha256.txt]

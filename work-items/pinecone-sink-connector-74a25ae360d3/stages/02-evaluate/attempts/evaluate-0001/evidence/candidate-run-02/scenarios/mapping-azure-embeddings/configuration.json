@@ -1,0 +1,17 @@
+{
+  "pinecone.namespace" : "mapping-azure-embeddings",
+  "tasks.max" : "1",
+  "confluent.topic.bootstrap.servers" : "kafka:19092",
+  "topics" : "mapping-azure-embeddings",
+  "value.converter.schemas.enable" : "false",
+  "connector.class" : "io.confluent.connect.pinecone.PineconeSinkConnector",
+  "confluent.topic.replication.factor" : "1",
+  "value.converter" : "org.apache.kafka.connect.json.JsonConverter",
+  "pinecone.api.key" : "[REDACTED]",
+  "pinecone.endpoint" : "https://pinecone:443",
+  "name" : "mapping-azure-embeddings",
+  "pinecone.openai.deployment" : "fixture",
+  "pinecone.openai.endpoint" : "http://pinecone:8080",
+  "pinecone.azure.openai" : "true",
+  "pinecone.openai.api.key" : "[REDACTED]"
+}

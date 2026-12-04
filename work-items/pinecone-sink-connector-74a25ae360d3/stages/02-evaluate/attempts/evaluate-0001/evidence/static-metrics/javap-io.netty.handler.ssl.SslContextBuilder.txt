@@ -1,0 +1,1946 @@
+$ javap -classpath <all bundled JARs> -p -c -verbose io.netty.handler.ssl.SslContextBuilder
+exit=0
+Classfile jar:file:///var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-li8row4_/unpacked/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/netty-handler-4.1.118.Final.jar!/io/netty/handler/ssl/SslContextBuilder.class
+  Last modified 2025?2?10?; size 14912 bytes
+  SHA-256 checksum dc7ccd86866e769ef549abac40b0f00b9c2c2e3007183d42ad295f298b975cb3
+  Compiled from "SslContextBuilder.java"
+public final class io.netty.handler.ssl.SslContextBuilder
+  minor version: 0
+  major version: 50
+  flags: (0x0031) ACC_PUBLIC, ACC_FINAL, ACC_SUPER
+  this_class: #1                          // io/netty/handler/ssl/SslContextBuilder
+  super_class: #100                       // java/lang/Object
+  interfaces: 0, fields: 23, methods: 47, attributes: 2
+Constant pool:
+    #1 = Class              #241          // io/netty/handler/ssl/SslContextBuilder
+    #2 = Methodref          #1.#242       // io/netty/handler/ssl/SslContextBuilder."<init>":(Z)V
+    #3 = Methodref          #1.#243       // io/netty/handler/ssl/SslContextBuilder.keyManager:(Ljava/io/File;Ljava/io/File;)Lio/netty/handler/ssl/SslContextBuilder;
+    #4 = Methodref          #1.#244       // io/netty/handler/ssl/SslContextBuilder.keyManager:(Ljava/io/InputStream;Ljava/io/InputStream;)Lio/netty/handler/ssl/SslContextBuilder;
+    #5 = Methodref          #1.#245       // io/netty/handler/ssl/SslContextBuilder.keyManager:(Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+    #6 = Fieldref           #246.#247     // io/netty/util/internal/EmptyArrays.EMPTY_X509_CERTIFICATES:[Ljava/security/cert/X509Certificate;
+    #7 = Methodref          #1.#248       // io/netty/handler/ssl/SslContextBuilder.toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+    #8 = Class              #112          // "[Ljava/security/cert/X509Certificate;"
+    #9 = Methodref          #1.#249       // io/netty/handler/ssl/SslContextBuilder.forServer:(Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+   #10 = Methodref          #1.#250       // io/netty/handler/ssl/SslContextBuilder.keyManager:(Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+   #11 = Methodref          #1.#251       // io/netty/handler/ssl/SslContextBuilder.keyManager:(Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+   #12 = Methodref          #1.#252       // io/netty/handler/ssl/SslContextBuilder.keyManager:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+   #13 = Methodref          #1.#253       // io/netty/handler/ssl/SslContextBuilder.forServer:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+   #14 = Methodref          #1.#254       // io/netty/handler/ssl/SslContextBuilder.keyManager:(Ljavax/net/ssl/KeyManagerFactory;)Lio/netty/handler/ssl/SslContextBuilder;
+   #15 = Methodref          #1.#255       // io/netty/handler/ssl/SslContextBuilder.keyManager:(Ljavax/net/ssl/KeyManager;)Lio/netty/handler/ssl/SslContextBuilder;
+   #16 = Methodref          #100.#256     // java/lang/Object."<init>":()V
+   #17 = Fieldref           #257.#258     // io/netty/handler/ssl/IdentityCipherSuiteFilter.INSTANCE:Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+   #18 = Fieldref           #1.#259       // io/netty/handler/ssl/SslContextBuilder.cipherFilter:Lio/netty/handler/ssl/CipherSuiteFilter;
+   #19 = Fieldref           #77.#260      // io/netty/handler/ssl/ClientAuth.NONE:Lio/netty/handler/ssl/ClientAuth;
+   #20 = Fieldref           #1.#261       // io/netty/handler/ssl/SslContextBuilder.clientAuth:Lio/netty/handler/ssl/ClientAuth;
+   #21 = Methodref          #262.#263     // java/security/KeyStore.getDefaultType:()Ljava/lang/String;
+   #22 = Fieldref           #1.#264       // io/netty/handler/ssl/SslContextBuilder.keyStoreType:Ljava/lang/String;
+   #23 = Class              #265          // java/util/HashMap
+   #24 = Methodref          #23.#256      // java/util/HashMap."<init>":()V
+   #25 = Fieldref           #1.#266       // io/netty/handler/ssl/SslContextBuilder.options:Ljava/util/Map;
+   #26 = Fieldref           #1.#267       // io/netty/handler/ssl/SslContextBuilder.forServer:Z
+   #27 = InterfaceMethodref #268.#269     // java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+   #28 = InterfaceMethodref #268.#270     // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #29 = Fieldref           #1.#271       // io/netty/handler/ssl/SslContextBuilder.provider:Lio/netty/handler/ssl/SslProvider;
+   #30 = Fieldref           #1.#272       // io/netty/handler/ssl/SslContextBuilder.sslContextProvider:Ljava/security/Provider;
+   #31 = Methodref          #273.#274     // io/netty/handler/ssl/SslContext.toX509Certificates:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+   #32 = Methodref          #1.#275       // io/netty/handler/ssl/SslContextBuilder.trustManager:([Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+   #33 = Class              #276          // java/lang/Exception
+   #34 = Class              #277          // java/lang/IllegalArgumentException
+   #35 = Class              #278          // java/lang/StringBuilder
+   #36 = Methodref          #35.#256      // java/lang/StringBuilder."<init>":()V
+   #37 = String             #279          // File does not contain valid certificates:
+   #38 = Methodref          #35.#280      // java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+   #39 = Methodref          #35.#281      // java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+   #40 = Methodref          #35.#282      // java/lang/StringBuilder.toString:()Ljava/lang/String;
+   #41 = Methodref          #34.#283      // java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #42 = Methodref          #273.#284     // io/netty/handler/ssl/SslContext.toX509Certificates:(Ljava/io/InputStream;)[Ljava/security/cert/X509Certificate;
+   #43 = String             #285          // Input stream does not contain valid certificates.
+   #44 = Methodref          #286.#287     // "[Ljava/security/cert/X509Certificate;".clone:()Ljava/lang/Object;
+   #45 = Fieldref           #1.#288       // io/netty/handler/ssl/SslContextBuilder.trustCertCollection:[Ljava/security/cert/X509Certificate;
+   #46 = Fieldref           #1.#289       // io/netty/handler/ssl/SslContextBuilder.trustManagerFactory:Ljavax/net/ssl/TrustManagerFactory;
+   #47 = Class              #290          // io/netty/handler/ssl/util/TrustManagerFactoryWrapper
+   #48 = Methodref          #47.#291      // io/netty/handler/ssl/util/TrustManagerFactoryWrapper."<init>":(Ljavax/net/ssl/TrustManager;)V
+   #49 = Methodref          #273.#292     // io/netty/handler/ssl/SslContext.toPrivateKey:(Ljava/io/File;Ljava/lang/String;)Ljava/security/PrivateKey;
+   #50 = String             #293          // File does not contain valid private key:
+   #51 = String             #294          // Input stream not contain valid certificates.
+   #52 = Methodref          #273.#295     // io/netty/handler/ssl/SslContext.toPrivateKey:(Ljava/io/InputStream;Ljava/lang/String;)Ljava/security/PrivateKey;
+   #53 = String             #296          // Input stream does not contain valid private key.
+   #54 = String             #115          // keyCertChain
+   #55 = Methodref          #297.#298     // io/netty/util/internal/ObjectUtil.checkNonEmpty:([Ljava/lang/Object;Ljava/lang/String;)[Ljava/lang/Object;
+   #56 = String             #299          // key required for servers
+   #57 = Methodref          #297.#300     // io/netty/util/internal/ObjectUtil.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+   #58 = Fieldref           #1.#301       // io/netty/handler/ssl/SslContextBuilder.keyCertChain:[Ljava/security/cert/X509Certificate;
+   #59 = String             #206          // cert
+   #60 = Methodref          #297.#302     // io/netty/util/internal/ObjectUtil.checkNotNullWithIAE:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+   #61 = Methodref          #303.#287     // "[Ljava/security/cert/X509Certificate;".clone:()Ljava/lang/Object;
+   #62 = Fieldref           #1.#304       // io/netty/handler/ssl/SslContextBuilder.key:Ljava/security/PrivateKey;
+   #63 = Fieldref           #1.#305       // io/netty/handler/ssl/SslContextBuilder.keyPassword:Ljava/lang/String;
+   #64 = Fieldref           #1.#306       // io/netty/handler/ssl/SslContextBuilder.keyManagerFactory:Ljavax/net/ssl/KeyManagerFactory;
+   #65 = String             #307          // keyManagerFactory required for servers
+   #66 = String             #308          // keyManager required for servers
+   #67 = Class              #309          // io/netty/handler/ssl/util/KeyManagerFactoryWrapper
+   #68 = Methodref          #67.#310      // io/netty/handler/ssl/util/KeyManagerFactoryWrapper."<init>":(Ljavax/net/ssl/KeyManager;)V
+   #69 = Methodref          #1.#311       // io/netty/handler/ssl/SslContextBuilder.ciphers:(Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;)Lio/netty/handler/ssl/SslContextBuilder;
+   #70 = String             #126          // cipherFilter
+   #71 = Class              #312          // io/netty/handler/ssl/CipherSuiteFilter
+   #72 = Fieldref           #1.#313       // io/netty/handler/ssl/SslContextBuilder.ciphers:Ljava/lang/Iterable;
+   #73 = Fieldref           #1.#314       // io/netty/handler/ssl/SslContextBuilder.apn:Lio/netty/handler/ssl/ApplicationProtocolConfig;
+   #74 = Fieldref           #1.#315       // io/netty/handler/ssl/SslContextBuilder.sessionCacheSize:J
+   #75 = Fieldref           #1.#316       // io/netty/handler/ssl/SslContextBuilder.sessionTimeout:J
+   #76 = String             #133          // clientAuth
+   #77 = Class              #317          // io/netty/handler/ssl/ClientAuth
+   #78 = Methodref          #318.#287     // "[Ljava/lang/String;".clone:()Ljava/lang/Object;
+   #79 = Class              #136          // "[Ljava/lang/String;"
+   #80 = Fieldref           #1.#319       // io/netty/handler/ssl/SslContextBuilder.protocols:[Ljava/lang/String;
+   #81 = Fieldref           #246.#320     // io/netty/util/internal/EmptyArrays.EMPTY_STRINGS:[Ljava/lang/String;
+   #82 = Methodref          #1.#321       // io/netty/handler/ssl/SslContextBuilder.protocols:([Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+   #83 = Fieldref           #1.#322       // io/netty/handler/ssl/SslContextBuilder.startTls:Z
+   #84 = Fieldref           #1.#323       // io/netty/handler/ssl/SslContextBuilder.enableOcsp:Z
+   #85 = Fieldref           #1.#324       // io/netty/handler/ssl/SslContextBuilder.secureRandom:Ljava/security/SecureRandom;
+   #86 = Fieldref           #1.#325       // io/netty/handler/ssl/SslContextBuilder.endpointIdentificationAlgorithm:Ljava/lang/String;
+   #87 = InterfaceMethodref #268.#326     // java/util/Map.entrySet:()Ljava/util/Set;
+   #88 = Fieldref           #1.#327       // io/netty/handler/ssl/SslContextBuilder.EMPTY_ENTRIES:[Ljava/util/Map$Entry;
+   #89 = Class              #104          // "[Ljava/util/Map$Entry;"
+   #90 = Methodref          #273.#328     // io/netty/handler/ssl/SslContext.newServerContextInternal:(Lio/netty/handler/ssl/SslProvider;Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJLio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;ZZLjava/security/SecureRandom;Ljava/lang/String;[Ljava/util/Map$Entry;)Lio/netty/handler/ssl/SslContext;
+   #91 = Methodref          #273.#329     // io/netty/handler/ssl/SslContext.newClientContextInternal:(Lio/netty/handler/ssl/SslProvider;Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;[Ljava/lang/String;JJZLjava/security/SecureRandom;Ljava/lang/String;Ljava/lang/String;[Ljava/util/Map$Entry;)Lio/netty/handler/ssl/SslContext;
+   #92 = Class              #330          // java/util/ArrayList
+   #93 = Methodref          #92.#256      // java/util/ArrayList."<init>":()V
+   #94 = InterfaceMethodref #331.#332     // java/lang/Iterable.iterator:()Ljava/util/Iterator;
+   #95 = InterfaceMethodref #333.#334     // java/util/Iterator.hasNext:()Z
+   #96 = InterfaceMethodref #333.#335     // java/util/Iterator.next:()Ljava/lang/Object;
+   #97 = InterfaceMethodref #336.#337     // java/util/List.add:(Ljava/lang/Object;)Z
+   #98 = InterfaceMethodref #336.#338     // java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+   #99 = Class              #339          // java/util/Map$Entry
+  #100 = Class              #340          // java/lang/Object
+  #101 = Utf8               EMPTY_ENTRIES
+  #102 = Utf8               Entry
+  #103 = Utf8               InnerClasses
+  #104 = Utf8               [Ljava/util/Map$Entry;
+  #105 = Utf8               forServer
+  #106 = Utf8               Z
+  #107 = Utf8               provider
+  #108 = Utf8               Lio/netty/handler/ssl/SslProvider;
+  #109 = Utf8               sslContextProvider
+  #110 = Utf8               Ljava/security/Provider;
+  #111 = Utf8               trustCertCollection
+  #112 = Utf8               [Ljava/security/cert/X509Certificate;
+  #113 = Utf8               trustManagerFactory
+  #114 = Utf8               Ljavax/net/ssl/TrustManagerFactory;
+  #115 = Utf8               keyCertChain
+  #116 = Utf8               key
+  #117 = Utf8               Ljava/security/PrivateKey;
+  #118 = Utf8               keyPassword
+  #119 = Utf8               Ljava/lang/String;
+  #120 = Utf8               keyManagerFactory
+  #121 = Utf8               Ljavax/net/ssl/KeyManagerFactory;
+  #122 = Utf8               ciphers
+  #123 = Utf8               Ljava/lang/Iterable;
+  #124 = Utf8               Signature
+  #125 = Utf8               Ljava/lang/Iterable<Ljava/lang/String;>;
+  #126 = Utf8               cipherFilter
+  #127 = Utf8               Lio/netty/handler/ssl/CipherSuiteFilter;
+  #128 = Utf8               apn
+  #129 = Utf8               Lio/netty/handler/ssl/ApplicationProtocolConfig;
+  #130 = Utf8               sessionCacheSize
+  #131 = Utf8               J
+  #132 = Utf8               sessionTimeout
+  #133 = Utf8               clientAuth
+  #134 = Utf8               Lio/netty/handler/ssl/ClientAuth;
+  #135 = Utf8               protocols
+  #136 = Utf8               [Ljava/lang/String;
+  #137 = Utf8               startTls
+  #138 = Utf8               enableOcsp
+  #139 = Utf8               secureRandom
+  #140 = Utf8               Ljava/security/SecureRandom;
+  #141 = Utf8               keyStoreType
+  #142 = Utf8               endpointIdentificationAlgorithm
+  #143 = Utf8               options
+  #144 = Utf8               Ljava/util/Map;
+  #145 = Utf8               Ljava/util/Map<Lio/netty/handler/ssl/SslContextOption<*>;Ljava/lang/Object;>;
+  #146 = Utf8               forClient
+  #147 = Utf8               ()Lio/netty/handler/ssl/SslContextBuilder;
+  #148 = Utf8               Code
+  #149 = Utf8               LineNumberTable
+  #150 = Utf8               (Ljava/io/File;Ljava/io/File;)Lio/netty/handler/ssl/SslContextBuilder;
+  #151 = Utf8               LocalVariableTable
+  #152 = Utf8               keyCertChainFile
+  #153 = Utf8               Ljava/io/File;
+  #154 = Utf8               keyFile
+  #155 = Utf8               (Ljava/io/InputStream;Ljava/io/InputStream;)Lio/netty/handler/ssl/SslContextBuilder;
+  #156 = Utf8               keyCertChainInputStream
+  #157 = Utf8               Ljava/io/InputStream;
+  #158 = Utf8               keyInputStream
+  #159 = Utf8               (Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+  #160 = Utf8               (Ljava/security/PrivateKey;Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+  #161 = Utf8               LocalVariableTypeTable
+  #162 = Utf8               Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;
+  #163 = Utf8               (Ljava/security/PrivateKey;Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;)Lio/netty/handler/ssl/SslContextBuilder;
+  #164 = Utf8               (Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+  #165 = Utf8               (Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+  #166 = Utf8               (Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+  #167 = Utf8               (Ljava/security/PrivateKey;Ljava/lang/String;Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+  #168 = Utf8               (Ljava/security/PrivateKey;Ljava/lang/String;Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;)Lio/netty/handler/ssl/SslContextBuilder;
+  #169 = Utf8               (Ljavax/net/ssl/KeyManagerFactory;)Lio/netty/handler/ssl/SslContextBuilder;
+  #170 = Utf8               (Ljavax/net/ssl/KeyManager;)Lio/netty/handler/ssl/SslContextBuilder;
+  #171 = Utf8               keyManager
+  #172 = Utf8               Ljavax/net/ssl/KeyManager;
+  #173 = Utf8               <init>
+  #174 = Utf8               (Z)V
+  #175 = Utf8               this
+  #176 = Utf8               Lio/netty/handler/ssl/SslContextBuilder;
+  #177 = Utf8               option
+  #178 = Utf8               (Lio/netty/handler/ssl/SslContextOption;Ljava/lang/Object;)Lio/netty/handler/ssl/SslContextBuilder;
+  #179 = Utf8               Lio/netty/handler/ssl/SslContextOption;
+  #180 = Utf8               value
+  #181 = Utf8               Ljava/lang/Object;
+  #182 = Utf8               Lio/netty/handler/ssl/SslContextOption<TT;>;
+  #183 = Utf8               TT;
+  #184 = Utf8               StackMapTable
+  #185 = Utf8               <T:Ljava/lang/Object;>(Lio/netty/handler/ssl/SslContextOption<TT;>;TT;)Lio/netty/handler/ssl/SslContextBuilder;
+  #186 = Utf8               sslProvider
+  #187 = Utf8               (Lio/netty/handler/ssl/SslProvider;)Lio/netty/handler/ssl/SslContextBuilder;
+  #188 = Utf8               (Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+  #189 = Utf8               (Ljava/security/Provider;)Lio/netty/handler/ssl/SslContextBuilder;
+  #190 = Utf8               trustManager
+  #191 = Utf8               (Ljava/io/File;)Lio/netty/handler/ssl/SslContextBuilder;
+  #192 = Utf8               e
+  #193 = Utf8               Ljava/lang/Exception;
+  #194 = Utf8               trustCertCollectionFile
+  #195 = Class              #276          // java/lang/Exception
+  #196 = Utf8               (Ljava/io/InputStream;)Lio/netty/handler/ssl/SslContextBuilder;
+  #197 = Utf8               trustCertCollectionInputStream
+  #198 = Utf8               ([Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+  #199 = Class              #241          // io/netty/handler/ssl/SslContextBuilder
+  #200 = Utf8               (Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+  #201 = Utf8               (Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;)Lio/netty/handler/ssl/SslContextBuilder;
+  #202 = Utf8               (Ljavax/net/ssl/TrustManagerFactory;)Lio/netty/handler/ssl/SslContextBuilder;
+  #203 = Utf8               (Ljavax/net/ssl/TrustManager;)Lio/netty/handler/ssl/SslContextBuilder;
+  #204 = Utf8               Ljavax/net/ssl/TrustManager;
+  #205 = Class              #341          // java/security/PrivateKey
+  #206 = Utf8               cert
+  #207 = Utf8               Ljava/security/cert/X509Certificate;
+  #208 = Utf8               (Ljava/lang/Iterable<Ljava/lang/String;>;)Lio/netty/handler/ssl/SslContextBuilder;
+  #209 = Utf8               (Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;)Lio/netty/handler/ssl/SslContextBuilder;
+  #210 = Utf8               (Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;)Lio/netty/handler/ssl/SslContextBuilder;
+  #211 = Utf8               applicationProtocolConfig
+  #212 = Utf8               (Lio/netty/handler/ssl/ApplicationProtocolConfig;)Lio/netty/handler/ssl/SslContextBuilder;
+  #213 = Utf8               (J)Lio/netty/handler/ssl/SslContextBuilder;
+  #214 = Utf8               (Lio/netty/handler/ssl/ClientAuth;)Lio/netty/handler/ssl/SslContextBuilder;
+  #215 = Utf8               ([Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+  #216 = Utf8               (Z)Lio/netty/handler/ssl/SslContextBuilder;
+  #217 = Utf8               (Ljava/security/SecureRandom;)Lio/netty/handler/ssl/SslContextBuilder;
+  #218 = Utf8               algorithm
+  #219 = Utf8               build
+  #220 = Utf8               ()Lio/netty/handler/ssl/SslContext;
+  #221 = Utf8               Exceptions
+  #222 = Class              #342          // javax/net/ssl/SSLException
+  #223 = Utf8               toArray
+  #224 = Utf8               (Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+  #225 = Utf8               element
+  #226 = Utf8               iterable
+  #227 = Utf8               prototype
+  #228 = Utf8               [Ljava/lang/Object;
+  #229 = Utf8               list
+  #230 = Utf8               Ljava/util/List;
+  #231 = Utf8               Ljava/lang/Iterable<+TT;>;
+  #232 = Utf8               [TT;
+  #233 = Utf8               Ljava/util/List<TT;>;
+  #234 = Class              #343          // java/util/List
+  #235 = Class              #344          // java/util/Iterator
+  #236 = Utf8               <T:Ljava/lang/Object;>(Ljava/lang/Iterable<+TT;>;[TT;)[TT;
+  #237 = Utf8               <clinit>
+  #238 = Utf8               ()V
+  #239 = Utf8               SourceFile
+  #240 = Utf8               SslContextBuilder.java
+  #241 = Utf8               io/netty/handler/ssl/SslContextBuilder
+  #242 = NameAndType        #173:#174     // "<init>":(Z)V
+  #243 = NameAndType        #171:#150     // keyManager:(Ljava/io/File;Ljava/io/File;)Lio/netty/handler/ssl/SslContextBuilder;
+  #244 = NameAndType        #171:#155     // keyManager:(Ljava/io/InputStream;Ljava/io/InputStream;)Lio/netty/handler/ssl/SslContextBuilder;
+  #245 = NameAndType        #171:#159     // keyManager:(Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+  #246 = Class              #345          // io/netty/util/internal/EmptyArrays
+  #247 = NameAndType        #346:#112     // EMPTY_X509_CERTIFICATES:[Ljava/security/cert/X509Certificate;
+  #248 = NameAndType        #223:#224     // toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+  #249 = NameAndType        #105:#159     // forServer:(Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+  #250 = NameAndType        #171:#164     // keyManager:(Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+  #251 = NameAndType        #171:#165     // keyManager:(Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+  #252 = NameAndType        #171:#166     // keyManager:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+  #253 = NameAndType        #105:#166     // forServer:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+  #254 = NameAndType        #171:#169     // keyManager:(Ljavax/net/ssl/KeyManagerFactory;)Lio/netty/handler/ssl/SslContextBuilder;
+  #255 = NameAndType        #171:#170     // keyManager:(Ljavax/net/ssl/KeyManager;)Lio/netty/handler/ssl/SslContextBuilder;
+  #256 = NameAndType        #173:#238     // "<init>":()V
+  #257 = Class              #347          // io/netty/handler/ssl/IdentityCipherSuiteFilter
+  #258 = NameAndType        #348:#349     // INSTANCE:Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+  #259 = NameAndType        #126:#127     // cipherFilter:Lio/netty/handler/ssl/CipherSuiteFilter;
+  #260 = NameAndType        #350:#134     // NONE:Lio/netty/handler/ssl/ClientAuth;
+  #261 = NameAndType        #133:#134     // clientAuth:Lio/netty/handler/ssl/ClientAuth;
+  #262 = Class              #351          // java/security/KeyStore
+  #263 = NameAndType        #352:#353     // getDefaultType:()Ljava/lang/String;
+  #264 = NameAndType        #141:#119     // keyStoreType:Ljava/lang/String;
+  #265 = Utf8               java/util/HashMap
+  #266 = NameAndType        #143:#144     // options:Ljava/util/Map;
+  #267 = NameAndType        #105:#106     // forServer:Z
+  #268 = Class              #354          // java/util/Map
+  #269 = NameAndType        #355:#356     // remove:(Ljava/lang/Object;)Ljava/lang/Object;
+  #270 = NameAndType        #357:#358     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #271 = NameAndType        #107:#108     // provider:Lio/netty/handler/ssl/SslProvider;
+  #272 = NameAndType        #109:#110     // sslContextProvider:Ljava/security/Provider;
+  #273 = Class              #359          // io/netty/handler/ssl/SslContext
+  #274 = NameAndType        #360:#361     // toX509Certificates:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+  #275 = NameAndType        #190:#198     // trustManager:([Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+  #276 = Utf8               java/lang/Exception
+  #277 = Utf8               java/lang/IllegalArgumentException
+  #278 = Utf8               java/lang/StringBuilder
+  #279 = Utf8               File does not contain valid certificates:
+  #280 = NameAndType        #362:#363     // append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #281 = NameAndType        #362:#364     // append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  #282 = NameAndType        #365:#353     // toString:()Ljava/lang/String;
+  #283 = NameAndType        #173:#366     // "<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+  #284 = NameAndType        #360:#367     // toX509Certificates:(Ljava/io/InputStream;)[Ljava/security/cert/X509Certificate;
+  #285 = Utf8               Input stream does not contain valid certificates.
+  #286 = Class              #112          // "[Ljava/security/cert/X509Certificate;"
+  #287 = NameAndType        #368:#369     // clone:()Ljava/lang/Object;
+  #288 = NameAndType        #111:#112     // trustCertCollection:[Ljava/security/cert/X509Certificate;
+  #289 = NameAndType        #113:#114     // trustManagerFactory:Ljavax/net/ssl/TrustManagerFactory;
+  #290 = Utf8               io/netty/handler/ssl/util/TrustManagerFactoryWrapper
+  #291 = NameAndType        #173:#370     // "<init>":(Ljavax/net/ssl/TrustManager;)V
+  #292 = NameAndType        #371:#372     // toPrivateKey:(Ljava/io/File;Ljava/lang/String;)Ljava/security/PrivateKey;
+  #293 = Utf8               File does not contain valid private key:
+  #294 = Utf8               Input stream not contain valid certificates.
+  #295 = NameAndType        #371:#373     // toPrivateKey:(Ljava/io/InputStream;Ljava/lang/String;)Ljava/security/PrivateKey;
+  #296 = Utf8               Input stream does not contain valid private key.
+  #297 = Class              #374          // io/netty/util/internal/ObjectUtil
+  #298 = NameAndType        #375:#376     // checkNonEmpty:([Ljava/lang/Object;Ljava/lang/String;)[Ljava/lang/Object;
+  #299 = Utf8               key required for servers
+  #300 = NameAndType        #377:#378     // checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+  #301 = NameAndType        #115:#112     // keyCertChain:[Ljava/security/cert/X509Certificate;
+  #302 = NameAndType        #379:#378     // checkNotNullWithIAE:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+  #303 = Class              #112          // "[Ljava/security/cert/X509Certificate;"
+  #304 = NameAndType        #116:#117     // key:Ljava/security/PrivateKey;
+  #305 = NameAndType        #118:#119     // keyPassword:Ljava/lang/String;
+  #306 = NameAndType        #120:#121     // keyManagerFactory:Ljavax/net/ssl/KeyManagerFactory;
+  #307 = Utf8               keyManagerFactory required for servers
+  #308 = Utf8               keyManager required for servers
+  #309 = Utf8               io/netty/handler/ssl/util/KeyManagerFactoryWrapper
+  #310 = NameAndType        #173:#380     // "<init>":(Ljavax/net/ssl/KeyManager;)V
+  #311 = NameAndType        #122:#209     // ciphers:(Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;)Lio/netty/handler/ssl/SslContextBuilder;
+  #312 = Utf8               io/netty/handler/ssl/CipherSuiteFilter
+  #313 = NameAndType        #122:#123     // ciphers:Ljava/lang/Iterable;
+  #314 = NameAndType        #128:#129     // apn:Lio/netty/handler/ssl/ApplicationProtocolConfig;
+  #315 = NameAndType        #130:#131     // sessionCacheSize:J
+  #316 = NameAndType        #132:#131     // sessionTimeout:J
+  #317 = Utf8               io/netty/handler/ssl/ClientAuth
+  #318 = Class              #136          // "[Ljava/lang/String;"
+  #319 = NameAndType        #135:#136     // protocols:[Ljava/lang/String;
+  #320 = NameAndType        #381:#136     // EMPTY_STRINGS:[Ljava/lang/String;
+  #321 = NameAndType        #135:#215     // protocols:([Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+  #322 = NameAndType        #137:#106     // startTls:Z
+  #323 = NameAndType        #138:#106     // enableOcsp:Z
+  #324 = NameAndType        #139:#140     // secureRandom:Ljava/security/SecureRandom;
+  #325 = NameAndType        #142:#119     // endpointIdentificationAlgorithm:Ljava/lang/String;
+  #326 = NameAndType        #382:#383     // entrySet:()Ljava/util/Set;
+  #327 = NameAndType        #101:#104     // EMPTY_ENTRIES:[Ljava/util/Map$Entry;
+  #328 = NameAndType        #384:#385     // newServerContextInternal:(Lio/netty/handler/ssl/SslProvider;Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJLio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;ZZLjava/security/SecureRandom;Ljava/lang/String;[Ljava/util/Map$Entry;)Lio/netty/handler/ssl/SslContext;
+  #329 = NameAndType        #386:#387     // newClientContextInternal:(Lio/netty/handler/ssl/SslProvider;Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;[Ljava/lang/String;JJZLjava/security/SecureRandom;Ljava/lang/String;Ljava/lang/String;[Ljava/util/Map$Entry;)Lio/netty/handler/ssl/SslContext;
+  #330 = Utf8               java/util/ArrayList
+  #331 = Class              #388          // java/lang/Iterable
+  #332 = NameAndType        #389:#390     // iterator:()Ljava/util/Iterator;
+  #333 = Class              #344          // java/util/Iterator
+  #334 = NameAndType        #391:#392     // hasNext:()Z
+  #335 = NameAndType        #393:#369     // next:()Ljava/lang/Object;
+  #336 = Class              #343          // java/util/List
+  #337 = NameAndType        #394:#395     // add:(Ljava/lang/Object;)Z
+  #338 = NameAndType        #223:#396     // toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+  #339 = Utf8               java/util/Map$Entry
+  #340 = Utf8               java/lang/Object
+  #341 = Utf8               java/security/PrivateKey
+  #342 = Utf8               javax/net/ssl/SSLException
+  #343 = Utf8               java/util/List
+  #344 = Utf8               java/util/Iterator
+  #345 = Utf8               io/netty/util/internal/EmptyArrays
+  #346 = Utf8               EMPTY_X509_CERTIFICATES
+  #347 = Utf8               io/netty/handler/ssl/IdentityCipherSuiteFilter
+  #348 = Utf8               INSTANCE
+  #349 = Utf8               Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+  #350 = Utf8               NONE
+  #351 = Utf8               java/security/KeyStore
+  #352 = Utf8               getDefaultType
+  #353 = Utf8               ()Ljava/lang/String;
+  #354 = Utf8               java/util/Map
+  #355 = Utf8               remove
+  #356 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #357 = Utf8               put
+  #358 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #359 = Utf8               io/netty/handler/ssl/SslContext
+  #360 = Utf8               toX509Certificates
+  #361 = Utf8               (Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+  #362 = Utf8               append
+  #363 = Utf8               (Ljava/lang/String;)Ljava/lang/StringBuilder;
+  #364 = Utf8               (Ljava/lang/Object;)Ljava/lang/StringBuilder;
+  #365 = Utf8               toString
+  #366 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;)V
+  #367 = Utf8               (Ljava/io/InputStream;)[Ljava/security/cert/X509Certificate;
+  #368 = Utf8               clone
+  #369 = Utf8               ()Ljava/lang/Object;
+  #370 = Utf8               (Ljavax/net/ssl/TrustManager;)V
+  #371 = Utf8               toPrivateKey
+  #372 = Utf8               (Ljava/io/File;Ljava/lang/String;)Ljava/security/PrivateKey;
+  #373 = Utf8               (Ljava/io/InputStream;Ljava/lang/String;)Ljava/security/PrivateKey;
+  #374 = Utf8               io/netty/util/internal/ObjectUtil
+  #375 = Utf8               checkNonEmpty
+  #376 = Utf8               ([Ljava/lang/Object;Ljava/lang/String;)[Ljava/lang/Object;
+  #377 = Utf8               checkNotNull
+  #378 = Utf8               (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+  #379 = Utf8               checkNotNullWithIAE
+  #380 = Utf8               (Ljavax/net/ssl/KeyManager;)V
+  #381 = Utf8               EMPTY_STRINGS
+  #382 = Utf8               entrySet
+  #383 = Utf8               ()Ljava/util/Set;
+  #384 = Utf8               newServerContextInternal
+  #385 = Utf8               (Lio/netty/handler/ssl/SslProvider;Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJLio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;ZZLjava/security/SecureRandom;Ljava/lang/String;[Ljava/util/Map$Entry;)Lio/netty/handler/ssl/SslContext;
+  #386 = Utf8               newClientContextInternal
+  #387 = Utf8               (Lio/netty/handler/ssl/SslProvider;Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;[Ljava/lang/String;JJZLjava/security/SecureRandom;Ljava/lang/String;Ljava/lang/String;[Ljava/util/Map$Entry;)Lio/netty/handler/ssl/SslContext;
+  #388 = Utf8               java/lang/Iterable
+  #389 = Utf8               iterator
+  #390 = Utf8               ()Ljava/util/Iterator;
+  #391 = Utf8               hasNext
+  #392 = Utf8               ()Z
+  #393 = Utf8               next
+  #394 = Utf8               add
+  #395 = Utf8               (Ljava/lang/Object;)Z
+  #396 = Utf8               ([Ljava/lang/Object;)[Ljava/lang/Object;
+{
+  private static final java.util.Map$Entry[] EMPTY_ENTRIES;
+    descriptor: [Ljava/util/Map$Entry;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+
+  private final boolean forServer;
+    descriptor: Z
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+
+  private io.netty.handler.ssl.SslProvider provider;
+    descriptor: Lio/netty/handler/ssl/SslProvider;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.security.Provider sslContextProvider;
+    descriptor: Ljava/security/Provider;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.security.cert.X509Certificate[] trustCertCollection;
+    descriptor: [Ljava/security/cert/X509Certificate;
+    flags: (0x0002) ACC_PRIVATE
+
+  private javax.net.ssl.TrustManagerFactory trustManagerFactory;
+    descriptor: Ljavax/net/ssl/TrustManagerFactory;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.security.cert.X509Certificate[] keyCertChain;
+    descriptor: [Ljava/security/cert/X509Certificate;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.security.PrivateKey key;
+    descriptor: Ljava/security/PrivateKey;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.String keyPassword;
+    descriptor: Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  private javax.net.ssl.KeyManagerFactory keyManagerFactory;
+    descriptor: Ljavax/net/ssl/KeyManagerFactory;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.Iterable<java.lang.String> ciphers;
+    descriptor: Ljava/lang/Iterable;
+    flags: (0x0002) ACC_PRIVATE
+    Signature: #125                         // Ljava/lang/Iterable<Ljava/lang/String;>;
+
+  private io.netty.handler.ssl.CipherSuiteFilter cipherFilter;
+    descriptor: Lio/netty/handler/ssl/CipherSuiteFilter;
+    flags: (0x0002) ACC_PRIVATE
+
+  private io.netty.handler.ssl.ApplicationProtocolConfig apn;
+    descriptor: Lio/netty/handler/ssl/ApplicationProtocolConfig;
+    flags: (0x0002) ACC_PRIVATE
+
+  private long sessionCacheSize;
+    descriptor: J
+    flags: (0x0002) ACC_PRIVATE
+
+  private long sessionTimeout;
+    descriptor: J
+    flags: (0x0002) ACC_PRIVATE
+
+  private io.netty.handler.ssl.ClientAuth clientAuth;
+    descriptor: Lio/netty/handler/ssl/ClientAuth;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.String[] protocols;
+    descriptor: [Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  private boolean startTls;
+    descriptor: Z
+    flags: (0x0002) ACC_PRIVATE
+
+  private boolean enableOcsp;
+    descriptor: Z
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.security.SecureRandom secureRandom;
+    descriptor: Ljava/security/SecureRandom;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.String keyStoreType;
+    descriptor: Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  private java.lang.String endpointIdentificationAlgorithm;
+    descriptor: Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
+
+  private final java.util.Map<io.netty.handler.ssl.SslContextOption<?>, java.lang.Object> options;
+    descriptor: Ljava/util/Map;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
+    Signature: #145                         // Ljava/util/Map<Lio/netty/handler/ssl/SslContextOption<*>;Ljava/lang/Object;>;
+
+  public static io.netty.handler.ssl.SslContextBuilder forClient();
+    descriptor: ()Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=0, args_size=0
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_0
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: areturn
+      LineNumberTable:
+        line 58: 0
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(java.io.File, java.io.File);
+    descriptor: (Ljava/io/File;Ljava/io/File;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_1
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: aload_0
+         9: aload_1
+        10: invokevirtual #3                  // Method keyManager:(Ljava/io/File;Ljava/io/File;)Lio/netty/handler/ssl/SslContextBuilder;
+        13: areturn
+      LineNumberTable:
+        line 69: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0 keyCertChainFile   Ljava/io/File;
+            0      14     1 keyFile   Ljava/io/File;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(java.io.InputStream, java.io.InputStream);
+    descriptor: (Ljava/io/InputStream;Ljava/io/InputStream;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_1
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: aload_0
+         9: aload_1
+        10: invokevirtual #4                  // Method keyManager:(Ljava/io/InputStream;Ljava/io/InputStream;)Lio/netty/handler/ssl/SslContextBuilder;
+        13: areturn
+      LineNumberTable:
+        line 85: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0 keyCertChainInputStream   Ljava/io/InputStream;
+            0      14     1 keyInputStream   Ljava/io/InputStream;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(java.security.PrivateKey, java.security.cert.X509Certificate...);
+    descriptor: (Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0089) ACC_PUBLIC, ACC_STATIC, ACC_VARARGS
+    Code:
+      stack=3, locals=2, args_size=2
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_1
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: aload_0
+         9: aload_1
+        10: invokevirtual #5                  // Method keyManager:(Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        13: areturn
+      LineNumberTable:
+        line 96: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      14     0   key   Ljava/security/PrivateKey;
+            0      14     1 keyCertChain   [Ljava/security/cert/X509Certificate;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(java.security.PrivateKey, java.lang.Iterable<? extends java.security.cert.X509Certificate>);
+    descriptor: (Ljava/security/PrivateKey;Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: getstatic     #6                  // Field io/netty/util/internal/EmptyArrays.EMPTY_X509_CERTIFICATES:[Ljava/security/cert/X509Certificate;
+         5: invokestatic  #7                  // Method toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+         8: checkcast     #8                  // class "[Ljava/security/cert/X509Certificate;"
+        11: invokestatic  #9                  // Method forServer:(Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        14: areturn
+      LineNumberTable:
+        line 107: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0   key   Ljava/security/PrivateKey;
+            0      15     1 keyCertChain   Ljava/lang/Iterable;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      15     1 keyCertChain   Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;
+    Signature: #163                         // (Ljava/security/PrivateKey;Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(java.io.File, java.io.File, java.lang.String);
+    descriptor: (Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_1
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: aload_0
+         9: aload_1
+        10: aload_2
+        11: invokevirtual #10                 // Method keyManager:(Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+        14: areturn
+      LineNumberTable:
+        line 121: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0 keyCertChainFile   Ljava/io/File;
+            0      15     1 keyFile   Ljava/io/File;
+            0      15     2 keyPassword   Ljava/lang/String;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(java.io.InputStream, java.io.InputStream, java.lang.String);
+    descriptor: (Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_1
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: aload_0
+         9: aload_1
+        10: aload_2
+        11: invokevirtual #11                 // Method keyManager:(Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+        14: areturn
+      LineNumberTable:
+        line 139: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0 keyCertChainInputStream   Ljava/io/InputStream;
+            0      15     1 keyInputStream   Ljava/io/InputStream;
+            0      15     2 keyPassword   Ljava/lang/String;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(java.security.PrivateKey, java.lang.String, java.security.cert.X509Certificate...);
+    descriptor: (Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0089) ACC_PUBLIC, ACC_STATIC, ACC_VARARGS
+    Code:
+      stack=4, locals=3, args_size=3
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_1
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: aload_0
+         9: aload_1
+        10: aload_2
+        11: invokevirtual #12                 // Method keyManager:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        14: areturn
+      LineNumberTable:
+        line 153: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0   key   Ljava/security/PrivateKey;
+            0      15     1 keyPassword   Ljava/lang/String;
+            0      15     2 keyCertChain   [Ljava/security/cert/X509Certificate;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(java.security.PrivateKey, java.lang.String, java.lang.Iterable<? extends java.security.cert.X509Certificate>);
+    descriptor: (Ljava/security/PrivateKey;Ljava/lang/String;Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: getstatic     #6                  // Field io/netty/util/internal/EmptyArrays.EMPTY_X509_CERTIFICATES:[Ljava/security/cert/X509Certificate;
+         6: invokestatic  #7                  // Method toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+         9: checkcast     #8                  // class "[Ljava/security/cert/X509Certificate;"
+        12: invokestatic  #13                 // Method forServer:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        15: areturn
+      LineNumberTable:
+        line 167: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0   key   Ljava/security/PrivateKey;
+            0      16     1 keyPassword   Ljava/lang/String;
+            0      16     2 keyCertChain   Ljava/lang/Iterable;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      16     2 keyCertChain   Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;
+    Signature: #168                         // (Ljava/security/PrivateKey;Ljava/lang/String;Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(javax.net.ssl.KeyManagerFactory);
+    descriptor: (Ljavax/net/ssl/KeyManagerFactory;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_1
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: aload_0
+         9: invokevirtual #14                 // Method keyManager:(Ljavax/net/ssl/KeyManagerFactory;)Lio/netty/handler/ssl/SslContextBuilder;
+        12: areturn
+      LineNumberTable:
+        line 180: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0 keyManagerFactory   Ljavax/net/ssl/KeyManagerFactory;
+
+  public static io.netty.handler.ssl.SslContextBuilder forServer(javax.net.ssl.KeyManager);
+    descriptor: (Ljavax/net/ssl/KeyManager;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0009) ACC_PUBLIC, ACC_STATIC
+    Code:
+      stack=3, locals=1, args_size=1
+         0: new           #1                  // class io/netty/handler/ssl/SslContextBuilder
+         3: dup
+         4: iconst_1
+         5: invokespecial #2                  // Method "<init>":(Z)V
+         8: aload_0
+         9: invokevirtual #15                 // Method keyManager:(Ljavax/net/ssl/KeyManager;)Lio/netty/handler/ssl/SslContextBuilder;
+        12: areturn
+      LineNumberTable:
+        line 189: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      13     0 keyManager   Ljavax/net/ssl/KeyManager;
+
+  private io.netty.handler.ssl.SslContextBuilder(boolean);
+    descriptor: (Z)V
+    flags: (0x0002) ACC_PRIVATE
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: invokespecial #16                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: getstatic     #17                 // Field io/netty/handler/ssl/IdentityCipherSuiteFilter.INSTANCE:Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+         8: putfield      #18                 // Field cipherFilter:Lio/netty/handler/ssl/CipherSuiteFilter;
+        11: aload_0
+        12: getstatic     #19                 // Field io/netty/handler/ssl/ClientAuth.NONE:Lio/netty/handler/ssl/ClientAuth;
+        15: putfield      #20                 // Field clientAuth:Lio/netty/handler/ssl/ClientAuth;
+        18: aload_0
+        19: invokestatic  #21                 // Method java/security/KeyStore.getDefaultType:()Ljava/lang/String;
+        22: putfield      #22                 // Field keyStoreType:Ljava/lang/String;
+        25: aload_0
+        26: new           #23                 // class java/util/HashMap
+        29: dup
+        30: invokespecial #24                 // Method java/util/HashMap."<init>":()V
+        33: putfield      #25                 // Field options:Ljava/util/Map;
+        36: aload_0
+        37: iload_1
+        38: putfield      #26                 // Field forServer:Z
+        41: return
+      LineNumberTable:
+        line 215: 0
+        line 202: 4
+        line 206: 11
+        line 211: 18
+        line 213: 25
+        line 216: 36
+        line 217: 41
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      42     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      42     1 forServer   Z
+
+  public <T extends java.lang.Object> io.netty.handler.ssl.SslContextBuilder option(io.netty.handler.ssl.SslContextOption<T>, T);
+    descriptor: (Lio/netty/handler/ssl/SslContextOption;Ljava/lang/Object;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_2
+         1: ifnonnull     18
+         4: aload_0
+         5: getfield      #25                 // Field options:Ljava/util/Map;
+         8: aload_1
+         9: invokeinterface #27,  2           // InterfaceMethod java/util/Map.remove:(Ljava/lang/Object;)Ljava/lang/Object;
+        14: pop
+        15: goto          30
+        18: aload_0
+        19: getfield      #25                 // Field options:Ljava/util/Map;
+        22: aload_1
+        23: aload_2
+        24: invokeinterface #28,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        29: pop
+        30: aload_0
+        31: areturn
+      LineNumberTable:
+        line 223: 0
+        line 224: 4
+        line 226: 18
+        line 228: 30
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      32     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      32     1 option   Lio/netty/handler/ssl/SslContextOption;
+            0      32     2 value   Ljava/lang/Object;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      32     1 option   Lio/netty/handler/ssl/SslContextOption<TT;>;
+            0      32     2 value   TT;
+      StackMapTable: number_of_entries = 2
+        frame_type = 18 /* same */
+        frame_type = 11 /* same */
+    Signature: #185                         // <T:Ljava/lang/Object;>(Lio/netty/handler/ssl/SslContextOption<TT;>;TT;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public io.netty.handler.ssl.SslContextBuilder sslProvider(io.netty.handler.ssl.SslProvider);
+    descriptor: (Lio/netty/handler/ssl/SslProvider;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #29                 // Field provider:Lio/netty/handler/ssl/SslProvider;
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 235: 0
+        line 236: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 provider   Lio/netty/handler/ssl/SslProvider;
+
+  public io.netty.handler.ssl.SslContextBuilder keyStoreType(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #22                 // Field keyStoreType:Ljava/lang/String;
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 243: 0
+        line 244: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 keyStoreType   Ljava/lang/String;
+
+  public io.netty.handler.ssl.SslContextBuilder sslContextProvider(java.security.Provider);
+    descriptor: (Ljava/security/Provider;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #30                 // Field sslContextProvider:Ljava/security/Provider;
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 252: 0
+        line 253: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 sslContextProvider   Ljava/security/Provider;
+
+  public io.netty.handler.ssl.SslContextBuilder trustManager(java.io.File);
+    descriptor: (Ljava/io/File;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #31                 // Method io/netty/handler/ssl/SslContext.toX509Certificates:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+         5: invokevirtual #32                 // Method trustManager:([Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+         8: areturn
+         9: astore_2
+        10: new           #34                 // class java/lang/IllegalArgumentException
+        13: dup
+        14: new           #35                 // class java/lang/StringBuilder
+        17: dup
+        18: invokespecial #36                 // Method java/lang/StringBuilder."<init>":()V
+        21: ldc           #37                 // String File does not contain valid certificates:
+        23: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        26: aload_1
+        27: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        30: invokevirtual #40                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        33: aload_2
+        34: invokespecial #41                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        37: athrow
+      Exception table:
+         from    to  target type
+             0     8     9   Class java/lang/Exception
+      LineNumberTable:
+        line 262: 0
+        line 263: 9
+        line 264: 10
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           10      28     2     e   Ljava/lang/Exception;
+            0      38     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      38     1 trustCertCollectionFile   Ljava/io/File;
+      StackMapTable: number_of_entries = 1
+        frame_type = 73 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+
+  public io.netty.handler.ssl.SslContextBuilder trustManager(java.io.InputStream);
+    descriptor: (Ljava/io/InputStream;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokestatic  #42                 // Method io/netty/handler/ssl/SslContext.toX509Certificates:(Ljava/io/InputStream;)[Ljava/security/cert/X509Certificate;
+         5: invokevirtual #32                 // Method trustManager:([Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+         8: areturn
+         9: astore_2
+        10: new           #34                 // class java/lang/IllegalArgumentException
+        13: dup
+        14: ldc           #43                 // String Input stream does not contain valid certificates.
+        16: aload_2
+        17: invokespecial #41                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        20: athrow
+      Exception table:
+         from    to  target type
+             0     8     9   Class java/lang/Exception
+      LineNumberTable:
+        line 277: 0
+        line 278: 9
+        line 279: 10
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           10      11     2     e   Ljava/lang/Exception;
+            0      21     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      21     1 trustCertCollectionInputStream   Ljava/io/InputStream;
+      StackMapTable: number_of_entries = 1
+        frame_type = 73 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+
+  public io.netty.handler.ssl.SslContextBuilder trustManager(java.security.cert.X509Certificate...);
+    descriptor: ([Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0081) ACC_PUBLIC, ACC_VARARGS
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: ifnull        15
+         5: aload_1
+         6: invokevirtual #44                 // Method "[Ljava/security/cert/X509Certificate;".clone:()Ljava/lang/Object;
+         9: checkcast     #8                  // class "[Ljava/security/cert/X509Certificate;"
+        12: goto          16
+        15: aconst_null
+        16: putfield      #45                 // Field trustCertCollection:[Ljava/security/cert/X509Certificate;
+        19: aload_0
+        20: aconst_null
+        21: putfield      #46                 // Field trustManagerFactory:Ljavax/net/ssl/TrustManagerFactory;
+        24: aload_0
+        25: areturn
+      LineNumberTable:
+        line 287: 0
+        line 288: 19
+        line 289: 24
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      26     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      26     1 trustCertCollection   [Ljava/security/cert/X509Certificate;
+      StackMapTable: number_of_entries = 2
+        frame_type = 79 /* same_locals_1_stack_item */
+          stack = [ class io/netty/handler/ssl/SslContextBuilder ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 0
+          locals = [ class io/netty/handler/ssl/SslContextBuilder, class "[Ljava/security/cert/X509Certificate;" ]
+          stack = [ class io/netty/handler/ssl/SslContextBuilder, class "[Ljava/security/cert/X509Certificate;" ]
+
+  public io.netty.handler.ssl.SslContextBuilder trustManager(java.lang.Iterable<? extends java.security.cert.X509Certificate>);
+    descriptor: (Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: getstatic     #6                  // Field io/netty/util/internal/EmptyArrays.EMPTY_X509_CERTIFICATES:[Ljava/security/cert/X509Certificate;
+         5: invokestatic  #7                  // Method toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+         8: checkcast     #8                  // class "[Ljava/security/cert/X509Certificate;"
+        11: invokevirtual #32                 // Method trustManager:([Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        14: areturn
+      LineNumberTable:
+        line 296: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      15     1 trustCertCollection   Ljava/lang/Iterable;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      15     1 trustCertCollection   Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;
+    Signature: #201                         // (Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public io.netty.handler.ssl.SslContextBuilder trustManager(javax.net.ssl.TrustManagerFactory);
+    descriptor: (Ljavax/net/ssl/TrustManagerFactory;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aconst_null
+         2: putfield      #45                 // Field trustCertCollection:[Ljava/security/cert/X509Certificate;
+         5: aload_0
+         6: aload_1
+         7: putfield      #46                 // Field trustManagerFactory:Ljavax/net/ssl/TrustManagerFactory;
+        10: aload_0
+        11: areturn
+      LineNumberTable:
+        line 303: 0
+        line 304: 5
+        line 305: 10
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      12     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      12     1 trustManagerFactory   Ljavax/net/ssl/TrustManagerFactory;
+
+  public io.netty.handler.ssl.SslContextBuilder trustManager(javax.net.ssl.TrustManager);
+    descriptor: (Ljavax/net/ssl/TrustManager;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_1
+         1: ifnull        19
+         4: aload_0
+         5: new           #47                 // class io/netty/handler/ssl/util/TrustManagerFactoryWrapper
+         8: dup
+         9: aload_1
+        10: invokespecial #48                 // Method io/netty/handler/ssl/util/TrustManagerFactoryWrapper."<init>":(Ljavax/net/ssl/TrustManager;)V
+        13: putfield      #46                 // Field trustManagerFactory:Ljavax/net/ssl/TrustManagerFactory;
+        16: goto          24
+        19: aload_0
+        20: aconst_null
+        21: putfield      #46                 // Field trustManagerFactory:Ljavax/net/ssl/TrustManagerFactory;
+        24: aload_0
+        25: aconst_null
+        26: putfield      #45                 // Field trustCertCollection:[Ljava/security/cert/X509Certificate;
+        29: aload_0
+        30: areturn
+      LineNumberTable:
+        line 316: 0
+        line 317: 4
+        line 319: 19
+        line 321: 24
+        line 322: 29
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      31     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      31     1 trustManager   Ljavax/net/ssl/TrustManager;
+      StackMapTable: number_of_entries = 2
+        frame_type = 19 /* same */
+        frame_type = 4 /* same */
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(java.io.File, java.io.File);
+    descriptor: (Ljava/io/File;Ljava/io/File;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aconst_null
+         4: invokevirtual #10                 // Method keyManager:(Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+         7: areturn
+      LineNumberTable:
+        line 333: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       8     1 keyCertChainFile   Ljava/io/File;
+            0       8     2 keyFile   Ljava/io/File;
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(java.io.InputStream, java.io.InputStream);
+    descriptor: (Ljava/io/InputStream;Ljava/io/InputStream;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aconst_null
+         4: invokevirtual #11                 // Method keyManager:(Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+         7: areturn
+      LineNumberTable:
+        line 348: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       8     1 keyCertChainInputStream   Ljava/io/InputStream;
+            0       8     2 keyInputStream   Ljava/io/InputStream;
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(java.security.PrivateKey, java.security.cert.X509Certificate...);
+    descriptor: (Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0081) ACC_PUBLIC, ACC_VARARGS
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aconst_null
+         3: aload_2
+         4: invokevirtual #12                 // Method keyManager:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+         7: areturn
+      LineNumberTable:
+        line 359: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       8     1   key   Ljava/security/PrivateKey;
+            0       8     2 keyCertChain   [Ljava/security/cert/X509Certificate;
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(java.security.PrivateKey, java.lang.Iterable<? extends java.security.cert.X509Certificate>);
+    descriptor: (Ljava/security/PrivateKey;Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=3, args_size=3
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: getstatic     #6                  // Field io/netty/util/internal/EmptyArrays.EMPTY_X509_CERTIFICATES:[Ljava/security/cert/X509Certificate;
+         6: invokestatic  #7                  // Method toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+         9: checkcast     #8                  // class "[Ljava/security/cert/X509Certificate;"
+        12: invokevirtual #5                  // Method keyManager:(Ljava/security/PrivateKey;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        15: areturn
+      LineNumberTable:
+        line 370: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      16     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      16     1   key   Ljava/security/PrivateKey;
+            0      16     2 keyCertChain   Ljava/lang/Iterable;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      16     2 keyCertChain   Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;
+    Signature: #163                         // (Ljava/security/PrivateKey;Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(java.io.File, java.io.File, java.lang.String);
+    descriptor: (Ljava/io/File;Ljava/io/File;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=7, args_size=4
+         0: aload_1
+         1: invokestatic  #31                 // Method io/netty/handler/ssl/SslContext.toX509Certificates:(Ljava/io/File;)[Ljava/security/cert/X509Certificate;
+         4: astore        4
+         6: goto          40
+         9: astore        6
+        11: new           #34                 // class java/lang/IllegalArgumentException
+        14: dup
+        15: new           #35                 // class java/lang/StringBuilder
+        18: dup
+        19: invokespecial #36                 // Method java/lang/StringBuilder."<init>":()V
+        22: ldc           #37                 // String File does not contain valid certificates:
+        24: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        27: aload_1
+        28: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        31: invokevirtual #40                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        34: aload         6
+        36: invokespecial #41                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        39: athrow
+        40: aload_2
+        41: aload_3
+        42: invokestatic  #49                 // Method io/netty/handler/ssl/SslContext.toPrivateKey:(Ljava/io/File;Ljava/lang/String;)Ljava/security/PrivateKey;
+        45: astore        5
+        47: goto          81
+        50: astore        6
+        52: new           #34                 // class java/lang/IllegalArgumentException
+        55: dup
+        56: new           #35                 // class java/lang/StringBuilder
+        59: dup
+        60: invokespecial #36                 // Method java/lang/StringBuilder."<init>":()V
+        63: ldc           #50                 // String File does not contain valid private key:
+        65: invokevirtual #38                 // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+        68: aload_2
+        69: invokevirtual #39                 // Method java/lang/StringBuilder.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+        72: invokevirtual #40                 // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+        75: aload         6
+        77: invokespecial #41                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        80: athrow
+        81: aload_0
+        82: aload         5
+        84: aload_3
+        85: aload         4
+        87: invokevirtual #12                 // Method keyManager:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        90: areturn
+      Exception table:
+         from    to  target type
+             0     6     9   Class java/lang/Exception
+            40    47    50   Class java/lang/Exception
+      LineNumberTable:
+        line 386: 0
+        line 389: 6
+        line 387: 9
+        line 388: 11
+        line 391: 40
+        line 394: 47
+        line 392: 50
+        line 393: 52
+        line 395: 81
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            6       3     4 keyCertChain   [Ljava/security/cert/X509Certificate;
+           11      29     6     e   Ljava/lang/Exception;
+           47       3     5   key   Ljava/security/PrivateKey;
+           52      29     6     e   Ljava/lang/Exception;
+            0      91     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      91     1 keyCertChainFile   Ljava/io/File;
+            0      91     2 keyFile   Ljava/io/File;
+            0      91     3 keyPassword   Ljava/lang/String;
+           40      51     4 keyCertChain   [Ljava/security/cert/X509Certificate;
+           81      10     5   key   Ljava/security/PrivateKey;
+      StackMapTable: number_of_entries = 4
+        frame_type = 73 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 252 /* append */
+          offset_delta = 30
+          locals = [ class "[Ljava/security/cert/X509Certificate;" ]
+        frame_type = 73 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 252 /* append */
+          offset_delta = 30
+          locals = [ class java/security/PrivateKey ]
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(java.io.InputStream, java.io.InputStream, java.lang.String);
+    descriptor: (Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=7, args_size=4
+         0: aload_1
+         1: invokestatic  #42                 // Method io/netty/handler/ssl/SslContext.toX509Certificates:(Ljava/io/InputStream;)[Ljava/security/cert/X509Certificate;
+         4: astore        4
+         6: goto          23
+         9: astore        6
+        11: new           #34                 // class java/lang/IllegalArgumentException
+        14: dup
+        15: ldc           #51                 // String Input stream not contain valid certificates.
+        17: aload         6
+        19: invokespecial #41                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        22: athrow
+        23: aload_2
+        24: aload_3
+        25: invokestatic  #52                 // Method io/netty/handler/ssl/SslContext.toPrivateKey:(Ljava/io/InputStream;Ljava/lang/String;)Ljava/security/PrivateKey;
+        28: astore        5
+        30: goto          47
+        33: astore        6
+        35: new           #34                 // class java/lang/IllegalArgumentException
+        38: dup
+        39: ldc           #53                 // String Input stream does not contain valid private key.
+        41: aload         6
+        43: invokespecial #41                 // Method java/lang/IllegalArgumentException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        46: athrow
+        47: aload_0
+        48: aload         5
+        50: aload_3
+        51: aload         4
+        53: invokevirtual #12                 // Method keyManager:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        56: areturn
+      Exception table:
+         from    to  target type
+             0     6     9   Class java/lang/Exception
+            23    30    33   Class java/lang/Exception
+      LineNumberTable:
+        line 416: 0
+        line 419: 6
+        line 417: 9
+        line 418: 11
+        line 421: 23
+        line 424: 30
+        line 422: 33
+        line 423: 35
+        line 425: 47
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            6       3     4 keyCertChain   [Ljava/security/cert/X509Certificate;
+           11      12     6     e   Ljava/lang/Exception;
+           30       3     5   key   Ljava/security/PrivateKey;
+           35      12     6     e   Ljava/lang/Exception;
+            0      57     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      57     1 keyCertChainInputStream   Ljava/io/InputStream;
+            0      57     2 keyInputStream   Ljava/io/InputStream;
+            0      57     3 keyPassword   Ljava/lang/String;
+           23      34     4 keyCertChain   [Ljava/security/cert/X509Certificate;
+           47      10     5   key   Ljava/security/PrivateKey;
+      StackMapTable: number_of_entries = 4
+        frame_type = 73 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 252 /* append */
+          offset_delta = 13
+          locals = [ class "[Ljava/security/cert/X509Certificate;" ]
+        frame_type = 73 /* same_locals_1_stack_item */
+          stack = [ class java/lang/Exception ]
+        frame_type = 252 /* append */
+          offset_delta = 13
+          locals = [ class java/security/PrivateKey ]
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(java.security.PrivateKey, java.lang.String, java.security.cert.X509Certificate...);
+    descriptor: (Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0081) ACC_PUBLIC, ACC_VARARGS
+    Code:
+      stack=2, locals=8, args_size=4
+         0: aload_0
+         1: getfield      #26                 // Field forServer:Z
+         4: ifeq          21
+         7: aload_3
+         8: ldc           #54                 // String keyCertChain
+        10: invokestatic  #55                 // Method io/netty/util/internal/ObjectUtil.checkNonEmpty:([Ljava/lang/Object;Ljava/lang/String;)[Ljava/lang/Object;
+        13: pop
+        14: aload_1
+        15: ldc           #56                 // String key required for servers
+        17: invokestatic  #57                 // Method io/netty/util/internal/ObjectUtil.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+        20: pop
+        21: aload_3
+        22: ifnull        30
+        25: aload_3
+        26: arraylength
+        27: ifne          38
+        30: aload_0
+        31: aconst_null
+        32: putfield      #58                 // Field keyCertChain:[Ljava/security/cert/X509Certificate;
+        35: goto          88
+        38: aload_3
+        39: astore        4
+        41: aload         4
+        43: arraylength
+        44: istore        5
+        46: iconst_0
+        47: istore        6
+        49: iload         6
+        51: iload         5
+        53: if_icmpge     77
+        56: aload         4
+        58: iload         6
+        60: aaload
+        61: astore        7
+        63: aload         7
+        65: ldc           #59                 // String cert
+        67: invokestatic  #60                 // Method io/netty/util/internal/ObjectUtil.checkNotNullWithIAE:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+        70: pop
+        71: iinc          6, 1
+        74: goto          49
+        77: aload_0
+        78: aload_3
+        79: invokevirtual #61                 // Method "[Ljava/security/cert/X509Certificate;".clone:()Ljava/lang/Object;
+        82: checkcast     #8                  // class "[Ljava/security/cert/X509Certificate;"
+        85: putfield      #58                 // Field keyCertChain:[Ljava/security/cert/X509Certificate;
+        88: aload_0
+        89: aload_1
+        90: putfield      #62                 // Field key:Ljava/security/PrivateKey;
+        93: aload_0
+        94: aload_2
+        95: putfield      #63                 // Field keyPassword:Ljava/lang/String;
+        98: aload_0
+        99: aconst_null
+       100: putfield      #64                 // Field keyManagerFactory:Ljavax/net/ssl/KeyManagerFactory;
+       103: aload_0
+       104: areturn
+      LineNumberTable:
+        line 438: 0
+        line 439: 7
+        line 440: 14
+        line 442: 21
+        line 443: 30
+        line 445: 38
+        line 446: 63
+        line 445: 71
+        line 448: 77
+        line 450: 88
+        line 451: 93
+        line 452: 98
+        line 453: 103
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           63       8     7  cert   Ljava/security/cert/X509Certificate;
+            0     105     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0     105     1   key   Ljava/security/PrivateKey;
+            0     105     2 keyPassword   Ljava/lang/String;
+            0     105     3 keyCertChain   [Ljava/security/cert/X509Certificate;
+      StackMapTable: number_of_entries = 6
+        frame_type = 21 /* same */
+        frame_type = 8 /* same */
+        frame_type = 7 /* same */
+        frame_type = 254 /* append */
+          offset_delta = 10
+          locals = [ class "[Ljava/security/cert/X509Certificate;", int, int ]
+        frame_type = 248 /* chop */
+          offset_delta = 27
+        frame_type = 10 /* same */
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(java.security.PrivateKey, java.lang.String, java.lang.Iterable<? extends java.security.cert.X509Certificate>);
+    descriptor: (Ljava/security/PrivateKey;Ljava/lang/String;Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=5, locals=4, args_size=4
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: getstatic     #6                  // Field io/netty/util/internal/EmptyArrays.EMPTY_X509_CERTIFICATES:[Ljava/security/cert/X509Certificate;
+         7: invokestatic  #7                  // Method toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+        10: checkcast     #8                  // class "[Ljava/security/cert/X509Certificate;"
+        13: invokevirtual #12                 // Method keyManager:(Ljava/security/PrivateKey;Ljava/lang/String;[Ljava/security/cert/X509Certificate;)Lio/netty/handler/ssl/SslContextBuilder;
+        16: areturn
+      LineNumberTable:
+        line 467: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      17     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      17     1   key   Ljava/security/PrivateKey;
+            0      17     2 keyPassword   Ljava/lang/String;
+            0      17     3 keyCertChain   Ljava/lang/Iterable;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      17     3 keyCertChain   Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;
+    Signature: #168                         // (Ljava/security/PrivateKey;Ljava/lang/String;Ljava/lang/Iterable<+Ljava/security/cert/X509Certificate;>;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(javax.net.ssl.KeyManagerFactory);
+    descriptor: (Ljavax/net/ssl/KeyManagerFactory;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #26                 // Field forServer:Z
+         4: ifeq          14
+         7: aload_1
+         8: ldc           #65                 // String keyManagerFactory required for servers
+        10: invokestatic  #57                 // Method io/netty/util/internal/ObjectUtil.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+        13: pop
+        14: aload_0
+        15: aconst_null
+        16: putfield      #58                 // Field keyCertChain:[Ljava/security/cert/X509Certificate;
+        19: aload_0
+        20: aconst_null
+        21: putfield      #62                 // Field key:Ljava/security/PrivateKey;
+        24: aload_0
+        25: aconst_null
+        26: putfield      #63                 // Field keyPassword:Ljava/lang/String;
+        29: aload_0
+        30: aload_1
+        31: putfield      #64                 // Field keyManagerFactory:Ljavax/net/ssl/KeyManagerFactory;
+        34: aload_0
+        35: areturn
+      LineNumberTable:
+        line 482: 0
+        line 483: 7
+        line 485: 14
+        line 486: 19
+        line 487: 24
+        line 488: 29
+        line 489: 34
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      36     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      36     1 keyManagerFactory   Ljavax/net/ssl/KeyManagerFactory;
+      StackMapTable: number_of_entries = 1
+        frame_type = 14 /* same */
+
+  public io.netty.handler.ssl.SslContextBuilder keyManager(javax.net.ssl.KeyManager);
+    descriptor: (Ljavax/net/ssl/KeyManager;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=4, locals=2, args_size=2
+         0: aload_0
+         1: getfield      #26                 // Field forServer:Z
+         4: ifeq          14
+         7: aload_1
+         8: ldc           #66                 // String keyManager required for servers
+        10: invokestatic  #57                 // Method io/netty/util/internal/ObjectUtil.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+        13: pop
+        14: aload_1
+        15: ifnull        33
+        18: aload_0
+        19: new           #67                 // class io/netty/handler/ssl/util/KeyManagerFactoryWrapper
+        22: dup
+        23: aload_1
+        24: invokespecial #68                 // Method io/netty/handler/ssl/util/KeyManagerFactoryWrapper."<init>":(Ljavax/net/ssl/KeyManager;)V
+        27: putfield      #64                 // Field keyManagerFactory:Ljavax/net/ssl/KeyManagerFactory;
+        30: goto          38
+        33: aload_0
+        34: aconst_null
+        35: putfield      #64                 // Field keyManagerFactory:Ljavax/net/ssl/KeyManagerFactory;
+        38: aload_0
+        39: aconst_null
+        40: putfield      #58                 // Field keyCertChain:[Ljava/security/cert/X509Certificate;
+        43: aload_0
+        44: aconst_null
+        45: putfield      #62                 // Field key:Ljava/security/PrivateKey;
+        48: aload_0
+        49: aconst_null
+        50: putfield      #63                 // Field keyPassword:Ljava/lang/String;
+        53: aload_0
+        54: areturn
+      LineNumberTable:
+        line 500: 0
+        line 501: 7
+        line 503: 14
+        line 504: 18
+        line 506: 33
+        line 508: 38
+        line 509: 43
+        line 510: 48
+        line 511: 53
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      55     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      55     1 keyManager   Ljavax/net/ssl/KeyManager;
+      StackMapTable: number_of_entries = 3
+        frame_type = 14 /* same */
+        frame_type = 18 /* same */
+        frame_type = 4 /* same */
+
+  public io.netty.handler.ssl.SslContextBuilder ciphers(java.lang.Iterable<java.lang.String>);
+    descriptor: (Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: getstatic     #17                 // Field io/netty/handler/ssl/IdentityCipherSuiteFilter.INSTANCE:Lio/netty/handler/ssl/IdentityCipherSuiteFilter;
+         5: invokevirtual #69                 // Method ciphers:(Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;)Lio/netty/handler/ssl/SslContextBuilder;
+         8: areturn
+      LineNumberTable:
+        line 519: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       9     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       9     1 ciphers   Ljava/lang/Iterable;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0       9     1 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Signature: #208                         // (Ljava/lang/Iterable<Ljava/lang/String;>;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public io.netty.handler.ssl.SslContextBuilder ciphers(java.lang.Iterable<java.lang.String>, io.netty.handler.ssl.CipherSuiteFilter);
+    descriptor: (Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=3
+         0: aload_0
+         1: aload_2
+         2: ldc           #70                 // String cipherFilter
+         4: invokestatic  #57                 // Method io/netty/util/internal/ObjectUtil.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+         7: checkcast     #71                 // class io/netty/handler/ssl/CipherSuiteFilter
+        10: putfield      #18                 // Field cipherFilter:Lio/netty/handler/ssl/CipherSuiteFilter;
+        13: aload_0
+        14: aload_1
+        15: putfield      #72                 // Field ciphers:Ljava/lang/Iterable;
+        18: aload_0
+        19: areturn
+      LineNumberTable:
+        line 528: 0
+        line 529: 13
+        line 530: 18
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      20     1 ciphers   Ljava/lang/Iterable;
+            0      20     2 cipherFilter   Lio/netty/handler/ssl/CipherSuiteFilter;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      20     1 ciphers   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Signature: #210                         // (Ljava/lang/Iterable<Ljava/lang/String;>;Lio/netty/handler/ssl/CipherSuiteFilter;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public io.netty.handler.ssl.SslContextBuilder applicationProtocolConfig(io.netty.handler.ssl.ApplicationProtocolConfig);
+    descriptor: (Lio/netty/handler/ssl/ApplicationProtocolConfig;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #73                 // Field apn:Lio/netty/handler/ssl/ApplicationProtocolConfig;
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 537: 0
+        line 538: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1   apn   Lio/netty/handler/ssl/ApplicationProtocolConfig;
+
+  public io.netty.handler.ssl.SslContextBuilder sessionCacheSize(long);
+    descriptor: (J)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=2
+         0: aload_0
+         1: lload_1
+         2: putfield      #74                 // Field sessionCacheSize:J
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 546: 0
+        line 547: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 sessionCacheSize   J
+
+  public io.netty.handler.ssl.SslContextBuilder sessionTimeout(long);
+    descriptor: (J)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=3, args_size=2
+         0: aload_0
+         1: lload_1
+         2: putfield      #75                 // Field sessionTimeout:J
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 555: 0
+        line 556: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 sessionTimeout   J
+
+  public io.netty.handler.ssl.SslContextBuilder clientAuth(io.netty.handler.ssl.ClientAuth);
+    descriptor: (Lio/netty/handler/ssl/ClientAuth;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: ldc           #76                 // String clientAuth
+         4: invokestatic  #57                 // Method io/netty/util/internal/ObjectUtil.checkNotNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+         7: checkcast     #77                 // class io/netty/handler/ssl/ClientAuth
+        10: putfield      #20                 // Field clientAuth:Lio/netty/handler/ssl/ClientAuth;
+        13: aload_0
+        14: areturn
+      LineNumberTable:
+        line 563: 0
+        line 564: 13
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      15     1 clientAuth   Lio/netty/handler/ssl/ClientAuth;
+
+  public io.netty.handler.ssl.SslContextBuilder protocols(java.lang.String...);
+    descriptor: ([Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0081) ACC_PUBLIC, ACC_VARARGS
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: ifnonnull     9
+         5: aconst_null
+         6: goto          16
+         9: aload_1
+        10: invokevirtual #78                 // Method "[Ljava/lang/String;".clone:()Ljava/lang/Object;
+        13: checkcast     #79                 // class "[Ljava/lang/String;"
+        16: putfield      #80                 // Field protocols:[Ljava/lang/String;
+        19: aload_0
+        20: areturn
+      LineNumberTable:
+        line 573: 0
+        line 574: 19
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      21     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      21     1 protocols   [Ljava/lang/String;
+      StackMapTable: number_of_entries = 2
+        frame_type = 73 /* same_locals_1_stack_item */
+          stack = [ class io/netty/handler/ssl/SslContextBuilder ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 6
+          locals = [ class io/netty/handler/ssl/SslContextBuilder, class "[Ljava/lang/String;" ]
+          stack = [ class io/netty/handler/ssl/SslContextBuilder, class "[Ljava/lang/String;" ]
+
+  public io.netty.handler.ssl.SslContextBuilder protocols(java.lang.Iterable<java.lang.String>);
+    descriptor: (Ljava/lang/Iterable;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=3, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: getstatic     #81                 // Field io/netty/util/internal/EmptyArrays.EMPTY_STRINGS:[Ljava/lang/String;
+         5: invokestatic  #7                  // Method toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+         8: checkcast     #79                 // class "[Ljava/lang/String;"
+        11: invokevirtual #82                 // Method protocols:([Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+        14: areturn
+      LineNumberTable:
+        line 583: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      15     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0      15     1 protocols   Ljava/lang/Iterable;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      15     1 protocols   Ljava/lang/Iterable<Ljava/lang/String;>;
+    Signature: #208                         // (Ljava/lang/Iterable<Ljava/lang/String;>;)Lio/netty/handler/ssl/SslContextBuilder;
+
+  public io.netty.handler.ssl.SslContextBuilder startTls(boolean);
+    descriptor: (Z)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: putfield      #83                 // Field startTls:Z
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 590: 0
+        line 591: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 startTls   Z
+
+  public io.netty.handler.ssl.SslContextBuilder enableOcsp(boolean);
+    descriptor: (Z)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: iload_1
+         2: putfield      #84                 // Field enableOcsp:Z
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 602: 0
+        line 603: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 enableOcsp   Z
+
+  public io.netty.handler.ssl.SslContextBuilder secureRandom(java.security.SecureRandom);
+    descriptor: (Ljava/security/SecureRandom;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #85                 // Field secureRandom:Ljava/security/SecureRandom;
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 617: 0
+        line 618: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 secureRandom   Ljava/security/SecureRandom;
+
+  public io.netty.handler.ssl.SslContextBuilder endpointIdentificationAlgorithm(java.lang.String);
+    descriptor: (Ljava/lang/String;)Lio/netty/handler/ssl/SslContextBuilder;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=2, locals=2, args_size=2
+         0: aload_0
+         1: aload_1
+         2: putfield      #86                 // Field endpointIdentificationAlgorithm:Ljava/lang/String;
+         5: aload_0
+         6: areturn
+      LineNumberTable:
+        line 632: 0
+        line 633: 5
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       7     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+            0       7     1 algorithm   Ljava/lang/String;
+
+  public io.netty.handler.ssl.SslContext build() throws javax.net.ssl.SSLException;
+    descriptor: ()Lio/netty/handler/ssl/SslContext;
+    flags: (0x0001) ACC_PUBLIC
+    Code:
+      stack=23, locals=1, args_size=1
+         0: aload_0
+         1: getfield      #26                 // Field forServer:Z
+         4: ifeq          105
+         7: aload_0
+         8: getfield      #29                 // Field provider:Lio/netty/handler/ssl/SslProvider;
+        11: aload_0
+        12: getfield      #30                 // Field sslContextProvider:Ljava/security/Provider;
+        15: aload_0
+        16: getfield      #45                 // Field trustCertCollection:[Ljava/security/cert/X509Certificate;
+        19: aload_0
+        20: getfield      #46                 // Field trustManagerFactory:Ljavax/net/ssl/TrustManagerFactory;
+        23: aload_0
+        24: getfield      #58                 // Field keyCertChain:[Ljava/security/cert/X509Certificate;
+        27: aload_0
+        28: getfield      #62                 // Field key:Ljava/security/PrivateKey;
+        31: aload_0
+        32: getfield      #63                 // Field keyPassword:Ljava/lang/String;
+        35: aload_0
+        36: getfield      #64                 // Field keyManagerFactory:Ljavax/net/ssl/KeyManagerFactory;
+        39: aload_0
+        40: getfield      #72                 // Field ciphers:Ljava/lang/Iterable;
+        43: aload_0
+        44: getfield      #18                 // Field cipherFilter:Lio/netty/handler/ssl/CipherSuiteFilter;
+        47: aload_0
+        48: getfield      #73                 // Field apn:Lio/netty/handler/ssl/ApplicationProtocolConfig;
+        51: aload_0
+        52: getfield      #74                 // Field sessionCacheSize:J
+        55: aload_0
+        56: getfield      #75                 // Field sessionTimeout:J
+        59: aload_0
+        60: getfield      #20                 // Field clientAuth:Lio/netty/handler/ssl/ClientAuth;
+        63: aload_0
+        64: getfield      #80                 // Field protocols:[Ljava/lang/String;
+        67: aload_0
+        68: getfield      #83                 // Field startTls:Z
+        71: aload_0
+        72: getfield      #84                 // Field enableOcsp:Z
+        75: aload_0
+        76: getfield      #85                 // Field secureRandom:Ljava/security/SecureRandom;
+        79: aload_0
+        80: getfield      #22                 // Field keyStoreType:Ljava/lang/String;
+        83: aload_0
+        84: getfield      #25                 // Field options:Ljava/util/Map;
+        87: invokeinterface #87,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+        92: getstatic     #88                 // Field EMPTY_ENTRIES:[Ljava/util/Map$Entry;
+        95: invokestatic  #7                  // Method toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+        98: checkcast     #89                 // class "[Ljava/util/Map$Entry;"
+       101: invokestatic  #90                 // Method io/netty/handler/ssl/SslContext.newServerContextInternal:(Lio/netty/handler/ssl/SslProvider;Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;JJLio/netty/handler/ssl/ClientAuth;[Ljava/lang/String;ZZLjava/security/SecureRandom;Ljava/lang/String;[Ljava/util/Map$Entry;)Lio/netty/handler/ssl/SslContext;
+       104: areturn
+       105: aload_0
+       106: getfield      #29                 // Field provider:Lio/netty/handler/ssl/SslProvider;
+       109: aload_0
+       110: getfield      #30                 // Field sslContextProvider:Ljava/security/Provider;
+       113: aload_0
+       114: getfield      #45                 // Field trustCertCollection:[Ljava/security/cert/X509Certificate;
+       117: aload_0
+       118: getfield      #46                 // Field trustManagerFactory:Ljavax/net/ssl/TrustManagerFactory;
+       121: aload_0
+       122: getfield      #58                 // Field keyCertChain:[Ljava/security/cert/X509Certificate;
+       125: aload_0
+       126: getfield      #62                 // Field key:Ljava/security/PrivateKey;
+       129: aload_0
+       130: getfield      #63                 // Field keyPassword:Ljava/lang/String;
+       133: aload_0
+       134: getfield      #64                 // Field keyManagerFactory:Ljavax/net/ssl/KeyManagerFactory;
+       137: aload_0
+       138: getfield      #72                 // Field ciphers:Ljava/lang/Iterable;
+       141: aload_0
+       142: getfield      #18                 // Field cipherFilter:Lio/netty/handler/ssl/CipherSuiteFilter;
+       145: aload_0
+       146: getfield      #73                 // Field apn:Lio/netty/handler/ssl/ApplicationProtocolConfig;
+       149: aload_0
+       150: getfield      #80                 // Field protocols:[Ljava/lang/String;
+       153: aload_0
+       154: getfield      #74                 // Field sessionCacheSize:J
+       157: aload_0
+       158: getfield      #75                 // Field sessionTimeout:J
+       161: aload_0
+       162: getfield      #84                 // Field enableOcsp:Z
+       165: aload_0
+       166: getfield      #85                 // Field secureRandom:Ljava/security/SecureRandom;
+       169: aload_0
+       170: getfield      #22                 // Field keyStoreType:Ljava/lang/String;
+       173: aload_0
+       174: getfield      #86                 // Field endpointIdentificationAlgorithm:Ljava/lang/String;
+       177: aload_0
+       178: getfield      #25                 // Field options:Ljava/util/Map;
+       181: invokeinterface #87,  1           // InterfaceMethod java/util/Map.entrySet:()Ljava/util/Set;
+       186: getstatic     #88                 // Field EMPTY_ENTRIES:[Ljava/util/Map$Entry;
+       189: invokestatic  #7                  // Method toArray:(Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+       192: checkcast     #89                 // class "[Ljava/util/Map$Entry;"
+       195: invokestatic  #91                 // Method io/netty/handler/ssl/SslContext.newClientContextInternal:(Lio/netty/handler/ssl/SslProvider;Ljava/security/Provider;[Ljava/security/cert/X509Certificate;Ljavax/net/ssl/TrustManagerFactory;[Ljava/security/cert/X509Certificate;Ljava/security/PrivateKey;Ljava/lang/String;Ljavax/net/ssl/KeyManagerFactory;Ljava/lang/Iterable;Lio/netty/handler/ssl/CipherSuiteFilter;Lio/netty/handler/ssl/ApplicationProtocolConfig;[Ljava/lang/String;JJZLjava/security/SecureRandom;Ljava/lang/String;Ljava/lang/String;[Ljava/util/Map$Entry;)Lio/netty/handler/ssl/SslContext;
+       198: areturn
+      LineNumberTable:
+        line 642: 0
+        line 643: 7
+        line 646: 87
+        line 643: 101
+        line 648: 105
+        line 652: 181
+        line 648: 195
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     199     0  this   Lio/netty/handler/ssl/SslContextBuilder;
+      StackMapTable: number_of_entries = 1
+        frame_type = 251 /* same_frame_extended */
+          offset_delta = 105
+    Exceptions:
+      throws javax.net.ssl.SSLException
+
+  private static <T extends java.lang.Object> T[] toArray(java.lang.Iterable<? extends T>, T[]);
+    descriptor: (Ljava/lang/Iterable;[Ljava/lang/Object;)[Ljava/lang/Object;
+    flags: (0x000a) ACC_PRIVATE, ACC_STATIC
+    Code:
+      stack=2, locals=5, args_size=2
+         0: aload_0
+         1: ifnonnull     6
+         4: aconst_null
+         5: areturn
+         6: new           #92                 // class java/util/ArrayList
+         9: dup
+        10: invokespecial #93                 // Method java/util/ArrayList."<init>":()V
+        13: astore_2
+        14: aload_0
+        15: invokeinterface #94,  1           // InterfaceMethod java/lang/Iterable.iterator:()Ljava/util/Iterator;
+        20: astore_3
+        21: aload_3
+        22: invokeinterface #95,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        27: ifeq          50
+        30: aload_3
+        31: invokeinterface #96,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        36: astore        4
+        38: aload_2
+        39: aload         4
+        41: invokeinterface #97,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+        46: pop
+        47: goto          21
+        50: aload_2
+        51: aload_1
+        52: invokeinterface #98,  2           // InterfaceMethod java/util/List.toArray:([Ljava/lang/Object;)[Ljava/lang/Object;
+        57: areturn
+      LineNumberTable:
+        line 657: 0
+        line 658: 4
+        line 660: 6
+        line 661: 14
+        line 662: 38
+        line 663: 47
+        line 664: 50
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           38       9     4 element   Ljava/lang/Object;
+            0      58     0 iterable   Ljava/lang/Iterable;
+            0      58     1 prototype   [Ljava/lang/Object;
+           14      44     2  list   Ljava/util/List;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+           38       9     4 element   TT;
+            0      58     0 iterable   Ljava/lang/Iterable<+TT;>;
+            0      58     1 prototype   [TT;
+           14      44     2  list   Ljava/util/List<TT;>;
+      StackMapTable: number_of_entries = 3
+        frame_type = 6 /* same */
+        frame_type = 253 /* append */
+          offset_delta = 14
+          locals = [ class java/util/List, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 28
+    Signature: #236                         // <T:Ljava/lang/Object;>(Ljava/lang/Iterable<+TT;>;[TT;)[TT;
+
+  static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
+    Code:
+      stack=1, locals=0, args_size=0
+         0: iconst_0
+         1: anewarray     #99                 // class java/util/Map$Entry
+         4: putstatic     #88                 // Field EMPTY_ENTRIES:[Ljava/util/Map$Entry;
+         7: return
+      LineNumberTable:
+        line 52: 0
+}
+SourceFile: "SslContextBuilder.java"
+InnerClasses:
+  public static #102= #99 of #268;        // Entry=class java/util/Map$Entry of class java/util/Map

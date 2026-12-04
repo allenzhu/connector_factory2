@@ -1,0 +1,33 @@
+schema_version: 1
+status: SUCCEEDED
+summary: Confluent S3 Source 3.1.9 已在原始发行包运行时中被发现并启动；11 个行为维度各有一个真实通过的场景，完整测试为 11/11 通过且运行时清理无失败。
+source_zip_sha256: 8d75f1e59868291fbc8cbd1818a62a0312273e5547b082031a3c6f8beaad2724
+test_command: >-
+  mvn -B verify
+  -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-_w91l8iy/source.zip
+  -Dconnector.runtime.profile=original
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/s3-source-connector-8d75f1e59868/stages/02-evaluate/attempts/evaluate-0001/evidence
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: '3.9.1'
+  external_system: minio/minio:RELEASE.2025-05-24T17-08-30Z
+  evidence:
+    - evidence/environment/runtime.json
+    - evidence/environment/connect-version.json
+    - evidence/environment/plugin-discovery.json
+    - evidence/environment/original-maven.log
+    - evidence/environment/original-command-exit.txt
+    - evidence/environment/cleanup.json
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 11
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 0
+  BLOCKED: 0
+issues: []

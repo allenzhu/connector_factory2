@@ -1,0 +1,16 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 已完成 Magic 工程的依赖收敛、反编译残留清理、定向缺陷修复及全部强制工程验证。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/azure-blob-storage-sink-connector
+before_project_fingerprint: 4562b095aaae9ffb139a47677ad69fc68c0492dbcfe1404b5a78b7a72fc64bd2
+after_project_fingerprint: 95c64aef3f0d8e8ed35016f293bff30100a45002bc1adb486def75e6ff413293
+changed_file_count: 45
+key_findings:
+  - 五个 Maven 模块的依赖收敛检查全部通过，版本锁定与原始 ZIP 保持一致。
+  - 清理了 raw generic、冗余转换、合成局部变量和反射调用等反编译残留。
+  - 无效代理 URI 与线程中断传播均保留原始异常，并由定向单元测试覆盖。
+  - ZIP-only 动态加载验证通过，迁移后入口可用且旧私有入口不可加载。
+issues: []

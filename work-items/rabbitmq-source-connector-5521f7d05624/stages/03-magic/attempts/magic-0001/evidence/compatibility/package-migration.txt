@@ -1,0 +1,6 @@
+Compatibility review confirms the two Connector/Task entrypoints and the
+RabbitMQ transform class-name values are rewritten from io.confluent.connect
+to io.automq.connect. The generated production source and distribution contain
+no references to the migrated implementation package. Evaluate dynamic-loading
+items reflection_sites[0], class_name_configs[0], and class_name_configs[1] were
+checked against the rewritten class names.

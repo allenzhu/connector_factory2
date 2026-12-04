@@ -137,6 +137,45 @@ def test_init_success_records_inventory_and_never_persists_zip(tmp_path: Path, s
     assert not list((tmp_path / "work-items").rglob("*.zip"))
 
 
+def test_init_cli_records_orchestrated_trigger(tmp_path: Path, source_server) -> None:
+    _, publish = source_server
+    uri = publish("/orchestrated-demo-1.2.3.zip", _plugin_zip())
+    work_root = tmp_path / "work-items"
+    run_init = (
+        Path(__file__).resolve().parents[1]
+        / "skills/connector-init/scripts/run_init.py"
+    )
+
+    completed = subprocess.run(
+        [
+            sys.executable,
+            str(run_init),
+            "init",
+            "--name",
+            "Demo Connector",
+            "--zip",
+            uri,
+            "--work-root",
+            str(work_root),
+            "--trigger-mode",
+            "orchestrated",
+            "--requested-by",
+            "connector-orchestrator:run-123",
+            "--json",
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+    payload = json.loads(completed.stdout)
+    task = HarnessCore(work_root).load_task(
+        payload["work_item_id"], payload["attempt_id"], "init"
+    )
+    assert task.trigger.mode == "orchestrated"
+    assert task.trigger.requested_by == "connector-orchestrator:run-123"
+
+
 def test_same_name_and_bytes_reuse_work_item_but_create_new_attempt(tmp_path: Path, source_server) -> None:
     _, publish = source_server
     uri = publish("/demo-1.2.3.zip", _plugin_zip())
@@ -331,6 +370,10 @@ def test_prepare_evaluate_keeps_source_outside_work_item(tmp_path: Path, source_
             item.work_item_id,
             "--work-root",
             str(work_root),
+            "--trigger-mode",
+            "orchestrated",
+            "--requested-by",
+            "connector-orchestrator:run-123",
         ],
         check=True,
         capture_output=True,
@@ -344,6 +387,8 @@ def test_prepare_evaluate_keeps_source_outside_work_item(tmp_path: Path, source_
         assert source_zip.is_file()
         assert not source_zip.is_relative_to(core.paths.work_item_dir(item.work_item_id))
         task = core.load_task(item.work_item_id, payload["attempt_id"], "evaluate")
+        assert task.trigger.mode == "orchestrated"
+        assert task.trigger.requested_by == "connector-orchestrator:run-123"
         assert task.inputs["archive_manifest"].endswith("outputs/archive-manifest.yaml")
         assert task.inputs["component_inventory"].endswith("outputs/component-inventory.yaml")
         assert (

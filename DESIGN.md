@@ -186,7 +186,7 @@ skills/
 
 阶段 Skill 的人工入口和自动入口必须使用同一套 Core API。人工入口用于调试、补充输入和重跑；自动入口由 `connector-orchestrator` 使用。
 
-Magic 和 Optimize 可以修改 `project/`；Publish 可以写入 `releases/`。其他 Skill 原则上不得修改这两个目录中的源码或发布内容。
+Magic 和 Optimize 可以修改 `project/`；Publish 可以写入 `releases/`，并在当前请求明确授权后把经过 E2E 验证的工程副本写入固定 GitHub 仓库。Publish 的 Git 操作必须在临时副本中完成，不得修改 `project/`。其他 Skill 原则上不得修改这两个目录中的源码或发布内容。
 
 ### 4.3 流程编排 Skill
 
@@ -503,7 +503,10 @@ Init -> Evaluate -> Magic -> Optimize -> E2E -> Publish
 9. 非 E2E 阶段返回 `FAILED` 时默认停止，由人工决定是否重跑或调整输入。
 10. 重新执行某阶段不会自动修改或删除后续阶段的历史结果；前期允许由人工保证后续结果是否仍然适用。
 11. Publish 只有在当前 `project/` 与最近一次成功 E2E 的 `project_fingerprint` 一致时才能开始。
-12. Publish 成功后流水线完成；Publish 不再修改 `project/`。
+12. Publish 先写入本地 release，再在明确授权后把工程的临时副本发布到固定仓库 `allenzhu/<normalized_name>`；它始终不修改 `project/`。
+13. 只有 GitHub 的权威 GET 查询明确返回 `404` 时才能新建仓库；成功响应的 canonical `full_name` 必须与固定目标一致。重命名或转移产生的重定向、认证、授权、限流、网络和服务端错误不得作为仓库不存在的依据。新仓库默认 private，只有用户明确要求时才创建为 public。
+14. 已有仓库需要变更时，Publish 创建或复用从最新 `main` 发起的发布分支和 PR，并返回 `NEEDS_HUMAN`。此时本地 release 保持有效，Publish 不批准或合并 PR。
+15. PR 合并后必须重新执行 Publish。新仓库首次提交已推送到 main，或已有仓库 main 的工程指纹与当前 E2E 项目指纹一致时，Publish 才返回 `SUCCEEDED`，流水线完成。
 
 阶段前置条件由 Core 校验，建议定义为：
 
@@ -670,7 +673,8 @@ outputs/
 │   ├── configuration.yaml
 │   ├── dependencies.yaml
 │   ├── dynamic-loading.yaml
-│   └── behavior-analysis.md
+│   ├── behavior-analysis.md
+│   └── metrics-analysis.md
 ├── dimension-assessment.yaml
 ├── scenario-catalog.yaml
 ├── behavior-baseline.yaml
@@ -885,10 +889,51 @@ outputs/
 - 复制该 E2E attempt 中的 `tested-artifact.zip`，不重新构建未测试产物；
 - 按 `<connector_name>_<version>.zip` 命名；
 - 生成 SHA-256 和 `release.yaml`；
-- 记录源 ZIP、项目指纹、测试产物指纹和关键 attempt 引用。
-- 目标路径已有同名同版本 release 时，以本次最新成功 E2E 对应的内容覆盖。
+- 记录源 ZIP、项目指纹、测试产物指纹和关键 attempt 引用；
+- 目标路径已有同名同版本 release 时，以本次最新成功 E2E 对应的内容覆盖；
+- 在当前请求明确授权 GitHub 写操作后，把 `project/<normalized_name>/` 的临时副本发布到
+  固定仓库 `allenzhu/<normalized_name>`；
+- 记录远端仓库、main commit、发布分支和 PR 的可审计证据。
 
-若当前项目指纹已变化，Publish 返回 `FAILED`，流水线必须重新执行 E2E。
+若外部写入前当前项目指纹已变化，Publish 返回 `FAILED`，流水线必须重新执行 E2E。若 GitHub
+操作完成后源码发生变化或无法复核，Publish 保留已知远端证据并返回 `NEEDS_HUMAN`，避免把
+可能已经发生的远端写入误报为普通本地失败。
+
+GitHub 发布遵守以下分支策略：
+
+1. 通过已认证的 GitHub GET 查询判断仓库是否存在并校验 canonical `full_name`。只有明确的
+   HTTP `404` 表示不存在；重命名或转移产生的重定向、`401`、`403`、限流、网络或服务端
+   错误都必须停止处理，不能进入创建路径或写入其他仓库。
+2. 仓库不存在时，默认创建 private 仓库；只有用户明确要求时才创建 public 仓库。将经过
+   指纹校验的工程副本作为首次 commit 推送到 `main`，复核远端 main 后返回 `SUCCEEDED`。
+3. 仓库已存在且 main 的工程内容指纹已经相同时，记录当前 main commit，设置
+   `no_changes: true` 后返回 `SUCCEEDED`，不创建空 commit、分支或 PR。
+4. 仓库已存在且内容不同时，从最新 main 创建
+   `publish/<sanitized-version>-<project_fingerprint 前 12 位>` 分支，提交工程副本并创建或
+   复用以 main 为 base 的开放 PR。不得 force-push、删除分支、批准或合并 PR；本次 attempt
+   返回 `NEEDS_HUMAN`，并保留已经写入的本地 release。
+5. 同名远端分支内容冲突、已关闭但未合并的同名 PR 或其他冲突 PR 历史都必须暂停并留下
+   结构化 issue，不得覆盖或绕过已有状态。
+6. PR 经人工合并后重新运行 Publish；远端 main 工程指纹与当前 E2E 项目指纹一致后才返回
+   `SUCCEEDED`。
+
+所有 clone、分支、commit 和指纹计算都在工作项之外的临时目录中完成。Publish 不得在
+`project/` 内初始化 `.git`、切换分支、修改文件或留下远端元数据，临时复制前后都必须确认
+源项目指纹没有变化。项目中的符号链接、`.git` pointer、Git 无法无损保留的文件权限，或被
+ignore 规则排除的指纹文件都会停止 GitHub 发布。新 commit 和远端分支均通过干净 checkout
+重新校验 commit 与项目指纹；PR 还必须精确匹配目标 URL、head owner/repository/branch/
+commit、base `main`，且不能是跨仓库 PR。clone 和 origin 固定使用 HTTPS；每次 push 和远端
+验证前还要校验 Git 展开后的全部 origin fetch/push URL，拒绝 SSH remote，以及
+`insteadOf`、`pushInsteadOf` 或额外 push URL 改投其他仓库；clone 前先以无网络方式展开
+canonical HTTPS URL，确认未被改写后才读取远端内容。
+Git 子进程隔离用户/系统 config、模板和可重定向 transport 的环境变量，并通过当前 `gh`
+身份注入仅适用于 `github.com` 的临时 HTTPS credential helper，不修改用户全局 Git 配置。
+
+本地 release 三件套先在 release 父目录的同文件系统 staging 目录中写入并完整校验，再整体
+切换到正式目录；切换或后置校验失败时恢复原目录。新 release 校验成功后，旧备份清理仅为
+尽力执行，清理失败不得回滚新 release。GitHub 发布发生在此后，因此远端失败、本地 Git
+预检失败或等待 PR 审批都保留 `release_written: true`，并记录已确认的远端 branch、commit、
+PR URL、实际 visibility 和操作阶段；不能仅凭一次命令失败推断远端没有发生写入。
 
 #### `release.yaml`
 
@@ -906,11 +951,28 @@ e2e_attempt: e2e-0002
 publish_attempt: publish-0001
 ```
 
+`release.yaml` 保持上述本地 release 契约，不要求加入 GitHub 字段。GitHub 状态至少记录在
+`outputs/release-summary.yaml`、`evidence/publish-verification.yaml`、`report.md` 和
+`result.yaml` 中，包括：
+
+- `repository_url`、`branch`、`commit_sha` 和 `pull_request_url`；
+- `repository_created`、`branch_created`、`pull_request_created`；
+- `pending_approval` 和 `no_changes`；
+- 本地 `release_written`、实际 visibility、远端 main 指纹、远端状态是否已验证，以及外部操作
+  所处阶段和已经确认的部分写入状态。
+
+证据不得包含 GitHub token、凭据或敏感请求头。已有仓库的 PR 创建或复用成功时，
+`pending_approval: true`、`release_written: true`，result 为 `NEEDS_HUMAN`；PR 合并后重跑且
+main 指纹一致时，`branch: main`、`pending_approval: false`、`no_changes: true`，result 为
+`SUCCEEDED`。
+
 #### 成功条件
 
 - 发布 ZIP 与最近一次成功 E2E 实际测试的 ZIP 内容一致；
 - 当前源码指纹没有变化；
-- ZIP、checksum 和 release 元数据均已写入 `releases/`。
+- ZIP、checksum 和 release 元数据均已写入 `releases/`；
+- GitHub `main` 已包含与当前 E2E 项目指纹一致的 Maven 工程；
+- attempt 输出和证据能定位实际仓库与 commit，并且不存在待审批 PR。
 
 ## 9. 运行契约兼容性
 
@@ -1030,8 +1092,9 @@ Harness 首版完成的总体验收标准：
 13. E2E 失败会生成 Optimize 可直接消费的结构化问题。
 14. Optimize 与 E2E 可以人工循环执行且不覆盖历史 attempt。
 15. 流程编排 Skill 可以复用相同阶段入口，自动执行成功推进、人工暂停和 Optimize/E2E 循环。
-16. Publish 不会发布源码变化后未经重新测试的 ZIP。
+16. Publish 不会发布源码变化后未经重新测试的 ZIP 或 Maven 工程。
 17. 最终 release ZIP 能部署到 Kafka Connect 并成功运行。
+18. GitHub main 中的 Maven 工程与成功 E2E 记录的项目指纹一致；已有仓库通过 PR 接收变更，且 Publish 不会自动审批或合并。
 
 ## 15. 推荐实施顺序
 
@@ -1042,6 +1105,6 @@ Harness 首版完成的总体验收标准：
 5. 实现 Magic Skill 的 JAR 分类、反编译、依赖恢复和 Maven 工程生成。
 6. 将 Evaluate 已验证的测试集成到 Connector 内自包含的 `e2e-tests` 模块。
 7. 实现 Optimize/E2E 闭环和结构化问题协议，先验证人工重复执行。
-8. 实现 Publish 门禁、版本化 ZIP、checksum 和 release 元数据。
+8. 实现 Publish 门禁、版本化 ZIP、checksum、release 元数据，以及固定 GitHub 仓库的首次 main 发布和已有仓库 PR 流程。
 9. 使用至少一个 source Connector 和一个 sink Connector 验证完整的人工单步流程。
 10. 在阶段入口稳定后实现 `connector-orchestrator`，验证自动推进、暂停和循环策略。

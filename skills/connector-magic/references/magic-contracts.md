@@ -154,6 +154,40 @@ root。每个 `plugin_owned` 或 `private_rewritten` 组件至少有一条 class
 过程等执行信息；这些审计信息记录在本文件和 evidence 中。没有必要说明的内容时不写类注释，
 并移除同包类型 import 和未使用 import。
 
+### 改写文件头注释
+
+`SUCCEEDED` 的当前 `project_root` 中，实际参与 Maven 构建、运行和 E2E 的下列文件不得在文件头
+保留内容包含 `Confluent`（大小写不敏感）的注释，包括 Confluent copyright、Confluent CCL 和
+Confluent Community License 注释：
+
+- 已解析 Maven source/test source root（包括显式 source directory、build-helper 的
+  `add-source`/`add-test-source`）中的 `.java`：`//` 和 `/* ... */`，按 Java Unicode escape 展开
+  后的词法内容检查；
+- 项目根、已声明 module POM 及项目内 parent POM，以及已解析 resource/test-resource root 和
+  `src/assembly`/`src/main/assembly` 中的 XML 文件：`<!-- ... -->`，允许 BOM、空白和可选 XML
+  declaration 后继续出现头部注释；
+- 已解析 resource/test-resource root（包括显式 `<resources>`/`<testResources>` 和 build-helper
+  的 `add-resource`/`add-test-resource`）中的 `.properties`：首个属性前以 `#` 或 `!` 开头的注释行；
+- 上述 resource/test-resource root 中的 `.yaml`、`.yml`，以及 E2E `test-contract.yaml`：首个
+  数据节点前以 `#` 开头的注释行；初始 YAML directive 和 `---` document marker 不算数据节点；
+- 上述 resource/test-resource root 下 `META-INF/services/*` 的 ServiceLoader 文件：首个 provider 前以 `#`
+  开头的注释行。
+
+文件头在遇到该格式的首个实际代码、XML 元素、属性、配置项、数据节点或 provider 时结束；
+之后的注释和内容不参与本门禁。门禁只解析上述 Maven root 和显式路径；对其他插件复制资源、
+resource `includes`/`excludes` 等未解析语义不作额外猜测。选中 root 的文件树按上述格式保守检查。
+YAML directive 和 `---` 行上的尾随 `#` 注释仍属于该行的头部注释。若同一头部注释块还包含 Apache-2.0，可删除整个注释块，无需拆分
+保留。标准 JSON 没有注释语法；Markdown、README、LICENSE/NOTICE、普通文本、未知格式、`.mvn`
+选项文件、shell/Dockerfile 和二进制文件不做语义猜测。门禁只通过上述已解析 Maven roots、声明
+的 POM/assembly 路径和 E2E 契约收集文件，不扫描 docs、未使用目录、attempt 的 `outputs/`、
+`evidence/`、历史阶段、`releases/`、IDE/缓存、`target/` 或临时文件，也不得把 Java 标识符/
+字符串、POM 坐标、XML 元素、properties 值、YAML original runtime 元数据等正文中的 `Confluent`
+当作注释；这些正文值保持原样，文件头注释仍须清理。文本门禁接受 UTF-8、UTF-16 或 UTF-32 BOM；
+无法按这些编码解码或含 NUL 的选中文件按二进制跳过，不作注释语义猜测。
+`packaging=pom` 的聚合 POM 只检查自身及其声明的 module/assembly 输入，不把该 POM 的默认
+`src/*` 目录当作构建输入；若 POM 明确不是 `packaging=pom` 或显式声明了 source/resource root，
+则按该声明检查。
+
 ### Java 源码归一化
 
 各 Maven module 的生产 Java 源和测试 Java 源都必须执行一次 OpenRewrite 源码归一化，按顺序

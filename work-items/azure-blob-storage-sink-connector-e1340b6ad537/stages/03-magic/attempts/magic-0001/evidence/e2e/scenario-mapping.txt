@@ -1,0 +1,26 @@
+Evaluate scenario to migrated test mapping
+==========================================
+
+All Evaluate scenarios use this source:
+  outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+
+All migrated scenarios use this project-relative target:
+  e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureBlobStorageSinkE2ETest.java
+
+Scenario ID                         Migrated JUnit method
+azure-basic-write                   writesOrderedByteArrayBatchToAzureBlob
+azure-task-assignment               assignsTwoPartitionsAcrossTasks
+azure-offset-recovery               recoversCommittedOffsetsAfterTaskRestart
+azure-delivery-ordering             preservesOrderWithinKafkaPartition
+azure-error-retry-dlq               sendsMalformedJsonToDeadLetterQueue
+azure-batching-backpressure         flushesOnlyAtConfiguredBatchSize
+azure-schema-evolution              writesRecordsWithEvolvingSchemas
+azure-observability-operations      exposesOperationalStatusAndLogs
+azure-external-system-recovery      resumesAfterAzuriteOutage
+azure-connect-worker-recovery       resumesAfterConnectWorkerRestart
+azure-kafka-recovery                resumesAfterKafkaOutage
+
+Traceability checks:
+- The scenario IDs exactly match behavior-baseline.yaml and the BASELINE_PASSED entries in scenario-catalog.yaml.
+- Each scenario retains its original topic/partition fixture, input records, fault injection, result normalization, and assertion semantics.
+- Shared connectorConfig, connectorClass, and formatClass helpers adapt only runtime-specific entrypoint, format, and removed-license configuration.

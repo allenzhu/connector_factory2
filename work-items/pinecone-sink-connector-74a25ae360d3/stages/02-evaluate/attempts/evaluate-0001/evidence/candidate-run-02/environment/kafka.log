@@ -1,0 +1,1004 @@
+===> User
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+===> Setting default values of environment variables if not already set.
+===> Configuring ...
+Running in KRaft mode...
+===> Launching ... 
+===> Using provided cluster id 4L6g3nShT-eMCtK--X86sw ...
+[2026-10-14 08:55:28,529] INFO Registered kafka:type=kafka.Log4jController MBean (kafka.utils.Log4jControllerRegistration$)
+[2026-10-14 08:55:28,552] INFO Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation (org.apache.zookeeper.common.X509Util)
+[2026-10-14 08:55:28,596] INFO Registered signal handlers for TERM, INT, HUP (org.apache.kafka.common.utils.LoggingSignalHandler)
+[2026-10-14 08:55:28,596] INFO [ControllerServer id=1] Starting controller (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,670] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-14 08:55:28,677] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(CONTROLLER) (kafka.network.SocketServer)
+[2026-10-14 08:55:28,678] INFO CONTROLLER: resolved wildcard host to 76249099da2c (org.apache.kafka.metadata.ListenerInfo)
+[2026-10-14 08:55:28,680] INFO authorizerStart completed for endpoint CONTROLLER. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-14 08:55:28,680] INFO [SharedServer id=1] Starting SharedServer (kafka.server.SharedServer)
+[2026-10-14 08:55:28,711] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:28,711] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Reloading from producer snapshot and rebuilding producer state from offset 0 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:28,711] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Producer state recovery took 0ms for snapshot load and 0ms for segment recovery from offset 0 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:28,719] INFO Initialized snapshots with IDs SortedSet() from /tmp/kafka-logs/__cluster_metadata-0 (kafka.raft.KafkaMetadataLog$)
+[2026-10-14 08:55:28,723] INFO [raft-expiration-reaper]: Starting (kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)
+[2026-10-14 08:55:28,724] INFO [RaftManager id=1] Reading KRaft snapshot and log as part of the initialization (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-14 08:55:28,725] INFO [RaftManager id=1] Starting voters are VoterSet(voters={1=VoterNode(voterKey=ReplicaKey(id=1, directoryId=Optional.empty), listeners=Endpoints(endpoints={ListenerName(CONTROLLER)=localhost/127.0.0.1:9094}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:0])}) (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-14 08:55:28,726] INFO [RaftManager id=1] Starting request manager with static voters: [localhost:9094 (id: 1 rack: null)] (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-14 08:55:28,728] INFO [RaftManager id=1] Attempting durable transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1262, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+[2026-10-14 08:55:28,743] INFO [RaftManager id=1] Completed transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1262, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+[2026-10-14 08:55:28,745] INFO [RaftManager id=1] Attempting durable transition to CandidateState(localId=1, localDirectoryId=_NzPUDyHTQEm1fu4L_yOGA,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1622) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1262, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+[2026-10-14 08:55:28,749] INFO [RaftManager id=1] Completed transition to CandidateState(localId=1, localDirectoryId=_NzPUDyHTQEm1fu4L_yOGA,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1622) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1262, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+[2026-10-14 08:55:28,750] INFO [RaftManager id=1] Attempting durable transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[_NzPUDyHTQEm1fu4L_yOGA]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=_NzPUDyHTQEm1fu4L_yOGA,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1622) (org.apache.kafka.raft.QuorumState)
+[2026-10-14 08:55:28,755] INFO [RaftManager id=1] Completed transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[_NzPUDyHTQEm1fu4L_yOGA]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=_NzPUDyHTQEm1fu4L_yOGA,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1622) (org.apache.kafka.raft.QuorumState)
+[2026-10-14 08:55:28,769] INFO [kafka-1-raft-outbound-request-thread]: Starting (org.apache.kafka.raft.KafkaNetworkChannel$SendThread)
+[2026-10-14 08:55:28,769] INFO [kafka-1-raft-io-thread]: Starting (org.apache.kafka.raft.KafkaRaftClientDriver)
+[2026-10-14 08:55:28,773] INFO [MetadataLoader id=1] initializeNewPublishers: the loader is still catching up because we still don't know the high water mark yet. (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,774] INFO [ControllerServer id=1] Waiting for controller quorum voters future (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,774] INFO [ControllerServer id=1] Finished waiting for controller quorum voters future (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,775] INFO [RaftManager id=1] High watermark set to LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)]) for the first time for epoch 1 based on indexOfHw 0 and voters [ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional[LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)])], lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)] (org.apache.kafka.raft.LeaderState)
+[2026-10-14 08:55:28,780] INFO [controller-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-14 08:55:28,780] INFO [controller-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-14 08:55:28,780] INFO [controller-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-14 08:55:28,781] INFO [controller-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-14 08:55:28,784] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,786] INFO [RaftManager id=1] Registered the listener org.apache.kafka.image.loader.MetadataLoader@774572863 (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-14 08:55:28,786] INFO [RaftManager id=1] Registered the listener org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@105248573 (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-14 08:55:28,787] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@105248573 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-14 08:55:28,787] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.image.loader.MetadataLoader@774572863 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+[2026-10-14 08:55:28,788] INFO [MetadataLoader id=1] maybePublishMetadata(LOG_DELTA): The loader is still catching up because we have not loaded a controller record as of offset 0 and high water mark is 1 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,790] INFO [ControllerServer id=1] Waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,790] INFO [MetadataLoader id=1] initializeNewPublishers: The loader finished catching up to the current high water mark of 1 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,790] INFO [ControllerServer id=1] Finished waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,791] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+[2026-10-14 08:55:28,792] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing SnapshotGenerator with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,792] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing KRaftMetadataCachePublisher with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,792] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing FeaturesPublisher with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,792] INFO [ControllerServer id=1] Loaded new metadata Features(metadataVersion=3.0-IV1, finalizedFeatures={metadata.version=1}, finalizedFeaturesEpoch=0). (org.apache.kafka.metadata.publisher.FeaturesPublisher)
+[2026-10-14 08:55:28,792] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationsPublisher with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,792] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationManager with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,792] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicConfigPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,793] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicClientQuotaPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,794] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ScramPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,795] INFO Awaiting socket connections on 0.0.0.0:9094. (kafka.network.DataPlaneAcceptor)
+[2026-10-14 08:55:28,795] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DelegationTokenPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,796] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerMetadataMetricsPublisher with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,796] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing AclPublisher controller id=1 with a snapshot at offset 0 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,799] INFO [controller-1-to-controller-registration-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,799] INFO [ControllerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,799] INFO [ControllerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,799] INFO [ControllerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,799] INFO [ControllerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+[2026-10-14 08:55:28,799] INFO [ControllerRegistrationManager id=1 incarnation=5VqArsBVQHOSe_31zQg0-Q] initialized channel manager. (kafka.server.ControllerRegistrationManager)
+[2026-10-14 08:55:28,800] INFO [BrokerServer id=1] Transition from SHUTDOWN to STARTING (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,800] INFO [ControllerRegistrationManager id=1 incarnation=5VqArsBVQHOSe_31zQg0-Q] maybeSendControllerRegistration: cannot register yet because the metadata.version is still 3.0-IV1, which does not support KIP-919 controller registration. (kafka.server.ControllerRegistrationManager)
+[2026-10-14 08:55:28,800] INFO [BrokerServer id=1] Starting broker (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,801] INFO [controller-1-to-controller-registration-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,806] INFO [broker-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-14 08:55:28,806] INFO [broker-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-14 08:55:28,807] INFO [broker-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-14 08:55:28,807] INFO [broker-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-10-14 08:55:28,816] INFO [BrokerServer id=1] Waiting for controller quorum voters future (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,824] INFO [BrokerServer id=1] Finished waiting for controller quorum voters future (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,825] INFO [broker-1-to-controller-forwarding-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,826] INFO [broker-1-to-controller-forwarding-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,826] INFO [ControllerServer id=1] Loaded new metadata Features(metadataVersion=3.9-IV0, finalizedFeatures={metadata.version=21}, finalizedFeaturesEpoch=4). (org.apache.kafka.metadata.publisher.FeaturesPublisher)
+[2026-10-14 08:55:28,828] INFO [ControllerRegistrationManager id=1 incarnation=5VqArsBVQHOSe_31zQg0-Q] sendControllerRegistration: attempting to send ControllerRegistrationRequestData(controllerId=1, incarnationId=5VqArsBVQHOSe_31zQg0-Q, zkMigrationReady=false, listeners=[Listener(name='CONTROLLER', host='76249099da2c', port=9094, securityProtocol=0)], features=[Feature(name='kraft.version', minSupportedVersion=0, maxSupportedVersion=1), Feature(name='metadata.version', minSupportedVersion=1, maxSupportedVersion=21)]) (kafka.server.ControllerRegistrationManager)
+[2026-10-14 08:55:28,832] INFO [client-metrics-reaper]: Starting (org.apache.kafka.server.util.timer.SystemTimerReaper$Reaper)
+[2026-10-14 08:55:28,856] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-14 08:55:28,859] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(TC-0) (kafka.network.SocketServer)
+[2026-10-14 08:55:28,859] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-14 08:55:28,861] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(PLAINTEXT) (kafka.network.SocketServer)
+[2026-10-14 08:55:28,862] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-10-14 08:55:28,864] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(BROKER) (kafka.network.SocketServer)
+[2026-10-14 08:55:28,866] INFO [broker-1-to-controller-alter-partition-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,867] INFO [broker-1-to-controller-alter-partition-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,869] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,870] INFO [ExpirationReaper-1-Produce]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,870] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,870] INFO [ExpirationReaper-1-Fetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,871] INFO [ExpirationReaper-1-DeleteRecords]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,872] INFO [ExpirationReaper-1-ElectLeader]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,872] INFO [ExpirationReaper-1-RemoteFetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,876] INFO [ExpirationReaper-1-Heartbeat]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,877] INFO [ExpirationReaper-1-Rebalance]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,881] INFO Unable to read the broker epoch in /tmp/kafka-logs. (kafka.log.LogManager)
+[2026-10-14 08:55:28,884] INFO [BrokerLifecycleManager id=1] Incarnation qobhqU7zTteQsi2Vz1h52w of broker 1 in cluster 4L6g3nShT-eMCtK--X86sw is now STARTING. (kafka.server.BrokerLifecycleManager)
+[2026-10-14 08:55:28,884] INFO [broker-1-to-controller-heartbeat-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,884] INFO [broker-1-to-controller-heartbeat-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-10-14 08:55:28,884] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-10-14 08:55:28,888] INFO [ControllerRegistrationManager id=1 incarnation=5VqArsBVQHOSe_31zQg0-Q] Our registration has been persisted to the metadata log. (kafka.server.ControllerRegistrationManager)
+[2026-10-14 08:55:28,888] INFO [ControllerRegistrationManager id=1 incarnation=5VqArsBVQHOSe_31zQg0-Q] RegistrationResponseHandler: controller acknowledged ControllerRegistrationRequest. (kafka.server.ControllerRegistrationManager)
+[2026-10-14 08:55:28,893] INFO [BrokerServer id=1] Waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,893] INFO [BrokerServer id=1] Finished waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,893] INFO [BrokerServer id=1] Waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,893] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing MetadataVersionPublisher(id=1) with a snapshot at offset 5 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,893] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerMetadataPublisher with a snapshot at offset 5 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,894] INFO [BrokerMetadataPublisher id=1] Publishing initial metadata at offset OffsetAndEpoch(offset=5, epoch=1) with metadata.version 3.9-IV0. (kafka.server.metadata.BrokerMetadataPublisher)
+[2026-10-14 08:55:28,894] INFO Loading logs from log dirs ArrayBuffer(/tmp/kafka-logs) (kafka.log.LogManager)
+[2026-10-14 08:55:28,897] INFO No logs found to be loaded in /tmp/kafka-logs (kafka.log.LogManager)
+[2026-10-14 08:55:28,901] INFO Loaded 0 logs in 7ms (kafka.log.LogManager)
+[2026-10-14 08:55:28,902] INFO Starting log cleanup with a period of 300000 ms. (kafka.log.LogManager)
+[2026-10-14 08:55:28,902] INFO Starting log flusher with a default period of 9223372036854775807 ms. (kafka.log.LogManager)
+[2026-10-14 08:55:28,923] INFO [BrokerLifecycleManager id=1] Successfully registered broker 1 with broker epoch 6 (kafka.server.BrokerLifecycleManager)
+[2026-10-14 08:55:28,969] INFO [kafka-log-cleaner-thread-0]: Starting (kafka.log.LogCleaner$CleanerThread)
+[2026-10-14 08:55:28,971] INFO [LogDirFailureHandler]: Starting (kafka.server.ReplicaManager$LogDirFailureHandler)
+[2026-10-14 08:55:28,971] INFO [AddPartitionsToTxnSenderThread-1]: Starting (kafka.server.AddPartitionsToTxnManager)
+[2026-10-14 08:55:28,971] INFO [GroupCoordinator 1]: Starting up. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:28,973] INFO [GroupCoordinator 1]: Startup complete. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:28,973] INFO [TransactionCoordinator id=1] Starting up. (kafka.coordinator.transaction.TransactionCoordinator)
+[2026-10-14 08:55:28,974] INFO [TxnMarkerSenderThread-1]: Starting (kafka.coordinator.transaction.TransactionMarkerChannelManager)
+[2026-10-14 08:55:28,974] INFO [TransactionCoordinator id=1] Startup complete. (kafka.coordinator.transaction.TransactionCoordinator)
+[2026-10-14 08:55:28,976] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerRegistrationTracker(id=1) with a snapshot at offset 5 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-10-14 08:55:28,981] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (kafka.server.BrokerLifecycleManager)
+[2026-10-14 08:55:28,982] INFO [BrokerServer id=1] Finished waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,983] INFO [BrokerServer id=1] Waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,983] INFO [BrokerServer id=1] Finished waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+[2026-10-14 08:55:28,984] INFO KafkaConfig values: 
+	advertised.listeners = PLAINTEXT://localhost:33046,BROKER://76249099da2c:9093,TC-0://kafka:19092
+	alter.config.policy.class.name = null
+	alter.log.dirs.replication.quota.window.num = 11
+	alter.log.dirs.replication.quota.window.size.seconds = 1
+	authorizer.class.name = 
+	auto.create.topics.enable = true
+	auto.include.jmx.reporter = true
+	auto.leader.rebalance.enable = true
+	background.threads = 10
+	broker.heartbeat.interval.ms = 2000
+	broker.id = 1
+	broker.id.generation.enable = true
+	broker.rack = null
+	broker.session.timeout.ms = 9000
+	client.quota.callback.class = null
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = producer
+	compression.zstd.level = 3
+	connection.failed.authentication.delay.ms = 100
+	connections.max.idle.ms = 600000
+	connections.max.reauth.ms = 0
+	control.plane.listener.name = null
+	controlled.shutdown.enable = true
+	controlled.shutdown.max.retries = 3
+	controlled.shutdown.retry.backoff.ms = 5000
+	controller.listener.names = CONTROLLER
+	controller.quorum.append.linger.ms = 25
+	controller.quorum.bootstrap.servers = []
+	controller.quorum.election.backoff.max.ms = 1000
+	controller.quorum.election.timeout.ms = 1000
+	controller.quorum.fetch.timeout.ms = 2000
+	controller.quorum.request.timeout.ms = 2000
+	controller.quorum.retry.backoff.ms = 20
+	controller.quorum.voters = [1@localhost:9094]
+	controller.quota.window.num = 11
+	controller.quota.window.size.seconds = 1
+	controller.socket.timeout.ms = 30000
+	create.topic.policy.class.name = null
+	default.replication.factor = 1
+	delegation.token.expiry.check.interval.ms = 3600000
+	delegation.token.expiry.time.ms = 86400000
+	delegation.token.master.key = null
+	delegation.token.max.lifetime.ms = 604800000
+	delegation.token.secret.key = null
+	delete.records.purgatory.purge.interval.requests = 1
+	delete.topic.enable = true
+	early.start.listeners = null
+	eligible.leader.replicas.enable = false
+	fetch.max.bytes = 57671680
+	fetch.purgatory.purge.interval.requests = 1000
+	group.consumer.assignors = [org.apache.kafka.coordinator.group.assignor.UniformAssignor, org.apache.kafka.coordinator.group.assignor.RangeAssignor]
+	group.consumer.heartbeat.interval.ms = 5000
+	group.consumer.max.heartbeat.interval.ms = 15000
+	group.consumer.max.session.timeout.ms = 60000
+	group.consumer.max.size = 2147483647
+	group.consumer.migration.policy = disabled
+	group.consumer.min.heartbeat.interval.ms = 5000
+	group.consumer.min.session.timeout.ms = 45000
+	group.consumer.session.timeout.ms = 45000
+	group.coordinator.append.linger.ms = 10
+	group.coordinator.new.enable = false
+	group.coordinator.rebalance.protocols = [classic]
+	group.coordinator.threads = 1
+	group.initial.rebalance.delay.ms = 0
+	group.max.session.timeout.ms = 1800000
+	group.max.size = 2147483647
+	group.min.session.timeout.ms = 6000
+	group.share.delivery.count.limit = 5
+	group.share.enable = false
+	group.share.heartbeat.interval.ms = 5000
+	group.share.max.groups = 10
+	group.share.max.heartbeat.interval.ms = 15000
+	group.share.max.record.lock.duration.ms = 60000
+	group.share.max.session.timeout.ms = 60000
+	group.share.max.size = 200
+	group.share.min.heartbeat.interval.ms = 5000
+	group.share.min.record.lock.duration.ms = 15000
+	group.share.min.session.timeout.ms = 45000
+	group.share.partition.max.record.locks = 200
+	group.share.record.lock.duration.ms = 30000
+	group.share.session.timeout.ms = 45000
+	initial.broker.registration.timeout.ms = 60000
+	inter.broker.listener.name = BROKER
+	inter.broker.protocol.version = 3.9-IV0
+	kafka.metrics.polling.interval.secs = 10
+	kafka.metrics.reporters = []
+	leader.imbalance.check.interval.seconds = 300
+	leader.imbalance.per.broker.percentage = 10
+	listener.security.protocol.map = BROKER:PLAINTEXT,PLAINTEXT:PLAINTEXT,TC-0:PLAINTEXT,CONTROLLER:PLAINTEXT
+	listeners = TC-0://kafka:19092,PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9094,BROKER://0.0.0.0:9093
+	log.cleaner.backoff.ms = 15000
+	log.cleaner.dedupe.buffer.size = 134217728
+	log.cleaner.delete.retention.ms = 86400000
+	log.cleaner.enable = true
+	log.cleaner.io.buffer.load.factor = 0.9
+	log.cleaner.io.buffer.size = 524288
+	log.cleaner.io.max.bytes.per.second = 1.7976931348623157E308
+	log.cleaner.max.compaction.lag.ms = 9223372036854775807
+	log.cleaner.min.cleanable.ratio = 0.5
+	log.cleaner.min.compaction.lag.ms = 0
+	log.cleaner.threads = 1
+	log.cleanup.policy = [delete]
+	log.dir = /tmp/kafka-logs
+	log.dir.failure.timeout.ms = 30000
+	log.dirs = null
+	log.flush.interval.messages = 9223372036854775807
+	log.flush.interval.ms = null
+	log.flush.offset.checkpoint.interval.ms = 60000
+	log.flush.scheduler.interval.ms = 9223372036854775807
+	log.flush.start.offset.checkpoint.interval.ms = 60000
+	log.index.interval.bytes = 4096
+	log.index.size.max.bytes = 10485760
+	log.initial.task.delay.ms = 30000
+	log.local.retention.bytes = -2
+	log.local.retention.ms = -2
+	log.message.downconversion.enable = true
+	log.message.format.version = 3.0-IV1
+	log.message.timestamp.after.max.ms = 9223372036854775807
+	log.message.timestamp.before.max.ms = 9223372036854775807
+	log.message.timestamp.difference.max.ms = 9223372036854775807
+	log.message.timestamp.type = CreateTime
+	log.preallocate = false
+	log.retention.bytes = -1
+	log.retention.check.interval.ms = 300000
+	log.retention.hours = 168
+	log.retention.minutes = null
+	log.retention.ms = null
+	log.roll.hours = 168
+	log.roll.jitter.hours = 0
+	log.roll.jitter.ms = null
+	log.roll.ms = null
+	log.segment.bytes = 1073741824
+	log.segment.delete.delay.ms = 60000
+	max.connection.creation.rate = 2147483647
+	max.connections = 2147483647
+	max.connections.per.ip = 2147483647
+	max.connections.per.ip.overrides = 
+	max.incremental.fetch.session.cache.slots = 1000
+	max.request.partition.size.limit = 2000
+	message.max.bytes = 1048588
+	metadata.log.dir = null
+	metadata.log.max.record.bytes.between.snapshots = 20971520
+	metadata.log.max.snapshot.interval.ms = 3600000
+	metadata.log.segment.bytes = 1073741824
+	metadata.log.segment.min.bytes = 8388608
+	metadata.log.segment.ms = 604800000
+	metadata.max.idle.interval.ms = 500
+	metadata.max.retention.bytes = 104857600
+	metadata.max.retention.ms = 604800000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	min.insync.replicas = 1
+	node.id = 1
+	num.io.threads = 8
+	num.network.threads = 3
+	num.partitions = 1
+	num.recovery.threads.per.data.dir = 1
+	num.replica.alter.log.dirs.threads = null
+	num.replica.fetchers = 1
+	offset.metadata.max.bytes = 4096
+	offsets.commit.required.acks = -1
+	offsets.commit.timeout.ms = 5000
+	offsets.load.buffer.size = 5242880
+	offsets.retention.check.interval.ms = 600000
+	offsets.retention.minutes = 10080
+	offsets.topic.compression.codec = 0
+	offsets.topic.num.partitions = 1
+	offsets.topic.replication.factor = 1
+	offsets.topic.segment.bytes = 104857600
+	password.encoder.cipher.algorithm = AES/CBC/PKCS5Padding
+	password.encoder.iterations = 4096
+	password.encoder.key.length = 128
+	password.encoder.keyfactory.algorithm = null
+	password.encoder.old.secret = null
+	password.encoder.secret = null
+	principal.builder.class = class org.apache.kafka.common.security.authenticator.DefaultKafkaPrincipalBuilder
+	process.roles = [broker, controller]
+	producer.id.expiration.check.interval.ms = 600000
+	producer.id.expiration.ms = 86400000
+	producer.purgatory.purge.interval.requests = 1000
+	queued.max.request.bytes = -1
+	queued.max.requests = 500
+	quota.window.num = 11
+	quota.window.size.seconds = 1
+	remote.fetch.max.wait.ms = 500
+	remote.log.index.file.cache.total.size.bytes = 1073741824
+	remote.log.manager.copier.thread.pool.size = -1
+	remote.log.manager.copy.max.bytes.per.second = 9223372036854775807
+	remote.log.manager.copy.quota.window.num = 11
+	remote.log.manager.copy.quota.window.size.seconds = 1
+	remote.log.manager.expiration.thread.pool.size = -1
+	remote.log.manager.fetch.max.bytes.per.second = 9223372036854775807
+	remote.log.manager.fetch.quota.window.num = 11
+	remote.log.manager.fetch.quota.window.size.seconds = 1
+	remote.log.manager.task.interval.ms = 30000
+	remote.log.manager.task.retry.backoff.max.ms = 30000
+	remote.log.manager.task.retry.backoff.ms = 500
+	remote.log.manager.task.retry.jitter = 0.2
+	remote.log.manager.thread.pool.size = 10
+	remote.log.metadata.custom.metadata.max.bytes = 128
+	remote.log.metadata.manager.class.name = org.apache.kafka.server.log.remote.metadata.storage.TopicBasedRemoteLogMetadataManager
+	remote.log.metadata.manager.class.path = null
+	remote.log.metadata.manager.impl.prefix = rlmm.config.
+	remote.log.metadata.manager.listener.name = null
+	remote.log.reader.max.pending.tasks = 100
+	remote.log.reader.threads = 10
+	remote.log.storage.manager.class.name = null
+	remote.log.storage.manager.class.path = null
+	remote.log.storage.manager.impl.prefix = rsm.config.
+	remote.log.storage.system.enable = false
+	replica.fetch.backoff.ms = 1000
+	replica.fetch.max.bytes = 1048576
+	replica.fetch.min.bytes = 1
+	replica.fetch.response.max.bytes = 10485760
+	replica.fetch.wait.max.ms = 500
+	replica.high.watermark.checkpoint.interval.ms = 5000
+	replica.lag.time.max.ms = 30000
+	replica.selector.class = null
+	replica.socket.receive.buffer.bytes = 65536
+	replica.socket.timeout.ms = 30000
+	replication.quota.window.num = 11
+	replication.quota.window.size.seconds = 1
+	request.timeout.ms = 30000
+	reserved.broker.max.id = 1000
+	sasl.client.callback.handler.class = null
+	sasl.enabled.mechanisms = [GSSAPI]
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.principal.to.local.rules = [DEFAULT]
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism.controller.protocol = GSSAPI
+	sasl.mechanism.inter.broker.protocol = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	sasl.server.callback.handler.class = null
+	sasl.server.max.receive.size = 524288
+	security.inter.broker.protocol = PLAINTEXT
+	security.providers = null
+	server.max.startup.time.ms = 9223372036854775807
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	socket.listen.backlog.size = 50
+	socket.receive.buffer.bytes = 102400
+	socket.request.max.bytes = 104857600
+	socket.send.buffer.bytes = 102400
+	ssl.allow.dn.changes = false
+	ssl.allow.san.changes = false
+	ssl.cipher.suites = []
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.principal.mapping.rules = DEFAULT
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	telemetry.max.bytes = 1048576
+	transaction.abort.timed.out.transaction.cleanup.interval.ms = 10000
+	transaction.max.timeout.ms = 900000
+	transaction.partition.verification.enable = true
+	transaction.remove.expired.transaction.cleanup.interval.ms = 3600000
+	transaction.state.log.load.buffer.size = 5242880
+	transaction.state.log.min.isr = 1
+	transaction.state.log.num.partitions = 50
+	transaction.state.log.replication.factor = 1
+	transaction.state.log.segment.bytes = 104857600
+	transactional.id.expiration.ms = 604800000
+	unclean.leader.election.enable = false
+	unclean.leader.election.interval.ms = 300000
+	unstable.api.versions.enable = false
+	unstable.feature.versions.enable = false
+	zookeeper.clientCnxnSocket = null
+	zookeeper.connect = null
+	zookeeper.connection.timeout.ms = null
+	zookeeper.max.in.flight.requests = 10
+	zookeeper.metadata.migration.enable = false
+	zookeeper.metadata.migration.min.batch.size = 200
+	zookeeper.session.timeout.ms = 18000
+	zookeeper.set.acl = false
+	zookeeper.ssl.cipher.suites = null
+	zookeeper.ssl.client.enable = false
+	zookeeper.ssl.crl.enable = false
+	zookeeper.ssl.enabled.protocols = null
+	zookeeper.ssl.endpoint.identification.algorithm = HTTPS
+	zookeeper.ssl.keystore.location = null
+	zookeeper.ssl.keystore.password = null
+	zookeeper.ssl.keystore.type = null
+	zookeeper.ssl.ocsp.enable = false
+	zookeeper.ssl.protocol = TLSv1.2
+	zookeeper.ssl.truststore.location = null
+	zookeeper.ssl.truststore.password = null
+	zookeeper.ssl.truststore.type = null
+ (kafka.server.KafkaConfig)
+[2026-10-14 08:55:28,986] INFO [BrokerServer id=1] Waiting for the broker to be unfenced (kafka.server.BrokerServer)
+[2026-10-14 08:55:29,020] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (kafka.server.BrokerLifecycleManager)
+[2026-10-14 08:55:29,020] INFO [BrokerServer id=1] Finished waiting for the broker to be unfenced (kafka.server.BrokerServer)
+[2026-10-14 08:55:29,020] INFO authorizerStart completed for endpoint PLAINTEXT. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-14 08:55:29,020] INFO authorizerStart completed for endpoint BROKER. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-14 08:55:29,020] INFO authorizerStart completed for endpoint TC-0. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-10-14 08:55:29,020] INFO [SocketServer listenerType=BROKER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+[2026-10-14 08:55:29,025] INFO Awaiting socket connections on kafka:19092. (kafka.network.DataPlaneAcceptor)
+[2026-10-14 08:55:29,028] INFO Awaiting socket connections on 0.0.0.0:9093. (kafka.network.DataPlaneAcceptor)
+[2026-10-14 08:55:29,029] INFO Awaiting socket connections on 0.0.0.0:9092. (kafka.network.DataPlaneAcceptor)
+[2026-10-14 08:55:29,030] INFO [BrokerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+[2026-10-14 08:55:29,030] INFO [BrokerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+[2026-10-14 08:55:29,030] INFO [BrokerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+[2026-10-14 08:55:29,030] INFO [BrokerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+[2026-10-14 08:55:29,030] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)
+[2026-10-14 08:55:29,030] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-14 08:55:29,030] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-14 08:55:29,030] INFO Kafka startTimeMs: 1791968129030 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-10-14 08:55:29,031] INFO [KafkaRaftServer nodeId=1] Kafka Server started (kafka.server.KafkaRaftServer)
+[2026-10-14 08:55:55,525] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(pinecone-offsets-4, pinecone-offsets-6, pinecone-offsets-0, pinecone-offsets-2, pinecone-offsets-21, pinecone-offsets-23, pinecone-offsets-17, pinecone-offsets-19, pinecone-offsets-13, pinecone-offsets-15, pinecone-offsets-9, pinecone-offsets-11, pinecone-offsets-5, pinecone-offsets-7, pinecone-offsets-1, pinecone-offsets-3, pinecone-offsets-24, pinecone-offsets-20, pinecone-offsets-22, pinecone-offsets-16, pinecone-offsets-18, pinecone-offsets-12, pinecone-offsets-14, pinecone-offsets-8, pinecone-offsets-10) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:55:55,572] INFO [LogLoader partition=pinecone-offsets-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,574] INFO Created log for partition pinecone-offsets-4 in /tmp/kafka-logs/pinecone-offsets-4 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,584] INFO [Partition pinecone-offsets-4 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-4 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,584] INFO [Partition pinecone-offsets-4 broker=1] Log loaded for partition pinecone-offsets-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,599] INFO [LogLoader partition=pinecone-offsets-6, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,600] INFO Created log for partition pinecone-offsets-6 in /tmp/kafka-logs/pinecone-offsets-6 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,600] INFO [Partition pinecone-offsets-6 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-6 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,600] INFO [Partition pinecone-offsets-6 broker=1] Log loaded for partition pinecone-offsets-6 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,616] INFO [LogLoader partition=pinecone-offsets-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,616] INFO Created log for partition pinecone-offsets-0 in /tmp/kafka-logs/pinecone-offsets-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,617] INFO [Partition pinecone-offsets-0 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,617] INFO [Partition pinecone-offsets-0 broker=1] Log loaded for partition pinecone-offsets-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,633] INFO [LogLoader partition=pinecone-offsets-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,635] INFO Created log for partition pinecone-offsets-2 in /tmp/kafka-logs/pinecone-offsets-2 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,635] INFO [Partition pinecone-offsets-2 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-2 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,635] INFO [Partition pinecone-offsets-2 broker=1] Log loaded for partition pinecone-offsets-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,650] INFO [LogLoader partition=pinecone-offsets-21, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,651] INFO Created log for partition pinecone-offsets-21 in /tmp/kafka-logs/pinecone-offsets-21 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,651] INFO [Partition pinecone-offsets-21 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-21 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,651] INFO [Partition pinecone-offsets-21 broker=1] Log loaded for partition pinecone-offsets-21 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,667] INFO [LogLoader partition=pinecone-offsets-23, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,668] INFO Created log for partition pinecone-offsets-23 in /tmp/kafka-logs/pinecone-offsets-23 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,668] INFO [Partition pinecone-offsets-23 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-23 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,668] INFO [Partition pinecone-offsets-23 broker=1] Log loaded for partition pinecone-offsets-23 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,689] INFO [LogLoader partition=pinecone-offsets-17, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,690] INFO Created log for partition pinecone-offsets-17 in /tmp/kafka-logs/pinecone-offsets-17 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,690] INFO [Partition pinecone-offsets-17 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-17 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,690] INFO [Partition pinecone-offsets-17 broker=1] Log loaded for partition pinecone-offsets-17 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,713] INFO [LogLoader partition=pinecone-offsets-19, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,713] INFO Created log for partition pinecone-offsets-19 in /tmp/kafka-logs/pinecone-offsets-19 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,714] INFO [Partition pinecone-offsets-19 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-19 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,714] INFO [Partition pinecone-offsets-19 broker=1] Log loaded for partition pinecone-offsets-19 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,730] INFO [LogLoader partition=pinecone-offsets-13, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,732] INFO Created log for partition pinecone-offsets-13 in /tmp/kafka-logs/pinecone-offsets-13 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,732] INFO [Partition pinecone-offsets-13 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-13 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,732] INFO [Partition pinecone-offsets-13 broker=1] Log loaded for partition pinecone-offsets-13 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,743] INFO [LogLoader partition=pinecone-offsets-15, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,744] INFO Created log for partition pinecone-offsets-15 in /tmp/kafka-logs/pinecone-offsets-15 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,744] INFO [Partition pinecone-offsets-15 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-15 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,744] INFO [Partition pinecone-offsets-15 broker=1] Log loaded for partition pinecone-offsets-15 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,756] INFO [LogLoader partition=pinecone-offsets-9, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,756] INFO Created log for partition pinecone-offsets-9 in /tmp/kafka-logs/pinecone-offsets-9 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,756] INFO [Partition pinecone-offsets-9 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-9 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,757] INFO [Partition pinecone-offsets-9 broker=1] Log loaded for partition pinecone-offsets-9 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,769] INFO [LogLoader partition=pinecone-offsets-11, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,770] INFO Created log for partition pinecone-offsets-11 in /tmp/kafka-logs/pinecone-offsets-11 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,771] INFO [Partition pinecone-offsets-11 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-11 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,771] INFO [Partition pinecone-offsets-11 broker=1] Log loaded for partition pinecone-offsets-11 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,784] INFO [LogLoader partition=pinecone-offsets-5, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,785] INFO Created log for partition pinecone-offsets-5 in /tmp/kafka-logs/pinecone-offsets-5 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,785] INFO [Partition pinecone-offsets-5 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-5 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,785] INFO [Partition pinecone-offsets-5 broker=1] Log loaded for partition pinecone-offsets-5 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,801] INFO [LogLoader partition=pinecone-offsets-7, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,803] INFO Created log for partition pinecone-offsets-7 in /tmp/kafka-logs/pinecone-offsets-7 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,803] INFO [Partition pinecone-offsets-7 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-7 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,803] INFO [Partition pinecone-offsets-7 broker=1] Log loaded for partition pinecone-offsets-7 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,822] INFO [LogLoader partition=pinecone-offsets-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,823] INFO Created log for partition pinecone-offsets-1 in /tmp/kafka-logs/pinecone-offsets-1 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,823] INFO [Partition pinecone-offsets-1 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-1 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,823] INFO [Partition pinecone-offsets-1 broker=1] Log loaded for partition pinecone-offsets-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,838] INFO [LogLoader partition=pinecone-offsets-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,839] INFO Created log for partition pinecone-offsets-3 in /tmp/kafka-logs/pinecone-offsets-3 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,840] INFO [Partition pinecone-offsets-3 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-3 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,840] INFO [Partition pinecone-offsets-3 broker=1] Log loaded for partition pinecone-offsets-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,856] INFO [LogLoader partition=pinecone-offsets-24, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,857] INFO Created log for partition pinecone-offsets-24 in /tmp/kafka-logs/pinecone-offsets-24 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,857] INFO [Partition pinecone-offsets-24 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-24 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,857] INFO [Partition pinecone-offsets-24 broker=1] Log loaded for partition pinecone-offsets-24 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,869] INFO [LogLoader partition=pinecone-offsets-20, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,870] INFO Created log for partition pinecone-offsets-20 in /tmp/kafka-logs/pinecone-offsets-20 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,870] INFO [Partition pinecone-offsets-20 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-20 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,870] INFO [Partition pinecone-offsets-20 broker=1] Log loaded for partition pinecone-offsets-20 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,882] INFO [LogLoader partition=pinecone-offsets-22, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,882] INFO Created log for partition pinecone-offsets-22 in /tmp/kafka-logs/pinecone-offsets-22 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,882] INFO [Partition pinecone-offsets-22 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-22 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,882] INFO [Partition pinecone-offsets-22 broker=1] Log loaded for partition pinecone-offsets-22 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,897] INFO [LogLoader partition=pinecone-offsets-16, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,897] INFO Created log for partition pinecone-offsets-16 in /tmp/kafka-logs/pinecone-offsets-16 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,897] INFO [Partition pinecone-offsets-16 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-16 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,898] INFO [Partition pinecone-offsets-16 broker=1] Log loaded for partition pinecone-offsets-16 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,907] INFO [LogLoader partition=pinecone-offsets-18, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,908] INFO Created log for partition pinecone-offsets-18 in /tmp/kafka-logs/pinecone-offsets-18 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,908] INFO [Partition pinecone-offsets-18 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-18 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,908] INFO [Partition pinecone-offsets-18 broker=1] Log loaded for partition pinecone-offsets-18 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,968] INFO [LogLoader partition=pinecone-offsets-12, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,969] INFO Created log for partition pinecone-offsets-12 in /tmp/kafka-logs/pinecone-offsets-12 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,970] INFO [Partition pinecone-offsets-12 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-12 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,970] INFO [Partition pinecone-offsets-12 broker=1] Log loaded for partition pinecone-offsets-12 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,986] INFO [LogLoader partition=pinecone-offsets-14, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:55,986] INFO Created log for partition pinecone-offsets-14 in /tmp/kafka-logs/pinecone-offsets-14 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:55,987] INFO [Partition pinecone-offsets-14 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-14 (kafka.cluster.Partition)
+[2026-10-14 08:55:55,987] INFO [Partition pinecone-offsets-14 broker=1] Log loaded for partition pinecone-offsets-14 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,001] INFO [LogLoader partition=pinecone-offsets-8, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,001] INFO Created log for partition pinecone-offsets-8 in /tmp/kafka-logs/pinecone-offsets-8 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:56,001] INFO [Partition pinecone-offsets-8 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-8 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,001] INFO [Partition pinecone-offsets-8 broker=1] Log loaded for partition pinecone-offsets-8 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,018] INFO [LogLoader partition=pinecone-offsets-10, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,019] INFO Created log for partition pinecone-offsets-10 in /tmp/kafka-logs/pinecone-offsets-10 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:56,019] INFO [Partition pinecone-offsets-10 broker=1] No checkpointed highwatermark is found for partition pinecone-offsets-10 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,019] INFO [Partition pinecone-offsets-10 broker=1] Log loaded for partition pinecone-offsets-10 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,029] INFO [DynamicConfigPublisher broker id=1] Updating topic pinecone-offsets with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-14 08:55:56,504] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(pinecone-status-0, pinecone-status-1, pinecone-status-2, pinecone-status-3, pinecone-status-4) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:55:56,511] INFO [LogLoader partition=pinecone-status-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,515] INFO Created log for partition pinecone-status-0 in /tmp/kafka-logs/pinecone-status-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:56,515] INFO [Partition pinecone-status-0 broker=1] No checkpointed highwatermark is found for partition pinecone-status-0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,515] INFO [Partition pinecone-status-0 broker=1] Log loaded for partition pinecone-status-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,543] INFO [LogLoader partition=pinecone-status-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,544] INFO Created log for partition pinecone-status-1 in /tmp/kafka-logs/pinecone-status-1 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:56,544] INFO [Partition pinecone-status-1 broker=1] No checkpointed highwatermark is found for partition pinecone-status-1 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,544] INFO [Partition pinecone-status-1 broker=1] Log loaded for partition pinecone-status-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,627] INFO [LogLoader partition=pinecone-status-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,628] INFO Created log for partition pinecone-status-2 in /tmp/kafka-logs/pinecone-status-2 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:56,628] INFO [Partition pinecone-status-2 broker=1] No checkpointed highwatermark is found for partition pinecone-status-2 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,628] INFO [Partition pinecone-status-2 broker=1] Log loaded for partition pinecone-status-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,642] INFO [LogLoader partition=pinecone-status-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,643] INFO Created log for partition pinecone-status-3 in /tmp/kafka-logs/pinecone-status-3 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:56,643] INFO [Partition pinecone-status-3 broker=1] No checkpointed highwatermark is found for partition pinecone-status-3 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,643] INFO [Partition pinecone-status-3 broker=1] Log loaded for partition pinecone-status-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,657] INFO [LogLoader partition=pinecone-status-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,658] INFO Created log for partition pinecone-status-4 in /tmp/kafka-logs/pinecone-status-4 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:56,658] INFO [Partition pinecone-status-4 broker=1] No checkpointed highwatermark is found for partition pinecone-status-4 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,658] INFO [Partition pinecone-status-4 broker=1] Log loaded for partition pinecone-status-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,675] INFO [DynamicConfigPublisher broker id=1] Updating topic pinecone-status with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-14 08:55:56,872] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(pinecone-configs-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:55:56,878] INFO [LogLoader partition=pinecone-configs-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,880] INFO Created log for partition pinecone-configs-0 in /tmp/kafka-logs/pinecone-configs-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-10-14 08:55:56,881] INFO [Partition pinecone-configs-0 broker=1] No checkpointed highwatermark is found for partition pinecone-configs-0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,881] INFO [Partition pinecone-configs-0 broker=1] Log loaded for partition pinecone-configs-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,889] INFO [DynamicConfigPublisher broker id=1] Updating topic pinecone-configs with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-14 08:55:56,906] INFO Sent auto-creation request for Set(__consumer_offsets) to the active controller. (kafka.server.DefaultAutoTopicCreationManager)
+[2026-10-14 08:55:56,935] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(__consumer_offsets-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:55:56,944] INFO [LogLoader partition=__consumer_offsets-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:56,945] INFO Created log for partition __consumer_offsets-0 in /tmp/kafka-logs/__consumer_offsets-0 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-10-14 08:55:56,945] INFO [Partition __consumer_offsets-0 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,945] INFO [Partition __consumer_offsets-0 broker=1] Log loaded for partition __consumer_offsets-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:56,996] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 0 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:56,997] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-0 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-14 08:55:56,997] INFO [DynamicConfigPublisher broker id=1] Updating topic __consumer_offsets with new configuration : compression.type -> producer,cleanup.policy -> compact,segment.bytes -> 104857600 (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-14 08:55:57,000] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-0 in 2 milliseconds for epoch 0, of which 0 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-10-14 08:55:57,037] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group pinecone-evaluate in Empty state. Created a new member id connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:57,042] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 with group instance id None; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:57,045] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:57,057] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:57,911] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(mapping-map-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:55:57,918] INFO [LogLoader partition=mapping-map-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:57,919] INFO Created log for partition mapping-map-0 in /tmp/kafka-logs/mapping-map-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:55:57,919] INFO [Partition mapping-map-0 broker=1] No checkpointed highwatermark is found for partition mapping-map-0 (kafka.cluster.Partition)
+[2026-10-14 08:55:57,919] INFO [Partition mapping-map-0 broker=1] Log loaded for partition mapping-map-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:57,982] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:57,983] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 2 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:57,987] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 2. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:58,080] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(_confluent-command-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:55:58,090] INFO [LogLoader partition=_confluent-command-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:55:58,090] INFO Created log for partition _confluent-command-0 in /tmp/kafka-logs/_confluent-command-0 with properties {cleanup.policy=compact, min.insync.replicas=1} (kafka.log.LogManager)
+[2026-10-14 08:55:58,091] INFO [Partition _confluent-command-0 broker=1] No checkpointed highwatermark is found for partition _confluent-command-0 (kafka.cluster.Partition)
+[2026-10-14 08:55:58,091] INFO [Partition _confluent-command-0 broker=1] Log loaded for partition _confluent-command-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:55:58,099] INFO [DynamicConfigPublisher broker id=1] Updating topic _confluent-command with new configuration : cleanup.policy -> compact,min.insync.replicas -> 1 (kafka.server.metadata.DynamicConfigPublisher)
+[2026-10-14 08:55:59,179] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:59,180] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 3 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:59,183] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 3. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:59,523] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-mapping-map in Empty state. Created a new member id connector-consumer-mapping-map-0-c2c9fa82-8bab-4014-89ab-69ac777bbcc0 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:59,525] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-mapping-map in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-mapping-map-0-c2c9fa82-8bab-4014-89ab-69ac777bbcc0 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-mapping-map-0-c2c9fa82-8bab-4014-89ab-69ac777bbcc0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:59,526] INFO [GroupCoordinator 1]: Stabilized group connect-mapping-map generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:55:59,657] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-mapping-map-0-c2c9fa82-8bab-4014-89ab-69ac777bbcc0 for group connect-mapping-map for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,459] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 3 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,459] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 4 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,462] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 4. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,482] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-mapping-map in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-mapping-map-0-c2c9fa82-8bab-4014-89ab-69ac777bbcc0 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,482] INFO [GroupCoordinator 1]: Group connect-mapping-map with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,484] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-mapping-map-0-c2c9fa82-8bab-4014-89ab-69ac777bbcc0, groupInstanceId=None, clientId=connector-consumer-mapping-map-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-mapping-map through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,523] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(mapping-string-uuid-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:01,531] INFO [LogLoader partition=mapping-string-uuid-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:01,532] INFO Created log for partition mapping-string-uuid-0 in /tmp/kafka-logs/mapping-string-uuid-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:01,533] INFO [Partition mapping-string-uuid-0 broker=1] No checkpointed highwatermark is found for partition mapping-string-uuid-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:01,533] INFO [Partition mapping-string-uuid-0 broker=1] Log loaded for partition mapping-string-uuid-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:01,908] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 4 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,908] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 5 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,912] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 5. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,924] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 5 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,924] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 6 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:01,926] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 6. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:02,507] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 6 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:02,507] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 7 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:02,509] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 7. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:02,527] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-mapping-string-uuid in Empty state. Created a new member id connector-consumer-mapping-string-uuid-0-fe6d8db1-b494-4292-bc0e-857bddbc83e3 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:02,529] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-mapping-string-uuid in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-mapping-string-uuid-0-fe6d8db1-b494-4292-bc0e-857bddbc83e3 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-mapping-string-uuid-0-fe6d8db1-b494-4292-bc0e-857bddbc83e3) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:02,529] INFO [GroupCoordinator 1]: Stabilized group connect-mapping-string-uuid generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:02,531] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-mapping-string-uuid-0-fe6d8db1-b494-4292-bc0e-857bddbc83e3 for group connect-mapping-string-uuid for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,057] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 7 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,057] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 8 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,058] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 8. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,064] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-mapping-string-uuid in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-mapping-string-uuid-0-fe6d8db1-b494-4292-bc0e-857bddbc83e3 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,064] INFO [GroupCoordinator 1]: Group connect-mapping-string-uuid with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,065] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-mapping-string-uuid-0-fe6d8db1-b494-4292-bc0e-857bddbc83e3, groupInstanceId=None, clientId=connector-consumer-mapping-string-uuid-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-mapping-string-uuid through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,106] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(task-assignment-1, task-assignment-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:03,111] INFO [LogLoader partition=task-assignment-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:03,113] INFO Created log for partition task-assignment-1 in /tmp/kafka-logs/task-assignment-1 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:03,114] INFO [Partition task-assignment-1 broker=1] No checkpointed highwatermark is found for partition task-assignment-1 (kafka.cluster.Partition)
+[2026-10-14 08:56:03,114] INFO [Partition task-assignment-1 broker=1] Log loaded for partition task-assignment-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:03,130] INFO [LogLoader partition=task-assignment-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:03,131] INFO Created log for partition task-assignment-0 in /tmp/kafka-logs/task-assignment-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:03,131] INFO [Partition task-assignment-0 broker=1] No checkpointed highwatermark is found for partition task-assignment-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:03,131] INFO [Partition task-assignment-0 broker=1] Log loaded for partition task-assignment-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:03,306] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 8 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,306] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 9 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,308] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 9. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,316] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 9 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,316] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 10 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:03,317] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 10. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,413] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 10 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,414] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 11 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,416] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 11. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,446] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-task-assignment in Empty state. Created a new member id connector-consumer-task-assignment-0-71c65899-2ec7-4bde-b4c5-4ef741eaacc3 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,448] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-task-assignment in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-task-assignment-0-71c65899-2ec7-4bde-b4c5-4ef741eaacc3 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-task-assignment-0-71c65899-2ec7-4bde-b4c5-4ef741eaacc3) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,449] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-task-assignment in PreparingRebalance state. Created a new member id connector-consumer-task-assignment-1-10f87d31-398c-426e-980f-0d4b92dd358d and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,450] INFO [GroupCoordinator 1]: Stabilized group connect-task-assignment generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,452] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-task-assignment in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Adding new member connector-consumer-task-assignment-1-10f87d31-398c-426e-980f-0d4b92dd358d with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-task-assignment-1-10f87d31-398c-426e-980f-0d4b92dd358d) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,457] INFO [GroupCoordinator 1]: Stabilized group connect-task-assignment generation 2 (__consumer_offsets-0) with 2 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:04,458] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-task-assignment-0-71c65899-2ec7-4bde-b4c5-4ef741eaacc3 for group connect-task-assignment for generation 2. The group has 2 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,017] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 11 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,018] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 12 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,020] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 12. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,029] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-task-assignment in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Removing member connector-consumer-task-assignment-1-10f87d31-398c-426e-980f-0d4b92dd358d on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,029] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-task-assignment-1-10f87d31-398c-426e-980f-0d4b92dd358d, groupInstanceId=None, clientId=connector-consumer-task-assignment-1, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-task-assignment through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,030] INFO [GroupCoordinator 1]: Group connect-task-assignment with generation 3 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,030] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-task-assignment-0-71c65899-2ec7-4bde-b4c5-4ef741eaacc3, groupInstanceId=None, clientId=connector-consumer-task-assignment-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-task-assignment through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,079] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(offset-recovery-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:05,093] INFO [LogLoader partition=offset-recovery-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:05,094] INFO Created log for partition offset-recovery-0 in /tmp/kafka-logs/offset-recovery-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:05,094] INFO [Partition offset-recovery-0 broker=1] No checkpointed highwatermark is found for partition offset-recovery-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:05,094] INFO [Partition offset-recovery-0 broker=1] Log loaded for partition offset-recovery-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:05,207] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 12 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,207] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 13 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,209] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 13. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,218] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 13 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,218] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 14 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:05,219] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 14. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,288] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 14 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,288] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 15 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,289] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 15. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,319] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-offset-recovery in Empty state. Created a new member id connector-consumer-offset-recovery-0-e572e25c-0269-400e-9a2f-dd61d5172d92 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,320] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-offset-recovery in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-offset-recovery-0-e572e25c-0269-400e-9a2f-dd61d5172d92 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-offset-recovery-0-e572e25c-0269-400e-9a2f-dd61d5172d92) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,320] INFO [GroupCoordinator 1]: Stabilized group connect-offset-recovery generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,322] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-offset-recovery-0-e572e25c-0269-400e-9a2f-dd61d5172d92 for group connect-offset-recovery for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,842] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-offset-recovery in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-offset-recovery-0-e572e25c-0269-400e-9a2f-dd61d5172d92 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,842] INFO [GroupCoordinator 1]: Group connect-offset-recovery with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:06,842] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-offset-recovery-0-e572e25c-0269-400e-9a2f-dd61d5172d92, groupInstanceId=None, clientId=connector-consumer-offset-recovery-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-offset-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:07,084] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-offset-recovery in Empty state. Created a new member id connector-consumer-offset-recovery-0-eb62f981-55be-410f-9a32-7f043043e548 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:07,086] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-offset-recovery in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Adding new member connector-consumer-offset-recovery-0-eb62f981-55be-410f-9a32-7f043043e548 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-offset-recovery-0-eb62f981-55be-410f-9a32-7f043043e548) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:07,087] INFO [GroupCoordinator 1]: Stabilized group connect-offset-recovery generation 3 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:07,088] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-offset-recovery-0-eb62f981-55be-410f-9a32-7f043043e548 for group connect-offset-recovery for generation 3. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,677] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 15 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,677] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 16 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,678] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 16. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,682] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-offset-recovery in state PreparingRebalance with old generation 3 (__consumer_offsets-0) (reason: Removing member connector-consumer-offset-recovery-0-eb62f981-55be-410f-9a32-7f043043e548 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,683] INFO [GroupCoordinator 1]: Group connect-offset-recovery with generation 4 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,683] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-offset-recovery-0-eb62f981-55be-410f-9a32-7f043043e548, groupInstanceId=None, clientId=connector-consumer-offset-recovery-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-offset-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,766] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(delivery-ordering-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:08,776] INFO [LogLoader partition=delivery-ordering-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:08,777] INFO Created log for partition delivery-ordering-0 in /tmp/kafka-logs/delivery-ordering-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:08,777] INFO [Partition delivery-ordering-0 broker=1] No checkpointed highwatermark is found for partition delivery-ordering-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:08,777] INFO [Partition delivery-ordering-0 broker=1] Log loaded for partition delivery-ordering-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:08,883] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 16 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,884] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 17 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,885] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 17. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,892] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 17 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,893] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 18 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:08,894] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 18. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:09,973] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 18 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:09,973] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 19 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:09,975] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 19. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:09,990] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-delivery-ordering in Empty state. Created a new member id connector-consumer-delivery-ordering-0-434aaf16-c65e-4928-a464-afc6a5094892 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:09,991] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-delivery-ordering in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-delivery-ordering-0-434aaf16-c65e-4928-a464-afc6a5094892 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-delivery-ordering-0-434aaf16-c65e-4928-a464-afc6a5094892) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:09,992] INFO [GroupCoordinator 1]: Stabilized group connect-delivery-ordering generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:09,993] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-delivery-ordering-0-434aaf16-c65e-4928-a464-afc6a5094892 for group connect-delivery-ordering for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:10,557] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 19 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:10,558] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 20 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:10,560] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 20. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:10,570] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-delivery-ordering in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-delivery-ordering-0-434aaf16-c65e-4928-a464-afc6a5094892 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:10,570] INFO [GroupCoordinator 1]: Group connect-delivery-ordering with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:10,570] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-delivery-ordering-0-434aaf16-c65e-4928-a464-afc6a5094892, groupInstanceId=None, clientId=connector-consumer-delivery-ordering-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-delivery-ordering through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:10,625] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(error-fail-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:10,631] INFO [LogLoader partition=error-fail-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:10,633] INFO Created log for partition error-fail-0 in /tmp/kafka-logs/error-fail-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:10,634] INFO [Partition error-fail-0 broker=1] No checkpointed highwatermark is found for partition error-fail-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:10,634] INFO [Partition error-fail-0 broker=1] Log loaded for partition error-fail-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:11,060] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 20 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:11,060] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 21 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:11,062] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 21. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:11,072] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 21 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:11,072] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 22 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:11,073] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 22. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,144] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 22 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,145] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 23 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,146] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 23. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,163] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-error-fail in Empty state. Created a new member id connector-consumer-error-fail-0-c9b622b2-9e45-4221-962a-1896daed4cfc and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,165] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-error-fail in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-error-fail-0-c9b622b2-9e45-4221-962a-1896daed4cfc with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-error-fail-0-c9b622b2-9e45-4221-962a-1896daed4cfc) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,166] INFO [GroupCoordinator 1]: Stabilized group connect-error-fail generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,167] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-error-fail-0-c9b622b2-9e45-4221-962a-1896daed4cfc for group connect-error-fail for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,460] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-error-fail in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-error-fail-0-c9b622b2-9e45-4221-962a-1896daed4cfc on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,460] INFO [GroupCoordinator 1]: Group connect-error-fail with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:12,461] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-error-fail-0-c9b622b2-9e45-4221-962a-1896daed4cfc, groupInstanceId=None, clientId=connector-consumer-error-fail-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-error-fail through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:14,196] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-error-fail in Empty state. Created a new member id connector-consumer-error-fail-0-30f2739a-3eb3-4515-a8cf-a9450e304898 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:14,197] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-error-fail in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Adding new member connector-consumer-error-fail-0-30f2739a-3eb3-4515-a8cf-a9450e304898 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-error-fail-0-30f2739a-3eb3-4515-a8cf-a9450e304898) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:14,198] INFO [GroupCoordinator 1]: Stabilized group connect-error-fail generation 3 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:14,199] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-error-fail-0-30f2739a-3eb3-4515-a8cf-a9450e304898 for group connect-error-fail for generation 3. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,556] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 23 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,556] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 24 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,559] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 24. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,576] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-error-fail in state PreparingRebalance with old generation 3 (__consumer_offsets-0) (reason: Removing member connector-consumer-error-fail-0-30f2739a-3eb3-4515-a8cf-a9450e304898 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,577] INFO [GroupCoordinator 1]: Group connect-error-fail with generation 4 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,580] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-error-fail-0-30f2739a-3eb3-4515-a8cf-a9450e304898, groupInstanceId=None, clientId=connector-consumer-error-fail-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-error-fail through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,671] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(error-ignore-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:16,681] INFO [LogLoader partition=error-ignore-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:16,683] INFO Created log for partition error-ignore-0 in /tmp/kafka-logs/error-ignore-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:16,684] INFO [Partition error-ignore-0 broker=1] No checkpointed highwatermark is found for partition error-ignore-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:16,684] INFO [Partition error-ignore-0 broker=1] Log loaded for partition error-ignore-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:16,737] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 24 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,738] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 25 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,740] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 25. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,757] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 25 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,757] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 26 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:16,760] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 26. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:17,896] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 26 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:17,896] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 27 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:17,898] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 27. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:17,916] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-error-ignore in Empty state. Created a new member id connector-consumer-error-ignore-0-88e4cd42-c2fc-497f-a175-3d64f1358e1a and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:17,917] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-error-ignore in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-error-ignore-0-88e4cd42-c2fc-497f-a175-3d64f1358e1a with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-error-ignore-0-88e4cd42-c2fc-497f-a175-3d64f1358e1a) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:17,917] INFO [GroupCoordinator 1]: Stabilized group connect-error-ignore generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:17,918] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-error-ignore-0-88e4cd42-c2fc-497f-a175-3d64f1358e1a for group connect-error-ignore for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:18,715] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 27 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:18,715] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 28 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:18,719] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 28. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:18,728] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-error-ignore in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-error-ignore-0-88e4cd42-c2fc-497f-a175-3d64f1358e1a on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:18,728] INFO [GroupCoordinator 1]: Group connect-error-ignore with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:18,730] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-error-ignore-0-88e4cd42-c2fc-497f-a175-3d64f1358e1a, groupInstanceId=None, clientId=connector-consumer-error-ignore-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-error-ignore through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:18,804] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(batching-backpressure-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:18,812] INFO [LogLoader partition=batching-backpressure-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:18,813] INFO Created log for partition batching-backpressure-0 in /tmp/kafka-logs/batching-backpressure-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:18,813] INFO [Partition batching-backpressure-0 broker=1] No checkpointed highwatermark is found for partition batching-backpressure-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:18,813] INFO [Partition batching-backpressure-0 broker=1] Log loaded for partition batching-backpressure-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:19,161] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 28 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:19,161] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 29 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:19,162] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 29. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:19,168] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 29 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:19,169] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 30 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:19,170] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 30. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:20,236] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 30 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:20,237] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 31 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:20,239] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 31. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:20,253] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-batching-backpressure in Empty state. Created a new member id connector-consumer-batching-backpressure-0-b67f9415-d9b6-457e-9edd-cdee54a912c8 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:20,254] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-batching-backpressure in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-batching-backpressure-0-b67f9415-d9b6-457e-9edd-cdee54a912c8 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-batching-backpressure-0-b67f9415-d9b6-457e-9edd-cdee54a912c8) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:20,255] INFO [GroupCoordinator 1]: Stabilized group connect-batching-backpressure generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:20,256] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-batching-backpressure-0-b67f9415-d9b6-457e-9edd-cdee54a912c8 for group connect-batching-backpressure for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,465] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 31 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,468] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 32 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,472] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 32. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,514] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-batching-backpressure in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-batching-backpressure-0-b67f9415-d9b6-457e-9edd-cdee54a912c8 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,515] INFO [GroupCoordinator 1]: Group connect-batching-backpressure with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,518] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-batching-backpressure-0-b67f9415-d9b6-457e-9edd-cdee54a912c8, groupInstanceId=None, clientId=connector-consumer-batching-backpressure-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-batching-backpressure through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,637] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(schema-evolution-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:28,661] INFO [LogLoader partition=schema-evolution-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:28,665] INFO Created log for partition schema-evolution-0 in /tmp/kafka-logs/schema-evolution-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:28,667] INFO [Partition schema-evolution-0 broker=1] No checkpointed highwatermark is found for partition schema-evolution-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:28,668] INFO [Partition schema-evolution-0 broker=1] Log loaded for partition schema-evolution-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:28,810] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 32 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,810] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 33 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,813] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 33. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,831] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 33 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,832] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 34 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:28,834] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 34. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:29,965] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 34 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:29,966] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 35 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:29,970] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 35. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,008] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-schema-evolution in Empty state. Created a new member id connector-consumer-schema-evolution-0-21efd0f5-8cd0-445f-8abc-38c7ef454643 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,011] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-schema-evolution in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-schema-evolution-0-21efd0f5-8cd0-445f-8abc-38c7ef454643 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-schema-evolution-0-21efd0f5-8cd0-445f-8abc-38c7ef454643) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,012] INFO [GroupCoordinator 1]: Stabilized group connect-schema-evolution generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,014] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-schema-evolution-0-21efd0f5-8cd0-445f-8abc-38c7ef454643 for group connect-schema-evolution for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,786] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 35 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,786] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 36 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,788] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 36. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,797] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-schema-evolution in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-schema-evolution-0-21efd0f5-8cd0-445f-8abc-38c7ef454643 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,797] INFO [GroupCoordinator 1]: Group connect-schema-evolution with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,798] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-schema-evolution-0-21efd0f5-8cd0-445f-8abc-38c7ef454643, groupInstanceId=None, clientId=connector-consumer-schema-evolution-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-schema-evolution through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:30,912] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(observability-operations-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:30,925] INFO [LogLoader partition=observability-operations-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:30,928] INFO Created log for partition observability-operations-0 in /tmp/kafka-logs/observability-operations-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:30,929] INFO [Partition observability-operations-0 broker=1] No checkpointed highwatermark is found for partition observability-operations-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:30,929] INFO [Partition observability-operations-0 broker=1] Log loaded for partition observability-operations-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:31,001] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 36 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:31,003] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 37 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:31,005] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 37. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:31,012] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 37 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:31,012] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 38 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:31,013] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 38. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:32,092] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 38 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:32,093] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 39 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:32,096] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 39. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:32,115] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-observability-operations in Empty state. Created a new member id connector-consumer-observability-operations-0-4167cd5f-a5c6-4597-b93e-3aad918dee25 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:32,116] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-observability-operations in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-observability-operations-0-4167cd5f-a5c6-4597-b93e-3aad918dee25 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-observability-operations-0-4167cd5f-a5c6-4597-b93e-3aad918dee25) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:32,117] INFO [GroupCoordinator 1]: Stabilized group connect-observability-operations generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:32,118] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-observability-operations-0-4167cd5f-a5c6-4597-b93e-3aad918dee25 for group connect-observability-operations for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:33,678] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 39 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:33,678] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 40 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:33,682] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 40. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:33,688] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-observability-operations in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-observability-operations-0-4167cd5f-a5c6-4597-b93e-3aad918dee25 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:33,688] INFO [GroupCoordinator 1]: Group connect-observability-operations with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:33,688] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-observability-operations-0-4167cd5f-a5c6-4597-b93e-3aad918dee25, groupInstanceId=None, clientId=connector-consumer-observability-operations-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-observability-operations through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:33,797] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(external-system-recovery-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:33,817] INFO [LogLoader partition=external-system-recovery-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:33,826] INFO Created log for partition external-system-recovery-0 in /tmp/kafka-logs/external-system-recovery-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:33,827] INFO [Partition external-system-recovery-0 broker=1] No checkpointed highwatermark is found for partition external-system-recovery-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:33,827] INFO [Partition external-system-recovery-0 broker=1] Log loaded for partition external-system-recovery-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:34,155] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 40 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:34,155] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 41 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:34,157] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 41. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:34,170] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 41 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:34,171] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 42 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:34,174] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 42. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:35,287] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 42 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:35,287] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 43 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:35,289] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 43. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:35,313] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-external-system-recovery in Empty state. Created a new member id connector-consumer-external-system-recovery-0-fe536baa-99b9-4e25-b0fc-f92a453209e7 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:35,314] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-external-system-recovery in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-external-system-recovery-0-fe536baa-99b9-4e25-b0fc-f92a453209e7 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-external-system-recovery-0-fe536baa-99b9-4e25-b0fc-f92a453209e7) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:35,315] INFO [GroupCoordinator 1]: Stabilized group connect-external-system-recovery generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:35,317] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-external-system-recovery-0-fe536baa-99b9-4e25-b0fc-f92a453209e7 for group connect-external-system-recovery for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,010] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 43 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,011] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 44 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,012] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 44. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,018] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-external-system-recovery in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-external-system-recovery-0-fe536baa-99b9-4e25-b0fc-f92a453209e7 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,019] INFO [GroupCoordinator 1]: Group connect-external-system-recovery with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,019] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-external-system-recovery-0-fe536baa-99b9-4e25-b0fc-f92a453209e7, groupInstanceId=None, clientId=connector-consumer-external-system-recovery-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-external-system-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,109] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(connect-worker-recovery-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:56:37,152] INFO [LogLoader partition=connect-worker-recovery-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:56:37,155] INFO Created log for partition connect-worker-recovery-0 in /tmp/kafka-logs/connect-worker-recovery-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:56:37,155] INFO [Partition connect-worker-recovery-0 broker=1] No checkpointed highwatermark is found for partition connect-worker-recovery-0 (kafka.cluster.Partition)
+[2026-10-14 08:56:37,155] INFO [Partition connect-worker-recovery-0 broker=1] Log loaded for partition connect-worker-recovery-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:56:37,468] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 44 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,468] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 45 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,469] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 45. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,477] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 45 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,477] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 46 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:37,478] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 46. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:38,559] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 46 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:38,559] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 47 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:38,560] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 for group pinecone-evaluate for generation 47. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:38,578] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-connect-worker-recovery in Empty state. Created a new member id connector-consumer-connect-worker-recovery-0-10fa2f4a-107e-4790-8852-f9799e0d1cd0 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:38,579] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-connect-worker-recovery in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-connect-worker-recovery-0-10fa2f4a-107e-4790-8852-f9799e0d1cd0 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-connect-worker-recovery-0-10fa2f4a-107e-4790-8852-f9799e0d1cd0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:38,579] INFO [GroupCoordinator 1]: Stabilized group connect-connect-worker-recovery generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:38,580] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-connect-worker-recovery-0-10fa2f4a-107e-4790-8852-f9799e0d1cd0 for group connect-connect-worker-recovery for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:39,380] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-connect-worker-recovery in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-connect-worker-recovery-0-10fa2f4a-107e-4790-8852-f9799e0d1cd0 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:39,380] INFO [GroupCoordinator 1]: Group connect-connect-worker-recovery with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:39,381] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-connect-worker-recovery-0-10fa2f4a-107e-4790-8852-f9799e0d1cd0, groupInstanceId=None, clientId=connector-consumer-connect-worker-recovery-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-connect-worker-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:41,242] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 47 (__consumer_offsets-0) (reason: Removing member connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:41,245] INFO [GroupCoordinator 1]: Group pinecone-evaluate with generation 48 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:56:41,249] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connect-connect:8083-cde6e26e-b78d-4cf1-8651-093e9b0cb1c7, groupInstanceId=None, clientId=connect-connect:8083, clientHost=/192.168.165.4, sessionTimeoutMs=10000, rebalanceTimeoutMs=60000, supportedProtocols=List(sessioned, compatible, default)) has left group pinecone-evaluate through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:05,678] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group pinecone-evaluate in Empty state. Created a new member id connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:05,681] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 48 (__consumer_offsets-0) (reason: Adding new member connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc with group instance id None; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:05,682] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 49 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:05,697] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 49. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:06,073] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-connect-worker-recovery in Empty state. Created a new member id connector-consumer-connect-worker-recovery-0-7d5bdbd7-4510-4ff3-8642-bcf189b8dfad and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:06,075] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-connect-worker-recovery in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Adding new member connector-consumer-connect-worker-recovery-0-7d5bdbd7-4510-4ff3-8642-bcf189b8dfad with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-connect-worker-recovery-0-7d5bdbd7-4510-4ff3-8642-bcf189b8dfad) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:06,075] INFO [GroupCoordinator 1]: Stabilized group connect-connect-worker-recovery generation 3 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:06,082] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-connect-worker-recovery-0-7d5bdbd7-4510-4ff3-8642-bcf189b8dfad for group connect-connect-worker-recovery for generation 3. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:07,680] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 49 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:07,681] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 50 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:07,683] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 50. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:07,694] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-connect-worker-recovery in state PreparingRebalance with old generation 3 (__consumer_offsets-0) (reason: Removing member connector-consumer-connect-worker-recovery-0-7d5bdbd7-4510-4ff3-8642-bcf189b8dfad on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:07,694] INFO [GroupCoordinator 1]: Group connect-connect-worker-recovery with generation 4 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:07,695] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-connect-worker-recovery-0-7d5bdbd7-4510-4ff3-8642-bcf189b8dfad, groupInstanceId=None, clientId=connector-consumer-connect-worker-recovery-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-connect-worker-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:07,863] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(kafka-recovery-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:57:07,887] INFO [LogLoader partition=kafka-recovery-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:57:07,888] INFO Created log for partition kafka-recovery-0 in /tmp/kafka-logs/kafka-recovery-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:57:07,888] INFO [Partition kafka-recovery-0 broker=1] No checkpointed highwatermark is found for partition kafka-recovery-0 (kafka.cluster.Partition)
+[2026-10-14 08:57:07,888] INFO [Partition kafka-recovery-0 broker=1] Log loaded for partition kafka-recovery-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:57:08,123] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 50 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:08,124] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 51 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:08,126] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 51. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:08,145] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 51 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:08,145] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 52 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:08,147] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 52. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:09,228] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 52 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:09,228] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 53 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:09,231] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 53. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:09,247] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-kafka-recovery in Empty state. Created a new member id connector-consumer-kafka-recovery-0-6252e07e-c87a-4763-b7b6-aa19685be5a6 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:09,248] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-kafka-recovery in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-kafka-recovery-0-6252e07e-c87a-4763-b7b6-aa19685be5a6 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-kafka-recovery-0-6252e07e-c87a-4763-b7b6-aa19685be5a6) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:09,249] INFO [GroupCoordinator 1]: Stabilized group connect-kafka-recovery generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:09,250] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-kafka-recovery-0-6252e07e-c87a-4763-b7b6-aa19685be5a6 for group connect-kafka-recovery for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,500] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 53 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,501] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 54 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,507] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 54. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,523] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-kafka-recovery in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-kafka-recovery-0-6252e07e-c87a-4763-b7b6-aa19685be5a6 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,523] INFO [GroupCoordinator 1]: Group connect-kafka-recovery with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,524] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-kafka-recovery-0-6252e07e-c87a-4763-b7b6-aa19685be5a6, groupInstanceId=None, clientId=connector-consumer-kafka-recovery-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-kafka-recovery through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,638] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(mapping-azure-embeddings-0) (kafka.server.ReplicaFetcherManager)
+[2026-10-14 08:57:12,650] INFO [LogLoader partition=mapping-azure-embeddings-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-10-14 08:57:12,651] INFO Created log for partition mapping-azure-embeddings-0 in /tmp/kafka-logs/mapping-azure-embeddings-0 with properties {} (kafka.log.LogManager)
+[2026-10-14 08:57:12,652] INFO [Partition mapping-azure-embeddings-0 broker=1] No checkpointed highwatermark is found for partition mapping-azure-embeddings-0 (kafka.cluster.Partition)
+[2026-10-14 08:57:12,652] INFO [Partition mapping-azure-embeddings-0 broker=1] Log loaded for partition mapping-azure-embeddings-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-10-14 08:57:12,693] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 54 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,694] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 55 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,695] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 55. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,708] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 55 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,708] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 56 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:12,709] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 56. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:13,919] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 56 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:13,920] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 57 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:13,923] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 57. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:14,368] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-mapping-azure-embeddings in Empty state. Created a new member id connector-consumer-mapping-azure-embeddings-0-c22ab40d-1a2a-4591-86f8-b19d874d4df8 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:14,369] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-mapping-azure-embeddings in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-mapping-azure-embeddings-0-c22ab40d-1a2a-4591-86f8-b19d874d4df8 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-mapping-azure-embeddings-0-c22ab40d-1a2a-4591-86f8-b19d874d4df8) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:14,370] INFO [GroupCoordinator 1]: Stabilized group connect-mapping-azure-embeddings generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:14,371] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-mapping-azure-embeddings-0-c22ab40d-1a2a-4591-86f8-b19d874d4df8 for group connect-mapping-azure-embeddings for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:20,300] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-mapping-azure-embeddings in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-mapping-azure-embeddings-0-c22ab40d-1a2a-4591-86f8-b19d874d4df8 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:20,301] INFO [GroupCoordinator 1]: Group connect-mapping-azure-embeddings with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:57:20,302] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-mapping-azure-embeddings-0-c22ab40d-1a2a-4591-86f8-b19d874d4df8, groupInstanceId=None, clientId=connector-consumer-mapping-azure-embeddings-0, clientHost=/192.168.165.4, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-mapping-azure-embeddings through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:58:29,775] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 57 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:58:29,777] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 58 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:58:29,781] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 58. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:58:29,795] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-evaluate in state PreparingRebalance with old generation 58 (__consumer_offsets-0) (reason: Leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:58:29,796] INFO [GroupCoordinator 1]: Stabilized group pinecone-evaluate generation 59 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-10-14 08:58:29,798] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-08744f90-6d52-4cbf-85b6-fdc78d7374bc for group pinecone-evaluate for generation 59. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)

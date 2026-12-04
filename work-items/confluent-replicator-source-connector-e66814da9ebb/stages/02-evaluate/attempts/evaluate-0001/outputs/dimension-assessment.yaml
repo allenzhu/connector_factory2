@@ -1,0 +1,41 @@
+schema_version: 1
+dimensions:
+  - id: data_mapping
+    assessment: >-
+      原包保留 key、value 和用户 header，添加可定位的 __replicator_id provenance header；
+      bundled 8.3.2 SMT 在固定 7.9.6 worker 中另有可复现的二进制兼容失败。
+    scenario_ids: [replicator-byte-mapping, bundled-smt-discovery]
+  - id: task_assignment
+    assessment: tasks.max=2 时，source.orders 的两个分区分别稳定分配给 task 0 和 task 1。
+    scenario_ids: [replicator-task-assignment]
+  - id: offset_recovery
+    assessment: Connector/Task restart 后从 Connect offset 恢复，已有记录未重复，新记录继续复制。
+    scenario_ids: [replicator-offset-recovery]
+  - id: delivery_ordering
+    assessment: 单分区 source.ordered 的 seq-1..seq-5 在目标 topic 中保持顺序。
+    scenario_ids: [replicator-partition-ordering]
+  - id: error_retry_dlq
+    assessment: >-
+      原始配置采用无反序列化的 ByteArrayConverter；Replicator 没有 connector-specific DLQ，
+      通用 Connect error/DLQ 配置不作为该插件特有行为。
+    scenario_ids: [replicator-dlq-not-applicable]
+  - id: batching_backpressure
+    assessment: 单次连续输入 20 条记录后，目标 topic 完整收到 20 条且 Task 保持 RUNNING。
+    scenario_ids: [replicator-batch-twenty]
+  - id: schema_evolution
+    assessment: >-
+      当前基线是 schema-less byte passthrough，未配置 schema.registry.topic/url，
+      因而 Schema Registry translation 与 schema evolution 不适用于此固定配置。
+    scenario_ids: [replicator-schema-not-applicable]
+  - id: observability_operations
+    assessment: Connect REST 可查询 connector/task RUNNING 状态，worker 日志包含分配、启动和恢复证据。
+    scenario_ids: [replicator-status-and-logs]
+  - id: external_system_recovery
+    assessment: Replicator 的外部系统只有 Kafka；Kafka 故障恢复由 kafka_recovery 维度独立覆盖。
+    scenario_ids: [replicator-non-kafka-system-not-applicable]
+  - id: connect_worker_recovery
+    assessment: Connect 容器重启后恢复 Connector 和两个 Task，并从既有 offset 继续复制 seq-6。
+    scenario_ids: [replicator-worker-restart]
+  - id: kafka_recovery
+    assessment: Kafka broker 停止并重启后，Connector/Task 重新加入并继续复制 seq-7。
+    scenario_ids: [replicator-kafka-restart]

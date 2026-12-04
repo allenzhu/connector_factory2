@@ -1,0 +1,70 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+  - id: clean_build
+    status: PASSED
+    method: mvn -B clean verify -DskipE2eTests=true
+    exit_code: 0
+    summary: 全模块干净构建成功。
+    evidence:
+      - evidence/build/maven-clean-verify-final.log
+  - id: dependency_convergence
+    status: PASSED
+    method: mvn -B enforcer:enforce
+    exit_code: 0
+    summary: Maven Enforcer dependencyConvergence 在全部模块通过。
+    evidence:
+      - evidence/build/dependency-convergence-final.log
+      - evidence/build/dependency-tree.txt
+  - id: formatting
+    status: PASSED
+    method: OpenRewrite dry-run checks plus trailing-whitespace and tab scan
+    exit_code: 0
+    summary: 源码空白、缩进和未使用导入检查通过；AutoFormat 工具的已知 SourcePositionService 限制已保留在 evidence。
+    evidence:
+      - evidence/static/formatting-whitespace-check.log
+      - evidence/static/openrewrite-unused-imports-dry-run.log
+      - evidence/static/openrewrite-tabs-indents-dry-run.log
+      - evidence/static/openrewrite-autoformat-excluding-problem.log
+      - evidence/static/openrewrite-autoformat-dry-run.log
+  - id: unit_tests
+    status: PASSED
+    method: mvn -B test -DskipE2eTests=true
+    exit_code: 0
+    summary: 单元测试阶段通过；当前生产模块没有可运行的单元测试，E2E 按阶段边界跳过。
+    evidence:
+      - evidence/tests/unit-tests-final.log
+      - evidence/tests/maven-test.log
+  - id: static_analysis
+    status: PASSED
+    method: mvn -B spotbugs:check
+    exit_code: 0
+    summary: SpotBugs 全部模块 BugInstance 和 Error 均为 0。
+    evidence:
+      - evidence/static/spotbugs-final.log
+  - id: dynamic_loading
+    status: PASSED
+    method: ZIP-only extraction with JShell class loading and connector entrypoint assertions
+    exit_code: 0
+    summary: 新入口、任务类和格式类均可加载，版本为 12.1.13，旧 Confluent 入口均不可加载。
+    evidence:
+      - evidence/compatibility/dynamic-loading-jshell.log
+  - id: distribution
+    status: PASSED
+    method: unzip -t plus ZIP structural and required-entry validation
+    exit_code: 0
+    summary: distribution ZIP 包含单一根目录、174 个条目且无重复、不安全路径或符号链接。
+    evidence:
+      - evidence/distribution/distribution-validation.log
+      - evidence/distribution/zip-listing.txt
+      - evidence/distribution/zip-entries.txt
+      - evidence/distribution/sha256.txt
+distribution:
+  path: distribution/target/s3-sink-connector-12.1.13.zip
+  sha256: 4e8762f677ac85295835005017c0729bef41922dc5bdad3d4159173fcf9d5560
+  retained: false
+  cleaned: true
+  evidence:
+    - evidence/distribution/distribution-validation.log
+    - evidence/distribution/sha256.txt

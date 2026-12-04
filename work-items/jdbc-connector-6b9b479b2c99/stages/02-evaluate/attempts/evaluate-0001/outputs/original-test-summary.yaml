@@ -1,0 +1,27 @@
+schema_version: 1
+status: SUCCEEDED
+summary: >-
+  原始 Confluent JDBC 10.9.9 已在匹配的 Confluent Connect runtime 中发现并启动
+  source/sink Connector 与 Task；9 个场景通过基线，2 个场景保留原始失败观测，
+  1 个外部系统故障维度因本地 SQLite 语义限制标记为不适用。
+source_zip_sha256: 6b9b479b2c99f7dafa1053d4a3ffa19d7421d4322ead7071cabee1c55f923308
+test_command: >-
+  mvn -B verify -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-mv212ovj/source.zip
+  -Dconnector.runtime.profile=original
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: '3.9.1'
+  evidence: [evidence/environment/runtime.yaml, evidence/environment/maven-test.log]
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 9
+  NOT_APPLICABLE: 1
+  ORIGINAL_FAILED: 2
+  BLOCKED: 0
+issues: []

@@ -1,0 +1,129 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent                           [pom]
+[INFO] azure-storage-common                                               [jar]
+[INFO] kafka-connect-azure-blob-storage                                   [jar]
+[INFO] azure-blob-storage-sink-connector                                  [pom]
+[INFO] azure-blob-storage-sink-e2e                                        [jar]
+[INFO] 
+[INFO] --< io.automq.connect.azure:azure-blob-storage-sink-connector-parent >--
+[INFO] Building azure-blob-storage-sink-connector-parent 2.2.10           [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ azure-blob-storage-sink-connector-parent ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------------< io.automq.connect.azure:azure-storage-common >------------
+[INFO] Building azure-storage-common 2.2.10                               [2/5]
+[INFO]   from azure-storage-common/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ azure-storage-common ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------< io.automq.connect.azure:kafka-connect-azure-blob-storage >------
+[INFO] Building kafka-connect-azure-blob-storage 2.2.10                   [3/5]
+[INFO]   from kafka-connect-azure-blob-storage/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-azure-blob-storage ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for azure-blob-storage-sink-connector-parent 2.2.10:
+[INFO] 
+[INFO] azure-blob-storage-sink-connector-parent ........... SUCCESS [  0.155 s]
+[INFO] azure-storage-common ............................... SUCCESS [  0.704 s]
+[INFO] kafka-connect-azure-blob-storage ................... FAILURE [  0.290 s]
+[INFO] azure-blob-storage-sink-connector .................. SKIPPED
+[INFO] azure-blob-storage-sink-e2e ........................ SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.270 s
+[INFO] Finished at: 2026-09-29T19:03:58+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (default-cli) on project kafka-connect-azure-blob-storage: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for org.apache.commons:commons-collections4:jar:4.4 paths to dependency are:
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.automq.connect.azure:azure-storage-common:jar:2.2.10:compile
+[ERROR]     +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]       +-org.apache.commons:commons-collections4:jar:4.4:compile
+[ERROR] and
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[ERROR]     +-org.apache.commons:commons-collections4:jar:4.5.0:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.yaml:snakeyaml:jar:2.0 paths to dependency are:
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.automq.connect.azure:azure-storage-common:jar:2.2.10:compile
+[ERROR]     +-io.confluent:kafka-avro-serializer:jar:7.9.6:compile
+[ERROR]       +-io.confluent:kafka-schema-registry-client:jar:7.9.6:compile
+[ERROR]         +-org.yaml:snakeyaml:jar:2.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[ERROR]     +-org.yaml:snakeyaml:jar:2.4:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.9.10 paths to dependency are:
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[ERROR]     +-io.kubernetes:client-java-api:jar:24.0.0-legacy:compile
+[ERROR]       +-com.squareup.okhttp3:okhttp:jar:4.12.0:compile
+[ERROR]         +-com.squareup.okio:okio:jar:3.6.0:compile
+[ERROR]           +-com.squareup.okio:okio-jvm:jar:3.6.0:compile
+[ERROR]             +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.9.10:compile
+[ERROR] and
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[ERROR]     +-io.kubernetes:client-java-api:jar:24.0.0-legacy:compile
+[ERROR]       +-com.squareup.okhttp3:okhttp:jar:4.12.0:compile
+[ERROR]         +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:compile
+[ERROR] and
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[ERROR]     +-io.kubernetes:client-java-api:jar:24.0.0-legacy:compile
+[ERROR]       +-com.squareup.okhttp3:logging-interceptor:jar:4.12.0:compile
+[ERROR]         +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.reactivestreams:reactive-streams:jar:1.0.2 paths to dependency are:
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-com.microsoft.rest.v2:client-runtime:jar:2.1.1:compile
+[ERROR]     +-io.reactivex.rxjava2:rxjava:jar:2.2.0:compile
+[ERROR]       +-org.reactivestreams:reactive-streams:jar:1.0.2:compile
+[ERROR] and
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-com.azure:azure-core:jar:1.56.0:compile
+[ERROR]     +-io.projectreactor:reactor-core:jar:3.7.8:compile
+[ERROR]       +-org.reactivestreams:reactive-streams:jar:1.0.4:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for com.nimbusds:nimbus-jose-jwt:jar:10.4 paths to dependency are:
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.automq.connect.azure:azure-storage-common:jar:2.2.10:compile
+[ERROR]     +-org.apache.hadoop:hadoop-common:jar:3.4.3:compile
+[ERROR]       +-org.apache.hadoop:hadoop-auth:jar:3.4.3:compile
+[ERROR]         +-com.nimbusds:nimbus-jose-jwt:jar:10.4:compile
+[ERROR] and
+[ERROR] +-io.automq.connect.azure:kafka-connect-azure-blob-storage:jar:2.2.10
+[ERROR]   +-io.kubernetes:client-java:jar:24.0.0-legacy:compile
+[ERROR]     +-com.microsoft.azure:adal4j:jar:1.6.7:compile
+[ERROR]       +-com.nimbusds:oauth2-oidc-sdk:jar:9.4:compile
+[ERROR]         +-com.nimbusds:nimbus-jose-jwt:jar:9.8.1:compile
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-azure-blob-storage

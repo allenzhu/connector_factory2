@@ -1,0 +1,36 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: >-
+    下载 URI 的 Confluent Hub 域名与 confluentinc 发布者路径、归档 manifest 的
+    Confluent 所有者/商业许可证声明，以及三个 3.1.9 项目的 Maven 与 Manifest
+    元数据相互印证，因此该 ZIP 是 Confluent 发行包。
+  evidence:
+    - evidence/static/package-origin.txt
+connectors:
+  - class: io.confluent.connect.s3.source.S3SourceConnector
+    type: source
+    task_class: io.confluent.connect.s3.source.GenericS3SourceTask
+    role: advertised_entry_point
+    version: 3.1.9
+    mode_dispatch:
+      GENERIC: io.confluent.connect.s3.source.GenericS3SourceTask
+      RESTORE_BACKUP: io.confluent.connect.s3.source.RestoreS3SourceTask
+    default_mode: RESTORE_BACKUP
+    discovery:
+      mechanisms: [plugin_path_class_scan]
+      service_loader_descriptor: false
+      evidence:
+        - evidence/static/connector-bytecode.txt
+        - evidence/environment/plugin-discovery.json
+  - class: io.confluent.connect.storage.tools.SchemaSourceConnector
+    type: source
+    task_class: io.confluent.connect.storage.tools.SchemaSourceTask
+    role: incidental_shared_dependency_tool
+    archive_path: lib/kafka-connect-storage-core-11.2.37.jar
+    discovery:
+      mechanisms: [plugin_path_class_scan]
+      service_loader_descriptor: false
+      evidence:
+        - evidence/static/connector-bytecode.txt
+        - evidence/environment/plugin-discovery.json

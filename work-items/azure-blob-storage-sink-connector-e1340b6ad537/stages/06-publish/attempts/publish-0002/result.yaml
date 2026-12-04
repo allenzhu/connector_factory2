@@ -1,0 +1,25 @@
+schema_version: 1
+work_item_id: azure-blob-storage-sink-connector-e1340b6ad537
+attempt_id: publish-0002
+stage: publish
+status: NEEDS_HUMAN
+started_at: '2026-09-30T07:51:11.074768Z'
+finished_at: '2026-09-30T07:51:51.213003Z'
+summary: 本地 release 已写入，GitHub Pull Request 正在等待人工审批。
+outputs:
+- path: outputs/release-summary.yaml
+  sha256: 0a6954ef9270fd91c0b8373d8037a5e03fd7076c225f165f7094347ae45e8f9e
+evidence:
+- path: evidence/publish-verification.yaml
+issues:
+- id: PUBLISH-GITHUB-APPROVAL-001
+  category: github_pull_request_approval
+  severity: medium
+  summary: GitHub Pull Request 需要人工审批并合并到 main。
+  expected: https://github.com/allenzhu/azure-blob-storage-sink-connector 的 main 包含当前项目指纹
+  actual: https://github.com/allenzhu/azure-blob-storage-sink-connector/pull/1
+  reproducible: true
+  evidence:
+  - evidence/publish-verification.yaml
+  suggested_action: 人工审查并合并该 PR，然后重新运行 Publish 完成远端 main 验证。
+project_fingerprint: ab94fe4fa094dca4b8c543cac4b0b6e8073b2454a7e9f2da13991485df942a84

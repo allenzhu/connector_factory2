@@ -1,0 +1,98 @@
+schema_version: 1
+work_item_id: jms-source-connector-95b304fb1687
+attempt_id: evaluate-0001
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-10-06T05:51:36.446944Z'
+finished_at: '2026-10-06T06:19:30.978170Z'
+summary: 原始 Confluent JMS Source Connector 已在匹配的 Confluent Connect 7.9.6 runtime 中发现，
+  Connector 和 Task 成功启动；10 个适用场景全部通过，1 个 connector-owned DLQ 维度不适用， 无 BLOCKED 或 ORIGINAL_FAILED
+  场景。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: 59dce02f211ad71e6d998a56d42efffe5df296dc9d87742eb5bf3151b7193cda
+- path: outputs/analysis/configuration.yaml
+  sha256: df4745097eac149c8c261f40b4033e21ae300f93145711f448b672b40a1683e3
+- path: outputs/analysis/connectors.yaml
+  sha256: 1ab36620e45fdd3785b581884e3a1d318847083f0747c43a962f6a08582b2e68
+- path: outputs/analysis/dependencies.yaml
+  sha256: 56984c7d4b557bdf629a76fc3a4e8400bd603c67fc650d6156b1fd7a7902f15c
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: 7771bbb39361b4f24393b2ff1b420c59aa9e0b345f61fa797ff479bc62d8cf50
+- path: outputs/behavior-baseline.yaml
+  sha256: 2adcf91c23f41b03b9b237c3cfae822c9a2f36783107404bb487131fe64a1b87
+- path: outputs/dimension-assessment.yaml
+  sha256: f5ec9b27f93d05c3ff77a2d12d9ffa1000a9a18f1c8a719bc939ce744e425671
+- path: outputs/e2e-tests/pom.xml
+  sha256: d979ddd9d34c13833eea4459c5f9256b4ffbd6d5ccdff34862ade6d6103babdf
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmsSourceE2ETest.java
+  sha256: c2019ef20cc2b8be3eac26d3719c6883edfe3958fdf0e726909152caca67e0d7
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: 45af7199780a3bb7c3b0de34fd5e0e5a4937a8d575ee6a7047f430e2ff9a573f
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: b2197d23b67c9b06a18d2d22691e3124b968ca894ae33984f15613b6c19d866e
+- path: outputs/scenario-catalog.yaml
+  sha256: 63370a5761d8e25ed568e5d27ebd6be5c0ef29dce08f5b601dc467738474c542
+evidence:
+- path: evidence/environment/activemq.log
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect-worker.log
+- path: evidence/environment/kafka.log
+- path: evidence/environment/maven-output.log
+- path: evidence/environment/original-test-command.txt
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/runtime.json
+- path: evidence/environment/runtime.yaml
+- path: evidence/scenarios/jms-source-batching-backpressure/connect-status.json
+- path: evidence/scenarios/jms-source-batching-backpressure/connector-create.json
+- path: evidence/scenarios/jms-source-batching-backpressure/result.json
+- path: evidence/scenarios/jms-source-batching-backpressure/timeline.json
+- path: evidence/scenarios/jms-source-connect-worker-recovery/connect-status.json
+- path: evidence/scenarios/jms-source-connect-worker-recovery/connector-create.json
+- path: evidence/scenarios/jms-source-connect-worker-recovery/result.json
+- path: evidence/scenarios/jms-source-connect-worker-recovery/timeline.json
+- path: evidence/scenarios/jms-source-data-mapping/connect-status.json
+- path: evidence/scenarios/jms-source-data-mapping/connector-create.json
+- path: evidence/scenarios/jms-source-data-mapping/result.json
+- path: evidence/scenarios/jms-source-data-mapping/timeline.json
+- path: evidence/scenarios/jms-source-delivery-ordering/connect-status.json
+- path: evidence/scenarios/jms-source-delivery-ordering/connector-create.json
+- path: evidence/scenarios/jms-source-delivery-ordering/result.json
+- path: evidence/scenarios/jms-source-delivery-ordering/timeline.json
+- path: evidence/scenarios/jms-source-error-retry-dlq/static-rationale.txt
+- path: evidence/scenarios/jms-source-external-system-recovery/connect-status.json
+- path: evidence/scenarios/jms-source-external-system-recovery/connector-create.json
+- path: evidence/scenarios/jms-source-external-system-recovery/result.json
+- path: evidence/scenarios/jms-source-external-system-recovery/timeline.json
+- path: evidence/scenarios/jms-source-kafka-recovery/connect-status.json
+- path: evidence/scenarios/jms-source-kafka-recovery/connector-create.json
+- path: evidence/scenarios/jms-source-kafka-recovery/result.json
+- path: evidence/scenarios/jms-source-kafka-recovery/timeline.json
+- path: evidence/scenarios/jms-source-observability-operations/connect-status.json
+- path: evidence/scenarios/jms-source-observability-operations/connector-create.json
+- path: evidence/scenarios/jms-source-observability-operations/result.json
+- path: evidence/scenarios/jms-source-observability-operations/timeline.json
+- path: evidence/scenarios/jms-source-offset-recovery/connect-status.json
+- path: evidence/scenarios/jms-source-offset-recovery/connector-create.json
+- path: evidence/scenarios/jms-source-offset-recovery/result.json
+- path: evidence/scenarios/jms-source-offset-recovery/timeline.json
+- path: evidence/scenarios/jms-source-schema-evolution/connect-status.json
+- path: evidence/scenarios/jms-source-schema-evolution/connector-create.json
+- path: evidence/scenarios/jms-source-schema-evolution/result.json
+- path: evidence/scenarios/jms-source-schema-evolution/timeline.json
+- path: evidence/scenarios/jms-source-task-assignment/connect-status.json
+- path: evidence/scenarios/jms-source-task-assignment/connector-create.json
+- path: evidence/scenarios/jms-source-task-assignment/result.json
+- path: evidence/scenarios/jms-source-task-assignment/timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/bytecode-observations.txt
+- path: evidence/static/configdef.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+- path: evidence/static/service-loader.txt
+issues: []
+project_fingerprint: null

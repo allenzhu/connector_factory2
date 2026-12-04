@@ -1,14 +1,17 @@
 # connector_factory2
 
 Kafka Connect 插件改写 Harness。当前已实现基于文件的 Harness Core、
-`connector-init`、`connector-evaluate`、`connector-magic`、`connector-optimize` 和
-`connector-e2e`、`connector-publish` 垂直切片。
+`connector-init`、`connector-evaluate`、`connector-magic`、`connector-optimize`、
+`connector-e2e`、`connector-publish` 垂直切片，以及串联这些阶段的
+`connector-orchestrator`。
 Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic 负责源码恢复、依赖收敛、
 保守的 OpenRewrite AST 源码归一化、Maven 多模块工程生成和基线测试迁移；Optimize 负责
 首次工程收敛、验证 Magic 的格式结果、处理残余问题，以及根据失败 E2E 的结构化问题修复
 行为差异；E2E 负责在 Kafka Connect 3.9.1 上验证改写工程并保存实际
 测试过的 distribution ZIP；Publish 负责对项目指纹和 E2E 产物做最终门禁，并将实际
-测试过的 ZIP 写入版本化 release。Orchestrator 尚未实现。
+测试过的 ZIP 写入版本化 release，同时把该 E2E 验证过的 Maven 工程发布到固定 GitHub
+仓库。Orchestrator 为每次阶段执行创建独立 subagent；单个连接器的流水线严格串行推进，
+不同连接器可并行，并在 E2E 失败时执行有界的 Optimize/E2E 修复闭环。
 
 ## 前置条件
 
@@ -21,6 +24,13 @@ Evaluate 负责静态分析、原插件动态执行和行为基线生成；Magic
 - 可用的 Docker daemon
 
 执行 E2E 同样需要 JDK 17、Maven 和可用的 Docker daemon。
+
+执行 Publish 的 GitHub 部分还需要已安装并对 `github.com` 完成认证的 GitHub CLI（`gh`），
+登录账号可以是任何具备本次操作权限的协作者，无须是 `allenzhu` 或仓库 owner/admin。
+目标仍固定为 `allenzhu/<normalized_name>`；已有仓库发布不要求创建仓库权限，创建、推送
+和创建 PR 的权限由各自操作的真实响应判断，权限不足时返回 `NEEDS_HUMAN`。每次外部
+写操作都必须来自当前请求的明确授权。Publish 固定使用 HTTPS，并通过当前 `gh` 身份
+为临时 Git 子进程提供凭据，不要求修改用户的全局 Git 配置。
 
 仓库通过 `.python-version` 固定使用 CPython 3.12.12。
 
@@ -134,11 +144,13 @@ uv run python skills/connector-e2e/scripts/commit_e2e.py \
 
 ## 执行发布（Publish）
 
-E2E 成功后，在 Codex 中对同一工作项调用 `$connector-publish`，或直接运行确定性入口：
+E2E 成功后，在 Codex 中对同一工作项调用 `$connector-publish`。确认当前请求已明确授权
+向 GitHub 写入后，也可以直接运行入口：
 
 ```text
 uv run python skills/connector-publish/scripts/run_publish.py \
-  --work-item <工作项ID>
+  --work-item <工作项ID> \
+  --confirm-github-write
 ```
 
 Publish 会重新计算当前项目指纹，校验它仍与最近一次成功 E2E 相同，然后把该 E2E 的
@@ -146,3 +158,41 @@ Publish 会重新计算当前项目指纹，校验它仍与最近一次成功 E2
 `work-items/<id>/releases/<normalized_name>/<normalized_name>_<version>.zip`，同时生成
 checksum 和 `release.yaml`。它不会重新构建产物；同名同版本的已有 release 会由最新
 内容替换。
+
+随后 Publish 从临时副本把 `project/<normalized_name>/` 发布到
+`https://github.com/allenzhu/<normalized_name>`，不会修改源工程。只有已认证 GitHub GET
+查询返回 HTTP `404` 时才尝试在固定目标创建仓库；`404` 也可能表示私有仓库对当前账号
+不可见，创建失败时停止并返回 `NEEDS_HUMAN`，不得改投登录者的空间。已有仓库的
+canonical `full_name` 必须与固定目标一致，重命名或转移产生的重定向会暂停处理。新仓库
+默认 private，除非用户明确要求 public，并将首次提交直接推送到 `main` 后返回
+`SUCCEEDED`。非 `404` 的认证、权限、限流、网络或服务端错误不能当作仓库不存在。
+
+`--confirm-github-write` 只能在当前请求已明确授权外部写操作时使用。省略该参数时，入口仍
+写入已验证的本地 release，但会在任何 GitHub 写操作前以 `NEEDS_HUMAN` 停止。
+
+目标仓库已存在且 `main` 内容不一致时，Publish 从最新 main 创建发布分支并创建或复用 PR，
+随后以 `NEEDS_HUMAN` 返回 PR URL 等待人工审批；它不会批准或合并 PR，此时本地 release
+已经写入。PR 合并后重新运行 Publish，远端 main 的工程指纹与当前 E2E 项目指纹一致时才
+返回 `SUCCEEDED`。
+
+## 执行自动编排（Orchestrator）
+
+在 Codex 中调用 `$connector-orchestrator`，提供新的连接器名称与 HTTP(S) ZIP URI，或提供
+已有的 `work_item_id`。默认运行到 Publish，也可以指定较早的目标阶段。每个阶段 attempt、
+包括每轮 repair Optimize 和后续 E2E，都由一个新的 subagent 执行。长生命周期编排租约在当前
+仓库 checkout 内共享，并按 `connector.normalized_name` 互斥：新工作项在 Init 前按连接器名称
+取得租约，并一直持有到汇总完成；已有工作项由 `work-item.yaml` 确定同一租约身份。同一连接器
+即使来自不同 ZIP、不同工作项或不同 `work_root` 也不能并行；不同连接器可以同时改写。仓库级
+guard 只保护租约元数据的短时原子操作，不会覆盖整条流水线。每条流水线内部的阶段仍串行；
+阶段 agent 只有在写入范围
+完全互斥时才可并行子任务。人工直接运行阶段不参与这些租约，因此编排仍会在每阶段
+前后核对所有 attempt 集合和 `pipeline_version`，发现意外并发修改即停止。
+
+E2E 失败后自动执行 `Optimize -> E2E`，每次编排最多允许 10 个 repair 轮次；连续两次失败
+的 issue ID 集合和项目指纹都相同时会提前暂停。任一阶段需要人工处理、不受支持、普通失败或
+留下未提交 attempt 时，编排都会停止，不会伪造成功或绕过阶段契约。
+
+成功取得连接器编排租约且已经取得 `work_item_id` 的运行结束后，会在工作项根目录生成不可覆盖的
+`pipeline-summary-<run_id>.md`，记录本次 attempt、repair 次数、停止原因、问题和下一步。
+运行到 Publish 并不自动授权 GitHub 写操作；仍需在当前请求中明确授权创建仓库、推送或创建
+PR，且 Orchestrator 不会批准或合并 PR。
