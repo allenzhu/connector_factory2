@@ -1,8 +1,0 @@
-schema_version: 1
-rules:
-- id: generated-uuid
-  applies_to: mapping-string-uuid
-  field: vectors[0].id
-  operation: validate_uuid_format
-  pattern: canonical RFC UUID string
-  rationale: 原包在缺少id时使用UUID.randomUUID；仅校验该字段为UUID，保留values、metadata与其他字段的精确断言。
