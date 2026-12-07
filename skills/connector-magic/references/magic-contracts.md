@@ -388,6 +388,9 @@ package 迁移影响，必须由恰好一个 `dynamic_references` 条目引用�
 
 ## 工程与 E2E
 
+成功的 Magic attempt 要求工程根目录的 `LICENSE` 与 skill 自带的
+[assets/LICENSE](../assets/LICENSE) 逐字节一致。该文件纳入工程指纹。
+
 ### `project-manifest.yaml`
 
 必须描述 `project_root`、Connector 名称和版本、实际参与构建的 module，以及生成

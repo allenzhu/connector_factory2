@@ -47,6 +47,7 @@ def _fixture(tmp_path: Path) -> tuple[Path, Path, Path]:
     (project / "private-tools/src/main/java/io/automq/common").mkdir(parents=True)
     (project / "distribution").mkdir()
     (project / "e2e-tests/src/test/java/demo").mkdir(parents=True)
+    shutil.copyfile(MAGIC_SCRIPTS.parent / "assets/LICENSE", project / "LICENSE")
 
     (attempt / "report.md").write_text("# Magic\n", encoding="utf-8")
     for relative in (
@@ -586,6 +587,32 @@ def test_valid_magic_attempt_passes_contract(tmp_path: Path) -> None:
     assert outcome.status == "SUCCEEDED"
     assert outcome.issues == []
     assert len(outcome.project_fingerprint) == 64
+
+
+@pytest.mark.parametrize("license_name", [None, "license"])
+def test_successful_magic_requires_root_license(
+    tmp_path: Path, license_name: str | None
+) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    license_path = project / "LICENSE"
+    original = license_path.read_bytes()
+    license_path.unlink()
+    if license_name is not None:
+        (project / license_name).write_bytes(original)
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="工程根目录缺少 LICENSE"):
+        _validate(attempt, project, baseline)
+
+
+def test_successful_magic_requires_exact_license_content(tmp_path: Path) -> None:
+    attempt, project, baseline = _fixture(tmp_path)
+    license_path = project / "LICENSE"
+    license_path.write_bytes(license_path.read_bytes() + b"\n")
+    _refresh_fingerprint(attempt, project)
+
+    with pytest.raises(MagicContractError, match="LICENSE.*逐字节一致"):
+        _validate(attempt, project, baseline)
 
 
 @pytest.mark.parametrize("residue", ["legacy/pom.xml", ".DS_Store"])

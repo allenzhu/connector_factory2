@@ -13,6 +13,8 @@ from typing import Any
 
 import yaml
 
+PROJECT_LICENSE_TEMPLATE = Path(__file__).resolve().parents[1] / "assets/LICENSE"
+
 REQUIRED_OUTPUTS = (
     "outputs/magic-summary.yaml",
     "outputs/analysis/component-map.yaml",
@@ -313,6 +315,7 @@ def validate_magic_attempt(
         require_source_normalization=status == "SUCCEEDED",
     )
     if status == "SUCCEEDED":
+        _validate_project_license(project_root)
         _validate_project_header_comments(
             project_root,
             production_module_roots,
@@ -4696,6 +4699,19 @@ def _validate_project_tree(project_root: Path) -> None:
             raise MagicContractError(f"提交 Magic 前必须清理 Maven target：{path}")
         if path.is_file() and path.suffix.casefold() in {".jar", ".class", ".zip"}:
             raise MagicContractError(f"project 不得保留未解释的二进制归档：{path}")
+
+
+def _validate_project_license(project_root: Path) -> None:
+    license_path = project_root / "LICENSE"
+    if not any(path.name == "LICENSE" and path.is_file() for path in project_root.iterdir()):
+        raise MagicContractError("Maven 工程根目录缺少 LICENSE")
+    try:
+        actual = license_path.read_bytes()
+        expected = PROJECT_LICENSE_TEMPLATE.read_bytes()
+    except OSError as exc:
+        raise MagicContractError(f"无法读取 LICENSE：{exc.filename}") from exc
+    if actual != expected:
+        raise MagicContractError("工程 LICENSE 内容必须与 connector-magic/assets/LICENSE 逐字节一致")
 
 
 def _validate_project_workspace(project_dir: Path, project_root: Path) -> None:
