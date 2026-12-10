@@ -5,7 +5,7 @@ original_test_command: >-
   mvn -B verify -Dconnector.plugin.zip=/absolute/path/source.zip
   -Dconnector.runtime.profile=original
 rewritten_test_command: >-
-  mvn -B verify -Dconnector.plugin.zip=/absolute/path/rewritten.zip
+  mvn -B -pl e2e-tests -am verify -Dconnector.plugin.zip=/absolute/path/rewritten.zip
   -Dconnector.runtime.profile=rewritten
 runtime_profiles:
   original:
@@ -15,5 +15,6 @@ runtime_profiles:
     kafka_version: 3.9.1
   rewritten:
     connect_distribution: apache
+    image: apache/kafka:3.9.1
     kafka_version: 3.9.1
     kafka_connect_version: 3.9.1

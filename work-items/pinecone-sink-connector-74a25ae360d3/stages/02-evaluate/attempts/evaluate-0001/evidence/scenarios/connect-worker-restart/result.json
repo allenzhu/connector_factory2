@@ -1,45 +1,4 @@
 {
-  "grpc_calls" : [ {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:39:22.577336Z",
-    "sequence" : 20,
-    "received_at" : "2026-12-04T13:39:22.577280Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "before-worker",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "connect-worker-restart"
-    }
-  }, {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:39:30.669305Z",
-    "sequence" : 21,
-    "received_at" : "2026-12-04T13:39:30.669288Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "after-worker",
-        "values" : [ 2.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "connect-worker-restart"
-    }
-  } ],
-  "external_vectors" : {
-    "after-worker" : {
-      "id" : "after-worker",
-      "values" : [ 2.0, 0.0 ],
-      "metadata" : { }
-    },
-    "before-worker" : {
-      "id" : "before-worker",
-      "values" : [ 1.0, 0.0 ],
-      "metadata" : { }
-    }
-  },
   "connect_status" : {
     "name" : "connect-worker-restart",
     "connector" : {
@@ -53,6 +12,47 @@
     } ],
     "type" : "sink"
   },
+  "external_vectors" : {
+    "after-worker" : {
+      "id" : "after-worker",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    },
+    "before-worker" : {
+      "id" : "before-worker",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 20,
+    "completed_at" : "2026-12-07T09:48:50.783446Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "before-worker",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "connect-worker-restart"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:50.783428Z"
+  }, {
+    "sequence" : 21,
+    "completed_at" : "2026-12-07T09:48:59.069433Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "after-worker",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "connect-worker-restart"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:59.069402Z"
+  } ],
   "detail" : {
     "record_ids" : [ "before-worker", "after-worker" ],
     "committed_after_restart" : 2

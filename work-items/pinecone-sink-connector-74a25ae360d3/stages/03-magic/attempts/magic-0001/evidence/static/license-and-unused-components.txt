@@ -1,0 +1,35 @@
+插件、两个 formatter JAR、Connect 授权扩展与授权管理 JAR 的 jdeps 类型引用筛选。
+授权路径仅从插件 Connector/Config 的授权管理和配置调用进入。以下证据涵盖传递链：
+   io.confluent.license.LicenseStore                  -> io.confluent.command.record.Command                confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore                  -> io.confluent.command.record.Command$CommandConfigType confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore                  -> io.confluent.command.record.Command$CommandKey     confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore                  -> io.confluent.command.record.Command$CommandKey$Builder confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore                  -> io.confluent.command.record.Command$CommandMessage confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore                  -> io.confluent.command.record.Command$CommandMessage$Builder confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore                  -> io.confluent.command.record.Command$LicenseInfo    confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore                  -> io.confluent.command.record.Command$LicenseInfo$Builder confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$ConsumeCallback  -> io.confluent.command.record.Command                confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$ConsumeCallback  -> io.confluent.command.record.Command$CommandConfigType confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$ConsumeCallback  -> io.confluent.command.record.Command$CommandKey     confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$ConsumeCallback  -> io.confluent.command.record.Command$CommandMessage confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$ConsumeCallback  -> io.confluent.command.record.Command$LicenseInfo    confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$LicenseKeySerde  -> io.confluent.command.record.Command                confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$LicenseKeySerde  -> io.confluent.command.record.Command$CommandKey     confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$LicenseKeySerde  -> io.confluent.serializers.ProtoSerde                confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$LicenseMessageSerde -> io.confluent.command.record.Command                confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$LicenseMessageSerde -> io.confluent.command.record.Command$CommandMessage confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.license.LicenseStore$LicenseMessageSerde -> io.confluent.serializers.ProtoSerde                confluent-serializers-new-7.5.8-14-ce.jar
+   io.confluent.connect.utils.licensing.ConnectLicenseManager -> io.confluent.license.InvalidLicenseException       confluent-licensing-new-7.5.8-14-ce.jar
+   io.confluent.connect.utils.licensing.ConnectLicenseManager -> io.confluent.license.License                       confluent-licensing-new-7.5.8-14-ce.jar
+   io.confluent.connect.utils.licensing.ConnectLicenseManager -> io.confluent.license.LicenseManager                confluent-licensing-new-7.5.8-14-ce.jar
+   io.confluent.connect.utils.licensing.ConnectLicenseManager$Builder -> io.confluent.license.LicenseManager                confluent-licensing-new-7.5.8-14-ce.jar
+   io.confluent.connect.utils.licensing.ConnectLicenseManager$Builder -> io.confluent.license.LicenseStore                  confluent-licensing-new-7.5.8-14-ce.jar
+   io.confluent.connect.utils.licensing.LicenseValidator -> io.confluent.license.License                       confluent-licensing-new-7.5.8-14-ce.jar
+   io.confluent.connect.pinecone.PineconeSinkConnector -> io.confluent.connect.utils.licensing.ConnectLicenseManager connect-licensing-extensions-0.9.35.jar
+   io.confluent.connect.pinecone.PineconeSinkConnector -> io.confluent.connect.utils.licensing.LicenseConfigUtil connect-licensing-extensions-0.9.35.jar
+   io.confluent.connect.pinecone.PineconeSinkConnectorConfig -> io.confluent.connect.utils.licensing.LicenseConfigUtil connect-licensing-extensions-0.9.35.jar
+
+原插件、两个 formatter 以及授权扩展的 jdeps 未指向 io.confluent.connect.reporter.*；对插件自有类和实际 JSON formatter 类进行 javap -p -c 的结果也未出现该包。
+原 ZIP 中全部嵌套 JAR 的 META-INF/services 名称及 provider 文本未引用 io.confluent.connect.reporter.*；Evaluate 冻结的 dynamic-loading.yaml 的反射目标、配置类型以及 Manifest 入口也未出现该包。
+Reporter 是原插件 POM 中未使用的编译依赖，移除不影响保留路径。
+confluent-licensing-new 的 LicenseValidator SPI 面向 Kafka broker，插件保留路径没有该 SPI 的调用者。

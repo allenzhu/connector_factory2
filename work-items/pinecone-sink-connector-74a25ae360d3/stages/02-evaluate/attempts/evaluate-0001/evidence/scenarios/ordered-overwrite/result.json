@@ -1,40 +1,4 @@
 {
-  "grpc_calls" : [ {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:38:59.768610Z",
-    "sequence" : 6,
-    "received_at" : "2026-12-04T13:38:59.768595Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "same-id",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "ordered-overwrite"
-    }
-  }, {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:38:59.773544Z",
-    "sequence" : 7,
-    "received_at" : "2026-12-04T13:38:59.773530Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "same-id",
-        "values" : [ 2.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "ordered-overwrite"
-    }
-  } ],
-  "external_vectors" : {
-    "same-id" : {
-      "id" : "same-id",
-      "values" : [ 2.0, 0.0 ],
-      "metadata" : { }
-    }
-  },
   "connect_status" : {
     "name" : "ordered-overwrite",
     "connector" : {
@@ -48,8 +12,44 @@
     } ],
     "type" : "sink"
   },
+  "external_vectors" : {
+    "same-id" : {
+      "id" : "same-id",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 6,
+    "completed_at" : "2026-12-07T09:48:27.882901Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "same-id",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "ordered-overwrite"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:27.882887Z"
+  }, {
+    "sequence" : 7,
+    "completed_at" : "2026-12-07T09:48:27.887776Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "same-id",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "ordered-overwrite"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:27.887759Z"
+  } ],
   "detail" : {
-    "upsert_order" : [ 1.0, 2.0 ],
-    "final" : 2.0
+    "final" : 2.0,
+    "upsert_order" : [ 1.0, 2.0 ]
   }
 }

@@ -1,0 +1,173 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------< io.automq.connectorfactory.evaluate:pinecone-sink-e2e >--------
+[INFO] Building Pinecone Sink behavior baseline 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ pinecone-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ pinecone-sink-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ pinecone-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ pinecone-sink-e2e ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ pinecone-sink-e2e ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[WARNING] System property [connector.runtime.profile], [connector.plugin.zip], [connector.evidence.dir] overwritten by user properties from Maven session
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.automq.connectorfactory.evaluate.PineconeSinkTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: Failed to load class "org.slf4j.impl.StaticMDCBinder".
+SLF4J: Defaulting to no-operation MDCAdapter implementation.
+SLF4J: See http://www.slf4j.org/codes.html#no_static_mdc_binder for further details.
+[ERROR] Tests run: 13, Failures: 0, Errors: 9, Skipped: 0, Time elapsed: 154.1 s <<< FAILURE! -- in io.automq.connectorfactory.evaluate.PineconeSinkTest
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.surfacesUnavailableWithFailMode -- Time elapsed: 46.75 s <<< ERROR!
+java.lang.NullPointerException: Cannot load from object array because the return value of "java.util.Map.get(Object)" is null
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.request(PineconeSinkTest.java:671)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.delete(PineconeSinkTest.java:665)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.surfacesUnavailableWithFailMode(PineconeSinkTest.java:262)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.waitsForSlowUpsertBeforeCommitting -- Time elapsed: 10.03 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:183)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.provision(PineconeSinkTest.java:539)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.waitsForSlowUpsertBeforeCommitting(PineconeSinkTest.java:270)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.mapsTwoSchemaVersions -- Time elapsed: 10.01 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:183)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.provision(PineconeSinkTest.java:539)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.mapsTwoSchemaVersions(PineconeSinkTest.java:301)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.reportsRunningStatusWhileProcessing -- Time elapsed: 10.02 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:183)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.provision(PineconeSinkTest.java:539)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.reportsRunningStatusWhileProcessing(PineconeSinkTest.java:318)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.restartsFailedTaskAfterEndpointRecovers -- Time elapsed: 10.01 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:183)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.provision(PineconeSinkTest.java:539)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.restartsFailedTaskAfterEndpointRecovers(PineconeSinkTest.java:337)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.reconnectsAfterWorkerRestart -- Time elapsed: 10.01 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:183)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.provision(PineconeSinkTest.java:539)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.reconnectsAfterWorkerRestart(PineconeSinkTest.java:360)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.reconnectsAfterBrokerInterruption -- Time elapsed: 10.01 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:183)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.provision(PineconeSinkTest.java:539)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.reconnectsAfterBrokerInterruption(PineconeSinkTest.java:382)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.generatesEmbeddingsWithAzureFixture -- Time elapsed: 10.00 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:183)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.provision(PineconeSinkTest.java:539)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.generatesEmbeddingsWithAzureFixture(PineconeSinkTest.java:411)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+
+[ERROR] io.automq.connectorfactory.evaluate.PineconeSinkTest.formatsStructForAzureEmbeddings -- Time elapsed: 10.01 s <<< ERROR!
+java.util.concurrent.ExecutionException: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+	at java.base/java.util.concurrent.CompletableFuture.reportGet(CompletableFuture.java:396)
+	at java.base/java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2096)
+	at org.apache.kafka.common.internals.KafkaFutureImpl.get(KafkaFutureImpl.java:183)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.provision(PineconeSinkTest.java:539)
+	at io.automq.connectorfactory.evaluate.PineconeSinkTest.formatsStructForAzureEmbeddings(PineconeSinkTest.java:444)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   PineconeSinkTest.formatsStructForAzureEmbeddings:444->provision:539 ? Execution org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+[ERROR]   PineconeSinkTest.generatesEmbeddingsWithAzureFixture:411->provision:539 ? Execution org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+[ERROR]   PineconeSinkTest.mapsTwoSchemaVersions:301->provision:539 ? Execution org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+[ERROR]   PineconeSinkTest.reconnectsAfterBrokerInterruption:382->provision:539 ? Execution org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+[ERROR]   PineconeSinkTest.reconnectsAfterWorkerRestart:360->provision:539 ? Execution org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+[ERROR]   PineconeSinkTest.reportsRunningStatusWhileProcessing:318->provision:539 ? Execution org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+[ERROR]   PineconeSinkTest.restartsFailedTaskAfterEndpointRecovers:337->provision:539 ? Execution org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+[ERROR]   PineconeSinkTest.surfacesUnavailableWithFailMode:262->delete:665->request:671 NullPointer Cannot load from object array because the return value of "java.util.Map.get(Object)" is null
+[ERROR]   PineconeSinkTest.waitsForSlowUpsertBeforeCommitting:270->provision:539 ? Execution org.apache.kafka.common.errors.TimeoutException: Timed out waiting for a node assignment. Call: createTopics
+[INFO] 
+[ERROR] Tests run: 13, Failures: 0, Errors: 9, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:36 min
+[INFO] Finished at: 2026-12-07T17:46:02+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project pinecone-sink-e2e: 
+[ERROR] 
+[ERROR] See /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

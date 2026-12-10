@@ -32,11 +32,12 @@ scenarios:
   expected: 无 schema 的 JSON 记录按 value.id 与 namespace 写入，两个坐标和字符串 metadata 保持一致。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: TLS gRPC 请求认证通过，vector-a 的 values 为 [0.25,-0.5]，metadata.category 为 sample。
+  actual: gRPC 认证通过，vector-a 的坐标为 [0.25, -0.5]，category 为 sample。
   evidence:
   - evidence/scenarios/map-json-vector/kafka-input.jsonl
   - evidence/scenarios/map-json-vector/result.json
   - evidence/scenarios/map-json-vector/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: azure-embeddings
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -64,11 +65,12 @@ scenarios:
   expected: Azure 模式把记录 JSON 发送到配置的 Embeddings 部署，并把响应的向量写入 Pinecone。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: Azure fixture 收到输入和合成 API key，Pinecone 收到 Azure 返回的 [0.125,-0.25]。
+  actual: HTTPS 夹具确认请求认证，Pinecone 收到返回向量 [0.125, -0.25]。
   evidence:
   - evidence/scenarios/azure-embeddings/kafka-input.jsonl
   - evidence/scenarios/azure-embeddings/result.json
   - evidence/scenarios/azure-embeddings/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: azure-struct-embeddings
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -93,15 +95,15 @@ scenarios:
   - 发送带 schema 的 Struct
   - 核对 Azure 请求和 Pinecone 写入
   fault_injection: []
-  expected: Azure 模式下 Struct 格式化为包含 key、value、timestamp、topic、partition 和 offset 的
-    JSON 并保留向量 ID。
+  expected: Azure 模式下 Struct 格式化为包含 key、value、timestamp、topic、partition 和 offset 的 JSON 并保留向量 ID。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: Azure 夹具收到完整记录 JSON，Pinecone 保留 Struct 提供的向量 ID 与 Azure 响应坐标。
+  actual: Azure 输入包含 key, offset, partition, timestamp, topic, value，Pinecone 收到 embedded-struct 及向量 [0.125, -0.25]。
   evidence:
   - evidence/scenarios/azure-struct-embeddings/kafka-input.jsonl
   - evidence/scenarios/azure-struct-embeddings/result.json
   - evidence/scenarios/azure-struct-embeddings/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: assign-two-tasks
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -127,11 +129,12 @@ scenarios:
   expected: 两分区且 tasks.max=2 时，两个 Task 均 RUNNING，两个分区的记录均写入。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: 状态接口返回两个 RUNNING Task。分区 0 和 1 发送的 p0、p1 均在外部向量索引出现。
+  actual: 两个 Task 的状态均为 RUNNING，两分区向量 p0, p1 均已写入。
   evidence:
   - evidence/scenarios/assign-two-tasks/kafka-input.jsonl
   - evidence/scenarios/assign-two-tasks/result.json
   - evidence/scenarios/assign-two-tasks/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: resume-committed-offset
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -158,11 +161,12 @@ scenarios:
   expected: 暂停后新增记录留在 Kafka，恢复后从已提交位点继续且无需重写已确认记录。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: 恢复后恰有 before、after 写入，消费组位点从 1 增至 2。
+  actual: 恢复后写入顺序为 before, after，位点依次为 [1, 2]。
   evidence:
   - evidence/scenarios/resume-committed-offset/kafka-input.jsonl
   - evidence/scenarios/resume-committed-offset/result.json
   - evidence/scenarios/resume-committed-offset/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: ordered-overwrite
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -187,11 +191,12 @@ scenarios:
   expected: 同分区同向量 ID 的两次更新按发送顺序传递，向量状态保留末值。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: 捕获的写入次序为 1.0 后 2.0，最终 same-id 的第一个值为 2.0。
+  actual: 同分区写入顺序为 [1.0, 2.0]，最终值为 2.0。
   evidence:
   - evidence/scenarios/ordered-overwrite/kafka-input.jsonl
   - evidence/scenarios/ordered-overwrite/result.json
   - evidence/scenarios/ordered-overwrite/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: unavailable-fail
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -219,11 +224,12 @@ scenarios:
   expected: FAIL 下 gRPC UNAVAILABLE 导致 Task FAILED，失败调用不写入向量，继续等待不会由 Task 自行重试。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: 观测到一次 UNAVAILABLE 和 FAILED 状态，外部向量为空，状态 trace 与 worker 日志保留根因。
+  actual: 夹具收到 1 次 UNAVAILABLE，Task 为 FAILED，写入向量数为 0。
   evidence:
   - evidence/scenarios/unavailable-fail/kafka-input.jsonl
   - evidence/scenarios/unavailable-fail/result.json
   - evidence/scenarios/unavailable-fail/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: slow-upsert-backpressure
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -251,11 +257,12 @@ scenarios:
   expected: 在 max.poll.records=2 且外部响应延迟时，写入按受限批次完成，消费位点随响应推进至 6。
   normalization_rules: []
   tolerance: 注入 2600ms，单次调用最少观测 2400ms。检查状态和位点允许 45 秒异步收敛。
-  actual: 六个向量均写入，至少一批有两条且每批最多两条。调用实际延迟至少 2.4 秒，延迟中位点小于 6。
+  actual: 批次大小为 [1, 2, 2, 1]，最短响应延迟 2605 毫秒，延迟期间采样位点为 -1（-1 表示尚未提交），最终位点为 6。
   evidence:
   - evidence/scenarios/slow-upsert-backpressure/kafka-input.jsonl
   - evidence/scenarios/slow-upsert-backpressure/result.json
   - evidence/scenarios/slow-upsert-backpressure/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: struct-schema-versions
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -281,11 +288,12 @@ scenarios:
   expected: 同一 Connector 可消费版本 1 和增加可选字段的版本 2 的 Struct，均输出给定向量。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: 两个 schema 版本的记录均写入，坐标一致。
+  actual: 输入 schema 版本为 [1, 2]，两条向量坐标相同。
   evidence:
   - evidence/scenarios/struct-schema-versions/kafka-input.jsonl
   - evidence/scenarios/struct-schema-versions/result.json
   - evidence/scenarios/struct-schema-versions/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: worker-observability
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -311,13 +319,14 @@ scenarios:
   expected: 写入过程中 REST 报告 Task RUNNING，启动前、空闲和处理后可采集通用 JMX。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: 三条记录写入后 Task RUNNING，JMX 原始样本见 evidence/metrics。
+  actual: 写入 3 条向量后 Task 为 RUNNING，已保存空闲和吞吐的 JMX 快照。
   evidence:
   - evidence/scenarios/worker-observability/kafka-input.jsonl
   - evidence/scenarios/worker-observability/result.json
   - evidence/scenarios/worker-observability/started.json
   - evidence/metrics/idle-jmx.txt
   - evidence/metrics/throughput-jmx.txt
+  - evidence/environment/original-junit.xml
 - scenario_id: endpoint-recovery
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -345,11 +354,12 @@ scenarios:
   expected: Pinecone 返回 UNAVAILABLE 后 Task 失败，恢复服务后手动重启 Task 可重读失败记录。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: 同条记录对应一条 UNAVAILABLE 和一条 OK，重启后 Task RUNNING。
+  actual: 同一记录先后返回 UNAVAILABLE, OK，重启后 Task 为 RUNNING。
   evidence:
   - evidence/scenarios/endpoint-recovery/kafka-input.jsonl
   - evidence/scenarios/endpoint-recovery/result.json
   - evidence/scenarios/endpoint-recovery/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: connect-worker-restart
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -376,11 +386,12 @@ scenarios:
   expected: 完成提交后重启 worker，现有 Connector 和 Task 恢复，随后记录从已提交位点继续写入。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: worker 重启后原 Task 再次 RUNNING，外部只收到 before-worker、after-worker，位点达到 2。
+  actual: worker 重启后的最终位点为 2，只收到 before-worker, after-worker。
   evidence:
   - evidence/scenarios/connect-worker-restart/kafka-input.jsonl
   - evidence/scenarios/connect-worker-restart/result.json
   - evidence/scenarios/connect-worker-restart/started.json
+  - evidence/environment/original-junit.xml
 - scenario_id: kafka-broker-recovery
   connector_class: io.confluent.connect.pinecone.PineconeSinkConnector
   fixed_configuration:
@@ -407,8 +418,9 @@ scenarios:
   expected: Kafka 短暂停顿恢复后，同一个 Task 继续消费，已提交位点保持。
   normalization_rules: []
   tolerance: 记录内容、顺序和状态按断言精确检查，等待异步状态收敛最长 45 秒。
-  actual: Kafka 容器恢复后向量继续写入。只观察到 before-kafka、after-kafka，位点达到 2。
+  actual: Kafka 恢复后的最终位点为 2，只收到 before-kafka, after-kafka。
   evidence:
   - evidence/scenarios/kafka-broker-recovery/kafka-input.jsonl
   - evidence/scenarios/kafka-broker-recovery/result.json
   - evidence/scenarios/kafka-broker-recovery/started.json
+  - evidence/environment/original-junit.xml

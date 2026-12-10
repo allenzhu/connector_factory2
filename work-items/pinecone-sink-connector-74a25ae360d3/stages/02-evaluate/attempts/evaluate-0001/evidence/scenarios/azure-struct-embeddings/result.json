@@ -1,26 +1,4 @@
 {
-  "grpc_calls" : [ {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:39:40.842001Z",
-    "sequence" : 25,
-    "received_at" : "2026-12-04T13:39:40.841985Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "embedded-struct",
-        "values" : [ 0.125, -0.25 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "azure-struct-embeddings"
-    }
-  } ],
-  "external_vectors" : {
-    "embedded-struct" : {
-      "id" : "embedded-struct",
-      "values" : [ 0.125, -0.25 ],
-      "metadata" : { }
-    }
-  },
   "connect_status" : {
     "name" : "azure-struct-embeddings",
     "connector" : {
@@ -34,8 +12,29 @@
     } ],
     "type" : "sink"
   },
+  "external_vectors" : {
+    "embedded-struct" : {
+      "id" : "embedded-struct",
+      "values" : [ 0.125, -0.25 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 25,
+    "completed_at" : "2026-12-07T09:49:09.711191Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "embedded-struct",
+        "values" : [ 0.125, -0.25 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "azure-struct-embeddings"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:49:09.711172Z"
+  } ],
   "detail" : {
-    "azure_path" : "/openai/deployments/fixture/embeddings",
     "azure_formatted_input" : {
       "key" : "struct-key",
       "value" : {
@@ -45,12 +44,13 @@
           "category" : "schema"
         }
       },
-      "timestamp" : 1796391580789,
+      "timestamp" : 1796636949649,
       "topic" : "azure-struct-embeddings",
       "partition" : 0,
       "offset" : 0
     },
-    "azure_fixture_authenticated" : true,
-    "azure_api_version" : "2024-10-01-preview"
+    "azure_path" : "/openai/deployments/fixture/embeddings",
+    "azure_api_version" : "2024-10-01-preview",
+    "azure_fixture_authenticated" : true
   }
 }

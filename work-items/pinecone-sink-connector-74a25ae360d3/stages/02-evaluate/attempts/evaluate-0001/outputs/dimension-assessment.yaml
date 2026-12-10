@@ -1,50 +1,49 @@
 schema_version: 1
 dimensions:
 - id: data_mapping
-  assessment: TLS gRPC 请求认证通过，vector-a 的 values 为 [0.25,-0.5]，metadata.category 为
-    sample。 Azure fixture 收到输入和合成 API key，Pinecone 收到 Azure 返回的 [0.125,-0.25]。 Azure
-    夹具收到完整记录 JSON，Pinecone 保留 Struct 提供的向量 ID 与 Azure 响应坐标。
+  assessment: gRPC 认证通过，vector-a 的坐标为 [0.25, -0.5]，category 为 sample。 HTTPS 夹具确认请求认证，Pinecone 收到返回向量 [0.125, -0.25]。
+    Azure 输入包含 key, offset, partition, timestamp, topic, value，Pinecone 收到 embedded-struct 及向量 [0.125, -0.25]。
   scenario_ids:
   - map-json-vector
   - azure-embeddings
   - azure-struct-embeddings
 - id: task_assignment
-  assessment: 状态接口返回两个 RUNNING Task。分区 0 和 1 发送的 p0、p1 均在外部向量索引出现。
+  assessment: 两个 Task 的状态均为 RUNNING，两分区向量 p0, p1 均已写入。
   scenario_ids:
   - assign-two-tasks
 - id: offset_recovery
-  assessment: 恢复后恰有 before、after 写入，消费组位点从 1 增至 2。
+  assessment: 恢复后写入顺序为 before, after，位点依次为 [1, 2]。
   scenario_ids:
   - resume-committed-offset
 - id: delivery_ordering
-  assessment: 捕获的写入次序为 1.0 后 2.0，最终 same-id 的第一个值为 2.0。
+  assessment: 同分区写入顺序为 [1.0, 2.0]，最终值为 2.0。
   scenario_ids:
   - ordered-overwrite
 - id: error_retry_dlq
-  assessment: 观测到一次 UNAVAILABLE 和 FAILED 状态，外部向量为空，状态 trace 与 worker 日志保留根因。
+  assessment: 夹具收到 1 次 UNAVAILABLE，Task 为 FAILED，写入向量数为 0。
   scenario_ids:
   - unavailable-fail
 - id: batching_backpressure
-  assessment: 六个向量均写入，至少一批有两条且每批最多两条。调用实际延迟至少 2.4 秒，延迟中位点小于 6。
+  assessment: 批次大小为 [1, 2, 2, 1]，最短响应延迟 2605 毫秒，延迟期间采样位点为 -1（-1 表示尚未提交），最终位点为 6。
   scenario_ids:
   - slow-upsert-backpressure
 - id: schema_evolution
-  assessment: 两个 schema 版本的记录均写入，坐标一致。
+  assessment: 输入 schema 版本为 [1, 2]，两条向量坐标相同。
   scenario_ids:
   - struct-schema-versions
 - id: observability_operations
-  assessment: 三条记录写入后 Task RUNNING，JMX 原始样本见 evidence/metrics。 指标归属详见 outputs/analysis/metrics-analysis.md。
+  assessment: 写入 3 条向量后 Task 为 RUNNING，已保存空闲和吞吐的 JMX 快照。 指标归属及已验证范围详见 outputs/analysis/metrics-analysis.md。
   scenario_ids:
   - worker-observability
 - id: external_system_recovery
-  assessment: 同条记录对应一条 UNAVAILABLE 和一条 OK，重启后 Task RUNNING。
+  assessment: 同一记录先后返回 UNAVAILABLE, OK，重启后 Task 为 RUNNING。
   scenario_ids:
   - endpoint-recovery
 - id: connect_worker_recovery
-  assessment: worker 重启后原 Task 再次 RUNNING，外部只收到 before-worker、after-worker，位点达到 2。
+  assessment: worker 重启后的最终位点为 2，只收到 before-worker, after-worker。
   scenario_ids:
   - connect-worker-restart
 - id: kafka_recovery
-  assessment: Kafka 容器恢复后向量继续写入。只观察到 before-kafka、after-kafka，位点达到 2。
+  assessment: Kafka 恢复后的最终位点为 2，只收到 before-kafka, after-kafka。
   scenario_ids:
   - kafka-broker-recovery

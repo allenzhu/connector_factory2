@@ -1,0 +1,65 @@
+$ java --class-path '/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-optimize-optimize-0001-tsiwuodq/before/pinecone-sink-connector/lib/*:/Users/jiezhu/.m2/repository/org/apache/kafka/connect-api/3.9.1/connect-api-3.9.1.jar:/Users/jiezhu/.m2/repository/org/apache/kafka/connect-json/3.9.1/connect-json-3.9.1.jar:/Users/jiezhu/.m2/repository/org/apache/kafka/kafka-clients/3.9.1/kafka-clients-3.9.1.jar:/Users/jiezhu/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/jiezhu/.m2/repository/org/slf4j/slf4j-simple/1.7.36/slf4j-simple-1.7.36.jar:/Users/jiezhu/.m2/repository/com/fasterxml/jackson/module/jackson-module-afterburner/2.16.2/jackson-module-afterburner-2.16.2.jar:/Users/jiezhu/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.16.2/jackson-datatype-jdk8-2.16.2.jar' /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/tests/VectorConverterProbe.java
+[main] INFO io.automq.connect.formatter.json.JsonFormatterConfig - JsonFormatterConfig values: 
+	schemas.cache.size = 128
+	schemas.enable = false
+
+[main] INFO org.apache.kafka.connect.json.JsonConverterConfig - JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 128
+	schemas.enable = false
+
+[main] INFO org.apache.kafka.connect.json.JsonConverterConfig - JsonConverterConfig values: 
+	converter.type = value
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 128
+	schemas.enable = false
+
+[main] WARN io.automq.connect.pinecone.VectorConverter - Invalid JSON string in a Kafka record
+FAIL azure-plain-text
+org.apache.kafka.connect.errors.DataException: Kafka value should be a valid JSON string.
+	at io.automq.connect.pinecone.VectorConverter.extractVectorFromString(VectorConverter.java:82)
+	at VectorConverterProbe.lambda$main$0(VectorConverterProbe.java:15)
+	at VectorConverterProbe.check(VectorConverterProbe.java:57)
+	at VectorConverterProbe.main(VectorConverterProbe.java:14)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.execute(Main.java:419)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.run(Main.java:192)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.main(Main.java:132)
+PASS non-azure-invalid-json
+FAIL azure-json-metadata
+java.lang.AssertionError: Metadata string must preserve the original field order and self-reference
+	at VectorConverterProbe.require(VectorConverterProbe.java:69)
+	at VectorConverterProbe.verifyMetadata(VectorConverterProbe.java:50)
+	at VectorConverterProbe.lambda$main$2(VectorConverterProbe.java:32)
+	at VectorConverterProbe.check(VectorConverterProbe.java:57)
+	at VectorConverterProbe.main(VectorConverterProbe.java:30)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.execute(Main.java:419)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.run(Main.java:192)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.main(Main.java:132)
+FAIL azure-map-metadata
+java.lang.AssertionError: Metadata string must preserve the original field order and self-reference
+	at VectorConverterProbe.require(VectorConverterProbe.java:69)
+	at VectorConverterProbe.verifyMetadata(VectorConverterProbe.java:50)
+	at VectorConverterProbe.lambda$main$3(VectorConverterProbe.java:40)
+	at VectorConverterProbe.check(VectorConverterProbe.java:57)
+	at VectorConverterProbe.main(VectorConverterProbe.java:34)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.execute(Main.java:419)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.run(Main.java:192)
+	at jdk.compiler/com.sun.tools.javac.launcher.Main.main(Main.java:132)
+Exception in thread "main" java.lang.AssertionError: 3 compatibility assertion(s) failed
+	at VectorConverterProbe.main(VectorConverterProbe.java:43)
+EXIT_CODE=1

@@ -40,7 +40,7 @@ final class PineconeFixture implements AutoCloseable {
     static final String HOST = "host.testcontainers.internal";
 
     private static final Metadata.Key<String> API_KEY_HEADER =
-            Metadata.Key.of("api-key", Metadata.ASCII_STRING_MARSHALLER);
+        Metadata.Key.of("api-key", Metadata.ASCII_STRING_MARSHALLER);
     private static final Context.Key<Boolean> AUTHENTICATED = Context.key("fixture-authenticated");
     private static final String SERVER_KEY_ALIAS = "pinecone-fixture";
     private static final String SERVER_KEY_PASSWORD = "fixture-key-password";
@@ -76,57 +76,39 @@ final class PineconeFixture implements AutoCloseable {
 
         byte[] certPem = toPem("CERTIFICATE", certificate.getEncoded());
         byte[] keyPem = toPem("PRIVATE KEY", privateKey.getEncoded());
-        server =
-                NettyServerBuilder.forPort(0)
-                        .useTransportSecurity(
-                                new ByteArrayInputStream(certPem), new ByteArrayInputStream(keyPem))
-                        .intercept(new CheckApiKey())
-                        .addService(new VectorService())
-                        .build()
-                        .start();
+        server = NettyServerBuilder.forPort(0)
+            .useTransportSecurity(
+                                        new ByteArrayInputStream(certPem), new ByteArrayInputStream(keyPem))
+            .intercept(new CheckApiKey())
+            .addService(new VectorService())
+            .build()
+            .start();
     }
 
     private void createServerKey(Path keyStorePath) throws IOException, InterruptedException {
         Path log = directory.resolve("keytool.log");
-        Process process =
-                new ProcessBuilder(
-                                Path.of(System.getProperty("java.home"), "bin", "keytool")
-                                        .toString(),
-                                "-genkeypair",
-                                "-noprompt",
-                                "-alias",
-                                SERVER_KEY_ALIAS,
-                                "-keystore",
-                                keyStorePath.toString(),
-                                "-storetype",
-                                "PKCS12",
-                                "-storepass",
-                                SERVER_KEY_PASSWORD,
-                                "-keypass",
-                                SERVER_KEY_PASSWORD,
-                                "-keyalg",
-                                "RSA",
-                                "-keysize",
-                                "2048",
-                                "-validity",
-                                "2",
-                                "-dname",
-                                "CN=" + HOST,
-                                "-ext",
-                                "SAN=dns:" + HOST,
-                                "-ext",
-                                "EKU=serverAuth")
-                        .redirectErrorStream(true)
-                        .redirectOutput(log.toFile())
-                        .start();
+        Process process = new ProcessBuilder(
+            Path.of(System.getProperty("java.home"), "bin", "keytool").toString(),
+            "-genkeypair", "-noprompt",
+            "-alias", SERVER_KEY_ALIAS,
+            "-keystore", keyStorePath.toString(),
+            "-storetype", "PKCS12",
+            "-storepass", SERVER_KEY_PASSWORD,
+            "-keypass", SERVER_KEY_PASSWORD,
+            "-keyalg", "RSA", "-keysize", "2048",
+            "-validity", "2",
+            "-dname", "CN=" + HOST,
+            "-ext", "SAN=dns:" + HOST,
+            "-ext", "EKU=serverAuth")
+            .redirectErrorStream(true)
+            .redirectOutput(log.toFile())
+            .start();
         try {
             if (!process.waitFor(30, TimeUnit.SECONDS)) {
-                throw new IOException(
-                        "Timed out generating the local Pinecone fixture certificate");
+                throw new IOException("Timed out generating the local Pinecone fixture certificate");
             }
             if (process.exitValue() != 0) {
-                throw new IOException(
-                        "Could not generate the fixture certificate: " + Files.readString(log));
+                throw new IOException("Could not generate the fixture certificate: " + Files.readString(log));
             }
         } finally {
             if (process.isAlive()) {
@@ -136,9 +118,9 @@ final class PineconeFixture implements AutoCloseable {
     }
 
     private static byte[] toPem(String type, byte[] value) {
-        String base64 = Base64.getMimeEncoder(64, new byte[] {'\n'}).encodeToString(value);
+        String base64 = Base64.getMimeEncoder(64, new byte[]{'\n'}).encodeToString(value);
         return ("-----BEGIN " + type + "-----\n" + base64 + "\n-----END " + type + "-----\n")
-                .getBytes(US_ASCII);
+            .getBytes(US_ASCII);
     }
 
     int port() {
@@ -154,9 +136,8 @@ final class PineconeFixture implements AutoCloseable {
     }
 
     synchronized List<Call> calls(String namespace) {
-        return namespace(namespace).calls.stream()
-                .sorted(Comparator.comparingLong(Call::sequence))
-                .toList();
+        return namespace(namespace).calls.stream().sorted(Comparator.comparingLong(Call::sequence))
+            .toList();
     }
 
     synchronized Map<String, Vector> vectors(String namespace) {
@@ -193,18 +174,14 @@ final class PineconeFixture implements AutoCloseable {
             }
         } catch (InterruptedException interrupted) {
             Thread.currentThread().interrupt();
-            throw new IllegalStateException(
-                    "Interrupted while stopping the Pinecone test server", interrupted);
+            throw new IllegalStateException("Interrupted while stopping the Pinecone test server",
+                interrupted);
         }
     }
 
-    record Call(
-            long sequence,
-            Instant receivedAt,
-            Instant completedAt,
-            Status.Code status,
-            boolean authenticated,
-            UpsertRequest request) {}
+    record Call(long sequence, Instant receivedAt, Instant completedAt, Status.Code status,
+                boolean authenticated, UpsertRequest request) {
+    }
 
     private static final class Namespace {
         final List<Call> calls = new ArrayList<>();
@@ -216,12 +193,10 @@ final class PineconeFixture implements AutoCloseable {
     private static final class CheckApiKey implements ServerInterceptor {
         @Override
         public <Request, Response> ServerCall.Listener<Request> interceptCall(
-                ServerCall<Request, Response> call,
-                Metadata headers,
-                ServerCallHandler<Request, Response> handler) {
-            Context context =
-                    Context.current()
-                            .withValue(AUTHENTICATED, API_KEY.equals(headers.get(API_KEY_HEADER)));
+            ServerCall<Request, Response> call, Metadata headers,
+            ServerCallHandler<Request, Response> handler) {
+            Context context = Context.current().withValue(AUTHENTICATED,
+                API_KEY.equals(headers.get(API_KEY_HEADER)));
             return Contexts.interceptCall(context, call, headers, handler);
         }
     }
@@ -239,8 +214,7 @@ final class PineconeFixture implements AutoCloseable {
                 callSequence = ++sequence;
                 delay = state.delay;
                 if (!authenticated) {
-                    status =
-                            Status.UNAUTHENTICATED.withDescription("Fixture API key did not match");
+                    status = Status.UNAUTHENTICATED.withDescription("Fixture API key did not match");
                 } else if (state.remainingFailures > 0) {
                     state.remainingFailures--;
                     status = Status.UNAVAILABLE.withDescription("Injected Pinecone outage");
@@ -266,20 +240,12 @@ final class PineconeFixture implements AutoCloseable {
                         state.vectors.put(vector.getId(), vector);
                     }
                 }
-                state.calls.add(
-                        new Call(
-                                callSequence,
-                                receivedAt,
-                                Instant.now(),
-                                status.getCode(),
-                                authenticated,
-                                request));
+                state.calls.add(new Call(callSequence, receivedAt, Instant.now(), status.getCode(),
+                    authenticated, request));
             }
             if (status.isOk()) {
-                observer.onNext(
-                        UpsertResponse.newBuilder()
-                                .setUpsertedCount(request.getVectorsCount())
-                                .build());
+                observer.onNext(UpsertResponse.newBuilder().setUpsertedCount(request.getVectorsCount())
+                    .build());
                 observer.onCompleted();
             } else {
                 observer.onError(status.asRuntimeException());

@@ -3,14 +3,12 @@ package io.automq.connect.pinecone;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.util.RawValue;
 import com.google.protobuf.NullValue;
 import com.google.protobuf.Value;
-import io.automq.connect.formatter.json.JsonFormatter;
+import io.automq.connect.formatter.api.Formatter;
 import io.automq.connect.formatter.json.JsonFormatterProvider;
 import io.automq.connect.utils.Strings;
 import io.pinecone.proto.Vector;
-import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -20,189 +18,158 @@ import java.util.UUID;
 import org.apache.kafka.connect.data.Schema;
 import org.apache.kafka.connect.data.SchemaBuilder;
 import org.apache.kafka.connect.data.Struct;
-import org.apache.kafka.connect.errors.ConnectException;
 import org.apache.kafka.connect.errors.DataException;
 import org.apache.kafka.connect.sink.SinkRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class VectorConverter {
-    private static final Logger log = LoggerFactory.getLogger(VectorConverter.class);
+    private static final Logger LOG = LoggerFactory.getLogger(VectorConverter.class);
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final TypeReference<Map<String, Object>> JSON_MAP = new TypeReference<>() {
+    };
     private static final String VALUES = "values";
     private static final String METADATA = "metadata";
     private static final String ID = "id";
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
 
-    private final JsonFormatter formatter =
-            (JsonFormatter) new JsonFormatterProvider().create(Map.of());
+    private final Formatter formatter = new JsonFormatterProvider().create(Map.of());
 
-    public Vector extractVectorFromStruct(
-            Struct record, boolean useEmbedding, List<Float> embedding) {
-        List<Float> values = useEmbedding ? embedding : getValuesArray(record);
+    public Vector extractVectorFromStruct(Struct record, boolean azureMode, List<Float> embedding) {
+        List<Float> values = azureMode ? embedding : getValuesArray(record);
         Map<String, Object> metadata = null;
         try {
             metadata = record.getMap(METADATA);
-        } catch (NullPointerException | DataException e) {
-            log.debug("Metadata key not found or not of type Struct:", e);
+        } catch (NullPointerException | DataException error) {
+            LOG.debug("Metadata field is absent or is not a Map", error);
         }
-        if (useEmbedding) {
-            if (metadata == null) {
-                metadata = new HashMap<>();
-            }
+        if (azureMode) {
+            metadata = metadata == null ? new HashMap<>() : new HashMap<>(metadata);
             try {
-                metadata.put("value_string", OBJECT_MAPPER.writeValueAsString(record));
-            } catch (JsonProcessingException e) {
-                log.warn("Not able to convert value to string", e);
+                metadata.put("value_string", MAPPER.writeValueAsString(record));
+            } catch (JsonProcessingException error) {
+                LOG.warn("Unable to serialize the Struct value for vector metadata", error);
             }
         }
-        return buildVector(getVectorId(record), values, metadata);
+        return buildVector(getVectorId(record), values, getMetadata(metadata));
     }
 
-    public Vector extractVectorsFromMap(
-            Map<String, Object> record, boolean useEmbedding, List<Float> embedding) {
-        String id = (String) record.get(ID);
-        if (Strings.isNullOrBlank(id)) {
-            id = generateId();
-        }
-        List<Float> values = useEmbedding ? embedding : numericValues((List<?>) record.get(VALUES));
-        Map<String, Object> metadata = null;
-        try {
-            metadata = readMetadata(record);
-        } catch (NullPointerException | DataException e) {
-            log.debug("Metadata key not found or not of type Struct:", e);
-        }
-        if (useEmbedding) {
+    public Vector extractVectorsFromMap(Map<?, ?> record, boolean azureMode, List<Float> embedding) {
+        String id = vectorId((String) record.get(ID));
+        List<Float> values = azureMode ? embedding : convertValues((List<?>) record.get(VALUES));
+        @SuppressWarnings("unchecked")
+        Map<String, Object> metadata = (Map<String, Object>) record.get(METADATA);
+        if (azureMode) {
             if (metadata == null) {
                 metadata = new HashMap<>();
             }
-            metadata.putAll(record);
+            for (Map.Entry<?, ?> field : record.entrySet()) {
+                metadata.put((String) field.getKey(), field.getValue());
+            }
         }
-        return buildVector(id, values, metadata);
+        return buildVector(id, values, getMetadata(metadata));
     }
 
-    public Vector extractVectorFromString(
-            String value, boolean useEmbedding, List<Float> embedding) {
+    public Vector extractVectorFromString(String text, boolean azureMode, List<Float> embedding) {
         Map<String, Object> record;
         try {
-            record = OBJECT_MAPPER.readValue(value, new TypeReference<>() {});
-        } catch (Exception e) {
-            if (!useEmbedding) {
+            record = MAPPER.readValue(text, JSON_MAP);
+        } catch (JsonProcessingException error) {
+            if (!azureMode) {
                 throw new DataException(
-                        "Exception while parsing kafka value. Kafka value should be a valid JSON string.");
+                    "Exception while parsing kafka value. Kafka value should be a valid JSON string.");
             }
-            log.warn("Not a valid Json String");
+            LOG.warn("Using the embedding for a plain-text Kafka value");
             record = Map.of();
         }
-        return extractVectorsFromMap(record, useEmbedding, embedding);
+        return extractVectorsFromMap(record, azureMode, embedding);
     }
 
-    @SuppressWarnings("unchecked")
-    private Map<String, Object> readMetadata(Map<String, Object> record) {
-        return (Map<String, Object>) record.get(METADATA);
-    }
-
-    private List<Float> numericValues(List<?> rawValues) {
-        List<Float> values = new ArrayList<>();
-        for (Object value : rawValues) {
-            values.add(Float.parseFloat(String.valueOf(value)));
+    private List<Float> convertValues(List<?> values) {
+        List<Float> converted = new ArrayList<>(values.size());
+        for (Object value : values) {
+            converted.add(Float.parseFloat(String.valueOf(value)));
         }
-        return values;
-    }
-
-    private String getVectorId(Struct record) {
-        String id;
-        try {
-            id = record.getString(ID);
-        } catch (DataException e) {
-            return generateId();
-        }
-        return Strings.isNullOrBlank(id) ? generateId() : id;
+        return converted;
     }
 
     private List<Float> getValuesArray(Struct record) {
         try {
             return record.getArray(VALUES);
-        } catch (DataException e) {
-            throw new DataException("Required field 'values' is not of type Array.", e);
-        } catch (NullPointerException e) {
-            throw new NullPointerException("Required field 'values' cannot be null.");
+        } catch (DataException error) {
+            throw new DataException("Required field 'values' is not of type Array.", error);
+        } catch (NullPointerException error) {
+            NullPointerException missing = new NullPointerException("Required field 'values' cannot be null.");
+            missing.initCause(error);
+            throw missing;
         }
     }
 
-    private String generateId() {
-        log.warn("No id is present in records. Generating random UUID for ID value");
-        UUID id = UUID.randomUUID();
-        log.trace("UUID generated - {}", id);
-        return id.toString();
-    }
-
-    private Vector buildVector(String id, List<Float> values, Map<String, Object> metadata) {
-        com.google.protobuf.Struct.Builder fields = com.google.protobuf.Struct.newBuilder();
-        if (metadata != null) {
-            metadata.forEach((key, value) -> fields.putFields(key, metadataValue(value)));
-        }
-        return Vector.newBuilder().setId(id).addAllValues(values).setMetadata(fields).build();
-    }
-
-    private Value metadataValue(Object value) {
-        Value.Builder field = Value.newBuilder();
-        if (value == null) {
-            field.setNullValue(NullValue.NULL_VALUE);
-        } else if (value instanceof Boolean bool) {
-            field.setBoolValue(bool);
-        } else if (value instanceof Integer
-                || value instanceof Long
-                || value instanceof Float
-                || value instanceof Double) {
-            field.setNumberValue(Double.parseDouble(String.valueOf(value)));
-        } else {
-            field.setStringValue(String.valueOf(value));
-        }
-        return field.build();
-    }
-
-    public String convertRecordToPayloadString(SinkRecord record)
-            throws UnsupportedEncodingException {
-        Schema keySchema =
-                record.keySchema() == null ? deduceSchema(record.key()) : record.keySchema();
-        Schema valueSchema =
-                record.valueSchema() == null ? deduceSchema(record.value()) : record.valueSchema();
-        Schema schema =
-                SchemaBuilder.struct()
-                        .name("sinkrecord")
-                        .field("key", keySchema)
-                        .field("value", valueSchema)
-                        .field("timestamp", Schema.OPTIONAL_INT64_SCHEMA)
-                        .field("topic", Schema.OPTIONAL_STRING_SCHEMA)
-                        .field("partition", Schema.OPTIONAL_INT32_SCHEMA)
-                        .field("offset", Schema.OPTIONAL_INT64_SCHEMA)
-                        .build();
-        Struct value =
-                new Struct(schema)
-                        .put(
-                                "key",
-                                keySchema == Schema.STRING_SCHEMA
-                                        ? convertKeyToString(record)
-                                        : record.key())
-                        .put(
-                                "value",
-                                valueSchema == Schema.STRING_SCHEMA
-                                        ? convertValueToString(record)
-                                        : record.value())
-                        .put("timestamp", record.timestamp())
-                        .put("topic", record.topic())
-                        .put("partition", record.kafkaPartition())
-                        .put("offset", record.kafkaOffset());
-        RawValue json =
-                new RawValue(
-                        new String(
-                                formatter.formatValue(record.topic(), schema, value),
-                                StandardCharsets.UTF_8));
+    private String getVectorId(Struct record) {
         try {
-            return OBJECT_MAPPER.writeValueAsString(json);
-        } catch (JsonProcessingException e) {
-            throw new ConnectException("Error converting record to payload string", e);
+            return vectorId(record.getString(ID));
+        } catch (DataException error) {
+            LOG.debug("Unable to read the vector ID from a Struct", error);
+            return vectorId(null);
         }
+    }
+
+    private String vectorId(String id) {
+        if (Strings.isNullOrBlank(id)) {
+            LOG.warn("Record has no vector ID. Generating a UUID.");
+            return UUID.randomUUID().toString();
+        }
+        return id;
+    }
+
+    private Value deduceValue(Object value) {
+        Value.Builder builder = Value.newBuilder();
+        if (value == null) {
+            builder.setNullValue(NullValue.NULL_VALUE);
+        } else if (value instanceof Boolean flag) {
+            builder.setBoolValue(flag);
+        } else if (value instanceof Integer || value instanceof Long || value instanceof Float
+            || value instanceof Double) {
+            builder.setNumberValue(Double.parseDouble(String.valueOf(value)));
+        } else {
+            builder.setStringValue(String.valueOf(value));
+        }
+        return builder.build();
+    }
+
+    private com.google.protobuf.Struct getMetadata(Map<?, ?> metadata) {
+        com.google.protobuf.Struct.Builder builder = com.google.protobuf.Struct.newBuilder();
+        if (metadata != null) {
+            metadata.forEach((key, value) -> builder.putFields((String) key, deduceValue(value)));
+        }
+        return builder.build();
+    }
+
+    private Vector buildVector(String id, List<Float> values, com.google.protobuf.Struct metadata) {
+        return Vector.newBuilder().addAllValues(values).setId(id).setMetadata(metadata).build();
+    }
+
+    public String convertRecordToPayloadString(SinkRecord record) {
+        Schema keySchema = record.keySchema() == null ? deduceSchema(record.key()) : record.keySchema();
+        Schema valueSchema = record.valueSchema() == null ? deduceSchema(record.value()) : record.valueSchema();
+        Schema schema = SchemaBuilder.struct()
+            .name("sinkrecord")
+            .field("key", keySchema)
+            .field("value", valueSchema)
+            .field("timestamp", Schema.OPTIONAL_INT64_SCHEMA)
+            .field("topic", Schema.OPTIONAL_STRING_SCHEMA)
+            .field("partition", Schema.OPTIONAL_INT32_SCHEMA)
+            .field("offset", Schema.OPTIONAL_INT64_SCHEMA)
+            .build();
+        Object key = keySchema == Schema.STRING_SCHEMA ? convertKeyToString(record) : record.key();
+        Object value = valueSchema == Schema.STRING_SCHEMA ? convertValueToString(record) : record.value();
+        Struct envelope = new Struct(schema);
+        envelope.put("key", key);
+        envelope.put("value", value);
+        envelope.put("timestamp", record.timestamp());
+        envelope.put("topic", record.topic());
+        envelope.put("partition", record.kafkaPartition());
+        envelope.put("offset", record.kafkaOffset());
+        return new String(formatter.formatValue(record.topic(), schema, envelope), StandardCharsets.UTF_8);
     }
 
     protected String convertKeyToString(SinkRecord record) {

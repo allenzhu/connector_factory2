@@ -1,20 +1,4 @@
 {
-  "grpc_calls" : [ {
-    "status" : "UNAVAILABLE",
-    "completed_at" : "2026-12-04T13:39:01.595337Z",
-    "sequence" : 8,
-    "received_at" : "2026-12-04T13:39:01.595317Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "rpc-fails",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "unavailable-fail"
-    }
-  } ],
-  "external_vectors" : { },
   "connect_status" : {
     "name" : "unavailable-fail",
     "connector" : {
@@ -29,6 +13,22 @@
     } ],
     "type" : "sink"
   },
+  "external_vectors" : { },
+  "grpc_calls" : [ {
+    "sequence" : 8,
+    "completed_at" : "2026-12-07T09:48:29.546706Z",
+    "status" : "UNAVAILABLE",
+    "request" : {
+      "vectors" : [ {
+        "id" : "rpc-fails",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "unavailable-fail"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:29.546687Z"
+  } ],
   "detail" : {
     "offset" : -1,
     "task_state" : "FAILED"

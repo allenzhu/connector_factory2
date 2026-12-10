@@ -1,4 +1,44 @@
 {
+  "detail" : {
+    "upsert_order" : [ 1.0, 2.0 ],
+    "final" : 2.0
+  },
+  "grpc_calls" : [ {
+    "received_at" : "2026-12-07T10:10:13.152413Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "same-id",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "ordered-overwrite"
+    },
+    "status" : "OK",
+    "completed_at" : "2026-12-07T10:10:13.152426Z",
+    "sequence" : 6
+  }, {
+    "received_at" : "2026-12-07T10:10:13.166184Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "same-id",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "ordered-overwrite"
+    },
+    "status" : "OK",
+    "completed_at" : "2026-12-07T10:10:13.166198Z",
+    "sequence" : 7
+  } ],
+  "external_vectors" : {
+    "same-id" : {
+      "id" : "same-id",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
   "connect_status" : {
     "name" : "ordered-overwrite",
     "connector" : {
@@ -11,45 +51,5 @@
       "worker_id" : "connect:8083"
     } ],
     "type" : "sink"
-  },
-  "external_vectors" : {
-    "same-id" : {
-      "id" : "same-id",
-      "values" : [ 2.0, 0.0 ],
-      "metadata" : { }
-    }
-  },
-  "grpc_calls" : [ {
-    "sequence" : 6,
-    "completed_at" : "2026-12-04T13:54:21.387234Z",
-    "status" : "OK",
-    "request" : {
-      "vectors" : [ {
-        "id" : "same-id",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "ordered-overwrite"
-    },
-    "authenticated" : true,
-    "received_at" : "2026-12-04T13:54:21.387218Z"
-  }, {
-    "sequence" : 7,
-    "completed_at" : "2026-12-04T13:54:21.392548Z",
-    "status" : "OK",
-    "request" : {
-      "vectors" : [ {
-        "id" : "same-id",
-        "values" : [ 2.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "ordered-overwrite"
-    },
-    "authenticated" : true,
-    "received_at" : "2026-12-04T13:54:21.392530Z"
-  } ],
-  "detail" : {
-    "final" : 2.0,
-    "upsert_order" : [ 1.0, 2.0 ]
   }
 }

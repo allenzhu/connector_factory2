@@ -1,0 +1,72 @@
+工作项源 SHA-256: 74a25ae360d3e6a20833acffcaf9b4b20b5032c551faea1c8fffb1f80826b653
+下列 JAR 路径和 SHA-256 与 Init 组件清单逐一核对；元数据取自本次 Magic 冻结的原包。
+
+confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/kafka-connect-pinecone-sink-1.1.1.jar SHA-256 1b17991506adb294e7dee120890cc324a7c5297dbc38b9bcfd6e3c8c362e2837
+pom.properties io.confluent:kafka-connect-pinecone-sink:1.1.1
+io/confluent/connect/pinecone/version.properties -> #
+# Copyright [2023 - 2023] Confluent Inc.
+#
+
+version=1.1.1
+io/confluent/connect/pinecone/package-info.class
+io/confluent/connect/pinecone/PineconeSinkConnectorConfig.class
+io/confluent/connect/pinecone/VectorConverter.class
+io/confluent/connect/pinecone/PineconeSinkTask.class
+io/confluent/connect/pinecone/PineconeSinkConnector.class
+插件 JAR 内 POM META-INF/maven/io.confluent/kafka-connect-pinecone-sink/pom.xml 的生产依赖条目：
+  io.confluent:connect-licensing-extensions:[父 POM 管理] [compile]
+  io.pinecone:pinecone-client:1.0.0 [compile]
+  io.grpc:grpc-all:${grpc.version} [compile]
+  io.grpc:grpc-googleapis:${grpc.version} [compile]
+  com.azure:azure-ai-openai:1.0.0-beta.13 [compile]
+  com.azure:azure-identity:1.15.1 [compile]
+  io.confluent:connect-utils:[父 POM 管理] [compile]
+  io.confluent:connect-formatters-json:${formatters.version} [compile]
+  io.confluent:connect-reporter:0.2.0 [compile]
+  org.apache.kafka:connect-api:[父 POM 管理] [provided]
+  org.apache.kafka:kafka-clients:[父 POM 管理] [provided]
+  com.fasterxml.jackson.core:jackson-databind:[父 POM 管理] [compile]
+
+confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/connect-formatters-api-0.2.3.jar SHA-256 f3c4d70c5546fad370a9db6c7235cb7598b7adba21d8f3debfce412f74082b81
+pom.properties io.confluent:connect-formatters-api:0.2.3
+Implementation-Title: connect-formatters-api
+Implementation-Version: 0.2.3
+Implementation-Vendor-Id: io.confluent
+Implementation-Vendor: Confluent, Inc.
+
+confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/connect-formatters-json-0.2.3.jar SHA-256 8d9e46fa278b9a6f8ee9a6dd252725b54c94ba2bbcc6180a0246214ff1b0209b
+pom.properties io.confluent:connect-formatters-json:0.2.3
+Implementation-Title: connect-formatters-json
+Implementation-Version: 0.2.3
+Implementation-Vendor-Id: io.confluent
+Implementation-Vendor: Confluent, Inc.
+META-INF/services/io.confluent.connect.formatter.api.FormatterProvider -> io.confluent.connect.formatter.json.JsonFormatterProvider
+
+confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/connect-utils-0.5.0.jar SHA-256 6c064349f28c5b0fa50ef2e3138b3144cad349f2f174edb7d2e7a13d9aa1c5e6
+pom.properties io.confluent:connect-utils:0.5.0
+Implementation-Title: connect-utils
+Implementation-Version: 0.5.0
+Implementation-Vendor-Id: io.confluent
+Implementation-Vendor: Confluent, Inc.
+
+confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/connect-reporter-0.2.0.jar SHA-256 454e48f62fa6fe9f441535034ec0ed606c55c440cc7e891ec1e969b85378df33
+pom.properties io.confluent:connect-reporter:0.2.0
+Implementation-Title: connect-reporter
+Implementation-Version: 0.2.0
+Implementation-Vendor-Id: io.confluent
+Implementation-Vendor: Confluent, Inc.
+io/confluent/connect/reporter/ReporterAdminClient.class
+io/confluent/connect/reporter/ReporterConfig.class
+io/confluent/connect/reporter/Reporter.class
+
+confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/connect-licensing-extensions-0.9.35.jar SHA-256 b8461069d8eb80782a4abe61790a18e6442e3838f4aec8ab9f67b84e22b0125a
+pom.properties io.confluent:connect-licensing-extensions:0.9.35
+Implementation-Title: connect-licensing-extensions
+Implementation-Version: 0.9.35
+Implementation-Vendor-Id: io.confluent
+Implementation-Vendor: Confluent, Inc.
+
+confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/confluent-licensing-new-7.5.8-14-ce.jar SHA-256 3097bc5fcdbb38d66af52e6bedf149e2c8c4f36b8239387359fff253534ff4bf
+META-INF/services/org.apache.kafka.server.license.LicenseValidator -> io.confluent.license.validator.ConfluentLicenseValidator
+
+confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/confluent-serializers-new-7.5.8-14-ce.jar SHA-256 e6e350a243972a50a5c18fa57a9db8b99dc3d009facb0e250085c7c304a968f9

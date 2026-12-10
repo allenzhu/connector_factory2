@@ -3,50 +3,48 @@ work_item_id: pinecone-sink-connector-74a25ae360d3
 attempt_id: magic-0001
 stage: magic
 status: SUCCEEDED
-started_at: '2026-12-04T13:40:33.546451Z'
-finished_at: '2026-12-04T13:48:16.347072Z'
-summary: Pinecone Sink 1.1.1 的 Maven 工程已恢复并通过干净构建，13 个 Evaluate 基线场景已迁入。
+started_at: '2026-12-07T09:50:44.745892Z'
+finished_at: '2026-12-07T10:01:14.007616Z'
+summary: Pinecone Sink 1.1.1 的源码和必要私有工具已迁移，Maven 工程构建与分发检查通过，已迁入 13 个基线场景。
 outputs:
 - path: outputs/analysis/compatibility.yaml
-  sha256: 75fdcbd1a9d2d77bef3f658eee90aec85111a2789538643185779dc4a0729ee0
+  sha256: 609cfa57ce9c7b644a3b103631800a6f4c71781b5476fe1b62b6521e24bd4b7e
 - path: outputs/analysis/component-map.yaml
-  sha256: 7a0731091524bc15e00934478284823c74218950d45e7d3924b149acd6bb0281
+  sha256: c4a6a3ee15fd021082274d5692131856909e52c54159ab91a72b4d8d41480947
 - path: outputs/analysis/decompilation.yaml
-  sha256: 86788f20de0dce709447858af7d83d033ecc2115a47dc6d3948d3d6c3ef6938a
+  sha256: b986fee7a1d0ccd63ef69aa6a436577981e6dc80739d78d5169d6354ddf454c9
 - path: outputs/analysis/dependencies.yaml
-  sha256: ee76db745f5ecdd11e25691c2f73911fd83d5b864de80ac67c703dfb5323d491
+  sha256: 454d078d9276bec0e629569bbed5c19f45532b66ddc1f3230a18fff010d0cbbc
 - path: outputs/build-summary.yaml
-  sha256: 395e087672411e725959963494279f48d7bce101a2255faeedec9c0b05568587
+  sha256: addda4da40e8eb315b0de0af266d9210e2ba5e072326dd025c63a94f8cf68b12
 - path: outputs/e2e-migration.yaml
-  sha256: 2930cfd771c467590a826bc54ca882c51f1dde99a61ffc2cb6bb19919d6f2cf3
+  sha256: e21f2e6f9cdf6e86336def957f351ee88668968edc20ab773fd9619ba6893d04
 - path: outputs/magic-summary.yaml
-  sha256: dca3917c8f5f48c4658c2615abc1f06c400bffaae8c77244f512fd56512622e1
+  sha256: dcf016ca881d918761f1286d1ad827c5a62e5922c1163a0b8125818bcfbcaa52
 - path: outputs/project-fingerprint.txt
-  sha256: fca8ddcd292278f13c96b11c4b9bc4194f39c83168f24aced29e59102cf6b68b
+  sha256: c6d9ed3ec448da2d1bfb38e0a778c8b867e6528d5cd13c3c7d907cb12aa23f5d
 - path: outputs/project-manifest.yaml
-  sha256: 2dc9284d6a34e9f71f447eae4a1e0ab1d5f381b91ce1335c2b107dd1d394ce44
+  sha256: 11b24a79f374d04a55e7c3119a1b80a712c2a42adb830d6be667a5a4e78dbfcb
 evidence:
+- path: evidence/build/compile-check.log
 - path: evidence/build/distribution-contents.txt
-- path: evidence/build/formatting-postcheck.txt
+- path: evidence/build/format-check.txt
 - path: evidence/build/maven.log
-- path: evidence/build/openrewrite-first-pass.log
-- path: evidence/build/openrewrite-preflight.log
+- path: evidence/build/openrewrite-first-run.log
 - path: evidence/build/openrewrite.log
-- path: evidence/build/preflight-maven.log
-- path: evidence/build/rewrite-reactor-setup.log
 - path: evidence/build/rewrite.yml
-- path: evidence/compatibility/archive-entries.txt
-- path: evidence/decompilation/cfr.log
-- path: evidence/decompilation/helper-recovery.md
-- path: evidence/decompilation/private-helpers-verification.log
-- path: evidence/dependencies/maven-central.txt
-- path: evidence/dependencies/private-resolutions.txt
+- path: evidence/compatibility/jar-registration.txt
+- path: evidence/compatibility/jvm-smoke.log
+- path: evidence/compatibility/worker-provided.txt
+- path: evidence/decompilation/cfr.txt
+- path: evidence/decompilation/recovery.txt
+- path: evidence/dependencies/private-component-usage.txt
+- path: evidence/dependencies/public-artifact-digests.txt
+- path: evidence/dependencies/public-repository-probes.txt
+- path: evidence/dependencies/public-runtime-usage.txt
 - path: evidence/e2e/migration.txt
-- path: evidence/e2e/test-compilation.log
 - path: evidence/source-verification.yaml
-- path: evidence/static/original-license-dependencies.txt
-- path: evidence/static/original-plugin-jdeps.txt
-- path: evidence/static/plugin-artifact.txt
-- path: evidence/static/runtime-references.txt
+- path: evidence/static/component-metadata.txt
+- path: evidence/static/license-and-unused-components.txt
 issues: []
-project_fingerprint: 39c2f9730979941b233ca442bff433788f361ab9969488a200852ded1a003cf6
+project_fingerprint: 05aaf11ce8eb72b854a433c891b3b0784faa3af4e3c460dfc0d590aaf32849a3

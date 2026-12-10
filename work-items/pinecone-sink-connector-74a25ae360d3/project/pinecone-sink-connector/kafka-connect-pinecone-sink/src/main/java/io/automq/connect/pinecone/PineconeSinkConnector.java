@@ -12,12 +12,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class PineconeSinkConnector extends SinkConnector {
-    private static final Logger log = LoggerFactory.getLogger(PineconeSinkConnector.class);
+    private static final Logger LOG = LoggerFactory.getLogger(PineconeSinkConnector.class);
+
     private PineconeSinkConnectorConfig config;
 
     @Override
     public void start(Map<String, String> settings) {
-        log.info("Starting PineconeSinkConnector.");
+        LOG.info("Starting PineconeSinkConnector");
         config = new PineconeSinkConnectorConfig(settings);
     }
 
@@ -33,7 +34,7 @@ public class PineconeSinkConnector extends SinkConnector {
 
     @Override
     public void stop() {
-        log.info("Stopping PineconeSinkConnector.");
+        LOG.info("Stopping PineconeSinkConnector");
     }
 
     @Override

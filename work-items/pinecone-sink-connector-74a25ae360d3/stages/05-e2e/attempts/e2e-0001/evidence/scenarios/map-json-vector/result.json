@@ -1,4 +1,41 @@
 {
+  "detail" : {
+    "sent_header" : "baseline-header",
+    "input" : {
+      "id" : "vector-a",
+      "values" : [ 0.25, -0.5 ],
+      "metadata" : {
+        "category" : "sample"
+      }
+    },
+    "key" : "ignored-key"
+  },
+  "grpc_calls" : [ {
+    "received_at" : "2026-12-07T10:10:08.715423Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "vector-a",
+        "values" : [ 0.25, -0.5 ],
+        "metadata" : {
+          "category" : "sample"
+        }
+      } ],
+      "namespace" : "map-json-vector"
+    },
+    "status" : "OK",
+    "completed_at" : "2026-12-07T10:10:08.715515Z",
+    "sequence" : 1
+  } ],
+  "external_vectors" : {
+    "vector-a" : {
+      "id" : "vector-a",
+      "values" : [ 0.25, -0.5 ],
+      "metadata" : {
+        "category" : "sample"
+      }
+    }
+  },
   "connect_status" : {
     "name" : "map-json-vector",
     "connector" : {
@@ -11,42 +48,5 @@
       "worker_id" : "connect:8083"
     } ],
     "type" : "sink"
-  },
-  "external_vectors" : {
-    "vector-a" : {
-      "id" : "vector-a",
-      "values" : [ 0.25, -0.5 ],
-      "metadata" : {
-        "category" : "sample"
-      }
-    }
-  },
-  "grpc_calls" : [ {
-    "sequence" : 1,
-    "completed_at" : "2026-12-04T13:54:17.317656Z",
-    "status" : "OK",
-    "request" : {
-      "vectors" : [ {
-        "id" : "vector-a",
-        "values" : [ 0.25, -0.5 ],
-        "metadata" : {
-          "category" : "sample"
-        }
-      } ],
-      "namespace" : "map-json-vector"
-    },
-    "authenticated" : true,
-    "received_at" : "2026-12-04T13:54:17.317568Z"
-  } ],
-  "detail" : {
-    "key" : "ignored-key",
-    "input" : {
-      "id" : "vector-a",
-      "values" : [ 0.25, -0.5 ],
-      "metadata" : {
-        "category" : "sample"
-      }
-    },
-    "sent_header" : "baseline-header"
   }
 }

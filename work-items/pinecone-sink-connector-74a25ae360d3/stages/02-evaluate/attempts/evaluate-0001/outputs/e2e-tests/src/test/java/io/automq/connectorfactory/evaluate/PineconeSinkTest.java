@@ -99,7 +99,9 @@ class PineconeSinkTest {
     Testcontainers.exposeHostPorts(fixture.port(), azure.port());
     network = Network.newNetwork();
     kafka = new KafkaContainer(DockerImageName.parse(KAFKA_IMAGE))
-        .withNetwork(network).withNetworkAliases("kafka").withListener("kafka:19092");
+        .withNetwork(network).withNetworkAliases("kafka").withListener("kafka:19092")
+        .withEnv("KAFKA_LOG_DIRS", "/tmp/kafka-logs")
+        .withTmpFs(Map.of("/tmp/kafka-logs", "rw,size=2g,mode=1777"));
     kafka.start();
     Path probe = temporary.resolve("JmxProbe.class");
     try (var code = JmxProbe.class.getResourceAsStream("JmxProbe.class")) {

@@ -1,40 +1,4 @@
 {
-  "grpc_calls" : [ {
-    "status" : "UNAVAILABLE",
-    "completed_at" : "2026-12-04T13:39:19.959920Z",
-    "sequence" : 18,
-    "received_at" : "2026-12-04T13:39:19.959895Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "failed-then-stored",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "endpoint-recovery"
-    }
-  }, {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:39:20.644191Z",
-    "sequence" : 19,
-    "received_at" : "2026-12-04T13:39:20.644175Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "failed-then-stored",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "endpoint-recovery"
-    }
-  } ],
-  "external_vectors" : {
-    "failed-then-stored" : {
-      "id" : "failed-then-stored",
-      "values" : [ 1.0, 0.0 ],
-      "metadata" : { }
-    }
-  },
   "connect_status" : {
     "name" : "endpoint-recovery",
     "connector" : {
@@ -48,6 +12,42 @@
     } ],
     "type" : "sink"
   },
+  "external_vectors" : {
+    "failed-then-stored" : {
+      "id" : "failed-then-stored",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 18,
+    "completed_at" : "2026-12-07T09:48:48.288610Z",
+    "status" : "UNAVAILABLE",
+    "request" : {
+      "vectors" : [ {
+        "id" : "failed-then-stored",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "endpoint-recovery"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:48.288596Z"
+  }, {
+    "sequence" : 19,
+    "completed_at" : "2026-12-07T09:48:48.967062Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "failed-then-stored",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "endpoint-recovery"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:48.967049Z"
+  } ],
   "detail" : {
     "before_restart" : {
       "name" : "endpoint-recovery",
@@ -63,6 +63,6 @@
       } ],
       "type" : "sink"
     },
-    "restart_requested_at" : "2026-12-04T13:39:20.575556Z"
+    "restart_requested_at" : "2026-12-07T09:48:48.917231Z"
   }
 }
