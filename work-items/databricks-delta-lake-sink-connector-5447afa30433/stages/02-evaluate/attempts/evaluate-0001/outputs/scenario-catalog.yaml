@@ -1,0 +1,181 @@
+schema_version: 1
+scenarios:
+- id: delta-record-mapping
+  dimension: data_mapping
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需核对 Kafka schema 与目标 Delta 表字段及空值。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-task-assignment
+  dimension: task_assignment
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需让 Task 保持运行并观测多分区分派。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-offset-recovery
+  dimension: offset_recovery
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需比对写入后重启前后的 offset 与表数据。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-delivery-ordering
+  dimension: delivery_ordering
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需对比目标表及 S3 暂存文件中的交付、顺序和重复。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-live-retry-dlq
+  dimension: error_retry_dlq
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需在实际 COPY INTO 中注入故障并观察重试和 DLQ。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-batching-backpressure
+  dimension: batching_backpressure
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需加入数据及下游延迟，观测轮转、批次和积压。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-schema-evolution
+  dimension: schema_evolution
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需核验自动建表及 schema 变化反映到 Delta 的结果。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-runtime-metrics
+  dimension: observability_operations
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 运行中与负载相关的指标变化待采集。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-external-recovery
+  dimension: external_system_recovery
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需观察可成功提交的外部服务中断及恢复。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-worker-recovery
+  dimension: connect_worker_recovery
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需在持续写入中重启 worker 并验证恢复。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-kafka-recovery
+  dimension: kafka_recovery
+  status: BLOCKED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 需在任务进行端到端写入时故障注入 Kafka 并验证恢复。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/environment/staging.json
+  - evidence/environment/connect.log
+  blocker:
+    reason: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过 runner
+      的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet 读取及
+      Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+    disposition: NEEDS_HUMAN
+- id: delta-invalid-address
+  dimension: observability_operations
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 原包配置校验报告非法 Databricks 主机名及路径。
+  evidence:
+  - evidence/scenarios/delta-invalid-address.json
+  - evidence/environment/plugin-discovery.json
+  expected: HTTP 200 且两字段分别有验证错误。
+  actual: HTTP 200 且两字段均有错误。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+- id: delta-jdbc-local-boundary
+  dimension: error_retry_dlq
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: Task 对隔离的 JDBC 拒绝探针按预期报告连接错误。
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/scenarios/delta-jdbc-local-boundary-timeline.json
+  - evidence/environment/connect.log
+  - evidence/environment/staging.json
+  - evidence/environment/s3-fixture.log
+  expected: Connector 为 RUNNING，Task 为 FAILED，并指出 Databricks JDBC 会话打开失败。
+  actual: Connector 状态 RUNNING，Task 状态 FAILED。Task 到达 JDBC 会话打开点，由容器内回环地址拒绝连接。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java

@@ -1,0 +1,48 @@
+schema_version: 1
+dimensions:
+- id: data_mapping
+  assessment: 目标 Delta 实际 3 行，id、message 与 partition 全部匹配。
+  scenario_ids:
+  - delta-initial-write
+- id: task_assignment
+  assessment: Task 0 和 Task 1 为 RUNNING，两个消费成员分别持有分区 0 和 1。
+  scenario_ids:
+  - delta-task-assignment
+- id: offset_recovery
+  assessment: 目标 Delta 为 4 行。重启前 分区 0 为 2、分区 1 为 1，重启后 分区 0 为 3、分区 1 为 1。
+  scenario_ids:
+  - delta-offset-recovery
+- id: delivery_ordering
+  assessment: 实际暂存文件中，分区 0 的读出顺序为 101、102，分区 1 为 201。
+  scenario_ids:
+  - delta-delivery-ordering
+- id: error_retry_dlq
+  assessment: 观测到提交前错误及重试后的真实 Delta 事务，目标表 5 行，分区 0 为 4、分区 1 为 1。
+  scenario_ids:
+  - delta-error-retry
+- id: batching_backpressure
+  assessment: 延迟期间 分区 0 为 5、分区 1 为 1，排空后 分区 0 为 8、分区 1 为 1，Delta 目标行数由 6 增至 9。
+  scenario_ids:
+  - delta-batching-backpressure
+- id: schema_evolution
+  assessment: 观测到 COPY SQL 沿用无 mergeSchema 的原版形式，端点拒绝 extra，受影响 Task 变为 FAILED。真实
+    Delta 表保持原 schema 和 11 行。
+  scenario_ids:
+  - delta-schema-evolution
+  - delta-schema-offset-safety
+- id: observability_operations
+  assessment: 配置校验返回 HTTP 200，两个预期配置键均含错误。监控依据另见指标分析。 自定义日志及 JMX 已记录在 outputs/analysis/metrics-analysis.md。
+  scenario_ids:
+  - delta-invalid-address
+- id: external_system_recovery
+  assessment: 观察到 COPY 提交后错误及至少一次已加载文件跳过。目标表 6 行，分区 0 为 5、分区 1 为 1。
+  scenario_ids:
+  - delta-external-recovery
+- id: connect_worker_recovery
+  assessment: 新容器接管并生成 Delta 第 10 行。替换前 分区 0 为 8、分区 1 为 1，替换后 分区 0 为 8、分区 1 为 2。
+  scenario_ids:
+  - delta-worker-recovery
+- id: kafka_recovery
+  assessment: 目标表增加到 11 行。暂停前 分区 0 为 8、分区 1 为 2，恢复后 分区 0 为 8、分区 1 为 3。
+  scenario_ids:
+  - delta-kafka-recovery

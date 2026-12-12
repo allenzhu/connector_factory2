@@ -1,0 +1,56 @@
+schema_version: 1
+source_zip_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+scenarios:
+- scenario_id: delta-invalid-address
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration:
+    delta.lake.host.name: localhost
+    delta.lake.http.path: /bad-path
+  evidence:
+  - evidence/scenarios/delta-invalid-address.json
+  - evidence/environment/plugin-discovery.json
+  environment:
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    runtime_profile: original
+    external_system: LocalStack 4.8.1 与回环 JDBC 拒绝探针
+  initial_data: 空 Kafka topic，无表数据。
+  operations:
+  - 通过 Connect REST 校验非法的主机名与路径。
+  fault_injection: []
+  expected: HTTP 200 且两字段分别有验证错误。
+  normalization_rules: []
+  tolerance: 按固定字段和状态比较。
+  actual: HTTP 200 且两字段均有错误。
+- scenario_id: delta-jdbc-local-boundary
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration:
+    tasks.max: '1'
+    delta.lake.host.name: delta-probe.cloud.databricks.com
+    store.url: http://staging:4566
+    staging.bucket.name: delta-probe-bucket
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/scenarios/delta-jdbc-local-boundary-timeline.json
+  - evidence/environment/connect.log
+  - evidence/environment/staging.json
+  - evidence/environment/s3-fixture.log
+  environment:
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    runtime_profile: original
+    external_system: LocalStack 4.8.1 与回环 JDBC 拒绝探针
+  initial_data: 空 Kafka topic，无表数据。
+  operations:
+  - 创建 staging bucket 与测试 topic。
+  - 提交 Connector 配置并采集状态。
+  fault_injection:
+  - 将 JDBC 主机名映射到 Connect 容器内无 443/TCP 监听的 127.0.0.1。
+  expected: Connector 为 RUNNING，Task 为 FAILED，并指出 Databricks JDBC 会话打开失败。
+  normalization_rules: []
+  tolerance: 按固定字段和状态比较。
+  actual: Connector 状态 RUNNING，Task 状态 FAILED。Task 到达 JDBC 会话打开点，由容器内回环地址拒绝连接。

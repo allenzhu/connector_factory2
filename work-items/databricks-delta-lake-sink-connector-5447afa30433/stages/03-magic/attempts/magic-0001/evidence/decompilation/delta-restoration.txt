@@ -1,0 +1,7 @@
+从 kafka-connect-databricks-delta-lake-1.1.0.jar 恢复 Delta Connector、Task、配置、S3 桥接及重试工具。
+CFR 0.152，JDK 17 javap。解析 classpath 包含原 ZIP lib、Connect API 和 Kafka clients。
+根据字节码恢复遗失的泛型和类型，保留原 SQL、端口、Thrift、Driver 发现和旧 JVM 路径。
+原 Connector 许可调用集中在 start 和 ConfigDef，版本工具只提供版本。改写工程自行提供版本和业务配置。
+驱动或凭据提供方出错时保留异常栈、原因链和抑制异常，省略未经允许的消息文本。
+JDBC 3.4.5 公开构件经 SHA-1 核对与原包一致。连接器和暂存版本资源保留原值。
+Connect ServiceLoader 直接使用迁移后的 SinkConnector 类。

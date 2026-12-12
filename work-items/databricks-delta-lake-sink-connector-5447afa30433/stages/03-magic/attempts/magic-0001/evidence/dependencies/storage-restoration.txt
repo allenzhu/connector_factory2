@@ -1,0 +1,49 @@
+从工作项原 ZIP 的私有 11.2.42 存储组件恢复源码。原生工具或测试类和重定位第三方字节码没有进入工程。
+恢复工具：CFR 0.152，使用原 ZIP 中的依赖作为解析类路径。从四个原组件筛选 io/confluent/connect/storage 下的生产类。
+包迁移：io.confluent.connect.storage -> io.automq.connect.storage。
+独立 Maven 工件：io.automq:kafka-connect-storage-core:11.2.42。
+共 29 个顶层源码文件。以下文件按原始 JAR 分组；内部类会编译回对应源文件。
+
+kafka-connect-storage-common-11.2.42.jar
+  io/confluent/connect/storage/common/ComposableConfig.class -> src/main/java/io/automq/connect/storage/common/ComposableConfig.java
+  io/confluent/connect/storage/common/GenericRecommender.class -> src/main/java/io/automq/connect/storage/common/GenericRecommender.java
+  io/confluent/connect/storage/common/ParentValueRecommender.class -> src/main/java/io/automq/connect/storage/common/ParentValueRecommender.java
+  io/confluent/connect/storage/common/SchemaGenerator.class -> src/main/java/io/automq/connect/storage/common/SchemaGenerator.java
+  io/confluent/connect/storage/common/StorageCommonConfig.class -> src/main/java/io/automq/connect/storage/common/StorageCommonConfig.java
+  io/confluent/connect/storage/common/util/StringUtils.class -> src/main/java/io/automq/connect/storage/common/util/StringUtils.java
+
+kafka-connect-storage-core-11.2.42.jar
+  io/confluent/connect/storage/Storage.class -> src/main/java/io/automq/connect/storage/Storage.java
+  io/confluent/connect/storage/StorageFactory.class -> src/main/java/io/automq/connect/storage/StorageFactory.java
+  io/confluent/connect/storage/StorageSinkConnectorConfig.class -> src/main/java/io/automq/connect/storage/StorageSinkConnectorConfig.java
+  io/confluent/connect/storage/schema/SchemaCompatibility.class -> src/main/java/io/automq/connect/storage/schema/SchemaCompatibility.java
+  io/confluent/connect/storage/schema/SchemaCompatibilityResult.class -> src/main/java/io/automq/connect/storage/schema/SchemaCompatibilityResult.java
+  io/confluent/connect/storage/schema/SchemaIncompatibilityType.class -> src/main/java/io/automq/connect/storage/schema/SchemaIncompatibilityType.java
+  io/confluent/connect/storage/schema/SchemaProjector.class -> src/main/java/io/automq/connect/storage/schema/SchemaProjector.java
+  io/confluent/connect/storage/schema/StorageSchemaCompatibility.class -> src/main/java/io/automq/connect/storage/schema/StorageSchemaCompatibility.java
+  io/confluent/connect/storage/util/DataUtils.class -> src/main/java/io/automq/connect/storage/util/DataUtils.java
+  io/confluent/connect/storage/util/DateTimeUtils.class -> src/main/java/io/automq/connect/storage/util/DateTimeUtils.java
+
+kafka-connect-storage-format-11.2.42.jar
+  io/confluent/connect/storage/format/Format.class -> src/main/java/io/automq/connect/storage/format/Format.java
+  io/confluent/connect/storage/format/RecordWriter.class -> src/main/java/io/automq/connect/storage/format/RecordWriter.java
+  io/confluent/connect/storage/format/RecordWriterProvider.class -> src/main/java/io/automq/connect/storage/format/RecordWriterProvider.java
+  io/confluent/connect/storage/format/SchemaFileReader.class -> src/main/java/io/automq/connect/storage/format/SchemaFileReader.java
+
+kafka-connect-storage-partitioner-11.2.42.jar
+  io/confluent/connect/storage/errors/PartitionException.class -> src/main/java/io/automq/connect/storage/errors/PartitionException.java
+  io/confluent/connect/storage/partitioner/DailyPartitioner.class -> src/main/java/io/automq/connect/storage/partitioner/DailyPartitioner.java
+  io/confluent/connect/storage/partitioner/DefaultPartitioner.class -> src/main/java/io/automq/connect/storage/partitioner/DefaultPartitioner.java
+  io/confluent/connect/storage/partitioner/FieldPartitioner.class -> src/main/java/io/automq/connect/storage/partitioner/FieldPartitioner.java
+  io/confluent/connect/storage/partitioner/HourlyPartitioner.class -> src/main/java/io/automq/connect/storage/partitioner/HourlyPartitioner.java
+  io/confluent/connect/storage/partitioner/Partitioner.class -> src/main/java/io/automq/connect/storage/partitioner/Partitioner.java
+  io/confluent/connect/storage/partitioner/PartitionerConfig.class -> src/main/java/io/automq/connect/storage/partitioner/PartitionerConfig.java
+  io/confluent/connect/storage/partitioner/TimeBasedPartitioner.class -> src/main/java/io/automq/connect/storage/partitioner/TimeBasedPartitioner.java
+  io/confluent/connect/storage/partitioner/TimestampExtractor.class -> src/main/java/io/automq/connect/storage/partitioner/TimestampExtractor.java
+
+编译修正：恢复 CFR 遗失的泛型和反射类型转换，明确 Long 配置默认值，
+并以 String.join 复现 Kafka 3.9.1 已移除的 Utils.join 的字段分隔行为。
+原版仅将 Hive schema generator 作为可选反射目标，且原 ZIP 无这两个目标实现；
+包迁移保留同结构的可选目标，S3 写入路径没有调用 partitionFields()。
+依赖使用公共 Avro data 7.7.11、Avro 1.12.1、Joda-Time 2.15.0；Kafka 和 SLF4J 来自 worker。
+独立临时项目运行了 mvn -B clean package -DskipTests，实际命令与结果见 storage-maven.log。

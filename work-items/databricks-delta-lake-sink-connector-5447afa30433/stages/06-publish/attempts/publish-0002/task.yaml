@@ -1,0 +1,46 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: publish-0002
+stage: publish
+created_at: '2026-12-12T03:37:55.852569Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:delta-20261212T113721-b72fc4
+  stage: publish
+  attempt_id: publish-0002
+skill:
+  name: connector-publish
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/06-publish/attempts/publish-0002
+inputs:
+  connector_name: databricks-delta-lake-sink-connector
+  version: 1.1.0
+  source_zip_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+  evaluate_attempt: evaluate-0002
+  e2e_attempt: e2e-0002
+  e2e_task: stages/05-e2e/attempts/e2e-0002/task.yaml
+  e2e_result: stages/05-e2e/attempts/e2e-0002/result.yaml
+  tested_artifact: stages/05-e2e/attempts/e2e-0002/outputs/tested-artifact.zip
+  tested_artifact_checksum: stages/05-e2e/attempts/e2e-0002/outputs/tested-artifact.zip.sha256
+  project_root: project/databricks-delta-lake-sink-connector
+  e2e_project_fingerprint: c73b9430df16ec324e7f479ea7978cb741a7af29dc2f8398b7f6a0ceab3cd841
+  release_directory: releases/databricks-delta-lake-sink-connector
+  github_owner: allenzhu
+  github_repository: allenzhu/databricks-delta-lake-sink-connector
+  github_base_branch: main
+  github_visibility: private
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+prerequisites:
+- stage: e2e
+  attempt_id: e2e-0002
+  result: stages/05-e2e/attempts/e2e-0002/result.yaml
+runtime:
+  project_writable: false
+  rebuild_performed: false
+  release_strategy: replace_with_latest_e2e_artifact
+  github_publish_requested: true
+  github_write_authorized: true

@@ -1,0 +1,101 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --< io.automq.connectorfactory.evaluate:databricks-delta-lake-sink-e2e >--
+[INFO] Building databricks-delta-lake-sink-e2e 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ databricks-delta-lake-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ databricks-delta-lake-sink-e2e ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ databricks-delta-lake-sink-e2e ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ databricks-delta-lake-sink-e2e ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ databricks-delta-lake-sink-e2e ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.automq.connectorfactory.evaluate.DeltaSinkProbeTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: Failed to load class "org.slf4j.impl.StaticMDCBinder".
+SLF4J: Defaulting to no-operation MDCAdapter implementation.
+SLF4J: See http://www.slf4j.org/codes.html#no_static_mdc_binder for further details.
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 14.01 s <<< FAILURE! -- in io.automq.connectorfactory.evaluate.DeltaSinkProbeTest
+[ERROR] io.automq.connectorfactory.evaluate.DeltaSinkProbeTest -- Time elapsed: 14.01 s <<< ERROR!
+org.testcontainers.containers.ContainerLaunchException: Container startup failed for image confluentinc/cp-kafka-connect:7.9.6
+	at org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:351)
+	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:322)
+	at io.automq.connectorfactory.evaluate.DeltaSinkProbeTest.start(DeltaSinkProbeTest.java:87)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	Suppressed: java.io.IOException: Evaluate resource cleanup failed
+		at io.automq.connectorfactory.evaluate.DeltaSinkProbeTest.stop(DeltaSinkProbeTest.java:212)
+		at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+		at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+		at java.base/java.util.Collections$UnmodifiableCollection.forEach(Collections.java:1092)
+		... 1 more
+		Suppressed: java.io.IOException: Test network remains: 9043da71b2c14b699ebcc3822cef84d88f065ac4d90bbc780981246dd6efa63c
+			at io.automq.connectorfactory.evaluate.DeltaSinkProbeTest.lambda$stop$3(DeltaSinkProbeTest.java:195)
+			at io.automq.connectorfactory.evaluate.DeltaSinkProbeTest.cleanupStep(DeltaSinkProbeTest.java:330)
+			at io.automq.connectorfactory.evaluate.DeltaSinkProbeTest.stop(DeltaSinkProbeTest.java:190)
+			... 4 more
+Caused by: org.rnorth.ducttape.RetryCountExceededException: Retry limit hit with exception
+	at org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:88)
+	at org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:336)
+	... 4 more
+Caused by: org.testcontainers.containers.ContainerLaunchException: Could not create/start container
+	at org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:556)
+	at org.testcontainers.containers.GenericContainer.lambda$doStart$0(GenericContainer.java:346)
+	at org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:81)
+	... 5 more
+Caused by: com.github.dockerjava.api.exception.InternalServerErrorException: Status 500: {"message":"write /opt/plugins/delta/confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/curator-client-5.2.0.jar: no space left on device"}
+
+	at org.testcontainers.shaded.com.github.dockerjava.core.DefaultInvocationBuilder.execute(DefaultInvocationBuilder.java:247)
+	at org.testcontainers.shaded.com.github.dockerjava.core.DefaultInvocationBuilder.put(DefaultInvocationBuilder.java:223)
+	at org.testcontainers.shaded.com.github.dockerjava.core.exec.CopyArchiveToContainerCmdExec.execute(CopyArchiveToContainerCmdExec.java:34)
+	at org.testcontainers.shaded.com.github.dockerjava.core.exec.CopyArchiveToContainerCmdExec.execute(CopyArchiveToContainerCmdExec.java:13)
+	at org.testcontainers.shaded.com.github.dockerjava.core.exec.AbstrSyncDockerCmdExec.exec(AbstrSyncDockerCmdExec.java:21)
+	at org.testcontainers.shaded.com.github.dockerjava.core.command.AbstrDockerCmd.exec(AbstrDockerCmd.java:33)
+	at org.testcontainers.shaded.com.github.dockerjava.core.command.CopyArchiveToContainerCmdImpl.exec(CopyArchiveToContainerCmdImpl.java:162)
+	at org.testcontainers.containers.ContainerState.copyFileToContainer(ContainerState.java:370)
+	at org.testcontainers.containers.ContainerState.copyFileToContainer(ContainerState.java:331)
+	at java.base/java.util.LinkedHashMap.forEach(LinkedHashMap.java:721)
+	at org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:433)
+	... 7 more
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Errors: 
+[ERROR]   DeltaSinkProbeTest.start:87 ? ContainerLaunch Container startup failed for image confluentinc/cp-kafka-connect:7.9.6
+[INFO] 
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16.186 s
+[INFO] Finished at: 2026-12-10T16:07:34+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project databricks-delta-lake-sink-e2e: 
+[ERROR] 
+[ERROR] See /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

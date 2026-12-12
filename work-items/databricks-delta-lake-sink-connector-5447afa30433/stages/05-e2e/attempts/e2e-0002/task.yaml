@@ -1,0 +1,66 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: e2e-0002
+stage: e2e
+created_at: '2026-12-10T15:50:14.590635Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:delta-20261210T230609-9a6b33
+  stage: e2e
+  attempt_id: e2e-0002
+skill:
+  name: connector-e2e
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/05-e2e/attempts/e2e-0002
+inputs:
+  magic_attempt: magic-0001
+  magic_result: stages/03-magic/attempts/magic-0001/result.yaml
+  magic_outputs:
+    project_manifest: stages/03-magic/attempts/magic-0001/outputs/project-manifest.yaml
+    e2e_migration: stages/03-magic/attempts/magic-0001/outputs/e2e-migration.yaml
+    build_summary: stages/03-magic/attempts/magic-0001/outputs/build-summary.yaml
+    project_fingerprint: stages/03-magic/attempts/magic-0001/outputs/project-fingerprint.txt
+  evaluate_attempt: evaluate-0002
+  evaluate_baseline: stages/02-evaluate/attempts/evaluate-0002/outputs/behavior-baseline.yaml
+  evaluate_outputs:
+    behavior_baseline: stages/02-evaluate/attempts/evaluate-0002/outputs/behavior-baseline.yaml
+    normalization_rules: stages/02-evaluate/attempts/evaluate-0002/outputs/normalization-rules.yaml
+    scenario_catalog: stages/02-evaluate/attempts/evaluate-0002/outputs/scenario-catalog.yaml
+    dimension_assessment: stages/02-evaluate/attempts/evaluate-0002/outputs/dimension-assessment.yaml
+  baseline_source_zip_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+  baseline_scenario_ids:
+  - delta-batching-backpressure
+  - delta-delivery-ordering
+  - delta-error-retry
+  - delta-external-recovery
+  - delta-initial-write
+  - delta-invalid-address
+  - delta-kafka-recovery
+  - delta-offset-recovery
+  - delta-schema-evolution
+  - delta-task-assignment
+  - delta-worker-recovery
+  project_root: project/databricks-delta-lake-sink-connector
+  project_fingerprint_before: c73b9430df16ec324e7f479ea7978cb741a7af29dc2f8398b7f6a0ceab3cd841
+  e2e_tests_path: e2e-tests
+  distribution_path: distribution
+  optimize_attempt: optimize-0002
+  optimize_result: stages/04-optimize/attempts/optimize-0002/result.yaml
+  optimize_project_fingerprint: c73b9430df16ec324e7f479ea7978cb741a7af29dc2f8398b7f6a0ceab3cd841
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+prerequisites:
+- stage: magic
+  attempt_id: magic-0001
+  result: stages/03-magic/attempts/magic-0001/result.yaml
+runtime:
+  java_version: '17'
+  maven_required: true
+  docker_required: true
+  project_writable: false
+  runtime_profile: rewritten
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1

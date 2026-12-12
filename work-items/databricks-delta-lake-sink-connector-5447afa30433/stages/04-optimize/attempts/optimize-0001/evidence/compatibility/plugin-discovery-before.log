@@ -1,0 +1,18 @@
++ javac --release 17 -cp <Connect 3.9.1 API/runtime/clients> -d <private classes> evidence/compatibility/DistributionProbe.java
+Compile exit code: 0
++ docker image inspect apache/kafka:3.9.1
+sha256:793ff1e5c750c9f8723804161c211a75bcc011b7b18fa951dd514bd7646e4aaa arm64
++ docker run --rm --name delta-optimize-probe-4i7nM0op --network none --mount type=bind,source=<private probe copy>,target=/probe,readonly --entrypoint java apache/kafka:3.9.1 -cp /probe/classes:/opt/kafka/libs/* DistributionProbe /probe/plugins
+log4j:WARN No appenders could be found for logger (org.apache.kafka.common.internals.CompositeStrategy).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+partitioner.class=io.automq.connect.storage.partitioner.DefaultPartitioner
+format.class=io.automq.connect.s3.shaded.format.parquet.ParquetFormat
+storage.class=io.automq.connect.s3.shaded.storage.S3Storage
+Apache Kafka version: 3.9.1
+Connector: io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector@1.1.0
+Task: io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask@1.1.0
+Loader: PluginClassLoader{pluginLocation=file:/probe/plugins/delta-sink/}
+Direct ServiceLoader, positive/negative validation, task factory, JDBC provider and version resource passed
+Task was instantiated without contacting a warehouse or S3.
+Runtime exit code: 0

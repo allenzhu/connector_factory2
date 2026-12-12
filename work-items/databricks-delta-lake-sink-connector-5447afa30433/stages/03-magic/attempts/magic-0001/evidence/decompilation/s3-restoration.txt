@@ -1,0 +1,20 @@
+源归档组件
+kafka-connect-databricks-delta-lake-1.1.0.jar
+原命名空间 io.confluent.connect.s3.shaded，迁移至 io.automq.connect.s3.shaded。
+jar tf 核实 36 个顶层类，含内部类的 class 条目总计 73 个。
+36 个顶层类均已恢复，内部类由对应源文件重新编译；未保留打包字节码。
+保留 Parquet、Avro、JSON、ByteArray 格式及 S3 客户端、任务、分区、配置能力。
+
+恢复工具
+CFR 0.152，配合 JDK 17 javac / javap。
+java -jar <CFR 0.152> <runtime/jars/kafka-connect-databricks-delta-lake-1.1.0.jar> --extraclasspath <runtime jars plus Kafka Connect 3.9.1 API/runtime/client and Confluent common-utils 7.9.6> --outputdir <runtime/s3-work/cfr> --comments false --silent true
+javap -cp <original plugin jar> -p -c io.confluent.connect.s3.shaded.TopicPartitionWriter
+javap 核对当前分区已见过 schema 且新旧 schema 空值状态 XOR 的旋转条件；源文件修正 CFR 错误产生的未初始化布尔变量。
+其他修正为泛型擦除还原、整数装箱表达式和日志传入 Throwable，从原字面量拆分 Java 编译期字符串常量，内容保持不变。
+
+独立编译
+JDK 17 javac --release 17 -cp <runtime source dependencies + Apache Kafka 3.9.1 API/runtime/client/json + Confluent common-utils and schema converter> -d <runtime/s3-work/bin> @<runtime/s3-work/sources>
+修复后完整 javac 退出码 0，只有弃用和未经检查的类型告警。
+独立诊断使用临时原版 storage 依赖；随后已将该内部依赖引用一并迁移至 io.automq.connect.storage，由最终 Maven 构建联合验证。
+公开依赖保留原包名：io.confluent.common.utils、io.confluent.connect.avro、io.confluent.kafka.serializers。
+运行时 S3 Version 读取 /kafka-connect-s3-version.properties，原归档值为 10.6.18。

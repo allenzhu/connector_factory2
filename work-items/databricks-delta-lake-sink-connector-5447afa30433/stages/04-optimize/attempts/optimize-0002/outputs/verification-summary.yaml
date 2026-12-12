@@ -1,0 +1,82 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+checks:
+- id: clean_build
+  status: PASSED
+  method: mvn -B -ntp clean verify -DskipTests
+  exit_code: 0
+  summary: Maven reactor 干净构建通过，包含测试源码编译和 ZIP 组装。
+  evidence:
+  - evidence/build/maven-clean-verify.log
+- id: dependency_convergence
+  status: PASSED
+  method: mvn -B -ntp org.apache.maven.plugins:maven-dependency-plugin:3.7.0:tree
+    -Dscope=runtime -Dverbose=false and uv run python -B evidence/compatibility/run-distribution-checks.py
+    <verified ZIP> <runtime dependency tree> <assembly XML>
+  exit_code: 0
+  summary: ZIP 中 117 个 JAR 与解析所得 117 个运行时坐标逐项一致。
+  evidence:
+  - evidence/build/dependency-tree.log
+  - evidence/distribution/dependency-zip-match.txt
+- id: formatting
+  status: PASSED
+  method: uv run python -B evidence/static/audit-sources.py format <project> <Magic
+    outputs>
+  exit_code: 0
+  summary: 76 个 Java 文件符合已冻结的格式规则，最长 119 列。
+  evidence:
+  - evidence/static/audit-sources.py
+  - evidence/static/format-audit.log
+- id: unit_tests
+  status: PASSED
+  method: uv run python -B evidence/tests/run-partitioner-probe.py <verified ZIP>
+    <probe Java source> <log>
+  exit_code: 0
+  summary: 旧 ZIP 重现类型转换异常，修复后相同探针的 12 项断言全部通过。
+  evidence:
+  - evidence/tests/PartitionerRegression.java
+  - evidence/tests/run-partitioner-probe.py
+  - evidence/tests/partitioner-before.log
+  - evidence/tests/partitioner-after.log
+- id: static_analysis
+  status: PASSED
+  method: uv run python -B evidence/static/audit-sources.py static <project> <Magic
+    outputs> and SpotBugs 4.9.8.3
+  exit_code: 0
+  summary: 迁移引用、ServiceLoader 和异常日志通过审计，SpotBugs 无高优先级发现或分析错误。
+  evidence:
+  - evidence/static/static-audit.log
+  - evidence/static/spotbugs.log
+  - evidence/static/spotbugs-summary.txt
+  - evidence/static/run-spotbugs.py
+- id: dynamic_loading
+  status: PASSED
+  method: uv run python -B evidence/compatibility/run-distribution-checks.py <verified
+    ZIP> <runtime dependency tree> <assembly XML> with Docker Apache Kafka Connect
+    3.9.1 PluginClassLoader
+  exit_code: 0
+  summary: 隔离插件类加载器发现迁移入口，默认分区器可构造并编码 partition=1。
+  evidence:
+  - evidence/compatibility/plugin-discovery.log
+  - evidence/compatibility/DistributionProbe.java
+  - evidence/compatibility/run-distribution-checks.py
+  - evidence/compatibility/probe-cleanup.txt
+- id: distribution
+  status: PASSED
+  method: uv run python -B evidence/compatibility/run-distribution-checks.py <verified
+    ZIP> <runtime dependency tree> <assembly XML> and mvn -B -ntp clean
+  exit_code: 0
+  summary: ZIP 完整性、运行时清单和类重叠基线验证通过，已删除 ZIP 和目标目录。
+  evidence:
+  - evidence/distribution/zip-listing.txt
+  - evidence/distribution/dependency-zip-match.txt
+  - evidence/build/maven-cleanup.log
+distribution:
+  path: distribution/target/databricks-delta-lake-sink-connector-1.1.0.zip
+  sha256: 1ecfcc9b8c220f132c00277d274a93fcc819dbfb8dc7335540397852a20d85c8
+  retained: false
+  cleaned: true
+  evidence:
+  - evidence/distribution/zip-listing.txt
+  - evidence/build/maven-cleanup.log

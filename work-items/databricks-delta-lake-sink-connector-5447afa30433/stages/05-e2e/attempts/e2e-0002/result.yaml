@@ -1,0 +1,79 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: e2e-0002
+stage: e2e
+status: SUCCEEDED
+started_at: '2026-12-10T15:50:14.590635Z'
+finished_at: '2026-12-10T15:54:03.283895Z'
+summary: 改写分发包在 Apache Kafka 和 Kafka Connect 3.9.1 上通过全部 11 个冻结行为场景。
+outputs:
+- path: outputs/issues.yaml
+  sha256: 8087a6f16b334ea7ec64ddada3eaf81bc4e31663998dc773c5ff0ecc7e4bef02
+- path: outputs/project-fingerprint.txt
+  sha256: 62fdab5457cdc791d0f38262e1b2f60d19e50ecfca6823a5066d7a0fbb422402
+- path: outputs/test-summary.yaml
+  sha256: 1655a064c65dc1c68953aad0087a904707460337088f1a92f35ff5e1b4a5ddfc
+- path: outputs/tested-artifact.zip
+  sha256: 1e089d4781d73b296de8012f4260715a2266be93303f74b04a48addd398f27d5
+- path: outputs/tested-artifact.zip.sha256
+  sha256: f802539389c58ffc16dd87cafa447e0201f8c0c838cb259ce63a3e809c716384
+evidence:
+- path: evidence/build/distribution-integrity.txt
+- path: evidence/build/distribution-inventory.txt
+- path: evidence/build/distribution.sha256
+- path: evidence/build/maven-command.txt
+- path: evidence/build/maven-exit.txt
+- path: evidence/build/maven.log
+- path: evidence/cleanup/containers-before.txt
+- path: evidence/cleanup/images-before.txt
+- path: evidence/cleanup/maven-clean-exit.txt
+- path: evidence/cleanup/maven-clean.log
+- path: evidence/cleanup/networks-before.txt
+- path: evidence/cleanup/session-containers-observed.txt
+- path: evidence/cleanup/session-networks-observed.txt
+- path: evidence/cleanup/test-finished-at.txt
+- path: evidence/cleanup/test-started-at.txt
+- path: evidence/cleanup/testcontainers-session.txt
+- path: evidence/cleanup/verified.txt
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-before-worker-restart.log
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect.log
+- path: evidence/environment/container-images.json
+- path: evidence/environment/kafka.log
+- path: evidence/environment/plugin-config.json
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/s3-fixture.log
+- path: evidence/environment/staging.json
+- path: evidence/environment/warehouse-dns.txt.json
+- path: evidence/environment/warehouse-fixture.log
+- path: evidence/environment/warehouse-health.json
+- path: evidence/metrics/after-draining.txt
+- path: evidence/metrics/after-initial-write.txt
+- path: evidence/metrics/after-retriable-error.txt
+- path: evidence/metrics/after-schema-error.txt
+- path: evidence/metrics/before-connector.txt
+- path: evidence/metrics/logger-config-initial.json
+- path: evidence/metrics/logger-config-replacement.json
+- path: evidence/metrics/tasks-idle.txt
+- path: evidence/project-before.yaml
+- path: evidence/runtime/junit-full-report.txt
+- path: evidence/runtime/junit-results.json
+- path: evidence/runtime/maven-command.txt
+- path: evidence/runtime/maven-exit.txt
+- path: evidence/runtime/maven.log
+- path: evidence/scenarios/delta-batching-backpressure.json
+- path: evidence/scenarios/delta-delivery-ordering.json
+- path: evidence/scenarios/delta-error-retry.json
+- path: evidence/scenarios/delta-external-recovery.json
+- path: evidence/scenarios/delta-initial-write.json
+- path: evidence/scenarios/delta-invalid-address.json
+- path: evidence/scenarios/delta-kafka-recovery.json
+- path: evidence/scenarios/delta-offset-recovery.json
+- path: evidence/scenarios/delta-register.json
+- path: evidence/scenarios/delta-schema-evolution.json
+- path: evidence/scenarios/delta-task-assignment.json
+- path: evidence/scenarios/delta-task-start.json
+- path: evidence/scenarios/delta-worker-recovery.json
+issues: []
+project_fingerprint: c73b9430df16ec324e7f479ea7978cb741a7af29dc2f8398b7f6a0ceab3cd841

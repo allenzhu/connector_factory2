@@ -1,0 +1,456 @@
+schema_version: 1
+connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+configurations:
+- name: delta.lake.host.name
+  scope: connector
+  type: STRING
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators:
+  - name: HostNameValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  rationale: 要求 .cloud.databricks.com 后缀，且不含分号。
+- name: delta.lake.http.path
+  scope: connector
+  type: STRING
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators:
+  - name: HttpPathValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  rationale: 接受以 /sql/ 或 sql/protocolv1/o/ 开头的路径，且不含分号。
+- name: delta.lake.token
+  scope: connector
+  type: PASSWORD
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: true
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: delta.lake.catalog
+  scope: connector
+  type: STRING
+  required: false
+  default: ''
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: delta.lake.database
+  scope: connector
+  type: STRING
+  required: false
+  default: default
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: delta.lake.table.format
+  scope: connector
+  type: STRING
+  required: false
+  default: ${topic}
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: delta.lake.topic2table.map
+  scope: connector
+  type: STRING
+  required: false
+  default: ''
+  importance: LOW
+  sensitive: false
+  validators:
+  - name: Topic2TableValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  rationale: 由逗号分隔 topic:table 对，topic 名不得重复。非空映射优先于表名模板。
+- name: delta.lake.table.auto.create
+  scope: connector
+  type: BOOLEAN
+  required: false
+  default: false
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: delta.lake.tables.location
+  scope: connector
+  type: STRING
+  required: false
+  default: ''
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: delta.lake.table2partition.map
+  scope: connector
+  type: STRING
+  required: false
+  default: ''
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  rationale: ConfigDef 没有 Validator。构造器解析以逗号分隔的 table:partition 对。
+- name: delta.lake.user.agent
+  scope: connector
+  type: STRING
+  required: false
+  default: ConfluentPlatform
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: staging.s3.access.key.id
+  scope: connector
+  type: STRING
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: true
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  rationale: 1.1.0 原包 ConfigDef 类型为 STRING。此字段仍被视为敏感凭据标识。
+- name: staging.s3.secret.access.key
+  scope: connector
+  type: PASSWORD
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: true
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: staging.bucket.name
+  scope: connector
+  type: STRING
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: flush.interval.ms
+  scope: connector
+  type: LONG
+  required: false
+  default: 300000
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: staging.s3.max.files.per.cycle
+  scope: connector
+  type: INT
+  required: false
+  default: 10000
+  importance: LOW
+  sensitive: false
+  validators:
+  - name: Range
+    constraint: '[1,...]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  rationale: 最小值为 1。
+- name: confluent.license
+  scope: connector
+  type: PASSWORD
+  required: false
+  default: ''
+  importance: HIGH
+  sensitive: true
+  validators:
+  - name: LicenseValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: confluent.topic.bootstrap.servers
+  scope: connector
+  type: LIST
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: confluent.topic
+  scope: connector
+  type: STRING
+  required: false
+  default: _confluent-command
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: confluent.topic.replication.factor
+  scope: connector
+  type: INT
+  required: false
+  default: 3
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: format.class
+  scope: shaded_staging
+  type: CLASS
+  required: false
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: io.confluent.connect.s3.shaded.format.parquet.ParquetFormat
+  recommender: GenericRecommender
+  recommended_values_status: unknown
+  recommended_values_rationale: 推荐器依赖运行配置，本次读取 ConfigDef 元数据时未调用推荐器。
+- name: flush.size
+  scope: shaded_staging
+  type: INT
+  required: false
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: 2147483647
+- name: rotate.schedule.interval.ms
+  scope: shaded_staging
+  type: LONG
+  required: false
+  default: -1
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: flush.interval.ms
+- name: schema.compatibility
+  scope: shaded_staging
+  type: STRING
+  required: false
+  default: NONE
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  recommender: SchemaCompatibilityRecommender
+  recommended_values_status: unknown
+  recommended_values_rationale: 推荐器依赖运行配置，本次读取 ConfigDef 元数据时未调用推荐器。
+- name: s3.object.tagging
+  scope: shaded_staging
+  type: BOOLEAN
+  required: false
+  default: false
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: true
+- name: s3.object.behavior.on.tagging.error
+  scope: shaded_staging
+  type: STRING
+  required: false
+  default: ignore
+  importance: LOW
+  sensitive: false
+  validators:
+  - name: EnumValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: fail
+- name: s3.region
+  scope: shaded_staging
+  type: STRING
+  required: false
+  default: us-west-2
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - name: RegionValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/dynamic-loading.txt
+  recommender: RegionRecommender
+  recommended_values_status: unknown
+  recommended_values_rationale: 推荐器依赖运行配置，本次读取 ConfigDef 元数据时未调用推荐器。
+  rationale: 底层 S3 客户端传递项，用于隔离测试。原包公开 Connector ConfigDef 未列出此项。
+- name: s3.credentials.provider.class
+  scope: shaded_staging
+  type: CLASS
+  required: false
+  default: com.amazonaws.auth.DefaultAWSCredentialsProviderChain
+  importance: LOW
+  sensitive: false
+  validators:
+  - name: CredentialsProviderValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+- name: s3.retry.backoff.ms
+  scope: shaded_staging
+  type: LONG
+  required: false
+  default: 200
+  importance: LOW
+  sensitive: false
+  validators:
+  - name: Range
+    constraint: '[0,...]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: 1
+- name: behavior.on.null.values
+  scope: shaded_staging
+  type: STRING
+  required: false
+  default: fail
+  importance: LOW
+  sensitive: false
+  validators:
+  - name: EnumValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: ignore
+- name: s3.path.style.access.enabled
+  scope: shaded_staging
+  type: BOOLEAN
+  required: false
+  default: true
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/dynamic-loading.txt
+  rationale: 底层 S3 客户端传递项，用于隔离测试。原包公开 Connector ConfigDef 未列出此项。
+- name: storage.class
+  scope: shaded_staging
+  type: CLASS
+  required: false
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: io.confluent.connect.s3.shaded.storage.S3Storage
+  recommender: GenericRecommender
+  recommended_values_status: unknown
+  recommended_values_rationale: 推荐器依赖运行配置，本次读取 ConfigDef 元数据时未调用推荐器。
+- name: store.url
+  scope: shaded_staging
+  type: STRING
+  required: false
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/dynamic-loading.txt
+  rationale: 底层 S3 客户端传递项，用于隔离测试。原包公开 Connector ConfigDef 未列出此项。
+- name: partitioner.class
+  scope: shaded_staging
+  type: CLASS
+  required: false
+  default: io.confluent.connect.storage.partitioner.DefaultPartitioner
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: io.confluent.connect.storage.partitioner.DefaultPartitioner
+  recommender: GenericRecommender
+  recommended_values_status: unknown
+  recommended_values_rationale: 推荐器依赖运行配置，本次读取 ConfigDef 元数据时未调用推荐器。
+- name: timezone
+  scope: shaded_staging
+  type: STRING
+  required: false
+  default: ''
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - name: TimezoneValidator
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/static/config-semantics.txt
+  effective_value: UTC
+  recommender: PartitionerClassDependentsRecommender
+  recommended_values_status: unknown
+  recommended_values_rationale: 推荐器依赖运行配置，本次读取 ConfigDef 元数据时未调用推荐器。

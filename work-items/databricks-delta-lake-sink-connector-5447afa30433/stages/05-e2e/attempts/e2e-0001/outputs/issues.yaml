@@ -1,0 +1,18 @@
+schema_version: 1
+issues:
+- id: E2E-PARTITIONER-CAST-001
+  category: task_assignment
+  severity: critical
+  scenario: delta-task-assignment
+  summary: S3 默认分区器被错误强转，两个改写 Task 均无法启动。
+  expected: 适用的默认 Partitioner 可以启动两个 Task，两个消费组成员分别持有 Kafka 分区 0 和 1。
+  actual: 两个 Task 均为 FAILED。S3SinkTask.newPartitioner 将 DefaultPartitioner 强制转换为 SchemaPartitioner，触发
+    ClassCastException，未完成分区分配或 JDBC 初始化。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/connect-first-task-failure.log
+  - evidence/scenarios/delta-task-assignment-source.txt
+  - evidence/runtime/junit-results.json
+  suggested_action: 对照原版 newPartitioner 字节码恢复 Partitioner 接口类型的实例化，仅在原分支条件成立时应用 SchemaPartitioner
+    或 TombstoneSupportedPartitioner 装饰。用默认配置和两个 Task 复测启动、分区分配、后续 11 个冻结场景。

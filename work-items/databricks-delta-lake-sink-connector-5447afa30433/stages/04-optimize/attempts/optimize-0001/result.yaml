@@ -1,0 +1,61 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-12-10T15:32:37.499933Z'
+finished_at: '2026-12-10T15:39:31.667964Z'
+summary: 恢复原版 JAXB API 版本并消除旧 Activation API 重叠，全部工程检查通过，保留 11 个已冻结行为场景。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: 147ffff4c62499f64e931f1f3cf4143a3b7b258ef88c6b06dd3d99af5aa11604
+- path: outputs/change-set.yaml
+  sha256: 2b36ce21ca8e914159a8a4634c494629e378b83b382535b369cfc21243bd7467
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 8b97f82de9cfcb0c92de589b3b60ebff9ede1adeaecfd500a1b21a7ed1602468
+- path: outputs/project-fingerprint-after.txt
+  sha256: 6ccd58f2bfc6e07481356230cd7cf891ae0cd3135673ed88fcd2abda054670fd
+- path: outputs/project-fingerprint-before.txt
+  sha256: d54307046f672f11dcfcc09330625d0019e9262db79c45f7c09e6fa85e614ec5
+- path: outputs/verification-summary.yaml
+  sha256: 3586617b0472a7980d32303936bfccdde5766439195c0bcf5c34746d15838cc6
+evidence:
+- path: evidence/build/check-runtime-classpath.py
+- path: evidence/build/dependency-convergence-before.txt
+- path: evidence/build/dependency-convergence-verbose-probe.txt
+- path: evidence/build/dependency-convergence.txt
+- path: evidence/build/dependency-runtime-tree-before.log
+- path: evidence/build/dependency-runtime-tree.log
+- path: evidence/build/dependency-tree-before.log
+- path: evidence/build/dependency-tree.log
+- path: evidence/build/maven-clean-verify-before.log
+- path: evidence/build/maven-clean-verify-final.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/changes/jaxb-api.md
+- path: evidence/compatibility/ActivationProbe.java
+- path: evidence/compatibility/DistributionProbe.java
+- path: evidence/compatibility/activation-jaxb-probe.log
+- path: evidence/compatibility/plugin-discovery-before.log
+- path: evidence/compatibility/plugin-discovery.log
+- path: evidence/compatibility/probe-cleanup-before.txt
+- path: evidence/compatibility/probe-cleanup.txt
+- path: evidence/distribution/class-overlap-detail-before.txt
+- path: evidence/distribution/class-overlap-detail.txt
+- path: evidence/distribution/verify_distribution.py
+- path: evidence/distribution/zip-listing-before.txt
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/audit-sources.py
+- path: evidence/static/format-audit.log
+- path: evidence/static/spotbugs-kafka-connect-databricks-delta-lake.xml
+- path: evidence/static/spotbugs-kafka-connect-storage-core.xml
+- path: evidence/static/spotbugs-summary.txt
+- path: evidence/static/spotbugs.log
+- path: evidence/static/static-audit.log
+- path: evidence/tests/ConnectorUnitProbe.java
+- path: evidence/tests/unit-tests.log
+issues: []
+project_fingerprint: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263

@@ -1,0 +1,11 @@
+schema_version: 1
+before_project_fingerprint: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263
+after_project_fingerprint: c73b9430df16ec324e7f479ea7978cb741a7af29dc2f8398b7f6a0ceab3cd841
+changes:
+- path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkTask.java
+  action: modified
+  rationale: 按 Partitioner 接口构造已配置分区器，并保留 schema 与 tombstone 的条件装饰顺序。
+  issue_ids:
+  - E2E-PARTITIONER-CAST-001
+  evidence:
+  - evidence/changes/E2E-PARTITIONER-CAST-001.diff

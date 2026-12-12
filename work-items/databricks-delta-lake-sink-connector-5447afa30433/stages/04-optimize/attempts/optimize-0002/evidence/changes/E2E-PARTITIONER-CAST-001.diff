@@ -1,0 +1,25 @@
+--- a/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkTask.java
++++ b/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkTask.java
+@@ -172,7 +172,7 @@
+     private Partitioner<?> newPartitioner(S3SinkConnectorConfig config)
+             throws ClassNotFoundException, IllegalAccessException, InstantiationException {
+         Class<?> partitionerClass = config.getClass("partitioner.class");
+-        Partitioner partitioner = (SchemaPartitioner) partitionerClass.newInstance();
++        Partitioner<?> partitioner = (Partitioner<?>) partitionerClass.newInstance();
+         HashMap<String, Object> plainValues = new HashMap<String, Object>(config.plainValues());
+         Map<String, Object> originals = config.originals();
+         for (String originalKey : originals.keySet()) {
+@@ -180,11 +180,11 @@
+             plainValues.put(originalKey, originals.get(originalKey));
+         }
+         if (config.getSchemaPartitionAffixType() != S3SinkConnectorConfig.AffixType.NONE) {
+-            partitioner = new SchemaPartitioner(partitioner);
++            partitioner = new SchemaPartitioner<>(partitioner);
+         }
+         if (config.isTombstoneWriteEnabled()) {
+             String tomebstonePartition = config.getTombstoneEncodedPartition();
+-            partitioner = new TombstoneSupportedPartitioner(partitioner, tomebstonePartition);
++            partitioner = new TombstoneSupportedPartitioner<>(partitioner, tomebstonePartition);
+         }
+         partitioner.configure(plainValues);
+         return partitioner;

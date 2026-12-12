@@ -1,0 +1,155 @@
+原始 1.1.0 安装包 metrics 静态探测，命令自 ZIP 内 lib/ 运行。
+
+$ jar tf kafka-connect-databricks-delta-lake-1.1.0.jar
+保留匹配窗口 /META-INF/(services/|MANIFEST)|FileRotation|DatabricksDeltaLakeSink(Connector|Task)|TopicPartitionWriter/i；命中证据行 18
+2: META-INF/MANIFEST.MF
+8: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask$TopicPartitionsFilesSQL.class
+10: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig$1.class
+12: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask$1.class
+13: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig$HttpPathValidator.class
+14: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask$S3File.class
+15: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig.class
+16: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig$HostNameValidator.class
+17: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig$Topic2TableValidator.class
+18: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask.class
+19: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig$Table2PartitionValidator.class
+24: io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnector.class
+39: io/confluent/connect/s3/shaded/TopicPartitionWriter.class
+55: io/confluent/connect/s3/shaded/TopicPartitionWriter$1.class
+62: io/confluent/connect/s3/shaded/TopicPartitionWriter$State.class
+101: io/confluent/connect/s3/shaded/util/FileRotationTracker.class
+106: io/confluent/connect/s3/shaded/util/FileRotationTracker$RotationMetrics.class
+107: io/confluent/connect/s3/shaded/util/FileRotationTracker$1.class
+
+逐类常量标记搜索，覆盖插件 JAR 的 88 个 class，包括 shaded S3 实现。
+javax/management/MBeanServer => 0
+javax/management/ObjectName => 0
+java/lang/management/ManagementFactory => 0
+registerMBean => 0
+unregisterMBean => 0
+org/apache/kafka/common/metrics => 0
+org/apache/kafka/common/MetricName => 0
+org/apache/kafka/connect/rest/ConnectRestExtension => 0
+org/apache/kafka/connect/metrics => 0
+io/micrometer => 0
+com/codahale/metrics => 0
+io/dropwizard/metrics => 0
+io/opentelemetry => 0
+io/prometheus => 0
+metrics.reporter => 0
+/metrics => 0
+
+$ unzip -p kafka-connect-databricks-delta-lake-1.1.0.jar META-INF/MANIFEST.MF
+Manifest-Version: 1.0
+Archiver-Version: Plexus Archiver
+Built-By: semaphore
+Created-By: Apache Maven 3.9.4.1
+Build-Jdk: 1.8.0_514
+
+
+安装包中依赖的类/服务目录候选 aws-java-sdk-core-1.12.779.jar
+com/amazonaws/metrics/AwsSdkMetrics.class
+
+安装包中依赖的类/服务目录候选 databricks-jdbc-3.4.5.jar
+com/databricks/jdbc/telemetry/TelemetryClientFactory.class
+META-INF/services/java.sql.Driver
+
+安装包中依赖的类/服务目录候选 hadoop-common-3.4.2.jar
+org/apache/hadoop/metrics2/sink/PrometheusMetricsSink.class
+org/apache/hadoop/http/PrometheusServlet.class
+
+安装包中依赖的类/服务目录候选 logredactor-metrics-1.0.18.jar
+io/confluent/log4j/redactor/LogRedactorMetrics.class
+
+安装包中依赖的类/服务目录候选 metrics-core-3.2.4.jar
+com/codahale/metrics/JmxReporter.class
+
+安装包中依赖的类/服务目录候选 zookeeper-3.8.6.jar
+org/apache/zookeeper/jmx/MBeanRegistry.class
+
+$ jdeps --multi-release 17 --ignore-missing-deps -q -verbose:class -filter:none -cp '*' kafka-connect-databricks-delta-lake-1.1.0.jar
+保留匹配窗口 /FileRotationTracker|org\.apache\.kafka\.common\.metrics|javax\.management|ConnectRestExtension|io\.micrometer|codahale|opentelemetry|prometheus|LogRedactorMetrics|TelemetryClient|com\.amazonaws\.metrics/i；命中证据行 21
+591:    io.confluent.connect.s3.shaded.S3SinkTask          -> io.confluent.connect.s3.shaded.util.FileRotationTracker kafka-connect-databricks-delta-lake-1.1.0.jar
+650:    io.confluent.connect.s3.shaded.TopicPartitionWriter -> io.confluent.connect.s3.shaded.util.FileRotationTracker kafka-connect-databricks-delta-lake-1.1.0.jar
+1310:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> io.confluent.connect.s3.shaded.util.FileRotationTracker$1 kafka-connect-databricks-delta-lake-1.1.0.jar
+1311:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> io.confluent.connect.s3.shaded.util.FileRotationTracker$RotationMetrics kafka-connect-databricks-delta-lake-1.1.0.jar
+1312:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> io.confluent.connect.storage.schema.SchemaIncompatibilityType kafka-connect-storage-core-11.2.42.jar
+1313:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> java.lang.Object                                   java.base
+1314:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> java.lang.String                                   java.base
+1315:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> java.lang.StringBuilder                            java.base
+1316:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> java.util.HashMap                                  java.base
+1317:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> java.util.Iterator                                 java.base
+1318:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> java.util.Map                                      java.base
+1319:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> java.util.Map$Entry                                java.base
+1320:    io.confluent.connect.s3.shaded.util.FileRotationTracker -> java.util.Set                                      java.base
+1321:    io.confluent.connect.s3.shaded.util.FileRotationTracker$1 -> io.confluent.connect.s3.shaded.util.FileRotationTracker kafka-connect-databricks-delta-lake-1.1.0.jar
+1322:    io.confluent.connect.s3.shaded.util.FileRotationTracker$1 -> io.confluent.connect.storage.schema.SchemaIncompatibilityType kafka-connect-storage-core-11.2.42.jar
+1323:    io.confluent.connect.s3.shaded.util.FileRotationTracker$1 -> java.lang.NoSuchFieldError                         java.base
+1324:    io.confluent.connect.s3.shaded.util.FileRotationTracker$1 -> java.lang.Object                                   java.base
+1325:    io.confluent.connect.s3.shaded.util.FileRotationTracker$RotationMetrics -> io.confluent.connect.s3.shaded.util.FileRotationTracker kafka-connect-databricks-delta-lake-1.1.0.jar
+1326:    io.confluent.connect.s3.shaded.util.FileRotationTracker$RotationMetrics -> io.confluent.connect.s3.shaded.util.FileRotationTracker$1 kafka-connect-databricks-delta-lake-1.1.0.jar
+1327:    io.confluent.connect.s3.shaded.util.FileRotationTracker$RotationMetrics -> io.confluent.connect.storage.schema.SchemaIncompatibilityType kafka-connect-storage-core-11.2.42.jar
+1328:    io.confluent.connect.s3.shaded.util.FileRotationTracker$RotationMetrics -> java.lang.Object                                   java.base
+
+$ javap -p -v -classpath kafka-connect-databricks-delta-lake-1.1.0.jar io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnectorConfig
+保留匹配窗口 /EnableTelemetry|MetricsReporter|ConnectRestExtension|JmxReporter|MBeanServer|(?:String|Utf8).*metric[s]?[._-](enable|port|export|report)|OpenTelemetry|Prometheus/i；命中证据行 3
+688:    #676 = Utf8               jdbc:databricks://%s:443/default;httpPath=%s;AuthMech=3;UserAgentEntry=%s;UseThriftClient=1;EnableTelemetry=0;socketTimeout=60;EnableQueryResultDownload=0
+689:    #677 = String             #676         // jdbc:databricks://%s:443/default;httpPath=%s;AuthMech=3;UserAgentEntry=%s;UseThriftClient=1;EnableTelemetry=0;socketTimeout=60;EnableQueryResultDownload=0
+2612:          0: ldc_w         #677                // String jdbc:databricks://%s:443/default;httpPath=%s;AuthMech=3;UserAgentEntry=%s;UseThriftClient=1;EnableTelemetry=0;socketTimeout=60;EnableQueryResultDownload=0
+
+$ javap -p -c -classpath kafka-connect-databricks-delta-lake-1.1.0.jar io.confluent.connect.s3.shaded.storage.S3Storage
+保留匹配窗口 /AmazonS3ClientBuilder\.(?:with|build|standard)|MetricsCollector|MetricCollector/i；命中证据行 18
+44:       15: astore_2
+45:       16: invokestatic  #93                 // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.standard:()Lcom/amazonaws/services/s3/AmazonS3ClientBuilder;
+48:       22: invokevirtual #99                 // Method io/confluent/connect/s3/shaded/S3SinkConnectorConfig.getBoolean:(Ljava/lang/String;)Ljava/lang/Boolean;
+49:       25: invokevirtual #103                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withAccelerateModeEnabled:(Ljava/lang/Boolean;)Lcom/amazonaws/services/s3/AmazonS3Builder;
+53:       34: invokevirtual #99                 // Method io/confluent/connect/s3/shaded/S3SinkConnectorConfig.getBoolean:(Ljava/lang/String;)Ljava/lang/Boolean;
+54:       37: invokevirtual #108                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withPathStyleAccessEnabled:(Ljava/lang/Boolean;)Lcom/amazonaws/services/s3/AmazonS3Builder;
+58:       45: invokevirtual #112                // Method newCredentialsProvider:(Lio/confluent/connect/s3/shaded/S3SinkConnectorConfig;)Lcom/amazonaws/auth/AWSCredentialsProvider;
+59:       48: invokevirtual #116                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withCredentials:(Lcom/amazonaws/auth/AWSCredentialsProvider;)Lcom/amazonaws/client/builder/AwsClientBuilder;
+61:       54: aload_2
+62:       55: invokevirtual #120                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withClientConfiguration:(Lcom/amazonaws/ClientConfiguration;)Lcom/amazonaws/client/builder/AwsClientBuilder;
+78:       91: getstatic     #146                // Field com/amazonaws/regions/Regions.US_EAST_1:Lcom/amazonaws/regions/Regions;
+79:       94: invokevirtual #150                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withRegion:(Lcom/amazonaws/regions/Regions;)Lcom/amazonaws/client/builder/AwsClientBuilder;
+83:      104: aload         4
+84:      106: invokevirtual #155                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withRegion:(Ljava/lang/String;)Lcom/amazonaws/client/builder/AwsClientBuilder;
+94:      127: invokespecial #158                // Method com/amazonaws/client/builder/AwsClientBuilder$EndpointConfiguration."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+95:      130: invokevirtual #162                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withEndpointConfiguration:(Lcom/amazonaws/client/builder/AwsClientBuilder$EndpointConfiguration;)Lcom/amazonaws/client/builder/AwsClientBuilder;
+101:      147: aload_3
+102:      148: invokevirtual #168                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.build:()Ljava/lang/Object;
+
+$ javap -p -constants -classpath aws-java-sdk-core-1.12.779.jar com.amazonaws.metrics.AwsSdkMetrics
+保留匹配窗口 /DEFAULT_METRIC|ENABLE_DEFAULT|MBEAN|registerMetricAdminMBean|unregisterMetricAdminMBean/i；命中证据行 8
+4:   public static final java.lang.String DEFAULT_METRIC_NAMESPACE = "AWSSDK/Java";
+5:   private static final java.lang.String MBEAN_OBJECT_NAME;
+6:   private static volatile java.lang.String registeredAdminMbeanName;
+18:   private static final java.lang.String DEFAULT_METRIC_COLLECTOR_FACTORY = "com.amazonaws.metrics.internal.cloudwatch.DefaultMetricCollectorFactory";
+40:   public static boolean isMetricAdminMBeanRegistered();
+41:   public static java.lang.String getRegisteredAdminMbeanName();
+42:   public static boolean registerMetricAdminMBean();
+43:   public static boolean unregisterMetricAdminMBean();
+
+$ javap -p -constants -classpath logredactor-metrics-1.0.18.jar io.confluent.log4j.redactor.LogRedactorMetrics
+Compiled from "LogRedactorMetrics.java"
+public interface io.confluent.log4j.redactor.LogRedactorMetrics {
+  public static final java.lang.String COUNT_POLICY_UPDATE = "policy_update";
+  public static final java.lang.String COUNT_ERROR = "error";
+  public static final java.lang.String COUNT_REDACTIONS = "redactions";
+  public static final java.lang.String COUNT_MATCHES = "matches";
+  public static final java.lang.String COUNT_SCANNED_LOG_STATEMENTS = "scanned_log_statements";
+  public static final java.lang.String COUNT_REDACTED_LOG_STATEMENTS = "redacted_log_statements";
+  public static final java.lang.String COUNT_MATCHED_LOG_STATEMENTS = "matched_log_statements";
+  public static final java.lang.String TIMER_READ_POLICY_SECONDS = "read_policy_seconds";
+  public static final java.lang.String GAUGE_POLICY_RULE_COUNT = "policy_rule_count";
+  public static final io.confluent.log4j.redactor.LogRedactorMetrics NOOP;
+  public abstract void count(java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
+  public abstract void timer(double, java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
+  public abstract void gauge(double, java.lang.String, java.util.Map<java.lang.String, java.lang.String>);
+  static {};
+}
+
+$ rg -n 'rootLogger=|log4j.logger.*DEBUG' ../etc/connect-log4j.properties
+5:log4j.rootLogger=INFO, stdout
+15:#log4j.logger.org.apache.kafka.connect.runtime=DEBUG
+16:#log4j.logger.org.apache.kafka.clients.consumer.KafkaConsumer=DEBUG
+18:#log4j.logger.io.confluent.connect.databricks.deltalake=DEBUG

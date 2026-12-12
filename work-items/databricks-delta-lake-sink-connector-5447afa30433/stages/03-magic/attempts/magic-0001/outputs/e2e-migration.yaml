@@ -1,0 +1,107 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0002
+source_zip_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+baseline_scenario_ids:
+- delta-initial-write
+- delta-task-assignment
+- delta-offset-recovery
+- delta-delivery-ordering
+- delta-error-retry
+- delta-batching-backpressure
+- delta-schema-evolution
+- delta-invalid-address
+- delta-external-recovery
+- delta-worker-recovery
+- delta-kafka-recovery
+scenario_migrations:
+- scenario_id: delta-initial-write
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-task-assignment
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-offset-recovery
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-delivery-ordering
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-error-retry
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-batching-backpressure
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-schema-evolution
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-invalid-address
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-external-recovery
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-worker-recovery
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: delta-kafka-recovery
+  evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  migrated_test_source: e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+  adaptations:
+  - 使用 io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector 入口和 Apache Kafka Connect 3.9.1 测试 worker。
+  evidence:
+  - evidence/e2e/migration.txt
+copied_paths:
+- e2e-tests/fixture/Dockerfile
+- e2e-tests/fixture/README.md
+- e2e-tests/fixture/delta_backend.py
+- e2e-tests/fixture/requirements.txt
+- e2e-tests/fixture/thrift_server.py
+- e2e-tests/pom.xml
+- e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+- e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/JmxNames.java
+- e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence:
+- evidence/e2e/migration.txt

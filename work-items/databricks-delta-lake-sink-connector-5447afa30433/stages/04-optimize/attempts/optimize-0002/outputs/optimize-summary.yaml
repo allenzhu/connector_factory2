@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: repair
+summary: 修复 S3 默认分区器的错误类型转换，保留 schema 和 tombstone 装饰逻辑，工程验证全部通过。
+magic_attempt: magic-0001
+e2e_attempt: e2e-0001
+project_root: project/databricks-delta-lake-sink-connector
+before_project_fingerprint: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263
+after_project_fingerprint: c73b9430df16ec324e7f479ea7978cb741a7af29dc2f8398b7f6a0ceab3cd841
+changed_file_count: 1
+key_findings:
+- 从 e2e-0001 实际受测 ZIP 的分区器方法直接重现 ClassCastException。
+- 修复后同一探针验证默认路径、schema 前后缀、tombstone 及组合路径。
+- Apache Connect 3.9.1 隔离类加载器可用修复后分发包构造默认分区器。
+issues: []

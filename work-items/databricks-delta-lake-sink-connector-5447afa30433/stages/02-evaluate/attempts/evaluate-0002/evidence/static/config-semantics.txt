@@ -1,0 +1,54 @@
+工具：javap -p -c，主 JAR 与 shaded S3 配置构造器。仅保留关联指令。
+207: 75: invokestatic  #273                // Method parseTopic2TableMap:(Ljava/lang/String;)Ljava/util/Map;
+224: 111: invokestatic  #292                // Method parseTable2PartitionMap:(Ljava/lang/String;)Ljava/util/Map;
+263: 190: invokespecial #330                // Method hardCodeS3Properties:(Ljava/util/Map;)Ljava/util/Map;
+573: private static java.util.Map<java.lang.String, java.lang.String> parseTopic2TableMap(java.lang.String);
+612: 67: ldc_w         #468                // String One of the topic to table mappings had an invalid format.
+635: 115: ldc_w         #468                // String One of the topic to table mappings had an invalid format.
+646: 140: ldc_w         #480                // String The topic name %s is duplicated. Topic names cannot be duplicated.
+664: 177: ldc_w         #491                // String The table name %s is duplicated. Table names cannot be duplicated.
+689: private static java.util.Map<java.lang.String, java.util.List<java.lang.String>> parseTable2PartitionMap(java.lang.String);
+728: 67: ldc_w         #504                // String One of the table to partition mappings had an invalid format.
+751: 115: ldc_w         #504                // String One of the table to partition mappings had an invalid format.
+781: private java.util.Map<java.lang.String, java.lang.String> hardCodeS3Properties(java.util.Map<java.lang.String, java.lang.String>);
+784: 1: ldc_w         #523                // String aws.access.key.id
+790: 15: ldc_w         #525                // String aws.secret.access.key
+797: 32: ldc_w         #532                // String format.class
+798: 35: ldc_w         #534                // class io/confluent/connect/s3/shaded/format/parquet/ParquetFormat
+803: 48: ldc_w         #541                // String flush.size
+804: 51: ldc_w         #542                // int 2147483647
+809: 64: ldc_w         #548                // String s3.retry.backoff.ms
+814: 77: ldc_w         #552                // String partitioner.class
+815: 80: ldc_w         #554                // class io/confluent/connect/storage/partitioner/DefaultPartitioner
+820: 93: ldc_w         #556                // String storage.class
+821: 96: ldc_w         #558                // class io/confluent/connect/s3/shaded/storage/S3Storage
+826: 109: ldc_w         #560                // String s3.object.tagging
+831: 122: ldc_w         #564                // String s3.object.behavior.on.tagging.error
+832: 125: ldc_w         #566                // String fail
+836: 135: ldc_w         #568                // String timezone
+837: 138: ldc_w         #570                // String UTC
+847: 162: ldc_w         #574                // String rotate.schedule.interval.ms
+854: 179: ldc_w         #579                // String behavior.on.null.values
+855: 182: getstatic     #583                // Field io/confluent/connect/s3/shaded/S3SinkConnectorConfig$IgnoreOrFailBehavior.IGNORE:Lio/confluent/connect/s3/shaded/S3SinkConnectorConfig$IgnoreOrFailBehavior;
+873: 1: invokestatic  #273                // Method parseTopic2TableMap:(Ljava/lang/String;)Ljava/util/Map;
+879: 1: invokestatic  #292                // Method parseTable2PartitionMap:(Ljava/lang/String;)Ljava/util/Map;
+1: checkcast     #25                 // class java/lang/String
+10: ldc           #27                 // String ;
+12: invokevirtual #31                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+24: ldc           #35                 // String The host name contains a semicolon. The host name must end with \'.cloud.databricks.com\' and cannot contain a semicolon.
+26: invokespecial #38                 // Method org/apache/kafka/common/config/ConfigException."<init>":(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)V
+31: ldc           #40                 // String .cloud.databricks.com
+33: invokevirtual #44                 // Method java/lang/String.endsWith:(Ljava/lang/String;)Z
+45: ldc           #46                 // String The host name did not end with \'.cloud.databricks.com\'. The host name must end with \'.cloud.databricks.com\' and cannot contain a semicolon.
+47: invokespecial #38                 // Method org/apache/kafka/common/config/ConfigException."<init>":(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)V
+1: checkcast     #25                 // class java/lang/String
+10: ldc           #27                 // String ;
+12: invokevirtual #31                 // Method java/lang/String.contains:(Ljava/lang/CharSequence;)Z
+24: ldc           #35                 // String The HTTP path contains a semicolon. The HTTP path must begin with \'sql/protocolv1/o/\' and cannot contain a semicolon.
+26: invokespecial #38                 // Method org/apache/kafka/common/config/ConfigException."<init>":(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)V
+31: ldc           #40                 // String /sql/
+33: invokevirtual #44                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+40: ldc           #46                 // String sql/protocolv1/o/
+42: invokevirtual #44                 // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+54: ldc           #48                 // String The HTTP path did not begin with either \'/sql/\' or \'sql/protocolv1/o/\'. The HTTP path must being with \'/sql/\' if you wish to connect to a SQL endpoint in a SQL environment or with \'sql/protocolv1/o/\' if you wish to connect to a Data Science and Engineering environment. The HTTP path must also not contain a semicolon.
+56: invokespecial #38                 // Method org/apache/kafka/common/config/ConfigException."<init>":(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/String;)V

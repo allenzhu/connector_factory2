@@ -1,0 +1,14 @@
+{
+  "name" : "delta-jdbc-probe",
+  "connector" : {
+    "state" : "RUNNING",
+    "worker_id" : "connect:8083"
+  },
+  "tasks" : [ {
+    "id" : 0,
+    "state" : "FAILED",
+    "worker_id" : "connect:8083",
+    "trace" : "org.apache.kafka.connect.errors.ConnectException: Failed to open the Delta Lake JDBC connection (SQLState=CONNECTION_ERROR, vendorCode=0). Communication link failure. Failed to connect to server.\n\tat io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask.deltaLakeConnection(DatabricksDeltaLakeSinkTask.java:468)\n\tat io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask.start(DatabricksDeltaLakeSinkTask.java:127)\n\tat org.apache.kafka.connect.runtime.WorkerSinkTask.initializeAndStart(WorkerSinkTask.java:324)\n\tat org.apache.kafka.connect.runtime.WorkerTask.doStart(WorkerTask.java:176)\n\tat org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:225)\n\tat org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\n"
+  } ],
+  "type" : "sink"
+}

@@ -1,0 +1,21 @@
+schema_version: 1
+mode: repair
+source_e2e_attempt: e2e-0001
+source_issue_ids:
+- E2E-PARTITIONER-CAST-001
+resolutions:
+- issue_id: E2E-PARTITIONER-CAST-001
+  status: RESOLVED
+  summary: 默认分区器作为 Partitioner 构造，且显式配置仍启用对应装饰器。修复后的 12 个局部断言通过。
+  changed_files:
+  - kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkTask.java
+  regression_tests: []
+  verification_checks:
+  - unit_tests
+  - dynamic_loading
+  - distribution
+  evidence:
+  - evidence/changes/E2E-PARTITIONER-CAST-001.diff
+  - evidence/tests/partitioner-before.log
+  - evidence/tests/partitioner-after.log
+  - evidence/compatibility/plugin-discovery.log

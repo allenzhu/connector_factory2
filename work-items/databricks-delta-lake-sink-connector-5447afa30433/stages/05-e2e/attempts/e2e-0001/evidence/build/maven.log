@@ -1,0 +1,133 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] databricks-delta-lake-sink-connector                               [pom]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] kafka-connect-databricks-delta-lake                                [jar]
+[INFO] databricks-delta-lake-sink-connector-distribution                  [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] -----------< io.automq:databricks-delta-lake-sink-connector >-----------
+[INFO] Building databricks-delta-lake-sink-connector 1.1.0                [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ databricks-delta-lake-sink-connector ---
+[INFO] 
+[INFO] ----------------< io.automq:kafka-connect-storage-core >----------------
+[INFO] Building kafka-connect-storage-core 11.2.42                        [2/5]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-storage-core ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-storage-core ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-storage-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 31 source files with javac [debug release 17] to target/classes
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroData.java: ???????????????? API?
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroData.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroData.java: ?????????????????????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroData.java: ??????, ??? -Xlint:unchecked ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-storage-core ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-storage-core ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ kafka-connect-storage-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-storage-core ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/target/kafka-connect-storage-core-11.2.42.jar
+[INFO] 
+[INFO] -----------< io.automq:kafka-connect-databricks-delta-lake >------------
+[INFO] Building kafka-connect-databricks-delta-lake 1.1.0                 [3/5]
+[INFO]   from kafka-connect-databricks-delta-lake/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-databricks-delta-lake ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-databricks-delta-lake ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-databricks-delta-lake ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 43 source files with javac [debug release 17] to target/classes
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkConnectorConfig.java: ???????????????? API?
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkConnectorConfig.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig.java: ?????????????????????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig.java: ??????, ??? -Xlint:unchecked ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-databricks-delta-lake ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-databricks-delta-lake ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ kafka-connect-databricks-delta-lake ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-databricks-delta-lake ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/target/kafka-connect-databricks-delta-lake-1.1.0.jar
+[INFO] 
+[INFO] ----< io.automq:databricks-delta-lake-sink-connector-distribution >-----
+[INFO] Building databricks-delta-lake-sink-connector-distribution 1.1.0   [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ databricks-delta-lake-sink-connector-distribution ---
+[INFO] 
+[INFO] --- assembly:3.7.1:single (make-distribution) @ databricks-delta-lake-sink-connector-distribution ---
+[INFO] Reading assembly descriptor: src/assembly/distribution.xml
+[WARNING] The following patterns were never triggered in this artifact exclusion filter:
+o  'org.slf4j:slf4j-log4j12'
+o  'org.slf4j:slf4j-simple'
+o  'org.apache.logging.log4j:log4j-slf4j2-impl'
+
+[INFO] Building zip: /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/distribution/target/databricks-delta-lake-sink-connector-1.1.0.zip
+[INFO] 
+[INFO] ------------------------< io.automq:e2e-tests >-------------------------
+[INFO] Building e2e-tests 1.1.0                                           [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ e2e-tests ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ e2e-tests ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ e2e-tests ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ e2e-tests ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/e2e-tests/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ e2e-tests ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ e2e-tests ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ e2e-tests ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/e2e-tests/target/e2e-tests-1.1.0.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] databricks-delta-lake-sink-connector 1.1.0 ......... SUCCESS [  0.082 s]
+[INFO] kafka-connect-storage-core 11.2.42 ................. SUCCESS [  1.853 s]
+[INFO] kafka-connect-databricks-delta-lake 1.1.0 .......... SUCCESS [  1.043 s]
+[INFO] databricks-delta-lake-sink-connector-distribution 1.1.0 SUCCESS [  1.699 s]
+[INFO] e2e-tests 1.1.0 .................................... SUCCESS [  0.401 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.170 s
+[INFO] Finished at: 2026-12-10T23:40:25+08:00
+[INFO] ------------------------------------------------------------------------

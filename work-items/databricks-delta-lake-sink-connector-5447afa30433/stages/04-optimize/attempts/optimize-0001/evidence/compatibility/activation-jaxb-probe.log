@@ -1,0 +1,20 @@
++ Verify pre-change JARs against their recorded distribution digests, then run isolated Java 17 API probe before and after
+JAR SHA-256: 30233df6215fb982d8784de91d307596748cea98d6d502293c7c3e85c1697137  lib/jaxb-api-2.2.2.jar
+JAR SHA-256: 2881c79c9d6ef01c58e62beea13e9d1ac8b8baa16f2fc198ad6e6776defdcdd3  lib/activation-1.1.jar
+JAR SHA-256: 8b0a0f52fa8b05c5431921a063ed866efaa41dadf2e3a7ee3e1961f2b0d9645b  lib/jakarta.activation-api-1.2.1.jar
+JAR SHA-256: e8c70ebd76f982c9582a82ef82cf6ce14a7d58a4a4dca5cb7b7fc988c80089b7  lib/stax-api-1.0-2.jar
+Pre-change digest comparison exit: 0
++ java -cp <probe classes> ActivationProbe <verified old JAXB and Activation JARs> <old StAX JAR>
+JAXB: file:/Users/jiezhu/.m2/repository/javax/xml/bind/jaxb-api/2.2.2/jaxb-api-2.2.2.jar
+Activation: file:/Users/jiezhu/.m2/repository/javax/activation/activation/1.1/activation-1.1.jar
+JAXB annotation: file:/Users/jiezhu/.m2/repository/javax/xml/bind/jaxb-api/2.2.2/jaxb-api-2.2.2.jar
+StAX module: java.xml
+JAXB base64, Activation content type and JDK StAX checks passed
+Isolated before exit: 0
++ java -cp <probe classes> ActivationProbe <final packaged JAXB and Activation JARs>
+JAXB: file:/tmp/delta-optimize-probe.QcxSDsZj/plugins/delta-sink/lib/jaxb-api-2.3.0.jar
+Activation: file:/tmp/delta-optimize-probe.QcxSDsZj/plugins/delta-sink/lib/jakarta.activation-api-1.2.1.jar
+JAXB annotation: file:/tmp/delta-optimize-probe.QcxSDsZj/plugins/delta-sink/lib/jaxb-api-2.3.0.jar
+StAX module: java.xml
+JAXB base64, Activation content type and JDK StAX checks passed
+Isolated after exit: 0

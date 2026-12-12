@@ -1,0 +1,13 @@
+schema_version: 1
+before_project_fingerprint: 9b0a11f42164331adabf36e9c10acaa6ffec096eb1351657197837da0159febb
+after_project_fingerprint: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263
+changes:
+- path: pom.xml
+  action: modified
+  rationale: 固定原版 ZIP 使用的 JAXB API 2.3.0，消除间接引入的 Activation 1.1 和旧版 StAX API。
+  issue_ids: []
+  evidence:
+  - evidence/changes/jaxb-api.md
+  - evidence/build/dependency-runtime-tree-before.log
+  - evidence/build/dependency-runtime-tree.log
+  - evidence/distribution/class-overlap-detail.txt

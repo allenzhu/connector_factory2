@@ -1,0 +1,42 @@
+schema_version: 1
+status: NEEDS_HUMAN
+summary: 原 Connector 已发现并启动，JDBC 拒绝行为已验证。完整评估缺少可执行 Delta COPY INTO 的测试环境。
+source_zip_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+test_command: mvn -B verify -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-pbxfwy6u/source.zip
+  -Dconnector.runtime.profile=original -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/stages/02-evaluate/attempts/evaluate-0001/evidence
+  -Djava.io.tmpdir=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-pbxfwy6u
+runtime:
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: 3.9.1
+  profile: original
+  evidence:
+  - evidence/environment/container-images.json
+  - evidence/environment/connect-version.json
+  - evidence/environment/maven-original.log
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: false
+scenario_counts:
+  BASELINE_PASSED: 2
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 0
+  BLOCKED: 11
+issues:
+- id: EVAL-DELTA-ENV-001
+  category: external_system
+  severity: high
+  summary: 原 Connector 已发现并启动，JDBC 拒绝行为已验证。完整评估缺少可执行 Delta COPY INTO 的测试环境。
+  expected: 原 Connector 与 Task 可稳定启动并向隔离 Delta 表写入。
+  actual: Connector 状态 RUNNING，Task 状态 FAILED。Task 到达 JDBC 会话打开点，由容器内回环地址拒绝连接。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/scenarios/delta-jdbc-local-boundary-timeline.json
+  - evidence/environment/connect.log
+  - evidence/environment/maven-original.log
+  suggested_action: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过
+    runner 的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet
+    读取及 Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。

@@ -1,0 +1,10 @@
+{
+  "name" : "delta-jdbc-probe",
+  "connector" : {
+    "state" : "FAILED",
+    "worker_id" : "connect:8083",
+    "trace" : "java.lang.NoClassDefFoundError: io/confluent/license/InvalidLicenseException\n\tat io.confluent.connect.utils.licensing.LicenseConfigUtil.createLicenseManager(LicenseConfigUtil.java:154)\n\tat io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector.start(DatabricksDeltaLakeSinkConnector.java:40)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doStart(WorkerConnector.java:216)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.start(WorkerConnector.java:245)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:404)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:385)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doRun(WorkerConnector.java:165)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.run(WorkerConnector.java:125)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: java.lang.ClassNotFoundException: io.confluent.license.InvalidLicenseException\n\tat java.base/java.net.URLClassLoader.findClass(Unknown Source)\n\tat java.base/java.lang.ClassLoader.loadClass(Unknown Source)\n\tat org.apache.kafka.connect.runtime.isolation.PluginClassLoader.loadClass(PluginClassLoader.java:124)\n\tat java.base/java.lang.ClassLoader.loadClass(Unknown Source)\n\t... 14 more\n"
+  },
+  "tasks" : [ ],
+  "type" : "sink"
+}

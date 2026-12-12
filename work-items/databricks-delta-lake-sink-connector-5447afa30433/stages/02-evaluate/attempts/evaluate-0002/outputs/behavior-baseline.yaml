@@ -1,0 +1,257 @@
+schema_version: 1
+source_zip_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+scenarios:
+- scenario_id: delta-initial-write
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: &id001
+    tasks.max: '2'
+    topics: delta_probe_records
+    delta.lake.table.format: delta_probe_table
+    delta.lake.host.name: delta-probe.cloud.databricks.com
+    delta.lake.http.path: /sql/1.0/warehouses/fixture
+    delta.lake.table.auto.create: 'true'
+    flush.interval.ms: '3000'
+    store.url: http://staging:4566
+    staging.bucket.name: delta-probe-bucket
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 发布三条 JSON converter 结构化记录并等待实际 Delta 提交，从源 Parquet 与目标 Delta 校验数据。
+  fault_injection: []
+  expected: 目标 Delta 包含 101/alpha、102/beta、201/gamma，分区列对应实际 Kafka 分区，分区 0/1 均产生暂存
+    Parquet。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 目标 Delta 实际 3 行，id、message 与 partition 全部匹配。
+  evidence:
+  - evidence/scenarios/delta-initial-write.json
+  - evidence/environment/staging.json
+  - evidence/environment/warehouse-health.json
+- scenario_id: delta-task-assignment
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 启动配置为两个 Task 的原插件，建立两个 HTTPS Thrift 会话，通过 Kafka Admin 查询消费者分工。
+  fault_injection: []
+  expected: Connector 和两个 Task 均 RUNNING，Kafka 消费组两个成员各分配一个分区。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: Task 0 和 Task 1 为 RUNNING，两个消费成员分别持有分区 0 和 1。
+  evidence:
+  - evidence/scenarios/delta-task-assignment.json
+  - evidence/scenarios/delta-task-start.json
+- scenario_id: delta-offset-recovery
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 校验初次导入的消费组 offset，通过 Connect REST 重启 Task 后为分区 0 发布新记录。
+  fault_injection:
+  - 请求重启 Connector 和两个 Task。
+  expected: 原先 3 行保留且不重复，增加 id=103，消费组的分区 0 offset 前进一位。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 目标 Delta 为 4 行。重启前 分区 0 为 2、分区 1 为 1，重启后 分区 0 为 3、分区 1 为 1。
+  evidence:
+  - evidence/scenarios/delta-offset-recovery.json
+- scenario_id: delta-delivery-ordering
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 解析按源路径排序的 Parquet，比较各分区记录的 id 顺序。
+  fault_injection: []
+  expected: 分区 0 的记录顺序为 101、102，分区 1 为 201。Delta SQL 查询的返回顺序由查询指定。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 实际暂存文件中，分区 0 的读出顺序为 101、102，分区 1 为 201。
+  evidence:
+  - evidence/scenarios/delta-delivery-ordering.json
+- scenario_id: delta-error-retry
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 为 id=104 的暂存文件导入注入一次协议并发更新错误，检查第二次导入、Task 状态和 offset。
+  fault_injection:
+  - 服务返回一次 ProtocolChangedException，包含并发更新标记。
+  expected: 首次提交前返回 ProtocolChangedException，后续执行成功且行只出现一次。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 观测到提交前错误及重试后的真实 Delta 事务，目标表 5 行，分区 0 为 4、分区 1 为 1。
+  evidence:
+  - evidence/scenarios/delta-error-retry.json
+- scenario_id: delta-batching-backpressure
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 延迟一次 COPY INTO 并向分区 0 连续提交三条记录，采集操作进行中和积压排空后的状态。
+  fault_injection:
+  - 夹具延迟一次 COPY INTO 8 秒。
+  expected: COPY 未提交时仍为 6 行，分区 0 offset 保持 5；随后达到 9 行、offset 8。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 延迟期间 分区 0 为 5、分区 1 为 1，排空后 分区 0 为 8、分区 1 为 1，Delta 目标行数由 6 增至 9。
+  evidence:
+  - evidence/scenarios/delta-batching-backpressure.json
+- scenario_id: delta-schema-evolution
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 将含新增字段 extra 的 Kafka 记录投入已有 Delta 表，核对 SQL 无 mergeSchema 选项、列类型和任务状态。
+  fault_injection:
+  - 使用新增可空字段 extra 的 Parquet 和固定 schema 目标。
+  expected: 本地端点按固定 schema 拒绝合并，目标表保持原 schema、11 行，受影响 Task 报错。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 观测到 COPY SQL 沿用无 mergeSchema 的原版形式，端点拒绝 extra，受影响 Task 变为 FAILED。真实 Delta
+    表保持原 schema 和 11 行。
+  evidence:
+  - evidence/scenarios/delta-schema-evolution.json
+  - evidence/environment/connect.log
+- scenario_id: delta-invalid-address
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration:
+    tasks.max: '2'
+    topics: delta_probe_records
+    delta.lake.table.format: delta_probe_table
+    delta.lake.host.name: localhost
+    delta.lake.http.path: /bad-path
+    delta.lake.table.auto.create: 'true'
+    flush.interval.ms: '3000'
+    store.url: http://staging:4566
+    staging.bucket.name: delta-probe-bucket
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 向 Connect 的插件配置校验 API 提交无效 Databricks 主机、路径，采样插件发现、Task 状态和 JMX。
+  fault_injection: []
+  expected: HTTP 200，错误分别关联 delta.lake.host.name 与 delta.lake.http.path。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 配置校验返回 HTTP 200，两个预期配置键均含错误。监控依据另见指标分析。
+  evidence:
+  - evidence/scenarios/delta-invalid-address.json
+  - evidence/metrics/tasks-idle.txt
+  - evidence/metrics/before-connector.txt
+  - evidence/environment/plugin-discovery.json
+- scenario_id: delta-external-recovery
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 为 id=105 注入一次提交后报错，观察真实 Delta 写入、重复 COPY 对相同文件的跳过和 Kafka offset。
+  fault_injection:
+  - 在 Delta 持久提交后返回带 NoHttpResponseException 字样的测试 SQL 错误。
+  expected: 第一次提交新增 id=105，第二次 COPY 跳过已加载文件，最终只有一行 id=105。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 观察到 COPY 提交后错误及至少一次已加载文件跳过。目标表 6 行，分区 0 为 5、分区 1 为 1。
+  evidence:
+  - evidence/scenarios/delta-external-recovery.json
+- scenario_id: delta-worker-recovery
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 保存原 worker 证据，停止其容器，连接同一 Kafka 内部主题启动新 worker，为分区 1 发布新记录。
+  fault_injection:
+  - 停止当前 Connect worker，启动配置相同的替换容器。
+  expected: 新 worker 标识不同，恢复两个 Task 并交付 id=202，已有记录保持唯一。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 新容器接管并生成 Delta 第 10 行。替换前 分区 0 为 8、分区 1 为 1，替换后 分区 0 为 8、分区 1 为 2。
+  evidence:
+  - evidence/scenarios/delta-worker-recovery.json
+- scenario_id: delta-kafka-recovery
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  fixed_configuration: *id001
+  environment:
+    runtime_profile: original
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+    external_system: LocalStack 4.8.1 与本地 HTTPS Thrift、PyArrow 19.0.1、delta-rs 1.2.1。
+  initial_data: 测试从空 Kafka topic、空暂存桶及无 Delta 表开始。
+  operations:
+  - 暂停 Kafka 容器后恢复运行，发布 id=203，比较实际 Delta 内容和 Kafka 消费进度。
+  fault_injection:
+  - 暂停 Kafka 容器约 6.5 秒后解冻。
+  expected: broker 解冻后交付 id=203，分区 1 的消费进度前进，旧数据保持唯一。
+  normalization_rules: []
+  tolerance: 固定字段、记录数、分区与 offset 严格比较；独立标识不参与跨运行比较。
+  actual: 目标表增加到 11 行。暂停前 分区 0 为 8、分区 1 为 2，恢复后 分区 0 为 8、分区 1 为 3。
+  evidence:
+  - evidence/scenarios/delta-kafka-recovery.json

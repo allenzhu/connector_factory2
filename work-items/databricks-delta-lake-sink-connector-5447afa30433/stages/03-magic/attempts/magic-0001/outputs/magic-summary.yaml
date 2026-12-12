@@ -1,0 +1,12 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 恢复了连接器源码和所需的私有存储及 Avro 转换，Maven 干净构建与本地基线迁移通过。
+source_zip_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+evaluate_attempt: evaluate-0002
+project_root: project/databricks-delta-lake-sink-connector
+project_fingerprint: 9b0a11f42164331adabf36e9c10acaa6ffec096eb1351657197837da0159febb
+key_findings:
+- Delta Sink 和内置 S3 暂存实现迁移到 io.automq。
+- 存储模块恢复必要的四个私有存储组件和 Avro FIXED/Decimal 分支。
+- 11 个原包通过场景已经迁到 Kafka Connect 3.9.1。
+issues: []

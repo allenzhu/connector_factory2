@@ -1,0 +1,17 @@
+检查来源：原包每个 JAR 的 META-INF/services 条目（Init inventory），主 JAR 的 jar tf 和 javap。
+connector_class=io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+task_class=io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask
+main_jar_has_connector_class=True
+main_jar_has_task_class=True
+main_jar_has_connect_service=False
+main_jar_has_sink_service=False
+归档中的服务提供者清单如下，仅保留 Kafka Connect 插件入口和 JDBC Driver 服务。
+databricks-jdbc-3.4.5.jar: META-INF/services/java.sql.Driver
+JDBC provider: com.databricks.client.jdbc.Driver
+2: public class io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector extends org.apache.kafka.connect.sink.SinkConnector {
+7: io.confluent.connect.utils.licensing.ConnectLicenseManager licenseManager;
+31: 22: invokestatic  #37                 // Method io/confluent/connect/utils/licensing/LicenseConfigUtil.createLicenseManager:(Lorg/apache/kafka/common/config/AbstractConfig;)Lio/confluent/connect/utils/licensing/ConnectLicenseManager;
+32: 25: putfield      #39                 // Field licenseManager:Lio/confluent/connect/utils/licensing/ConnectLicenseManager;
+66: public java.lang.Class<? extends org.apache.kafka.connect.connector.Task> taskClass();
+68: 0: ldc           #68                 // class io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask
+75: 4: invokestatic  #81                 // Method io/confluent/connect/utils/Version.forClass:(Ljava/lang/Class;)Ljava/lang/String;

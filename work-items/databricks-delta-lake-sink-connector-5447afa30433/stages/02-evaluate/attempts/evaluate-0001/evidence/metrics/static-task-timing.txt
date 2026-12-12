@@ -1,0 +1,172 @@
+DatabricksDeltaLakeSinkTask 工作批次耗时日志静态证据。
+命令在解包后的 lib/ 下运行。
+
+$ javap -p -c -classpath kafka-connect-databricks-delta-lake-1.1.0.jar io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask
+67:       40: putfield      #99                 // Field useTableFormat:Z
+68:       43: aload_0
+69:       44: invokestatic  #105                // Method com/google/common/base/Stopwatch.createStarted:()Lcom/google/common/base/Stopwatch;
+70:       47: putfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+71:       50: return
+72: 
+73:   public void start(java.util.Map<java.lang.String, java.lang.String>);
+74:     Code:
+75:        0: aload_0
+76:        1: new           #114                // class io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig
+77:        4: dup
+78:        5: aload_1
+79:        6: invokespecial #116                // Method io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig."<init>":(Ljava/util/Map;)V
+80:        9: putfield      #118                // Field config:Lio/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig;
+81:       12: aload_0
+137:      129: return
+138: 
+139:   public void put(java.util.Collection<org.apache.kafka.connect.sink.SinkRecord>);
+140:     Code:
+141:        0: aload_0
+142:        1: invokestatic  #105                // Method com/google/common/base/Stopwatch.createStarted:()Lcom/google/common/base/Stopwatch;
+143:        4: putfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+144:        7: aload_0
+145:        8: aload_0
+146:        9: aload_1
+147:       10: invokedynamic #208,  0            // InvokeDynamic #0:run:(Lio/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask;Ljava/util/Collection;)Ljava/lang/Runnable;
+148:       15: invokespecial #212                // Method runIfDebugLog:(Ljava/lang/Runnable;)V
+149:       18: aload_0
+150:       19: aload_1
+151:       20: aload_0
+152:       21: getfield      #97                 // Field lastBatchPushedToDeltaLake:Ljava/util/Map;
+153:       24: invokevirtual #216                // Method cleanUpS3Bucket:(Ljava/util/Collection;Ljava/util/Map;)Ljava/util/Map;
+154:       27: astore_2
+1761:        7: areturn
+1762: 
+1763:   private void runIfDebugLog(java.lang.Runnable);
+1764:     Code:
+1765:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+1766:        3: invokeinterface #1092,  1         // InterfaceMethod org/slf4j/Logger.isDebugEnabled:()Z
+1767:        8: ifeq          17
+1768:       11: aload_1
+1769:       12: invokeinterface #1096,  1         // InterfaceMethod java/lang/Runnable.run:()V
+1770:       17: return
+1771: 
+1772:   private void retryRunDeltaLakeOperation(java.lang.Runnable);
+1773:     Code:
+1774:        0: aload_1
+1775:        1: aload_0
+1776:        2: invokedynamic #1110,  0           // InvokeDynamic #17:apply:(Lio/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask;)Ljava/util/function/Function;
+1777:        7: iconst_4
+1778:        8: ldc2_w        #1111               // long 200l
+1905:     Code:
+1906:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+1907:        3: ldc_w         #1185               // String Performing COPY INTO query: {} at time: {}
+1908:        6: aload_1
+1909:        7: aload_0
+1910:        8: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+1911:       11: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+1912:       14: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+1913:       17: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+1914:       20: invokeinterface #1187,  4         // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+1915:       25: return
+1916: 
+1917:   private static void lambda$getS3FilesAndPurgeUnTaggedOnes$13(org.apache.kafka.common.TopicPartition, java.util.List);
+1918:     Code:
+1919:        0: aload_1
+1959:     Code:
+1960:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+1961:        3: ldc_w         #1205               // String Starting COPY INTO commands: {}
+1962:        6: aload_0
+1963:        7: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+1964:       10: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+1965:       13: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+1966:       16: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+1967:       19: invokeinterface #307,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+1968:       24: return
+1969: 
+1970:   private void lambda$copyS3ObjectsIntoDeltaLake$7(java.util.Map);
+1971:     Code:
+1972:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+1973:        3: ldc_w         #1207               // String Copying S3 objects into Delta Lake for TopicPartitions: {}
+1982:     Code:
+1983:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+1984:        3: ldc_w         #1209               // String Getting S3 files after sending new records to S3: {}
+1985:        6: aload_0
+1986:        7: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+1987:       10: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+1988:       13: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+1989:       16: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+1990:       19: invokeinterface #307,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+1991:       24: return
+1992: 
+1993:   private void lambda$putRecordsInS3Bucket$5();
+1994:     Code:
+1995:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+1996:        3: ldc_w         #1211               // String Sending records to S3SinkTask: {}
+1997:        6: aload_0
+1998:        7: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+1999:       10: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+2000:       13: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+2001:       16: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2002:       19: invokeinterface #307,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+2003:       24: return
+2004: 
+2005:   private void lambda$putRecordsInS3Bucket$4();
+2006:     Code:
+2007:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+2008:        3: ldc_w         #1213               // String Filtering records to send to S3: {}
+2009:        6: aload_0
+2010:        7: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+2011:       10: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+2012:       13: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+2013:       16: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2014:       19: invokeinterface #307,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+2015:       24: return
+2016: 
+2017:   private void lambda$putRecordsInS3Bucket$3();
+2018:     Code:
+2019:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+2020:        3: ldc_w         #1215               // String Getting S3 files after cleaning up: {}
+2021:        6: aload_0
+2022:        7: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+2023:       10: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+2024:       13: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+2025:       16: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2026:       19: invokeinterface #307,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+2027:       24: return
+2028: 
+2029:   private void lambda$cleanUpS3Bucket$2();
+2030:     Code:
+2031:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+2032:        3: ldc_w         #1217               // String Cleaning up S3 bucket: {}
+2033:        6: aload_0
+2034:        7: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+2035:       10: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+2036:       13: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+2037:       16: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2038:       19: invokeinterface #307,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+2039:       24: return
+2040: 
+2041:   private void lambda$put$1();
+2042:     Code:
+2043:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+2044:        3: ldc_w         #1219               // String Finished put: {}
+2045:        6: aload_0
+2046:        7: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+2047:       10: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+2048:       13: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+2049:       16: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2050:       19: invokeinterface #307,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;)V
+2051:       24: return
+2052: 
+2053:   private void lambda$put$0(java.util.Collection);
+2054:     Code:
+2055:        0: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+2056:        3: ldc_w         #1221               // String Beginning put with {} records: {}
+2057:        6: aload_1
+2058:        7: invokeinterface #1222,  1         // InterfaceMethod java/util/Collection.size:()I
+2059:       12: invokestatic  #543                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+2060:       15: aload_0
+2061:       16: getfield      #107                // Field stopwatch:Lcom/google/common/base/Stopwatch;
+2062:       19: getstatic     #1179               // Field java/util/concurrent/TimeUnit.MILLISECONDS:Ljava/util/concurrent/TimeUnit;
+2063:       22: invokevirtual #1183               // Method com/google/common/base/Stopwatch.elapsed:(Ljava/util/concurrent/TimeUnit;)J
+2064:       25: invokestatic  #495                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2065:       28: invokeinterface #1187,  4         // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+2066:       33: return
+2067: 
+2068:   static {};

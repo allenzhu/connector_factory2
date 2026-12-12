@@ -1,0 +1,53 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: optimize-0002
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-12-10T15:45:08.508101Z'
+finished_at: '2026-12-10T15:49:32.557405Z'
+summary: 修复 S3 默认分区器的错误类型转换，保留 schema 和 tombstone 装饰逻辑，工程验证全部通过。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: 601d75f2c8c38754860a4a8e6341b41cc4511deaabb35f03265805ae7a25598a
+- path: outputs/change-set.yaml
+  sha256: d2e5403bb9a6d3e6857079fad4500f984df13f962444fac4a0b6708f3849d6c1
+- path: outputs/issue-resolution.yaml
+  sha256: b705dc7693c830e2390f97ceee3c74ca3f40545789cf7c3cc000d12b10c88865
+- path: outputs/optimize-summary.yaml
+  sha256: 1a9d4931bbba3ab1ea6e702005abb233aad5c86d76d5dc1ac6e58941908ee5a9
+- path: outputs/project-fingerprint-after.txt
+  sha256: 62fdab5457cdc791d0f38262e1b2f60d19e50ecfca6823a5066d7a0fbb422402
+- path: outputs/project-fingerprint-before.txt
+  sha256: 6ccd58f2bfc6e07481356230cd7cf891ae0cd3135673ed88fcd2abda054670fd
+- path: outputs/verification-summary.yaml
+  sha256: e1cca8acf15381245b32ba71e7965d54a3dc987c0a361350003b460996edd389
+evidence:
+- path: evidence/build/dependency-tree.log
+- path: evidence/build/maven-clean-verify.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/changes/E2E-PARTITIONER-CAST-001.diff
+- path: evidence/compatibility/ActivationProbe.java
+- path: evidence/compatibility/DistributionProbe.java
+- path: evidence/compatibility/plugin-discovery.log
+- path: evidence/compatibility/probe-cleanup.txt
+- path: evidence/compatibility/run-distribution-checks.py
+- path: evidence/distribution/check-runtime-classpath.py
+- path: evidence/distribution/dependency-zip-match.txt
+- path: evidence/distribution/verify_distribution.py
+- path: evidence/distribution/zip-listing.txt
+- path: evidence/project-before.yaml
+- path: evidence/static/audit-sources.py
+- path: evidence/static/format-audit.log
+- path: evidence/static/run-spotbugs.py
+- path: evidence/static/spotbugs-kafka-connect-databricks-delta-lake.xml
+- path: evidence/static/spotbugs-kafka-connect-storage-core.xml
+- path: evidence/static/spotbugs-summary.txt
+- path: evidence/static/spotbugs.log
+- path: evidence/static/static-audit.log
+- path: evidence/static/static-cleanup.txt
+- path: evidence/tests/PartitionerRegression.java
+- path: evidence/tests/partitioner-after.log
+- path: evidence/tests/partitioner-before.log
+- path: evidence/tests/run-partitioner-probe.py
+issues: []
+project_fingerprint: c73b9430df16ec324e7f479ea7978cb741a7af29dc2f8398b7f6a0ceab3cd841

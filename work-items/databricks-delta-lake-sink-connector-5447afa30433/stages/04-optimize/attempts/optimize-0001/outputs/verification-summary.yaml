@@ -1,0 +1,83 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+checks:
+- id: clean_build
+  status: PASSED
+  method: mvn -B -ntp clean verify -DskipTests
+  exit_code: 0
+  summary: 五个 Maven reactor 项目干净构建成功，测试源码也通过编译。
+  evidence:
+  - evidence/build/maven-clean-verify-final.log
+- id: dependency_convergence
+  status: PASSED
+  method: mvn -B -ntp org.apache.maven.plugins:maven-dependency-plugin:3.7.0:tree
+    -Dscope=runtime -Dverbose=false and check-runtime-classpath.py
+  exit_code: 0
+  summary: 打包的 117 个 JAR 与 Maven 运行时树逐项一致，旧 Activation 1.1 与 StAX 1.0-2 已移除。
+  evidence:
+  - evidence/build/dependency-tree.log
+  - evidence/build/dependency-runtime-tree.log
+  - evidence/build/dependency-convergence.txt
+  - evidence/build/check-runtime-classpath.py
+- id: formatting
+  status: PASSED
+  method: uv run python -B evidence/static/audit-sources.py format <project> <Magic
+    outputs>
+  exit_code: 0
+  summary: 76 个 Java 文件通过 Magic 格式规则复核，最宽行 119 列。
+  evidence:
+  - evidence/static/format-audit.log
+  - evidence/static/audit-sources.py
+- id: unit_tests
+  status: PASSED
+  method: java -classpath <final ZIP libraries and Kafka Connect 3.9.1 API> evidence/tests/ConnectorUnitProbe.java
+  exit_code: 0
+  summary: 8 项独立断言通过，覆盖版本、任务类型、schema 映射、S3 位点排序、无效地址及路径。
+  evidence:
+  - evidence/tests/ConnectorUnitProbe.java
+  - evidence/tests/unit-tests.log
+- id: static_analysis
+  status: PASSED
+  method: source audit and mvn -B -ntp -pl kafka-connect-storage-core,kafka-connect-databricks-delta-lake
+    com.github.spotbugs:spotbugs-maven-plugin:4.9.8.3:spotbugs -Dspotbugs.effort=Max
+    -Dspotbugs.threshold=High
+  exit_code: 0
+  summary: 源码和资源通过迁移、动态引用及异常日志审核。SpotBugs 无高优先级发现、缺类或分析错误。
+  evidence:
+  - evidence/static/static-audit.log
+  - evidence/static/spotbugs.log
+  - evidence/static/spotbugs-summary.txt
+  - evidence/static/spotbugs-kafka-connect-storage-core.xml
+  - evidence/static/spotbugs-kafka-connect-databricks-delta-lake.xml
+- id: dynamic_loading
+  status: PASSED
+  method: docker run --rm --network none --entrypoint java apache/kafka:3.9.1 <isolated
+    distribution probe>
+  exit_code: 0
+  summary: Apache Connect 插件加载器通过 ServiceLoader 发现连接器，创建 Task，加载格式、分区器、S3 存储和 JDBC
+    驱动。实际 worker 与隔离依赖类路径上的 JAXB、Activation、StAX 基本探针均通过。
+  evidence:
+  - evidence/compatibility/plugin-discovery.log
+  - evidence/compatibility/DistributionProbe.java
+  - evidence/compatibility/probe-cleanup.txt
+  - evidence/compatibility/ActivationProbe.java
+  - evidence/compatibility/activation-jaxb-probe.log
+- id: distribution
+  status: PASSED
+  method: verify_distribution.py and mvn -B -ntp clean
+  exit_code: 0
+  summary: 分发 ZIP 完整，worker 提供的 Kafka 依赖未重复打包，验证后清理了 ZIP 和全部构建目录。
+  evidence:
+  - evidence/distribution/verify_distribution.py
+  - evidence/distribution/zip-listing.txt
+  - evidence/distribution/class-overlap-detail.txt
+  - evidence/build/maven-cleanup.log
+distribution:
+  path: distribution/target/databricks-delta-lake-sink-connector-1.1.0.zip
+  sha256: 0fdc2ae3c25857a990b66292b6734ef37d9a3385e4f66476202817ef436cfa82
+  retained: false
+  cleaned: true
+  evidence:
+  - evidence/distribution/zip-listing.txt
+  - evidence/build/maven-cleanup.log

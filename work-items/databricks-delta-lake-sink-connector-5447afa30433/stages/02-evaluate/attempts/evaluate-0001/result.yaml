@@ -1,0 +1,99 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: evaluate-0001
+stage: evaluate
+status: NEEDS_HUMAN
+started_at: '2026-12-10T08:04:23.791876Z'
+finished_at: '2026-12-10T08:12:58.652187Z'
+summary: 原 Connector 已发现并启动，JDBC 拒绝行为已验证。完整评估缺少可执行 Delta COPY INTO 的测试环境。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: d18f71cb4bff0cacd8c6248aea55f61718525e12a8e890ca860aa267fc5b0c65
+- path: outputs/analysis/configuration.yaml
+  sha256: 531f4f51bc661bfa92ff885a65d1cc294605a16873b6ee7f85ac30a48c615df3
+- path: outputs/analysis/connectors.yaml
+  sha256: 9fc3ba017c1ca5790a57317d336fd0aa9c93db447cffa0f418fe4222ff8fa1ea
+- path: outputs/analysis/dependencies.yaml
+  sha256: 817b8d9cb5917c3c543cf8c443e67b38159a0cf2f0dbdbc27684c733d77a2443
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: fc0fcb34937f56295b0e603fd696d0d25dfd163d7085eca72cef1aa121c83935
+- path: outputs/analysis/metrics-analysis.md
+  sha256: 3e2bb79a1c62229f416cb33aacf6d3940265fbe0175b38ed660a6d106ac3df02
+- path: outputs/behavior-baseline.yaml
+  sha256: 8b39245049ba1ad054c6016cd5731d96d9d6205149e3ceb294eff909442f35ec
+- path: outputs/dimension-assessment.yaml
+  sha256: e383a914ad8cd5446784e68deacce4a57fedb6baeec61a6fe9e220613ced8c58
+- path: outputs/e2e-tests/pom.xml
+  sha256: daa0315800db3b841d9b479e354d401a06d6eb78f0ff02ea18f6644ca0c60671
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  sha256: e8c6a5c9e1872e5964b2d89dd72c44770709af8b7272c739dc0bd94ef5e43c17
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmxNames.java
+  sha256: 6e8e752b3bc556024ee6a6cecc8788669ba883cbb9a1250baa3b256b946e0d25
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: f6f67a1f4b5e25970ce6ddaae5be633defa6faf34ff595cada5b2d0ffa5f5c1c
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: f120c77cf0efc89ce3e7b2571288f522971199f2182554717575527b259e0308
+- path: outputs/scenario-catalog.yaml
+  sha256: 4e561bc2b8b0a3de2a762118eccf35924d8a1186cddce6fc38d2e7f2bf08f40c
+evidence:
+- path: evidence/environment/cleanup-first-attempt-storage.json
+- path: evidence/environment/cleanup-success-before-default-gate.json
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect.log
+- path: evidence/environment/container-images.json
+- path: evidence/environment/early-network-cleanup.txt
+- path: evidence/environment/junit-result.txt
+- path: evidence/environment/kafka.log
+- path: evidence/environment/maven-first-attempt-storage.log
+- path: evidence/environment/maven-original-command.txt
+- path: evidence/environment/maven-original-exit.txt
+- path: evidence/environment/maven-original.log
+- path: evidence/environment/maven-prior-licensing.log
+- path: evidence/environment/maven-success-before-default-gate.log
+- path: evidence/environment/plugin-config.json
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/post-run-resources.txt
+- path: evidence/environment/prior-licensing-cleanup.json
+- path: evidence/environment/prior-licensing-connect.log
+- path: evidence/environment/s3-fixture.log
+- path: evidence/environment/staging.json
+- path: evidence/environment/storage-before-retry.txt
+- path: evidence/metrics/after-jdbc-boundary.txt
+- path: evidence/metrics/before-connector.txt
+- path: evidence/metrics/static-registration.txt
+- path: evidence/metrics/static-rotation.txt
+- path: evidence/metrics/static-task-timing.txt
+- path: evidence/scenarios/delta-invalid-address.json
+- path: evidence/scenarios/delta-jdbc-local-boundary-request.json
+- path: evidence/scenarios/delta-jdbc-local-boundary-status.json
+- path: evidence/scenarios/delta-jdbc-local-boundary-timeline.json
+- path: evidence/scenarios/prior-licensing-delta-jdbc-local-boundary-status.json
+- path: evidence/scenarios/prior-licensing-delta-jdbc-local-boundary-timeline.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/behavior-bytecode.txt
+- path: evidence/static/config-semantics.txt
+- path: evidence/static/configdef.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+- path: evidence/static/service-loader.txt
+issues:
+- id: EVAL-DELTA-ENV-001
+  category: external_system
+  severity: high
+  summary: 原 Connector 已发现并启动，JDBC 拒绝行为已验证。完整评估缺少可执行 Delta COPY INTO 的测试环境。
+  expected: 原 Connector 与 Task 可稳定启动并向隔离 Delta 表写入。
+  actual: Connector 状态 RUNNING，Task 状态 FAILED。Task 到达 JDBC 会话打开点，由容器内回环地址拒绝连接。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/delta-jdbc-local-boundary-status.json
+  - evidence/scenarios/delta-jdbc-local-boundary-timeline.json
+  - evidence/environment/connect.log
+  - evidence/environment/maven-original.log
+  suggested_action: 提供经授权的隔离 Databricks SQL Warehouse、仓库可读取的 S3 暂存桶及隔离 catalog/schema，通过
+    runner 的秘密管理方式注入 JDBC 与 S3 测试凭据。也可提供支持 Databricks HTTPS Thrift JDBC、S3 Parquet
+    读取及 Delta 事务的本地兼容测试夹具。具备环境后重跑 Evaluate。
+project_fingerprint: null

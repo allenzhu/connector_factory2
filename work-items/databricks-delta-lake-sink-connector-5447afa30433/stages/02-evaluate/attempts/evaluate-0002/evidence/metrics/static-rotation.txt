@@ -1,0 +1,603 @@
+S3 staging 指标静态证据。命令在解包后的 lib/ 下运行。
+
+$ javap -p -c -classpath kafka-connect-databricks-delta-lake-1.1.0.jar io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask io.confluent.connect.databricks.deltalake.S3SinkTaskHelper
+保留匹配窗口 /S3SinkTaskHelper|S3SinkTask\.(start|put|stop|open|close)|retryRunDeltaLakeOperation|exponentialBackoffRetry|SQLState=/i；命中证据行 71
+99:       52: putfield      #99                 // Field useTableFormat:Z
+100:       55: aload_0
+101:       56: new           #140                // class io/confluent/connect/databricks/deltalake/S3SinkTaskHelper
+102:       59: dup
+103:       60: aload_0
+104:       61: getfield      #144                // Field context:Lorg/apache/kafka/connect/sink/SinkTaskContext;
+105:       64: invokespecial #147                // Method io/confluent/connect/databricks/deltalake/S3SinkTaskHelper."<init>":(Lorg/apache/kafka/connect/sink/SinkTaskContext;)V
+106:       67: putfield      #149                // Field s3SinkTask:Lio/confluent/connect/s3/shaded/S3SinkTask;
+107:       70: aload_0
+108:       71: getfield      #149                // Field s3SinkTask:Lio/confluent/connect/s3/shaded/S3SinkTask;
+109:       74: aload_1
+110:       75: invokevirtual #153                // Method io/confluent/connect/s3/shaded/S3SinkTask.start:(Ljava/util/Map;)V
+111:       78: aload_0
+112:       79: getfield      #118                // Field config:Lio/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig;
+280:       43: getfield      #149                // Field s3SinkTask:Lio/confluent/connect/s3/shaded/S3SinkTask;
+281:       46: aload_3
+282:       47: invokevirtual #361                // Method io/confluent/connect/s3/shaded/S3SinkTask.put:(Ljava/util/Collection;)V
+283:       50: return
+284: 
+327:       92: aload_3
+328:       93: invokedynamic #400,  0            // InvokeDynamic #9:run:(Lio/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask;Lio/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask$TopicPartitionsFilesSQL;)Ljava/lang/Runnable;
+329:       98: invokespecial #403                // Method retryRunDeltaLakeOperation:(Ljava/lang/Runnable;)V
+330:      101: aload_0
+331:      102: getfield      #97                 // Field lastBatchPushedToDeltaLake:Ljava/util/Map;
+394:      138: aload         5
+395:      140: invokedynamic #456,  0            // InvokeDynamic #10:run:(Lio/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask;Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/Runnable;
+396:      145: invokespecial #403                // Method retryRunDeltaLakeOperation:(Ljava/lang/Runnable;)V
+397:      148: goto          16
+398:      151: aload_3
+886:       40: astore_3
+887:       41: getstatic     #296                // Field log:Lorg/slf4j/Logger;
+888:       44: ldc_w         #743                // String Failed to open the Delta Lake JDBC connection (SQLState={}, vendorCode={}).{}
+889:       47: iconst_3
+890:       48: anewarray     #628                // class java/lang/Object
+907:       77: new           #618                // class org/apache/kafka/connect/errors/ConnectException
+908:       80: dup
+909:       81: ldc_w         #755                // String Failed to open the Delta Lake JDBC connection (SQLState=%s, vendorCode=%d).%s
+910:       84: iconst_3
+911:       85: anewarray     #628                // class java/lang/Object
+1637:       37: getfield      #149                // Field s3SinkTask:Lio/confluent/connect/s3/shaded/S3SinkTask;
+1638:       40: aload_1
+1639:       41: invokevirtual #1037               // Method io/confluent/connect/s3/shaded/S3SinkTask.open:(Ljava/util/Collection;)V
+1640:       44: return
+1641: 
+1651:       19: getfield      #149                // Field s3SinkTask:Lio/confluent/connect/s3/shaded/S3SinkTask;
+1652:       22: aload_1
+1653:       23: invokevirtual #1041               // Method io/confluent/connect/s3/shaded/S3SinkTask.close:(Ljava/util/Collection;)V
+1654:       26: return
+1655: 
+1723:        0: aload_0
+1724:        1: getfield      #149                // Field s3SinkTask:Lio/confluent/connect/s3/shaded/S3SinkTask;
+1725:        4: invokevirtual #1076               // Method io/confluent/connect/s3/shaded/S3SinkTask.stop:()V
+1726:        7: goto          29
+1727:       10: astore_1
+1770:       17: return
+1771: 
+1772:   private void retryRunDeltaLakeOperation(java.lang.Runnable);
+1773:     Code:
+1774:        0: aload_1
+1777:        7: iconst_4
+1778:        8: ldc2_w        #1111               // long 200l
+1779:       11: invokestatic  #1118               // Method io/confluent/connect/databricks/deltalake/util/RetryUtil.exponentialBackoffRetry:(Ljava/lang/Runnable;Ljava/util/function/Function;IJ)V
+1780:       14: return
+1781: 
+2106:       65: return
+2107: }
+2108: Compiled from "S3SinkTaskHelper.java"
+2109: public class io.confluent.connect.databricks.deltalake.S3SinkTaskHelper extends io.confluent.connect.s3.shaded.S3SinkTask {
+2110:   public io.confluent.connect.databricks.deltalake.S3SinkTaskHelper(org.apache.kafka.connect.sink.SinkTaskContext);
+2111:     Code:
+2112:        0: aload_0
+
+$ javap -p -c -classpath kafka-connect-databricks-delta-lake-1.1.0.jar io.confluent.connect.s3.shaded.S3SinkTask
+保留匹配窗口 /^\s*public void (?:put|open|close|stop)\(|FileRotations:|getFileRotationTracker|new .*TopicPartitionWriter|\bMap\.remove\b|\bMap\.clear\b|Exception on topic partition/i；命中证据行 83
+220:        3: areturn
+221: 
+222:   public void open(java.util.Collection<org.apache.kafka.common.TopicPartition>);
+223:     Code:
+224:        0: aload_1
+225:        1: invokeinterface #261,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+226:        6: astore_2
+227:        7: aload_2
+228:        8: invokeinterface #266,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z
+229:       13: ifeq          45
+395:      157: areturn
+396: 
+397:   public void put(java.util.Collection<org.apache.kafka.connect.sink.SinkRecord>) throws org.apache.kafka.connect.errors.ConnectException;
+398:     Code:
+399:        0: aload_0
+400:        1: getfield      #61                 // Field time:Lio/confluent/common/utils/Time;
+401:        4: invokeinterface #415,  1          // InterfaceMethod io/confluent/common/utils/Time.milliseconds:()J
+402:        9: lstore_2
+403:       10: aload_1
+404:       11: invokeinterface #261,  1          // InterfaceMethod java/util/Collection.iterator:()Ljava/util/Iterator;
+483:      226: ifeq          271
+484:      229: getstatic     #107                // Field log:Lorg/slf4j/Logger;
+485:      232: ldc_w         #486                // String TopicPartition: {}, SchemaCompatibility:{}, FileRotations: {}
+486:      235: iconst_3
+487:      236: anewarray     #296                // class java/lang/Object
+488:      239: dup
+489:      240: iconst_0
+490:      241: aload         6
+491:      243: invokevirtual #487                // Method org/apache/kafka/common/TopicPartition.toString:()Ljava/lang/String;
+492:      246: aastore
+499:      256: iconst_2
+500:      257: aload         7
+501:      259: invokevirtual #495                // Method io/confluent/connect/s3/shaded/TopicPartitionWriter.getFileRotationTracker:()Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+502:      262: invokevirtual #498                // Method io/confluent/connect/s3/shaded/util/FileRotationTracker.toString:()Ljava/lang/String;
+503:      265: aastore
+504:      266: invokeinterface #501,  3          // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;[Ljava/lang/Object;)V
+505:      271: goto          368
+506:      274: astore        8
+507:      276: getstatic     #107                // Field log:Lorg/slf4j/Logger;
+508:      279: ldc_w         #503                // String Exception on topic partition {}:
+509:      282: aload         6
+510:      284: aload         8
+511:      286: invokeinterface #507,  4          // InterfaceMethod org/slf4j/Logger.error:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+512:      291: aload         7
+513:      293: invokevirtual #511                // Method io/confluent/connect/s3/shaded/TopicPartitionWriter.currentStartOffset:()Ljava/lang/Long;
+514:      296: astore        9
+515:      298: aload         9
+731:      107: areturn
+732: 
+733:   public void close(java.util.Collection<org.apache.kafka.common.TopicPartition>);
+734:     Code:
+735:        0: aload_0
+736:        1: getfield      #56                 // Field topicPartitionWriters:Ljava/util/Map;
+737:        4: invokeinterface #114,  1          // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+738:        9: invokeinterface #364,  1          // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+739:       14: astore_2
+740:       15: aload_2
+762:       75: aload_0
+763:       76: getfield      #56                 // Field topicPartitionWriters:Ljava/util/Map;
+764:       79: invokeinterface #618,  1          // InterfaceMethod java/util/Map.clear:()V
+765:       84: return
+766:     Exception table:
+767:        from    to  target type
+768:           34    50    53   Class org/apache/kafka/connect/errors/ConnectException
+769: 
+770:   public void stop();
+771:     Code:
+772:        0: aload_0
+773:        1: getfield      #75                 // Field storage:Lio/confluent/connect/s3/shaded/storage/S3Storage;
+774:        4: ifnull        14
+775:        7: aload_0
+776:        8: getfield      #75                 // Field storage:Lio/confluent/connect/s3/shaded/storage/S3Storage;
+777:       11: invokevirtual #621                // Method io/confluent/connect/s3/shaded/storage/S3Storage.close:()V
+799:   private io.confluent.connect.s3.shaded.TopicPartitionWriter newTopicPartitionWriter(org.apache.kafka.common.TopicPartition);
+800:     Code:
+801:        0: new           #446                // class io/confluent/connect/s3/shaded/TopicPartitionWriter
+802:        3: dup
+803:        4: aload_1
+804:        5: aload_0
+805:        6: getfield      #75                 // Field storage:Lio/confluent/connect/s3/shaded/storage/S3Storage;
+806:        9: aload_0
+807:       10: getfield      #95                 // Field writerProvider:Lio/confluent/connect/storage/format/RecordWriterProvider;
+808:       13: aload_0
+
+$ javap -p -c -classpath kafka-connect-databricks-delta-lake-1.1.0.jar io.confluent.connect.s3.shaded.TopicPartitionWriter
+保留匹配窗口 /logDiagnosticInfoIfNeeded|300000l|DIAGNOSTIC:|RotationTracker(?:\.<init>|\.increment)|Field fileRotationTracker:|// String ROTATION TRIGGERED:|recordCounts:I|putfield.*recordCount:I|Logger\.info.*Object;/i；命中证据行 226
+347:      505: dup
+348:      506: invokespecial #373                // Method io/confluent/connect/s3/shaded/util/FileRotationTracker."<init>":()V
+349:      509: putfield      #375                // Field fileRotationTracker:Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+350:      512: aload_0
+351:      513: aload         5
+352:      515: ldc_w         #377                // String max.write.duration.ms
+353:      518: invokevirtual #249                // Method io/confluent/connect/s3/shaded/S3SinkConnectorConfig.getLong:(Ljava/lang/String;)Ljava/lang/Long;
+414:       10: aload_0
+415:       11: lload_1
+416:       12: invokespecial #424                // Method logDiagnosticInfoIfNeeded:(J)V
+417:       15: aload_0
+418:       16: getfield      #336                // Field failureTime:J
+419:       19: lconst_0
+420:       20: lcmp
+711:        2: ifeq          65
+712:        5: aload_0
+713:        6: getfield      #375                // Field fileRotationTracker:Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+714:        9: aload         4
+715:       11: invokevirtual #574                // Method io/confluent/connect/s3/shaded/util/FileRotationTracker.incrementRotationByNullSchemaCount:(Ljava/lang/String;)V
+716:       14: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+717:       17: ldc_w         #576                // String ROTATION TRIGGERED: Tombstone/non-tombstone schema change for topic-partition {}, encoded-partition: {}, records in file: {}
+718:       20: iconst_3
+719:       21: anewarray     #4                  // class java/lang/Object
+720:       24: dup
+721:       25: iconst_0
+736:       48: invokeinterface #579,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+737:       53: aastore
+738:       54: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+739:       59: aload_0
+740:       60: invokespecial #504                // Method nextState:()V
+741:       63: iconst_1
+742:       64: ireturn
+772:      127: astore        10
+773:      129: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+774:      132: ldc_w         #591                // String ROTATION TRIGGERED: {} for topic-partition {}, encoded-partition: {}, time elapsed: {}ms (limit: {}ms), records in file: {}
+775:      135: bipush        6
+776:      137: anewarray     #4                  // class java/lang/Object
+777:      140: dup
+778:      141: iconst_0
+808:      187: invokeinterface #579,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+809:      192: aastore
+810:      193: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+811:      198: aload_0
+812:      199: invokespecial #388                // Method setNextScheduledRotation:()V
+813:      202: aload_0
+814:      203: invokespecial #504                // Method nextState:()V
+829:      232: ifle          321
+830:      235: aload_0
+831:      236: getfield      #375                // Field fileRotationTracker:Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+832:      239: aload         4
+833:      241: aload         8
+834:      243: invokevirtual #606                // Method io/confluent/connect/storage/schema/SchemaCompatibilityResult.getSchemaIncompatibilityType:()Lio/confluent/connect/storage/schema/SchemaIncompatibilityType;
+835:      246: invokevirtual #610                // Method io/confluent/connect/s3/shaded/util/FileRotationTracker.incrementRotationBySchemaChangeCount:(Ljava/lang/String;Lio/confluent/connect/storage/schema/SchemaIncompatibilityType;)V
+836:      249: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+837:      252: ldc_w         #612                // String ROTATION TRIGGERED: Schema incompatibility detected for topic-partition {}, encoded-partition: {}, incompatibility type: {}, records in file: {}
+838:      255: iconst_4
+839:      256: anewarray     #4                  // class java/lang/Object
+840:      259: dup
+841:      260: iconst_0
+861:      291: invokeinterface #579,  3          // InterfaceMethod java/util/Map.getOrDefault:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+862:      296: aastore
+863:      297: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+864:      302: aload_0
+865:      303: getfield      #321                // Field currentSchemas:Ljava/util/Map;
+866:      306: aload         4
+867:      308: aload_3
+877:      327: ifeq          404
+878:      330: aload_0
+879:      331: getfield      #375                // Field fileRotationTracker:Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+880:      334: aload         4
+881:      336: invokevirtual #618                // Method io/confluent/connect/s3/shaded/util/FileRotationTracker.incrementRotationByPartitionerMaxOpenFilesCount:(Ljava/lang/String;)V
+882:      339: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+883:      342: ldc_w         #620                // String ROTATION TRIGGERED: Max open files limit reached for topic-partition {}, encoded-partition: {}, open files: {} (limit: {}), records per file: {}
+884:      345: iconst_5
+885:      346: anewarray     #4                  // class java/lang/Object
+886:      349: dup
+887:      350: iconst_0
+911:      389: invokespecial #626                // Method formatRotationStatsForLogging:()Ljava/lang/String;
+912:      392: aastore
+913:      393: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+914:      398: aload_0
+915:      399: invokespecial #504                // Method nextState:()V
+916:      402: iconst_1
+917:      403: ireturn
+941:      448: ifeq          521
+942:      451: aload_0
+943:      452: getfield      #375                // Field fileRotationTracker:Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+944:      455: aload         4
+945:      457: invokevirtual #640                // Method io/confluent/connect/s3/shaded/util/FileRotationTracker.incrementRotationByFlushSizeCount:(Ljava/lang/String;)V
+946:      460: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+947:      463: ldc_w         #642                // String ROTATION TRIGGERED: Flush size limit reached for topic-partition {}, encoded-partition: {}, records processed: {} (limit: {})
+948:      466: iconst_4
+949:      467: anewarray     #4                  // class java/lang/Object
+950:      470: dup
+951:      471: iconst_0
+972:      506: invokestatic  #623                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+973:      509: aastore
+974:      510: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+975:      515: aload_0
+976:      516: invokespecial #504                // Method nextState:()V
+977:      519: iconst_1
+978:      520: ireturn
+1060:       48: astore_3
+1061:       49: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+1062:       52: ldc_w         #660                // String ROTATION TRIGGERED: {} for topic-partition {}, encoded-partition: {}, time interval: {}ms, flush size limit: {}, records per file: {}
+1063:       55: bipush        6
+1064:       57: anewarray     #4                  // class java/lang/Object
+1065:       60: dup
+1066:       61: iconst_0
+1094:      101: invokespecial #626                // Method formatRotationStatsForLogging:()Ljava/lang/String;
+1095:      104: aastore
+1096:      105: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+1097:      110: aload_0
+1098:      111: invokespecial #388                // Method setNextScheduledRotation:()V
+1099:      114: aload_0
+1100:      115: invokespecial #551                // Method commitFiles:()V
+1185:     Code:
+1186:        0: aload_0
+1187:        1: getfield      #375                // Field fileRotationTracker:Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+1188:        4: areturn
+1189: 
+1190:   public io.confluent.connect.storage.schema.StorageSchemaCompatibility getSchemaCompatibility();
+1191:     Code:
+1378:      213: ifeq          227
+1379:      216: aload_0
+1380:      217: getfield      #375                // Field fileRotationTracker:Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+1381:      220: aload_1
+1382:      221: invokevirtual #783                // Method io/confluent/connect/s3/shaded/util/FileRotationTracker.incrementRotationByRotationIntervalCount:(Ljava/lang/String;)V
+1383:      224: goto          240
+1384:      227: iload         8
+1385:      229: ifeq          240
+1386:      232: aload_0
+1387:      233: getfield      #375                // Field fileRotationTracker:Lio/confluent/connect/s3/shaded/util/FileRotationTracker;
+1388:      236: aload_1
+1389:      237: invokevirtual #786                // Method io/confluent/connect/s3/shaded/util/FileRotationTracker.incrementRotationByScheduledRotationIntervalCount:(Ljava/lang/String;)V
+1390:      240: iload         7
+1391:      242: ifne          250
+1392:      245: iload         8
+1393:      247: ifeq          254
+1397:      255: ireturn
+1398: 
+1399:   private void logDiagnosticInfoIfNeeded(long);
+1400:     Code:
+1401:        0: lload_1
+1402:        1: aload_0
+1403:        2: getfield      #128                // Field lastDiagnosticLogTime:J
+1404:        5: lsub
+1405:        6: ldc2_w        #108                // long 300000l
+1406:        9: lcmp
+1407:       10: iflt          129
+1408:       13: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+1409:       16: ldc_w         #793                // String DIAGNOSTIC: Connector has {} total buffered records for {} (flush size limit: {}, partitioner max open files limit: {}), time-based rotation: {}, scheduled rotation: {}, active partitions: {}
+1410:       19: bipush        7
+1411:       21: anewarray     #4                  // class java/lang/Object
+1412:       24: dup
+1413:       25: iconst_0
+1462:      115: invokestatic  #623                // Method java/lang/Integer.valueOf:(I)Ljava/lang/Integer;
+1463:      118: aastore
+1464:      119: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+1465:      124: aload_0
+1466:      125: lload_1
+1467:      126: putfield      #128                // Field lastDiagnosticLogTime:J
+1468:      129: return
+2041:      301: iconst_1
+2042:      302: iadd
+2043:      303: putfield      #602                // Field recordCount:I
+2044:      306: aload_0
+2045:      307: getfield      #327                // Field recordCounts:Ljava/util/Map;
+2046:      310: aload_0
+2047:      311: getfield      #658                // Field currentEncodedPartition:Ljava/lang/String;
+2165:      218: aload_0
+2166:      219: iconst_0
+2167:      220: putfield      #602                // Field recordCount:I
+2168:      223: aload_0
+2169:      224: aconst_null
+2170:      225: putfield      #517                // Field baseRecordTimestamp:Ljava/lang/Long;
+2171:      228: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+2192:      261: aload_2
+2193:      262: aastore
+2194:      263: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+2195:      268: return
+2196: 
+2197:   private void commitFile(java.lang.String);
+2198:     Code:
+2247:       24: lload         4
+2248:       26: invokestatic  #265                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2249:       29: invokeinterface #1015,  4         // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+2250:       34: aload_0
+2251:       35: getfield      #323                // Field startOffsets:Ljava/util/Map;
+2252:       38: aload_2
+2253:       39: lload         4
+2290:       51: aload_1
+2291:       52: invokeinterface #541,  2          // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+2292:       57: invokeinterface #1015,  4         // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+2293:       62: aload_0
+2294:       63: getfield      #385                // Field offsetToFilenameMap:Ljava/util/Map;
+2295:       66: lload_2
+2296:       67: invokestatic  #265                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2310:      106: lload_2
+2311:      107: invokestatic  #265                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2312:      110: invokeinterface #1015,  4         // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+2313:      115: lload_2
+2314:      116: lreturn
+2315:      117: aload_0
+2316:      118: getfield      #136                // Field storage:Lio/confluent/connect/s3/shaded/storage/S3Storage;
+2332:      162: lload_2
+2333:      163: invokestatic  #265                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2334:      166: invokeinterface #1015,  4         // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+2335:      171: lload_2
+2336:      172: lreturn
+2337:      173: getstatic     #259                // Field log:Lorg/slf4j/Logger;
+2338:      176: ldc_w         #1030               // String File {} already exists, checking for next available file
+2365:      237: lload         4
+2366:      239: invokestatic  #265                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+2367:      242: invokeinterface #1042,  3         // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;Ljava/lang/Object;)V
+2368:      247: lload         4
+2369:      249: lreturn
+2370:     Exception table:
+2371:        from    to  target type
+2493:      254: aload         6
+2494:      256: aastore
+2495:      257: invokeinterface #581,  3          // InterfaceMethod org/slf4j/Logger.info:(Ljava/lang/String;[Ljava/lang/Object;)V
+2496:      262: goto          368
+2497:      265: astore        8
+2498:      267: aload_0
+2499:      268: getfield      #221                // Field ignoreTaggingErrors:Z
+
+$ javap -p -c -classpath kafka-connect-databricks-delta-lake-1.1.0.jar io.confluent.connect.s3.shaded.util.FileRotationTracker 'io.confluent.connect.s3.shaded.util.FileRotationTracker$RotationMetrics'
+保留匹配窗口 /// String (?:OutputPartition|, RotationBy)|clear\(|Map\.clear|Map\.(containsKey|put)|public void increment|iadd|^\s*int rotationBy/i；命中证据行 210
+15: 
+16:   public void incrementRotationBySchemaChangeCount(java.lang.String, io.confluent.connect.storage.schema.SchemaIncompatibilityType);
+17:     Code:
+18:        0: aload_0
+20:        4: aload_1
+21:        5: invokeinterface #35,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+22:       10: ifne          32
+23:       13: aload_0
+29:       23: invokespecial #38                 // Method io/confluent/connect/s3/shaded/util/FileRotationTracker$RotationMetrics."<init>":(Lio/confluent/connect/s3/shaded/util/FileRotationTracker$1;)V
+30:       26: invokeinterface #42,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+31:       31: pop
+32:       32: aload_0
+40: 
+41:   public void incrementRotationByFlushSizeCount(java.lang.String);
+42:     Code:
+43:        0: aload_0
+45:        4: aload_1
+46:        5: invokeinterface #35,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+47:       10: ifne          32
+48:       13: aload_0
+54:       23: invokespecial #38                 // Method io/confluent/connect/s3/shaded/util/FileRotationTracker$RotationMetrics."<init>":(Lio/confluent/connect/s3/shaded/util/FileRotationTracker$1;)V
+55:       26: invokeinterface #42,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+56:       31: pop
+57:       32: aload_0
+64: 
+65:   public void incrementRotationByPartitionerMaxOpenFilesCount(java.lang.String);
+66:     Code:
+67:        0: aload_0
+69:        4: aload_1
+70:        5: invokeinterface #35,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+71:       10: ifne          32
+72:       13: aload_0
+78:       23: invokespecial #38                 // Method io/confluent/connect/s3/shaded/util/FileRotationTracker$RotationMetrics."<init>":(Lio/confluent/connect/s3/shaded/util/FileRotationTracker$1;)V
+79:       26: invokeinterface #42,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+80:       31: pop
+81:       32: aload_0
+88: 
+89:   public void incrementRotationByRotationIntervalCount(java.lang.String);
+90:     Code:
+91:        0: aload_0
+93:        4: aload_1
+94:        5: invokeinterface #35,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+95:       10: ifne          32
+96:       13: aload_0
+102:       23: invokespecial #38                 // Method io/confluent/connect/s3/shaded/util/FileRotationTracker$RotationMetrics."<init>":(Lio/confluent/connect/s3/shaded/util/FileRotationTracker$1;)V
+103:       26: invokeinterface #42,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+104:       31: pop
+105:       32: aload_0
+112: 
+113:   public void incrementRotationByScheduledRotationIntervalCount(java.lang.String);
+114:     Code:
+115:        0: aload_0
+117:        4: aload_1
+118:        5: invokeinterface #35,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+119:       10: ifne          32
+120:       13: aload_0
+126:       23: invokespecial #38                 // Method io/confluent/connect/s3/shaded/util/FileRotationTracker$RotationMetrics."<init>":(Lio/confluent/connect/s3/shaded/util/FileRotationTracker$1;)V
+127:       26: invokeinterface #42,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+128:       31: pop
+129:       32: aload_0
+136: 
+137:   public void incrementRotationByNullSchemaCount(java.lang.String);
+138:     Code:
+139:        0: aload_0
+141:        4: aload_1
+142:        5: invokeinterface #35,  2           // InterfaceMethod java/util/Map.containsKey:(Ljava/lang/Object;)Z
+143:       10: ifne          32
+144:       13: aload_0
+150:       23: invokespecial #38                 // Method io/confluent/connect/s3/shaded/util/FileRotationTracker$RotationMetrics."<init>":(Lio/confluent/connect/s3/shaded/util/FileRotationTracker$1;)V
+151:       26: invokeinterface #42,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+152:       31: pop
+153:       32: aload_0
+160: 
+161:   public void clear();
+162:     Code:
+163:        0: aload_0
+164:        1: getfield      #27                 // Field metrics:Ljava/util/Map;
+165:        4: invokeinterface #72,  1           // InterfaceMethod java/util/Map.clear:()V
+166:        9: return
+167: 
+190:       53: aload_1
+191:       54: ldc           #102                // String OutputPartition:
+192:       56: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+193:       59: pop
+200:       74: aload_1
+201:       75: ldc           #113                // String , RotationByInterval:
+202:       77: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+203:       80: pop
+209:       91: aload_1
+210:       92: ldc           #122                // String , RotationByScheduledInterval:
+211:       94: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+212:       97: pop
+218:      108: aload_1
+219:      109: ldc           #127                // String , RotationByFlushSize:
+220:      111: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+221:      114: pop
+227:      125: aload_1
+228:      126: ldc           #132                // String , RotationByPartitionerMaxFiles:
+229:      128: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+230:      131: pop
+236:      142: aload_1
+237:      143: ldc           #137                // String , RotationByDiffName:
+238:      145: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+239:      148: pop
+245:      159: aload_1
+246:      160: ldc           #142                // String , RotationByDiffSchema:
+247:      162: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+248:      165: pop
+254:      176: aload_1
+255:      177: ldc           #147                // String , RotationByDiffType:
+256:      179: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+257:      182: pop
+263:      193: aload_1
+264:      194: ldc           #152                // String , RotationByDiffVersion:
+265:      196: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+266:      199: pop
+272:      210: aload_1
+273:      211: ldc           #157                // String , RotationByDiffParams:
+274:      213: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+275:      216: pop
+281:      227: aload_1
+282:      228: ldc           #162                // String , RotationByNullSchema:
+283:      230: invokevirtual #106                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+284:      233: pop
+300: final class io.confluent.connect.s3.shaded.util.FileRotationTracker$RotationMetrics {
+301:   int rotationByFlushSize;
+302: 
+303:   int rotationByPartitionerMaxFiles;
+304: 
+305:   int rotationByRotationInterval;
+306: 
+307:   int rotationByScheduledRotationInterval;
+308: 
+309:   int rotationByDiffSchema;
+310: 
+311:   int rotationByDiffName;
+312: 
+313:   int rotationByDiffParams;
+314: 
+315:   int rotationByDiffType;
+316: 
+317:   int rotationByDiffVersion;
+318: 
+319:   int rotationByNullSchema;
+320: 
+321:   private io.confluent.connect.s3.shaded.util.FileRotationTracker$RotationMetrics();
+356: 
+357:   public void incrementRotationBySchemaChangeCount(io.confluent.connect.storage.schema.SchemaIncompatibilityType);
+358:     Code:
+359:        0: getstatic     #53                 // Field io/confluent/connect/s3/shaded/util/FileRotationTracker$1.$SwitchMap$io$confluent$connect$storage$schema$SchemaIncompatibilityType:[I
+374:       49: iconst_1
+375:       50: iadd
+376:       51: putfield      #37                 // Field rotationByDiffName:I
+377:       54: goto          109
+381:       62: iconst_1
+382:       63: iadd
+383:       64: putfield      #35                 // Field rotationByDiffSchema:I
+384:       67: goto          109
+388:       75: iconst_1
+389:       76: iadd
+390:       77: putfield      #39                 // Field rotationByDiffParams:I
+391:       80: goto          109
+395:       88: iconst_1
+396:       89: iadd
+397:       90: putfield      #41                 // Field rotationByDiffType:I
+398:       93: goto          109
+402:      101: iconst_1
+403:      102: iadd
+404:      103: putfield      #43                 // Field rotationByDiffVersion:I
+405:      106: goto          109
+407: 
+408:   public void incrementRotationByFlushSizeCount();
+409:     Code:
+410:        0: aload_0
+413:        5: iconst_1
+414:        6: iadd
+415:        7: putfield      #27                 // Field rotationByFlushSize:I
+416:       10: return
+417: 
+418:   public void incrementRotationByPartitionerMaxOpenFilesCount();
+419:     Code:
+420:        0: aload_0
+423:        5: iconst_1
+424:        6: iadd
+425:        7: putfield      #29                 // Field rotationByPartitionerMaxFiles:I
+426:       10: return
+427: 
+428:   public void incrementRotationByRotationIntervalCount();
+429:     Code:
+430:        0: aload_0
+433:        5: iconst_1
+434:        6: iadd
+435:        7: putfield      #31                 // Field rotationByRotationInterval:I
+436:       10: return
+437: 
+438:   public void incrementRotationByScheduledRotationIntervalCount();
+439:     Code:
+440:        0: aload_0
+443:        5: iconst_1
+444:        6: iadd
+445:        7: putfield      #33                 // Field rotationByScheduledRotationInterval:I
+446:       10: return
+447: 
+448:   public void incrementRotationByNullSchemaCount();
+449:     Code:
+450:        0: aload_0
+453:        5: iconst_1
+454:        6: iadd
+455:        7: putfield      #45                 // Field rotationByNullSchema:I
+456:       10: return

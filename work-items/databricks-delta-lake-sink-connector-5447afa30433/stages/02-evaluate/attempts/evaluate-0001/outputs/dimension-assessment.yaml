@@ -1,0 +1,48 @@
+schema_version: 1
+dimensions:
+- id: data_mapping
+  assessment: 需核对 Kafka schema 与目标 Delta 表字段及空值。
+  scenario_ids:
+  - delta-record-mapping
+- id: task_assignment
+  assessment: 需让 Task 保持运行并观测多分区分派。
+  scenario_ids:
+  - delta-task-assignment
+- id: offset_recovery
+  assessment: 需比对写入后重启前后的 offset 与表数据。
+  scenario_ids:
+  - delta-offset-recovery
+- id: delivery_ordering
+  assessment: 需对比目标表及 S3 暂存文件中的交付、顺序和重复。
+  scenario_ids:
+  - delta-delivery-ordering
+- id: error_retry_dlq
+  assessment: 需在实际 COPY INTO 中注入故障并观察重试和 DLQ。 Task 对隔离的 JDBC 拒绝探针按预期报告连接错误。
+  scenario_ids:
+  - delta-live-retry-dlq
+  - delta-jdbc-local-boundary
+- id: batching_backpressure
+  assessment: 需加入数据及下游延迟，观测轮转、批次和积压。
+  scenario_ids:
+  - delta-batching-backpressure
+- id: schema_evolution
+  assessment: 需核验自动建表及 schema 变化反映到 Delta 的结果。
+  scenario_ids:
+  - delta-schema-evolution
+- id: observability_operations
+  assessment: 运行中与负载相关的指标变化待采集。 原包配置校验报告非法 Databricks 主机名及路径。
+  scenario_ids:
+  - delta-runtime-metrics
+  - delta-invalid-address
+- id: external_system_recovery
+  assessment: 需观察可成功提交的外部服务中断及恢复。
+  scenario_ids:
+  - delta-external-recovery
+- id: connect_worker_recovery
+  assessment: 需在持续写入中重启 worker 并验证恢复。
+  scenario_ids:
+  - delta-worker-recovery
+- id: kafka_recovery
+  assessment: 需在任务进行端到端写入时故障注入 Kafka 并验证恢复。
+  scenario_ids:
+  - delta-kafka-recovery
