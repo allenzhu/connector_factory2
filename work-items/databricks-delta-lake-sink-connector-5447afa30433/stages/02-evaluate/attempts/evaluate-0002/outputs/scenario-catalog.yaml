@@ -1,0 +1,132 @@
+schema_version: 1
+scenarios:
+- id: delta-initial-write
+  dimension: data_mapping
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: Kafka 结构化值与 Kafka 分区写入 Delta。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: 目标 Delta 包含 101/alpha、102/beta、201/gamma，分区列对应实际 Kafka 分区，分区 0/1 均产生暂存
+    Parquet。
+  actual: 目标 Delta 实际 3 行，id、message 与 partition 全部匹配。
+  evidence:
+  - evidence/scenarios/delta-initial-write.json
+  - evidence/environment/staging.json
+  - evidence/environment/warehouse-health.json
+- id: delta-task-assignment
+  dimension: task_assignment
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 两个 Task 各分配一个 Kafka 分区。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: Connector 和两个 Task 均 RUNNING，Kafka 消费组两个成员各分配一个分区。
+  actual: Task 0 和 Task 1 为 RUNNING，两个消费成员分别持有分区 0 和 1。
+  evidence:
+  - evidence/scenarios/delta-task-assignment.json
+  - evidence/scenarios/delta-task-start.json
+- id: delta-offset-recovery
+  dimension: offset_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: Task 重启后依照已提交 offset 续写。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: 原先 3 行保留且不重复，增加 id=103，消费组的分区 0 offset 前进一位。
+  actual: 目标 Delta 为 4 行。重启前 分区 0 为 2、分区 1 为 1，重启后 分区 0 为 3、分区 1 为 1。
+  evidence:
+  - evidence/scenarios/delta-offset-recovery.json
+- id: delta-delivery-ordering
+  dimension: delivery_ordering
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 相同 Kafka 分区内的记录在暂存 Parquet 中保持顺序。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: 分区 0 的记录顺序为 101、102，分区 1 为 201。Delta SQL 查询的返回顺序由查询指定。
+  actual: 实际暂存文件中，分区 0 的读出顺序为 101、102，分区 1 为 201。
+  evidence:
+  - evidence/scenarios/delta-delivery-ordering.json
+- id: delta-error-retry
+  dimension: error_retry_dlq
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 原插件对明确可重试的 COPY INTO 错误重试。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: 首次提交前返回 ProtocolChangedException，后续执行成功且行只出现一次。
+  actual: 观测到提交前错误及重试后的真实 Delta 事务，目标表 5 行，分区 0 为 4、分区 1 为 1。
+  evidence:
+  - evidence/scenarios/delta-error-retry.json
+- id: delta-batching-backpressure
+  dimension: batching_backpressure
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 下游延迟时提交 offset 不提前，延迟消失后积压排空。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: COPY 未提交时仍为 6 行，分区 0 offset 保持 5；随后达到 9 行、offset 8。
+  actual: 延迟期间 分区 0 为 5、分区 1 为 1，排空后 分区 0 为 8、分区 1 为 1，Delta 目标行数由 6 增至 9。
+  evidence:
+  - evidence/scenarios/delta-batching-backpressure.json
+- id: delta-schema-evolution
+  dimension: schema_evolution
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 新增可空字段时，原插件在现有固定 schema 表上使用默认 COPY 语义。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: 本地端点按固定 schema 拒绝合并，目标表保持原 schema、11 行，受影响 Task 报错。
+  actual: 观测到 COPY SQL 沿用无 mergeSchema 的原版形式，端点拒绝 extra，受影响 Task 变为 FAILED。真实 Delta
+    表保持原 schema 和 11 行。
+  evidence:
+  - evidence/scenarios/delta-schema-evolution.json
+  - evidence/environment/connect.log
+- id: delta-invalid-address
+  dimension: observability_operations
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 通过配置校验返回可定位的主机和路径错误。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: HTTP 200，错误分别关联 delta.lake.host.name 与 delta.lake.http.path。
+  actual: 配置校验返回 HTTP 200，两个预期配置键均含错误。监控依据另见指标分析。
+  evidence:
+  - evidence/scenarios/delta-invalid-address.json
+  - evidence/metrics/tasks-idle.txt
+  - evidence/metrics/before-connector.txt
+  - evidence/environment/plugin-discovery.json
+- id: delta-external-recovery
+  dimension: external_system_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: Delta 完成提交但响应报错后的重放保持文件级幂等。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: 第一次提交新增 id=105，第二次 COPY 跳过已加载文件，最终只有一行 id=105。
+  actual: 观察到 COPY 提交后错误及至少一次已加载文件跳过。目标表 6 行，分区 0 为 5、分区 1 为 1。
+  evidence:
+  - evidence/scenarios/delta-external-recovery.json
+- id: delta-worker-recovery
+  dimension: connect_worker_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: Connect worker 容器替换后恢复连接器和消费进度。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: 新 worker 标识不同，恢复两个 Task 并交付 id=202，已有记录保持唯一。
+  actual: 新容器接管并生成 Delta 第 10 行。替换前 分区 0 为 8、分区 1 为 1，替换后 分区 0 为 8、分区 1 为 2。
+  evidence:
+  - evidence/scenarios/delta-worker-recovery.json
+- id: delta-kafka-recovery
+  dimension: kafka_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rationale: 单 broker 短时暂停后能继续消费和写入。
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  expected: broker 解冻后交付 id=203，分区 1 的消费进度前进，旧数据保持唯一。
+  actual: 目标表增加到 11 行。暂停前 分区 0 为 8、分区 1 为 2，恢复后 分区 0 为 8、分区 1 为 3。
+  evidence:
+  - evidence/scenarios/delta-kafka-recovery.json
+- id: delta-schema-offset-safety
+  dimension: schema_evolution
+  status: ORIGINAL_FAILED
+  connector_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  rationale: 额外检查固定 schema COPY INTO 永久失败后，未落表记录的 Kafka 消费进度。
+  expected: 未写入目标 Delta 的 id=204 不推进分区 1 已提交 offset。
+  actual: 目标 Delta 无 id=204，受影响 Task 失败，但失败前 分区 0 为 8、分区 1 为 3，失败后 分区 0 为 8、分区 1 为
+    4。
+  evidence:
+  - evidence/scenarios/delta-schema-evolution.json

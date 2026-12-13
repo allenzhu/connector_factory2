@@ -1,0 +1,1753 @@
+===> User
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+===> Setting default values of environment variables if not already set.
+===> Configuring ...
+Running in KRaft mode...
+===> Launching ... 
+===> Using provided cluster id 4L6g3nShT-eMCtK--X86sw ...
+[2026-12-07 09:43:33,644] INFO Registered kafka:type=kafka.Log4jController MBean (kafka.utils.Log4jControllerRegistration$)
+[2026-12-07 09:43:33,671] INFO Setting -D jdk.tls.rejectClientInitiatedRenegotiation=true to disable client-initiated TLS renegotiation (org.apache.zookeeper.common.X509Util)
+[2026-12-07 09:43:33,715] INFO Registered signal handlers for TERM, INT, HUP (org.apache.kafka.common.utils.LoggingSignalHandler)
+[2026-12-07 09:43:33,717] INFO [ControllerServer id=1] Starting controller (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,798] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-12-07 09:43:33,807] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(CONTROLLER) (kafka.network.SocketServer)
+[2026-12-07 09:43:33,808] INFO CONTROLLER: resolved wildcard host to 869e5cd95317 (org.apache.kafka.metadata.ListenerInfo)
+[2026-12-07 09:43:33,809] INFO authorizerStart completed for endpoint CONTROLLER. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-12-07 09:43:33,810] INFO [SharedServer id=1] Starting SharedServer (kafka.server.SharedServer)
+[2026-12-07 09:43:33,833] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:33,834] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Reloading from producer snapshot and rebuilding producer state from offset 0 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:33,835] INFO [LogLoader partition=__cluster_metadata-0, dir=/tmp/kafka-logs] Producer state recovery took 0ms for snapshot load and 0ms for segment recovery from offset 0 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:33,844] INFO Initialized snapshots with IDs SortedSet() from /tmp/kafka-logs/__cluster_metadata-0 (kafka.raft.KafkaMetadataLog$)
+[2026-12-07 09:43:33,853] INFO [raft-expiration-reaper]: Starting (kafka.raft.TimingWheelExpirationService$ExpiredOperationReaper)
+[2026-12-07 09:43:33,857] INFO [RaftManager id=1] Reading KRaft snapshot and log as part of the initialization (org.apache.kafka.raft.KafkaRaftClient)
+[2026-12-07 09:43:33,859] INFO [RaftManager id=1] Starting voters are VoterSet(voters={1=VoterNode(voterKey=ReplicaKey(id=1, directoryId=Optional.empty), listeners=Endpoints(endpoints={ListenerName(CONTROLLER)=localhost/127.0.0.1:9094}), supportedKRaftVersion=SupportedVersionRange[min_version:0, max_version:0])}) (org.apache.kafka.raft.KafkaRaftClient)
+[2026-12-07 09:43:33,860] INFO [RaftManager id=1] Starting request manager with static voters: [localhost:9094 (id: 1 rack: null)] (org.apache.kafka.raft.KafkaRaftClient)
+[2026-12-07 09:43:33,865] INFO [RaftManager id=1] Attempting durable transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1053, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+[2026-12-07 09:43:33,882] INFO [RaftManager id=1] Completed transition to Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1053, highWatermark=Optional.empty) from null (org.apache.kafka.raft.QuorumState)
+[2026-12-07 09:43:33,883] INFO [RaftManager id=1] Attempting durable transition to CandidateState(localId=1, localDirectoryId=DT2UpbdxA1T6hTyj55x4FA,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1659) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1053, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+[2026-12-07 09:43:33,891] INFO [RaftManager id=1] Completed transition to CandidateState(localId=1, localDirectoryId=DT2UpbdxA1T6hTyj55x4FA,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1659) from Unattached(epoch=0, votedKey=null, voters=[1], electionTimeoutMs=1053, highWatermark=Optional.empty) (org.apache.kafka.raft.QuorumState)
+[2026-12-07 09:43:33,893] INFO [RaftManager id=1] Attempting durable transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[DT2UpbdxA1T6hTyj55x4FA]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=DT2UpbdxA1T6hTyj55x4FA,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1659) (org.apache.kafka.raft.QuorumState)
+[2026-12-07 09:43:33,899] INFO [RaftManager id=1] Completed transition to Leader(localReplicaKey=ReplicaKey(id=1, directoryId=Optional[DT2UpbdxA1T6hTyj55x4FA]), epoch=1, epochStartOffset=0, highWatermark=Optional.empty, voterStates={1=ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional.empty, lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)}) from CandidateState(localId=1, localDirectoryId=DT2UpbdxA1T6hTyj55x4FA,epoch=1, retries=1, voteStates={1=org.apache.kafka.raft.CandidateState$VoterState@776aec5c}, highWatermark=Optional.empty, electionTimeoutMs=1659) (org.apache.kafka.raft.QuorumState)
+[2026-12-07 09:43:33,913] INFO [kafka-1-raft-outbound-request-thread]: Starting (org.apache.kafka.raft.KafkaNetworkChannel$SendThread)
+[2026-12-07 09:43:33,913] INFO [kafka-1-raft-io-thread]: Starting (org.apache.kafka.raft.KafkaRaftClientDriver)
+[2026-12-07 09:43:33,918] INFO [MetadataLoader id=1] initializeNewPublishers: the loader is still catching up because we still don't know the high water mark yet. (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,919] INFO [ControllerServer id=1] Waiting for controller quorum voters future (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,919] INFO [ControllerServer id=1] Finished waiting for controller quorum voters future (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,922] INFO [RaftManager id=1] High watermark set to LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)]) for the first time for epoch 1 based on indexOfHw 0 and voters [ReplicaState(replicaKey=ReplicaKey(id=1, directoryId=Optional.empty), endOffset=Optional[LogOffsetMetadata(offset=1, metadata=Optional[(segmentBaseOffset=0,relativePositionInSegment=91)])], lastFetchTimestamp=-1, lastCaughtUpTimestamp=-1, hasAcknowledgedLeader=true)] (org.apache.kafka.raft.LeaderState)
+[2026-12-07 09:43:33,928] INFO [controller-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-12-07 09:43:33,928] INFO [controller-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-12-07 09:43:33,928] INFO [controller-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-12-07 09:43:33,929] INFO [controller-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-12-07 09:43:33,934] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:33,941] INFO [RaftManager id=1] Registered the listener org.apache.kafka.image.loader.MetadataLoader@1226933510 (org.apache.kafka.raft.KafkaRaftClient)
+[2026-12-07 09:43:33,941] INFO [RaftManager id=1] Registered the listener org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@437863361 (org.apache.kafka.raft.KafkaRaftClient)
+[2026-12-07 09:43:33,941] INFO [ControllerServer id=1] Waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,942] INFO [MetadataLoader id=1] initializeNewPublishers: The loader is still catching up because we have loaded up to offset -1, but the high water mark is 1 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,942] INFO [ControllerServer id=1] Finished waiting for the controller metadata publishers to be installed (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,942] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.controller.QuorumController$QuorumMetaLogListener@437863361 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+[2026-12-07 09:43:33,943] INFO [SocketServer listenerType=CONTROLLER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+[2026-12-07 09:43:33,945] INFO [RaftManager id=1] Setting the next offset of org.apache.kafka.image.loader.MetadataLoader@1226933510 to 0 since there are no snapshots (org.apache.kafka.raft.KafkaRaftClient)
+[2026-12-07 09:43:33,946] INFO Awaiting socket connections on 0.0.0.0:9094. (kafka.network.DataPlaneAcceptor)
+[2026-12-07 09:43:33,947] INFO [MetadataLoader id=1] maybePublishMetadata(LOG_DELTA): The loader is still catching up because we have not loaded a controller record as of offset 0 and high water mark is 1 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,952] INFO [controller-1-to-controller-registration-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:33,953] INFO [ControllerRegistrationManager id=1 incarnation=Ysxz7fl6TLCi6HW1aZjveQ] initialized channel manager. (kafka.server.ControllerRegistrationManager)
+[2026-12-07 09:43:33,952] INFO [ControllerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,953] INFO [ControllerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,953] INFO [ControllerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,953] INFO [ControllerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.ControllerServer)
+[2026-12-07 09:43:33,954] INFO [controller-1-to-controller-registration-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:33,954] INFO [ControllerRegistrationManager id=1 incarnation=Ysxz7fl6TLCi6HW1aZjveQ] maybeSendControllerRegistration: cannot register yet because the metadata.version is still 3.0-IV1, which does not support KIP-919 controller registration. (kafka.server.ControllerRegistrationManager)
+[2026-12-07 09:43:33,956] INFO [BrokerServer id=1] Transition from SHUTDOWN to STARTING (kafka.server.BrokerServer)
+[2026-12-07 09:43:33,957] INFO [BrokerServer id=1] Starting broker (kafka.server.BrokerServer)
+[2026-12-07 09:43:33,960] INFO [broker-1-ThrottledChannelReaper-Fetch]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-12-07 09:43:33,962] INFO [broker-1-ThrottledChannelReaper-Produce]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-12-07 09:43:33,962] INFO [broker-1-ThrottledChannelReaper-Request]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-12-07 09:43:33,962] INFO [broker-1-ThrottledChannelReaper-ControllerMutation]: Starting (kafka.server.ClientQuotaManager$ThrottledChannelReaper)
+[2026-12-07 09:43:33,968] INFO [BrokerServer id=1] Waiting for controller quorum voters future (kafka.server.BrokerServer)
+[2026-12-07 09:43:33,976] INFO [BrokerServer id=1] Finished waiting for controller quorum voters future (kafka.server.BrokerServer)
+[2026-12-07 09:43:33,978] INFO [broker-1-to-controller-forwarding-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:33,978] INFO [broker-1-to-controller-forwarding-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:33,980] INFO [MetadataLoader id=1] maybePublishMetadata(LOG_DELTA): The loader finished catching up to the current high water mark of 5 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,982] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing SnapshotGenerator with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,982] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing KRaftMetadataCachePublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,982] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing FeaturesPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,982] INFO [ControllerServer id=1] Loaded new metadata Features(metadataVersion=3.9-IV0, finalizedFeatures={metadata.version=21}, finalizedFeaturesEpoch=4). (org.apache.kafka.metadata.publisher.FeaturesPublisher)
+[2026-12-07 09:43:33,982] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationsPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,982] INFO [client-metrics-reaper]: Starting (org.apache.kafka.server.util.timer.SystemTimerReaper$Reaper)
+[2026-12-07 09:43:33,983] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerRegistrationManager with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,984] INFO [ControllerRegistrationManager id=1 incarnation=Ysxz7fl6TLCi6HW1aZjveQ] sendControllerRegistration: attempting to send ControllerRegistrationRequestData(controllerId=1, incarnationId=Ysxz7fl6TLCi6HW1aZjveQ, zkMigrationReady=false, listeners=[Listener(name='CONTROLLER', host='869e5cd95317', port=9094, securityProtocol=0)], features=[Feature(name='kraft.version', minSupportedVersion=0, maxSupportedVersion=1), Feature(name='metadata.version', minSupportedVersion=1, maxSupportedVersion=21)]) (kafka.server.ControllerRegistrationManager)
+[2026-12-07 09:43:33,984] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicConfigPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,987] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DynamicClientQuotaPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,987] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ScramPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,987] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing DelegationTokenPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,988] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing ControllerMetadataMetricsPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:33,989] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing AclPublisher controller id=1 with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:34,003] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-12-07 09:43:34,005] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(TC-0) (kafka.network.SocketServer)
+[2026-12-07 09:43:34,005] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-12-07 09:43:34,008] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(PLAINTEXT) (kafka.network.SocketServer)
+[2026-12-07 09:43:34,008] INFO Updated connection-accept-rate max connection creation rate to 2147483647 (kafka.network.ConnectionQuotas)
+[2026-12-07 09:43:34,010] INFO [SocketServer listenerType=BROKER, nodeId=1] Created data-plane acceptor and processors for endpoint : ListenerName(BROKER) (kafka.network.SocketServer)
+[2026-12-07 09:43:34,013] INFO [broker-1-to-controller-alter-partition-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:34,013] INFO [broker-1-to-controller-alter-partition-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:34,017] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:34,017] INFO [broker-1-to-controller-directory-assignments-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:34,019] INFO [ExpirationReaper-1-Produce]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:34,020] INFO [ExpirationReaper-1-Fetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:34,021] INFO [ExpirationReaper-1-DeleteRecords]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:34,022] INFO [ExpirationReaper-1-ElectLeader]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:34,023] INFO [ExpirationReaper-1-RemoteFetch]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:34,027] INFO [ExpirationReaper-1-Heartbeat]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:34,028] INFO [ExpirationReaper-1-Rebalance]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:34,034] INFO Unable to read the broker epoch in /tmp/kafka-logs. (kafka.log.LogManager)
+[2026-12-07 09:43:34,035] INFO [broker-1-to-controller-heartbeat-channel-manager]: Starting (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:34,035] INFO [broker-1-to-controller-heartbeat-channel-manager]: Recorded new KRaft controller, from now on will use node localhost:9094 (id: 1 rack: null) (kafka.server.NodeToControllerRequestThread)
+[2026-12-07 09:43:34,037] INFO [BrokerLifecycleManager id=1] Incarnation NKNCusqSQqaIlTgZueaXlw of broker 1 in cluster 4L6g3nShT-eMCtK--X86sw is now STARTING. (kafka.server.BrokerLifecycleManager)
+[2026-12-07 09:43:34,037] INFO [ExpirationReaper-1-AlterAcls]: Starting (kafka.server.DelayedOperationPurgatory$ExpiredOperationReaper)
+[2026-12-07 09:43:34,045] INFO [BrokerServer id=1] Waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,045] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing MetadataVersionPublisher(id=1) with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:34,045] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerMetadataPublisher with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:34,045] INFO [BrokerServer id=1] Finished waiting for the broker metadata publishers to be installed (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,045] INFO [BrokerServer id=1] Waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,045] INFO [BrokerMetadataPublisher id=1] Publishing initial metadata at offset OffsetAndEpoch(offset=4, epoch=1) with metadata.version 3.9-IV0. (kafka.server.metadata.BrokerMetadataPublisher)
+[2026-12-07 09:43:34,046] INFO Loading logs from log dirs ArrayBuffer(/tmp/kafka-logs) (kafka.log.LogManager)
+[2026-12-07 09:43:34,050] INFO No logs found to be loaded in /tmp/kafka-logs (kafka.log.LogManager)
+[2026-12-07 09:43:34,051] INFO [ControllerRegistrationManager id=1 incarnation=Ysxz7fl6TLCi6HW1aZjveQ] RegistrationResponseHandler: controller acknowledged ControllerRegistrationRequest. (kafka.server.ControllerRegistrationManager)
+[2026-12-07 09:43:34,051] INFO [BrokerLifecycleManager id=1] Successfully registered broker 1 with broker epoch 6 (kafka.server.BrokerLifecycleManager)
+[2026-12-07 09:43:34,053] INFO Loaded 0 logs in 7ms (kafka.log.LogManager)
+[2026-12-07 09:43:34,053] INFO Starting log cleanup with a period of 300000 ms. (kafka.log.LogManager)
+[2026-12-07 09:43:34,054] INFO Starting log flusher with a default period of 9223372036854775807 ms. (kafka.log.LogManager)
+[2026-12-07 09:43:34,113] INFO [kafka-log-cleaner-thread-0]: Starting (kafka.log.LogCleaner$CleanerThread)
+[2026-12-07 09:43:34,115] INFO [LogDirFailureHandler]: Starting (kafka.server.ReplicaManager$LogDirFailureHandler)
+[2026-12-07 09:43:34,116] INFO [AddPartitionsToTxnSenderThread-1]: Starting (kafka.server.AddPartitionsToTxnManager)
+[2026-12-07 09:43:34,116] INFO [GroupCoordinator 1]: Starting up. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:34,118] INFO [GroupCoordinator 1]: Startup complete. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:34,119] INFO [TransactionCoordinator id=1] Starting up. (kafka.coordinator.transaction.TransactionCoordinator)
+[2026-12-07 09:43:34,120] INFO [TxnMarkerSenderThread-1]: Starting (kafka.coordinator.transaction.TransactionMarkerChannelManager)
+[2026-12-07 09:43:34,120] INFO [TransactionCoordinator id=1] Startup complete. (kafka.coordinator.transaction.TransactionCoordinator)
+[2026-12-07 09:43:34,122] INFO [MetadataLoader id=1] InitializeNewPublishers: initializing BrokerRegistrationTracker(id=1) with a snapshot at offset 4 (org.apache.kafka.image.loader.MetadataLoader)
+[2026-12-07 09:43:34,123] INFO [ControllerRegistrationManager id=1 incarnation=Ysxz7fl6TLCi6HW1aZjveQ] Our registration has been persisted to the metadata log. (kafka.server.ControllerRegistrationManager)
+[2026-12-07 09:43:34,137] INFO [BrokerLifecycleManager id=1] The broker has caught up. Transitioning from STARTING to RECOVERY. (kafka.server.BrokerLifecycleManager)
+[2026-12-07 09:43:34,137] INFO [BrokerServer id=1] Finished waiting for the controller to acknowledge that we are caught up (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,137] INFO [BrokerServer id=1] Waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,137] INFO [BrokerServer id=1] Finished waiting for the initial broker metadata update to be published (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,139] INFO KafkaConfig values: 
+	advertised.listeners = PLAINTEXT://localhost:32771,BROKER://869e5cd95317:9093,TC-0://kafka:19092
+	alter.config.policy.class.name = null
+	alter.log.dirs.replication.quota.window.num = 11
+	alter.log.dirs.replication.quota.window.size.seconds = 1
+	authorizer.class.name = 
+	auto.create.topics.enable = true
+	auto.include.jmx.reporter = true
+	auto.leader.rebalance.enable = true
+	background.threads = 10
+	broker.heartbeat.interval.ms = 2000
+	broker.id = 1
+	broker.id.generation.enable = true
+	broker.rack = null
+	broker.session.timeout.ms = 9000
+	client.quota.callback.class = null
+	compression.gzip.level = -1
+	compression.lz4.level = 9
+	compression.type = producer
+	compression.zstd.level = 3
+	connection.failed.authentication.delay.ms = 100
+	connections.max.idle.ms = 600000
+	connections.max.reauth.ms = 0
+	control.plane.listener.name = null
+	controlled.shutdown.enable = true
+	controlled.shutdown.max.retries = 3
+	controlled.shutdown.retry.backoff.ms = 5000
+	controller.listener.names = CONTROLLER
+	controller.quorum.append.linger.ms = 25
+	controller.quorum.bootstrap.servers = []
+	controller.quorum.election.backoff.max.ms = 1000
+	controller.quorum.election.timeout.ms = 1000
+	controller.quorum.fetch.timeout.ms = 2000
+	controller.quorum.request.timeout.ms = 2000
+	controller.quorum.retry.backoff.ms = 20
+	controller.quorum.voters = [1@localhost:9094]
+	controller.quota.window.num = 11
+	controller.quota.window.size.seconds = 1
+	controller.socket.timeout.ms = 30000
+	create.topic.policy.class.name = null
+	default.replication.factor = 1
+	delegation.token.expiry.check.interval.ms = 3600000
+	delegation.token.expiry.time.ms = 86400000
+	delegation.token.master.key = null
+	delegation.token.max.lifetime.ms = 604800000
+	delegation.token.secret.key = null
+	delete.records.purgatory.purge.interval.requests = 1
+	delete.topic.enable = true
+	early.start.listeners = null
+	eligible.leader.replicas.enable = false
+	fetch.max.bytes = 57671680
+	fetch.purgatory.purge.interval.requests = 1000
+	group.consumer.assignors = [org.apache.kafka.coordinator.group.assignor.UniformAssignor, org.apache.kafka.coordinator.group.assignor.RangeAssignor]
+	group.consumer.heartbeat.interval.ms = 5000
+	group.consumer.max.heartbeat.interval.ms = 15000
+	group.consumer.max.session.timeout.ms = 60000
+	group.consumer.max.size = 2147483647
+	group.consumer.migration.policy = disabled
+	group.consumer.min.heartbeat.interval.ms = 5000
+	group.consumer.min.session.timeout.ms = 45000
+	group.consumer.session.timeout.ms = 45000
+	group.coordinator.append.linger.ms = 10
+	group.coordinator.new.enable = false
+	group.coordinator.rebalance.protocols = [classic]
+	group.coordinator.threads = 1
+	group.initial.rebalance.delay.ms = 0
+	group.max.session.timeout.ms = 1800000
+	group.max.size = 2147483647
+	group.min.session.timeout.ms = 6000
+	group.share.delivery.count.limit = 5
+	group.share.enable = false
+	group.share.heartbeat.interval.ms = 5000
+	group.share.max.groups = 10
+	group.share.max.heartbeat.interval.ms = 15000
+	group.share.max.record.lock.duration.ms = 60000
+	group.share.max.session.timeout.ms = 60000
+	group.share.max.size = 200
+	group.share.min.heartbeat.interval.ms = 5000
+	group.share.min.record.lock.duration.ms = 15000
+	group.share.min.session.timeout.ms = 45000
+	group.share.partition.max.record.locks = 200
+	group.share.record.lock.duration.ms = 30000
+	group.share.session.timeout.ms = 45000
+	initial.broker.registration.timeout.ms = 60000
+	inter.broker.listener.name = BROKER
+	inter.broker.protocol.version = 3.9-IV0
+	kafka.metrics.polling.interval.secs = 10
+	kafka.metrics.reporters = []
+	leader.imbalance.check.interval.seconds = 300
+	leader.imbalance.per.broker.percentage = 10
+	listener.security.protocol.map = BROKER:PLAINTEXT,PLAINTEXT:PLAINTEXT,TC-0:PLAINTEXT,CONTROLLER:PLAINTEXT
+	listeners = TC-0://kafka:19092,PLAINTEXT://0.0.0.0:9092,CONTROLLER://0.0.0.0:9094,BROKER://0.0.0.0:9093
+	log.cleaner.backoff.ms = 15000
+	log.cleaner.dedupe.buffer.size = 134217728
+	log.cleaner.delete.retention.ms = 86400000
+	log.cleaner.enable = true
+	log.cleaner.io.buffer.load.factor = 0.9
+	log.cleaner.io.buffer.size = 524288
+	log.cleaner.io.max.bytes.per.second = 1.7976931348623157E308
+	log.cleaner.max.compaction.lag.ms = 9223372036854775807
+	log.cleaner.min.cleanable.ratio = 0.5
+	log.cleaner.min.compaction.lag.ms = 0
+	log.cleaner.threads = 1
+	log.cleanup.policy = [delete]
+	log.dir = /tmp/kafka-logs
+	log.dir.failure.timeout.ms = 30000
+	log.dirs = null
+	log.flush.interval.messages = 9223372036854775807
+	log.flush.interval.ms = null
+	log.flush.offset.checkpoint.interval.ms = 60000
+	log.flush.scheduler.interval.ms = 9223372036854775807
+	log.flush.start.offset.checkpoint.interval.ms = 60000
+	log.index.interval.bytes = 4096
+	log.index.size.max.bytes = 10485760
+	log.initial.task.delay.ms = 30000
+	log.local.retention.bytes = -2
+	log.local.retention.ms = -2
+	log.message.downconversion.enable = true
+	log.message.format.version = 3.0-IV1
+	log.message.timestamp.after.max.ms = 9223372036854775807
+	log.message.timestamp.before.max.ms = 9223372036854775807
+	log.message.timestamp.difference.max.ms = 9223372036854775807
+	log.message.timestamp.type = CreateTime
+	log.preallocate = false
+	log.retention.bytes = -1
+	log.retention.check.interval.ms = 300000
+	log.retention.hours = 168
+	log.retention.minutes = null
+	log.retention.ms = null
+	log.roll.hours = 168
+	log.roll.jitter.hours = 0
+	log.roll.jitter.ms = null
+	log.roll.ms = null
+	log.segment.bytes = 1073741824
+	log.segment.delete.delay.ms = 60000
+	max.connection.creation.rate = 2147483647
+	max.connections = 2147483647
+	max.connections.per.ip = 2147483647
+	max.connections.per.ip.overrides = 
+	max.incremental.fetch.session.cache.slots = 1000
+	max.request.partition.size.limit = 2000
+	message.max.bytes = 1048588
+	metadata.log.dir = null
+	metadata.log.max.record.bytes.between.snapshots = 20971520
+	metadata.log.max.snapshot.interval.ms = 3600000
+	metadata.log.segment.bytes = 1073741824
+	metadata.log.segment.min.bytes = 8388608
+	metadata.log.segment.ms = 604800000
+	metadata.max.idle.interval.ms = 500
+	metadata.max.retention.bytes = 104857600
+	metadata.max.retention.ms = 604800000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	min.insync.replicas = 1
+	node.id = 1
+	num.io.threads = 8
+	num.network.threads = 3
+	num.partitions = 1
+	num.recovery.threads.per.data.dir = 1
+	num.replica.alter.log.dirs.threads = null
+	num.replica.fetchers = 1
+	offset.metadata.max.bytes = 4096
+	offsets.commit.required.acks = -1
+	offsets.commit.timeout.ms = 5000
+	offsets.load.buffer.size = 5242880
+	offsets.retention.check.interval.ms = 600000
+	offsets.retention.minutes = 10080
+	offsets.topic.compression.codec = 0
+	offsets.topic.num.partitions = 1
+	offsets.topic.replication.factor = 1
+	offsets.topic.segment.bytes = 104857600
+	password.encoder.cipher.algorithm = AES/CBC/PKCS5Padding
+	password.encoder.iterations = 4096
+	password.encoder.key.length = 128
+	password.encoder.keyfactory.algorithm = null
+	password.encoder.old.secret = null
+	password.encoder.secret = null
+	principal.builder.class = class org.apache.kafka.common.security.authenticator.DefaultKafkaPrincipalBuilder
+	process.roles = [broker, controller]
+	producer.id.expiration.check.interval.ms = 600000
+	producer.id.expiration.ms = 86400000
+	producer.purgatory.purge.interval.requests = 1000
+	queued.max.request.bytes = -1
+	queued.max.requests = 500
+	quota.window.num = 11
+	quota.window.size.seconds = 1
+	remote.fetch.max.wait.ms = 500
+	remote.log.index.file.cache.total.size.bytes = 1073741824
+	remote.log.manager.copier.thread.pool.size = -1
+	remote.log.manager.copy.max.bytes.per.second = 9223372036854775807
+	remote.log.manager.copy.quota.window.num = 11
+	remote.log.manager.copy.quota.window.size.seconds = 1
+	remote.log.manager.expiration.thread.pool.size = -1
+	remote.log.manager.fetch.max.bytes.per.second = 9223372036854775807
+	remote.log.manager.fetch.quota.window.num = 11
+	remote.log.manager.fetch.quota.window.size.seconds = 1
+	remote.log.manager.task.interval.ms = 30000
+	remote.log.manager.task.retry.backoff.max.ms = 30000
+	remote.log.manager.task.retry.backoff.ms = 500
+	remote.log.manager.task.retry.jitter = 0.2
+	remote.log.manager.thread.pool.size = 10
+	remote.log.metadata.custom.metadata.max.bytes = 128
+	remote.log.metadata.manager.class.name = org.apache.kafka.server.log.remote.metadata.storage.TopicBasedRemoteLogMetadataManager
+	remote.log.metadata.manager.class.path = null
+	remote.log.metadata.manager.impl.prefix = rlmm.config.
+	remote.log.metadata.manager.listener.name = null
+	remote.log.reader.max.pending.tasks = 100
+	remote.log.reader.threads = 10
+	remote.log.storage.manager.class.name = null
+	remote.log.storage.manager.class.path = null
+	remote.log.storage.manager.impl.prefix = rsm.config.
+	remote.log.storage.system.enable = false
+	replica.fetch.backoff.ms = 1000
+	replica.fetch.max.bytes = 1048576
+	replica.fetch.min.bytes = 1
+	replica.fetch.response.max.bytes = 10485760
+	replica.fetch.wait.max.ms = 500
+	replica.high.watermark.checkpoint.interval.ms = 5000
+	replica.lag.time.max.ms = 30000
+	replica.selector.class = null
+	replica.socket.receive.buffer.bytes = 65536
+	replica.socket.timeout.ms = 30000
+	replication.quota.window.num = 11
+	replication.quota.window.size.seconds = 1
+	request.timeout.ms = 30000
+	reserved.broker.max.id = 1000
+	sasl.client.callback.handler.class = null
+	sasl.enabled.mechanisms = [GSSAPI]
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.principal.to.local.rules = [DEFAULT]
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism.controller.protocol = GSSAPI
+	sasl.mechanism.inter.broker.protocol = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	sasl.server.callback.handler.class = null
+	sasl.server.max.receive.size = 524288
+	security.inter.broker.protocol = PLAINTEXT
+	security.providers = null
+	server.max.startup.time.ms = 9223372036854775807
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	socket.listen.backlog.size = 50
+	socket.receive.buffer.bytes = 102400
+	socket.request.max.bytes = 104857600
+	socket.send.buffer.bytes = 102400
+	ssl.allow.dn.changes = false
+	ssl.allow.san.changes = false
+	ssl.cipher.suites = []
+	ssl.client.auth = none
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.principal.mapping.rules = DEFAULT
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	telemetry.max.bytes = 1048576
+	transaction.abort.timed.out.transaction.cleanup.interval.ms = 10000
+	transaction.max.timeout.ms = 900000
+	transaction.partition.verification.enable = true
+	transaction.remove.expired.transaction.cleanup.interval.ms = 3600000
+	transaction.state.log.load.buffer.size = 5242880
+	transaction.state.log.min.isr = 1
+	transaction.state.log.num.partitions = 50
+	transaction.state.log.replication.factor = 1
+	transaction.state.log.segment.bytes = 104857600
+	transactional.id.expiration.ms = 604800000
+	unclean.leader.election.enable = false
+	unclean.leader.election.interval.ms = 300000
+	unstable.api.versions.enable = false
+	unstable.feature.versions.enable = false
+	zookeeper.clientCnxnSocket = null
+	zookeeper.connect = null
+	zookeeper.connection.timeout.ms = null
+	zookeeper.max.in.flight.requests = 10
+	zookeeper.metadata.migration.enable = false
+	zookeeper.metadata.migration.min.batch.size = 200
+	zookeeper.session.timeout.ms = 18000
+	zookeeper.set.acl = false
+	zookeeper.ssl.cipher.suites = null
+	zookeeper.ssl.client.enable = false
+	zookeeper.ssl.crl.enable = false
+	zookeeper.ssl.enabled.protocols = null
+	zookeeper.ssl.endpoint.identification.algorithm = HTTPS
+	zookeeper.ssl.keystore.location = null
+	zookeeper.ssl.keystore.password = null
+	zookeeper.ssl.keystore.type = null
+	zookeeper.ssl.ocsp.enable = false
+	zookeeper.ssl.protocol = TLSv1.2
+	zookeeper.ssl.truststore.location = null
+	zookeeper.ssl.truststore.password = null
+	zookeeper.ssl.truststore.type = null
+ (kafka.server.KafkaConfig)
+[2026-12-07 09:43:34,141] INFO [BrokerServer id=1] Waiting for the broker to be unfenced (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,177] INFO [BrokerLifecycleManager id=1] The broker has been unfenced. Transitioning from RECOVERY to RUNNING. (kafka.server.BrokerLifecycleManager)
+[2026-12-07 09:43:34,177] INFO [BrokerServer id=1] Finished waiting for the broker to be unfenced (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,178] INFO authorizerStart completed for endpoint PLAINTEXT. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-12-07 09:43:34,178] INFO authorizerStart completed for endpoint BROKER. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-12-07 09:43:34,178] INFO authorizerStart completed for endpoint TC-0. Endpoint is now READY. (org.apache.kafka.server.network.EndpointReadyFutures)
+[2026-12-07 09:43:34,178] INFO [SocketServer listenerType=BROKER, nodeId=1] Enabling request processing. (kafka.network.SocketServer)
+[2026-12-07 09:43:34,184] INFO Awaiting socket connections on kafka:19092. (kafka.network.DataPlaneAcceptor)
+[2026-12-07 09:43:34,187] INFO Awaiting socket connections on 0.0.0.0:9093. (kafka.network.DataPlaneAcceptor)
+[2026-12-07 09:43:34,187] INFO Awaiting socket connections on 0.0.0.0:9092. (kafka.network.DataPlaneAcceptor)
+[2026-12-07 09:43:34,188] INFO [BrokerServer id=1] Waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,188] INFO [BrokerServer id=1] Finished waiting for all of the authorizer futures to be completed (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,188] INFO [BrokerServer id=1] Waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,188] INFO [BrokerServer id=1] Finished waiting for all of the SocketServer Acceptors to be started (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,188] INFO [BrokerServer id=1] Transition from STARTING to STARTED (kafka.server.BrokerServer)
+[2026-12-07 09:43:34,189] INFO Kafka version: 3.9.1 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-12-07 09:43:34,189] INFO Kafka commitId: f745dfdcee2b9851 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-12-07 09:43:34,189] INFO Kafka startTimeMs: 1796636614189 (org.apache.kafka.common.utils.AppInfoParser)
+[2026-12-07 09:43:34,190] INFO [KafkaRaftServer nodeId=1] Kafka Server started (kafka.server.KafkaRaftServer)
+[2026-12-07 09:43:42,941] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(pinecone-offset-23, pinecone-offset-21, pinecone-offset-19, pinecone-offset-17, pinecone-offset-15, pinecone-offset-14, pinecone-offset-12, pinecone-offset-10, pinecone-offset-8, pinecone-offset-6, pinecone-offset-4, pinecone-offset-2, pinecone-offset-0, pinecone-offset-24, pinecone-offset-22, pinecone-offset-20, pinecone-offset-18, pinecone-offset-16, pinecone-offset-13, pinecone-offset-11, pinecone-offset-9, pinecone-offset-7, pinecone-offset-5, pinecone-offset-3, pinecone-offset-1) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:42,951] INFO [LogLoader partition=pinecone-offset-23, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:42,953] INFO Created log for partition pinecone-offset-23 in /tmp/kafka-logs/pinecone-offset-23 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:42,955] INFO [Partition pinecone-offset-23 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-23 (kafka.cluster.Partition)
+[2026-12-07 09:43:42,956] INFO [Partition pinecone-offset-23 broker=1] Log loaded for partition pinecone-offset-23 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:42,966] INFO [LogLoader partition=pinecone-offset-21, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:42,967] INFO Created log for partition pinecone-offset-21 in /tmp/kafka-logs/pinecone-offset-21 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:42,967] INFO [Partition pinecone-offset-21 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-21 (kafka.cluster.Partition)
+[2026-12-07 09:43:42,967] INFO [Partition pinecone-offset-21 broker=1] Log loaded for partition pinecone-offset-21 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:42,977] INFO [LogLoader partition=pinecone-offset-19, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:42,981] INFO Created log for partition pinecone-offset-19 in /tmp/kafka-logs/pinecone-offset-19 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:42,981] INFO [Partition pinecone-offset-19 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-19 (kafka.cluster.Partition)
+[2026-12-07 09:43:42,981] INFO [Partition pinecone-offset-19 broker=1] Log loaded for partition pinecone-offset-19 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:42,992] INFO [LogLoader partition=pinecone-offset-17, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:42,992] INFO Created log for partition pinecone-offset-17 in /tmp/kafka-logs/pinecone-offset-17 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:42,992] INFO [Partition pinecone-offset-17 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-17 (kafka.cluster.Partition)
+[2026-12-07 09:43:42,992] INFO [Partition pinecone-offset-17 broker=1] Log loaded for partition pinecone-offset-17 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,002] INFO [LogLoader partition=pinecone-offset-15, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,003] INFO Created log for partition pinecone-offset-15 in /tmp/kafka-logs/pinecone-offset-15 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,003] INFO [Partition pinecone-offset-15 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-15 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,004] INFO [Partition pinecone-offset-15 broker=1] Log loaded for partition pinecone-offset-15 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,010] INFO [LogLoader partition=pinecone-offset-14, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,011] INFO Created log for partition pinecone-offset-14 in /tmp/kafka-logs/pinecone-offset-14 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,011] INFO [Partition pinecone-offset-14 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-14 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,011] INFO [Partition pinecone-offset-14 broker=1] Log loaded for partition pinecone-offset-14 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,018] INFO [LogLoader partition=pinecone-offset-12, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,020] INFO Created log for partition pinecone-offset-12 in /tmp/kafka-logs/pinecone-offset-12 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,020] INFO [Partition pinecone-offset-12 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-12 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,020] INFO [Partition pinecone-offset-12 broker=1] Log loaded for partition pinecone-offset-12 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,026] INFO [LogLoader partition=pinecone-offset-10, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,027] INFO Created log for partition pinecone-offset-10 in /tmp/kafka-logs/pinecone-offset-10 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,027] INFO [Partition pinecone-offset-10 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-10 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,027] INFO [Partition pinecone-offset-10 broker=1] Log loaded for partition pinecone-offset-10 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,036] INFO [LogLoader partition=pinecone-offset-8, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,037] INFO Created log for partition pinecone-offset-8 in /tmp/kafka-logs/pinecone-offset-8 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,037] INFO [Partition pinecone-offset-8 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-8 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,037] INFO [Partition pinecone-offset-8 broker=1] Log loaded for partition pinecone-offset-8 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,047] INFO [LogLoader partition=pinecone-offset-6, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,048] INFO Created log for partition pinecone-offset-6 in /tmp/kafka-logs/pinecone-offset-6 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,048] INFO [Partition pinecone-offset-6 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-6 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,048] INFO [Partition pinecone-offset-6 broker=1] Log loaded for partition pinecone-offset-6 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,054] INFO [LogLoader partition=pinecone-offset-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,055] INFO Created log for partition pinecone-offset-4 in /tmp/kafka-logs/pinecone-offset-4 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,055] INFO [Partition pinecone-offset-4 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-4 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,055] INFO [Partition pinecone-offset-4 broker=1] Log loaded for partition pinecone-offset-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,061] INFO [LogLoader partition=pinecone-offset-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,061] INFO Created log for partition pinecone-offset-2 in /tmp/kafka-logs/pinecone-offset-2 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,061] INFO [Partition pinecone-offset-2 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-2 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,061] INFO [Partition pinecone-offset-2 broker=1] Log loaded for partition pinecone-offset-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,066] INFO [LogLoader partition=pinecone-offset-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,066] INFO Created log for partition pinecone-offset-0 in /tmp/kafka-logs/pinecone-offset-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,067] INFO [Partition pinecone-offset-0 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,067] INFO [Partition pinecone-offset-0 broker=1] Log loaded for partition pinecone-offset-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,072] INFO [LogLoader partition=pinecone-offset-24, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,074] INFO Created log for partition pinecone-offset-24 in /tmp/kafka-logs/pinecone-offset-24 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,074] INFO [Partition pinecone-offset-24 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-24 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,074] INFO [Partition pinecone-offset-24 broker=1] Log loaded for partition pinecone-offset-24 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,079] INFO [LogLoader partition=pinecone-offset-22, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,080] INFO Created log for partition pinecone-offset-22 in /tmp/kafka-logs/pinecone-offset-22 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,081] INFO [Partition pinecone-offset-22 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-22 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,081] INFO [Partition pinecone-offset-22 broker=1] Log loaded for partition pinecone-offset-22 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,086] INFO [LogLoader partition=pinecone-offset-20, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,087] INFO Created log for partition pinecone-offset-20 in /tmp/kafka-logs/pinecone-offset-20 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,087] INFO [Partition pinecone-offset-20 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-20 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,087] INFO [Partition pinecone-offset-20 broker=1] Log loaded for partition pinecone-offset-20 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,093] INFO [LogLoader partition=pinecone-offset-18, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,094] INFO Created log for partition pinecone-offset-18 in /tmp/kafka-logs/pinecone-offset-18 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,094] INFO [Partition pinecone-offset-18 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-18 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,094] INFO [Partition pinecone-offset-18 broker=1] Log loaded for partition pinecone-offset-18 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,101] INFO [LogLoader partition=pinecone-offset-16, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,103] INFO Created log for partition pinecone-offset-16 in /tmp/kafka-logs/pinecone-offset-16 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,103] INFO [Partition pinecone-offset-16 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-16 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,103] INFO [Partition pinecone-offset-16 broker=1] Log loaded for partition pinecone-offset-16 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,110] INFO [LogLoader partition=pinecone-offset-13, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,111] INFO Created log for partition pinecone-offset-13 in /tmp/kafka-logs/pinecone-offset-13 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,111] INFO [Partition pinecone-offset-13 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-13 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,111] INFO [Partition pinecone-offset-13 broker=1] Log loaded for partition pinecone-offset-13 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,119] INFO [LogLoader partition=pinecone-offset-11, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,120] INFO Created log for partition pinecone-offset-11 in /tmp/kafka-logs/pinecone-offset-11 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,120] INFO [Partition pinecone-offset-11 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-11 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,120] INFO [Partition pinecone-offset-11 broker=1] Log loaded for partition pinecone-offset-11 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,125] INFO [LogLoader partition=pinecone-offset-9, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,125] INFO Created log for partition pinecone-offset-9 in /tmp/kafka-logs/pinecone-offset-9 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,125] INFO [Partition pinecone-offset-9 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-9 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,126] INFO [Partition pinecone-offset-9 broker=1] Log loaded for partition pinecone-offset-9 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,130] INFO [LogLoader partition=pinecone-offset-7, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,132] INFO Created log for partition pinecone-offset-7 in /tmp/kafka-logs/pinecone-offset-7 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,132] INFO [Partition pinecone-offset-7 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-7 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,132] INFO [Partition pinecone-offset-7 broker=1] Log loaded for partition pinecone-offset-7 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,136] INFO [LogLoader partition=pinecone-offset-5, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,138] INFO Created log for partition pinecone-offset-5 in /tmp/kafka-logs/pinecone-offset-5 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,138] INFO [Partition pinecone-offset-5 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-5 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,138] INFO [Partition pinecone-offset-5 broker=1] Log loaded for partition pinecone-offset-5 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,143] INFO [LogLoader partition=pinecone-offset-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,143] INFO Created log for partition pinecone-offset-3 in /tmp/kafka-logs/pinecone-offset-3 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,143] INFO [Partition pinecone-offset-3 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-3 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,143] INFO [Partition pinecone-offset-3 broker=1] Log loaded for partition pinecone-offset-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,152] INFO [LogLoader partition=pinecone-offset-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,152] INFO Created log for partition pinecone-offset-1 in /tmp/kafka-logs/pinecone-offset-1 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,152] INFO [Partition pinecone-offset-1 broker=1] No checkpointed highwatermark is found for partition pinecone-offset-1 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,152] INFO [Partition pinecone-offset-1 broker=1] Log loaded for partition pinecone-offset-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,163] INFO [DynamicConfigPublisher broker id=1] Updating topic pinecone-offset with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-12-07 09:43:43,235] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(pinecone-status-0, pinecone-status-1, pinecone-status-2, pinecone-status-3, pinecone-status-4) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:43,237] INFO [LogLoader partition=pinecone-status-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,238] INFO Created log for partition pinecone-status-0 in /tmp/kafka-logs/pinecone-status-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,238] INFO [Partition pinecone-status-0 broker=1] No checkpointed highwatermark is found for partition pinecone-status-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,238] INFO [Partition pinecone-status-0 broker=1] Log loaded for partition pinecone-status-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,245] INFO [LogLoader partition=pinecone-status-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,245] INFO Created log for partition pinecone-status-1 in /tmp/kafka-logs/pinecone-status-1 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,246] INFO [Partition pinecone-status-1 broker=1] No checkpointed highwatermark is found for partition pinecone-status-1 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,246] INFO [Partition pinecone-status-1 broker=1] Log loaded for partition pinecone-status-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,251] INFO [LogLoader partition=pinecone-status-2, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,251] INFO Created log for partition pinecone-status-2 in /tmp/kafka-logs/pinecone-status-2 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,251] INFO [Partition pinecone-status-2 broker=1] No checkpointed highwatermark is found for partition pinecone-status-2 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,251] INFO [Partition pinecone-status-2 broker=1] Log loaded for partition pinecone-status-2 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,256] INFO [LogLoader partition=pinecone-status-3, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,256] INFO Created log for partition pinecone-status-3 in /tmp/kafka-logs/pinecone-status-3 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,256] INFO [Partition pinecone-status-3 broker=1] No checkpointed highwatermark is found for partition pinecone-status-3 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,256] INFO [Partition pinecone-status-3 broker=1] Log loaded for partition pinecone-status-3 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,260] INFO [LogLoader partition=pinecone-status-4, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,261] INFO Created log for partition pinecone-status-4 in /tmp/kafka-logs/pinecone-status-4 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,261] INFO [Partition pinecone-status-4 broker=1] No checkpointed highwatermark is found for partition pinecone-status-4 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,261] INFO [Partition pinecone-status-4 broker=1] Log loaded for partition pinecone-status-4 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,264] INFO [DynamicConfigPublisher broker id=1] Updating topic pinecone-status with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-12-07 09:43:43,397] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(pinecone-config-0) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:43,399] INFO [LogLoader partition=pinecone-config-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,399] INFO Created log for partition pinecone-config-0 in /tmp/kafka-logs/pinecone-config-0 with properties {cleanup.policy=compact} (kafka.log.LogManager)
+[2026-12-07 09:43:43,400] INFO [Partition pinecone-config-0 broker=1] No checkpointed highwatermark is found for partition pinecone-config-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,400] INFO [Partition pinecone-config-0 broker=1] Log loaded for partition pinecone-config-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,410] INFO [DynamicConfigPublisher broker id=1] Updating topic pinecone-config with new configuration : cleanup.policy -> compact (kafka.server.metadata.DynamicConfigPublisher)
+[2026-12-07 09:43:43,420] INFO Sent auto-creation request for Set(__consumer_offsets) to the active controller. (kafka.server.DefaultAutoTopicCreationManager)
+[2026-12-07 09:43:43,449] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(__consumer_offsets-0) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:43,451] INFO [LogLoader partition=__consumer_offsets-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:43,451] INFO Created log for partition __consumer_offsets-0 in /tmp/kafka-logs/__consumer_offsets-0 with properties {cleanup.policy=compact, compression.type="producer", segment.bytes=104857600} (kafka.log.LogManager)
+[2026-12-07 09:43:43,451] INFO [Partition __consumer_offsets-0 broker=1] No checkpointed highwatermark is found for partition __consumer_offsets-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,451] INFO [Partition __consumer_offsets-0 broker=1] Log loaded for partition __consumer_offsets-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:43,459] INFO [GroupCoordinator 1]: Elected as the group coordinator for partition 0 in epoch 0 (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:43,460] INFO [GroupMetadataManager brokerId=1] Scheduling loading of offsets and group metadata from __consumer_offsets-0 for epoch 0 (kafka.coordinator.group.GroupMetadataManager)
+[2026-12-07 09:43:43,460] INFO [DynamicConfigPublisher broker id=1] Updating topic __consumer_offsets with new configuration : compression.type -> producer,cleanup.policy -> compact,segment.bytes -> 104857600 (kafka.server.metadata.DynamicConfigPublisher)
+[2026-12-07 09:43:43,462] INFO [GroupMetadataManager brokerId=1] Finished loading offsets and group metadata from __consumer_offsets-0 in 2 milliseconds for epoch 0, of which 0 milliseconds was spent in the scheduler. (kafka.coordinator.group.GroupMetadataManager)
+[2026-12-07 09:43:43,543] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group pinecone-baseline-worker in Empty state. Created a new member id connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:43,548] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 with group instance id None; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:43,551] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:43,561] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:44,505] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(map-json-vector-0) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:44,507] INFO [LogLoader partition=map-json-vector-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:44,507] INFO Created log for partition map-json-vector-0 in /tmp/kafka-logs/map-json-vector-0 with properties {} (kafka.log.LogManager)
+[2026-12-07 09:43:44,508] INFO [Partition map-json-vector-0 broker=1] No checkpointed highwatermark is found for partition map-json-vector-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:44,508] INFO [Partition map-json-vector-0 broker=1] Log loaded for partition map-json-vector-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:44,543] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:44,544] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 2 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:44,546] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 2. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:44,635] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(_confluent-command-0) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:44,636] INFO [LogLoader partition=_confluent-command-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:44,636] INFO Created log for partition _confluent-command-0 in /tmp/kafka-logs/_confluent-command-0 with properties {cleanup.policy=compact, min.insync.replicas=1} (kafka.log.LogManager)
+[2026-12-07 09:43:44,637] INFO [Partition _confluent-command-0 broker=1] No checkpointed highwatermark is found for partition _confluent-command-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:44,638] INFO [Partition _confluent-command-0 broker=1] Log loaded for partition _confluent-command-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:44,644] INFO [DynamicConfigPublisher broker id=1] Updating topic _confluent-command with new configuration : cleanup.policy -> compact,min.insync.replicas -> 1 (kafka.server.metadata.DynamicConfigPublisher)
+[2026-12-07 09:43:45,719] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:45,719] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 3 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:45,723] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 3. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,036] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-map-json-vector in Empty state. Created a new member id connector-consumer-map-json-vector-0-5927f104-6970-4b02-9659-618d474c7a41 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,038] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-map-json-vector in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-map-json-vector-0-5927f104-6970-4b02-9659-618d474c7a41 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-map-json-vector-0-5927f104-6970-4b02-9659-618d474c7a41) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,039] INFO [GroupCoordinator 1]: Stabilized group connect-map-json-vector generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,044] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-map-json-vector-0-5927f104-6970-4b02-9659-618d474c7a41 for group connect-map-json-vector for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,952] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 3 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,954] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 4 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,959] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 4. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,986] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-map-json-vector in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-map-json-vector-0-5927f104-6970-4b02-9659-618d474c7a41 on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,986] INFO [GroupCoordinator 1]: Group connect-map-json-vector with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:46,987] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-map-json-vector-0-5927f104-6970-4b02-9659-618d474c7a41, groupInstanceId=None, clientId=connector-consumer-map-json-vector-0, clientHost=/192.168.165.3, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-map-json-vector through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:47,014] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(assign-two-tasks-0, assign-two-tasks-1) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:47,018] INFO [LogLoader partition=assign-two-tasks-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:47,019] INFO Created log for partition assign-two-tasks-0 in /tmp/kafka-logs/assign-two-tasks-0 with properties {} (kafka.log.LogManager)
+[2026-12-07 09:43:47,019] INFO [Partition assign-two-tasks-0 broker=1] No checkpointed highwatermark is found for partition assign-two-tasks-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:47,019] INFO [Partition assign-two-tasks-0 broker=1] Log loaded for partition assign-two-tasks-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:47,028] INFO [LogLoader partition=assign-two-tasks-1, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:47,029] INFO Created log for partition assign-two-tasks-1 in /tmp/kafka-logs/assign-two-tasks-1 with properties {} (kafka.log.LogManager)
+[2026-12-07 09:43:47,029] INFO [Partition assign-two-tasks-1 broker=1] No checkpointed highwatermark is found for partition assign-two-tasks-1 (kafka.cluster.Partition)
+[2026-12-07 09:43:47,030] INFO [Partition assign-two-tasks-1 broker=1] Log loaded for partition assign-two-tasks-1 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:47,316] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 4 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:47,316] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 5 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:47,319] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 5. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:47,329] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 5 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:47,330] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 6 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:47,334] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 6. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,474] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 6 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,480] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 7 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,485] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 7. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,542] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-assign-two-tasks in Empty state. Created a new member id connector-consumer-assign-two-tasks-0-562c3de9-ae84-435b-99f5-0e91c221a38c and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,543] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-assign-two-tasks in Empty state. Created a new member id connector-consumer-assign-two-tasks-1-fbcee47c-e5bf-4829-8473-3bf24d8ac57a and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,546] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-assign-two-tasks in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-assign-two-tasks-0-562c3de9-ae84-435b-99f5-0e91c221a38c with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-assign-two-tasks-0-562c3de9-ae84-435b-99f5-0e91c221a38c) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,546] INFO [GroupCoordinator 1]: Stabilized group connect-assign-two-tasks generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,556] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-assign-two-tasks in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Adding new member connector-consumer-assign-two-tasks-1-fbcee47c-e5bf-4829-8473-3bf24d8ac57a with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-assign-two-tasks-1-fbcee47c-e5bf-4829-8473-3bf24d8ac57a) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,565] INFO [GroupCoordinator 1]: Stabilized group connect-assign-two-tasks generation 2 (__consumer_offsets-0) with 2 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,570] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-assign-two-tasks-0-562c3de9-ae84-435b-99f5-0e91c221a38c for group connect-assign-two-tasks for generation 2. The group has 2 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,964] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 7 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,964] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 8 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,969] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 8. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,982] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-assign-two-tasks in state PreparingRebalance with old generation 2 (__consumer_offsets-0) (reason: Removing member connector-consumer-assign-two-tasks-0-562c3de9-ae84-435b-99f5-0e91c221a38c on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,983] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-assign-two-tasks-0-562c3de9-ae84-435b-99f5-0e91c221a38c, groupInstanceId=None, clientId=connector-consumer-assign-two-tasks-0, clientHost=/192.168.165.3, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-assign-two-tasks through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,984] INFO [GroupCoordinator 1]: Group connect-assign-two-tasks with generation 3 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:48,985] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-assign-two-tasks-1-fbcee47c-e5bf-4829-8473-3bf24d8ac57a, groupInstanceId=None, clientId=connector-consumer-assign-two-tasks-1, clientHost=/192.168.165.3, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-assign-two-tasks through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:49,019] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(resume-committed-offset-0) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:49,024] INFO [LogLoader partition=resume-committed-offset-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:49,024] INFO Created log for partition resume-committed-offset-0 in /tmp/kafka-logs/resume-committed-offset-0 with properties {} (kafka.log.LogManager)
+[2026-12-07 09:43:49,025] INFO [Partition resume-committed-offset-0 broker=1] No checkpointed highwatermark is found for partition resume-committed-offset-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:49,025] INFO [Partition resume-committed-offset-0 broker=1] Log loaded for partition resume-committed-offset-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:49,237] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 8 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:49,238] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 9 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:49,239] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 9. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:49,252] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 9 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:49,252] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 10 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:49,254] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 10. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:50,352] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 10 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:50,363] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 11 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:50,366] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 11. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:50,391] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-resume-committed-offset in Empty state. Created a new member id connector-consumer-resume-committed-offset-0-c7dbb329-efb7-419b-8095-0a057fa617ba and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:50,393] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-resume-committed-offset in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-resume-committed-offset-0-c7dbb329-efb7-419b-8095-0a057fa617ba with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-resume-committed-offset-0-c7dbb329-efb7-419b-8095-0a057fa617ba) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:50,393] INFO [GroupCoordinator 1]: Stabilized group connect-resume-committed-offset generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:50,394] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-resume-committed-offset-0-c7dbb329-efb7-419b-8095-0a057fa617ba for group connect-resume-committed-offset for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,613] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 11 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,613] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 12 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,615] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 12. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,621] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-resume-committed-offset in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-resume-committed-offset-0-c7dbb329-efb7-419b-8095-0a057fa617ba on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,622] INFO [GroupCoordinator 1]: Group connect-resume-committed-offset with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,622] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-resume-committed-offset-0-c7dbb329-efb7-419b-8095-0a057fa617ba, groupInstanceId=None, clientId=connector-consumer-resume-committed-offset-0, clientHost=/192.168.165.3, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-resume-committed-offset through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,652] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(ordered-overwrite-0) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:52,655] INFO [LogLoader partition=ordered-overwrite-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:52,656] INFO Created log for partition ordered-overwrite-0 in /tmp/kafka-logs/ordered-overwrite-0 with properties {} (kafka.log.LogManager)
+[2026-12-07 09:43:52,656] INFO [Partition ordered-overwrite-0 broker=1] No checkpointed highwatermark is found for partition ordered-overwrite-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:52,656] INFO [Partition ordered-overwrite-0 broker=1] Log loaded for partition ordered-overwrite-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:52,763] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 12 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,764] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 13 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,765] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 13. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,774] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 13 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,774] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 14 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:52,776] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 14. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:53,850] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 14 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:53,850] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 15 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:53,852] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 15. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:53,870] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-ordered-overwrite in Empty state. Created a new member id connector-consumer-ordered-overwrite-0-3a2268ea-7ed1-4121-b4f3-9c2120efa0fc and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:53,871] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-ordered-overwrite in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-ordered-overwrite-0-3a2268ea-7ed1-4121-b4f3-9c2120efa0fc with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-ordered-overwrite-0-3a2268ea-7ed1-4121-b4f3-9c2120efa0fc) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:53,871] INFO [GroupCoordinator 1]: Stabilized group connect-ordered-overwrite generation 1 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:53,872] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-ordered-overwrite-0-3a2268ea-7ed1-4121-b4f3-9c2120efa0fc for group connect-ordered-overwrite for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,335] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 15 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,336] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 16 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,337] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 16. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,343] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-ordered-overwrite in state PreparingRebalance with old generation 1 (__consumer_offsets-0) (reason: Removing member connector-consumer-ordered-overwrite-0-3a2268ea-7ed1-4121-b4f3-9c2120efa0fc on LeaveGroup; client reason: the consumer is being closed) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,344] INFO [GroupCoordinator 1]: Group connect-ordered-overwrite with generation 2 is now empty (__consumer_offsets-0) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,344] INFO [GroupCoordinator 1]: Member MemberMetadata(memberId=connector-consumer-ordered-overwrite-0-3a2268ea-7ed1-4121-b4f3-9c2120efa0fc, groupInstanceId=None, clientId=connector-consumer-ordered-overwrite-0, clientHost=/192.168.165.3, sessionTimeoutMs=45000, rebalanceTimeoutMs=300000, supportedProtocols=List(range, cooperative-sticky)) has left group connect-ordered-overwrite through explicit `LeaveGroup`; client reason: the consumer is being closed (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,371] INFO [ReplicaFetcherManager on broker 1] Removed fetcher for partitions Set(unavailable-fail-0) (kafka.server.ReplicaFetcherManager)
+[2026-12-07 09:43:54,373] INFO [LogLoader partition=unavailable-fail-0, dir=/tmp/kafka-logs] Loading producer state till offset 0 with message format version 2 (kafka.log.UnifiedLog$)
+[2026-12-07 09:43:54,373] INFO Created log for partition unavailable-fail-0 in /tmp/kafka-logs/unavailable-fail-0 with properties {} (kafka.log.LogManager)
+[2026-12-07 09:43:54,374] INFO [Partition unavailable-fail-0 broker=1] No checkpointed highwatermark is found for partition unavailable-fail-0 (kafka.cluster.Partition)
+[2026-12-07 09:43:54,374] INFO [Partition unavailable-fail-0 broker=1] Log loaded for partition unavailable-fail-0 with initial high watermark 0 (kafka.cluster.Partition)
+[2026-12-07 09:43:54,624] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 16 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,626] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 17 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,630] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 17. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,645] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 17 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,645] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 18 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:54,648] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 18. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:55,769] INFO [GroupCoordinator 1]: Preparing to rebalance group pinecone-baseline-worker in state PreparingRebalance with old generation 18 (__consumer_offsets-0) (reason: Leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 re-joining group during Stable; client reason: ) (kafka.coordinator.group.GroupCoordinator)
+log4j:ERROR Failed to flush writer,
+java.io.IOException: No space left on device
+	at java.base/java.io.FileOutputStream.writeBytes(Native Method)
+	at java.base/java.io.FileOutputStream.write(Unknown Source)
+	at java.base/sun.nio.cs.StreamEncoder.writeBytes(Unknown Source)
+	at java.base/sun.nio.cs.StreamEncoder.implFlushBuffer(Unknown Source)
+	at java.base/sun.nio.cs.StreamEncoder.implFlush(Unknown Source)
+	at java.base/sun.nio.cs.StreamEncoder.lockedFlush(Unknown Source)
+	at java.base/sun.nio.cs.StreamEncoder.flush(Unknown Source)
+[2026-12-07 09:43:55,778] INFO [GroupCoordinator 1]: Stabilized group pinecone-baseline-worker generation 19 (__consumer_offsets-0) with 1 members (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:55,781] INFO [GroupCoordinator 1]: Assignment received from leader connect-connect:8083-cd935c30-d6c7-42bc-9c29-a108dc017840 for group pinecone-baseline-worker for generation 19. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+	at java.base/java.io.OutputStreamWriter.flush(Unknown Source)
+	at org.apache.log4j.helpers.QuietWriter.flush(QuietWriter.java:54)
+	at org.apache.log4j.WriterAppender.subAppend(WriterAppender.java:302)
+	at org.apache.log4j.DailyRollingFileAppender.subAppend(DailyRollingFileAppender.java:344)
+	at org.apache.log4j.WriterAppender.append(WriterAppender.java:147)
+	at org.apache.log4j.AppenderSkeleton.doAppend(AppenderSkeleton.java:228)
+	at org.apache.log4j.helpers.AppenderAttachableImpl.appendLoopOnAppenders(AppenderAttachableImpl.java:56)
+	at org.apache.log4j.Category.callAppenders(Category.java:194)
+	at org.apache.log4j.Category.forcedLog(Category.java:364)
+	at org.apache.log4j.Category.log(Category.java:771)
+	at org.slf4j.impl.Reload4jLoggerAdapter.info(Reload4jLoggerAdapter.java:284)
+	at kafka.utils.Logging.info(Logging.scala:66)
+	at kafka.utils.Logging.info$(Logging.scala:66)
+	at kafka.coordinator.group.GroupCoordinator.info(GroupCoordinator.scala:56)
+	at kafka.coordinator.group.GroupCoordinator.prepareRebalance(GroupCoordinator.scala:1501)
+	at kafka.coordinator.group.GroupCoordinator.$anonfun$maybePrepareRebalance$1(GroupCoordinator.scala:1476)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at kafka.coordinator.group.GroupMetadata.inLock(GroupMetadata.scala:228)
+	at kafka.coordinator.group.GroupCoordinator.maybePrepareRebalance(GroupCoordinator.scala:1475)
+	at kafka.coordinator.group.GroupCoordinator.$anonfun$doCurrentMemberJoinGroup$1(GroupCoordinator.scala:1470)
+	at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.scala:18)
+	at kafka.coordinator.group.GroupMetadata.inLock(GroupMetadata.scala:228)
+	at kafka.coordinator.group.GroupCoordinator.$anonfun$handleJoinGroup$2(GroupCoordinator.scala:417)
+	at kafka.coordinator.group.GroupMetadata.inLock(GroupMetadata.scala:228)
+	at kafka.coordinator.group.GroupCoordinator.handleJoinGroup(GroupCoordinator.scala:192)
+	at kafka.coordinator.group.GroupCoordinatorAdapter.joinGroup(GroupCoordinatorAdapter.scala:132)
+	at kafka.server.KafkaApis.handleJoinGroupRequest(KafkaApis.scala:1841)
+	at kafka.server.KafkaApis.handle(KafkaApis.scala:200)
+	at kafka.server.KafkaRequestHandler.run(KafkaRequestHandler.scala:159)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-07 09:43:55,933] INFO [GroupCoordinator 1]: Dynamic member with unknown member id joins group connect-unavailable-fail in Empty state. Created a new member id connector-consumer-unavailable-fail-0-671ce9dd-56f3-4a08-9f5a-fbe89d39d994 and request the member to rejoin with this id. (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:55,947] INFO [GroupCoordinator 1]: Preparing to rebalance group connect-unavailable-fail in state PreparingRebalance with old generation 0 (__consumer_offsets-0) (reason: Adding new member connector-consumer-unavailable-fail-0-671ce9dd-56f3-4a08-9f5a-fbe89d39d994 with group instance id None; client reason: need to re-join with the given member-id: connector-consumer-unavailable-fail-0-671ce9dd-56f3-4a08-9f5a-fbe89d39d994) (kafka.coordinator.group.GroupCoordinator)
+[2026-12-07 09:43:55,992] INFO [GroupCoordinator 1]: Assignment received from leader connector-consumer-unavailable-fail-0-671ce9dd-56f3-4a08-9f5a-fbe89d39d994 for group connect-unavailable-fail for generation 1. The group has 1 members, 0 of which are static. (kafka.coordinator.group.GroupCoordinator)
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGBUS (0x7) at pc=0x0000ffffbe83d7b0, pid=8, tid=903
+#
+# JRE version: OpenJDK Runtime Environment Temurin-21.0.7+6 (21.0.7+6) (build 21.0.7+6-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-21.0.7+6 (21.0.7+6-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
+# Problematic frame:
+# V  [libjvm.so+0xb8c7b0][thread 881 also had an error]
+  ObjectMonitor::enter(JavaThread*)+0x2c0
+#
+# No core dump will be written. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+# Can not save log file, dump to screen..
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGBUS (0x7) at pc=0x0000ffffbe83d7b0, pid=8, tid=903
+#
+# JRE version: OpenJDK Runtime Environment Temurin-21.0.7+6 (21.0.7+6) (build 21.0.7+6-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-21.0.7+6 (21.0.7+6-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-aarch64)
+# Problematic frame:
+# V  [libjvm.so+0xb8c7b0]  ObjectMonitor::enter(JavaThread*)+0x2c0
+#
+# No core dump will be written. Core dumps have been disabled. To enable core dumping, try "ulimit -c unlimited" before starting Java again
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Xmx1G -Xms1G -XX:SharedArchiveFile=/opt/kafka/kafka.jsa -Xlog:gc*:file=/opt/kafka/bin/../logs/kafkaServer-gc.log:time,tags:filecount=10,filesize=100M -Dcom.sun.management.jmxremote=true -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false -Dkafka.logs.dir=/opt/kafka/bin/../logs -Dlog4j.configuration=file:/opt/kafka/bin/../config/log4j.properties kafka.Kafka /opt/kafka/config/server.properties
+
+Host: AArch64, 10 cores, 7G, Alpine Linux v3.21
+Time: Mon Dec  7 09:43:56 2026 UTC elapsed time: 22.779438 seconds (0d 0h 0m 22s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000ffff9cc7aee0):  JavaThread "data-plane-kafka-network-thread-1-ListenerName(TC-0)-PLAINTEXT-2"        [_thread_in_vm, id=903, stack(0x0000ffff8fd78000,0x0000ffff8ff76a68) (2042K)]
+
+Stack: [0x0000ffff8fd78000,0x0000ffff8ff76a68],  sp=0x0000ffff8ff75890,  free space=2038k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [libjvm.so+0xb8c7b0]  ObjectMonitor::enter(JavaThread*)+0x2c0
+V  [libjvm.so+0xd79d80]  ObjectSynchronizer::enter(Handle, BasicLock*, JavaThread*)+0x10c
+V  [libjvm.so+0xc5cee8]  SharedRuntime::monitor_enter_helper(oopDesc*, BasicLock*, JavaThread*)+0x88
+V  [libjvm.so+0x4ebf14]  Runtime1::monitorenter(JavaThread*, oopDesc*, BasicObjectLock*)+0x34
+v  ~RuntimeStub::monitorenter_nofpu Runtime1 stub 0x0000ffffafe4af7c
+J 3091 c1 sun.nio.ch.EPollSelectorImpl.processEvents(ILjava/util/function/Consumer;)I java.base@21.0.7 (132 bytes) @ 0x0000ffffa8d4e280 [0x0000ffffa8d4d8c0+0x00000000000009c0]
+J 3177 c1 sun.nio.ch.EPollSelectorImpl.doSelect(Ljava/util/function/Consumer;J)I java.base@21.0.7 (229 bytes) @ 0x0000ffffa8d8c4e8 [0x0000ffffa8d8bc00+0x00000000000008e8]
+J 3048 c1 sun.nio.ch.SelectorImpl.lockAndDoSelect(Ljava/util/function/Consumer;J)I java.base@21.0.7 (87 bytes) @ 0x0000ffffa8d3ec04 [0x0000ffffa8d3e940+0x00000000000002c4]
+J 3047 c1 sun.nio.ch.SelectorImpl.select(J)I java.base@21.0.7 (35 bytes) @ 0x0000ffffa8d3e4a0 [0x0000ffffa8d3e340+0x0000000000000160]
+J 3093 c1 org.apache.kafka.common.network.Selector.select(J)I (40 bytes) @ 0x0000ffffa8d526dc [0x0000ffffa8d52480+0x000000000000025c]
+J 3092 c1 org.apache.kafka.common.network.Selector.poll(J)V (396 bytes) @ 0x0000ffffa8d4fe00 [0x0000ffffa8d4ef40+0x0000000000000ec0]
+J 3146 c1 kafka.network.Processor.poll()V (74 bytes) @ 0x0000ffffa8d767a0 [0x0000ffffa8d75dc0+0x00000000000009e0]
+j  kafka.network.Processor.run()V+19
+j  java.lang.Thread.runWith(Ljava/lang/Object;Ljava/lang/Runnable;)V+5 java.base@21.0.7
+j  java.lang.Thread.run()V+19 java.base@21.0.7
+v  ~StubRoutines::call_stub 0x0000ffffafd37154
+V  [libjvm.so+0x82a7e8]  JavaCalls::call_helper(JavaValue*, methodHandle const&, JavaCallArguments*, JavaThread*)+0x218
+V  [libjvm.so+0x82be3c]  JavaCalls::call_virtual(JavaValue*, Handle, Klass*, Symbol*, Symbol*, JavaThread*)+0x16c
+V  [libjvm.so+0x8e61bc]  thread_entry(JavaThread*, JavaThread*)+0x8c
+V  [libjvm.so+0x83fb74]  JavaThread::thread_main_inner() [clone .part.0]+0xa4
+V  [libjvm.so+0xdc2ad8]  Thread::call_run()+0xa8
+V  [libjvm.so+0xbb17cc]  thread_native_entry(Thread*)+0x138
+C  [ld-musl-aarch64.so.1+0x6248c]
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+v  ~RuntimeStub::monitorenter_nofpu Runtime1 stub 0x0000ffffafe4af7c
+J 3091 c1 sun.nio.ch.EPollSelectorImpl.processEvents(ILjava/util/function/Consumer;)I java.base@21.0.7 (132 bytes) @ 0x0000ffffa8d4e280 [0x0000ffffa8d4d8c0+0x00000000000009c0]
+J 3177 c1 sun.nio.ch.EPollSelectorImpl.doSelect(Ljava/util/function/Consumer;J)I java.base@21.0.7 (229 bytes) @ 0x0000ffffa8d8c4e8 [0x0000ffffa8d8bc00+0x00000000000008e8]
+J 3048 c1 sun.nio.ch.SelectorImpl.lockAndDoSelect(Ljava/util/function/Consumer;J)I java.base@21.0.7 (87 bytes) @ 0x0000ffffa8d3ec04 [0x0000ffffa8d3e940+0x00000000000002c4]
+J 3047 c1 sun.nio.ch.SelectorImpl.select(J)I java.base@21.0.7 (35 bytes) @ 0x0000ffffa8d3e4a0 [0x0000ffffa8d3e340+0x0000000000000160]
+J 3093 c1 org.apache.kafka.common.network.Selector.select(J)I (40 bytes) @ 0x0000ffffa8d526dc [0x0000ffffa8d52480+0x000000000000025c]
+J 3092 c1 org.apache.kafka.common.network.Selector.poll(J)V (396 bytes) @ 0x0000ffffa8d4fe00 [0x0000ffffa8d4ef40+0x0000000000000ec0]
+J 3146 c1 kafka.network.Processor.poll()V (74 bytes) @ 0x0000ffffa8d767a0 [0x0000ffffa8d75dc0+0x00000000000009e0]
+j  kafka.network.Processor.run()V+19
+j  java.lang.Thread.runWith(Ljava/lang/Object;Ljava/lang/Runnable;)V+5 java.base@21.0.7
+j  java.lang.Thread.run()V+19 java.base@21.0.7
+v  ~StubRoutines::call_stub 0x0000ffffafd37154
+
+siginfo: si_signo: 7 (SIGBUS), si_code: 2 (BUS_ADRERR), si_addr: 0x0000ffffb7a020c8
+
+Registers:
+R0=0x00000000000000c4
+R1=0x0000ffffb7a020c8
+R2=0x0000000000000001
+R3=0x0000ffffafd7cc40
+R4=0x0000ffffa333bb50
+R5=0x0000000000000000
+R6=0x0000000000000000
+R7=0x0000000000000000
+R8=0x0000000000000062
+R9=0x0000000000000080
+R10=0x0000000000000000
+R11=0x0000000000000080
+R12=0x0000ffffbf177000
+R13=0x000000007fffffff
+R14=0x000000000000a9e0
+R15=0x000001744f7bdb09
+R16=0x0000ffffbdfac480
+R17=0x0000ffffbf121640
+R18=0x000000000000007b
+R19=0x0000ffffa333bb50
+R20=0x0000ffff9cc7b324
+R21=0x0000000000000001
+R22=0x0000ffff9cc7b278
+R23=0x0000ffffbf06d228
+R24=0x0000ffffbeff3388
+R25=0x0000ffff9cc7b440
+R26=0x0000ffffa333bc08
+R27=0x0000ffff9cfbe780
+R28=0x0000ffff9cc7aee0
+R29=0x0000ffff8ff75890
+R30=0x0000ffffbe83d6f8
+
+
+Register to memory mapping:
+
+R0 =0x00000000000000c4 is an unknown value
+R1 =0x0000ffffb7a020c8 points into unknown readable memory: 0x00000000000000c3 | c3 00 00 00 00 00 00 00
+R2 =0x0000000000000001 is an unknown value
+R3 =0x0000ffffafd7cc40 is at begin+0 in a stub
+StubRoutines::atomic entry points [0x0000ffffafd7cc40, 0x0000ffffafd7ce30] (496 bytes)
+R4 =0x0000ffffa333bb50 points into unknown readable memory: 0x0000000000000009 | 09 00 00 00 00 00 00 00
+R5 =0x0 is null
+R6 =0x0 is null
+R7 =0x0 is null
+R8 =0x0000000000000062 is an unknown value
+R9 =0x0000000000000080 is an unknown value
+R10=0x0 is null
+R11=0x0000000000000080 is an unknown value
+R12=0x0000ffffbf177000 points into unknown readable memory: 0x000000010000aa0a | 0a aa 00 00 01 00 00 00
+R13=0x000000007fffffff is an unknown value
+R14=0x000000000000a9e0 is an unknown value
+R15=0x000001744f7bdb09 is an unknown value
+R16=0x0000ffffbdfac480: <offset 0x00000000002fb480> in /opt/java/openjdk/lib/server/libjvm.so at 0x0000ffffbdcb1000
+R17=0x0000ffffbf121640: pthread_mutex_unlock+0x0000000000000000 in /lib/ld-musl-aarch64.so.1 at 0x0000ffffbf0be000
+R18=0x000000000000007b is an unknown value
+R19=0x0000ffffa333bb50 points into unknown readable memory: 0x0000000000000009 | 09 00 00 00 00 00 00 00
+R20=0x0000ffff9cc7b324 points into unknown readable memory: 06 00 00 00
+R21=0x0000000000000001 is an unknown value
+R22=0x0000ffff9cc7b278 points into unknown readable memory: 0x0000ffff8ff759c0 | c0 59 f7 8f ff ff 00 00
+R23=0x0000ffffbf06d228: <offset 0x00000000013bc228> in /opt/java/openjdk/lib/server/libjvm.so at 0x0000ffffbdcb1000
+R24=0x0000ffffbeff3388: <offset 0x0000000001342388> in /opt/java/openjdk/lib/server/libjvm.so at 0x0000ffffbdcb1000
+R25=0x0000ffff9cc7b440 points into unknown readable memory: 0x0000ffff9cc7aee0 | e0 ae c7 9c ff ff 00 00
+R26=0x0000ffffa333bc08 points into unknown readable memory: 0x0000000000000000 | 00 00 00 00 00 00 00 00
+R27=0x0000ffff9cfbe780 points into unknown readable memory: 0x0000000200000002 | 02 00 00 00 02 00 00 00
+R28=0x0000ffff9cc7aee0 is a thread
+R29=0x0000ffff8ff75890 is pointing into the stack for thread: 0x0000ffff9cc7aee0
+R30=0x0000ffffbe83d6f8: <offset 0x0000000000b8c6f8> in /opt/java/openjdk/lib/server/libjvm.so at 0x0000ffffbdcb1000
+R31=0x0000ffff8ff75890 is pointing into the stack for thread: 0x0000ffff9cc7aee0
+
+Top of Stack: (sp=0x0000ffff8ff75890)
+0x0000ffff8ff75890:   0000ffff8ff75940 0000ffffbea2ad80
+0x0000ffff8ff758a0:   0000ffff9cc7aee0 0000ffff9cfbe6a8
+0x0000ffff8ff758b0:   0000ffff8ff75c78 0000ffff9cc7b324
+0x0000ffff8ff758c0:   00000000fd145c60 00000000fd145c60
+0x0000ffff8ff758d0:   0000000000000000 00000000fd145c60
+0x0000ffff8ff758e0:   00000000fd145cb4 0000ffff9cc7aee0
+0x0000ffff8ff758f0:   0000000000000000 0000000000000002
+0x0000ffff8ff75900:   0000ffff9cd95380 0000000500000001
+0x0000ffff8ff75910:   0000000000000000 0000000000000000
+0x0000ffff8ff75920:   00000000fe000000 00000000febf7ae0
+0x0000ffff8ff75930:   0000ffff8ff75930 7b59ffb03e4d0064
+0x0000ffff8ff75940:   0000ffff8ff75970 0000ffffbe90dee8
+0x0000ffff8ff75950:   0000ffff9cc7aee0 0000ffff8ff75c78
+0x0000ffff8ff75960:   00000000fd145f30 0000ffff8ff75c78
+0x0000ffff8ff75970:   0000ffff8ff759a0 0000ffffbe19cf14
+0x0000ffff8ff75980:   0000ffff9cc7aee0 0000000000000011
+0x0000ffff8ff75990:   00000000fd1409b0 0000000000000011
+0x0000ffff8ff759a0:   0000ffff8ff75bb0 0000ffffafe4af7c
+0x0000ffff8ff759b0:   00000000fd08d548 0000000000000025
+0x0000ffff8ff759c0:   0000005300000025 0000ffffb03e4784
+0x0000ffff8ff759d0:   00000000febf7830 0000ffffa8eb7bd8
+0x0000ffff8ff759e0:   0000ffff8ff761c0 0000ffffa8dd8200
+0x0000ffff8ff759f0:   4075d00000000000 00000000fd13a250
+0x0000ffff8ff75a00:   0000ffff8ff761c0 0000ffffa903ffec
+0x0000ffff8ff75a10:   4060000000000000 000001a24fe37376
+0x0000ffff8ff75a20:   00000000febf73d8 00000000febf7388
+0x0000ffff8ff75a30:   0000ffff8ff761c0 0000ffffa8f3329c
+0x0000ffff8ff75a40:   0000000000000042 00000000febf77f8
+0x0000ffff8ff75a50:   00000000fd13f020 000001a24fe37376
+0x0000ffff8ff75a60:   00000000febf7700 0000ffffa9006c98
+0x0000ffff8ff75a70:   4060000000000000 0000000000000000
+0x0000ffff8ff75a80:   0000ffff8ff761c0 0000ffffa8ee69c4 
+
+Instructions: (pc=0x0000ffffbe83d7b0)
+0x0000ffffbe83d6b0:   ec fe 05 94 1f 1c 00 72 00 11 00 54 e0 03 1c aa
+0x0000ffffbe83d6c0:   dc 23 03 94 1f 20 03 d5 e0 6b 40 b9 60 03 00 b9
+0x0000ffffbe83d6d0:   e0 6f 40 b9 c0 19 00 35 e0 7b 40 b9 e0 18 00 35
+0x0000ffffbe83d6e0:   18 43 47 f9 e0 03 1a aa 01 00 80 92 02 00 80 d2
+0x0000ffffbe83d6f0:   03 03 40 f9 60 00 3f d6 e0 3c 00 d0 9f 1f 02 f9
+0x0000ffffbe83d700:   00 4c 44 f9 00 00 40 39 00 17 00 35 c0 3c 00 b0
+0x0000ffffbe83d710:   00 40 42 f9 00 64 44 39 40 03 00 34 e0 43 42 39
+0x0000ffffbe83d720:   a0 18 00 34 e0 4b 42 39 61 26 40 f9 e1 53 00 f9
+0x0000ffffbe83d730:   00 28 00 35 e1 43 40 f9 c1 20 00 b4 e0 47 40 f9
+0x0000ffffbe83d740:   00 28 00 b4 c2 3c 00 b0 00 00 01 cb 42 40 42 f9
+0x0000ffffbe83d750:   41 84 40 f9 1f 00 01 eb 4b 01 00 54 53 d0 3b d5
+0x0000ffffbe83d760:   c0 3c 00 90 01 b4 41 f9 00 a0 0d 91 20 00 3f d6
+0x0000ffffbe83d770:   60 6a 60 f8 34 41 f4 97 1f 1c 00 72 a1 17 00 54
+0x0000ffffbe83d780:   60 41 00 90 35 00 80 52 01 28 42 f9 21 1d 00 b4
+0x0000ffffbe83d790:   e0 3c 00 90 00 14 43 f9 15 00 40 39 b5 1e 00 72
+0x0000ffffbe83d7a0:   a0 10 00 54 21 14 40 f9 20 00 40 f9 00 04 00 91
+0x0000ffffbe83d7b0:   20 00 00 f9 f7 63 43 a9 f9 6b 44 a9 03 00 00 14
+0x0000ffffbe83d7c0:   35 00 80 52 9f 1f 02 f9 e0 03 15 2a f3 53 41 a9
+0x0000ffffbe83d7d0:   f5 5b 42 a9 fb 73 45 a9 fd 7b cb a8 c0 03 5f d6
+0x0000ffffbe83d7e0:   e0 3e 00 f0 00 c0 22 91 00 18 40 f9 c0 01 00 b4
+0x0000ffffbe83d7f0:   e3 03 1c aa e1 03 13 aa 02 00 80 d2 35 00 80 52
+0x0000ffffbe83d800:   40 21 00 d0 00 20 1c 91 a6 03 00 94 e0 03 15 2a
+0x0000ffffbe83d810:   f3 53 41 a9 f5 5b 42 a9 fb 73 45 a9 fd 7b cb a8
+0x0000ffffbe83d820:   c0 03 5f d6 35 00 80 52 e0 03 15 2a f3 53 41 a9
+0x0000ffffbe83d830:   f5 5b 42 a9 fb 73 45 a9 fd 7b cb a8 c0 03 5f d6
+0x0000ffffbe83d840:   21 00 80 d2 e0 3e 00 f0 00 c0 22 91 61 46 00 f9
+0x0000ffffbe83d850:   7c 22 00 f9 00 18 40 f9 60 fe ff b4 e3 03 1c aa
+0x0000ffffbe83d860:   e2 03 14 aa e1 03 13 aa 40 21 00 d0 00 c0 1a 91
+0x0000ffffbe83d870:   8c 03 00 94 d5 ff ff 17 21 3d 00 d0 60 06 40 f9
+0x0000ffffbe83d880:   21 1c 43 f9 20 00 3f d6 e1 03 00 aa 60 00 00 b4
+0x0000ffffbe83d890:   e0 03 13 aa b8 fd ff 97 18 43 47 f9 e0 03 1a aa
+0x0000ffffbe83d8a0:   01 00 80 92 02 00 80 d2 9f 1f 02 f9 03 03 40 f9 
+
+
+Stack slot to memory mapping:
+
+stack at sp + 0 slots: 0x0000ffff8ff75940 is pointing into the stack for thread: 0x0000ffff9cc7aee0
+stack at sp + 1 slots: 0x0000ffffbea2ad80: <offset 0x0000000000d79d80> in /opt/java/openjdk/lib/server/libjvm.so at 0x0000ffffbdcb1000
+stack at sp + 2 slots: 0x0000ffff9cc7aee0 is a thread
+stack at sp + 3 slots: 0x0000ffff9cfbe6a8 points into unknown readable memory: 0x00000000fd145f30 | 30 5f 14 fd 00 00 00 00
+stack at sp + 4 slots: 0x0000ffff8ff75c78 is pointing into the stack for thread: 0x0000ffff9cc7aee0
+stack at sp + 5 slots: 0x0000ffff9cc7b324 points into unknown readable memory: 06 00 00 00
+stack at sp + 6 slots: 0x00000000fd145c60 is an oop: java.util.ArrayDeque 
+{0x00000000fd145c60} - klass: 'java/util/ArrayDeque'
+ - ---- fields (total size 3 words):
+ - transient 'head' 'I' @12  15 (0x0000000f)
+ - transient 'tail' 'I' @16  15 (0x0000000f)
+ - transient 'elements' '[Ljava/lang/Object;' @20  a 'java/lang/Object'[17] {0x00000000fd145c78} (0xfd145c78)
+stack at sp + 7 slots: 0x00000000fd145c60 is an oop: java.util.ArrayDeque 
+{0x00000000fd145c60} - klass: 'java/util/ArrayDeque'
+ - ---- fields (total size 3 words):
+ - transient 'head' 'I' @12  15 (0x0000000f)
+ - transient 'tail' 'I' @16  15 (0x0000000f)
+ - transient 'elements' '[Ljava/lang/Object;' @20  a 'java/lang/Object'[17] {0x00000000fd145c78} (0xfd145c78)
+
+--------------------------------------------------------------------------------
+Decoding CodeBlob, name: monitorenter_nofpu Runtime1 stub, at  [0x0000ffffafe4af00, 0x0000ffffafe4afe0]  224 bytes
+[22.783s][warning][os] Loading hsdis library failed
+[MachCode]
+  0x0000ffffafe4af00: fd7b bfa9 | fd03 0091 | e007 b1a9 | e20f 01a9 | e417 02a9 | e61f 03a9 | e827 04a9 | ea2f 05a9 
+  0x0000ffffafe4af20: ec37 06a9 | ee3f 07a9 | f047 08a9 | f24f 09a9 | f457 0aa9 | f65f 0ba9 | f867 0ca9 | fa6f 0da9 
+  0x0000ffffafe4af40: fc77 0ea9 | ff03 04d1 | a103 41a9 | e203 01aa | e103 00aa | e003 1caa | 2801 0010 | 88d3 01f9 
+  0x0000ffffafe4af60: e803 0091 | 88cf 01f9 | 9dd7 01f9 | 08dc 99d2 | 28c3 b7f2 | e8ff dff2 | 0001 3fd6 | 9fcf 01f9 
+  0x0000ffffafe4af80: 9fd7 01f9 | 9fd3 01f9 | 8807 40f9 | 4800 00b4 | dcf0 ff17 | ff03 0491 | e20f 41a9 | e417 42a9 
+  0x0000ffffafe4afa0: e61f 43a9 | e827 44a9 | ea2f 45a9 | ec37 46a9 | ee3f 47a9 | f047 48a9 | f24f 49a9 | f457 4aa9 
+  0x0000ffffafe4afc0: f65f 4ba9 | f867 4ca9 | fa6f 4da9 | fc77 4ea9 | e007 cfa8 | bf03 0091 | fd7b c1a8 | c003 5fd6 
+[/MachCode]
+--------------------------------------------------------------------------------
+
+
+Compiled method (c1) 22783 3091       3       sun.nio.ch.EPollSelectorImpl::processEvents (132 bytes)
+ total in heap  [0x0000ffffa8d4d610,0x0000ffffa8d4e8f8] = 4840
+ relocation     [0x0000ffffa8d4d760,0x0000ffffa8d4d8c0] = 352
+ main code      [0x0000ffffa8d4d8c0,0x0000ffffa8d4e2f0] = 2608
+ stub code      [0x0000ffffa8d4e2f0,0x0000ffffa8d4e3f8] = 264
+ oops           [0x0000ffffa8d4e3f8,0x0000ffffa8d4e400] = 8
+ metadata       [0x0000ffffa8d4e400,0x0000ffffa8d4e4c0] = 192
+ scopes data    [0x0000ffffa8d4e4c0,0x0000ffffa8d4e700] = 576
+ scopes pcs     [0x0000ffffa8d4e700,0x0000ffffa8d4e890] = 400
+ dependencies   [0x0000ffffa8d4e890,0x0000ffffa8d4e898] = 8
+ handler table  [0x0000ffffa8d4e898,0x0000ffffa8d4e8c8] = 48
+ nul chk table  [0x0000ffffa8d4e8c8,0x0000ffffa8d4e8f8] = 48
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl'
+  # this:     c_rarg1:c_rarg1 
+                        = 'sun/nio/ch/EPollSelectorImpl'
+  # parm0:    c_rarg2   = int
+  # parm1:    c_rarg3:c_rarg3 
+                        = 'java/util/function/Consumer'
+  #           [sp+0xe0]  (sp of caller)
+  0x0000ffffa8d4d8c0: 2808 40b9 | 3f01 086b | c001 0054 
+
+  0x0000ffffa8d4d8cc: ;   {runtime_call ic_miss_stub}
+  0x0000ffffa8d4d8cc: 6d95 c015 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 
+  0x0000ffffa8d4d8ec: 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 
+[Verified Entry Point]
+  0x0000ffffa8d4d900: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 03d1 | fd7b 0da9 | 2801 0018 | 8923 40b9 | 1f01 09eb 
+  0x0000ffffa8d4d920: e000 0054 | 0830 99d2 | e8fa b5f2 | e8ff dff2 | 0001 3fd6 | 0200 0014 | 0100 0000 | e143 00f9 
+  0x0000ffffa8d4d940: e2a7 00b9 | e34f 00f9 
+
+  0x0000ffffa8d4d948: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4d948: 0001 9ed2 | 60e4 b3f2 | e0ff dff2 | 04f4 40b9 | 8408 0011 | 04f4 00b9 | 8424 1f12 | 9f00 0071 
+  0x0000ffffa8d4d968: 803f 0054 
+
+  0x0000ffffa8d4d96c: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4d96c: 0001 9ed2 | 60e4 b3f2 | e0ff dff2 | 049c 40f9 | 8404 0091 | 049c 00f9 | 0000 a052 | 0400 a052 
+  0x0000ffffa8d4d98c: 0500 a052 | e417 1129 | 1f00 026b 
+
+  0x0000ffffa8d4d998: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4d998: 0601 9ed2 | 66e4 b3f2 | e6ff dff2 | 0833 80d2 | 0935 80d2 | 07a1 899a | ca68 67f8 | 4a05 0091 
+  0x0000ffffa8d4d9b8: ca68 27f8 | ca2c 0054 | 2618 40f9 
+
+  0x0000ffffa8d4d9c4: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4d9c4: 0701 9ed2 | 67e4 b3f2 | e7ff dff2 | e8dc 40f9 | 0805 0091 | e8dc 00f9 
+
+  0x0000ffffa8d4d9dc: ;   {metadata(method data for {method} {0x000000f0013e8930} 'getEvent' '(JI)J' in 'sun/nio/ch/EPoll')}
+  0x0000ffffa8d4d9dc: 077f 9ed2 | 67e4 b3f2 | e7ff dff2 | eaf4 40b9 | 4a09 0011 | eaf4 00b9 | 4a4d 1f12 | 5f01 0071 
+  0x0000ffffa8d4d9fc: e03b 0054 | 076c 1c53 | e77c 4093 | c600 078b 
+
+  0x0000ffffa8d4da0c: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4da0c: 0701 9ed2 | 67e4 b3f2 | e7ff dff2 | e8e4 40f9 | 0805 0091 | e8e4 00f9 | e103 06aa | e0a3 00b9 
+  0x0000ffffa8d4da2c: e64b 00f9 
+
+  0x0000ffffa8d4da30: ; ImmutableOopMap {[128]=Oop [152]=Oop }
+                      ;*invokestatic getDescriptor {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@48
+                      ;   {static_call}
+  0x0000ffffa8d4da30: 44b4 0594 
+
+  0x0000ffffa8d4da34: ;   {other}
+  0x0000ffffa8d4da34: 1f20 03d5 | 9f84 80f2 | 1f00 80f2 | e203 00aa | e143 40f9 | 233c 40b9 
+
+  0x0000ffffa8d4da4c: ; implicit exception: dispatches to 0x0000ffffa8d4e198
+  0x0000ffffa8d4da4c: 7f00 40f9 | e003 03aa 
+
+  0x0000ffffa8d4da54: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4da54: 0401 9ed2 | 64e4 b3f2 | e4ff dff2 | 88ec 40f9 | 0805 0091 | 88ec 00f9 | 630c 40b9 | 5f00 036b 
+  0x0000ffffa8d4da74: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4da74: 0301 9ed2 | 63e4 b3f2 | e3ff dff2 | 0842 80d2 | 0944 80d2 | 0011 899a | 6468 60f8 | 8404 0091 
+  0x0000ffffa8d4da94: 6468 20f8 | 4101 0054 
+
+  0x0000ffffa8d4da9c: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4da9c: 0301 9ed2 | 63e4 b3f2 | e3ff dff2 | 6018 41f9 | 0004 0091 | 6018 01f9 | e48b 40b9 | e503 0032 
+  0x0000ffffa8d4dabc: 0f01 0014 | 2540 40b9 
+
+  0x0000ffffa8d4dac4: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4dac4: 0301 9ed2 | 63e4 b3f2 | e3ff dff2 | 6824 41f9 | 0805 0091 | 6824 01f9 
+
+  0x0000ffffa8d4dadc: ;   {metadata(method data for {method} {0x000000f000412048} 'valueOf' '(I)Ljava/lang/Integer;' in 'java/lang/Integer')}
+  0x0000ffffa8d4dadc: 0354 85d2 | 83e0 b3f2 | e3ff dff2 | 60f4 40b9 | 0008 0011 | 60f4 00b9 | 004c 1f12 | 1f00 0071 
+  0x0000ffffa8d4dafc: 0035 0054 | 5f00 0231 
+
+  0x0000ffffa8d4db04: ;   {metadata(method data for {method} {0x000000f000412048} 'valueOf' '(I)Ljava/lang/Integer;' in 'java/lang/Integer')}
+  0x0000ffffa8d4db04: 0354 85d2 | 83e0 b3f2 | e3ff dff2 | 0827 80d2 | 0929 80d2 | 00b1 899a | 6468 60f8 | 8404 0091 
+  0x0000ffffa8d4db24: 6468 20f8 | 8b01 0054 | 5ffc 0171 
+
+  0x0000ffffa8d4db30: ;   {metadata(method data for {method} {0x000000f000412048} 'valueOf' '(I)Ljava/lang/Integer;' in 'java/lang/Integer')}
+  0x0000ffffa8d4db30: 0354 85d2 | 83e0 b3f2 | e3ff dff2 | 082d 80d2 | 092b 80d2 | 00d1 899a | 6468 60f8 | 8404 0091 
+  0x0000ffffa8d4db50: 6468 20f8 | 4d08 0054 
+
+  0x0000ffffa8d4db58: ;   {metadata('java/lang/Integer')}
+  0x0000ffffa8d4db58: 0336 8bd2 | 4300 a0f2 | 031e c0f2 | 80df 40f9 | 0b40 0091 | 88e7 40f9 | 7f01 08eb | 4832 0054 
+  0x0000ffffa8d4db78: 8bdf 00f9 | ea03 40b2 | 0a00 00f9 | 6a0c 5cd2 | 0a7c 0129 | bf3a 03d5 | e303 00aa 
+
+  0x0000ffffa8d4db94: ;   {metadata(method data for {method} {0x000000f000412048} 'valueOf' '(I)Ljava/lang/Integer;' in 'java/lang/Integer')}
+  0x0000ffffa8d4db94: 0454 85d2 | 84e0 b3f2 | e4ff dff2 | 88bc 40f9 | 0805 0091 | 88bc 00f9 
+
+  0x0000ffffa8d4dbac: ;   {metadata(method data for {method} {0x000000f0004127d8} '<init>' '(I)V' in 'java/lang/Integer')}
+  0x0000ffffa8d4dbac: 038b 85d2 | 83e0 b3f2 | e3ff dff2 | 64f4 40b9 | 8408 0011 | 64f4 00b9 | 844c 1f12 | 9f00 0071 
+  0x0000ffffa8d4dbcc: c02f 0054 | e303 00aa 
+
+  0x0000ffffa8d4dbd4: ;   {metadata(method data for {method} {0x000000f0004127d8} '<init>' '(I)V' in 'java/lang/Integer')}
+  0x0000ffffa8d4dbd4: 048b 85d2 | 84e0 b3f2 | e4ff dff2 | 889c 40f9 | 0805 0091 | 889c 00f9 
+
+  0x0000ffffa8d4dbec: ;   {metadata(method data for {method} {0x000000f000413380} '<init>' '()V' in 'java/lang/Number')}
+  0x0000ffffa8d4dbec: 03bb 85d2 | 83e0 b3f2 | e3ff dff2 | 64f4 40b9 | 8408 0011 | 64f4 00b9 | 844c 1f12 | 9f00 0071 
+  0x0000ffffa8d4dc0c: c02e 0054 | e303 00aa 
+
+  0x0000ffffa8d4dc14: ;   {metadata(method data for {method} {0x000000f000413380} '<init>' '()V' in 'java/lang/Number')}
+  0x0000ffffa8d4dc14: 04bb 85d2 | 84e0 b3f2 | e4ff dff2 | 889c 40f9 | 0805 0091 | 889c 00f9 
+
+  0x0000ffffa8d4dc2c: ;   {metadata(method data for {method} {0x000000f000470710} '<init>' '()V' in 'java/lang/Object')}
+  0x0000ffffa8d4dc2c: 03cb 90d2 | 03e0 b3f2 | e3ff dff2 | 64f4 40b9 | 8408 0011 | 64f4 00b9 | 844c 1f12 | 9f00 0071 
+  0x0000ffffa8d4dc4c: c02d 0054 | 020c 00b9 | bf3a 03d5 | 0a00 0014 | 4200 0211 
+
+  0x0000ffffa8d4dc60: ;   {oop(a 'java/lang/Integer'[256] {0x00000000fffc37c0})}
+  0x0000ffffa8d4dc60: 00f8 86d2 | 80ff bff2 | 0000 c0f2 | 427c 4093 | 42f4 7ed3 | 4240 0091 
+
+  0x0000ffffa8d4dc78: ; implicit exception: dispatches to 0x0000ffffa8d4e224
+  0x0000ffffa8d4dc78: 0268 62b8 | e003 02aa 
+
+  0x0000ffffa8d4dc80: ; implicit exception: dispatches to 0x0000ffffa8d4e228
+  0x0000ffffa8d4dc80: bf00 40f9 | e203 05aa 
+
+  0x0000ffffa8d4dc88: 0301 9ed2 | 63e4 b3f2 | e3ff dff2 | 4208 40b9 | 420c 5cd2 | 69a0 0991 | 2801 40f9 | 5f00 08eb 
+  0x0000ffffa8d4dca8: a100 0054 | 6838 41f9 | 0805 0091 | 6838 01f9 | 1c00 0014 | 69e0 0991 | 2801 40f9 | 5f00 08eb 
+  0x0000ffffa8d4dcc8: a100 0054 | 6840 41f9 | 0805 0091 | 6840 01f9 | 1400 0014 | 69a0 0991 | 2801 40f9 | c800 00b5 
+  0x0000ffffa8d4dce8: 2201 00f9 | e803 40b2 | 69c0 0991 | 2801 00f9 | 0c00 0014 | 69e0 0991 | 2801 40f9 | c800 00b5 
+  0x0000ffffa8d4dd08: 2201 00f9 | e803 40b2 | 6900 0a91 | 2801 00f9 | 0400 0014 | 682c 41f9 | 0805 0091 | 682c 01f9 
+  0x0000ffffa8d4dd28: e203 00aa | e103 05aa | 094a 9ad2 | 0901 a0f2 | 091e c0f2 
+
+  0x0000ffffa8d4dd3c: ; ImmutableOopMap {[128]=Oop [152]=Oop }
+                      ;*invokeinterface get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@79
+                      ;   {virtual_call}
+  0x0000ffffa8d4dd3c: 3125 d795 
+
+  0x0000ffffa8d4dd40: ;   {other}
+  0x0000ffffa8d4dd40: 1f20 03d5 | 1fe6 80f2 | 1f20 80f2 | 0001 00b5 
+
+  0x0000ffffa8d4dd50: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4dd50: 0301 9ed2 | 63e4 b3f2 | e3ff dff2 | 6824 4a39 | 0801 40b2 | 6824 0a39 | 3600 0014 
+
+  0x0000ffffa8d4dd6c: ;   {metadata('sun/nio/ch/SelectionKeyImpl')}
+  0x0000ffffa8d4dd6c: 02e7 87d2 | 2231 a0f2 | 021e c0f2 | 0808 40b9 | 080d 5cd2 | 1f01 02eb | e104 0054 
+
+  0x0000ffffa8d4dd88: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4dd88: 0301 9ed2 | 63e4 b3f2 | e3ff dff2 | 0208 40b9 | 420c 5cd2 | 6980 0a91 | 2801 40f9 | 5f00 08eb 
+  0x0000ffffa8d4dda8: a100 0054 | 6854 41f9 | 0805 0091 | 6854 01f9 | 2200 0014 | 69c0 0a91 | 2801 40f9 | 5f00 08eb 
+  0x0000ffffa8d4ddc8: a100 0054 | 685c 41f9 | 0805 0091 | 685c 01f9 | 1a00 0014 | 6980 0a91 | 2801 40f9 | c800 00b5 
+  0x0000ffffa8d4dde8: 2201 00f9 | e803 40b2 | 69a0 0a91 | 2801 00f9 | 1200 0014 | 69c0 0a91 | 2801 40f9 | c800 00b5 
+  0x0000ffffa8d4de08: 2201 00f9 | e803 40b2 | 69e0 0a91 | 2801 00f9 | 0a00 0014 | 0900 0014 
+
+  0x0000ffffa8d4de20: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4de20: 0301 9ed2 | 63e4 b3f2 | e3ff dff2 | 6848 41f9 | 0805 00d1 | 6848 01f9 | fd00 0014 | 0100 0014 
+  0x0000ffffa8d4de40: e103 1faa | 1f00 01eb 
+
+  0x0000ffffa8d4de48: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4de48: 0101 9ed2 | 61e4 b3f2 | e1ff dff2 | 085b 80d2 | 0959 80d2 | 0211 899a | 2368 62f8 | 6304 0091 
+  0x0000ffffa8d4de68: 2368 22f8 | 6100 0054 | e417 5129 | 2100 0014 | e057 00f9 | e64b 40f9 
+
+  0x0000ffffa8d4de80: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4de80: 0101 9ed2 | 61e4 b3f2 | e1ff dff2 | 2874 41f9 | 0805 0091 | 2874 01f9 | e103 06aa 
+
+  0x0000ffffa8d4de9c: ; ImmutableOopMap {[128]=Oop [152]=Oop [168]=Oop }
+                      ;*invokestatic getEvents {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@96
+                      ;   {static_call}
+  0x0000ffffa8d4de9c: a922 0894 
+
+  0x0000ffffa8d4dea0: ;   {other}
+  0x0000ffffa8d4dea0: 1f20 03d5 | 1f12 81f2 | 1f40 80f2 | e143 40f9 
+
+  0x0000ffffa8d4deb0: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4deb0: 0201 9ed2 | 62e4 b3f2 | e2ff dff2 | 487c 41f9 | 0805 0091 | 487c 01f9 | e203 00aa | e357 40f9 
+  0x0000ffffa8d4ded0: e44f 40f9 | e143 40f9 
+
+  0x0000ffffa8d4ded8: ; ImmutableOopMap {[128]=Oop [152]=Oop }
+                      ;*invokevirtual processReadyEvents {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@109
+/tmp/testcontainers_start.sh: line 3:     8 Aborted                 /etc/kafka/docker/run
+                      ;   {optimized virtual_call}
+  0x0000ffffa8d4ded8: fa23 0894 
+
+  0x0000ffffa8d4dedc: ;   {other}
+  0x0000ffffa8d4dedc: 1f20 03d5 | 9f19 81f2 | 1f60 80f2 | e48b 40b9 | 0000 040b | e403 00aa | e58f 40b9 | e0a3 40b9 
+  0x0000ffffa8d4defc: 0004 0011 
+
+  0x0000ffffa8d4df00: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4df00: 0101 9ed2 | 61e4 b3f2 | e1ff dff2 | 22f8 40b9 | 4208 0011 | 22f8 00b9 | 4230 1f12 | 5f00 0071 
+  0x0000ffffa8d4df20: a018 0054 
+
+  0x0000ffffa8d4df24: ; ImmutableOopMap {[128]=Oop [152]=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) sun.nio.ch.EPollSelectorImpl::processEvents@118
+  0x0000ffffa8d4df24: 882b 42f9 
+
+  0x0000ffffa8d4df28: ;   {poll}
+  0x0000ffffa8d4df28: 1f01 40b9 
+
+  0x0000ffffa8d4df2c: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4df2c: 0101 9ed2 | 61e4 b3f2 | e1ff dff2 | 2298 41f9 | 4204 0091 | 2298 01f9 | e417 1129 | e2a7 40b9 
+  0x0000ffffa8d4df4c: e143 40f9 | 91fe ff17 | e417 5129 | bf00 0071 
+
+  0x0000ffffa8d4df5c: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4df5c: 0001 9ed2 | 60e4 b3f2 | e0ff dff2 | 0869 80d2 | 096b 80d2 | 0101 899a | 0268 61f8 | 4204 0091 
+  0x0000ffffa8d4df7c: 0268 21f8 | 800b 0054 | e143 40f9 | e003 01aa 
+
+  0x0000ffffa8d4df8c: ;   {metadata(method data for {method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4df8c: 0201 9ed2 | 62e4 b3f2 | e2ff dff2 | 48b4 41f9 | 0805 0091 | 48b4 01f9 
+
+  0x0000ffffa8d4dfa4: ;   {metadata(method data for {method} {0x000000f001502c20} 'clearInterrupt' '()V' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4dfa4: 00b9 9fd2 | 60e4 b3f2 | e0ff dff2 | 02f4 40b9 | 4208 0011 | 02f4 00b9 | 424c 1f12 | 5f00 0071 
+  0x0000ffffa8d4dfc4: 8014 0054 | 224c 40b9 | e3e3 0291 | 6204 00f9 
+
+  0x0000ffffa8d4dfd4: ; implicit exception: dispatches to 0x0000ffffa8d4e274
+  0x0000ffffa8d4dfd4: 4000 40f9 | 0000 40b2 | 6000 00f9 | 4900 00d1 | e803 00aa | 23fd e0c8 | 1f01 00eb | e000 0054 
+  0x0000ffffa8d4dff4: bf3b 03d5 | e803 0091 | 0000 08cb | 00d8 74f2 | 6000 00f9 | 8013 00b5 | 88a7 42f9 | 0805 0091 
+  0x0000ffffa8d4e014: 88a7 02f9 | e25b 00f9 | e48b 00b9 | 203c 40b9 
+
+  0x0000ffffa8d4e024: ; implicit exception: dispatches to 0x0000ffffa8d4e284
+  0x0000ffffa8d4e024: 1f00 40f9 | e303 00aa 
+
+  0x0000ffffa8d4e02c: ;   {metadata(method data for {method} {0x000000f001502c20} 'clearInterrupt' '()V' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4e02c: 05b9 9fd2 | 65e4 b3f2 | e5ff dff2 | a89c 40f9 | 0805 0091 | a89c 00f9 
+
+  0x0000ffffa8d4e044: ;   {metadata(method data for {method} {0x000000f00136eef0} 'reset' '()V' in 'sun/nio/ch/EventFD')}
+  0x0000ffffa8d4e044: 03f2 9fd2 | 63e4 b3f2 | e3ff dff2 | 65f4 40b9 | a508 0011 | 65f4 00b9 | a54c 1f12 | bf00 0071 
+  0x0000ffffa8d4e064: 2011 0054 | 000c 40b9 
+
+  0x0000ffffa8d4e06c: ;   {metadata(method data for {method} {0x000000f00136eef0} 'reset' '()V' in 'sun/nio/ch/EventFD')}
+  0x0000ffffa8d4e06c: 03f2 9fd2 | 63e4 b3f2 | e3ff dff2 | 689c 40f9 | 0805 0091 | 689c 00f9 | e103 00aa 
+
+  0x0000ffffa8d4e088: ; ImmutableOopMap {[128]=Oop [176]=Oop [192]=Oop }
+                      ;*invokestatic drain {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EventFD::reset@4
+                      ; - sun.nio.ch.EPollSelectorImpl::clearInterrupt@11
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@126
+                      ;   {static_call}
+  0x0000ffffa8d4e088: 9277 dc95 
+
+  0x0000ffffa8d4e08c: ;   {other}
+  0x0000ffffa8d4e08c: 1f20 03d5 | 9f4f 81f2 | 1fa0 80f2 | e143 40f9 | 3f38 0039 | e0e3 0291 | 0100 40f9 | 0101 00b4 
+  0x0000ffffa8d4e0ac: 0204 40f9 | e903 00aa | 41fc e0c8 | 3f01 00eb | 6000 0054 | bf3b 03d5 | 7900 0014 | 88a7 42f9 
+  0x0000ffffa8d4e0cc: 0805 00d1 | 88a7 02f9 
+
+  0x0000ffffa8d4e0d4: ;   {metadata(method data for {method} {0x000000f001502c20} 'clearInterrupt' '()V' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4e0d4: 00b9 9fd2 | 60e4 b3f2 | e0ff dff2 | 01b8 40f9 | 2104 0091 | 01b8 00f9 | e48b 40b9 | e003 04aa 
+  0x0000ffffa8d4e0f4: fd7b 4da9 | ff83 0391 
+
+  0x0000ffffa8d4e0fc: ;   {poll_return}
+  0x0000ffffa8d4e0fc: 8827 42f9 | ff63 28eb | a80d 0054 | c003 5fd6 | 807f 42f9 | 9f7f 02f9 | 9f83 02f9 | e103 00aa 
+  0x0000ffffa8d4e11c: e0e3 0291 | 0200 40f9 | 0201 00b4 | 0304 40f9 | e903 00aa | 62fc e0c8 | 3f01 00eb | 6000 0054 
+  0x0000ffffa8d4e13c: bf3b 03d5 | 6100 0014 | 88a7 42f9 | 0805 00d1 | 88a7 02f9 | e003 01aa | 6300 0014 
+
+  0x0000ffffa8d4e158: ;   {metadata({method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4e158: 08a5 85d2 | 082a a0f2 | 081e c0f2 | e807 00f9 | 0800 8092 | e803 00f9 
+
+  0x0000ffffa8d4e170: ; ImmutableOopMap {c_rarg1=Oop c_rarg3=Oop [128]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@-1
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e170: 24fa c395 | fefd ff17 
+
+  0x0000ffffa8d4e178: ;   {metadata({method} {0x000000f0013e8930} 'getEvent' '(JI)J' in 'sun/nio/ch/EPoll')}
+  0x0000ffffa8d4e178: 0826 91d2 | c827 a0f2 | 081e c0f2 | e807 00f9 | 0800 8092 | e803 00f9 
+
+  0x0000ffffa8d4e190: ; ImmutableOopMap {c_rarg1=Oop [128]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - sun.nio.ch.EPoll::getEvent@-1
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@41
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e190: 1cfa c395 | 1bfe ff17 
+
+  0x0000ffffa8d4e198: ; ImmutableOopMap {c_rarg1=Oop c_rarg3=Oop [128]=Oop [152]=Oop }
+                      ;*invokevirtual efd {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@59
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ffffa8d4e198: 5ae7 c395 
+
+  0x0000ffffa8d4e19c: ;   {metadata({method} {0x000000f000412048} 'valueOf' '(I)Ljava/lang/Integer;' in 'java/lang/Integer')}
+  0x0000ffffa8d4e19c: 0809 84d2 | 2808 a0f2 | 081e c0f2 | e807 00f9 | 0800 8092 | e803 00f9 
+
+  0x0000ffffa8d4e1b4: ; ImmutableOopMap {c_rarg1=Oop c_rarg5=Oop [128]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.Integer::valueOf@-1
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@76
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e1b4: 13fa c395 | 52fe ff17 
+
+  0x0000ffffa8d4e1bc: ; ImmutableOopMap {c_rarg1=Oop c_rarg5=Oop [128]=Oop [152]=Oop }
+                      ;*new {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.Integer::valueOf@23
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@76
+                      ;   {runtime_call fast_new_instance Runtime1 stub}
+  0x0000ffffa8d4e1bc: 91e9 c395 | 74fe ff17 
+
+  0x0000ffffa8d4e1c4: ;   {metadata({method} {0x000000f0004127d8} '<init>' '(I)V' in 'java/lang/Integer')}
+  0x0000ffffa8d4e1c4: 08fb 84d2 | 2808 a0f2 | 081e c0f2 | e807 00f9 | 0800 8092 | e803 00f9 
+
+  0x0000ffffa8d4e1dc: ; ImmutableOopMap {c_rarg1=Oop c_rarg5=Oop c_rarg0=Oop [128]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.Integer::<init>@-1
+                      ; - java.lang.Integer::valueOf@28
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@76
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e1dc: 09fa c395 | 7cfe ff17 
+
+  0x0000ffffa8d4e1e4: ;   {metadata({method} {0x000000f000413380} '<init>' '()V' in 'java/lang/Number')}
+  0x0000ffffa8d4e1e4: 0870 86d2 | 2808 a0f2 | 081e c0f2 | e807 00f9 | 0800 8092 | e803 00f9 
+
+  0x0000ffffa8d4e1fc: ; ImmutableOopMap {c_rarg1=Oop c_rarg5=Oop c_rarg0=Oop [128]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.Number::<init>@-1
+                      ; - java.lang.Integer::<init>@1
+                      ; - java.lang.Integer::valueOf@28
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@76
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e1fc: 01fa c395 | 84fe ff17 
+
+  0x0000ffffa8d4e204: ;   {metadata({method} {0x000000f000470710} '<init>' '()V' in 'java/lang/Object')}
+  0x0000ffffa8d4e204: 08e2 80d2 | e808 a0f2 | 081e c0f2 | e807 00f9 | 0800 8092 | e803 00f9 
+
+  0x0000ffffa8d4e21c: ; ImmutableOopMap {c_rarg1=Oop c_rarg5=Oop c_rarg0=Oop [128]=Oop [152]=Oop }
+                      ;*synchronization entry
+                      ; - java.lang.Object::<init>@-1
+                      ; - java.lang.Number::<init>@1
+                      ; - java.lang.Integer::<init>@1
+                      ; - java.lang.Integer::valueOf@28
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@76
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e21c: f9f9 c395 | 8cfe ff17 
+
+  0x0000ffffa8d4e224: ; ImmutableOopMap {c_rarg1=Oop c_rarg5=Oop [128]=Oop [152]=Oop }
+                      ;*aaload {reexecute=0 rethrow=0 return_oop=0}
+                      ; - java.lang.Integer::valueOf@21
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@76
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ffffa8d4e224: 37e7 c395 
+
+  0x0000ffffa8d4e228: ; ImmutableOopMap {c_rarg5=Oop c_rarg0=Oop [128]=Oop [152]=Oop }
+                      ;*invokeinterface get {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@79
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ffffa8d4e228: 36e7 c395 | e803 00aa 
+
+  0x0000ffffa8d4e230: ; ImmutableOopMap {[128]=Oop [152]=Oop }
+                      ;*checkcast {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@84
+                      ;   {runtime_call throw_class_cast_exception Runtime1 stub}
+  0x0000ffffa8d4e230: 34f0 c395 
+
+  0x0000ffffa8d4e234: ;   {metadata({method} {0x000000f001502d28} 'processEvents' '(ILjava/util/function/Consumer;)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4e234: 08a5 85d2 | 082a a0f2 | 081e c0f2 | e807 00f9 | c80e 80d2 | e803 00f9 
+
+  0x0000ffffa8d4e24c: ; ImmutableOopMap {[128]=Oop [152]=Oop }
+                      ;*goto {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) sun.nio.ch.EPollSelectorImpl::processEvents@118
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e24c: edf9 c395 | 35ff ff17 
+
+  0x0000ffffa8d4e254: ;   {metadata({method} {0x000000f001502c20} 'clearInterrupt' '()V' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d4e254: 0884 85d2 | 082a a0f2 | 081e c0f2 | e807 00f9 | 0800 8092 | e803 00f9 
+
+  0x0000ffffa8d4e26c: ; ImmutableOopMap {c_rarg1=Oop [128]=Oop }
+                      ;*synchronization entry
+                      ; - sun.nio.ch.EPollSelectorImpl::clearInterrupt@-1
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@126
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e26c: e5f9 c395 | 56ff ff17 
+
+  0x0000ffffa8d4e274: ; ImmutableOopMap {c_rarg1=Oop c_rarg2=Oop [128]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::clearInterrupt@6
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@126
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ffffa8d4e274: 23e7 c395 | e30b 00a9 
+
+  0x0000ffffa8d4e27c: ; ImmutableOopMap {c_rarg1=Oop c_rarg2=Oop [128]=Oop [192]=Oop }
+                      ;*monitorenter {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::clearInterrupt@6
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@126
+                      ;   {runtime_call monitorenter_nofpu Runtime1 stub}
+  0x0000ffffa8d4e27c: 21f3 c395 | 66ff ff17 
+
+  0x0000ffffa8d4e284: ; ImmutableOopMap {c_rarg1=Oop c_rarg0=Oop [128]=Oop [176]=Oop [192]=Oop }
+                      ;*invokevirtual reset {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::clearInterrupt@11
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@126
+                      ;   {runtime_call throw_null_pointer_exception Runtime1 stub}
+  0x0000ffffa8d4e284: 1fe7 c395 
+
+  0x0000ffffa8d4e288: ;   {metadata({method} {0x000000f00136eef0} 'reset' '()V' in 'sun/nio/ch/EventFD')}
+  0x0000ffffa8d4e288: 08de 9dd2 | c826 a0f2 | 081e c0f2 | e807 00f9 | 0800 8092 | e803 00f9 
+
+  0x0000ffffa8d4e2a0: ; ImmutableOopMap {c_rarg1=Oop c_rarg0=Oop [128]=Oop [176]=Oop [192]=Oop }
+                      ;*synchronization entry
+                      ; - sun.nio.ch.EventFD::reset@-1
+                      ; - sun.nio.ch.EPollSelectorImpl::clearInterrupt@11
+                      ; - sun.nio.ch.EPollSelectorImpl::processEvents@126
+                      ;   {runtime_call counter_overflow Runtime1 stub}
+  0x0000ffffa8d4e2a0: d8f9 c395 | 71ff ff17 | e0e3 0291 | e003 00f9 | 3ef1 ff10 
+
+  0x0000ffffa8d4e2b4: ;   {runtime_call monitorexit_nofpu Runtime1 stub}
+  0x0000ffffa8d4e2b4: 93f4 c315 
+
+  0x0000ffffa8d4e2b8: ;   {internal_word}
+  0x0000ffffa8d4e2b8: 28f2 ff10 | 8833 02f9 
+
+  0x0000ffffa8d4e2c0: ;   {runtime_call SafepointBlob}
+  0x0000ffffa8d4e2c0: 90ad c015 | e0e3 0291 | e003 00f9 | 3ef4 ff10 
+
+  0x0000ffffa8d4e2d0: ;   {runtime_call monitorexit_nofpu Runtime1 stub}
+  0x0000ffffa8d4e2d0: 8cf4 c315 | 807f 42f9 | 9f7f 02f9 | 9f83 02f9 | fd7b 4da9 | ff83 0391 
+
+  0x0000ffffa8d4e2e8: ;   {runtime_call unwind_exception Runtime1 stub}
+  0x0000ffffa8d4e2e8: 46e3 c315 | 0000 0000 
+[Stub Code]
+  0x0000ffffa8d4e2f0: ;   {no_reloc}
+  0x0000ffffa8d4e2f0: 4800 0058 | 0001 1fd6 | 40ab eba8 | ffff 0000 
+
+  0x0000ffffa8d4e300: ;   {static_stub}
+  0x0000ffffa8d4e300: df3f 03d5 
+
+  0x0000ffffa8d4e304: ;   {metadata(nullptr)}
+  0x0000ffffa8d4e304: 0c00 80d2 | 0c00 a0f2 | 0c00 c0f2 | 0800 80d2 | 0800 a0f2 | 0800 c0f2 | 0001 1fd6 
+
+  0x0000ffffa8d4e320: ;   {trampoline_stub}
+  0x0000ffffa8d4e320: 4800 0058 | 0001 1fd6 | 0072 31b0 | ffff 0000 
+
+  0x0000ffffa8d4e330: ;   {trampoline_stub}
+  0x0000ffffa8d4e330: 4800 0058 | 0001 1fd6 | 4069 f5a8 | ffff 0000 
+
+  0x0000ffffa8d4e340: ;   {trampoline_stub}
+  0x0000ffffa8d4e340: 4800 0058 | 0001 1fd6 | c06e f5a8 | ffff 0000 
+
+  0x0000ffffa8d4e350: ;   {trampoline_stub}
+  0x0000ffffa8d4e350: 4800 0058 | 0001 1fd6 | d0be 46b0 | ffff 0000 
+
+  0x0000ffffa8d4e360: ;   {static_stub}
+  0x0000ffffa8d4e360: df3f 03d5 
+
+  0x0000ffffa8d4e364: ;   {metadata({method} {0x000000f000e2f0b8} 'drain' '(I)Z' in 'sun/nio/ch/IOUtil')}
+  0x0000ffffa8d4e364: 0c17 9ed2 | 4c1c a0f2 | 0c1e c0f2 | 88da 8fd2 | e8fa b5f2 | e8ff dff2 | 0001 1fd6 
+
+  0x0000ffffa8d4e380: ;   {static_stub}
+  0x0000ffffa8d4e380: df3f 03d5 
+
+  0x0000ffffa8d4e384: ;   {metadata({method} {0x000000f0013e8620} 'getDescriptor' '(J)I' in 'sun/nio/ch/EPoll')}
+  0x0000ffffa8d4e384: 0cc4 90d2 | cc27 a0f2 | 0c1e c0f2 | 884a 96d2 | a8fa b5f2 | e8ff dff2 | 0001 1fd6 
+
+  0x0000ffffa8d4e3a0: ;   {static_stub}
+  0x0000ffffa8d4e3a0: df3f 03d5 
+
+  0x0000ffffa8d4e3a4: ;   {metadata({method} {0x000000f0013e8988} 'getEvents' '(J)I' in 'sun/nio/ch/EPoll')}
+  0x0000ffffa8d4e3a4: 0c31 91d2 | cc27 a0f2 | 0c1e c0f2 | 884a 96d2 | a8fa b5f2 | e8ff dff2 | 0001 1fd6 
+
+  0x0000ffffa8d4e3c0: ;   {static_stub}
+  0x0000ffffa8d4e3c0: df3f 03d5 
+
+  0x0000ffffa8d4e3c4: ;   {metadata({method} {0x000000f001501e98} 'processReadyEvents' '(ILsun/nio/ch/SelectionKeyImpl;Ljava/util/function/Consumer;)I' in 'sun/nio/ch/SelectorImpl')}
+  0x0000ffffa8d4e3c4: 0cd3 83d2 | 0c2a a0f2 | 0c1e c0f2 | 880b 83d2 | a8fa b5f2 | e8ff dff2 | 0001 1fd6 
+[Exception Handler]
+  0x0000ffffa8d4e3e0: ;   {runtime_call handle_exception_from_callee Runtime1 stub}
+  0x0000ffffa8d4e3e0: 48ee c395 | c1d5 bbd4 | 5018 c0be | ffff 0000 
+[Deopt Handler Code]
+  0x0000ffffa8d4e3f0: 1e00 0010 
+
+  0x0000ffffa8d4e3f4: ;   {runtime_call DeoptimizationBlob}
+  0x0000ffffa8d4e3f4: 13ae c015 
+[/MachCode]
+
+
+Compiled method (c1) 22787 3177   !   3       sun.nio.ch.EPollSelectorImpl::doSelect (229 bytes)
+ total in heap  [0x0000ffffa8d8b810,0x0000ffffa8d8d370] = 7008
+ relocation     [0x0000ffffa8d8b960,0x0000ffffa8d8bbe0] = 640
+ main code      [0x0000ffffa8d8bc00,0x0000ffffa8d8c968] = 3432
+ stub code      [0x0000ffffa8d8c968,0x0000ffffa8d8cb60] = 504
+ oops           [0x0000ffffa8d8cb60,0x0000ffffa8d8cb70] = 16
+ metadata       [0x0000ffffa8d8cb70,0x0000ffffa8d8cc68] = 248
+ scopes data    [0x0000ffffa8d8cc68,0x0000ffffa8d8d070] = 1032
+ scopes pcs     [0x0000ffffa8d8d070,0x0000ffffa8d8d2a0] = 560
+ dependencies   [0x0000ffffa8d8d2a0,0x0000ffffa8d8d2b0] = 16
+ handler table  [0x0000ffffa8d8d2b0,0x0000ffffa8d8d358] = 168
+ nul chk table  [0x0000ffffa8d8d358,0x0000ffffa8d8d370] = 24
+
+[Constant Pool (empty)]
+
+[MachCode]
+[Entry Point]
+  # {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl'
+  # this:     c_rarg1:c_rarg1 
+                        = 'sun/nio/ch/EPollSelectorImpl'
+  # parm0:    c_rarg2:c_rarg2 
+                        = 'java/util/function/Consumer'
+  # parm1:    c_rarg3:c_rarg3 
+                        = long
+  #           [sp+0xe0]  (sp of caller)
+  0x0000ffffa8d8bc00: 2808 40b9 | 3f01 086b | c001 0054 
+
+  0x0000ffffa8d8bc0c: ;   {runtime_call ic_miss_stub}
+  0x0000ffffa8d8bc0c: 9d9c bf15 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 | 1f20 03d5 
+  0x0000ffffa8d8bc2c: 1f[thread 815 also had an error]20 
+[Verified Entry Point]
+  0x0000ffffa8d8bc40: 1f20 03d5 | e953 40d1 | 3f01 00f9 | ff83 03d1 | fd7b 0da9 | 2801 0018 | 8923 40b9 | 1f01 09eb 
+  0x0000ffffa8d8bc60: e000 0054 | 0830 99d2 | e8fa b5f2 | e8ff dff2 | 0001 3fd6 | 0200 0014 | 0100 0000 | e13f 00f9 
+  0x0000ffffa8d8bc80: e24b 00f9 
+  0x0000ffffa8d8bc84: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bc84: 0059 95d2 | 60e4 b3f2 | e0ff dff2 | 04f4 40b9 | 8408 0011 | 04f4 00b9 | 8424 1f12 | 9f00 0071 
+  0x0000ffffa8d8bca4: 2055 0054 
+
+  0x0000ffffa8d8bca8: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bca8: 0059 95d2 | 60e4 b3f2 | e0ff dff2 | 049c 40f9 | 8404 0091 | 049c 00f9 
+  0x0000ffffa8d8bcc0: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bcc0: 0059 95d2 | 60e4 b3f2 | e0ff dff2 | 08cc 40f9 | 0805 0091 | 08cc 00f9 
+
+  0x0000ffffa8d8bcd8: ;   {metadata(method data for {method} {0x000000f000422588} 'min' '(JJ)J' in 'java/lang/Math')}
+  0x0000ffffa8d8bcd8: 00ab 86d2 | 80e2 b3f2 | e0ff dff2 | 04f4 40b9 | 8408 0011 | 04f4 00b9 | 844c 1f12 | 9f00 0071 
+  0x0000ffffa8d8bcf8: 8053 0054 | e07b 40b2 | 1f00 03eb 
+
+  0x0000ffffa8d8bd04: ;   {metadata(method data for {method} {0x000000f000422588} 'min' '(JJ)J' in 'java/lang/Math')}
+  0x0000ffffa8d8bd04: 00ab 86d2 | 80e2 b3f2 | e0ff dff2 | 0829 80d2 | 0927 80d2 | 04a1 899a | 0568 64f8 | a504 0091 
+  0x0000ffffa8d8bd24: 0568 24f8 | 6a00 0054 | e37b 40b2 | 0700 0014 
+
+  0x0000ffffa8d8bd34: ;   {metadata(method data for {method} {0x000000f000422588} 'min' '(JJ)J' in 'java/lang/Math')}
+  0x0000ffffa8d8bd34: 00ab 86d2 | 80e2 b3f2 | e0ff dff2 | 04ac 40f9 | 8404 0091 | 04ac 00f9 | 637c 40d3 | 7f00 0071 
+  0x0000ffffa8d8bd54: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bd54: 0059 95d2 | 60e4 b3f2 | e0ff dff2 | 0835 80d2 | 0937 80d2 | 0401 899a | 0568 64f8 | a504 0091 
+  0x0000ffffa8d8bd74: 0568 24f8 | 2001 0054 
+
+  0x0000ffffa8d8bd7c: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bd7c: 0059 95d2 | 60e4 b3f2 | e0ff dff2 | 04e4 40f9 | 8404 0091 | 04e4 00f9 | e003 0032 | 0200 0014 
+  0x0000ffffa8d8bda4: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bda4: 0459 95d2 | 64e4 b3f2 | e4ff dff2 | e80f 7bb2 | e913 7cb2 | 05d1 899a | 8668 65f8 | c604 0091 
+  0x0000ffffa8d8bdc4: 8668 25f8 | 2d01 0054 
+
+  0x0000ffffa8d8bdcc: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bdcc: 0459 95d2 | 64e4 b3f2 | e4ff dff2 | 8500 41f9 | a504 0091 | 8500 01f9 | e403 0032 | 0200 0014 
+  0x0000ffffa8d8bdec: 0400 a052 | e48b 00b9 | e00f 1029 | e503 01aa 
+
+  0x0000ffffa8d8bdfc: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bdfc: 0659 95d2 | 66e4 b3f2 | e6ff dff2 | c80c 41f9 | 0805 0091 | c80c 01f9 | e503 01aa | e103 05aa 
+  0x0000ffffa8d8be1c: ; ImmutableOopMap {[120]=Oop [144]=Oop }
+                      ;*invokevirtual processUpdateQueue {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::doSelect@56
+                      ;   {optimized virtual_call}
+  0x0000ffffa8d8be1c: f9f8 ff97 
+
+  0x0000ffffa8d8be20: ;   {other}
+  0x0000ffffa8d8be20: 1f20 03d5 | 1fc2 80f2 | 1f00 80f2 | e13f 40f9 
+
+  0x0000ffffa8d8be30: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8be30: 0059 95d2 | 60e4 b3f2 | e0ff dff2 | 0828 41f9 | 0805 0091 | 0828 01f9 | e13f 40f9 
+
+  0x0000ffffa8d8be4c: ; ImmutableOopMap {[120]=Oop [144]=Oop }
+                      ;*invokevirtual processDeregisterQueue {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::doSelect@60
+                      ;   {optimized virtual_call}
+  0x0000ffffa8d8be4c: f18b dd95 
+
+  0x0000ffffa8d8be50: ;   {other}
+  0x0000ffffa8d8be50: 1f20 03d5 | 1fc8 80f2 | 1f20 80f2 | e083 40b9 | e13f 40f9 
+
+  0x0000ffffa8d8be64: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8be64: 0259 95d2 | 62e4 b3f2 | e2ff dff2 | 4844 41f9 | 0805 0091 | 4844 01f9 
+
+  0x0000ffffa8d8be7c: ;   {metadata(method data for {method} {0x000000f001501d38} 'begin' '(Z)V' in 'sun/nio/ch/SelectorImpl')}
+  0x0000ffffa8d8be7c: 01d3 98d2 | 81e4 b3f2 | e1ff dff2 | 22f4 40b9 | 4208 0011 | 22f4 00b9 | 424c 1f12 | 5f00 0071 
+  0x0000ffffa8d8be9c: 6047 0054 | 1f00 0071 
+
+  0x0000ffffa8d8bea4: ;   {metadata(method data for {method} {0x000000f001501d38} 'begin' '(Z)V' in 'sun/nio/ch/SelectorImpl')}
+  0x0000ffffa8d8bea4: 01d3 98d2 | 81e4 b3f2 | e1ff dff2 | 0827 80d2 | 0929 80d2 | 0201 899a | 2368 62f8 | 6304 0091 
+  0x0000ffffa8d8bec4: 2368 22f8 | e083 00b9 | a001 0054 | e13f 40f9 
+
+  0x0000ffffa8d8bed4: ;   {metadata(method data for {method} {0x000000f001501d38} 'begin' '(Z)V' in 'sun/nio/ch/SelectorImpl')}
+  0x0000ffffa8d8bed4: 02d3 98d2 | 82e4 b3f2 | e2ff dff2 | 48ac 40f9 | 0805 0091 | 48ac 00f9 | e13f 40f9 
+
+  0x0000ffffa8d8bef0: ; ImmutableOopMap {[120]=Oop [144]=Oop }
+                      ;*invokevirtual begin {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.SelectorImpl::begin@5
+                      ; - sun.nio.ch.EPollSelectorImpl::doSelect@66
+                      ;   {optimized virtual_call}
+  0x0000ffffa8d8bef0: c406 0094 
+
+  0x0000ffffa8d8bef4: ;   {other}
+  0x0000ffffa8d8bef4: 1f20 03d5 | 9fdc 80f2 | 1f40 80f2 | e387 40b9 | e38f 00b9 | e48b 40b9 | 9f00 0071 
+
+  0x0000ffffa8d8bf10: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bf10: 0259 95d2 | 62e4 b3f2 | e2ff dff2 | 0858 80d2 | 095a 80d2 | 0501 899a | 4668 65f8 | c604 0091 
+  0x0000ffffa8d8bf30: 4668 25f8 | e48b 00b9 | a002 0054 
+
+  0x0000ffffa8d8bf3c: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bf3c: 0259 95d2 | 62e4 b3f2 | e2ff dff2 | 4870 41f9 | 0805 0091 | 4870 01f9 
+
+  0x0000ffffa8d8bf54: ;   {runtime_call os::javaTimeNanos()}
+  0x0000ffffa8d8bf54: 0806 99d2 | c8d0 b7f2 | e8ff dff2 | 0001 3fd6 
+
+  0x0000ffffa8d8bf64: ;   {other}
+  0x0000ffffa8d8bf64: 1f20 03d5 | 1f00 80f2 | 1f00 80f2 
+
+  0x0000ffffa8d8bf70: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bf70: 0159 95d2 | 61e4 b3f2 | e1ff dff2 | 2278 41f9 | 4204 0091 | 2278 01f9 | 0200 0014 | 0000 80d2 
+  0x0000ffffa8d8bf90: e183 40b9 
+
+  0x0000ffffa8d8bf94: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8bf94: 0259 95d2 | 62e4 b3f2 | e2ff dff2 | 4884 41f9 | 0805 0091 | 4884 01f9 
+
+  0x0000ffffa8d8bfac: ;   {metadata(method data for {method} {0x000000f0000be2e8} 'begin' '(Z)J' in 'jdk/internal/misc/Blocker')}
+  0x0000ffffa8d8bfac: 0259 99d2 | 82e4 b3f2 | e2ff dff2 | 43f4 40b9 | 6308 0011 | 43f4 00b9 | 634c 1f12 | 7f00 0071 
+  0x0000ffffa8d8bfcc: e03e 0054 | 3f00 0071 
+
+  0x0000ffffa8d8bfd4: ;   {metadata(method data for {method} {0x000000f0000be2e8} 'begin' '(Z)J' in 'jdk/internal/misc/Blocker')}
+  0x0000ffffa8d8bfd4: 0259 99d2 | 82e4 b3f2 | e2ff dff2 | 0827 80d2 | 0929 80d2 | 0301 899a | 4468 63f8 | 8404 0091 
+  0x0000ffffa8d8bff4: 4468 23f8 | e04f 00f9 | e183 00b9 | 4002 0054 
+
+  0x0000ffffa8d8c004: 0259 99d2 | 82e4 b3f2 | e2ff dff2 | 48ac 40f9 | 0805 0091 | 48ac 00f9 
+
+  0x0000ffffa8d8c01c: ; ImmutableOopMap {[120]=Oop [144]=Oop }
+                      ; - sun.nio.ch.EPollSelectorImpl::doSelect@85
+
+  0x0000ffffa8d8c020: 1f20 03d5 | 1f02 81f2 | 1f60 80f2 
+
+  0x0000ffffa8d8c02c: ;   {metadata(method data for {method} {0x000000f0000be2e8} 'begin' '(Z)J' in 'jdk/internal/misc/Blocker')}
+  0x0000ffffa8d8c02c: 0159 99d2 | 81e4 b3f2 | e1ff dff2 | 22b4 40f9 | 4204 0091 | 22b4 00f9 | 0200 0014 | 0000 8092 
+  0x0000ffffa8d8c04c: e053 00f9 | e13f 40f9 | 2238 40b9 | 2318 40f9 
+
+  0x0000ffffa8d8c05c: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c05c: 0459 95d2 | 64e4 b3f2 | e4ff dff2 | 888c 41f9 | 0805 0091 | 888c 01f9 | e103 02aa | e203 03aa 
+  0x0000ffffa8d8c07c: e303 1632 | e48f 40b9 
+
+  0x0000ffffa8d8c084: ; ImmutableOopMap {[120]=Oop [144]=Oop }
+                      ;*invokestatic wait {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::doSelect@103
+                      ;   {static_call}
+  0x0000ffffa8d8c084: 137e d995 
+
+  0x0000ffffa8d8c088: ;   {other}
+  0x0000ffffa8d8c088: 1f20 03d5 | 1f0f 81f2 | 1f80 80f2 | e0ab 00b9 
+
+  0x0000ffffa8d8c098: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c098: 0159 95d2 | 61e4 b3f2 | e1ff dff2 | 2894 41f9 | 0805 0091 | 2894 01f9 | e153 40f9 
+
+  0x0000ffffa8d8c0b4: ; ImmutableOopMap {[120]=Oop [144]=Oop }
+                      ;*invokestatic end {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::doSelect@110
+                      ;   {static_call}
+  0x0000ffffa8d8c0b4: 7390 da95 
+
+  0x0000ffffa8d8c0b8: ;   {other}
+  0x0000ffffa8d8c0b8: 1f20 03d5 | 1f15 81f2 | 1fa0 80f2 
+
+  0x0000ffffa8d8c0c4: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c0c4: 0059 95d2 | 60e4 b3f2 | e0ff dff2 | 019c 41f9 | 2104 0091 | 019c 01f9 | e0ab 40b9 | 1f0c 0031 
+  0x0000ffffa8d8c0e4: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c0e4: 0159 95d2 | 61e4 b3f2 | e1ff dff2 | 086e 80d2 | 096c 80d2 | 0201 899a | 2368 62f8 | 6304 0091 
+  0x0000ffffa8d8c104: 2368 22f8 | 6000 0054 | e38f 40b9 | 4100 0014 | e48b 40b9 | 9f00 0071 
+
+  0x0000ffffa8d8c11c: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c11c: 0159 95d2 | 61e4 b3f2 | e1ff dff2 | 0872 80d2 | e90b 79b2 | 0211 899a | 2368 62f8 | 6304 0091 
+  0x0000ffffa8d8c13c: 2368 22f8 | 8100 0054 | e38f 40b9 | e48b 00b9 | 3200 0014 | e48b 00b9 
+
+  0x0000ffffa8d8c154: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c154: 0259 95d2 | 62e4 b3f2 | e2ff dff2 | 48d0 41f9 | 0805 0091 | 48d0 01f9 
+
+  0x0000ffffa8d8c16c: ;   {runtime_call os::javaTimeNanos()}
+  0x0000ffffa8d8c16c: 0806 99d2 | c8d0 b7f2 | e8ff dff2 | 0001 3fd6 
+
+  0x0000ffffa8d8c17c: ;   {other}
+  0x0000ffffa8d8c17c: 1f20 03d5 | 1f00 80f2 | 1f00 80f2 | e24f 40f9 | 0200 02cb 
+
+  0x0000ffffa8d8c190: ;   {oop(a 'java/util/concurrent/TimeUnit'{0x00000000c8f00b88})}
+  0x0000ffffa8d8c190: 0171 81d2 | 011e b9f2 | 0100 c0f2 | e003 01aa 
+
+  0x0000ffffa8d8c1a0: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c1a0: 0359 95d2 | 63e4 b3f2 | e3ff dff2 | 68d8 41f9 | 0805 0091 | 68d8 01f9 
+
+  0x0000ffffa8d8c1b8: ; ImmutableOopMap {[120]=Oop [144]=Oop }
+                      ;*invokevirtual toMillis {reexecute=0 rethrow=0 return_oop=0}
+                      ; - sun.nio.ch.EPollSelectorImpl::doSelect@153
+                      ;   {optimized virtual_call}
+  0x0000ffffa8d8c1b8: f29b bf95 
+
+  0x0000ffffa8d8c1bc: ;   {other}
+  0x0000ffffa8d8c1bc: 1f20 03d5 | 9f35 81f2 | 1fc0 80f2 | 007c 40d3 | e38f 40b9 | 6100 004b | 3f00 0071 
+
+  0x0000ffffa8d8c1d8: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c1d8: 0059 95d2 | 60e4 b3f2 | e0ff dff2 | e81b 7db2 | 097d 80d2 | 02d1 899a | 0368 62f8 | 6304 0091 
+  0x0000ffffa8d8c1f8: 0368 22f8 | 8d00 0054 | e0ab 40b9 | e303 01aa | 0300 0014 | e303 01aa | 0000 a052 | 1f0c 0031 
+  0x0000ffffa8d8c218: e803 1f32 | 0900 a052 | 0101 899a 
+
+  0x0000ffffa8d8c224: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c224: 0259 95d2 | 62e4 b3f2 | e2ff dff2 | 44f8 40b9 | 8400 010b | 44f8 00b9 | 3f00 0071 | e903 1f32 
+  0x0000ffffa8d8c244: 8410 899a | 8430 1f12 | 9f00 0071 | c02b 0054 
+
+  0x0000ffffa8d8c254: ; ImmutableOopMap {[120]=Oop [144]=Oop }
+                      ;*if_icmpeq {reexecute=1 rethrow=0 return_oop=0}
+                      ; - (reexecute) sun.nio.ch.EPollSelectorImpl::doSelect@172
+  0x0000ffffa8d8c254: 882b 42f9 
+
+  0x0000ffffa8d8c258: ;   {poll}
+  0x0000ffffa8d8c258: 1f01 40b9 | 1f0c 0031 
+
+  0x0000ffffa8d8c260: ;   {metadata(method data for {method} {0x000000f001502a68} 'doSelect' '(Ljava/util/function/Consumer;J)I' in 'sun/nio/ch/EPollSelectorImpl')}
+  0x0000ffffa8d8c260: 0159 95d2 | 61e4 b3f2 | e1ff dff2 | 0881 80d2 | 0983 80d2 | 0201 899a | 2468 62f8 | 8404 0091 

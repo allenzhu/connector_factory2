@@ -15,7 +15,6 @@ import io.pinecone.configs.PineconeConnection;
 import io.pinecone.proto.UpsertRequest;
 import io.pinecone.proto.UpsertResponse;
 import io.pinecone.proto.Vector;
-import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -30,119 +29,97 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class PineconeSinkTask extends SinkTask {
-    private static final Logger log = LoggerFactory.getLogger(PineconeSinkTask.class);
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
-    private static final int OPEN_AI_BATCH_SIZE = 16;
+    private static final Logger LOG = LoggerFactory.getLogger(PineconeSinkTask.class);
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final int OPENAI_BATCH_SIZE = 16;
     private static final String SOURCE_TAG = "confluent";
 
     private final VectorConverter vectorConverter = new VectorConverter();
     private PineconeSinkConnectorConfig config;
     private PineconeConnection pineconeConnection;
-    private OpenAIClient openAIClient;
+    private OpenAIClient openAiClient;
 
     @Override
     public void start(Map<String, String> settings) {
         config = new PineconeSinkConnectorConfig(settings);
-        PineconeConfig configuration = new PineconeConfig(config.apiKey(), SOURCE_TAG);
-        configuration.setHost(config.pineconeEndpoint());
-        pineconeConnection = new PineconeConnection(configuration);
+        PineconeConfig pineconeConfig = new PineconeConfig(config.apiKey(), SOURCE_TAG);
+        pineconeConfig.setHost(config.pineconeEndpoint());
+        pineconeConnection = new PineconeConnection(pineconeConfig);
         if (config.isAzureOpenAi()) {
-            openAIClient =
-                    new OpenAIClientBuilder()
-                            .credential(new AzureKeyCredential(config.openAiApiKey()))
-                            .endpoint(config.openAiEndpoint())
-                            .buildClient();
+            openAiClient = new OpenAIClientBuilder()
+                .credential(new AzureKeyCredential(config.openAiApiKey()))
+                .endpoint(config.openAiEndpoint())
+                .buildClient();
         }
     }
 
     @Override
     public void put(Collection<SinkRecord> records) {
-        log.debug("Records size: {}", records.size());
+        LOG.debug("Records size: {}", records.size());
         if (records.isEmpty()) {
             return;
         }
-
-        List<Vector> upsertVectors = new ArrayList<>(records.size());
-        Map<SinkRecord, List<Float>> embeddingMapping =
-                config.isAzureOpenAi() ? generateEmbeddings(records) : Map.of();
-        for (SinkRecord record : records) {
-            upsertVectors.add(toVector(record, embeddingMapping.get(record)));
-        }
-        UpsertRequest request =
-                UpsertRequest.newBuilder()
-                        .addAllVectors(upsertVectors)
-                        .setNamespace(config.namespace())
-                        .build();
-        try {
-            log.debug("Upserting data to pinecone");
-            UpsertResponse response = pineconeConnection.getBlockingStub().upsert(request);
-            log.debug("Put {} vectors into the index", response.getUpsertedCount());
-            log.info("Successfully upserted {} records to pinecone", records.size());
-        } catch (Exception e) {
-            log.error("Failed to upsert data:", e);
-            if (config.behaviorOnError() == PineconeSinkConnectorConfig.BehaviorOnError.FAIL) {
-                throw new ConnectException("Failed to upsert data:", e);
-            }
-        }
-    }
-
-    private Map<SinkRecord, List<Float>> generateEmbeddings(Collection<SinkRecord> records) {
-        log.debug("Using OpenAi Mode - generating vector embeddings");
-        Map<SinkRecord, List<Float>> mapping = new HashMap<>();
-        for (List<SinkRecord> batch :
-                Lists.partition(new ArrayList<>(records), OPEN_AI_BATCH_SIZE)) {
-            Embeddings embeddings;
-            try {
-                embeddings = getEmbeddings(batch);
-            } catch (JsonProcessingException | UnsupportedEncodingException e) {
-                log.error("Failed to generate embeddings", e);
-                throw new ConnectException("failed to generate embeddings: ", e);
-            }
-            int index = 0;
-            for (EmbeddingItem item : embeddings.getData()) {
-                mapping.put(batch.get(index), item.getEmbedding());
-                index++;
-            }
-        }
-        log.debug("Successfully fetched vector embeddings from OpenAI");
-        return mapping;
-    }
-
-    @SuppressWarnings("unchecked")
-    private Vector toVector(SinkRecord record, List<Float> embedding) {
-        Object value = record.value();
-        if (value instanceof Struct struct) {
-            return vectorConverter.extractVectorFromStruct(
-                    struct, config.isAzureOpenAi(), embedding);
-        }
-        if (value instanceof Map<?, ?> map) {
-            return vectorConverter.extractVectorsFromMap(
-                    (Map<String, Object>) map, config.isAzureOpenAi(), embedding);
-        }
-        if (value instanceof String json) {
-            return vectorConverter.extractVectorFromString(json, config.isAzureOpenAi(), embedding);
-        }
-        throw new DataException(
-                "Exception occurred while processing data. Kafka value should be either"
-                        + " of type Struct, Schemaless JSON or String.");
-    }
-
-    public Embeddings getEmbeddings(Collection<SinkRecord> records)
-            throws JsonProcessingException, UnsupportedEncodingException {
-        EmbeddingsOptions options = new EmbeddingsOptions(getRecordValueList(records));
-        return openAIClient.getEmbeddings(config.openAiDeploymentId(), options);
-    }
-
-    public List<String> getRecordValueList(Collection<SinkRecord> records)
-            throws JsonProcessingException, UnsupportedEncodingException {
-        List<String> values = new ArrayList<>();
+        boolean azureMode = config.isAzureOpenAi();
+        Map<SinkRecord, List<Float>> embeddings = azureMode ? embed(records) : Map.of();
+        List<Vector> vectors = new ArrayList<>(records.size());
         for (SinkRecord record : records) {
             Object value = record.value();
-            if (value instanceof String text) {
+            List<Float> embedding = embeddings.get(record);
+            if (value instanceof Struct struct) {
+                vectors.add(vectorConverter.extractVectorFromStruct(struct, azureMode, embedding));
+            } else if (value instanceof Map<?, ?> map) {
+                vectors.add(vectorConverter.extractVectorsFromMap(map, azureMode, embedding));
+            } else if (value instanceof String text) {
+                vectors.add(vectorConverter.extractVectorFromString(text, azureMode, embedding));
+            } else {
+                throw new DataException("Kafka value should be either of type Struct, Schemaless JSON or String.");
+            }
+        }
+        UpsertRequest request = UpsertRequest.newBuilder()
+            .addAllVectors(vectors)
+            .setNamespace(config.namespace())
+            .build();
+        try {
+            UpsertResponse response = pineconeConnection.getBlockingStub().upsert(request);
+            LOG.debug("Upserted {} vectors into the index", response.getUpsertedCount());
+            LOG.info("Successfully upserted {} records to Pinecone", records.size());
+        } catch (Exception error) {
+            LOG.error("Failed to upsert {} records to Pinecone", records.size(), error);
+            if (config.behaviorOnError() == PineconeSinkConnectorConfig.BehaviorOnError.FAIL) {
+                throw new ConnectException("Failed to upsert data", error);
+            }
+        }
+    }
+
+    private Map<SinkRecord, List<Float>> embed(Collection<SinkRecord> records) {
+        Map<SinkRecord, List<Float>> embeddings = new HashMap<>();
+        for (List<SinkRecord> batch : Lists.partition(new ArrayList<>(records), OPENAI_BATCH_SIZE)) {
+            try {
+                int index = 0;
+                for (EmbeddingItem item : getEmbeddings(batch).getData()) {
+                    embeddings.put(batch.get(index++), item.getEmbedding());
+                }
+            } catch (JsonProcessingException error) {
+                LOG.error("Failed to serialize {} records for embeddings", batch.size(), error);
+                throw new ConnectException("Failed to generate embeddings", error);
+            }
+        }
+        return embeddings;
+    }
+
+    public Embeddings getEmbeddings(Collection<SinkRecord> records) throws JsonProcessingException {
+        EmbeddingsOptions options = new EmbeddingsOptions(getRecordValueList(records));
+        return openAiClient.getEmbeddings(config.openAiDeploymentId(), options);
+    }
+
+    public List<String> getRecordValueList(Collection<SinkRecord> records) throws JsonProcessingException {
+        List<String> values = new ArrayList<>(records.size());
+        for (SinkRecord record : records) {
+            if (record.value() instanceof String text) {
                 values.add(text);
-            } else if (value instanceof Map<?, ?>) {
-                values.add(OBJECT_MAPPER.writeValueAsString(value));
-            } else if (value instanceof Struct) {
+            } else if (record.value() instanceof Map<?, ?> map) {
+                values.add(MAPPER.writeValueAsString(map));
+            } else if (record.value() instanceof Struct) {
                 values.add(vectorConverter.convertRecordToPayloadString(record));
             }
         }

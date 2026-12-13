@@ -1,0 +1,61 @@
+schema_version: 1
+service_loaders:
+- service: java.sql.Driver
+  implementation: com.databricks.client.jdbc.Driver
+  archive_path: lib/databricks-jdbc-3.4.5.jar
+  evidence:
+  - evidence/static/service-loader.txt
+reflection_sites:
+- site: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask.deltaLakeConnection
+  mechanism: Class.forName
+  class_name: com.databricks.client.jdbc.Driver
+  evidence:
+  - evidence/static/dynamic-loading.txt
+- site: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask.switchToLegacyDriver
+  mechanism: Class.forName
+  class_name: com.simba.spark.jdbc.Driver
+  rationale: 旧版 Java 路径查找的驱动不在此发行包。
+  evidence:
+  - evidence/static/dynamic-loading.txt
+class_name_configs:
+- name: format.class
+  owner: shaded_s3
+  evidence:
+  - evidence/static/config-semantics.txt
+  - evidence/static/dynamic-loading.txt
+- name: storage.class
+  owner: shaded_s3
+  evidence:
+  - evidence/static/config-semantics.txt
+  - evidence/static/dynamic-loading.txt
+- name: partitioner.class
+  owner: shaded_s3
+  evidence:
+  - evidence/static/config-semantics.txt
+  - evidence/static/dynamic-loading.txt
+- name: s3.credentials.provider.class
+  owner: shaded_s3
+  evidence:
+  - evidence/static/config-semantics.txt
+  - evidence/static/dynamic-loading.txt
+manifest_entries:
+- archive_path: lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  entry: META-INF/MANIFEST.MF
+  java_main_class: null
+  evidence:
+  - evidence/static/dynamic-loading.txt
+resources:
+- path: io/confluent/connect/databricks/deltalake/version.properties
+  evidence:
+  - evidence/static/dynamic-loading.txt
+- path: kafka-connect-s3-version.properties
+  evidence:
+  - evidence/static/dependencies.txt
+risks:
+- 原包依赖 Connect 的兼容扫描模式发现 Connector。主 JAR 未注册 Connector ServiceLoader。
+- Java 11+ 加载随包分发的 Databricks JDBC 驱动。改动类加载隔离或丢失服务描述会影响驱动加载。
+- 原版许可扩展与 Connect worker 的许可实现交互，插件类加载器需要对应的厂商依赖与资源。
+inspection_evidence:
+- evidence/static/service-loader.txt
+- evidence/static/dynamic-loading.txt
+- evidence/static/dependencies.txt

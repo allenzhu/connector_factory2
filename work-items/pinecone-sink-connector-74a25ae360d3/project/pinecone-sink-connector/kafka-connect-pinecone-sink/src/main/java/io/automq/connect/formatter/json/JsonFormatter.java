@@ -3,16 +3,19 @@ package io.automq.connect.formatter.json;
 import io.automq.connect.formatter.api.Formatter;
 import org.apache.kafka.connect.data.Schema;
 import org.apache.kafka.connect.json.JsonConverter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
-public final class JsonFormatter implements Formatter {
-    private static final Logger LOG = LoggerFactory.getLogger(JsonFormatter.class);
+public class JsonFormatter implements Formatter {
+    private final JsonConverter keyConverter = new JsonConverter();
     private final JsonConverter valueConverter = new JsonConverter();
 
-    JsonFormatter(JsonFormatterConfig config) {
+    public JsonFormatter(JsonFormatterConfig config) {
+        keyConverter.configure(config.values(), true);
         valueConverter.configure(config.values(), false);
-        LOG.info("json is configured");
+    }
+
+    @Override
+    public byte[] formatKey(String topic, Schema schema, Object value) {
+        return keyConverter.fromConnectData(topic, schema, value);
     }
 
     @Override

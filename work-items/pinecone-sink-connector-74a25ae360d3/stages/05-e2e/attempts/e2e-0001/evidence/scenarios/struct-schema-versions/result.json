@@ -1,4 +1,114 @@
 {
+  "detail" : {
+    "inputs" : [ {
+      "schema" : {
+        "version" : 1,
+        "fields" : [ {
+          "field" : "id",
+          "type" : "string"
+        }, {
+          "field" : "values",
+          "type" : "array",
+          "items" : {
+            "type" : "float"
+          }
+        }, {
+          "field" : "metadata",
+          "type" : "struct",
+          "fields" : [ {
+            "field" : "category",
+            "type" : "string"
+          } ]
+        } ],
+        "type" : "struct",
+        "name" : "fixtures.Vector"
+      },
+      "payload" : {
+        "id" : "struct-v1",
+        "values" : [ 0.25, -0.5 ],
+        "metadata" : {
+          "category" : "schema"
+        }
+      }
+    }, {
+      "schema" : {
+        "version" : 2,
+        "fields" : [ {
+          "field" : "id",
+          "type" : "string"
+        }, {
+          "field" : "values",
+          "type" : "array",
+          "items" : {
+            "type" : "float"
+          }
+        }, {
+          "field" : "metadata",
+          "type" : "struct",
+          "fields" : [ {
+            "field" : "category",
+            "type" : "string"
+          } ]
+        }, {
+          "field" : "extra",
+          "type" : "string",
+          "optional" : true
+        } ],
+        "type" : "struct",
+        "name" : "fixtures.Vector"
+      },
+      "payload" : {
+        "id" : "struct-v2",
+        "values" : [ 0.25, -0.5 ],
+        "metadata" : {
+          "category" : "schema"
+        },
+        "extra" : "known only to v2"
+      }
+    } ],
+    "schema_versions" : [ 1, 2 ]
+  },
+  "grpc_calls" : [ {
+    "received_at" : "2026-12-07T10:10:26.677322Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "struct-v1",
+        "values" : [ 0.25, -0.5 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "struct-schema-versions"
+    },
+    "status" : "OK",
+    "completed_at" : "2026-12-07T10:10:26.677370Z",
+    "sequence" : 13
+  }, {
+    "received_at" : "2026-12-07T10:10:26.682004Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "struct-v2",
+        "values" : [ 0.25, -0.5 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "struct-schema-versions"
+    },
+    "status" : "OK",
+    "completed_at" : "2026-12-07T10:10:26.682018Z",
+    "sequence" : 14
+  } ],
+  "external_vectors" : {
+    "struct-v2" : {
+      "id" : "struct-v2",
+      "values" : [ 0.25, -0.5 ],
+      "metadata" : { }
+    },
+    "struct-v1" : {
+      "id" : "struct-v1",
+      "values" : [ 0.25, -0.5 ],
+      "metadata" : { }
+    }
+  },
   "connect_status" : {
     "name" : "struct-schema-versions",
     "connector" : {
@@ -11,115 +121,5 @@
       "worker_id" : "connect:8083"
     } ],
     "type" : "sink"
-  },
-  "external_vectors" : {
-    "struct-v1" : {
-      "id" : "struct-v1",
-      "values" : [ 0.25, -0.5 ],
-      "metadata" : { }
-    },
-    "struct-v2" : {
-      "id" : "struct-v2",
-      "values" : [ 0.25, -0.5 ],
-      "metadata" : { }
-    }
-  },
-  "grpc_calls" : [ {
-    "sequence" : 13,
-    "completed_at" : "2026-12-04T13:54:34.867814Z",
-    "status" : "OK",
-    "request" : {
-      "vectors" : [ {
-        "id" : "struct-v1",
-        "values" : [ 0.25, -0.5 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "struct-schema-versions"
-    },
-    "authenticated" : true,
-    "received_at" : "2026-12-04T13:54:34.867799Z"
-  }, {
-    "sequence" : 14,
-    "completed_at" : "2026-12-04T13:54:34.872256Z",
-    "status" : "OK",
-    "request" : {
-      "vectors" : [ {
-        "id" : "struct-v2",
-        "values" : [ 0.25, -0.5 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "struct-schema-versions"
-    },
-    "authenticated" : true,
-    "received_at" : "2026-12-04T13:54:34.872246Z"
-  } ],
-  "detail" : {
-    "schema_versions" : [ 1, 2 ],
-    "inputs" : [ {
-      "payload" : {
-        "metadata" : {
-          "category" : "schema"
-        },
-        "values" : [ 0.25, -0.5 ],
-        "id" : "struct-v1"
-      },
-      "schema" : {
-        "name" : "fixtures.Vector",
-        "type" : "struct",
-        "fields" : [ {
-          "type" : "string",
-          "field" : "id"
-        }, {
-          "items" : {
-            "type" : "float"
-          },
-          "type" : "array",
-          "field" : "values"
-        }, {
-          "fields" : [ {
-            "type" : "string",
-            "field" : "category"
-          } ],
-          "type" : "struct",
-          "field" : "metadata"
-        } ],
-        "version" : 1
-      }
-    }, {
-      "payload" : {
-        "metadata" : {
-          "category" : "schema"
-        },
-        "values" : [ 0.25, -0.5 ],
-        "id" : "struct-v2",
-        "extra" : "known only to v2"
-      },
-      "schema" : {
-        "name" : "fixtures.Vector",
-        "type" : "struct",
-        "fields" : [ {
-          "type" : "string",
-          "field" : "id"
-        }, {
-          "items" : {
-            "type" : "float"
-          },
-          "type" : "array",
-          "field" : "values"
-        }, {
-          "fields" : [ {
-            "type" : "string",
-            "field" : "category"
-          } ],
-          "type" : "struct",
-          "field" : "metadata"
-        }, {
-          "optional" : true,
-          "type" : "string",
-          "field" : "extra"
-        } ],
-        "version" : 2
-      }
-    } ]
   }
 }

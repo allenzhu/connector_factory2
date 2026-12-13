@@ -1,11 +1,24 @@
-命令：jar tf lib/kafka-connect-pinecone-sink-1.1.1.jar，以及 javap -p 解析 Connector 和 Task 类。
+/Users/jiezhu/setup/tools/java/jdk-17.0.14.jdk/Contents/Home/bin/jar tf /private/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-_8k83pdj/static-analysis/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/kafka-connect-pinecone-sink-1.1.1.jar
+退出码 0
+
+META-INF/
+META-INF/MANIFEST.MF
+io/
+io/confluent/
+io/confluent/connect/
+io/confluent/connect/pinecone/
+io/confluent/connect/pinecone/version.properties
 io/confluent/connect/pinecone/package-info.class
 io/confluent/connect/pinecone/PineconeSinkConnectorConfig.class
 io/confluent/connect/pinecone/VectorConverter.class
 io/confluent/connect/pinecone/PineconeSinkTask.class
 io/confluent/connect/pinecone/PineconeSinkConnector.class
 io/confluent/connect/pinecone/PineconeSinkConnectorConfig$BehaviorOnError.class
-META-INF/services 下没有 org.apache.kafka.connect.connector.Connector 声明。
-io.confluent.connect.pinecone.PineconeSinkConnector extends org.apache.kafka.connect.sink.SinkConnector。
-Connector.taskClass() 返回 io.confluent.connect.pinecone.PineconeSinkTask。
-原包依赖 Connect 的类路径扫描发现机制。
+META-INF/maven/
+META-INF/maven/io.confluent/
+META-INF/maven/io.confluent/kafka-connect-pinecone-sink/
+META-INF/maven/io.confluent/kafka-connect-pinecone-sink/pom.xml
+META-INF/maven/io.confluent/kafka-connect-pinecone-sink/pom.properties
+
+本 JAR 无 org.apache.kafka.connect.connector.Connector 服务描述符。
+PineconeSinkConnector.txt 中的继承和 taskClass() 常量证实 Connector 与 Task 身份。

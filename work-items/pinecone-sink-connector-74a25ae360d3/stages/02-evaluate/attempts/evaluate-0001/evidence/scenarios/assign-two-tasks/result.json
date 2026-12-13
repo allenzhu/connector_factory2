@@ -1,45 +1,4 @@
 {
-  "grpc_calls" : [ {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:38:54.497397Z",
-    "sequence" : 2,
-    "received_at" : "2026-12-04T13:38:54.497382Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "p0",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "assign-two-tasks"
-    }
-  }, {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:38:54.512194Z",
-    "sequence" : 3,
-    "received_at" : "2026-12-04T13:38:54.512178Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "p1",
-        "values" : [ 2.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "assign-two-tasks"
-    }
-  } ],
-  "external_vectors" : {
-    "p0" : {
-      "id" : "p0",
-      "values" : [ 1.0, 0.0 ],
-      "metadata" : { }
-    },
-    "p1" : {
-      "id" : "p1",
-      "values" : [ 2.0, 0.0 ],
-      "metadata" : { }
-    }
-  },
   "connect_status" : {
     "name" : "assign-two-tasks",
     "connector" : {
@@ -57,8 +16,49 @@
     } ],
     "type" : "sink"
   },
+  "external_vectors" : {
+    "p1" : {
+      "id" : "p1",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    },
+    "p0" : {
+      "id" : "p0",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 2,
+    "completed_at" : "2026-12-07T09:48:22.540322Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "p0",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "assign-two-tasks"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:22.540306Z"
+  }, {
+    "sequence" : 3,
+    "completed_at" : "2026-12-07T09:48:22.549840Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "p1",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "assign-two-tasks"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:22.549825Z"
+  } ],
   "detail" : {
-    "expected_partitions" : 2,
-    "connector_tasks" : 2
+    "connector_tasks" : 2,
+    "expected_partitions" : 2
   }
 }

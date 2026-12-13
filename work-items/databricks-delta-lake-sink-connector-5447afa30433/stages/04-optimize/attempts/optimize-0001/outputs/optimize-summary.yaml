@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 恢复原版 JAXB API 版本并消除旧 Activation API 重叠，全部工程检查通过，保留 11 个已冻结行为场景。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/databricks-delta-lake-sink-connector
+before_project_fingerprint: 9b0a11f42164331adabf36e9c10acaa6ffec096eb1351657197837da0159febb
+after_project_fingerprint: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263
+changed_file_count: 1
+key_findings:
+- 根 POM 固定原版 ZIP 的 JAXB API 2.3.0，避免再引入产生 27 个同名异字节类的 Activation 1.1。
+- Maven 运行时解析结果与分发 ZIP 的 117 个 JAR 逐项相同。
+- Apache Kafka 3.9.1 的隔离插件加载器成功发现并创建迁移后的 Connector 与 Task。
+issues: []

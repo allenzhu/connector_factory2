@@ -3,50 +3,39 @@ work_item_id: pinecone-sink-connector-74a25ae360d3
 attempt_id: optimize-0001
 stage: optimize
 status: SUCCEEDED
-started_at: '2026-12-04T13:48:48.912223Z'
-finished_at: '2026-12-04T13:52:46.420225Z'
-summary: 恢复两处与原版一致的向量转换行为，收敛传递依赖，七项工程检查通过。
+started_at: '2026-12-07T10:01:57.880211Z'
+finished_at: '2026-12-07T10:08:08.227229Z'
+summary: 已恢复 Azure 纯文本回落与 metadata 行为，并完成依赖收敛及七项工程检查。
 outputs:
 - path: outputs/baseline-guard.yaml
   sha256: 6274c33aaf375e31cd0c505826b788fe80a9e23186127c993334cd07408b0f04
 - path: outputs/change-set.yaml
-  sha256: efd4b139caf68ea1b8ca7f50708c21255d33faf2faf42d843518dcb3e9244f4c
+  sha256: f6e55af0343029f4e6b4f292b26346263856529a88b60622e976a5714676d23c
 - path: outputs/issue-resolution.yaml
   sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
 - path: outputs/optimize-summary.yaml
-  sha256: 5a87fac3a298f3d0df8e9699f00f12571d60992ec01116fdaed90ef9df613b5e
+  sha256: e4bd7423fcc48e419af3671b94af2030f40a98c31cfe9955b90653b2945bd892
 - path: outputs/project-fingerprint-after.txt
-  sha256: 75edfa946b80071dd389e717222eebc86847af119e63b783f77cf279633dfde2
+  sha256: 0aa5875b1f10bdd587891fdcba046dce18aaf23afda9c025f6e5c3f8481e49ae
 - path: outputs/project-fingerprint-before.txt
-  sha256: fca8ddcd292278f13c96b11c4b9bc4194f39c83168f24aced29e59102cf6b68b
+  sha256: c6d9ed3ec448da2d1bfb38e0a778c8b867e6528d5cd13c3c7d907cb12aa23f5d
 - path: outputs/verification-summary.yaml
-  sha256: d6a2ec26578f6e77b68ebcea136560b263a919f0e9f3a81d331ec336f348e861
+  sha256: cebc4d96f618f5b57b0046597801dcf871a4e010df757814ae75b82aa03067d2
 evidence:
-- path: evidence/build/clean-verify-after.log
-- path: evidence/build/clean-verify-final.log
-- path: evidence/build/clean-verify.log
-- path: evidence/build/dependency-tree-after.log
-- path: evidence/build/dependency-tree-final.log
-- path: evidence/build/dependency-tree.log
-- path: evidence/build/enforcer-after.log
-- path: evidence/build/enforcer-final.log
-- path: evidence/build/enforcer.log
-- path: evidence/changes/vector-mapping.md
-- path: evidence/compatibility/after-dynamic.log
-- path: evidence/distribution/cleanup.log
-- path: evidence/distribution/final-probes.log
+- path: evidence/build/cleanup-check.txt
+- path: evidence/build/convergence-before.log
+- path: evidence/build/convergence-intermediate.log
+- path: evidence/build/maven-before.log
+- path: evidence/build/maven-cleanup.log
+- path: evidence/build/maven-verify.log
+- path: evidence/compatibility/PluginLoadingProbe.java
+- path: evidence/compatibility/plugin-loading.log
 - path: evidence/distribution/zip-listing.txt
 - path: evidence/project-before.yaml
-- path: evidence/static/after-jdeps.log
-- path: evidence/static/check-formatting.py
 - path: evidence/static/formatting.log
-- path: evidence/tests/OptimizeProbe.java
-- path: evidence/tests/after-map-metadata.log
-- path: evidence/tests/after-plain-text.log
-- path: evidence/tests/after-unit.log
-- path: evidence/tests/before-map-metadata.log
-- path: evidence/tests/before-plain-text.log
-- path: evidence/tests/probe-classpath-preflight.log
-- path: evidence/tests/verify-distribution.py
+- path: evidence/static/jdeps-missing.log
+- path: evidence/tests/VectorConverterProbe.java
+- path: evidence/tests/compatibility-after.log
+- path: evidence/tests/compatibility-before.log
 issues: []
-project_fingerprint: 96a2f9aed8218e6d587e94f2ce33aaa2ac44e739e4edcceca22d18b55d40d6a6
+project_fingerprint: efad76d4dd04ed91970a0cf987896c889d29fbe6660875feb9c70e58dd85f581

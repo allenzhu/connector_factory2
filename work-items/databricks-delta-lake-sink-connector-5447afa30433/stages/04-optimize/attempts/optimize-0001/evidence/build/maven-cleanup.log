@@ -1,0 +1,66 @@
+Command: mvn -B -ntp clean
+Validated ZIP SHA-256: 0fdc2ae3c25857a990b66292b6734ef37d9a3385e4f66476202817ef436cfa82
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] databricks-delta-lake-sink-connector                               [pom]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] kafka-connect-databricks-delta-lake                                [jar]
+[INFO] databricks-delta-lake-sink-connector-distribution                  [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] -----------< io.automq:databricks-delta-lake-sink-connector >-----------
+[INFO] Building databricks-delta-lake-sink-connector 1.1.0                [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ databricks-delta-lake-sink-connector ---
+[INFO] 
+[INFO] ----------------< io.automq:kafka-connect-storage-core >----------------
+[INFO] Building kafka-connect-storage-core 11.2.42                        [2/5]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-storage-core ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/target
+[INFO] 
+[INFO] -----------< io.automq:kafka-connect-databricks-delta-lake >------------
+[INFO] Building kafka-connect-databricks-delta-lake 1.1.0                 [3/5]
+[INFO]   from kafka-connect-databricks-delta-lake/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-databricks-delta-lake ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/target
+[INFO] 
+[INFO] ----< io.automq:databricks-delta-lake-sink-connector-distribution >-----
+[INFO] Building databricks-delta-lake-sink-connector-distribution 1.1.0   [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ databricks-delta-lake-sink-connector-distribution ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/distribution/target
+[INFO] 
+[INFO] ------------------------< io.automq:e2e-tests >-------------------------
+[INFO] Building e2e-tests 1.1.0                                           [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ e2e-tests ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/e2e-tests/target
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] databricks-delta-lake-sink-connector 1.1.0 ......... SUCCESS [  0.076 s]
+[INFO] kafka-connect-storage-core 11.2.42 ................. SUCCESS [  0.013 s]
+[INFO] kafka-connect-databricks-delta-lake 1.1.0 .......... SUCCESS [  0.017 s]
+[INFO] databricks-delta-lake-sink-connector-distribution 1.1.0 SUCCESS [  0.006 s]
+[INFO] e2e-tests 1.1.0 .................................... SUCCESS [  0.004 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.193 s
+[INFO] Finished at: 2026-12-10T23:38:50+08:00
+[INFO] ------------------------------------------------------------------------
+Exit code: 0
+Residual build directories and binary artifacts: []

@@ -1,0 +1,52 @@
+工具：javap -p -c。这里仅保留支持结论的函数声明和调用。
+130: 112: invokespecial #180                // Method deltaLakeConnection:()Ljava/sql/Connection;
+139: public void put(java.util.Collection<org.apache.kafka.connect.sink.SinkRecord>);
+153: 24: invokevirtual #216                // Method cleanUpS3Bucket:(Ljava/util/Collection;Ljava/util/Map;)Ljava/util/Map;
+162: 39: invokespecial #223                // Method putRecordsInS3Bucket:(Ljava/util/Collection;)V
+164: 43: invokespecial #226                // Method copyS3ObjectsIntoDeltaLake:()V
+171: java.util.Map<org.apache.kafka.common.TopicPartition, java.util.List<io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask$S3File>> cleanUpS3Bucket(java.util.Collection<org.apache.kafka.connect.sink.SinkRecord>, java.util.Map<org.apache.kafka.common.TopicPartition, java.util.List<io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask$S3File>>);
+213: 110: invokevirtual #285                // Method io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask$S3File.endOffset:()J
+233: 164: invokeinterface #316,  3          // InterfaceMethod com/amazonaws/services/s3/AmazonS3.deleteObject:(Ljava/lang/String;Ljava/lang/String;)V
+257: private void putRecordsInS3Bucket(java.util.Collection<org.apache.kafka.connect.sink.SinkRecord>);
+264: 11: invokevirtual #345                // Method getS3FilesAndPurgeUnTaggedOnes:()Ljava/util/Map;
+285: private void copyS3ObjectsIntoDeltaLake();
+292: 11: invokevirtual #345                // Method getS3FilesAndPurgeUnTaggedOnes:()Ljava/util/Map;
+381: 110: invokevirtual #285                // Method io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask$S3File.endOffset:()J
+561: 44: invokeinterface #516,  2          // InterfaceMethod com/amazonaws/services/s3/AmazonS3.listObjectsV2:(Lcom/amazonaws/services/s3/model/ListObjectsV2Request;)Lcom/amazonaws/services/s3/model/ListObjectsV2Result;
+588: java.util.Map<org.apache.kafka.common.TopicPartition, java.util.List<io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask$S3File>> getS3FilesAndPurgeUnTaggedOnes();
+759: 21: invokeinterface #654,  2          // InterfaceMethod com/amazonaws/services/s3/AmazonS3.getObjectTagging:(Lcom/amazonaws/services/s3/model/GetObjectTaggingRequest;)Lcom/amazonaws/services/s3/model/GetObjectTaggingResult;
+788: 0: ldc_w         #677                // String jdbc:databricks://%s:443/default;httpPath=%s;AuthMech=3;UserAgentEntry=%s;UseThriftClient=1;EnableTelemetry=0;socketTimeout=60;EnableQueryResultDownload=0
+864: private java.sql.Connection deltaLakeConnection();
+985: 219: invokespecial #180                // Method deltaLakeConnection:()Ljava/sql/Connection;
+1129: 267: ldc_w         #816                // String COPY INTO %s FROM \'s3://%s/%s/%s\' FILEFORMAT = PARQUET PATTERN = \'partition=%s\'
+1201: void autoCreateTable(org.apache.kafka.connect.sink.SinkRecord);
+1249: 110: invokevirtual #871                // Method convertFieldSchemaToTableSchema:(Lorg/apache/kafka/connect/data/Schema;)Ljava/lang/String;
+1266: 149: ldc_w         #877                // String CREATE TABLE IF NOT EXISTS %s (%s) USING DELTA
+1402: public java.lang.String convertFieldSchemaToTableSchema(org.apache.kafka.connect.data.Schema);
+1669: public java.util.Map<org.apache.kafka.common.TopicPartition, org.apache.kafka.clients.consumer.OffsetAndMetadata> preCommit(java.util.Map<org.apache.kafka.common.TopicPartition, org.apache.kafka.clients.consumer.OffsetAndMetadata>);
+1676: 9: invokevirtual #345                // Method getS3FilesAndPurgeUnTaggedOnes:()Ljava/util/Map;
+1708: 98: new           #1064               // class org/apache/kafka/clients/consumer/OffsetAndMetadata
+1712: 105: invokevirtual #285                // Method io/confluent/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask$S3File.endOffset:()J
+1714: 109: invokespecial #1067               // Method org/apache/kafka/clients/consumer/OffsetAndMetadata."<init>":(J)V
+1882: private void lambda$autoCreateTable$15(java.lang.String);
+1917: private static void lambda$getS3FilesAndPurgeUnTaggedOnes$13(org.apache.kafka.common.TopicPartition, java.util.List);
+1923: private void lambda$getS3FilesAndPurgeUnTaggedOnes$12(java.lang.String);
+1931: 12: invokeinterface #316,  3          // InterfaceMethod com/amazonaws/services/s3/AmazonS3.deleteObject:(Ljava/lang/String;Ljava/lang/String;)V
+1947: 2: invokevirtual #1198               // Method autoCreateTable:(Lorg/apache/kafka/connect/sink/SinkRecord;)V
+1950: private void lambda$copyS3ObjectsIntoDeltaLake$9(io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask$TopicPartitionsFilesSQL);
+1958: private void lambda$copyS3ObjectsIntoDeltaLake$8();
+1970: private void lambda$copyS3ObjectsIntoDeltaLake$7(java.util.Map);
+1981: private void lambda$copyS3ObjectsIntoDeltaLake$6();
+1993: private void lambda$putRecordsInS3Bucket$5();
+2005: private void lambda$putRecordsInS3Bucket$4();
+2017: private void lambda$putRecordsInS3Bucket$3();
+2029: private void lambda$cleanUpS3Bucket$2();
+7: io.confluent.connect.utils.licensing.ConnectLicenseManager licenseManager;
+31: 22: invokestatic  #37                 // Method io/confluent/connect/utils/licensing/LicenseConfigUtil.createLicenseManager:(Lorg/apache/kafka/common/config/AbstractConfig;)Lio/confluent/connect/utils/licensing/ConnectLicenseManager;
+32: 25: putfield      #39                 // Field licenseManager:Lio/confluent/connect/utils/licensing/ConnectLicenseManager;
+35: public java.util.List<java.util.Map<java.lang.String, java.lang.String>> taskConfigs(int);
+37: 0: new           #45                 // class java/util/ArrayList
+40: 5: invokespecial #48                 // Method java/util/ArrayList."<init>":(I)V
+public boolean bucketExists();
+18: invokeinterface #311,  2          // InterfaceMethod com/amazonaws/services/s3/AmazonS3.doesBucketExistV2:(Ljava/lang/String;)Z
+76: invokevirtual #175                // Method io/confluent/connect/s3/shaded/storage/S3Storage.bucketExists:()Z

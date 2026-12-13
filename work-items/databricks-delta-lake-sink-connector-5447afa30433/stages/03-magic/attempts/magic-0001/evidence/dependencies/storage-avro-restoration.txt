@@ -1,0 +1,21 @@
+AvroData 兼容恢复证据
+
+原依赖 io.confluent:kafka-connect-avro-data:7.7.11-42 在 Maven Central 和 Confluent Public 精确坐标均为 HTTP 404。公共 7.7.11、7.7.8、7.9.2、7.9.5、7.9.6 的 AvroData 均不具备原版的固定长度 decimal 符号扩展路径。
+公共基础源码 https://packages.confluent.io/maven/io/confluent/kafka-connect-avro-data/7.7.11/kafka-connect-avro-data-7.7.11-sources.jar
+CFR 0.152 对照原始 JAR 与公共 7.7.11 JAR，定位 AvroData 的 FIXED/BYTES 分支和 padToFixedSize 辅助函数。源级检查还看到等价的局部 Map 泛型还原。
+以 7.7.11 Maven 公共源码恢复 AvroData 与 AvroDataConfig，删除文件头中的 Confluent 注释并迁移 Java 包 io.confluent.connect.avro -> io.automq.connect.avro。
+AvroSchema、NonRecordContainer 和 schema helper 来自真实公共依赖。Avro schema names、字段 metadata 前缀及枚举参数的旧字符串仍是持久数据格式。
+恢复的固定长度分支使用 ByteBuffer 的 remaining 片段，Decimal 需求按符号扩展，溢出遵循原版 DataException 信息；其余基于源级对照的公共 7.7.11 实现保留。
+独立 Maven 构建见 storage-avro-maven.log。对原版与恢复版执行直接 buffer 切片、正负 decimal 和溢出用例，结果见 storage-avro-parity.log。
+类归属
+  kafka-connect-avro-data-7.7.11-42.jar!io/confluent/connect/avro/AvroData.class -> kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroData.java
+  kafka-connect-avro-data-7.7.11-42.jar!io/confluent/connect/avro/AvroDataConfig.class -> kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroDataConfig.java
+以下为原始插件的实际字节码类引用
+   io.confluent.connect.s3.shaded.format.avro.AvroFormat -> io.confluent.connect.avro.AvroData                 kafka-connect-avro-data-7.7.11-42.jar
+   io.confluent.connect.s3.shaded.format.avro.AvroFormat -> io.confluent.connect.avro.AvroDataConfig           kafka-connect-avro-data-7.7.11-42.jar
+   io.confluent.connect.s3.shaded.format.avro.AvroRecordWriterProvider -> io.confluent.connect.avro.AvroData                 kafka-connect-avro-data-7.7.11-42.jar
+   io.confluent.connect.s3.shaded.format.avro.AvroRecordWriterProvider$1 -> io.confluent.connect.avro.AvroData                 kafka-connect-avro-data-7.7.11-42.jar
+   io.confluent.connect.s3.shaded.format.parquet.ParquetFormat -> io.confluent.connect.avro.AvroData                 kafka-connect-avro-data-7.7.11-42.jar
+   io.confluent.connect.s3.shaded.format.parquet.ParquetFormat -> io.confluent.connect.avro.AvroDataConfig           kafka-connect-avro-data-7.7.11-42.jar
+   io.confluent.connect.s3.shaded.format.parquet.ParquetRecordWriterProvider -> io.confluent.connect.avro.AvroData                 kafka-connect-avro-data-7.7.11-42.jar
+   io.confluent.connect.s3.shaded.format.parquet.ParquetRecordWriterProvider$1 -> io.confluent.connect.avro.AvroData                 kafka-connect-avro-data-7.7.11-42.jar

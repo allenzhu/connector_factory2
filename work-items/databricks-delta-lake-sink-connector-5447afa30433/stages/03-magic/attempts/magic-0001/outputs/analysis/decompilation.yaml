@@ -1,0 +1,520 @@
+schema_version: 1
+tool:
+  name: cfr
+  version: '0.152'
+  command: java -jar cfr-0.152.jar <original-jar> --extraclasspath <original-dependencies>
+    --outputdir <runtime> --comments false --silent true
+classes:
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnector.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnectorConfig
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.databricks.deltalake.S3SinkTaskHelper
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/S3SinkTaskHelper.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.databricks.deltalake.util.RetryUtil
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/util/RetryUtil.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.databricks.deltalake.util.AllowlistedFailureReason
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/util/AllowlistedFailureReason.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.S3SinkConnectorConfig
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkConnectorConfig.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.S3SinkConnectorValidator
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkConnectorValidator.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.S3SinkTask
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkTask.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.TopicPartitionWriter
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/TopicPartitionWriter.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.auth.AwsAssumeRoleCredentialsProvider
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/auth/AwsAssumeRoleCredentialsProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.errors.FileExistsException
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/errors/FileExistsException.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.KeyValueHeaderRecordWriterProvider
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/KeyValueHeaderRecordWriterProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.RecordView
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/RecordView.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.RecordViewSetter
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/RecordViewSetter.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.RecordViews
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/RecordViews.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.S3RetriableRecordWriter
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/S3RetriableRecordWriter.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.avro.AvroFormat
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/avro/AvroFormat.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.avro.AvroRecordWriterProvider
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/avro/AvroRecordWriterProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.bytearray.ByteArrayFormat
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/bytearray/ByteArrayFormat.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.bytearray.ByteArrayRecordWriterProvider
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/bytearray/ByteArrayRecordWriterProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.json.JsonFormat
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/json/JsonFormat.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.json.JsonRecordWriterProvider
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/json/JsonRecordWriterProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.parquet.ParquetFormat
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/parquet/ParquetFormat.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.format.parquet.ParquetRecordWriterProvider
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/parquet/ParquetRecordWriterProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.storage.ByteBuf
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/ByteBuf.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.storage.CompressionType
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/CompressionType.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.storage.ElasticByteBuffer
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/ElasticByteBuffer.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.storage.IORecordWriter
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/IORecordWriter.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.storage.S3OutputStream
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/S3OutputStream.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.storage.S3ParquetOutputStream
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/S3ParquetOutputStream.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.storage.S3Storage
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/S3Storage.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.storage.SimpleByteBuffer
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/SimpleByteBuffer.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.FileRotationTracker
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/FileRotationTracker.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.RetryUtil
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/RetryUtil.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.S3ErrorUtils
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/S3ErrorUtils.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.S3ProxyConfig
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/S3ProxyConfig.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.SchemaPartitioner
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/SchemaPartitioner.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.TombstoneSupportedPartitioner
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/TombstoneSupportedPartitioner.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.TombstoneTimestampExtractor
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/TombstoneTimestampExtractor.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.Utils
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/Utils.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  original_class: io.confluent.connect.s3.shaded.util.Version
+  source_module: kafka-connect-databricks-delta-lake
+  source_path: kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/Version.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/s3-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-common-11.2.42.jar
+  original_class: io.confluent.connect.storage.common.ComposableConfig
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/common/ComposableConfig.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-common-11.2.42.jar
+  original_class: io.confluent.connect.storage.common.GenericRecommender
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/common/GenericRecommender.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-common-11.2.42.jar
+  original_class: io.confluent.connect.storage.common.ParentValueRecommender
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/common/ParentValueRecommender.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-common-11.2.42.jar
+  original_class: io.confluent.connect.storage.common.SchemaGenerator
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/common/SchemaGenerator.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-common-11.2.42.jar
+  original_class: io.confluent.connect.storage.common.StorageCommonConfig
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/common/StorageCommonConfig.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-common-11.2.42.jar
+  original_class: io.confluent.connect.storage.common.util.StringUtils
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/common/util/StringUtils.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.Storage
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/Storage.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.StorageFactory
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/StorageFactory.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.StorageSinkConnectorConfig
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/StorageSinkConnectorConfig.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.schema.SchemaCompatibility
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/SchemaCompatibility.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.schema.SchemaCompatibilityResult
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/SchemaCompatibilityResult.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.schema.SchemaIncompatibilityType
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/SchemaIncompatibilityType.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.schema.SchemaProjector
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/SchemaProjector.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.schema.StorageSchemaCompatibility
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/StorageSchemaCompatibility.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.util.DataUtils
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/util/DataUtils.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  original_class: io.confluent.connect.storage.util.DateTimeUtils
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/util/DateTimeUtils.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-format-11.2.42.jar
+  original_class: io.confluent.connect.storage.format.Format
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/format/Format.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-format-11.2.42.jar
+  original_class: io.confluent.connect.storage.format.RecordWriter
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/format/RecordWriter.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-format-11.2.42.jar
+  original_class: io.confluent.connect.storage.format.RecordWriterProvider
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/format/RecordWriterProvider.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-format-11.2.42.jar
+  original_class: io.confluent.connect.storage.format.SchemaFileReader
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/format/SchemaFileReader.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.errors.PartitionException
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/errors/PartitionException.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.partitioner.DailyPartitioner
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/DailyPartitioner.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.partitioner.DefaultPartitioner
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/DefaultPartitioner.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.partitioner.FieldPartitioner
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/FieldPartitioner.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.partitioner.HourlyPartitioner
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/HourlyPartitioner.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.partitioner.Partitioner
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/Partitioner.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.partitioner.PartitionerConfig
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/PartitionerConfig.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.partitioner.TimeBasedPartitioner
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/TimeBasedPartitioner.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  original_class: io.confluent.connect.storage.partitioner.TimestampExtractor
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/TimestampExtractor.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-avro-data-7.7.11-42.jar
+  original_class: io.confluent.connect.avro.AvroData
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroData.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-avro-restoration.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-avro-data-7.7.11-42.jar
+  original_class: io.confluent.connect.avro.AvroDataConfig
+  source_module: kafka-connect-storage-core
+  source_path: kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroDataConfig.java
+  status: recovered
+  evidence:
+  - evidence/dependencies/storage-avro-restoration.txt
+source_recovery_complete: true
+unresolved_classes: []

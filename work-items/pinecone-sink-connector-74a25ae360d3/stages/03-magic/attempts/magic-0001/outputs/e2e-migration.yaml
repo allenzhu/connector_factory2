@@ -21,106 +21,94 @@ scenario_migrations:
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: &id001
   - evidence/e2e/migration.txt
 - scenario_id: azure-embeddings
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: azure-struct-embeddings
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: assign-two-tasks
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: resume-committed-offset
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: ordered-overwrite
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: unavailable-fail
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: slow-upsert-backpressure
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: struct-schema-versions
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: worker-observability
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: endpoint-recovery
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: connect-worker-restart
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 - scenario_id: kafka-broker-recovery
   evaluate_test_source: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
   migrated_test_source: e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
   adaptations:
-  - 将 Connector 入口迁移到 io.automq，并调整测试与 JMX 探针包名。
-  - 使用 Apache Kafka Connect 3.9.1，通过同一场景验证输入、动作、夹具和断言。
-  evidence:
-  - evidence/e2e/migration.txt
+  - 更新 Connector 入口和测试包，使用 Apache Kafka Connect 3.9.1。
+  - 保留 Kafka 日志的专用 tmpfs、场景操作、断言和本地外部服务夹具。
+  evidence: *id001
 copied_paths:
 - e2e-tests/pom.xml
 - e2e-tests/src/test/java/io/automq/connectorfactory/e2e/AzureEmbeddingFixture.java
@@ -129,6 +117,4 @@ copied_paths:
 - e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
 - e2e-tests/test-contract.yaml
 test_contract: e2e-tests/test-contract.yaml
-evidence:
-- evidence/e2e/migration.txt
-- evidence/e2e/test-compilation.log
+evidence: *id001

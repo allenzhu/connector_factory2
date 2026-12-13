@@ -1,45 +1,4 @@
 {
-  "grpc_calls" : [ {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:38:56.314585Z",
-    "sequence" : 4,
-    "received_at" : "2026-12-04T13:38:56.314570Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "before",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "resume-committed-offset"
-    }
-  }, {
-    "status" : "OK",
-    "completed_at" : "2026-12-04T13:38:57.412404Z",
-    "sequence" : 5,
-    "received_at" : "2026-12-04T13:38:57.412382Z",
-    "authenticated" : true,
-    "request" : {
-      "vectors" : [ {
-        "id" : "after",
-        "values" : [ 2.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "resume-committed-offset"
-    }
-  } ],
-  "external_vectors" : {
-    "before" : {
-      "id" : "before",
-      "values" : [ 1.0, 0.0 ],
-      "metadata" : { }
-    },
-    "after" : {
-      "id" : "after",
-      "values" : [ 2.0, 0.0 ],
-      "metadata" : { }
-    }
-  },
   "connect_status" : {
     "name" : "resume-committed-offset",
     "connector" : {
@@ -53,6 +12,47 @@
     } ],
     "type" : "sink"
   },
+  "external_vectors" : {
+    "before" : {
+      "id" : "before",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    },
+    "after" : {
+      "id" : "after",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
+  "grpc_calls" : [ {
+    "sequence" : 4,
+    "completed_at" : "2026-12-07T09:48:24.371524Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "before",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "resume-committed-offset"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:24.371509Z"
+  }, {
+    "sequence" : 5,
+    "completed_at" : "2026-12-07T09:48:25.516364Z",
+    "status" : "OK",
+    "request" : {
+      "vectors" : [ {
+        "id" : "after",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "resume-committed-offset"
+    },
+    "authenticated" : true,
+    "received_at" : "2026-12-07T09:48:25.516348Z"
+  } ],
   "detail" : {
     "record_ids" : [ "before", "after" ],
     "committed_offsets" : [ 1, 2 ]

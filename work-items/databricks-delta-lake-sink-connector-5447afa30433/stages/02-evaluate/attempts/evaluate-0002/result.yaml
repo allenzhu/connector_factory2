@@ -1,0 +1,125 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: evaluate-0002
+stage: evaluate
+status: SUCCEEDED
+started_at: '2026-12-10T15:06:52.857243Z'
+finished_at: '2026-12-10T15:19:18.529947Z'
+summary: 未修改原始 ZIP 在本地 HTTPS Thrift、S3 和真实 Delta 表上通过 11 个行为场景。
+outputs:
+- path: outputs/analysis/behavior-analysis.md
+  sha256: 187559e2dfa9edcb75e31398569a23f0104a66c7a162898d1555aca612f57d8c
+- path: outputs/analysis/configuration.yaml
+  sha256: 531f4f51bc661bfa92ff885a65d1cc294605a16873b6ee7f85ac30a48c615df3
+- path: outputs/analysis/connectors.yaml
+  sha256: 9fc3ba017c1ca5790a57317d336fd0aa9c93db447cffa0f418fe4222ff8fa1ea
+- path: outputs/analysis/dependencies.yaml
+  sha256: 817b8d9cb5917c3c543cf8c443e67b38159a0cf2f0dbdbc27684c733d77a2443
+- path: outputs/analysis/dynamic-loading.yaml
+  sha256: fc0fcb34937f56295b0e603fd696d0d25dfd163d7085eca72cef1aa121c83935
+- path: outputs/analysis/metrics-analysis.md
+  sha256: 5b1da532c52df8942806aa1be76a853942b2d7e27e368435d91c0b19dc7cf54e
+- path: outputs/behavior-baseline.yaml
+  sha256: e1d5ea1df33b4a5be4dcd3fefb01f1340e57d7439dba4718e560001aa67ca7c3
+- path: outputs/dimension-assessment.yaml
+  sha256: 126e5a0d35613f23ff8917422d2f5b7ffb0e40f5762a7131695b722a5ea96255
+- path: outputs/e2e-tests/fixture/Dockerfile
+  sha256: 23357025b77c41efcd0d20f3caa18c371df33b16ac9fd052b06ee4f7315c33f5
+- path: outputs/e2e-tests/fixture/README.md
+  sha256: cb1ee4c8ba310a03cfcbcb5cac54455734a50e3d08e4911ed103866ec68b68a9
+- path: outputs/e2e-tests/fixture/delta_backend.py
+  sha256: 1747de0cd19bd4ecac572c9b97230404a68ac96fefb1e4d53efe3a2602d83f6f
+- path: outputs/e2e-tests/fixture/requirements.txt
+  sha256: 7f516961ef6d71e85b58c045ee9f26e23ec6d39a1c127b9ece96a2275a7db5d5
+- path: outputs/e2e-tests/fixture/thrift_server.py
+  sha256: f8c6ce8a22d1653fb20f27cd04052fffac601c9e22c2018320d66b2e59c45e59
+- path: outputs/e2e-tests/pom.xml
+  sha256: daa0315800db3b841d9b479e354d401a06d6eb78f0ff02ea18f6644ca0c60671
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java
+  sha256: 5aade716ba44e36594b0b85ba5781977c8cb110d8fa1afba303a462d59bd29b8
+- path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/JmxNames.java
+  sha256: 6e8e752b3bc556024ee6a6cecc8788669ba883cbb9a1250baa3b256b946e0d25
+- path: outputs/e2e-tests/test-contract.yaml
+  sha256: f6f67a1f4b5e25970ce6ddaae5be633defa6faf34ff595cada5b2d0ffa5f5c1c
+- path: outputs/normalization-rules.yaml
+  sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
+- path: outputs/original-test-summary.yaml
+  sha256: 43c0420c7b85fd7ea142cc5495d148dd1d9b97cb81cc3f3a9533c2800cded9de
+- path: outputs/scenario-catalog.yaml
+  sha256: 93187c2fff62f5188334ab519036ad1cff8e63584679422fde663a455529b231
+evidence:
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-before-worker-restart.log
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect.log
+- path: evidence/environment/container-images.json
+- path: evidence/environment/fixture-image-cleanup.txt
+- path: evidence/environment/junit-result.txt
+- path: evidence/environment/kafka.log
+- path: evidence/environment/maven-extended-command.txt
+- path: evidence/environment/maven-extended-exit.txt
+- path: evidence/environment/maven-extended.log
+- path: evidence/environment/maven-first-live-command.txt
+- path: evidence/environment/maven-first-live-exit.txt
+- path: evidence/environment/maven-first-live.log
+- path: evidence/environment/maven-original-command.txt
+- path: evidence/environment/maven-original-exit.txt
+- path: evidence/environment/maven-original.log
+- path: evidence/environment/maven-second-live-command.txt
+- path: evidence/environment/maven-second-live-exit.txt
+- path: evidence/environment/maven-second-live.log
+- path: evidence/environment/plugin-config.json
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/post-run-resources.txt
+- path: evidence/environment/s3-fixture.log
+- path: evidence/environment/staging.json
+- path: evidence/environment/warehouse-dns.txt.json
+- path: evidence/environment/warehouse-fixture.log
+- path: evidence/environment/warehouse-health.json
+- path: evidence/extended-live/cleanup.json
+- path: evidence/extended-live/container-images.json
+- path: evidence/extended-live/delta-schema-evolution.json
+- path: evidence/first-live/cleanup.json
+- path: evidence/first-live/container-images.json
+- path: evidence/first-live/delta-task-assignment.json
+- path: evidence/first-live/delta-task-start.json
+- path: evidence/metrics/after-draining.txt
+- path: evidence/metrics/after-initial-write.txt
+- path: evidence/metrics/after-retriable-error.txt
+- path: evidence/metrics/after-schema-error.txt
+- path: evidence/metrics/before-connector.txt
+- path: evidence/metrics/jmx-summary.json
+- path: evidence/metrics/logger-config-initial.json
+- path: evidence/metrics/logger-config-replacement.json
+- path: evidence/metrics/plugin-log-samples.txt
+- path: evidence/metrics/static-registration.txt
+- path: evidence/metrics/static-rotation.txt
+- path: evidence/metrics/static-task-timing.txt
+- path: evidence/metrics/tasks-idle.txt
+- path: evidence/scenarios/delta-batching-backpressure.json
+- path: evidence/scenarios/delta-delivery-ordering.json
+- path: evidence/scenarios/delta-error-retry.json
+- path: evidence/scenarios/delta-external-recovery.json
+- path: evidence/scenarios/delta-initial-write.json
+- path: evidence/scenarios/delta-invalid-address.json
+- path: evidence/scenarios/delta-kafka-recovery.json
+- path: evidence/scenarios/delta-offset-recovery.json
+- path: evidence/scenarios/delta-register.json
+- path: evidence/scenarios/delta-schema-evolution.json
+- path: evidence/scenarios/delta-task-assignment.json
+- path: evidence/scenarios/delta-task-start.json
+- path: evidence/scenarios/delta-worker-recovery.json
+- path: evidence/second-live/cleanup.json
+- path: evidence/second-live/container-images.json
+- path: evidence/second-live/delta-initial-write.json
+- path: evidence/second-live/delta-offset-recovery.json
+- path: evidence/source-verification.yaml
+- path: evidence/static/behavior-bytecode.txt
+- path: evidence/static/config-semantics.txt
+- path: evidence/static/configdef.txt
+- path: evidence/static/dependencies.txt
+- path: evidence/static/dynamic-loading.txt
+- path: evidence/static/package-origin.txt
+- path: evidence/static/service-loader.txt
+issues: []
+project_fingerprint: null

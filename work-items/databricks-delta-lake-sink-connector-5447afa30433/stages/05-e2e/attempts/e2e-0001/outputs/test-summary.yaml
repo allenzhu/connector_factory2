@@ -1,0 +1,145 @@
+schema_version: 1
+status: FAILED
+summary: 改写插件可被 Apache Connect 3.9.1 发现，Connector 已启动。两个 Task 因默认分区器类型转换失败，1 个场景通过、1
+  个失败、9 个未执行。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0001
+evaluate_attempt: evaluate-0002
+project_root: project/databricks-delta-lake-sink-connector
+project_fingerprint: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263
+test_command: mvn -B -ntp -pl e2e-tests verify -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/distribution/target/databricks-delta-lake-sink-connector-1.1.0.zip
+  -Dconnector.runtime.profile=rewritten -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/stages/05-e2e/attempts/e2e-0001/evidence
+  -Dconnector.probe.tmpPrefix=e2e-0001-delta-probe-
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1
+  evidence:
+  - evidence/environment/connect-version.json
+  - evidence/environment/container-images.json
+  - evidence/environment/warehouse-health.json
+  - evidence/environment/staging.json
+  - evidence/runtime/maven.log
+build:
+  status: SUCCEEDED
+  command: mvn -B -ntp clean verify -DskipTests
+  exit_code: 0
+  evidence:
+  - evidence/build/maven.log
+  - evidence/build/maven-exit.txt
+  - evidence/build/distribution-inventory.txt
+  - evidence/build/distribution-integrity.txt
+  - evidence/build/distribution.sha256
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: false
+scenario_counts:
+  PASSED: 1
+  FAILED: 1
+  BLOCKED: 0
+  NOT_RUN: 9
+scenarios:
+- scenario_id: delta-initial-write
+  status: NOT_RUN
+  expected: 目标 Delta 包含 101/alpha、102/beta、201/gamma，分区列对应实际 Kafka 分区，分区 0/1 均产生暂存
+    Parquet。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-task-assignment
+  status: FAILED
+  expected: Connector 和两个 Task 均 RUNNING，Kafka 消费组两个成员各分配一个分区。
+  actual: 两个 Task 均为 FAILED。S3SinkTask.newPartitioner 将 DefaultPartitioner 强制转换为 SchemaPartitioner，触发
+    ClassCastException，未完成分区分配或 JDBC 初始化。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+  - evidence/runtime/connect-first-task-failure.log
+  - evidence/scenarios/delta-task-assignment-source.txt
+- scenario_id: delta-offset-recovery
+  status: NOT_RUN
+  expected: 原先 3 行保留且不重复，增加 id=103，消费组的分区 0 offset 前进一位。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-delivery-ordering
+  status: NOT_RUN
+  expected: 分区 0 的记录顺序为 101、102，分区 1 为 201。Delta SQL 查询的返回顺序由查询指定。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-error-retry
+  status: NOT_RUN
+  expected: 首次提交前返回 ProtocolChangedException，后续执行成功且行只出现一次。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-batching-backpressure
+  status: NOT_RUN
+  expected: COPY 未提交时仍为 6 行，分区 0 offset 保持 5；随后达到 9 行、offset 8。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-schema-evolution
+  status: NOT_RUN
+  expected: 本地端点按固定 schema 拒绝合并，目标表保持原 schema、11 行，受影响 Task 报错。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-invalid-address
+  status: PASSED
+  expected: HTTP 200，错误分别关联 delta.lake.host.name 与 delta.lake.http.path。
+  actual: Connect 返回 HTTP 200，配置错误分别关联 delta.lake.host.name 和 delta.lake.http.path。
+  evidence:
+  - evidence/scenarios/delta-invalid-address.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-external-recovery
+  status: NOT_RUN
+  expected: 第一次提交新增 id=105，第二次 COPY 跳过已加载文件，最终只有一行 id=105。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-worker-recovery
+  status: NOT_RUN
+  expected: 新 worker 标识不同，恢复两个 Task 并交付 id=202，已有记录保持唯一。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+- scenario_id: delta-kafka-recovery
+  status: NOT_RUN
+  expected: broker 解冻后交付 id=203，分区 1 的消费进度前进，旧数据保持唯一。
+  actual: 链式验证在 Task 启动时停止，本场景的操作及断言未执行。
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/junit-results.json
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: 809a21691c08f1c051ac06a8a71a1c0b08f05f66f5a96e6ff954faa77d24f195
+  available: true
+issues:
+- id: E2E-PARTITIONER-CAST-001
+  category: task_assignment
+  severity: critical
+  scenario: delta-task-assignment
+  summary: S3 默认分区器被错误强转，两个改写 Task 均无法启动。
+  expected: 适用的默认 Partitioner 可以启动两个 Task，两个消费组成员分别持有 Kafka 分区 0 和 1。
+  actual: 两个 Task 均为 FAILED。S3SinkTask.newPartitioner 将 DefaultPartitioner 强制转换为 SchemaPartitioner，触发
+    ClassCastException，未完成分区分配或 JDBC 初始化。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/connect-first-task-failure.log
+  - evidence/scenarios/delta-task-assignment-source.txt
+  - evidence/runtime/junit-results.json
+  suggested_action: 对照原版 newPartitioner 字节码恢复 Partitioner 接口类型的实例化，仅在原分支条件成立时应用 SchemaPartitioner
+    或 TombstoneSupportedPartitioner 装饰。用默认配置和两个 Task 复测启动、分区分配、后续 11 个冻结场景。

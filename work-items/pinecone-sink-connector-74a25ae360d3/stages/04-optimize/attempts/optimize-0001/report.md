@@ -1,17 +1,16 @@
-# Pinecone Sink 1.1.1 工程优化
+# Pinecone Sink Connector 1.1.1 Optimize
 
-`optimize-0001` 以 `initial` 模式完成。源工程来自 `magic-0001`，行为基线来自 `evaluate-0001`。
+`optimize-0001` 以 initial 模式收敛 `magic-0001` 生成的 Maven 工程。项目指纹为 `efad76d4dd04ed91970a0cf987896c889d29fbe6660875feb9c70e58dd85f581`。
 
-## 修复与证据
+## 行为修复
 
-- 原版在 Azure 模式下可使用已生成的向量处理纯文本。生成工程此前会抛出解析异常。现已恢复原版回退行为，同时保持普通模式对无效 JSON 的报错。
-- 原版允许向量元数据为 `Map` 接口的不同实现。现已移除对 `HashMap` 的强制转换。两处回归均在本轮改写前复现，以同一探针在修复后的 ZIP 上复测通过。见 [字节码对照](evidence/changes/vector-mapping.md)。
-- Maven Enforcer 报出传递版本冲突后，将生产依赖树已选中的八个依赖坐标集中到父 POM 管理。复测中四个 Maven 模块均通过收敛规则。见 [构建日志](evidence/build/enforcer-final.log)。
+- Azure 模式收到不能解析为 JSON 的 Kafka String 时，继续使用已经取得的 embedding，生成随机 UUID 并构造空 metadata。非 Azure 模式保留原版 `DataException`，Azure 纯文本回落记录固定告警。 [原版字节码](../../../02-evaluate/attempts/evaluate-0001/evidence/static/VectorConverter.txt#L879)
+- Azure Map 和 JSON 模式合并记录字段时保留原 metadata Map 的迭代顺序及自身引用表示。定向断言复现了修复前的顺序差异，修复后四个断言全部通过。 [修复前日志](evidence/tests/compatibility-before.log) [修复后日志](evidence/tests/compatibility-after.log)
 
-## 验证
+## 工程验证
 
-干净 Maven 构建、依赖收敛、源码格式、定向单元探针、静态依赖、ServiceLoader 动态加载和 ZIP 检查均通过。探针使用 JDK 17 和从 ZIP 解包的实际模块。distribution ZIP 及 Maven `target/` 在记录清单与 SHA-256 后已清理。
+- Maven 干净构建通过。父 POM 将七组传递依赖对齐到已有的分发版本，四个 reactor 项目均通过 Enforcer 依赖收敛。 [初次依赖检查](evidence/build/convergence-before.log) [最终构建与依赖树](evidence/build/maven-verify.log)
+- Java 格式检查和 `jdeps` 缺失依赖扫描通过。JVM 探针从生成 ZIP 加载 Connector SPI 和 Formatter SPI，核对 Task 类、版本和 HTTPS 校验。缺少 scheme 的 endpoint 由 `ConfigException` 拒绝。 [格式](evidence/static/formatting.log) [静态分析](evidence/static/jdeps-missing.log) [入口探针](evidence/compatibility/plugin-loading.log)
+- 分发 ZIP 的 CRC、LICENSE、入口和 73 个 JAR 检查通过。除改写后的 Connector JAR，其余 JAR 与修复前构建逐字节一致。构建目录和专用临时运行目录已清理。 [分发清单](evidence/distribution/zip-listing.txt) [清理验证](evidence/build/cleanup-check.txt)
 
-13 个基线场景、测试代码和断言均保持原样。完整 E2E 留待后续阶段运行。无需人工介入。
-
-[文件改动](outputs/change-set.yaml) · [验证结论](outputs/verification-summary.yaml) · [基线保护](outputs/baseline-guard.yaml)
+Evaluate 的 13 个场景、断言和容差全部保留。下游 E2E 将执行 Kafka 与 Kafka Connect 3.9.1 的完整行为验证。 [变更清单](outputs/change-set.yaml) [验证摘要](outputs/verification-summary.yaml) [基线检查](outputs/baseline-guard.yaml)

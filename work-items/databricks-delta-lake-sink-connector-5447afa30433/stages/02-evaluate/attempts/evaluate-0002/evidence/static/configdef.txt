@@ -1,0 +1,40 @@
+# Probe: java -cp '<ZIP lib/*>:<connect-api-3.9.1.jar>:<kafka-clients-3.9.1.jar>:<connect-json-3.9.1.jar>' ConfigProbe.java
+# connector=io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+# task=io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask
+# version=1.1.0
+# section	name	type	required	default	importance	validator	constraint	recommender
+direct	delta.lake.host.name	STRING	true	<null>	HIGH	HostNameValidator		
+direct	delta.lake.http.path	STRING	true	<null>	HIGH	HttpPathValidator		
+direct	delta.lake.token	PASSWORD	true	<null>	HIGH			
+direct	delta.lake.catalog	STRING	false		LOW			
+direct	delta.lake.database	STRING	false	default	LOW			
+direct	delta.lake.table.format	STRING	false	${topic}	MEDIUM			
+direct	delta.lake.topic2table.map	STRING	false		LOW	Topic2TableValidator		
+direct	delta.lake.table.auto.create	BOOLEAN	false	false	MEDIUM			
+direct	delta.lake.tables.location	STRING	false		HIGH			
+direct	delta.lake.table2partition.map	STRING	false		LOW			
+direct	delta.lake.user.agent	STRING	false	ConfluentPlatform	LOW			
+direct	staging.s3.access.key.id	STRING	true	<null>	HIGH			
+direct	staging.s3.secret.access.key	PASSWORD	true	<null>	HIGH			
+direct	staging.bucket.name	STRING	true	<null>	HIGH			
+direct	flush.interval.ms	LONG	false	300000	HIGH			
+direct	staging.s3.max.files.per.cycle	INT	false	10000	LOW	Range	[1,...]	
+direct	confluent.license	PASSWORD	false	<empty-password>	HIGH	LicenseValidator		
+direct	confluent.topic.bootstrap.servers	LIST	true	<null>	HIGH			
+direct	confluent.topic	STRING	false	_confluent-command	LOW			
+direct	confluent.topic.replication.factor	INT	false	3	LOW			
+staging	format.class	CLASS	true	<null>	HIGH			GenericRecommender
+staging	flush.size	INT	true	<null>	HIGH			
+staging	rotate.schedule.interval.ms	LONG	false	-1	MEDIUM			
+staging	schema.compatibility	STRING	false	NONE	HIGH			SchemaCompatibilityRecommender
+staging	s3.object.tagging	BOOLEAN	false	false	LOW			
+staging	s3.object.behavior.on.tagging.error	STRING	false	ignore	LOW	EnumValidator		
+staging	s3.region	STRING	false	us-west-2	MEDIUM	RegionValidator		RegionRecommender
+staging	s3.credentials.provider.class	CLASS	false	class com.amazonaws.auth.DefaultAWSCredentialsProviderChain	LOW	CredentialsProviderValidator		
+staging	s3.retry.backoff.ms	LONG	false	200	LOW	Range	[0,...]	
+staging	behavior.on.null.values	STRING	false	fail	LOW	EnumValidator		
+staging	s3.path.style.access.enabled	BOOLEAN	false	true	LOW			
+staging	storage.class	CLASS	true	<null>	HIGH			GenericRecommender
+staging	store.url	STRING	false	<null>	HIGH			
+staging	partitioner.class	CLASS	false	class io.confluent.connect.storage.partitioner.DefaultPartitioner	HIGH			GenericRecommender
+staging	timezone	STRING	false		MEDIUM	TimezoneValidator		PartitionerClassDependentsRecommender

@@ -105,6 +105,11 @@ description: 从已成功评估的 Kafka Connect 插件恢复可读源码，解�
   分支。
   `test-contract.yaml` 的 original runtime profile 仍作为 Evaluate 基线的审计元数据保留，
   但 Java 测试、fixture、POM 和 rewritten runtime 不得依赖或启动其中的原始镜像。
+- 构建和计算工程指纹前，将 [assets/LICENSE](assets/LICENSE) 原样复制到
+  `<project_root>/LICENSE`，与根 `pom.xml` 同级。该文件取自
+  [AutoMQ Enterprise 的 LICENSE](https://github.com/AutoMQ/automq-kafka-enterprise/blob/main/LICENSE)。
+  在仓库根目录运行 `cp skills/connector-magic/assets/LICENSE "${project_root}/LICENSE"`，
+  其中 `project_root` 为准备脚本返回的工程目录。提交脚本会逐字节核对文件内容。
 - 完成源码归一化后生成 distribution ZIP 并执行干净构建。捕获归一化、Maven 日志和 ZIP 内容清单
   后删除
   `target/`；项目中不得保留未解释的 plugin JAR、class 或 ZIP。

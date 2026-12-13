@@ -1,0 +1,79 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: e2e-0001
+stage: e2e
+status: FAILED
+started_at: '2026-12-10T15:40:12.403826Z'
+finished_at: '2026-12-10T15:44:27.312388Z'
+summary: 改写插件可被 Apache Connect 3.9.1 发现，Connector 已启动。两个 Task 因默认分区器类型转换失败，1 个场景通过、1
+  个失败、9 个未执行。
+outputs:
+- path: outputs/issues.yaml
+  sha256: d11ddecd1f716b77a5ed3648f719d2c801baa11dd84971f4a7057c5109d31da9
+- path: outputs/project-fingerprint.txt
+  sha256: 6ccd58f2bfc6e07481356230cd7cf891ae0cd3135673ed88fcd2abda054670fd
+- path: outputs/test-summary.yaml
+  sha256: 8b3452bad68321f5b3f1f93b71f8c4079682a7f1f09bdbe3e797fe6037a0688c
+- path: outputs/tested-artifact.zip
+  sha256: 809a21691c08f1c051ac06a8a71a1c0b08f05f66f5a96e6ff954faa77d24f195
+- path: outputs/tested-artifact.zip.sha256
+  sha256: 8548a753385ff815e37ee79963459cfca7b3bc3c9ab487dd3efee83debd4828e
+evidence:
+- path: evidence/build/distribution-integrity.txt
+- path: evidence/build/distribution-inventory.txt
+- path: evidence/build/distribution.sha256
+- path: evidence/build/maven-command.txt
+- path: evidence/build/maven-exit.txt
+- path: evidence/build/maven.log
+- path: evidence/cleanup/containers-before.txt
+- path: evidence/cleanup/images-before.txt
+- path: evidence/cleanup/networks-before.txt
+- path: evidence/cleanup/session-containers-observed.txt
+- path: evidence/cleanup/session-networks-observed.txt
+- path: evidence/cleanup/test-finished-at.txt
+- path: evidence/cleanup/test-started-at.txt
+- path: evidence/cleanup/testcontainers-session.txt
+- path: evidence/cleanup/verified.txt
+- path: evidence/environment/cleanup.json
+- path: evidence/environment/connect-version.json
+- path: evidence/environment/connect.log
+- path: evidence/environment/container-images.json
+- path: evidence/environment/kafka.log
+- path: evidence/environment/plugin-config.json
+- path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/s3-fixture.log
+- path: evidence/environment/staging.json
+- path: evidence/environment/warehouse-dns.txt.json
+- path: evidence/environment/warehouse-fixture.log
+- path: evidence/environment/warehouse-health.json
+- path: evidence/metrics/before-connector.txt
+- path: evidence/metrics/logger-config-initial.json
+- path: evidence/project-before.yaml
+- path: evidence/runtime/connect-first-task-failure.log
+- path: evidence/runtime/junit-full-report.txt
+- path: evidence/runtime/junit-results.json
+- path: evidence/runtime/maven-command.txt
+- path: evidence/runtime/maven-exit.txt
+- path: evidence/runtime/maven.log
+- path: evidence/scenarios/delta-invalid-address.json
+- path: evidence/scenarios/delta-register.json
+- path: evidence/scenarios/delta-task-assignment-source.txt
+- path: evidence/scenarios/delta-timeout-Task-start.json
+issues:
+- id: E2E-PARTITIONER-CAST-001
+  category: task_assignment
+  severity: critical
+  summary: S3 默认分区器被错误强转，两个改写 Task 均无法启动。
+  expected: 适用的默认 Partitioner 可以启动两个 Task，两个消费组成员分别持有 Kafka 分区 0 和 1。
+  actual: 两个 Task 均为 FAILED。S3SinkTask.newPartitioner 将 DefaultPartitioner 强制转换为 SchemaPartitioner，触发
+    ClassCastException，未完成分区分配或 JDBC 初始化。
+  reproducible: true
+  evidence:
+  - evidence/scenarios/delta-timeout-Task-start.json
+  - evidence/runtime/connect-first-task-failure.log
+  - evidence/scenarios/delta-task-assignment-source.txt
+  - evidence/runtime/junit-results.json
+  suggested_action: 对照原版 newPartitioner 字节码恢复 Partitioner 接口类型的实例化，仅在原分支条件成立时应用 SchemaPartitioner
+    或 TombstoneSupportedPartitioner 装饰。用默认配置和两个 Task 复测启动、分区分配、后续 11 个冻结场景。
+  scenario: delta-task-assignment
+project_fingerprint: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263

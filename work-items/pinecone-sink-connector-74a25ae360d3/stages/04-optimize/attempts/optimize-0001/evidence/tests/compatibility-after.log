@@ -1,0 +1,26 @@
+$ java --class-path '/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-optimize-optimize-0001-tsiwuodq/after/pinecone-sink-connector/lib/*:/Users/jiezhu/.m2/repository/org/apache/kafka/connect-api/3.9.1/connect-api-3.9.1.jar:/Users/jiezhu/.m2/repository/org/apache/kafka/connect-json/3.9.1/connect-json-3.9.1.jar:/Users/jiezhu/.m2/repository/org/apache/kafka/kafka-clients/3.9.1/kafka-clients-3.9.1.jar:/Users/jiezhu/.m2/repository/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar:/Users/jiezhu/.m2/repository/org/slf4j/slf4j-simple/1.7.36/slf4j-simple-1.7.36.jar:/Users/jiezhu/.m2/repository/com/fasterxml/jackson/module/jackson-module-afterburner/2.16.2/jackson-module-afterburner-2.16.2.jar:/Users/jiezhu/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.16.2/jackson-datatype-jdk8-2.16.2.jar' /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/04-optimize/attempts/optimize-0001/evidence/tests/VectorConverterProbe.java
+[main] INFO io.automq.connect.formatter.json.JsonFormatterConfig - JsonFormatterConfig values: 
+	schemas.cache.size = 128
+	schemas.enable = false
+
+[main] INFO org.apache.kafka.connect.json.JsonConverterConfig - JsonConverterConfig values: 
+	converter.type = key
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 128
+	schemas.enable = false
+
+[main] INFO org.apache.kafka.connect.json.JsonConverterConfig - JsonConverterConfig values: 
+	converter.type = value
+	decimal.format = BASE64
+	replace.null.with.default = true
+	schemas.cache.size = 128
+	schemas.enable = false
+
+[main] WARN io.automq.connect.pinecone.VectorConverter - Using the embedding for a plain-text Kafka value
+[main] WARN io.automq.connect.pinecone.VectorConverter - Record has no vector ID. Generating a UUID.
+PASS azure-plain-text
+PASS non-azure-invalid-json
+PASS azure-json-metadata
+PASS azure-map-metadata
+EXIT_CODE=0

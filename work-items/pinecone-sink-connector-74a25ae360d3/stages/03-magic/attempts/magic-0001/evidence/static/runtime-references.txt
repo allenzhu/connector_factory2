@@ -1,7 +1,0 @@
-连接器启动以 PineconeSinkConnectorConfig 解析配置。原 doStart 调用 registerOrValidateLicense，
-原 config 通过 LicenseConfigUtil 扩展许可证配置，原始路径见 original-license-dependencies.txt。
-保留的 Task 和向量转换器使用 Version、Strings、Validators、Recommenders、Formatter 和 JsonFormatter。
-版本资源位于 io/automq/connect/pinecone/version.properties。两个 SPI 描述符分别注册 Connector 与 JSON Formatter。
-原 connect-reporter 无生产源码调用，也不作为改写工程的 SPI 或 Maven 运行时依赖。
-私有工具实现通过 Kafka 3.9.1 公共 connect-api、connect-json、kafka-clients 及 worker 的 SLF4J 运行。
-改写工程保留 Pinecone Java SDK 的 TLS gRPC 连接及 Azure OpenAI 的 HTTPS 客户端。

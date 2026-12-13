@@ -1,0 +1,360 @@
+$ mvn -B -f /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/pom.xml clean verify -DskipTests org.apache.maven.plugins:maven-dependency-plugin:3.8.1:tree -Dverbose org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Drules=dependencyConvergence
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] pinecone-sink-connector                                            [pom]
+[INFO] kafka-connect-pinecone-sink                                        [jar]
+[INFO] distribution                                                       [pom]
+[INFO] Pinecone Sink end-to-end tests                                     [jar]
+[INFO] 
+[INFO] -------------< io.automq.connect:pinecone-sink-connector >--------------
+[INFO] Building pinecone-sink-connector 1.1.1                             [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ pinecone-sink-connector ---
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ pinecone-sink-connector ---
+[INFO] io.automq.connect:pinecone-sink-connector:pom:1.1.1
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ pinecone-sink-connector ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -----------< io.automq.connect:kafka-connect-pinecone-sink >------------
+[INFO] Building kafka-connect-pinecone-sink 1.1.1                         [2/4]
+[INFO]   from kafka-connect-pinecone-sink/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-pinecone-sink ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/kafka-connect-pinecone-sink/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-pinecone-sink ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-pinecone-sink ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 13 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-pinecone-sink ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/kafka-connect-pinecone-sink/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-pinecone-sink ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ kafka-connect-pinecone-sink ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-pinecone-sink ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/kafka-connect-pinecone-sink/target/kafka-connect-pinecone-sink-1.1.1.jar
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ kafka-connect-pinecone-sink ---
+[INFO] io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[INFO] +- org.apache.kafka:connect-api:jar:3.9.1:provided
+[INFO] |  +- org.apache.kafka:kafka-clients:jar:3.9.1:provided
+[INFO] |  |  +- com.github.luben:zstd-jni:jar:1.5.6-4:provided
+[INFO] |  |  +- org.lz4:lz4-java:jar:1.8.0:provided
+[INFO] |  |  +- org.xerial.snappy:snappy-java:jar:1.1.10.5:provided
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:provided - omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:1.7.36:provided - omitted for duplicate)
+[INFO] |  \- javax.ws.rs:javax.ws.rs-api:jar:2.1.1:provided
+[INFO] +- org.apache.kafka:connect-json:jar:3.9.1:provided
+[INFO] |  +- (org.apache.kafka:connect-api:jar:3.9.1:provided - omitted for duplicate)
+[INFO] |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.16.2:provided - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.16.2:provided (version managed from 2.16.2)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.16.2:provided - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.16.2:provided - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.module:jackson-module-afterburner:jar:2.16.2:provided (version managed from 2.16.2)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.16.2:provided - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.16.2:provided - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:provided - omitted for duplicate)
+[INFO] +- org.slf4j:slf4j-api:jar:1.7.36:provided (scope not updated to compile)
+[INFO] +- io.pinecone:pinecone-client:jar:1.0.0:compile
+[INFO] |  +- io.grpc:grpc-protobuf:jar:1.60.2:compile (version managed from 1.60.2)
+[INFO] |  |  +- io.grpc:grpc-api:jar:1.60.2:compile (version managed from 1.60.2; scope not updated to compile)
+[INFO] |  |  |  +- (com.google.code.findbugs:jsr305:jar:3.0.2:compile - omitted for duplicate)
+[INFO] |  |  |  +- (com.google.errorprone:error_prone_annotations:jar:2.20.0:compile - omitted for conflict with 2.18.0)
+[INFO] |  |  |  \- (com.google.guava:guava:jar:32.1.1-jre:runtime - version managed from 32.0.1-android; omitted for duplicate)
+[INFO] |  |  +- (com.google.code.findbugs:jsr305:jar:3.0.2:compile - omitted for duplicate)
+[INFO] |  |  +- (com.google.protobuf:protobuf-java:jar:3.25.5:compile - version managed from 3.24.0; omitted for duplicate)
+[INFO] |  |  +- (com.google.api.grpc:proto-google-common-protos:jar:2.14.3:compile - version managed from 2.22.0; omitted for duplicate)
+[INFO] |  |  +- io.grpc:grpc-protobuf-lite:jar:1.60.2:compile (version managed from 1.60.2)
+[INFO] |  |  |  +- (io.grpc:grpc-api:jar:1.60.2:compile - version managed from 1.60.2; omitted for duplicate)
+[INFO] |  |  |  +- (com.google.code.findbugs:jsr305:jar:3.0.2:runtime - omitted for duplicate)
+[INFO] |  |  |  \- (com.google.guava:guava:jar:32.1.1-jre:runtime - version managed from 32.0.1-android; omitted for duplicate)
+[INFO] |  |  \- (com.google.guava:guava:jar:32.1.1-jre:runtime - version managed from 32.0.1-android; omitted for duplicate)
+[INFO] |  +- io.grpc:grpc-stub:jar:1.60.2:compile (version managed from 1.60.2)
+[INFO] |  |  +- (io.grpc:grpc-api:jar:1.60.2:compile - version managed from 1.60.2; omitted for duplicate)
+[INFO] |  |  +- (com.google.guava:guava:jar:32.1.1-jre:compile - version managed from 32.0.1-android; omitted for duplicate)
+[INFO] |  |  \- (com.google.errorprone:error_prone_annotations:jar:2.20.0:runtime - omitted for conflict with 2.18.0)
+[INFO] |  +- io.grpc:grpc-netty:jar:1.60.2:compile (version managed from 1.60.2)
+[INFO] |  |  +- io.grpc:grpc-core:jar:1.60.2:compile (version managed from 1.60.2)
+[INFO] |  |  |  +- (io.grpc:grpc-api:jar:1.60.2:compile - version managed from 1.60.2; omitted for duplicate)
+[INFO] |  |  |  +- (com.google.code.gson:gson:jar:2.9.1:runtime - version managed from 2.10.1; omitted for duplicate)
+[INFO] |  |  |  +- com.google.android:annotations:jar:4.1.1.4:runtime
+[INFO] |  |  |  +- org.codehaus.mojo:animal-sniffer-annotations:jar:1.23:runtime
+[INFO] |  |  |  +- (com.google.errorprone:error_prone_annotations:jar:2.20.0:runtime - omitted for conflict with 2.18.0)
+[INFO] |  |  |  +- (com.google.guava:guava:jar:32.1.1-jre:runtime - version managed from 32.0.1-android; omitted for duplicate)
+[INFO] |  |  |  +- (io.perfmark:perfmark-api:jar:0.26.0:runtime - omitted for duplicate)
+[INFO] |  |  |  +- io.grpc:grpc-context:jar:1.60.2:runtime (version managed from 1.60.2)
+[INFO] |  |  |  |  \- (io.grpc:grpc-api:jar:1.60.2:runtime - version managed from 1.60.2; omitted for duplicate)
+[INFO] |  |  |  \- io.grpc:grpc-util:jar:1.60.2:runtime (version managed from 1.60.2)
+[INFO] |  |  |     +- (org.codehaus.mojo:animal-sniffer-annotations:jar:1.23:runtime - omitted for duplicate)
+[INFO] |  |  |     \- (com.google.guava:guava:jar:32.1.1-jre:runtime - version managed from 32.0.1-android; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-codec-http2:jar:4.1.118.Final:compile (version managed from 4.1.100.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-transport:jar:4.1.118.Final:compile (version managed from 4.1.118.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-resolver:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-handler:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-http:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  +- io.netty:netty-handler-proxy:jar:4.1.118.Final:compile (version managed from 4.1.100.Final)
+[INFO] |  |  |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  +- (io.netty:netty-codec:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  +- io.netty:netty-codec-socks:jar:4.1.118.Final:compile (version managed from 4.1.118.Final)
+[INFO] |  |  |  |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  |  +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  |  \- (io.netty:netty-codec:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  |  \- (io.netty:netty-codec-http:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |  +- (com.google.guava:guava:jar:32.1.1-jre:runtime - version managed from 32.0.1-android; omitted for duplicate)
+[INFO] |  |  +- (com.google.errorprone:error_prone_annotations:jar:2.20.0:runtime - omitted for conflict with 2.18.0)
+[INFO] |  |  +- io.perfmark:perfmark-api:jar:0.26.0:runtime
+[INFO] |  |  \- io.netty:netty-transport-native-unix-common:jar:4.1.118.Final:compile (version managed from 4.1.100.Final)
+[INFO] |  |     +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |     +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  |     \- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |  +- com.google.api.grpc:proto-google-common-protos:jar:2.14.3:compile (version managed from 2.14.3; scope not updated to compile)
+[INFO] |  |  \- (com.google.protobuf:protobuf-java:jar:3.25.5:compile - version managed from 3.21.12; omitted for duplicate)
+[INFO] |  +- com.squareup.okhttp3:okhttp:jar:4.12.0:runtime
+[INFO] |  |  +- com.squareup.okio:okio:jar:3.6.0:runtime
+[INFO] |  |  |  \- com.squareup.okio:okio-jvm:jar:3.6.0:runtime
+[INFO] |  |  |     +- (org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:runtime - version managed from 1.9.10; omitted for duplicate)
+[INFO] |  |  |     \- org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10:runtime
+[INFO] |  |  \- org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:runtime (version managed from 1.8.21)
+[INFO] |  |     +- org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:runtime
+[INFO] |  |     |  +- (org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.8.21:runtime - omitted for conflict with 1.9.10)
+[INFO] |  |     |  \- org.jetbrains:annotations:jar:13.0:runtime
+[INFO] |  |     \- org.jetbrains.kotlin:kotlin-stdlib-jdk7:jar:1.8.21:runtime
+[INFO] |  |        \- (org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:runtime - omitted for duplicate)
+[INFO] |  +- com.squareup.okhttp3:logging-interceptor:jar:4.12.0:runtime
+[INFO] |  |  +- (com.squareup.okhttp3:okhttp:jar:4.12.0:runtime - omitted for duplicate)
+[INFO] |  |  \- (org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:runtime - version managed from 1.8.21; omitted for duplicate)
+[INFO] |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.16.2:runtime - version managed from 2.14.2; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.core:jackson-core:jar:2.16.2:compile (version managed from 2.14.2)
+[INFO] |  +- com.google.code.gson:gson:jar:2.9.1:runtime (version managed from 2.9.1)
+[INFO] |  +- io.gsonfire:gson-fire:jar:1.8.5:runtime
+[INFO] |  |  \- (com.google.code.gson:gson:jar:2.9.1:runtime - version managed from 2.8.6; omitted for duplicate)
+[INFO] |  +- org.openapitools:jackson-databind-nullable:jar:0.2.6:runtime
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.16.2:runtime - version managed from 2.14.0-rc2; omitted for duplicate)
+[INFO] |  +- (com.google.protobuf:protobuf-java:jar:3.25.5:runtime - version managed from 3.25.2; omitted for duplicate)
+[INFO] |  \- io.netty:netty-tcnative-boringssl-static:jar:2.0.70.Final:compile (version managed from 2.0.61.Final)
+[INFO] |     +- io.netty:netty-tcnative-classes:jar:2.0.70.Final:compile (version managed from 2.0.70.Final)
+[INFO] |     +- io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.70.Final:compile (version managed from 2.0.70.Final)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     +- io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.70.Final:compile (version managed from 2.0.70.Final)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     +- io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.70.Final:compile (version managed from 2.0.70.Final)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     +- io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.70.Final:compile (version managed from 2.0.70.Final)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |     \- io.netty:netty-tcnative-boringssl-static:jar:windows-x86_64:2.0.70.Final:compile (version managed from 2.0.70.Final)
+[INFO] |        +- (io.netty:netty-tcnative-boringssl-static:jar:linux-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |        +- (io.netty:netty-tcnative-boringssl-static:jar:linux-aarch_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |        +- (io.netty:netty-tcnative-boringssl-static:jar:osx-x86_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] |        \- (io.netty:netty-tcnative-boringssl-static:jar:osx-aarch_64:2.0.70.Final:compile - version managed from 2.0.70.Final; omitted for duplicate)
+[INFO] +- com.azure:azure-ai-openai:jar:1.0.0-beta.13:compile
+[INFO] |  +- (com.azure:azure-core:jar:1.54.1:compile - omitted for duplicate)
+[INFO] |  \- com.azure:azure-core-http-netty:jar:1.15.7:compile
+[INFO] |     +- (com.azure:azure-core:jar:1.54.1:compile - omitted for duplicate)
+[INFO] |     +- io.netty:netty-handler:jar:4.1.118.Final:compile (version managed from 4.1.115.Final)
+[INFO] |     |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- io.netty:netty-resolver:jar:4.1.118.Final:compile (version managed from 4.1.118.Final)
+[INFO] |     |  |  \- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-codec:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     +- (io.netty:netty-handler-proxy:jar:4.1.118.Final:compile - version managed from 4.1.115.Final; omitted for duplicate)
+[INFO] |     +- io.netty:netty-buffer:jar:4.1.118.Final:compile (version managed from 4.1.115.Final)
+[INFO] |     |  \- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     +- io.netty:netty-codec:jar:4.1.118.Final:compile (version managed from 4.1.115.Final)
+[INFO] |     |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     +- io.netty:netty-codec-http:jar:4.1.118.Final:compile (version managed from 4.1.115.Final)
+[INFO] |     |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-codec:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  \- (io.netty:netty-handler:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     +- (io.netty:netty-codec-http2:jar:4.1.118.Final:compile - version managed from 4.1.115.Final; omitted for duplicate)
+[INFO] |     +- (io.netty:netty-transport-native-unix-common:jar:4.1.118.Final:compile - version managed from 4.1.115.Final; omitted for duplicate)
+[INFO] |     +- io.netty:netty-transport-native-epoll:jar:linux-x86_64:4.1.118.Final:compile (version managed from 4.1.115.Final)
+[INFO] |     |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  \- io.netty:netty-transport-classes-epoll:jar:4.1.118.Final:compile (version managed from 4.1.118.Final)
+[INFO] |     |     +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |     +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |     +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     +- io.netty:netty-transport-native-kqueue:jar:osx-x86_64:4.1.118.Final:compile (version managed from 4.1.115.Final)
+[INFO] |     |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-transport-native-unix-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  \- io.netty:netty-transport-classes-kqueue:jar:4.1.118.Final:compile (version managed from 4.1.118.Final)
+[INFO] |     |     +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |     +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |     +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     +- (io.netty:netty-tcnative-boringssl-static:jar:2.0.70.Final:compile - version managed from 2.0.69.Final; omitted for duplicate)
+[INFO] |     +- io.projectreactor.netty:reactor-netty-http:jar:1.0.48:compile
+[INFO] |     |  +- (io.netty:netty-codec-http:jar:4.1.118.Final:compile - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-codec-http2:jar:4.1.118.Final:compile - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |     |  +- io.netty:netty-resolver-dns:jar:4.1.118.Final:compile (version managed from 4.1.112.Final)
+[INFO] |     |  |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  +- (io.netty:netty-resolver:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  +- (io.netty:netty-codec:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  +- io.netty:netty-codec-dns:jar:4.1.118.Final:compile (version managed from 4.1.118.Final)
+[INFO] |     |  |  |  +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  |  +- (io.netty:netty-buffer:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  |  +- (io.netty:netty-transport:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  |  \- (io.netty:netty-codec:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |  \- (io.netty:netty-handler:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- io.netty:netty-resolver-dns-native-macos:jar:osx-x86_64:4.1.118.Final:compile (version managed from 4.1.112.Final)
+[INFO] |     |  |  \- io.netty:netty-resolver-dns-classes-macos:jar:4.1.118.Final:compile (version managed from 4.1.118.Final)
+[INFO] |     |  |     +- (io.netty:netty-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |     +- (io.netty:netty-resolver-dns:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  |     \- (io.netty:netty-transport-native-unix-common:jar:4.1.118.Final:compile - version managed from 4.1.118.Final; omitted for duplicate)
+[INFO] |     |  +- (io.netty:netty-transport-native-epoll:jar:linux-x86_64:4.1.118.Final:compile - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |     |  +- io.projectreactor.netty:reactor-netty-core:jar:1.0.48:compile
+[INFO] |     |  |  +- (io.netty:netty-handler:jar:4.1.118.Final:compile - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |     |  |  +- (io.netty:netty-handler-proxy:jar:4.1.118.Final:compile - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |     |  |  +- (io.netty:netty-resolver-dns:jar:4.1.118.Final:compile - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |     |  |  +- (io.netty:netty-resolver-dns-native-macos:jar:osx-x86_64:4.1.118.Final:compile - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |     |  |  +- (io.netty:netty-transport-native-epoll:jar:linux-x86_64:4.1.118.Final:compile - version managed from 4.1.112.Final; omitted for duplicate)
+[INFO] |     |  |  \- (io.projectreactor:reactor-core:jar:3.4.41:compile - omitted for duplicate)
+[INFO] |     |  \- (io.projectreactor:reactor-core:jar:3.4.41:compile - omitted for duplicate)
+[INFO] |     \- io.netty:netty-common:jar:4.1.118.Final:compile (version managed from 4.1.115.Final)
+[INFO] +- com.azure:azure-core:jar:1.54.1:compile
+[INFO] |  +- com.azure:azure-json:jar:1.4.0:compile (version managed from 1.3.0)
+[INFO] |  +- com.azure:azure-xml:jar:1.1.0:compile
+[INFO] |  +- com.fasterxml.jackson.core:jackson-annotations:jar:2.16.2:compile (version managed from 2.17.2)
+[INFO] |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.16.2:compile - version managed from 2.17.2; omitted for duplicate)
+[INFO] |  +- (com.fasterxml.jackson.core:jackson-databind:jar:2.16.2:compile - version managed from 2.17.2; omitted for duplicate)
+[INFO] |  +- com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.16.2:compile (version managed from 2.17.2)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.16.2:compile - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-core:jar:2.16.2:compile - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  |  \- (com.fasterxml.jackson.core:jackson-databind:jar:2.16.2:compile - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:1.7.36:compile - omitted for duplicate)
+[INFO] |  \- io.projectreactor:reactor-core:jar:3.4.41:compile
+[INFO] |     \- org.reactivestreams:reactive-streams:jar:1.0.4:compile
+[INFO] +- com.fasterxml.jackson.core:jackson-databind:jar:2.16.2:compile
+[INFO] |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.16.2:compile - version managed from 2.16.2; omitted for duplicate)
+[INFO] |  \- (com.fasterxml.jackson.core:jackson-core:jar:2.16.2:compile - version managed from 2.16.2; omitted for duplicate)
+[INFO] +- com.google.protobuf:protobuf-java:jar:3.25.5:compile
+[INFO] \- com.google.guava:guava:jar:32.1.1-jre:compile
+[INFO]    +- com.google.guava:failureaccess:jar:1.0.1:compile
+[INFO]    +- com.google.guava:listenablefuture:jar:9999.0-empty-to-avoid-conflict-with-guava:compile
+[INFO]    +- com.google.code.findbugs:jsr305:jar:3.0.2:compile (scope not updated to compile)
+[INFO]    +- org.checkerframework:checker-qual:jar:3.33.0:compile
+[INFO]    +- com.google.errorprone:error_prone_annotations:jar:2.18.0:compile (scope not updated to compile)
+[INFO]    \- com.google.j2objc:j2objc-annotations:jar:2.8:compile
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-pinecone-sink ---
+[WARNING]  Parameter 'commandLineRules' (user property 'rules') is deprecated: Use enforcer.rules property instead
+[WARNING] Detected the usage of property '-Drules' which is deprecated. Use '-Denforcer.rules' instead.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for pinecone-sink-connector 1.1.1:
+[INFO] 
+[INFO] pinecone-sink-connector ............................ SUCCESS [  0.568 s]
+[INFO] kafka-connect-pinecone-sink ........................ FAILURE [  1.022 s]
+[INFO] distribution ....................................... SKIPPED
+[INFO] Pinecone Sink end-to-end tests ..................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.724 s
+[INFO] Finished at: 2026-12-07T18:05:30+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce (default-cli) on project kafka-connect-pinecone-sink: 
+[ERROR] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence failed with message:
+[ERROR] Failed while enforcing releasability.
+[ERROR] 
+[ERROR] Dependency convergence error for com.google.errorprone:error_prone_annotations:jar:2.20.0 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-protobuf:jar:1.60.2:compile
+[ERROR]       +-io.grpc:grpc-api:jar:1.60.2:compile
+[ERROR]         +-com.google.errorprone:error_prone_annotations:jar:2.20.0:compile
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-stub:jar:1.60.2:compile
+[ERROR]       +-com.google.errorprone:error_prone_annotations:jar:2.20.0:runtime
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-netty:jar:1.60.2:compile
+[ERROR]       +-io.grpc:grpc-core:jar:1.60.2:compile
+[ERROR]         +-com.google.errorprone:error_prone_annotations:jar:2.20.0:runtime
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-io.grpc:grpc-netty:jar:1.60.2:compile
+[ERROR]       +-com.google.errorprone:error_prone_annotations:jar:2.20.0:runtime
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-com.google.guava:guava:jar:32.1.1-jre:compile
+[ERROR]     +-com.google.errorprone:error_prone_annotations:jar:2.18.0:compile
+[ERROR] 
+[ERROR] 
+[ERROR] Dependency convergence error for org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10 paths to dependency are:
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.squareup.okhttp3:okhttp:jar:4.12.0:runtime
+[ERROR]       +-com.squareup.okio:okio:jar:3.6.0:runtime
+[ERROR]         +-com.squareup.okio:okio-jvm:jar:3.6.0:runtime
+[ERROR]           +-org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.9.10:runtime
+[ERROR] and
+[ERROR] +-io.automq.connect:kafka-connect-pinecone-sink:jar:1.1.1
+[ERROR]   +-io.pinecone:pinecone-client:jar:1.0.0:compile
+[ERROR]     +-com.squareup.okhttp3:okhttp:jar:4.12.0:runtime
+[ERROR]       +-org.jetbrains.kotlin:kotlin-stdlib-jdk8:jar:1.8.21:runtime
+[ERROR]         +-org.jetbrains.kotlin:kotlin-stdlib:jar:1.8.21:runtime
+[ERROR]           +-org.jetbrains.kotlin:kotlin-stdlib-common:jar:1.8.21:runtime
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-pinecone-sink
+EXIT_CODE=1

@@ -1,73 +1,72 @@
 schema_version: 1
-mode: initial
 status: SUCCEEDED
+mode: initial
 checks:
 - id: clean_build
   status: PASSED
   method: mvn -B clean verify -DskipTests
   exit_code: 0
-  summary: 完整 Maven reactor 干净构建通过，编译了基线测试。
+  summary: 四个 Maven reactor 项目均通过干净构建，E2E 测试源码编译完成。
   evidence:
-  - evidence/build/clean-verify-final.log
+  - evidence/build/maven-verify.log
 - id: dependency_convergence
   status: PASSED
-  method: mvn -B org.apache.maven.plugins:maven-enforcer-plugin:3.6.3:enforce -Drules=dependencyConvergence
+  method: maven-dependency-plugin:3.8.1:tree -Dverbose; maven-enforcer-plugin:3.5.0:enforce
+    -Drules=dependencyConvergence
   exit_code: 0
-  summary: 全 reactor 的 Maven Enforcer 依赖收敛规则通过。
+  summary: 各 reactor 项目的依赖收敛规则通过，分发包依赖 JAR 逐字节相同。
   evidence:
-  - evidence/build/enforcer-final.log
-  - evidence/build/dependency-tree-final.log
+  - evidence/build/maven-verify.log
+  - evidence/build/convergence-before.log
+  - evidence/build/convergence-intermediate.log
+  - evidence/distribution/zip-listing.txt
 - id: formatting
   status: PASSED
-  method: uv run python evidence/static/check-formatting.py <repository> <project>
+  method: connector-magic magic_contract._validate_java_source_format
   exit_code: 0
-  summary: 复用 Magic 格式校验器检查生产和测试源码。
+  summary: 生产及测试源码通过四空格缩进、120 列和继承声明等检查。
   evidence:
-  - evidence/static/check-formatting.py
   - evidence/static/formatting.log
 - id: unit_tests
   status: PASSED
-  method: uv run python evidence/tests/verify-distribution.py <project> --label after
-    unit plain-text map-metadata
+  method: java --class-path <distribution and worker classpath> evidence/tests/VectorConverterProbe.java
   exit_code: 0
-  summary: 配置、Map 和 Struct 向量、无效 JSON、纯文本 embedding 及 Map 元数据定向探针通过。
+  summary: 修复前复现三项差异。修复后四项 Azure 回落、metadata 及非 Azure 校验断言通过。
   evidence:
-  - evidence/tests/verify-distribution.py
-  - evidence/tests/OptimizeProbe.java
-  - evidence/tests/after-unit.log
-  - evidence/tests/after-plain-text.log
-  - evidence/tests/after-map-metadata.log
+  - evidence/tests/compatibility-after.log
+  - evidence/tests/compatibility-before.log
+  - evidence/tests/VectorConverterProbe.java
 - id: static_analysis
   status: PASSED
-  method: jdeps --multi-release 17 --missing-deps --class-path <distribution+worker>
-    <connector-module.jar>
+  method: jdeps --multi-release 17 --missing-deps --class-path <distribution and worker
+    classpath>
   exit_code: 0
-  summary: 用 ZIP 和 Kafka Connect 运行时类路径验证连接器模块无缺失的静态引用。
+  summary: Connector JAR 的类依赖扫描通过。
   evidence:
-  - evidence/static/after-jdeps.log
-  - evidence/distribution/final-probes.log
+  - evidence/static/jdeps-missing.log
 - id: dynamic_loading
   status: PASSED
-  method: java -cp <distribution+worker> evidence/tests/OptimizeProbe.java dynamic
+  method: java --class-path <distribution and worker classpath> evidence/compatibility/PluginLoadingProbe.java
   exit_code: 0
-  summary: ServiceLoader 实际加载连接器和格式化器，并验证 Task 链接、版本资源及 JSON 输出。
+  summary: 验证两项 SPI、Task 类、1.1.1 版本和 endpoint scheme 校验。
   evidence:
-  - evidence/compatibility/after-dynamic.log
+  - evidence/compatibility/plugin-loading.log
+  - evidence/compatibility/PluginLoadingProbe.java
 - id: distribution
   status: PASSED
-  method: uv run python evidence/tests/verify-distribution.py <project> --label after
-    unit plain-text map-metadata dynamic static
+  method: zipfile.testzip, Connector JAR and dependency byte comparison, SHA-256,
+    Maven clean
   exit_code: 0
-  summary: 检查 ZIP CRC、目录结构、73 个运行时 JAR、迁移后的 SPI，并确认无 Kafka worker 提供的重复 JAR。
+  summary: ZIP 完整性、SPI、LICENSE 和依赖清单检查通过，构建与运行目录已清理。
   evidence:
   - evidence/distribution/zip-listing.txt
-  - evidence/distribution/final-probes.log
-  - evidence/distribution/cleanup.log
+  - evidence/build/maven-cleanup.log
+  - evidence/build/cleanup-check.txt
 distribution:
   path: distribution/target/pinecone-sink-connector-1.1.1.zip
-  sha256: 26cc417f6b2fc68a5b80ca975443a5ab0fe5456ff6847881ed13039422a62c49
+  sha256: 3c7b7e34cd37a56f482890c7ef3b6a3ced48ea608a3df220de6b13b6568cd545
   retained: false
   cleaned: true
   evidence:
   - evidence/distribution/zip-listing.txt
-  - evidence/distribution/cleanup.log
+  - evidence/build/cleanup-check.txt

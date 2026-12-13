@@ -1,0 +1,16 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: 发行 ZIP 来自 Confluent Hub，归档 manifest 标记所有者为 Confluent 并声明其软件评估许可。主 JAR Maven 坐标和发行名称与版本一致。
+  evidence:
+  - evidence/static/package-origin.txt
+connectors:
+- class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  type: sink
+  task_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask
+  discovery:
+    mechanisms:
+    - class_path_scan
+    evidence:
+    - evidence/static/service-loader.txt
+    - evidence/environment/plugin-discovery.json

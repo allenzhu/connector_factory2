@@ -1,0 +1,23 @@
+改写项目分区器实例化与包装分支，未修改项目
+   172	    private Partitioner<?> newPartitioner(S3SinkConnectorConfig config)
+   173	            throws ClassNotFoundException, IllegalAccessException, InstantiationException {
+   174	        Class<?> partitionerClass = config.getClass("partitioner.class");
+   175	        Partitioner partitioner = (SchemaPartitioner) partitionerClass.newInstance();
+   176	        HashMap<String, Object> plainValues = new HashMap<String, Object>(config.plainValues());
+   177	        Map<String, Object> originals = config.originals();
+   178	        for (String originalKey : originals.keySet()) {
+   179	            if (plainValues.containsKey(originalKey)) continue;
+   180	            plainValues.put(originalKey, originals.get(originalKey));
+   181	        }
+   182	        if (config.getSchemaPartitionAffixType() != S3SinkConnectorConfig.AffixType.NONE) {
+   183	            partitioner = new SchemaPartitioner(partitioner);
+   184	        }
+   185	        if (config.isTombstoneWriteEnabled()) {
+   186	            String tomebstonePartition = config.getTombstoneEncodedPartition();
+   187	            partitioner = new TombstoneSupportedPartitioner(partitioner, tomebstonePartition);
+   188	        }
+   189	        partitioner.configure(plainValues);
+   190	        return partitioner;
+/Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/DefaultPartitioner.java:11:public class DefaultPartitioner<T> implements Partitioner<T> {
+/Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkConnectorConfig.java:26:import io.automq.connect.storage.partitioner.DefaultPartitioner;
+/Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkConnectorConfig.java:965:                        DefaultPartitioner.class,

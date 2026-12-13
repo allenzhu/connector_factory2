@@ -1,0 +1,130 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] databricks-delta-lake-sink-connector                               [pom]
+[INFO] kafka-connect-storage-core                                         [jar]
+[INFO] kafka-connect-databricks-delta-lake                                [jar]
+[INFO] databricks-delta-lake-sink-connector-distribution                  [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] -----------< io.automq:databricks-delta-lake-sink-connector >-----------
+[INFO] Building databricks-delta-lake-sink-connector 1.1.0                [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ databricks-delta-lake-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:databricks-delta-lake-sink-connector:1.1.0
+[INFO] 
+[INFO] ----------------< io.automq:kafka-connect-storage-core >----------------
+[INFO] Building kafka-connect-storage-core 11.2.42                        [2/5]
+[INFO]   from kafka-connect-storage-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-storage-core ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:kafka-connect-storage-core:11.2.42
+[INFO] 
+[INFO] -----------< io.automq:kafka-connect-databricks-delta-lake >------------
+[INFO] Building kafka-connect-databricks-delta-lake 1.1.0                 [3/5]
+[INFO]   from kafka-connect-databricks-delta-lake/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-databricks-delta-lake ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:kafka-connect-databricks-delta-lake:1.1.0
+[INFO] 
+[INFO] ----< io.automq:databricks-delta-lake-sink-connector-distribution >-----
+[INFO] Building databricks-delta-lake-sink-connector-distribution 1.1.0   [4/5]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ databricks-delta-lake-sink-connector-distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq:databricks-delta-lake-sink-connector-distribution:1.1.0
+[INFO] 
+[INFO] ------------------------< io.automq:e2e-tests >-------------------------
+[INFO] Building e2e-tests 1.1.0                                           [5/5]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ e2e-tests ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [databricks-delta-lake-sink-connector] Resolving Poms...
+[INFO] Project [databricks-delta-lake-sink-connector] Parsing source files
+[INFO] Project [kafka-connect-storage-core] Parsing source files
+[INFO] Project [kafka-connect-databricks-delta-lake] Parsing source files
+[INFO] Project [databricks-delta-lake-sink-connector-distribution] Parsing source files
+[INFO] Project [e2e-tests] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/StorageSinkConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/PartitionerConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/TimeBasedPartitioner.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/partitioner/FieldPartitioner.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/StorageSchemaCompatibility.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/storage/schema/SchemaProjector.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-storage-core/src/main/java/io/automq/connect/avro/AvroData.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/TopicPartitionWriter.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/util/FileRotationTracker.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/auth/AwsAssumeRoleCredentialsProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkConnectorValidator.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/CompressionType.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/S3Storage.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/storage/S3OutputStream.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/bytearray/ByteArrayRecordWriterProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/KeyValueHeaderRecordWriterProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/RecordViews.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/format/parquet/ParquetRecordWriterProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/s3/shaded/S3SinkTask.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/DatabricksDeltaLakeSinkTask.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/util/SafeExceptionTrace.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/util/AllowlistedFailureReason.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/util/RetryUtil.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/kafka-connect-databricks-delta-lake/src/main/java/io/automq/connect/databricks/deltalake/DatabricksDeltaLakeSinkConnector.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/JmxNames.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/databricks-delta-lake-sink-connector-5447afa30433/project/databricks-delta-lake-sink-connector/e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 2h 20m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary:
+[INFO] 
+[INFO] databricks-delta-lake-sink-connector 1.1.0 ......... SUCCESS [  0.381 s]
+[INFO] kafka-connect-storage-core 11.2.42 ................. SUCCESS [  0.193 s]
+[INFO] kafka-connect-databricks-delta-lake 1.1.0 .......... SUCCESS [  0.352 s]
+[INFO] databricks-delta-lake-sink-connector-distribution 1.1.0 SUCCESS [  0.018 s]
+[INFO] e2e-tests 1.1.0 .................................... SUCCESS [  8.291 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.342 s
+[INFO] Finished at: 2026-12-10T23:29:57+08:00
+[INFO] ------------------------------------------------------------------------

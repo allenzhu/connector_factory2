@@ -1,33 +1,130 @@
 {
-  "kafka_container_absent": {
+  "preflight_kafka": {
     "command": [
       "docker",
       "ps",
       "-aq",
       "--filter",
-      "id=47e8bd0c96c71ed80c2fc9c6f765be836830619d29691c3c4dfdef1909c183c2"
+      "id=869e5cd953177b6d9b3d4516542d7b18797dffeef5a13642ecb9f4b2ac9dab76"
     ],
-    "no_match": true
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
   },
-  "connect_container_absent": {
+  "preflight_connect": {
     "command": [
       "docker",
       "ps",
       "-aq",
       "--filter",
-      "id=40623cef217eab6a8463bde86f5290379449d805d9abbf51955c9612ab54f77f"
+      "id=fbed5fc651a74b605af7619a0e0c262dd84cb6056fa557df0086cd706ae798ea"
     ],
-    "no_match": true
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
   },
-  "network_absent": {
+  "preflight_network": {
     "command": [
       "docker",
       "network",
       "ls",
       "-q",
       "--filter",
-      "id=ec81910b150ae7679c0d6a6020a7ddfb01565e6f2fb3b440ef7ec46db3fe796e"
+      "id=49f61a9816e3328ce289452f42778279500995e8dd2419c026e18225e9bc5ae6"
     ],
-    "no_match": true
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
+  },
+  "preflight_session_containers": {
+    "command": [
+      "docker",
+      "ps",
+      "-aq",
+      "--filter",
+      "label=org.testcontainers.sessionId=36362e48-d71b-4ffc-a358-f65cf72b6085"
+    ],
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
+  },
+  "preflight_session_networks": {
+    "command": [
+      "docker",
+      "network",
+      "ls",
+      "-q",
+      "--filter",
+      "label=org.testcontainers.sessionId=36362e48-d71b-4ffc-a358-f65cf72b6085"
+    ],
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
+  },
+  "verified_kafka": {
+    "command": [
+      "docker",
+      "ps",
+      "-aq",
+      "--filter",
+      "id=6a0e404078d04265f6796af6991817e195b8a0677e1145a7d2130266519651fc"
+    ],
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
+  },
+  "verified_connect": {
+    "command": [
+      "docker",
+      "ps",
+      "-aq",
+      "--filter",
+      "id=45ffbf3f67c74ff2e1099ed9604d1c4d5b58f488c6a8a2bd50f0a20575bc3f93"
+    ],
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
+  },
+  "verified_network": {
+    "command": [
+      "docker",
+      "network",
+      "ls",
+      "-q",
+      "--filter",
+      "id=4ea21641247ff1a2de1e66b9517ce0604b8bf49919577fac3739bf2af8e805f8"
+    ],
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
+  },
+  "verified_session_containers": {
+    "command": [
+      "docker",
+      "ps",
+      "-aq",
+      "--filter",
+      "label=org.testcontainers.sessionId=44ae6a4a-51ce-4cf5-85ec-2a2572618441"
+    ],
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
+  },
+  "verified_session_networks": {
+    "command": [
+      "docker",
+      "network",
+      "ls",
+      "-q",
+      "--filter",
+      "label=org.testcontainers.sessionId=44ae6a4a-51ce-4cf5-85ec-2a2572618441"
+    ],
+    "no_match": true,
+    "exit_status": 0,
+    "remaining_ids": []
+  },
+  "isolated_java_fixture_dirs": {
+    "no_match": true,
+    "check": "Evaluate runtime 目录无 Maven/JUnit 测试创建的临时 Pinecone 目录"
   }
 }

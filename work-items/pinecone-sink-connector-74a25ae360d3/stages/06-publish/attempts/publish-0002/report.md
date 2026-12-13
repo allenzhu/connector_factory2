@@ -8,13 +8,13 @@
 - 连接器：`pinecone-sink-connector`
 - 版本：`1.1.1`
 - E2E attempt：`e2e-0001`
-- 项目指纹：`96a2f9aed8218e6d587e94f2ce33aaa2ac44e739e4edcceca22d18b55d40d6a6`
-- 发布 SHA-256：`49fcd1ab6128d493f84db7eb47c2b0f3404249f27b060462ff113042ebbf206a`
+- 项目指纹：`efad76d4dd04ed91970a0cf987896c889d29fbe6660875feb9c70e58dd85f581`
+- 发布 SHA-256：`12a78baff833452b97b26d73e6ab02455b2375b0c64d29ecf6f843a7c8223307`
 - 覆盖已有 release：`true`
 - GitHub 仓库：`https://github.com/allenzhu/pinecone-sink-connector`
-- GitHub 分支：`publish/1.1.1-96a2f9aed821`
-- GitHub commit：`2e32788762e4b9b4f4ee7fc03ca2846992e05894`
-- Pull Request：`https://github.com/allenzhu/pinecone-sink-connector/pull/1`
+- GitHub 分支：`publish/1.1.1-efad76d4dd04`
+- GitHub commit：`7afcefa66671740a86f262c3dde6b4802a470924`
+- Pull Request：`https://github.com/allenzhu/pinecone-sink-connector/pull/2`
 
 ## 验收结果
 本地 release 与 E2E 产物一致；GitHub PR 已创建或复用，等待人工审批。

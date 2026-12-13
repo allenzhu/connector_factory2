@@ -1,0 +1,69 @@
+/usr/bin/jdeps --multi-release 17 -verbose:class -filter:none --class-path "./*" kafka-connect-pinecone-sink-1.1.1.jar connect-formatters-api-0.2.3.jar connect-formatters-json-0.2.3.jar connect-licensing-extensions-0.9.35.jar confluent-licensing-new-7.5.8-14-ce.jar
+以下为保留的插件业务和 JSON formatter 的 io.confluent 非许可证类型引用。
+   io.confluent.connect.formatter.json.JsonFormatter  -> io.confluent.connect.formatter.api.Formatter       connect-formatters-api-0.2.3.jar
+   io.confluent.connect.formatter.json.JsonFormatter  -> io.confluent.connect.formatter.api.FormatterConfig connect-formatters-api-0.2.3.jar
+   io.confluent.connect.formatter.json.JsonFormatter  -> io.confluent.connect.formatter.json.JsonFormatterConfig connect-formatters-json-0.2.3.jar
+   io.confluent.connect.formatter.json.JsonFormatterConfig -> io.confluent.connect.formatter.api.FormatterConfig connect-formatters-api-0.2.3.jar
+   io.confluent.connect.formatter.json.JsonFormatterConfig -> io.confluent.connect.utils.ConfigKeys              connect-utils-0.5.0.jar
+   io.confluent.connect.formatter.json.JsonFormatterConfig -> io.confluent.connect.utils.ConfigKeys$Key          connect-utils-0.5.0.jar
+   io.confluent.connect.formatter.json.JsonFormatterConfig -> io.confluent.connect.utils.validators.Validators   connect-utils-0.5.0.jar
+   io.confluent.connect.formatter.json.JsonFormatterConfig -> io.confluent.connect.utils.validators.Validators$ComposeableValidator connect-utils-0.5.0.jar
+   io.confluent.connect.formatter.json.JsonFormatterProvider -> io.confluent.connect.formatter.api.Formatter       connect-formatters-api-0.2.3.jar
+   io.confluent.connect.formatter.json.JsonFormatterProvider -> io.confluent.connect.formatter.api.FormatterProvider connect-formatters-api-0.2.3.jar
+   io.confluent.connect.formatter.json.JsonFormatterProvider -> io.confluent.connect.formatter.json.JsonFormatter  connect-formatters-json-0.2.3.jar
+   io.confluent.connect.formatter.json.JsonFormatterProvider -> io.confluent.connect.formatter.json.JsonFormatterConfig connect-formatters-json-0.2.3.jar
+   io.confluent.connect.formatter.json.JsonFormatterProvider -> io.confluent.connect.utils.ConfigKeys              connect-utils-0.5.0.jar
+   io.confluent.connect.pinecone.PineconeSinkConnector -> io.confluent.connect.utils.Version                 connect-utils-0.5.0.jar
+   io.confluent.connect.pinecone.PineconeSinkConnectorConfig -> io.confluent.connect.utils.recommenders.Recommenders connect-utils-0.5.0.jar
+   io.confluent.connect.pinecone.PineconeSinkConnectorConfig -> io.confluent.connect.utils.validators.Validators   connect-utils-0.5.0.jar
+   io.confluent.connect.pinecone.PineconeSinkConnectorConfig -> io.confluent.connect.utils.validators.Validators$ComposeableValidator connect-utils-0.5.0.jar
+   io.confluent.connect.pinecone.PineconeSinkTask     -> io.confluent.connect.utils.Version                 connect-utils-0.5.0.jar
+   io.confluent.connect.pinecone.VectorConverter      -> io.confluent.connect.formatter.api.Formatter       connect-formatters-api-0.2.3.jar
+   io.confluent.connect.pinecone.VectorConverter      -> io.confluent.connect.formatter.json.JsonFormatter  connect-formatters-json-0.2.3.jar
+   io.confluent.connect.pinecone.VectorConverter      -> io.confluent.connect.formatter.json.JsonFormatterProvider connect-formatters-json-0.2.3.jar
+   io.confluent.connect.pinecone.VectorConverter      -> io.confluent.connect.utils.Strings                 connect-utils-0.5.0.jar
+
+javap -p -c 摘录用于定位各调用点：
+       4: invokestatic  #22                 // Method io/confluent/connect/utils/Version.forClass:(Ljava/lang/Class;)Ljava/lang/String;
+       4: invokestatic  #110                // Method io/confluent/connect/utils/Version.forClass:(Ljava/lang/Class;)Ljava/lang/String;
+      35: invokestatic  #35                 // Method io/confluent/connect/utils/validators/Validators.validUri:([Ljava/lang/String;)Lio/confluent/connect/utils/validators/Validators$ComposeableValidator;
+     220: invokestatic  #64                 // Method io/confluent/connect/utils/validators/Validators.oneOfAnyCase:([Ljava/lang/String;)Lio/confluent/connect/utils/validators/Validators$ComposeableValidator;
+     244: invokestatic  #69                 // Method io/confluent/connect/utils/recommenders/Recommenders.enumValues:(Ljava/lang/Class;[Ljava/lang/Enum;)Lorg/apache/kafka/common/config/ConfigDef$Recommender;
+       9: invokespecial #3                  // Method io/confluent/connect/formatter/json/JsonFormatterProvider."<init>":()V
+      15: invokevirtual #5                  // Method io/confluent/connect/formatter/json/JsonFormatterProvider.create:(Ljava/util/Map;)Lio/confluent/connect/formatter/api/Formatter;
+      15: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+      71: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+       8: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+      31: invokevirtual #91                 // Method io/confluent/connect/formatter/json/JsonFormatter.formatValue:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;Ljava/lang/Object;)[B
+      25: invokevirtual #6                  // Method io/confluent/connect/formatter/json/JsonFormatterConfig.values:()Ljava/util/Map;
+      48: invokevirtual #6                  // Method io/confluent/connect/formatter/json/JsonFormatterConfig.values:()Ljava/util/Map;
+       1: invokevirtual #15                 // Method config:()Lio/confluent/connect/formatter/json/JsonFormatterConfig;
+       4: invokespecial #4                  // Method io/confluent/connect/utils/ConfigKeys."<init>":()V
+      14: invokevirtual #8                  // Method io/confluent/connect/utils/ConfigKeys.define:(Ljava/lang/String;Lorg/apache/kafka/common/config/ConfigDef$Type;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      19: invokevirtual #10                 // Method io/confluent/connect/utils/ConfigKeys$Key.displayName:(Ljava/lang/String;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      28: invokevirtual #12                 // Method io/confluent/connect/utils/ConfigKeys$Key.defaultValue:(Ljava/lang/Object;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      33: invokevirtual #14                 // Method io/confluent/connect/utils/ConfigKeys$Key.documentation:(Ljava/lang/String;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      38: invokevirtual #16                 // Method io/confluent/connect/utils/ConfigKeys$Key.group:(Ljava/lang/String;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      51: invokestatic  #17                 // Method io/confluent/connect/utils/validators/Validators.between:(Ljava/lang/Number;Ljava/lang/Number;)Lio/confluent/connect/utils/validators/Validators$ComposeableValidator;
+      54: invokevirtual #18                 // Method io/confluent/connect/utils/ConfigKeys$Key.validator:(Lorg/apache/kafka/common/config/ConfigDef$Validator;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      60: invokevirtual #20                 // Method io/confluent/connect/utils/ConfigKeys$Key.importance:(Lorg/apache/kafka/common/config/ConfigDef$Importance;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      66: invokevirtual #22                 // Method io/confluent/connect/utils/ConfigKeys$Key.width:(Lorg/apache/kafka/common/config/ConfigDef$Width;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      76: invokevirtual #8                  // Method io/confluent/connect/utils/ConfigKeys.define:(Ljava/lang/String;Lorg/apache/kafka/common/config/ConfigDef$Type;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      81: invokevirtual #10                 // Method io/confluent/connect/utils/ConfigKeys$Key.displayName:(Ljava/lang/String;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      88: invokevirtual #12                 // Method io/confluent/connect/utils/ConfigKeys$Key.defaultValue:(Ljava/lang/Object;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      93: invokevirtual #14                 // Method io/confluent/connect/utils/ConfigKeys$Key.documentation:(Ljava/lang/String;)Lio/confluent/connect/utils/ConfigKeys$Key;
+      98: invokevirtual #16                 // Method io/confluent/connect/utils/ConfigKeys$Key.group:(Ljava/lang/String;)Lio/confluent/connect/utils/ConfigKeys$Key;
+     104: invokevirtual #20                 // Method io/confluent/connect/utils/ConfigKeys$Key.importance:(Lorg/apache/kafka/common/config/ConfigDef$Importance;)Lio/confluent/connect/utils/ConfigKeys$Key;
+     110: invokevirtual #22                 // Method io/confluent/connect/utils/ConfigKeys$Key.width:(Lorg/apache/kafka/common/config/ConfigDef$Width;)Lio/confluent/connect/utils/ConfigKeys$Key;
+       5: invokespecial #29                 // Method io/confluent/connect/formatter/api/FormatterConfig."<init>":(Lorg/apache/kafka/common/config/ConfigDef;Ljava/util/Map;)V
+       0: invokestatic  #36                 // Method configKeys:()Lio/confluent/connect/utils/ConfigKeys;
+       3: invokevirtual #37                 // Method io/confluent/connect/utils/ConfigKeys.toConfigDef:()Lorg/apache/kafka/common/config/ConfigDef;
+       0: invokestatic  #4                  // Method io/confluent/connect/formatter/json/JsonFormatterConfig.configKeys:()Lio/confluent/connect/utils/ConfigKeys;
+       5: invokespecial #6                  // Method io/confluent/connect/formatter/json/JsonFormatterConfig."<init>":(Ljava/util/Map;)V
+      14: invokespecial #7                  // Method io/confluent/connect/formatter/json/JsonFormatter."<init>":(Lio/confluent/connect/formatter/json/JsonFormatterConfig;)V
+
+VectorConverter 直接创建 JsonFormatterProvider 并通过 Formatter 接收实例；FormatterProvider 的 SPI 供运行时发现。
+JSON formatter 的配置依赖 ConfigKeys、Validators 和 FormatterConfig；源码可用 Kafka ConfigDef 表达相同配置语义。
+PineconeSinkConnector/Task.version() 读取 Version.forClass；VectorConverter 字符串判空依赖 Strings。
+PineconeSinkConnectorConfig 的 URI、错误模式校验和推荐值依赖 Validators 与 Recommenders。
+以本证据定位实际调用，按迁移后所需类型和语义恢复，原版通用 utils 的其他用途不在恢复范围。

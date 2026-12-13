@@ -1,0 +1,100 @@
+schema_version: 1
+components:
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-databricks-delta-lake-1.1.0.jar
+  classification: plugin_owned
+  rationale: 主模块承载 Delta Connector、Task 与嵌入的 S3 暂存实现。
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+  - evidence/decompilation/s3-restoration.txt
+  source_module: kafka-connect-databricks-delta-lake
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-common-11.2.42.jar
+  classification: private_rewritten
+  rationale: 原包保留实现仍调用該组件，精确坐标在两个公共仓库均不存在，所需类恢复到统一存储模块。
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+  source_module: kafka-connect-storage-core
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-core-11.2.42.jar
+  classification: private_rewritten
+  rationale: 原包保留实现仍调用該组件，精确坐标在两个公共仓库均不存在，所需类恢复到统一存储模块。
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+  source_module: kafka-connect-storage-core
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-format-11.2.42.jar
+  classification: private_rewritten
+  rationale: 原包保留实现仍调用該组件，精确坐标在两个公共仓库均不存在，所需类恢复到统一存储模块。
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+  source_module: kafka-connect-storage-core
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-partitioner-11.2.42.jar
+  classification: private_rewritten
+  rationale: 原包保留实现仍调用該组件，精确坐标在两个公共仓库均不存在，所需类恢复到统一存储模块。
+  evidence:
+  - evidence/dependencies/storage-restoration.txt
+  source_module: kafka-connect-storage-core
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-avro-data-7.7.11-42.jar
+  classification: private_rewritten
+  rationale: 精确构建版未发布到公共仓库，原版 AvroData 含公开候选缺少的 FIXED 和 Decimal 转换。恢复实际使用的转换代码与配置。
+  evidence:
+  - evidence/dependencies/storage-avro-restoration.txt
+  source_module: kafka-connect-storage-core
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-connect-storage-common-hadoop-shaded-guava-11.2.42.jar
+  classification: public_dependency
+  rationale: 保留源码对原混合 JAR 的 Time 和 SystemTime 引用由公开 common-utils 提供，两类已比较反汇编。Hadoop
+    自带独立公开 shaded Guava 依赖，原混合 JAR 不参与构建。
+  evidence:
+  - evidence/dependencies/source-jdeps.txt
+  - evidence/dependencies/public-resolution.txt
+  coordinates: io.confluent:common-utils:7.7.11
+  public_resolution:
+    status: available
+    repository: confluent_public
+    evidence:
+    - evidence/dependencies/public-resolution.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/kafka-avro-serializer-7.7.11-42.jar
+  classification: public_dependency
+  rationale: 保留的 Avro writer 使用 NonRecordContainer，公开构件中该类的反汇编与原构建等价。
+  evidence:
+  - evidence/dependencies/source-jdeps.txt
+  - evidence/dependencies/public-resolution.txt
+  coordinates: io.confluent:kafka-avro-serializer:7.7.11
+  public_resolution:
+    status: available
+    repository: confluent_public
+    evidence:
+    - evidence/dependencies/public-resolution.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/databricks-jdbc-3.4.5.jar
+  classification: public_dependency
+  rationale: 保留 JDBC 运行时入口，公开构件与 ZIP 内原分发驱动 SHA-1 一致。
+  evidence:
+  - evidence/dependencies/source-jdeps.txt
+  - evidence/dependencies/public-resolution.txt
+  coordinates: com.databricks:databricks-jdbc:3.4.5
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/public-resolution.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/connect-utils-0.5.0.jar
+  classification: removed_unused
+  rationale: 原仅使用 Version.forClass；版本由生成模块自身提供，保留源码和运行时资源已无原工具引用。
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+  - evidence/dependencies/source-jdeps.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/connect-licensing-extensions-0.9.56.jar
+  classification: license
+  rationale: 调用均来自原 Connector 许可管理与许可配置定义，重写工程的入口无需这些类。
+  evidence:
+  - evidence/decompilation/delta-restoration.txt
+  - evidence/dependencies/source-jdeps.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/logredactor-1.0.18.jar
+  classification: removed_unused
+  rationale: 原 ZIP 包含此构件，保留连接器、暂存和存储业务代码及其运行时资源不引用该构件。
+  evidence:
+  - evidence/dependencies/retained-check.txt
+  - evidence/dependencies/source-jdeps.txt
+- archive_path: confluentinc-kafka-connect-databricks-delta-lake-1.1.0/lib/logredactor-metrics-1.0.18.jar
+  classification: removed_unused
+  rationale: 原 ZIP 包含此构件，保留连接器、暂存和存储业务代码及其运行时资源不引用该构件。
+  evidence:
+  - evidence/dependencies/retained-check.txt
+  - evidence/dependencies/source-jdeps.txt

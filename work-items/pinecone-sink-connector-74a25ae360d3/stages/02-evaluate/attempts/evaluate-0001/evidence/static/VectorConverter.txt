@@ -1,727 +1,1821 @@
-Compiled from "VectorConverter.java"
-public class io.confluent.connect.pinecone.VectorConverter {
+/Users/jiezhu/setup/tools/java/jdk-17.0.14.jdk/Contents/Home/bin/javap -p -c -verbose -classpath <归档的全部 JAR 和本地 Kafka API> io.confluent.connect.pinecone.VectorConverter
+退出码 0
+
+Classfile jar:file:///private/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-_8k83pdj/static-analysis/confluentinc-kafka-connect-pinecone-sink-1.1.1-preview/lib/kafka-connect-pinecone-sink-1.1.1.jar!/io/confluent/connect/pinecone/VectorConverter.class
+  Last modified 2025?2?17?; size 13708 bytes
+  SHA-256 checksum 67f89f15fbd3905d88a9ed1d55ced31695ce7605582cc4201a2c05480adea404
+  Compiled from "VectorConverter.java"
+public class io.confluent.connect.pinecone.VectorConverter
+  minor version: 0
+  major version: 52
+  flags: (0x0021) ACC_PUBLIC, ACC_SUPER
+  this_class: #9                          // io/confluent/connect/pinecone/VectorConverter
+  super_class: #138                       // java/lang/Object
+  interfaces: 0, fields: 6, methods: 19, attributes: 2
+Constant pool:
+    #1 = Methodref          #138.#260     // java/lang/Object."<init>":()V
+    #2 = Class              #261          // io/confluent/connect/formatter/json/JsonFormatterProvider
+    #3 = Methodref          #2.#260       // io/confluent/connect/formatter/json/JsonFormatterProvider."<init>":()V
+    #4 = Methodref          #262.#263     // com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+    #5 = Methodref          #2.#264       // io/confluent/connect/formatter/json/JsonFormatterProvider.create:(Ljava/util/Map;)Lio/confluent/connect/formatter/api/Formatter;
+    #6 = Class              #265          // io/confluent/connect/formatter/json/JsonFormatter
+    #7 = Fieldref           #9.#266       // io/confluent/connect/pinecone/VectorConverter.formatter:Lio/confluent/connect/formatter/json/JsonFormatter;
+    #8 = Methodref          #9.#267       // io/confluent/connect/pinecone/VectorConverter.getValuesArray:(Lorg/apache/kafka/connect/data/Struct;)Ljava/util/List;
+    #9 = Class              #268          // io/confluent/connect/pinecone/VectorConverter
+   #10 = String             #269          // metadata
+   #11 = Methodref          #120.#270     // org/apache/kafka/connect/data/Struct.getMap:(Ljava/lang/String;)Ljava/util/Map;
+   #12 = Class              #271          // org/apache/kafka/connect/errors/DataException
+   #13 = Class              #272          // java/lang/NullPointerException
+   #14 = Fieldref           #9.#273       // io/confluent/connect/pinecone/VectorConverter.log:Lorg/slf4j/Logger;
+   #15 = String             #274          // Metadata key not found or not of type Struct:
+   #16 = InterfaceMethodref #275.#276     // org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #17 = Class              #277          // java/util/HashMap
+   #18 = Methodref          #17.#260      // java/util/HashMap."<init>":()V
+   #19 = String             #278          // value_string
+   #20 = Fieldref           #9.#279       // io/confluent/connect/pinecone/VectorConverter.objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+   #21 = Methodref          #136.#280     // com/fasterxml/jackson/databind/ObjectMapper.writeValueAsString:(Ljava/lang/Object;)Ljava/lang/String;
+   #22 = InterfaceMethodref #46.#281      // java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+   #23 = Class              #282          // com/fasterxml/jackson/core/JsonProcessingException
+   #24 = String             #283          // Not able to convert value to string
+   #25 = InterfaceMethodref #275.#284     // org/slf4j/Logger.warn:(Ljava/lang/String;)V
+   #26 = Methodref          #9.#285       // io/confluent/connect/pinecone/VectorConverter.getVectorId:(Lorg/apache/kafka/connect/data/Struct;)Ljava/lang/String;
+   #27 = Methodref          #9.#286       // io/confluent/connect/pinecone/VectorConverter.getMetadata:(Ljava/util/Map;)Lcom/google/protobuf/Struct;
+   #28 = Methodref          #9.#287       // io/confluent/connect/pinecone/VectorConverter.getVectorFromData:(Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
+   #29 = String             #192          // id
+   #30 = InterfaceMethodref #46.#288      // java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+   #31 = Class              #289          // java/lang/String
+   #32 = Methodref          #290.#291     // io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+   #33 = String             #292          // No id is present in records. Generating random UUID for ID value
+   #34 = Methodref          #9.#293       // io/confluent/connect/pinecone/VectorConverter.getUuid:()Ljava/lang/String;
+   #35 = Class              #294          // java/util/ArrayList
+   #36 = Methodref          #35.#260      // java/util/ArrayList."<init>":()V
+   #37 = String             #228          // values
+   #38 = Class              #295          // java/util/List
+   #39 = InterfaceMethodref #38.#296      // java/util/List.iterator:()Ljava/util/Iterator;
+   #40 = InterfaceMethodref #297.#298     // java/util/Iterator.hasNext:()Z
+   #41 = InterfaceMethodref #297.#299     // java/util/Iterator.next:()Ljava/lang/Object;
+   #42 = Methodref          #31.#300      // java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+   #43 = Methodref          #65.#301      // java/lang/Float.parseFloat:(Ljava/lang/String;)F
+   #44 = Methodref          #65.#302      // java/lang/Float.valueOf:(F)Ljava/lang/Float;
+   #45 = InterfaceMethodref #38.#303      // java/util/List.add:(Ljava/lang/Object;)Z
+   #46 = Class              #304          // java/util/Map
+   #47 = InterfaceMethodref #46.#305      // java/util/Map.keySet:()Ljava/util/Set;
+   #48 = InterfaceMethodref #306.#296     // java/util/Set.iterator:()Ljava/util/Iterator;
+   #49 = Methodref          #136.#307     // com/fasterxml/jackson/databind/ObjectMapper.readValue:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+   #50 = Class              #308          // java/lang/Exception
+   #51 = String             #309          // Not a valid Json String
+   #52 = String             #310          // Exception while parsing kafka value. Kafka value should be a valid JSON string.
+   #53 = Methodref          #12.#311      // org/apache/kafka/connect/errors/DataException."<init>":(Ljava/lang/String;)V
+   #54 = Methodref          #312.#313     // com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+   #55 = Fieldref           #314.#315     // com/google/protobuf/NullValue.NULL_VALUE:Lcom/google/protobuf/NullValue;
+   #56 = Methodref          #316.#317     // com/google/protobuf/Value$Builder.setNullValue:(Lcom/google/protobuf/NullValue;)Lcom/google/protobuf/Value$Builder;
+   #57 = Methodref          #316.#318     // com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+   #58 = Class              #319          // java/lang/Boolean
+   #59 = Methodref          #58.#320      // java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+   #60 = Methodref          #316.#321     // com/google/protobuf/Value$Builder.setBoolValue:(Z)Lcom/google/protobuf/Value$Builder;
+   #61 = Class              #322          // java/lang/Integer
+   #62 = Methodref          #66.#323      // java/lang/Double.parseDouble:(Ljava/lang/String;)D
+   #63 = Methodref          #316.#324     // com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
+   #64 = Class              #325          // java/lang/Long
+   #65 = Class              #326          // java/lang/Float
+   #66 = Class              #327          // java/lang/Double
+   #67 = Methodref          #316.#328     // com/google/protobuf/Value$Builder.setStringValue:(Ljava/lang/String;)Lcom/google/protobuf/Value$Builder;
+   #68 = Methodref          #120.#329     // org/apache/kafka/connect/data/Struct.getString:(Ljava/lang/String;)Ljava/lang/String;
+   #69 = Methodref          #330.#331     // java/util/UUID.randomUUID:()Ljava/util/UUID;
+   #70 = Methodref          #330.#332     // java/util/UUID.toString:()Ljava/lang/String;
+   #71 = Methodref          #9.#333       // io/confluent/connect/pinecone/VectorConverter.deduceValue:(Ljava/lang/Object;)Lcom/google/protobuf/Value;
+   #72 = Methodref          #334.#335     // com/google/protobuf/Struct.newBuilder:()Lcom/google/protobuf/Struct$Builder;
+   #73 = Methodref          #336.#337     // com/google/protobuf/Struct$Builder.putAllFields:(Ljava/util/Map;)Lcom/google/protobuf/Struct$Builder;
+   #74 = Methodref          #336.#338     // com/google/protobuf/Struct$Builder.build:()Lcom/google/protobuf/Struct;
+   #75 = Methodref          #120.#339     // org/apache/kafka/connect/data/Struct.getArray:(Ljava/lang/String;)Ljava/util/List;
+   #76 = String             #340          // Required field \'values\' is not of type Array.
+   #77 = Methodref          #12.#341      // org/apache/kafka/connect/errors/DataException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #78 = String             #342          // Required field \'values\' cannot be null.
+   #79 = Methodref          #13.#311      // java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+   #80 = String             #343          // UUID generated - {}
+   #81 = InterfaceMethodref #275.#344     // org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;)V
+   #82 = Methodref          #345.#346     // io/pinecone/proto/Vector.newBuilder:()Lio/pinecone/proto/Vector$Builder;
+   #83 = Methodref          #347.#348     // io/pinecone/proto/Vector$Builder.addAllValues:(Ljava/lang/Iterable;)Lio/pinecone/proto/Vector$Builder;
+   #84 = Methodref          #347.#349     // io/pinecone/proto/Vector$Builder.setId:(Ljava/lang/String;)Lio/pinecone/proto/Vector$Builder;
+   #85 = Methodref          #347.#350     // io/pinecone/proto/Vector$Builder.setMetadata:(Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector$Builder;
+   #86 = Methodref          #347.#351     // io/pinecone/proto/Vector$Builder.build:()Lio/pinecone/proto/Vector;
+   #87 = Methodref          #9.#352       // io/confluent/connect/pinecone/VectorConverter.getRecordSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+   #88 = Methodref          #9.#353       // io/confluent/connect/pinecone/VectorConverter.getRecordStruct:(Lorg/apache/kafka/connect/sink/SinkRecord;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/Struct;
+   #89 = Class              #354          // com/fasterxml/jackson/databind/util/RawValue
+   #90 = Methodref          #355.#356     // org/apache/kafka/connect/sink/SinkRecord.topic:()Ljava/lang/String;
+   #91 = Methodref          #6.#357       // io/confluent/connect/formatter/json/JsonFormatter.formatValue:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;Ljava/lang/Object;)[B
+   #92 = Fieldref           #358.#359     // com/fasterxml/jackson/core/JsonEncoding.UTF8:Lcom/fasterxml/jackson/core/JsonEncoding;
+   #93 = Methodref          #31.#360      // java/lang/String."<init>":([BLjava/lang/String;)V
+   #94 = Methodref          #89.#311      // com/fasterxml/jackson/databind/util/RawValue."<init>":(Ljava/lang/String;)V
+   #95 = Class              #361          // org/apache/kafka/connect/errors/ConnectException
+   #96 = String             #362          // Error converting record to payload string
+   #97 = Methodref          #95.#341      // org/apache/kafka/connect/errors/ConnectException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+   #98 = Methodref          #355.#363     // org/apache/kafka/connect/sink/SinkRecord.keySchema:()Lorg/apache/kafka/connect/data/Schema;
+   #99 = Methodref          #355.#364     // org/apache/kafka/connect/sink/SinkRecord.key:()Ljava/lang/Object;
+  #100 = Methodref          #9.#365       // io/confluent/connect/pinecone/VectorConverter.deduceSchema:(Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Schema;
+  #101 = Methodref          #355.#366     // org/apache/kafka/connect/sink/SinkRecord.valueSchema:()Lorg/apache/kafka/connect/data/Schema;
+  #102 = Methodref          #355.#367     // org/apache/kafka/connect/sink/SinkRecord.value:()Ljava/lang/Object;
+  #103 = Methodref          #368.#369     // org/apache/kafka/connect/data/SchemaBuilder.struct:()Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #104 = String             #370          // sinkrecord
+  #105 = Methodref          #368.#371     // org/apache/kafka/connect/data/SchemaBuilder.name:(Ljava/lang/String;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #106 = String             #190          // key
+  #107 = Methodref          #9.#372       // io/confluent/connect/pinecone/VectorConverter.deducedKeySchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+  #108 = Methodref          #368.#373     // org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #109 = String             #199          // value
+  #110 = Methodref          #9.#374       // io/confluent/connect/pinecone/VectorConverter.deducedValueSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+  #111 = String             #375          // timestamp
+  #112 = Fieldref           #376.#377     // org/apache/kafka/connect/data/Schema.OPTIONAL_INT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #113 = String             #378          // topic
+  #114 = Fieldref           #376.#379     // org/apache/kafka/connect/data/Schema.OPTIONAL_STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #115 = String             #380          // partition
+  #116 = Fieldref           #376.#381     // org/apache/kafka/connect/data/Schema.OPTIONAL_INT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #117 = String             #382          // offset
+  #118 = Methodref          #368.#383     // org/apache/kafka/connect/data/SchemaBuilder.build:()Lorg/apache/kafka/connect/data/Schema;
+  #119 = Methodref          #138.#332     // java/lang/Object.toString:()Ljava/lang/String;
+  #120 = Class              #384          // org/apache/kafka/connect/data/Struct
+  #121 = Methodref          #120.#385     // org/apache/kafka/connect/data/Struct."<init>":(Lorg/apache/kafka/connect/data/Schema;)V
+  #122 = Fieldref           #376.#386     // org/apache/kafka/connect/data/Schema.STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #123 = Methodref          #9.#387       // io/confluent/connect/pinecone/VectorConverter.convertKeyToString:(Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+  #124 = Methodref          #120.#388     // org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+  #125 = Methodref          #9.#389       // io/confluent/connect/pinecone/VectorConverter.convertValueToString:(Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+  #126 = Methodref          #355.#390     // org/apache/kafka/connect/sink/SinkRecord.timestamp:()Ljava/lang/Long;
+  #127 = Methodref          #355.#391     // org/apache/kafka/connect/sink/SinkRecord.kafkaPartition:()Ljava/lang/Integer;
+  #128 = Methodref          #355.#392     // org/apache/kafka/connect/sink/SinkRecord.kafkaOffset:()J
+  #129 = Methodref          #64.#393      // java/lang/Long.valueOf:(J)Ljava/lang/Long;
+  #130 = Fieldref           #376.#394     // org/apache/kafka/connect/data/Schema.OPTIONAL_BOOLEAN_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #131 = Fieldref           #376.#395     // org/apache/kafka/connect/data/Schema.OPTIONAL_FLOAT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #132 = Fieldref           #376.#396     // org/apache/kafka/connect/data/Schema.OPTIONAL_FLOAT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #133 = Class              #397          // "[B"
+  #134 = Fieldref           #376.#398     // org/apache/kafka/connect/data/Schema.OPTIONAL_BYTES_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #135 = Methodref          #399.#400     // org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+  #136 = Class              #401          // com/fasterxml/jackson/databind/ObjectMapper
+  #137 = Methodref          #136.#260     // com/fasterxml/jackson/databind/ObjectMapper."<init>":()V
+  #138 = Class              #402          // java/lang/Object
+  #139 = Utf8               log
+  #140 = Utf8               Lorg/slf4j/Logger;
+  #141 = Utf8               VALUES
+  #142 = Utf8               Ljava/lang/String;
+  #143 = Utf8               ConstantValue
+  #144 = Utf8               METADATA
+  #145 = Utf8               ID
+  #146 = Utf8               objectMapper
+  #147 = Utf8               Lcom/fasterxml/jackson/databind/ObjectMapper;
+  #148 = Utf8               formatter
+  #149 = Utf8               Lio/confluent/connect/formatter/json/JsonFormatter;
+  #150 = Utf8               <init>
+  #151 = Utf8               ()V
+  #152 = Utf8               Code
+  #153 = Utf8               LineNumberTable
+  #154 = Utf8               LocalVariableTable
+  #155 = Utf8               this
+  #156 = Utf8               Lio/confluent/connect/pinecone/VectorConverter;
+  #157 = Utf8               extractVectorFromStruct
+  #158 = Utf8               (Lorg/apache/kafka/connect/data/Struct;ZLjava/util/List;)Lio/pinecone/proto/Vector;
+  #159 = Utf8               valuesArray
+  #160 = Utf8               Ljava/util/List;
+  #161 = Utf8               ex
+  #162 = Utf8               Ljava/lang/RuntimeException;
+  #163 = Utf8               e
+  #164 = Utf8               Lcom/fasterxml/jackson/core/JsonProcessingException;
+  #165 = Utf8               recordStruct
+  #166 = Utf8               Lorg/apache/kafka/connect/data/Struct;
+  #167 = Utf8               isOpenAiMode
+  #168 = Utf8               Z
+  #169 = Utf8               embeddingValues
+  #170 = Utf8               metadataMap
+  #171 = Utf8               Ljava/util/Map;
+  #172 = Utf8               vectorId
+  #173 = Utf8               LocalVariableTypeTable
+  #174 = Utf8               Ljava/util/List<Ljava/lang/Float;>;
+  #175 = Utf8               Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;
+  #176 = Utf8               StackMapTable
+  #177 = Class              #295          // java/util/List
+  #178 = Class              #268          // io/confluent/connect/pinecone/VectorConverter
+  #179 = Class              #384          // org/apache/kafka/connect/data/Struct
+  #180 = Class              #304          // java/util/Map
+  #181 = Class              #403          // java/lang/RuntimeException
+  #182 = Class              #282          // com/fasterxml/jackson/core/JsonProcessingException
+  #183 = Utf8               Exceptions
+  #184 = Utf8               Signature
+  #185 = Utf8               (Lorg/apache/kafka/connect/data/Struct;ZLjava/util/List<Ljava/lang/Float;>;)Lio/pinecone/proto/Vector;
+  #186 = Utf8               extractVectorsFromMap
+  #187 = Utf8               (Ljava/util/Map;ZLjava/util/List;)Lio/pinecone/proto/Vector;
+  #188 = Utf8               val
+  #189 = Utf8               Ljava/lang/Object;
+  #190 = Utf8               key
+  #191 = Utf8               recordMap
+  #192 = Utf8               id
+  #193 = Class              #289          // java/lang/String
+  #194 = Class              #404          // java/util/Iterator
+  #195 = Utf8               (Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;ZLjava/util/List<Ljava/lang/Float;>;)Lio/pinecone/proto/Vector;
+  #196 = Utf8               extractVectorFromString
+  #197 = Utf8               (Ljava/lang/String;ZLjava/util/List;)Lio/pinecone/proto/Vector;
+  #198 = Utf8               Ljava/lang/Exception;
+  #199 = Utf8               value
+  #200 = Utf8               valueMap
+  #201 = Class              #308          // java/lang/Exception
+  #202 = Utf8               (Ljava/lang/String;ZLjava/util/List<Ljava/lang/Float;>;)Lio/pinecone/proto/Vector;
+  #203 = Utf8               deduceValue
+  #204 = Utf8               (Ljava/lang/Object;)Lcom/google/protobuf/Value;
+  #205 = Utf8               getVectorId
+  #206 = Utf8               (Lorg/apache/kafka/connect/data/Struct;)Ljava/lang/String;
+  #207 = Utf8               uuid
+  #208 = Utf8               Ljava/util/UUID;
+  #209 = Utf8               name
+  #210 = Utf8               Lorg/apache/kafka/connect/errors/DataException;
+  #211 = Class              #271          // org/apache/kafka/connect/errors/DataException
+  #212 = Utf8               getMetadata
+  #213 = Utf8               (Ljava/util/Map;)Lcom/google/protobuf/Struct;
+  #214 = Utf8               metaKey
+  #215 = Utf8               metadataFinalMap
+  #216 = Utf8               Ljava/util/Map<Ljava/lang/String;Lcom/google/protobuf/Value;>;
+  #217 = Utf8               (Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;)Lcom/google/protobuf/Struct;
+  #218 = Utf8               getValuesArray
+  #219 = Utf8               (Lorg/apache/kafka/connect/data/Struct;)Ljava/util/List;
+  #220 = Utf8               npe
+  #221 = Utf8               Ljava/lang/NullPointerException;
+  #222 = Class              #272          // java/lang/NullPointerException
+  #223 = Utf8               (Lorg/apache/kafka/connect/data/Struct;)Ljava/util/List<Ljava/lang/Float;>;
+  #224 = Utf8               getUuid
+  #225 = Utf8               ()Ljava/lang/String;
+  #226 = Utf8               getVectorFromData
+  #227 = Utf8               (Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
+  #228 = Utf8               values
+  #229 = Utf8               metadataStruct
+  #230 = Utf8               Lcom/google/protobuf/Struct;
+  #231 = Utf8               (Ljava/lang/String;Ljava/util/List<Ljava/lang/Float;>;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
+  #232 = Utf8               convertRecordToPayloadString
+  #233 = Utf8               (Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+  #234 = Utf8               record
+  #235 = Utf8               Lorg/apache/kafka/connect/sink/SinkRecord;
+  #236 = Utf8               recordSchema
+  #237 = Utf8               Lorg/apache/kafka/connect/data/Schema;
+  #238 = Utf8               rawValue
+  #239 = Utf8               Lcom/fasterxml/jackson/databind/util/RawValue;
+  #240 = Class              #405          // org/apache/kafka/connect/sink/SinkRecord
+  #241 = Class              #406          // org/apache/kafka/connect/data/Schema
+  #242 = Class              #354          // com/fasterxml/jackson/databind/util/RawValue
+  #243 = Class              #407          // java/io/UnsupportedEncodingException
+  #244 = Utf8               deducedKeySchema
+  #245 = Utf8               (Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+  #246 = Utf8               deducedValueSchema
+  #247 = Utf8               getRecordSchema
+  #248 = Utf8               recordSchemaBuilder
+  #249 = Utf8               Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #250 = Utf8               convertKeyToString
+  #251 = Utf8               convertValueToString
+  #252 = Utf8               getRecordStruct
+  #253 = Utf8               (Lorg/apache/kafka/connect/sink/SinkRecord;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/Struct;
+  #254 = Class              #402          // java/lang/Object
+  #255 = Utf8               deduceSchema
+  #256 = Utf8               (Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Schema;
+  #257 = Utf8               <clinit>
+  #258 = Utf8               SourceFile
+  #259 = Utf8               VectorConverter.java
+  #260 = NameAndType        #150:#151     // "<init>":()V
+  #261 = Utf8               io/confluent/connect/formatter/json/JsonFormatterProvider
+  #262 = Class              #408          // com/google/common/collect/Maps
+  #263 = NameAndType        #409:#410     // newHashMap:()Ljava/util/HashMap;
+  #264 = NameAndType        #411:#412     // create:(Ljava/util/Map;)Lio/confluent/connect/formatter/api/Formatter;
+  #265 = Utf8               io/confluent/connect/formatter/json/JsonFormatter
+  #266 = NameAndType        #148:#149     // formatter:Lio/confluent/connect/formatter/json/JsonFormatter;
+  #267 = NameAndType        #218:#219     // getValuesArray:(Lorg/apache/kafka/connect/data/Struct;)Ljava/util/List;
+  #268 = Utf8               io/confluent/connect/pinecone/VectorConverter
+  #269 = Utf8               metadata
+  #270 = NameAndType        #413:#414     // getMap:(Ljava/lang/String;)Ljava/util/Map;
+  #271 = Utf8               org/apache/kafka/connect/errors/DataException
+  #272 = Utf8               java/lang/NullPointerException
+  #273 = NameAndType        #139:#140     // log:Lorg/slf4j/Logger;
+  #274 = Utf8               Metadata key not found or not of type Struct:
+  #275 = Class              #415          // org/slf4j/Logger
+  #276 = NameAndType        #416:#417     // debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+  #277 = Utf8               java/util/HashMap
+  #278 = Utf8               value_string
+  #279 = NameAndType        #146:#147     // objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+  #280 = NameAndType        #418:#419     // writeValueAsString:(Ljava/lang/Object;)Ljava/lang/String;
+  #281 = NameAndType        #420:#421     // put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #282 = Utf8               com/fasterxml/jackson/core/JsonProcessingException
+  #283 = Utf8               Not able to convert value to string
+  #284 = NameAndType        #422:#423     // warn:(Ljava/lang/String;)V
+  #285 = NameAndType        #205:#206     // getVectorId:(Lorg/apache/kafka/connect/data/Struct;)Ljava/lang/String;
+  #286 = NameAndType        #212:#213     // getMetadata:(Ljava/util/Map;)Lcom/google/protobuf/Struct;
+  #287 = NameAndType        #226:#227     // getVectorFromData:(Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
+  #288 = NameAndType        #424:#425     // get:(Ljava/lang/Object;)Ljava/lang/Object;
+  #289 = Utf8               java/lang/String
+  #290 = Class              #426          // io/confluent/connect/utils/Strings
+  #291 = NameAndType        #427:#428     // isNullOrBlank:(Ljava/lang/String;)Z
+  #292 = Utf8               No id is present in records. Generating random UUID for ID value
+  #293 = NameAndType        #224:#225     // getUuid:()Ljava/lang/String;
+  #294 = Utf8               java/util/ArrayList
+  #295 = Utf8               java/util/List
+  #296 = NameAndType        #429:#430     // iterator:()Ljava/util/Iterator;
+  #297 = Class              #404          // java/util/Iterator
+  #298 = NameAndType        #431:#432     // hasNext:()Z
+  #299 = NameAndType        #433:#434     // next:()Ljava/lang/Object;
+  #300 = NameAndType        #435:#419     // valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+  #301 = NameAndType        #436:#437     // parseFloat:(Ljava/lang/String;)F
+  #302 = NameAndType        #435:#438     // valueOf:(F)Ljava/lang/Float;
+  #303 = NameAndType        #439:#440     // add:(Ljava/lang/Object;)Z
+  #304 = Utf8               java/util/Map
+  #305 = NameAndType        #441:#442     // keySet:()Ljava/util/Set;
+  #306 = Class              #443          // java/util/Set
+  #307 = NameAndType        #444:#445     // readValue:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+  #308 = Utf8               java/lang/Exception
+  #309 = Utf8               Not a valid Json String
+  #310 = Utf8               Exception while parsing kafka value. Kafka value should be a valid JSON string.
+  #311 = NameAndType        #150:#423     // "<init>":(Ljava/lang/String;)V
+  #312 = Class              #446          // com/google/protobuf/Value
+  #313 = NameAndType        #447:#450     // newBuilder:()Lcom/google/protobuf/Value$Builder;
+  #314 = Class              #451          // com/google/protobuf/NullValue
+  #315 = NameAndType        #452:#453     // NULL_VALUE:Lcom/google/protobuf/NullValue;
+  #316 = Class              #454          // com/google/protobuf/Value$Builder
+  #317 = NameAndType        #455:#456     // setNullValue:(Lcom/google/protobuf/NullValue;)Lcom/google/protobuf/Value$Builder;
+  #318 = NameAndType        #457:#458     // build:()Lcom/google/protobuf/Value;
+  #319 = Utf8               java/lang/Boolean
+  #320 = NameAndType        #459:#428     // parseBoolean:(Ljava/lang/String;)Z
+  #321 = NameAndType        #460:#461     // setBoolValue:(Z)Lcom/google/protobuf/Value$Builder;
+  #322 = Utf8               java/lang/Integer
+  #323 = NameAndType        #462:#463     // parseDouble:(Ljava/lang/String;)D
+  #324 = NameAndType        #464:#465     // setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
+  #325 = Utf8               java/lang/Long
+  #326 = Utf8               java/lang/Float
+  #327 = Utf8               java/lang/Double
+  #328 = NameAndType        #466:#467     // setStringValue:(Ljava/lang/String;)Lcom/google/protobuf/Value$Builder;
+  #329 = NameAndType        #468:#469     // getString:(Ljava/lang/String;)Ljava/lang/String;
+  #330 = Class              #470          // java/util/UUID
+  #331 = NameAndType        #471:#472     // randomUUID:()Ljava/util/UUID;
+  #332 = NameAndType        #473:#225     // toString:()Ljava/lang/String;
+  #333 = NameAndType        #203:#204     // deduceValue:(Ljava/lang/Object;)Lcom/google/protobuf/Value;
+  #334 = Class              #474          // com/google/protobuf/Struct
+  #335 = NameAndType        #447:#475     // newBuilder:()Lcom/google/protobuf/Struct$Builder;
+  #336 = Class              #476          // com/google/protobuf/Struct$Builder
+  #337 = NameAndType        #477:#478     // putAllFields:(Ljava/util/Map;)Lcom/google/protobuf/Struct$Builder;
+  #338 = NameAndType        #457:#479     // build:()Lcom/google/protobuf/Struct;
+  #339 = NameAndType        #480:#481     // getArray:(Ljava/lang/String;)Ljava/util/List;
+  #340 = Utf8               Required field \'values\' is not of type Array.
+  #341 = NameAndType        #150:#417     // "<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+  #342 = Utf8               Required field \'values\' cannot be null.
+  #343 = Utf8               UUID generated - {}
+  #344 = NameAndType        #482:#483     // trace:(Ljava/lang/String;Ljava/lang/Object;)V
+  #345 = Class              #484          // io/pinecone/proto/Vector
+  #346 = NameAndType        #447:#485     // newBuilder:()Lio/pinecone/proto/Vector$Builder;
+  #347 = Class              #486          // io/pinecone/proto/Vector$Builder
+  #348 = NameAndType        #487:#488     // addAllValues:(Ljava/lang/Iterable;)Lio/pinecone/proto/Vector$Builder;
+  #349 = NameAndType        #489:#490     // setId:(Ljava/lang/String;)Lio/pinecone/proto/Vector$Builder;
+  #350 = NameAndType        #491:#492     // setMetadata:(Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector$Builder;
+  #351 = NameAndType        #457:#493     // build:()Lio/pinecone/proto/Vector;
+  #352 = NameAndType        #247:#245     // getRecordSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+  #353 = NameAndType        #252:#253     // getRecordStruct:(Lorg/apache/kafka/connect/sink/SinkRecord;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/Struct;
+  #354 = Utf8               com/fasterxml/jackson/databind/util/RawValue
+  #355 = Class              #405          // org/apache/kafka/connect/sink/SinkRecord
+  #356 = NameAndType        #378:#225     // topic:()Ljava/lang/String;
+  #357 = NameAndType        #494:#495     // formatValue:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;Ljava/lang/Object;)[B
+  #358 = Class              #496          // com/fasterxml/jackson/core/JsonEncoding
+  #359 = NameAndType        #497:#498     // UTF8:Lcom/fasterxml/jackson/core/JsonEncoding;
+  #360 = NameAndType        #150:#499     // "<init>":([BLjava/lang/String;)V
+  #361 = Utf8               org/apache/kafka/connect/errors/ConnectException
+  #362 = Utf8               Error converting record to payload string
+  #363 = NameAndType        #500:#501     // keySchema:()Lorg/apache/kafka/connect/data/Schema;
+  #364 = NameAndType        #190:#434     // key:()Ljava/lang/Object;
+  #365 = NameAndType        #255:#256     // deduceSchema:(Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Schema;
+  #366 = NameAndType        #502:#501     // valueSchema:()Lorg/apache/kafka/connect/data/Schema;
+  #367 = NameAndType        #199:#434     // value:()Ljava/lang/Object;
+  #368 = Class              #503          // org/apache/kafka/connect/data/SchemaBuilder
+  #369 = NameAndType        #504:#505     // struct:()Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #370 = Utf8               sinkrecord
+  #371 = NameAndType        #209:#506     // name:(Ljava/lang/String;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #372 = NameAndType        #244:#245     // deducedKeySchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+  #373 = NameAndType        #507:#508     // field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #374 = NameAndType        #246:#245     // deducedValueSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+  #375 = Utf8               timestamp
+  #376 = Class              #406          // org/apache/kafka/connect/data/Schema
+  #377 = NameAndType        #509:#237     // OPTIONAL_INT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #378 = Utf8               topic
+  #379 = NameAndType        #510:#237     // OPTIONAL_STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #380 = Utf8               partition
+  #381 = NameAndType        #511:#237     // OPTIONAL_INT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #382 = Utf8               offset
+  #383 = NameAndType        #457:#501     // build:()Lorg/apache/kafka/connect/data/Schema;
+  #384 = Utf8               org/apache/kafka/connect/data/Struct
+  #385 = NameAndType        #150:#512     // "<init>":(Lorg/apache/kafka/connect/data/Schema;)V
+  #386 = NameAndType        #513:#237     // STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #387 = NameAndType        #250:#233     // convertKeyToString:(Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+  #388 = NameAndType        #420:#514     // put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+  #389 = NameAndType        #251:#233     // convertValueToString:(Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+  #390 = NameAndType        #375:#515     // timestamp:()Ljava/lang/Long;
+  #391 = NameAndType        #516:#517     // kafkaPartition:()Ljava/lang/Integer;
+  #392 = NameAndType        #518:#519     // kafkaOffset:()J
+  #393 = NameAndType        #435:#520     // valueOf:(J)Ljava/lang/Long;
+  #394 = NameAndType        #521:#237     // OPTIONAL_BOOLEAN_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #395 = NameAndType        #522:#237     // OPTIONAL_FLOAT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #396 = NameAndType        #523:#237     // OPTIONAL_FLOAT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #397 = Utf8               [B
+  #398 = NameAndType        #524:#237     // OPTIONAL_BYTES_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+  #399 = Class              #525          // org/slf4j/LoggerFactory
+  #400 = NameAndType        #526:#527     // getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+  #401 = Utf8               com/fasterxml/jackson/databind/ObjectMapper
+  #402 = Utf8               java/lang/Object
+  #403 = Utf8               java/lang/RuntimeException
+  #404 = Utf8               java/util/Iterator
+  #405 = Utf8               org/apache/kafka/connect/sink/SinkRecord
+  #406 = Utf8               org/apache/kafka/connect/data/Schema
+  #407 = Utf8               java/io/UnsupportedEncodingException
+  #408 = Utf8               com/google/common/collect/Maps
+  #409 = Utf8               newHashMap
+  #410 = Utf8               ()Ljava/util/HashMap;
+  #411 = Utf8               create
+  #412 = Utf8               (Ljava/util/Map;)Lio/confluent/connect/formatter/api/Formatter;
+  #413 = Utf8               getMap
+  #414 = Utf8               (Ljava/lang/String;)Ljava/util/Map;
+  #415 = Utf8               org/slf4j/Logger
+  #416 = Utf8               debug
+  #417 = Utf8               (Ljava/lang/String;Ljava/lang/Throwable;)V
+  #418 = Utf8               writeValueAsString
+  #419 = Utf8               (Ljava/lang/Object;)Ljava/lang/String;
+  #420 = Utf8               put
+  #421 = Utf8               (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+  #422 = Utf8               warn
+  #423 = Utf8               (Ljava/lang/String;)V
+  #424 = Utf8               get
+  #425 = Utf8               (Ljava/lang/Object;)Ljava/lang/Object;
+  #426 = Utf8               io/confluent/connect/utils/Strings
+  #427 = Utf8               isNullOrBlank
+  #428 = Utf8               (Ljava/lang/String;)Z
+  #429 = Utf8               iterator
+  #430 = Utf8               ()Ljava/util/Iterator;
+  #431 = Utf8               hasNext
+  #432 = Utf8               ()Z
+  #433 = Utf8               next
+  #434 = Utf8               ()Ljava/lang/Object;
+  #435 = Utf8               valueOf
+  #436 = Utf8               parseFloat
+  #437 = Utf8               (Ljava/lang/String;)F
+  #438 = Utf8               (F)Ljava/lang/Float;
+  #439 = Utf8               add
+  #440 = Utf8               (Ljava/lang/Object;)Z
+  #441 = Utf8               keySet
+  #442 = Utf8               ()Ljava/util/Set;
+  #443 = Utf8               java/util/Set
+  #444 = Utf8               readValue
+  #445 = Utf8               (Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+  #446 = Utf8               com/google/protobuf/Value
+  #447 = Utf8               newBuilder
+  #448 = Utf8               Builder
+  #449 = Utf8               InnerClasses
+  #450 = Utf8               ()Lcom/google/protobuf/Value$Builder;
+  #451 = Utf8               com/google/protobuf/NullValue
+  #452 = Utf8               NULL_VALUE
+  #453 = Utf8               Lcom/google/protobuf/NullValue;
+  #454 = Utf8               com/google/protobuf/Value$Builder
+  #455 = Utf8               setNullValue
+  #456 = Utf8               (Lcom/google/protobuf/NullValue;)Lcom/google/protobuf/Value$Builder;
+  #457 = Utf8               build
+  #458 = Utf8               ()Lcom/google/protobuf/Value;
+  #459 = Utf8               parseBoolean
+  #460 = Utf8               setBoolValue
+  #461 = Utf8               (Z)Lcom/google/protobuf/Value$Builder;
+  #462 = Utf8               parseDouble
+  #463 = Utf8               (Ljava/lang/String;)D
+  #464 = Utf8               setNumberValue
+  #465 = Utf8               (D)Lcom/google/protobuf/Value$Builder;
+  #466 = Utf8               setStringValue
+  #467 = Utf8               (Ljava/lang/String;)Lcom/google/protobuf/Value$Builder;
+  #468 = Utf8               getString
+  #469 = Utf8               (Ljava/lang/String;)Ljava/lang/String;
+  #470 = Utf8               java/util/UUID
+  #471 = Utf8               randomUUID
+  #472 = Utf8               ()Ljava/util/UUID;
+  #473 = Utf8               toString
+  #474 = Utf8               com/google/protobuf/Struct
+  #475 = Utf8               ()Lcom/google/protobuf/Struct$Builder;
+  #476 = Utf8               com/google/protobuf/Struct$Builder
+  #477 = Utf8               putAllFields
+  #478 = Utf8               (Ljava/util/Map;)Lcom/google/protobuf/Struct$Builder;
+  #479 = Utf8               ()Lcom/google/protobuf/Struct;
+  #480 = Utf8               getArray
+  #481 = Utf8               (Ljava/lang/String;)Ljava/util/List;
+  #482 = Utf8               trace
+  #483 = Utf8               (Ljava/lang/String;Ljava/lang/Object;)V
+  #484 = Utf8               io/pinecone/proto/Vector
+  #485 = Utf8               ()Lio/pinecone/proto/Vector$Builder;
+  #486 = Utf8               io/pinecone/proto/Vector$Builder
+  #487 = Utf8               addAllValues
+  #488 = Utf8               (Ljava/lang/Iterable;)Lio/pinecone/proto/Vector$Builder;
+  #489 = Utf8               setId
+  #490 = Utf8               (Ljava/lang/String;)Lio/pinecone/proto/Vector$Builder;
+  #491 = Utf8               setMetadata
+  #492 = Utf8               (Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector$Builder;
+  #493 = Utf8               ()Lio/pinecone/proto/Vector;
+  #494 = Utf8               formatValue
+  #495 = Utf8               (Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;Ljava/lang/Object;)[B
+  #496 = Utf8               com/fasterxml/jackson/core/JsonEncoding
+  #497 = Utf8               UTF8
+  #498 = Utf8               Lcom/fasterxml/jackson/core/JsonEncoding;
+  #499 = Utf8               ([BLjava/lang/String;)V
+  #500 = Utf8               keySchema
+  #501 = Utf8               ()Lorg/apache/kafka/connect/data/Schema;
+  #502 = Utf8               valueSchema
+  #503 = Utf8               org/apache/kafka/connect/data/SchemaBuilder
+  #504 = Utf8               struct
+  #505 = Utf8               ()Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #506 = Utf8               (Ljava/lang/String;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #507 = Utf8               field
+  #508 = Utf8               (Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+  #509 = Utf8               OPTIONAL_INT64_SCHEMA
+  #510 = Utf8               OPTIONAL_STRING_SCHEMA
+  #511 = Utf8               OPTIONAL_INT32_SCHEMA
+  #512 = Utf8               (Lorg/apache/kafka/connect/data/Schema;)V
+  #513 = Utf8               STRING_SCHEMA
+  #514 = Utf8               (Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+  #515 = Utf8               ()Ljava/lang/Long;
+  #516 = Utf8               kafkaPartition
+  #517 = Utf8               ()Ljava/lang/Integer;
+  #518 = Utf8               kafkaOffset
+  #519 = Utf8               ()J
+  #520 = Utf8               (J)Ljava/lang/Long;
+  #521 = Utf8               OPTIONAL_BOOLEAN_SCHEMA
+  #522 = Utf8               OPTIONAL_FLOAT32_SCHEMA
+  #523 = Utf8               OPTIONAL_FLOAT64_SCHEMA
+  #524 = Utf8               OPTIONAL_BYTES_SCHEMA
+  #525 = Utf8               org/slf4j/LoggerFactory
+  #526 = Utf8               getLogger
+  #527 = Utf8               (Ljava/lang/Class;)Lorg/slf4j/Logger;
+{
   private static final org.slf4j.Logger log;
+    descriptor: Lorg/slf4j/Logger;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
 
   private static final java.lang.String VALUES;
+    descriptor: Ljava/lang/String;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: String values
 
   private static final java.lang.String METADATA;
+    descriptor: Ljava/lang/String;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: String metadata
 
   private static final java.lang.String ID;
+    descriptor: Ljava/lang/String;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
+    ConstantValue: String id
 
   private static final com.fasterxml.jackson.databind.ObjectMapper objectMapper;
+    descriptor: Lcom/fasterxml/jackson/databind/ObjectMapper;
+    flags: (0x001a) ACC_PRIVATE, ACC_STATIC, ACC_FINAL
 
   private final io.confluent.connect.formatter.json.JsonFormatter formatter;
+    descriptor: Lio/confluent/connect/formatter/json/JsonFormatter;
+    flags: (0x0012) ACC_PRIVATE, ACC_FINAL
 
   public io.confluent.connect.pinecone.VectorConverter();
+    descriptor: ()V
+    flags: (0x0001) ACC_PUBLIC
     Code:
-       0: aload_0
-       1: invokespecial #1                  // Method java/lang/Object."<init>":()V
-       4: aload_0
-       5: new           #2                  // class io/confluent/connect/formatter/json/JsonFormatterProvider
-       8: dup
-       9: invokespecial #3                  // Method io/confluent/connect/formatter/json/JsonFormatterProvider."<init>":()V
-      12: invokestatic  #4                  // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
-      15: invokevirtual #5                  // Method io/confluent/connect/formatter/json/JsonFormatterProvider.create:(Ljava/util/Map;)Lio/confluent/connect/formatter/api/Formatter;
-      18: checkcast     #6                  // class io/confluent/connect/formatter/json/JsonFormatter
-      21: checkcast     #6                  // class io/confluent/connect/formatter/json/JsonFormatter
-      24: putfield      #7                  // Field formatter:Lio/confluent/connect/formatter/json/JsonFormatter;
-      27: return
+      stack=3, locals=1, args_size=1
+         0: aload_0
+         1: invokespecial #1                  // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: new           #2                  // class io/confluent/connect/formatter/json/JsonFormatterProvider
+         8: dup
+         9: invokespecial #3                  // Method io/confluent/connect/formatter/json/JsonFormatterProvider."<init>":()V
+        12: invokestatic  #4                  // Method com/google/common/collect/Maps.newHashMap:()Ljava/util/HashMap;
+        15: invokevirtual #5                  // Method io/confluent/connect/formatter/json/JsonFormatterProvider.create:(Ljava/util/Map;)Lio/confluent/connect/formatter/api/Formatter;
+        18: checkcast     #6                  // class io/confluent/connect/formatter/json/JsonFormatter
+        21: checkcast     #6                  // class io/confluent/connect/formatter/json/JsonFormatter
+        24: putfield      #7                  // Field formatter:Lio/confluent/connect/formatter/json/JsonFormatter;
+        27: return
+      LineNumberTable:
+        line 47: 0
+        line 48: 4
+        line 49: 27
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      28     0  this   Lio/confluent/connect/pinecone/VectorConverter;
 
   public io.pinecone.proto.Vector extractVectorFromStruct(org.apache.kafka.connect.data.Struct, boolean, java.util.List<java.lang.Float>) throws org.apache.kafka.connect.errors.DataException;
+    descriptor: (Lorg/apache/kafka/connect/data/Struct;ZLjava/util/List;)Lio/pinecone/proto/Vector;
+    flags: (0x0001) ACC_PUBLIC
     Code:
-       0: iload_2
-       1: ifeq          10
-       4: aload_3
-       5: astore        4
-       7: goto          17
-      10: aload_0
-      11: aload_1
-      12: invokespecial #8                  // Method getValuesArray:(Lorg/apache/kafka/connect/data/Struct;)Ljava/util/List;
-      15: astore        4
-      17: aconst_null
-      18: astore        5
-      20: aload_1
-      21: ldc           #10                 // String metadata
-      23: invokevirtual #11                 // Method org/apache/kafka/connect/data/Struct.getMap:(Ljava/lang/String;)Ljava/util/Map;
-      26: astore        5
-      28: goto          45
-      31: astore        6
-      33: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-      36: ldc           #15                 // String Metadata key not found or not of type Struct:
-      38: aload         6
-      40: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
-      45: iload_2
-      46: ifeq          95
-      49: aload         5
-      51: ifnonnull     63
-      54: new           #17                 // class java/util/HashMap
-      57: dup
-      58: invokespecial #18                 // Method java/util/HashMap."<init>":()V
-      61: astore        5
-      63: aload         5
-      65: ldc           #19                 // String value_string
-      67: getstatic     #20                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
-      70: aload_1
-      71: invokevirtual #21                 // Method com/fasterxml/jackson/databind/ObjectMapper.writeValueAsString:(Ljava/lang/Object;)Ljava/lang/String;
-      74: invokeinterface #22,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-      79: pop
-      80: goto          95
-      83: astore        6
-      85: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-      88: ldc           #24                 // String Not able to convert value to string
-      90: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
-      95: aload_0
-      96: aload_1
-      97: invokespecial #26                 // Method getVectorId:(Lorg/apache/kafka/connect/data/Struct;)Ljava/lang/String;
-     100: astore        6
-     102: aload_0
-     103: aload         6
-     105: aload         4
-     107: aload_0
-     108: aload         5
-     110: invokespecial #27                 // Method getMetadata:(Ljava/util/Map;)Lcom/google/protobuf/Struct;
-     113: invokespecial #28                 // Method getVectorFromData:(Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
-     116: areturn
-    Exception table:
-       from    to  target type
-          20    28    31   Class org/apache/kafka/connect/errors/DataException
-          20    28    31   Class java/lang/NullPointerException
-          49    80    83   Class com/fasterxml/jackson/core/JsonProcessingException
+      stack=5, locals=7, args_size=4
+         0: iload_2
+         1: ifeq          10
+         4: aload_3
+         5: astore        4
+         7: goto          17
+        10: aload_0
+        11: aload_1
+        12: invokespecial #8                  // Method getValuesArray:(Lorg/apache/kafka/connect/data/Struct;)Ljava/util/List;
+        15: astore        4
+        17: aconst_null
+        18: astore        5
+        20: aload_1
+        21: ldc           #10                 // String metadata
+        23: invokevirtual #11                 // Method org/apache/kafka/connect/data/Struct.getMap:(Ljava/lang/String;)Ljava/util/Map;
+        26: astore        5
+        28: goto          45
+        31: astore        6
+        33: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+        36: ldc           #15                 // String Metadata key not found or not of type Struct:
+        38: aload         6
+        40: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+        45: iload_2
+        46: ifeq          95
+        49: aload         5
+        51: ifnonnull     63
+        54: new           #17                 // class java/util/HashMap
+        57: dup
+        58: invokespecial #18                 // Method java/util/HashMap."<init>":()V
+        61: astore        5
+        63: aload         5
+        65: ldc           #19                 // String value_string
+        67: getstatic     #20                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+        70: aload_1
+        71: invokevirtual #21                 // Method com/fasterxml/jackson/databind/ObjectMapper.writeValueAsString:(Ljava/lang/Object;)Ljava/lang/String;
+        74: invokeinterface #22,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        79: pop
+        80: goto          95
+        83: astore        6
+        85: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+        88: ldc           #24                 // String Not able to convert value to string
+        90: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+        95: aload_0
+        96: aload_1
+        97: invokespecial #26                 // Method getVectorId:(Lorg/apache/kafka/connect/data/Struct;)Ljava/lang/String;
+       100: astore        6
+       102: aload_0
+       103: aload         6
+       105: aload         4
+       107: aload_0
+       108: aload         5
+       110: invokespecial #27                 // Method getMetadata:(Ljava/util/Map;)Lcom/google/protobuf/Struct;
+       113: invokespecial #28                 // Method getVectorFromData:(Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
+       116: areturn
+      Exception table:
+         from    to  target type
+            20    28    31   Class org/apache/kafka/connect/errors/DataException
+            20    28    31   Class java/lang/NullPointerException
+            49    80    83   Class com/fasterxml/jackson/core/JsonProcessingException
+      LineNumberTable:
+        line 67: 0
+        line 68: 4
+        line 70: 10
+        line 73: 17
+        line 75: 20
+        line 78: 28
+        line 76: 31
+        line 77: 33
+        line 81: 45
+        line 83: 49
+        line 84: 54
+        line 86: 63
+        line 89: 80
+        line 87: 83
+        line 88: 85
+        line 92: 95
+        line 94: 102
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            7       3     4 valuesArray   Ljava/util/List;
+           33      12     6    ex   Ljava/lang/RuntimeException;
+           85      10     6     e   Lcom/fasterxml/jackson/core/JsonProcessingException;
+            0     117     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0     117     1 recordStruct   Lorg/apache/kafka/connect/data/Struct;
+            0     117     2 isOpenAiMode   Z
+            0     117     3 embeddingValues   Ljava/util/List;
+           17     100     4 valuesArray   Ljava/util/List;
+           20      97     5 metadataMap   Ljava/util/Map;
+          102      15     6 vectorId   Ljava/lang/String;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            7       3     4 valuesArray   Ljava/util/List<Ljava/lang/Float;>;
+            0     117     3 embeddingValues   Ljava/util/List<Ljava/lang/Float;>;
+           17     100     4 valuesArray   Ljava/util/List<Ljava/lang/Float;>;
+           20      97     5 metadataMap   Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;
+      StackMapTable: number_of_entries = 7
+        frame_type = 10 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 6
+          locals = [ class java/util/List ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 13
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class org/apache/kafka/connect/data/Struct, int, class java/util/List, class java/util/List, class java/util/Map ]
+          stack = [ class java/lang/RuntimeException ]
+        frame_type = 13 /* same */
+        frame_type = 17 /* same */
+        frame_type = 83 /* same_locals_1_stack_item */
+          stack = [ class com/fasterxml/jackson/core/JsonProcessingException ]
+        frame_type = 11 /* same */
+    Exceptions:
+      throws org.apache.kafka.connect.errors.DataException
+    Signature: #185                         // (Lorg/apache/kafka/connect/data/Struct;ZLjava/util/List<Ljava/lang/Float;>;)Lio/pinecone/proto/Vector;
 
   public io.pinecone.proto.Vector extractVectorsFromMap(java.util.Map<java.lang.String, java.lang.Object>, boolean, java.util.List<java.lang.Float>);
+    descriptor: (Ljava/util/Map;ZLjava/util/List;)Lio/pinecone/proto/Vector;
+    flags: (0x0001) ACC_PUBLIC
     Code:
-       0: aload_1
-       1: ldc           #29                 // String id
-       3: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-       8: checkcast     #31                 // class java/lang/String
-      11: astore        4
-      13: aload         4
-      15: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
-      18: ifeq          37
-      21: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-      24: ldc           #33                 // String No id is present in records. Generating random UUID for ID value
-      26: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
-      31: aload_0
-      32: invokespecial #34                 // Method getUuid:()Ljava/lang/String;
-      35: astore        4
-      37: new           #35                 // class java/util/ArrayList
-      40: dup
-      41: invokespecial #36                 // Method java/util/ArrayList."<init>":()V
-      44: astore        5
-      46: iload_2
-      47: ifeq          56
-      50: aload_3
-      51: astore        5
-      53: goto          115
-      56: aload_1
-      57: ldc           #37                 // String values
-      59: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-      64: checkcast     #38                 // class java/util/List
-      67: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-      72: astore        6
-      74: aload         6
-      76: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
-      81: ifeq          115
-      84: aload         6
-      86: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      91: astore        7
-      93: aload         5
-      95: aload         7
-      97: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-     100: invokestatic  #43                 // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
-     103: invokestatic  #44                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
-     106: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
-     111: pop
-     112: goto          74
-     115: aconst_null
-     116: astore        6
-     118: aload_1
-     119: ldc           #10                 // String metadata
-     121: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-     126: checkcast     #46                 // class java/util/Map
-     129: astore        6
-     131: goto          148
-     134: astore        7
-     136: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-     139: ldc           #15                 // String Metadata key not found or not of type Struct:
-     141: aload         7
-     143: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
-     148: iload_2
-     149: ifeq          222
-     152: aload         6
-     154: ifnonnull     166
-     157: new           #17                 // class java/util/HashMap
-     160: dup
-     161: invokespecial #18                 // Method java/util/HashMap."<init>":()V
-     164: astore        6
-     166: aload_1
-     167: invokeinterface #47,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
-     172: invokeinterface #48,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
-     177: astore        7
-     179: aload         7
-     181: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
-     186: ifeq          222
-     189: aload         7
-     191: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-     196: checkcast     #31                 // class java/lang/String
-     199: astore        8
-     201: aload         6
-     203: aload         8
-     205: aload_1
-     206: aload         8
-     208: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-     213: invokeinterface #22,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-     218: pop
-     219: goto          179
-     222: aload_0
-     223: aload         4
-     225: aload         5
-     227: aload_0
-     228: aload         6
-     230: invokespecial #27                 // Method getMetadata:(Ljava/util/Map;)Lcom/google/protobuf/Struct;
-     233: invokespecial #28                 // Method getVectorFromData:(Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
-     236: areturn
-    Exception table:
-       from    to  target type
-         118   131   134   Class org/apache/kafka/connect/errors/DataException
-         118   131   134   Class java/lang/NullPointerException
+      stack=5, locals=9, args_size=4
+         0: aload_1
+         1: ldc           #29                 // String id
+         3: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+         8: checkcast     #31                 // class java/lang/String
+        11: astore        4
+        13: aload         4
+        15: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+        18: ifeq          37
+        21: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+        24: ldc           #33                 // String No id is present in records. Generating random UUID for ID value
+        26: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+        31: aload_0
+        32: invokespecial #34                 // Method getUuid:()Ljava/lang/String;
+        35: astore        4
+        37: new           #35                 // class java/util/ArrayList
+        40: dup
+        41: invokespecial #36                 // Method java/util/ArrayList."<init>":()V
+        44: astore        5
+        46: iload_2
+        47: ifeq          56
+        50: aload_3
+        51: astore        5
+        53: goto          115
+        56: aload_1
+        57: ldc           #37                 // String values
+        59: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        64: checkcast     #38                 // class java/util/List
+        67: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+        72: astore        6
+        74: aload         6
+        76: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        81: ifeq          115
+        84: aload         6
+        86: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        91: astore        7
+        93: aload         5
+        95: aload         7
+        97: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       100: invokestatic  #43                 // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       103: invokestatic  #44                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+       106: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       111: pop
+       112: goto          74
+       115: aconst_null
+       116: astore        6
+       118: aload_1
+       119: ldc           #10                 // String metadata
+       121: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       126: checkcast     #46                 // class java/util/Map
+       129: astore        6
+       131: goto          148
+       134: astore        7
+       136: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+       139: ldc           #15                 // String Metadata key not found or not of type Struct:
+       141: aload         7
+       143: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       148: iload_2
+       149: ifeq          222
+       152: aload         6
+       154: ifnonnull     166
+       157: new           #17                 // class java/util/HashMap
+       160: dup
+       161: invokespecial #18                 // Method java/util/HashMap."<init>":()V
+       164: astore        6
+       166: aload_1
+       167: invokeinterface #47,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+       172: invokeinterface #48,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       177: astore        7
+       179: aload         7
+       181: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       186: ifeq          222
+       189: aload         7
+       191: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       196: checkcast     #31                 // class java/lang/String
+       199: astore        8
+       201: aload         6
+       203: aload         8
+       205: aload_1
+       206: aload         8
+       208: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       213: invokeinterface #22,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       218: pop
+       219: goto          179
+       222: aload_0
+       223: aload         4
+       225: aload         5
+       227: aload_0
+       228: aload         6
+       230: invokespecial #27                 // Method getMetadata:(Ljava/util/Map;)Lcom/google/protobuf/Struct;
+       233: invokespecial #28                 // Method getVectorFromData:(Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
+       236: areturn
+      Exception table:
+         from    to  target type
+           118   131   134   Class org/apache/kafka/connect/errors/DataException
+           118   131   134   Class java/lang/NullPointerException
+      LineNumberTable:
+        line 102: 0
+        line 104: 13
+        line 105: 21
+        line 106: 31
+        line 109: 37
+        line 111: 46
+        line 112: 50
+        line 114: 56
+        line 115: 93
+        line 116: 112
+        line 119: 115
+        line 121: 118
+        line 124: 131
+        line 122: 134
+        line 123: 136
+        line 126: 148
+        line 127: 152
+        line 128: 157
+        line 130: 166
+        line 131: 201
+        line 132: 219
+        line 134: 222
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           93      19     7   val   Ljava/lang/Object;
+          136      12     7    ex   Ljava/lang/RuntimeException;
+          201      18     8   key   Ljava/lang/String;
+            0     237     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0     237     1 recordMap   Ljava/util/Map;
+            0     237     2 isOpenAiMode   Z
+            0     237     3 embeddingValues   Ljava/util/List;
+           13     224     4    id   Ljava/lang/String;
+           46     191     5 valuesArray   Ljava/util/List;
+          118     119     6 metadataMap   Ljava/util/Map;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0     237     1 recordMap   Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;
+            0     237     3 embeddingValues   Ljava/util/List<Ljava/lang/Float;>;
+           46     191     5 valuesArray   Ljava/util/List<Ljava/lang/Float;>;
+          118     119     6 metadataMap   Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;
+      StackMapTable: number_of_entries = 9
+        frame_type = 252 /* append */
+          offset_delta = 37
+          locals = [ class java/lang/String ]
+        frame_type = 252 /* append */
+          offset_delta = 18
+          locals = [ class java/util/List ]
+        frame_type = 252 /* append */
+          offset_delta = 17
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 40
+        frame_type = 255 /* full_frame */
+          offset_delta = 18
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class java/util/Map, int, class java/util/List, class java/lang/String, class java/util/List, class java/util/Map ]
+          stack = [ class java/lang/RuntimeException ]
+        frame_type = 13 /* same */
+        frame_type = 17 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 12
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 42
+    Signature: #195                         // (Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;ZLjava/util/List<Ljava/lang/Float;>;)Lio/pinecone/proto/Vector;
 
   public io.pinecone.proto.Vector extractVectorFromString(java.lang.String, boolean, java.util.List<java.lang.Float>);
+    descriptor: (Ljava/lang/String;ZLjava/util/List;)Lio/pinecone/proto/Vector;
+    flags: (0x0001) ACC_PUBLIC
     Code:
-       0: new           #17                 // class java/util/HashMap
-       3: dup
-       4: invokespecial #18                 // Method java/util/HashMap."<init>":()V
-       7: astore        4
-       9: getstatic     #20                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
-      12: aload_1
-      13: ldc           #46                 // class java/util/Map
-      15: invokevirtual #49                 // Method com/fasterxml/jackson/databind/ObjectMapper.readValue:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
-      18: checkcast     #46                 // class java/util/Map
-      21: astore        4
-      23: goto          55
-      26: astore        5
-      28: iload_2
-      29: ifeq          45
-      32: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-      35: ldc           #51                 // String Not a valid Json String
-      37: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
-      42: goto          55
-      45: new           #12                 // class org/apache/kafka/connect/errors/DataException
-      48: dup
-      49: ldc           #52                 // String Exception while parsing kafka value. Kafka value should be a valid JSON string.
-      51: invokespecial #53                 // Method org/apache/kafka/connect/errors/DataException."<init>":(Ljava/lang/String;)V
-      54: athrow
-      55: aload         4
-      57: ldc           #29                 // String id
-      59: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-      64: checkcast     #31                 // class java/lang/String
-      67: astore        5
-      69: aload         5
-      71: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
-      74: ifeq          93
-      77: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-      80: ldc           #33                 // String No id is present in records. Generating random UUID for ID value
-      82: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
-      87: aload_0
-      88: invokespecial #34                 // Method getUuid:()Ljava/lang/String;
-      91: astore        5
-      93: new           #35                 // class java/util/ArrayList
-      96: dup
-      97: invokespecial #36                 // Method java/util/ArrayList."<init>":()V
-     100: astore        6
-     102: iload_2
-     103: ifeq          112
-     106: aload_3
-     107: astore        6
-     109: goto          172
-     112: aload         4
-     114: ldc           #37                 // String values
-     116: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-     121: checkcast     #38                 // class java/util/List
-     124: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
-     129: astore        7
-     131: aload         7
-     133: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
-     138: ifeq          172
-     141: aload         7
-     143: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-     148: astore        8
-     150: aload         6
-     152: aload         8
-     154: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-     157: invokestatic  #43                 // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
-     160: invokestatic  #44                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
-     163: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
-     168: pop
-     169: goto          131
-     172: new           #17                 // class java/util/HashMap
-     175: dup
-     176: invokespecial #18                 // Method java/util/HashMap."<init>":()V
-     179: astore        7
-     181: aload         4
-     183: ldc           #10                 // String metadata
-     185: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-     190: checkcast     #46                 // class java/util/Map
-     193: astore        7
-     195: goto          212
-     198: astore        8
-     200: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-     203: ldc           #15                 // String Metadata key not found or not of type Struct:
-     205: aload         8
-     207: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
-     212: iload_2
-     213: ifeq          288
-     216: aload         7
-     218: ifnonnull     230
-     221: new           #17                 // class java/util/HashMap
-     224: dup
-     225: invokespecial #18                 // Method java/util/HashMap."<init>":()V
-     228: astore        7
-     230: aload         4
-     232: invokeinterface #47,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
-     237: invokeinterface #48,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
-     242: astore        8
-     244: aload         8
-     246: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
-     251: ifeq          288
-     254: aload         8
-     256: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-     261: checkcast     #31                 // class java/lang/String
-     264: astore        9
-     266: aload         7
-     268: aload         9
-     270: aload         4
-     272: aload         9
-     274: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-     279: invokeinterface #22,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-     284: pop
-     285: goto          244
-     288: aload_0
-     289: aload         5
-     291: aload         6
-     293: aload_0
-     294: aload         7
-     296: invokespecial #27                 // Method getMetadata:(Ljava/util/Map;)Lcom/google/protobuf/Struct;
-     299: invokespecial #28                 // Method getVectorFromData:(Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
-     302: areturn
-    Exception table:
-       from    to  target type
-           9    23    26   Class java/lang/Exception
-         181   195   198   Class org/apache/kafka/connect/errors/DataException
-         181   195   198   Class java/lang/NullPointerException
+      stack=5, locals=10, args_size=4
+         0: new           #17                 // class java/util/HashMap
+         3: dup
+         4: invokespecial #18                 // Method java/util/HashMap."<init>":()V
+         7: astore        4
+         9: getstatic     #20                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+        12: aload_1
+        13: ldc           #46                 // class java/util/Map
+        15: invokevirtual #49                 // Method com/fasterxml/jackson/databind/ObjectMapper.readValue:(Ljava/lang/String;Ljava/lang/Class;)Ljava/lang/Object;
+        18: checkcast     #46                 // class java/util/Map
+        21: astore        4
+        23: goto          55
+        26: astore        5
+        28: iload_2
+        29: ifeq          45
+        32: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+        35: ldc           #51                 // String Not a valid Json String
+        37: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+        42: goto          55
+        45: new           #12                 // class org/apache/kafka/connect/errors/DataException
+        48: dup
+        49: ldc           #52                 // String Exception while parsing kafka value. Kafka value should be a valid JSON string.
+        51: invokespecial #53                 // Method org/apache/kafka/connect/errors/DataException."<init>":(Ljava/lang/String;)V
+        54: athrow
+        55: aload         4
+        57: ldc           #29                 // String id
+        59: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        64: checkcast     #31                 // class java/lang/String
+        67: astore        5
+        69: aload         5
+        71: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+        74: ifeq          93
+        77: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+        80: ldc           #33                 // String No id is present in records. Generating random UUID for ID value
+        82: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+        87: aload_0
+        88: invokespecial #34                 // Method getUuid:()Ljava/lang/String;
+        91: astore        5
+        93: new           #35                 // class java/util/ArrayList
+        96: dup
+        97: invokespecial #36                 // Method java/util/ArrayList."<init>":()V
+       100: astore        6
+       102: iload_2
+       103: ifeq          112
+       106: aload_3
+       107: astore        6
+       109: goto          172
+       112: aload         4
+       114: ldc           #37                 // String values
+       116: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       121: checkcast     #38                 // class java/util/List
+       124: invokeinterface #39,  1           // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;
+       129: astore        7
+       131: aload         7
+       133: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       138: ifeq          172
+       141: aload         7
+       143: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       148: astore        8
+       150: aload         6
+       152: aload         8
+       154: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       157: invokestatic  #43                 // Method java/lang/Float.parseFloat:(Ljava/lang/String;)F
+       160: invokestatic  #44                 // Method java/lang/Float.valueOf:(F)Ljava/lang/Float;
+       163: invokeinterface #45,  2           // InterfaceMethod java/util/List.add:(Ljava/lang/Object;)Z
+       168: pop
+       169: goto          131
+       172: new           #17                 // class java/util/HashMap
+       175: dup
+       176: invokespecial #18                 // Method java/util/HashMap."<init>":()V
+       179: astore        7
+       181: aload         4
+       183: ldc           #10                 // String metadata
+       185: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       190: checkcast     #46                 // class java/util/Map
+       193: astore        7
+       195: goto          212
+       198: astore        8
+       200: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+       203: ldc           #15                 // String Metadata key not found or not of type Struct:
+       205: aload         8
+       207: invokeinterface #16,  3           // InterfaceMethod org/slf4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Throwable;)V
+       212: iload_2
+       213: ifeq          288
+       216: aload         7
+       218: ifnonnull     230
+       221: new           #17                 // class java/util/HashMap
+       224: dup
+       225: invokespecial #18                 // Method java/util/HashMap."<init>":()V
+       228: astore        7
+       230: aload         4
+       232: invokeinterface #47,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+       237: invokeinterface #48,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+       242: astore        8
+       244: aload         8
+       246: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+       251: ifeq          288
+       254: aload         8
+       256: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+       261: checkcast     #31                 // class java/lang/String
+       264: astore        9
+       266: aload         7
+       268: aload         9
+       270: aload         4
+       272: aload         9
+       274: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+       279: invokeinterface #22,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+       284: pop
+       285: goto          244
+       288: aload_0
+       289: aload         5
+       291: aload         6
+       293: aload_0
+       294: aload         7
+       296: invokespecial #27                 // Method getMetadata:(Ljava/util/Map;)Lcom/google/protobuf/Struct;
+       299: invokespecial #28                 // Method getVectorFromData:(Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
+       302: areturn
+      Exception table:
+         from    to  target type
+             9    23    26   Class java/lang/Exception
+           181   195   198   Class org/apache/kafka/connect/errors/DataException
+           181   195   198   Class java/lang/NullPointerException
+      LineNumberTable:
+        line 143: 0
+        line 145: 9
+        line 153: 23
+        line 146: 26
+        line 147: 28
+        line 148: 32
+        line 150: 45
+        line 155: 55
+        line 157: 69
+        line 158: 77
+        line 159: 87
+        line 162: 93
+        line 163: 102
+        line 164: 106
+        line 166: 112
+        line 167: 150
+        line 168: 169
+        line 171: 172
+        line 173: 181
+        line 176: 195
+        line 174: 198
+        line 175: 200
+        line 177: 212
+        line 178: 216
+        line 179: 221
+        line 181: 230
+        line 182: 266
+        line 183: 285
+        line 186: 288
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           28      27     5     e   Ljava/lang/Exception;
+          150      19     8   val   Ljava/lang/Object;
+          200      12     8    ex   Ljava/lang/RuntimeException;
+          266      19     9   key   Ljava/lang/String;
+            0     303     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0     303     1 value   Ljava/lang/String;
+            0     303     2 isOpenAiMode   Z
+            0     303     3 embeddingValues   Ljava/util/List;
+            9     294     4 valueMap   Ljava/util/Map;
+           69     234     5    id   Ljava/lang/String;
+          102     201     6 valuesArray   Ljava/util/List;
+          181     122     7 metadataMap   Ljava/util/Map;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0     303     3 embeddingValues   Ljava/util/List<Ljava/lang/Float;>;
+            9     294     4 valueMap   Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;
+          102     201     6 valuesArray   Ljava/util/List<Ljava/lang/Float;>;
+          181     122     7 metadataMap   Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;
+      StackMapTable: number_of_entries = 12
+        frame_type = 255 /* full_frame */
+          offset_delta = 26
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class java/lang/String, int, class java/util/List, class java/util/Map ]
+          stack = [ class java/lang/Exception ]
+        frame_type = 252 /* append */
+          offset_delta = 18
+          locals = [ class java/lang/Exception ]
+        frame_type = 250 /* chop */
+          offset_delta = 9
+        frame_type = 252 /* append */
+          offset_delta = 37
+          locals = [ class java/lang/String ]
+        frame_type = 252 /* append */
+          offset_delta = 18
+          locals = [ class java/util/List ]
+        frame_type = 252 /* append */
+          offset_delta = 18
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 40
+        frame_type = 255 /* full_frame */
+          offset_delta = 25
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class java/lang/String, int, class java/util/List, class java/util/Map, class java/lang/String, class java/util/List, class java/util/Map ]
+          stack = [ class java/lang/RuntimeException ]
+        frame_type = 13 /* same */
+        frame_type = 17 /* same */
+        frame_type = 252 /* append */
+          offset_delta = 13
+          locals = [ class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 43
+    Signature: #202                         // (Ljava/lang/String;ZLjava/util/List<Ljava/lang/Float;>;)Lio/pinecone/proto/Vector;
 
   private com.google.protobuf.Value deduceValue(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Lcom/google/protobuf/Value;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: aload_1
-       1: ifnonnull     17
-       4: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
-       7: getstatic     #55                 // Field com/google/protobuf/NullValue.NULL_VALUE:Lcom/google/protobuf/NullValue;
-      10: invokevirtual #56                 // Method com/google/protobuf/Value$Builder.setNullValue:(Lcom/google/protobuf/NullValue;)Lcom/google/protobuf/Value$Builder;
-      13: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
-      16: areturn
-      17: aload_1
-      18: instanceof    #58                 // class java/lang/Boolean
-      21: ifeq          41
-      24: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
-      27: aload_1
-      28: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-      31: invokestatic  #59                 // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
-      34: invokevirtual #60                 // Method com/google/protobuf/Value$Builder.setBoolValue:(Z)Lcom/google/protobuf/Value$Builder;
-      37: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
-      40: areturn
-      41: aload_1
-      42: instanceof    #61                 // class java/lang/Integer
-      45: ifeq          65
-      48: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
-      51: aload_1
-      52: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-      55: invokestatic  #62                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
-      58: invokevirtual #63                 // Method com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
-      61: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
-      64: areturn
-      65: aload_1
-      66: instanceof    #64                 // class java/lang/Long
-      69: ifeq          89
-      72: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
-      75: aload_1
-      76: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-      79: invokestatic  #62                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
-      82: invokevirtual #63                 // Method com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
-      85: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
-      88: areturn
-      89: aload_1
-      90: instanceof    #65                 // class java/lang/Float
-      93: ifeq          113
-      96: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
-      99: aload_1
-     100: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-     103: invokestatic  #62                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
-     106: invokevirtual #63                 // Method com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
-     109: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
-     112: areturn
-     113: aload_1
-     114: instanceof    #66                 // class java/lang/Double
-     117: ifeq          137
-     120: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
-     123: aload_1
-     124: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-     127: invokestatic  #62                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
-     130: invokevirtual #63                 // Method com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
-     133: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
-     136: areturn
-     137: aload_1
-     138: instanceof    #31                 // class java/lang/String
-     141: ifeq          158
-     144: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
-     147: aload_1
-     148: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-     151: invokevirtual #67                 // Method com/google/protobuf/Value$Builder.setStringValue:(Ljava/lang/String;)Lcom/google/protobuf/Value$Builder;
-     154: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
-     157: areturn
-     158: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
-     161: aload_1
-     162: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-     165: invokevirtual #67                 // Method com/google/protobuf/Value$Builder.setStringValue:(Ljava/lang/String;)Lcom/google/protobuf/Value$Builder;
-     168: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
-     171: areturn
+      stack=3, locals=2, args_size=2
+         0: aload_1
+         1: ifnonnull     17
+         4: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+         7: getstatic     #55                 // Field com/google/protobuf/NullValue.NULL_VALUE:Lcom/google/protobuf/NullValue;
+        10: invokevirtual #56                 // Method com/google/protobuf/Value$Builder.setNullValue:(Lcom/google/protobuf/NullValue;)Lcom/google/protobuf/Value$Builder;
+        13: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+        16: areturn
+        17: aload_1
+        18: instanceof    #58                 // class java/lang/Boolean
+        21: ifeq          41
+        24: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+        27: aload_1
+        28: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        31: invokestatic  #59                 // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+        34: invokevirtual #60                 // Method com/google/protobuf/Value$Builder.setBoolValue:(Z)Lcom/google/protobuf/Value$Builder;
+        37: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+        40: areturn
+        41: aload_1
+        42: instanceof    #61                 // class java/lang/Integer
+        45: ifeq          65
+        48: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+        51: aload_1
+        52: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        55: invokestatic  #62                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+        58: invokevirtual #63                 // Method com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
+        61: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+        64: areturn
+        65: aload_1
+        66: instanceof    #64                 // class java/lang/Long
+        69: ifeq          89
+        72: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+        75: aload_1
+        76: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        79: invokestatic  #62                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+        82: invokevirtual #63                 // Method com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
+        85: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+        88: areturn
+        89: aload_1
+        90: instanceof    #65                 // class java/lang/Float
+        93: ifeq          113
+        96: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+        99: aload_1
+       100: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       103: invokestatic  #62                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+       106: invokevirtual #63                 // Method com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
+       109: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+       112: areturn
+       113: aload_1
+       114: instanceof    #66                 // class java/lang/Double
+       117: ifeq          137
+       120: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+       123: aload_1
+       124: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       127: invokestatic  #62                 // Method java/lang/Double.parseDouble:(Ljava/lang/String;)D
+       130: invokevirtual #63                 // Method com/google/protobuf/Value$Builder.setNumberValue:(D)Lcom/google/protobuf/Value$Builder;
+       133: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+       136: areturn
+       137: aload_1
+       138: instanceof    #31                 // class java/lang/String
+       141: ifeq          158
+       144: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+       147: aload_1
+       148: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       151: invokevirtual #67                 // Method com/google/protobuf/Value$Builder.setStringValue:(Ljava/lang/String;)Lcom/google/protobuf/Value$Builder;
+       154: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+       157: areturn
+       158: invokestatic  #54                 // Method com/google/protobuf/Value.newBuilder:()Lcom/google/protobuf/Value$Builder;
+       161: aload_1
+       162: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+       165: invokevirtual #67                 // Method com/google/protobuf/Value$Builder.setStringValue:(Ljava/lang/String;)Lcom/google/protobuf/Value$Builder;
+       168: invokevirtual #57                 // Method com/google/protobuf/Value$Builder.build:()Lcom/google/protobuf/Value;
+       171: areturn
+      LineNumberTable:
+        line 190: 0
+        line 191: 4
+        line 192: 17
+        line 193: 24
+        line 194: 41
+        line 195: 48
+        line 196: 65
+        line 197: 72
+        line 198: 89
+        line 199: 96
+        line 200: 113
+        line 201: 120
+        line 202: 137
+        line 203: 144
+        line 205: 158
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     172     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0     172     1 value   Ljava/lang/Object;
+      StackMapTable: number_of_entries = 7
+        frame_type = 17 /* same */
+        frame_type = 23 /* same */
+        frame_type = 23 /* same */
+        frame_type = 23 /* same */
+        frame_type = 23 /* same */
+        frame_type = 23 /* same */
+        frame_type = 20 /* same */
 
   private java.lang.String getVectorId(org.apache.kafka.connect.data.Struct);
+    descriptor: (Lorg/apache/kafka/connect/data/Struct;)Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: aload_1
-       1: ldc           #29                 // String id
-       3: invokevirtual #68                 // Method org/apache/kafka/connect/data/Struct.getString:(Ljava/lang/String;)Ljava/lang/String;
-       6: astore_2
-       7: aload_2
-       8: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
-      11: ifeq          33
-      14: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-      17: ldc           #33                 // String No id is present in records. Generating random UUID for ID value
-      19: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
-      24: invokestatic  #69                 // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
-      27: astore_3
-      28: aload_3
-      29: invokevirtual #70                 // Method java/util/UUID.toString:()Ljava/lang/String;
-      32: areturn
-      33: aload_2
-      34: areturn
-      35: astore_2
-      36: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-      39: ldc           #33                 // String No id is present in records. Generating random UUID for ID value
-      41: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
-      46: aload_0
-      47: invokespecial #34                 // Method getUuid:()Ljava/lang/String;
-      50: areturn
-    Exception table:
-       from    to  target type
-           0    32    35   Class org/apache/kafka/connect/errors/DataException
-          33    34    35   Class org/apache/kafka/connect/errors/DataException
+      stack=2, locals=4, args_size=2
+         0: aload_1
+         1: ldc           #29                 // String id
+         3: invokevirtual #68                 // Method org/apache/kafka/connect/data/Struct.getString:(Ljava/lang/String;)Ljava/lang/String;
+         6: astore_2
+         7: aload_2
+         8: invokestatic  #32                 // Method io/confluent/connect/utils/Strings.isNullOrBlank:(Ljava/lang/String;)Z
+        11: ifeq          33
+        14: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+        17: ldc           #33                 // String No id is present in records. Generating random UUID for ID value
+        19: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+        24: invokestatic  #69                 // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
+        27: astore_3
+        28: aload_3
+        29: invokevirtual #70                 // Method java/util/UUID.toString:()Ljava/lang/String;
+        32: areturn
+        33: aload_2
+        34: areturn
+        35: astore_2
+        36: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+        39: ldc           #33                 // String No id is present in records. Generating random UUID for ID value
+        41: invokeinterface #25,  2           // InterfaceMethod org/slf4j/Logger.warn:(Ljava/lang/String;)V
+        46: aload_0
+        47: invokespecial #34                 // Method getUuid:()Ljava/lang/String;
+        50: areturn
+      Exception table:
+         from    to  target type
+             0    32    35   Class org/apache/kafka/connect/errors/DataException
+            33    34    35   Class org/apache/kafka/connect/errors/DataException
+      LineNumberTable:
+        line 211: 0
+        line 212: 7
+        line 213: 14
+        line 214: 24
+        line 215: 28
+        line 217: 33
+        line 218: 35
+        line 219: 36
+        line 220: 46
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           28       5     3  uuid   Ljava/util/UUID;
+            7      28     2  name   Ljava/lang/String;
+           36      15     2    ex   Lorg/apache/kafka/connect/errors/DataException;
+            0      51     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      51     1 recordStruct   Lorg/apache/kafka/connect/data/Struct;
+      StackMapTable: number_of_entries = 2
+        frame_type = 252 /* append */
+          offset_delta = 33
+          locals = [ class java/lang/String ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 1
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class org/apache/kafka/connect/data/Struct ]
+          stack = [ class org/apache/kafka/connect/errors/DataException ]
 
   private com.google.protobuf.Struct getMetadata(java.util.Map<java.lang.String, java.lang.Object>);
+    descriptor: (Ljava/util/Map;)Lcom/google/protobuf/Struct;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: new           #17                 // class java/util/HashMap
-       3: dup
-       4: invokespecial #18                 // Method java/util/HashMap."<init>":()V
-       7: astore_2
-       8: aload_1
-       9: ifnull        68
-      12: aload_1
-      13: invokeinterface #47,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
-      18: invokeinterface #48,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
-      23: astore_3
-      24: aload_3
-      25: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
-      30: ifeq          68
-      33: aload_3
-      34: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
-      39: checkcast     #31                 // class java/lang/String
-      42: astore        4
-      44: aload_2
-      45: aload         4
-      47: aload_0
-      48: aload_1
-      49: aload         4
-      51: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
-      56: invokespecial #71                 // Method deduceValue:(Ljava/lang/Object;)Lcom/google/protobuf/Value;
-      59: invokeinterface #22,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-      64: pop
-      65: goto          24
-      68: invokestatic  #72                 // Method com/google/protobuf/Struct.newBuilder:()Lcom/google/protobuf/Struct$Builder;
-      71: aload_2
-      72: invokevirtual #73                 // Method com/google/protobuf/Struct$Builder.putAllFields:(Ljava/util/Map;)Lcom/google/protobuf/Struct$Builder;
-      75: invokevirtual #74                 // Method com/google/protobuf/Struct$Builder.build:()Lcom/google/protobuf/Struct;
-      78: areturn
+      stack=5, locals=5, args_size=2
+         0: new           #17                 // class java/util/HashMap
+         3: dup
+         4: invokespecial #18                 // Method java/util/HashMap."<init>":()V
+         7: astore_2
+         8: aload_1
+         9: ifnull        68
+        12: aload_1
+        13: invokeinterface #47,  1           // InterfaceMethod java/util/Map.keySet:()Ljava/util/Set;
+        18: invokeinterface #48,  1           // InterfaceMethod java/util/Set.iterator:()Ljava/util/Iterator;
+        23: astore_3
+        24: aload_3
+        25: invokeinterface #40,  1           // InterfaceMethod java/util/Iterator.hasNext:()Z
+        30: ifeq          68
+        33: aload_3
+        34: invokeinterface #41,  1           // InterfaceMethod java/util/Iterator.next:()Ljava/lang/Object;
+        39: checkcast     #31                 // class java/lang/String
+        42: astore        4
+        44: aload_2
+        45: aload         4
+        47: aload_0
+        48: aload_1
+        49: aload         4
+        51: invokeinterface #30,  2           // InterfaceMethod java/util/Map.get:(Ljava/lang/Object;)Ljava/lang/Object;
+        56: invokespecial #71                 // Method deduceValue:(Ljava/lang/Object;)Lcom/google/protobuf/Value;
+        59: invokeinterface #22,  3           // InterfaceMethod java/util/Map.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+        64: pop
+        65: goto          24
+        68: invokestatic  #72                 // Method com/google/protobuf/Struct.newBuilder:()Lcom/google/protobuf/Struct$Builder;
+        71: aload_2
+        72: invokevirtual #73                 // Method com/google/protobuf/Struct$Builder.putAllFields:(Ljava/util/Map;)Lcom/google/protobuf/Struct$Builder;
+        75: invokevirtual #74                 // Method com/google/protobuf/Struct$Builder.build:()Lcom/google/protobuf/Struct;
+        78: areturn
+      LineNumberTable:
+        line 225: 0
+        line 227: 8
+        line 228: 12
+        line 229: 44
+        line 230: 65
+        line 233: 68
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           44      21     4 metaKey   Ljava/lang/String;
+            0      79     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      79     1 metadataMap   Ljava/util/Map;
+            8      71     2 metadataFinalMap   Ljava/util/Map;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      79     1 metadataMap   Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;
+            8      71     2 metadataFinalMap   Ljava/util/Map<Ljava/lang/String;Lcom/google/protobuf/Value;>;
+      StackMapTable: number_of_entries = 2
+        frame_type = 253 /* append */
+          offset_delta = 24
+          locals = [ class java/util/Map, class java/util/Iterator ]
+        frame_type = 250 /* chop */
+          offset_delta = 43
+    Signature: #217                         // (Ljava/util/Map<Ljava/lang/String;Ljava/lang/Object;>;)Lcom/google/protobuf/Struct;
 
   private java.util.List<java.lang.Float> getValuesArray(org.apache.kafka.connect.data.Struct);
+    descriptor: (Lorg/apache/kafka/connect/data/Struct;)Ljava/util/List;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: aload_1
-       1: ldc           #37                 // String values
-       3: invokevirtual #75                 // Method org/apache/kafka/connect/data/Struct.getArray:(Ljava/lang/String;)Ljava/util/List;
-       6: areturn
-       7: astore_2
-       8: new           #12                 // class org/apache/kafka/connect/errors/DataException
-      11: dup
-      12: ldc           #76                 // String Required field \'values\' is not of type Array.
-      14: aload_2
-      15: invokespecial #77                 // Method org/apache/kafka/connect/errors/DataException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
-      18: athrow
-      19: astore_2
-      20: new           #13                 // class java/lang/NullPointerException
-      23: dup
-      24: ldc           #78                 // String Required field \'values\' cannot be null.
-      26: invokespecial #79                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
-      29: athrow
-    Exception table:
-       from    to  target type
-           0     6     7   Class org/apache/kafka/connect/errors/DataException
-           0     6    19   Class java/lang/NullPointerException
+      stack=4, locals=3, args_size=2
+         0: aload_1
+         1: ldc           #37                 // String values
+         3: invokevirtual #75                 // Method org/apache/kafka/connect/data/Struct.getArray:(Ljava/lang/String;)Ljava/util/List;
+         6: areturn
+         7: astore_2
+         8: new           #12                 // class org/apache/kafka/connect/errors/DataException
+        11: dup
+        12: ldc           #76                 // String Required field \'values\' is not of type Array.
+        14: aload_2
+        15: invokespecial #77                 // Method org/apache/kafka/connect/errors/DataException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        18: athrow
+        19: astore_2
+        20: new           #13                 // class java/lang/NullPointerException
+        23: dup
+        24: ldc           #78                 // String Required field \'values\' cannot be null.
+        26: invokespecial #79                 // Method java/lang/NullPointerException."<init>":(Ljava/lang/String;)V
+        29: athrow
+      Exception table:
+         from    to  target type
+             0     6     7   Class org/apache/kafka/connect/errors/DataException
+             0     6    19   Class java/lang/NullPointerException
+      LineNumberTable:
+        line 238: 0
+        line 239: 7
+        line 240: 8
+        line 241: 19
+        line 242: 20
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            8      11     2    ex   Lorg/apache/kafka/connect/errors/DataException;
+           20      10     2   npe   Ljava/lang/NullPointerException;
+            0      30     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      30     1 recordStruct   Lorg/apache/kafka/connect/data/Struct;
+      StackMapTable: number_of_entries = 2
+        frame_type = 71 /* same_locals_1_stack_item */
+          stack = [ class org/apache/kafka/connect/errors/DataException ]
+        frame_type = 75 /* same_locals_1_stack_item */
+          stack = [ class java/lang/NullPointerException ]
+    Signature: #223                         // (Lorg/apache/kafka/connect/data/Struct;)Ljava/util/List<Ljava/lang/Float;>;
 
   private java.lang.String getUuid();
+    descriptor: ()Ljava/lang/String;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: invokestatic  #69                 // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
-       3: astore_1
-       4: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
-       7: ldc           #80                 // String UUID generated - {}
-       9: aload_1
-      10: invokeinterface #81,  3           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;)V
-      15: aload_1
-      16: invokevirtual #70                 // Method java/util/UUID.toString:()Ljava/lang/String;
-      19: areturn
+      stack=3, locals=2, args_size=1
+         0: invokestatic  #69                 // Method java/util/UUID.randomUUID:()Ljava/util/UUID;
+         3: astore_1
+         4: getstatic     #14                 // Field log:Lorg/slf4j/Logger;
+         7: ldc           #80                 // String UUID generated - {}
+         9: aload_1
+        10: invokeinterface #81,  3           // InterfaceMethod org/slf4j/Logger.trace:(Ljava/lang/String;Ljava/lang/Object;)V
+        15: aload_1
+        16: invokevirtual #70                 // Method java/util/UUID.toString:()Ljava/lang/String;
+        19: areturn
+      LineNumberTable:
+        line 247: 0
+        line 248: 4
+        line 249: 15
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            4      16     1  uuid   Ljava/util/UUID;
 
   private io.pinecone.proto.Vector getVectorFromData(java.lang.String, java.util.List<java.lang.Float>, com.google.protobuf.Struct);
+    descriptor: (Ljava/lang/String;Ljava/util/List;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: invokestatic  #82                 // Method io/pinecone/proto/Vector.newBuilder:()Lio/pinecone/proto/Vector$Builder;
-       3: aload_2
-       4: invokevirtual #83                 // Method io/pinecone/proto/Vector$Builder.addAllValues:(Ljava/lang/Iterable;)Lio/pinecone/proto/Vector$Builder;
-       7: aload_1
-       8: invokevirtual #84                 // Method io/pinecone/proto/Vector$Builder.setId:(Ljava/lang/String;)Lio/pinecone/proto/Vector$Builder;
-      11: aload_3
-      12: invokevirtual #85                 // Method io/pinecone/proto/Vector$Builder.setMetadata:(Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector$Builder;
-      15: invokevirtual #86                 // Method io/pinecone/proto/Vector$Builder.build:()Lio/pinecone/proto/Vector;
-      18: areturn
+      stack=2, locals=4, args_size=4
+         0: invokestatic  #82                 // Method io/pinecone/proto/Vector.newBuilder:()Lio/pinecone/proto/Vector$Builder;
+         3: aload_2
+         4: invokevirtual #83                 // Method io/pinecone/proto/Vector$Builder.addAllValues:(Ljava/lang/Iterable;)Lio/pinecone/proto/Vector$Builder;
+         7: aload_1
+         8: invokevirtual #84                 // Method io/pinecone/proto/Vector$Builder.setId:(Ljava/lang/String;)Lio/pinecone/proto/Vector$Builder;
+        11: aload_3
+        12: invokevirtual #85                 // Method io/pinecone/proto/Vector$Builder.setMetadata:(Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector$Builder;
+        15: invokevirtual #86                 // Method io/pinecone/proto/Vector$Builder.build:()Lio/pinecone/proto/Vector;
+        18: areturn
+      LineNumberTable:
+        line 257: 0
+        line 258: 4
+        line 259: 8
+        line 260: 12
+        line 257: 18
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      19     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      19     1 vectorId   Ljava/lang/String;
+            0      19     2 values   Ljava/util/List;
+            0      19     3 metadataStruct   Lcom/google/protobuf/Struct;
+      LocalVariableTypeTable:
+        Start  Length  Slot  Name   Signature
+            0      19     2 values   Ljava/util/List<Ljava/lang/Float;>;
+    Signature: #231                         // (Ljava/lang/String;Ljava/util/List<Ljava/lang/Float;>;Lcom/google/protobuf/Struct;)Lio/pinecone/proto/Vector;
 
   public java.lang.String convertRecordToPayloadString(org.apache.kafka.connect.sink.SinkRecord) throws java.io.UnsupportedEncodingException;
+    descriptor: (Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+    flags: (0x0001) ACC_PUBLIC
     Code:
-       0: aload_0
-       1: aload_1
-       2: invokespecial #87                 // Method getRecordSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
-       5: astore_2
-       6: aload_0
-       7: aload_1
-       8: aload_2
-       9: invokespecial #88                 // Method getRecordStruct:(Lorg/apache/kafka/connect/sink/SinkRecord;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/Struct;
-      12: astore_3
-      13: new           #89                 // class com/fasterxml/jackson/databind/util/RawValue
-      16: dup
-      17: new           #31                 // class java/lang/String
-      20: dup
-      21: aload_0
-      22: getfield      #7                  // Field formatter:Lio/confluent/connect/formatter/json/JsonFormatter;
-      25: aload_1
-      26: invokevirtual #90                 // Method org/apache/kafka/connect/sink/SinkRecord.topic:()Ljava/lang/String;
-      29: aload_2
-      30: aload_3
-      31: invokevirtual #91                 // Method io/confluent/connect/formatter/json/JsonFormatter.formatValue:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;Ljava/lang/Object;)[B
-      34: getstatic     #92                 // Field com/fasterxml/jackson/core/JsonEncoding.UTF8:Lcom/fasterxml/jackson/core/JsonEncoding;
-      37: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
-      40: invokespecial #93                 // Method java/lang/String."<init>":([BLjava/lang/String;)V
-      43: invokespecial #94                 // Method com/fasterxml/jackson/databind/util/RawValue."<init>":(Ljava/lang/String;)V
-      46: astore        4
-      48: aload_0
-      49: pop
-      50: getstatic     #20                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
-      53: aload         4
-      55: invokevirtual #21                 // Method com/fasterxml/jackson/databind/ObjectMapper.writeValueAsString:(Ljava/lang/Object;)Ljava/lang/String;
-      58: areturn
-      59: astore        5
-      61: new           #95                 // class org/apache/kafka/connect/errors/ConnectException
-      64: dup
-      65: ldc           #96                 // String Error converting record to payload string
-      67: aload         5
-      69: invokespecial #97                 // Method org/apache/kafka/connect/errors/ConnectException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
-      72: athrow
-    Exception table:
-       from    to  target type
-          48    58    59   Class com/fasterxml/jackson/core/JsonProcessingException
+      stack=8, locals=6, args_size=2
+         0: aload_0
+         1: aload_1
+         2: invokespecial #87                 // Method getRecordSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+         5: astore_2
+         6: aload_0
+         7: aload_1
+         8: aload_2
+         9: invokespecial #88                 // Method getRecordStruct:(Lorg/apache/kafka/connect/sink/SinkRecord;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/Struct;
+        12: astore_3
+        13: new           #89                 // class com/fasterxml/jackson/databind/util/RawValue
+        16: dup
+        17: new           #31                 // class java/lang/String
+        20: dup
+        21: aload_0
+        22: getfield      #7                  // Field formatter:Lio/confluent/connect/formatter/json/JsonFormatter;
+        25: aload_1
+        26: invokevirtual #90                 // Method org/apache/kafka/connect/sink/SinkRecord.topic:()Ljava/lang/String;
+        29: aload_2
+        30: aload_3
+        31: invokevirtual #91                 // Method io/confluent/connect/formatter/json/JsonFormatter.formatValue:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;Ljava/lang/Object;)[B
+        34: getstatic     #92                 // Field com/fasterxml/jackson/core/JsonEncoding.UTF8:Lcom/fasterxml/jackson/core/JsonEncoding;
+        37: invokestatic  #42                 // Method java/lang/String.valueOf:(Ljava/lang/Object;)Ljava/lang/String;
+        40: invokespecial #93                 // Method java/lang/String."<init>":([BLjava/lang/String;)V
+        43: invokespecial #94                 // Method com/fasterxml/jackson/databind/util/RawValue."<init>":(Ljava/lang/String;)V
+        46: astore        4
+        48: aload_0
+        49: pop
+        50: getstatic     #20                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+        53: aload         4
+        55: invokevirtual #21                 // Method com/fasterxml/jackson/databind/ObjectMapper.writeValueAsString:(Ljava/lang/Object;)Ljava/lang/String;
+        58: areturn
+        59: astore        5
+        61: new           #95                 // class org/apache/kafka/connect/errors/ConnectException
+        64: dup
+        65: ldc           #96                 // String Error converting record to payload string
+        67: aload         5
+        69: invokespecial #97                 // Method org/apache/kafka/connect/errors/ConnectException."<init>":(Ljava/lang/String;Ljava/lang/Throwable;)V
+        72: athrow
+      Exception table:
+         from    to  target type
+            48    58    59   Class com/fasterxml/jackson/core/JsonProcessingException
+      LineNumberTable:
+        line 267: 0
+        line 268: 6
+        line 271: 13
+        line 273: 26
+        line 272: 31
+        line 273: 37
+        line 276: 48
+        line 277: 59
+        line 278: 61
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+           61      12     5     e   Lcom/fasterxml/jackson/core/JsonProcessingException;
+            0      73     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      73     1 record   Lorg/apache/kafka/connect/sink/SinkRecord;
+            6      67     2 recordSchema   Lorg/apache/kafka/connect/data/Schema;
+           13      60     3 recordStruct   Lorg/apache/kafka/connect/data/Struct;
+           48      25     4 rawValue   Lcom/fasterxml/jackson/databind/util/RawValue;
+      StackMapTable: number_of_entries = 1
+        frame_type = 255 /* full_frame */
+          offset_delta = 59
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class org/apache/kafka/connect/sink/SinkRecord, class org/apache/kafka/connect/data/Schema, class org/apache/kafka/connect/data/Struct, class com/fasterxml/jackson/databind/util/RawValue ]
+          stack = [ class com/fasterxml/jackson/core/JsonProcessingException ]
+    Exceptions:
+      throws java.io.UnsupportedEncodingException
 
   private org.apache.kafka.connect.data.Schema deducedKeySchema(org.apache.kafka.connect.sink.SinkRecord);
+    descriptor: (Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: aload_1
-       1: invokevirtual #98                 // Method org/apache/kafka/connect/sink/SinkRecord.keySchema:()Lorg/apache/kafka/connect/data/Schema;
-       4: astore_2
-       5: aload_2
-       6: ifnonnull     18
-       9: aload_0
-      10: aload_1
-      11: invokevirtual #99                 // Method org/apache/kafka/connect/sink/SinkRecord.key:()Ljava/lang/Object;
-      14: invokespecial #100                // Method deduceSchema:(Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Schema;
-      17: astore_2
-      18: aload_2
-      19: areturn
+      stack=2, locals=3, args_size=2
+         0: aload_1
+         1: invokevirtual #98                 // Method org/apache/kafka/connect/sink/SinkRecord.keySchema:()Lorg/apache/kafka/connect/data/Schema;
+         4: astore_2
+         5: aload_2
+         6: ifnonnull     18
+         9: aload_0
+        10: aload_1
+        11: invokevirtual #99                 // Method org/apache/kafka/connect/sink/SinkRecord.key:()Ljava/lang/Object;
+        14: invokespecial #100                // Method deduceSchema:(Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Schema;
+        17: astore_2
+        18: aload_2
+        19: areturn
+      LineNumberTable:
+        line 283: 0
+        line 284: 5
+        line 285: 9
+        line 287: 18
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      20     1 record   Lorg/apache/kafka/connect/sink/SinkRecord;
+            5      15     2 deducedKeySchema   Lorg/apache/kafka/connect/data/Schema;
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 18
+          locals = [ class org/apache/kafka/connect/data/Schema ]
 
   private org.apache.kafka.connect.data.Schema deducedValueSchema(org.apache.kafka.connect.sink.SinkRecord);
+    descriptor: (Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: aload_1
-       1: invokevirtual #101                // Method org/apache/kafka/connect/sink/SinkRecord.valueSchema:()Lorg/apache/kafka/connect/data/Schema;
-       4: astore_2
-       5: aload_2
-       6: ifnonnull     18
-       9: aload_0
-      10: aload_1
-      11: invokevirtual #102                // Method org/apache/kafka/connect/sink/SinkRecord.value:()Ljava/lang/Object;
-      14: invokespecial #100                // Method deduceSchema:(Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Schema;
-      17: astore_2
-      18: aload_2
-      19: areturn
+      stack=2, locals=3, args_size=2
+         0: aload_1
+         1: invokevirtual #101                // Method org/apache/kafka/connect/sink/SinkRecord.valueSchema:()Lorg/apache/kafka/connect/data/Schema;
+         4: astore_2
+         5: aload_2
+         6: ifnonnull     18
+         9: aload_0
+        10: aload_1
+        11: invokevirtual #102                // Method org/apache/kafka/connect/sink/SinkRecord.value:()Ljava/lang/Object;
+        14: invokespecial #100                // Method deduceSchema:(Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Schema;
+        17: astore_2
+        18: aload_2
+        19: areturn
+      LineNumberTable:
+        line 291: 0
+        line 292: 5
+        line 293: 9
+        line 295: 18
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      20     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      20     1 record   Lorg/apache/kafka/connect/sink/SinkRecord;
+            5      15     2 deducedValueSchema   Lorg/apache/kafka/connect/data/Schema;
+      StackMapTable: number_of_entries = 1
+        frame_type = 252 /* append */
+          offset_delta = 18
+          locals = [ class org/apache/kafka/connect/data/Schema ]
 
   private org.apache.kafka.connect.data.Schema getRecordSchema(org.apache.kafka.connect.sink.SinkRecord);
+    descriptor: (Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: invokestatic  #103                // Method org/apache/kafka/connect/data/SchemaBuilder.struct:()Lorg/apache/kafka/connect/data/SchemaBuilder;
-       3: ldc           #104                // String sinkrecord
-       5: invokevirtual #105                // Method org/apache/kafka/connect/data/SchemaBuilder.name:(Ljava/lang/String;)Lorg/apache/kafka/connect/data/SchemaBuilder;
-       8: ldc           #106                // String key
-      10: aload_0
-      11: aload_1
-      12: invokespecial #107                // Method deducedKeySchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
-      15: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
-      18: ldc           #109                // String value
-      20: aload_0
-      21: aload_1
-      22: invokespecial #110                // Method deducedValueSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
-      25: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
-      28: ldc           #111                // String timestamp
-      30: getstatic     #112                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      33: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
-      36: ldc           #113                // String topic
-      38: getstatic     #114                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      41: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
-      44: ldc           #115                // String partition
-      46: getstatic     #116                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      49: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
-      52: ldc           #117                // String offset
-      54: getstatic     #112                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      57: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
-      60: astore_2
-      61: aload_2
-      62: invokevirtual #118                // Method org/apache/kafka/connect/data/SchemaBuilder.build:()Lorg/apache/kafka/connect/data/Schema;
-      65: areturn
+      stack=4, locals=3, args_size=2
+         0: invokestatic  #103                // Method org/apache/kafka/connect/data/SchemaBuilder.struct:()Lorg/apache/kafka/connect/data/SchemaBuilder;
+         3: ldc           #104                // String sinkrecord
+         5: invokevirtual #105                // Method org/apache/kafka/connect/data/SchemaBuilder.name:(Ljava/lang/String;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+         8: ldc           #106                // String key
+        10: aload_0
+        11: aload_1
+        12: invokespecial #107                // Method deducedKeySchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+        15: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+        18: ldc           #109                // String value
+        20: aload_0
+        21: aload_1
+        22: invokespecial #110                // Method deducedValueSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+        25: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+        28: ldc           #111                // String timestamp
+        30: getstatic     #112                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        33: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+        36: ldc           #113                // String topic
+        38: getstatic     #114                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        41: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+        44: ldc           #115                // String partition
+        46: getstatic     #116                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        49: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+        52: ldc           #117                // String offset
+        54: getstatic     #112                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        57: invokevirtual #108                // Method org/apache/kafka/connect/data/SchemaBuilder.field:(Ljava/lang/String;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/SchemaBuilder;
+        60: astore_2
+        61: aload_2
+        62: invokevirtual #118                // Method org/apache/kafka/connect/data/SchemaBuilder.build:()Lorg/apache/kafka/connect/data/Schema;
+        65: areturn
+      LineNumberTable:
+        line 299: 0
+        line 300: 5
+        line 301: 12
+        line 302: 22
+        line 303: 33
+        line 304: 41
+        line 305: 49
+        line 306: 57
+        line 308: 61
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      66     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      66     1 record   Lorg/apache/kafka/connect/sink/SinkRecord;
+           61       5     2 recordSchemaBuilder   Lorg/apache/kafka/connect/data/SchemaBuilder;
 
   protected java.lang.String convertKeyToString(org.apache.kafka.connect.sink.SinkRecord);
+    descriptor: (Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+    flags: (0x0004) ACC_PROTECTED
     Code:
-       0: aload_1
-       1: invokevirtual #99                 // Method org/apache/kafka/connect/sink/SinkRecord.key:()Ljava/lang/Object;
-       4: invokevirtual #119                // Method java/lang/Object.toString:()Ljava/lang/String;
-       7: areturn
+      stack=1, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #99                 // Method org/apache/kafka/connect/sink/SinkRecord.key:()Ljava/lang/Object;
+         4: invokevirtual #119                // Method java/lang/Object.toString:()Ljava/lang/String;
+         7: areturn
+      LineNumberTable:
+        line 316: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0       8     1 record   Lorg/apache/kafka/connect/sink/SinkRecord;
 
   protected java.lang.String convertValueToString(org.apache.kafka.connect.sink.SinkRecord);
+    descriptor: (Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+    flags: (0x0004) ACC_PROTECTED
     Code:
-       0: aload_1
-       1: invokevirtual #102                // Method org/apache/kafka/connect/sink/SinkRecord.value:()Ljava/lang/Object;
-       4: invokevirtual #119                // Method java/lang/Object.toString:()Ljava/lang/String;
-       7: areturn
+      stack=1, locals=2, args_size=2
+         0: aload_1
+         1: invokevirtual #102                // Method org/apache/kafka/connect/sink/SinkRecord.value:()Ljava/lang/Object;
+         4: invokevirtual #119                // Method java/lang/Object.toString:()Ljava/lang/String;
+         7: areturn
+      LineNumberTable:
+        line 324: 0
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0       8     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0       8     1 record   Lorg/apache/kafka/connect/sink/SinkRecord;
 
   private org.apache.kafka.connect.data.Struct getRecordStruct(org.apache.kafka.connect.sink.SinkRecord, org.apache.kafka.connect.data.Schema);
+    descriptor: (Lorg/apache/kafka/connect/sink/SinkRecord;Lorg/apache/kafka/connect/data/Schema;)Lorg/apache/kafka/connect/data/Struct;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: new           #120                // class org/apache/kafka/connect/data/Struct
-       3: dup
-       4: aload_2
-       5: invokespecial #121                // Method org/apache/kafka/connect/data/Struct."<init>":(Lorg/apache/kafka/connect/data/Schema;)V
-       8: ldc           #106                // String key
-      10: aload_0
-      11: aload_1
-      12: invokespecial #107                // Method deducedKeySchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
-      15: getstatic     #122                // Field org/apache/kafka/connect/data/Schema.STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      18: if_acmpne     29
-      21: aload_0
-      22: aload_1
-      23: invokevirtual #123                // Method convertKeyToString:(Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
-      26: goto          33
-      29: aload_1
-      30: invokevirtual #99                 // Method org/apache/kafka/connect/sink/SinkRecord.key:()Ljava/lang/Object;
-      33: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
-      36: ldc           #109                // String value
-      38: aload_0
-      39: aload_1
-      40: invokespecial #110                // Method deducedValueSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
-      43: getstatic     #122                // Field org/apache/kafka/connect/data/Schema.STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      46: if_acmpne     57
-      49: aload_0
-      50: aload_1
-      51: invokevirtual #125                // Method convertValueToString:(Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
-      54: goto          61
-      57: aload_1
-      58: invokevirtual #102                // Method org/apache/kafka/connect/sink/SinkRecord.value:()Ljava/lang/Object;
-      61: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
-      64: ldc           #111                // String timestamp
-      66: aload_1
-      67: invokevirtual #126                // Method org/apache/kafka/connect/sink/SinkRecord.timestamp:()Ljava/lang/Long;
-      70: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
-      73: ldc           #113                // String topic
-      75: aload_1
-      76: invokevirtual #90                 // Method org/apache/kafka/connect/sink/SinkRecord.topic:()Ljava/lang/String;
-      79: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
-      82: ldc           #115                // String partition
-      84: aload_1
-      85: invokevirtual #127                // Method org/apache/kafka/connect/sink/SinkRecord.kafkaPartition:()Ljava/lang/Integer;
-      88: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
-      91: ldc           #117                // String offset
-      93: aload_1
-      94: invokevirtual #128                // Method org/apache/kafka/connect/sink/SinkRecord.kafkaOffset:()J
-      97: invokestatic  #129                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
-     100: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
-     103: areturn
+      stack=4, locals=3, args_size=3
+         0: new           #120                // class org/apache/kafka/connect/data/Struct
+         3: dup
+         4: aload_2
+         5: invokespecial #121                // Method org/apache/kafka/connect/data/Struct."<init>":(Lorg/apache/kafka/connect/data/Schema;)V
+         8: ldc           #106                // String key
+        10: aload_0
+        11: aload_1
+        12: invokespecial #107                // Method deducedKeySchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+        15: getstatic     #122                // Field org/apache/kafka/connect/data/Schema.STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        18: if_acmpne     29
+        21: aload_0
+        22: aload_1
+        23: invokevirtual #123                // Method convertKeyToString:(Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+        26: goto          33
+        29: aload_1
+        30: invokevirtual #99                 // Method org/apache/kafka/connect/sink/SinkRecord.key:()Ljava/lang/Object;
+        33: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+        36: ldc           #109                // String value
+        38: aload_0
+        39: aload_1
+        40: invokespecial #110                // Method deducedValueSchema:(Lorg/apache/kafka/connect/sink/SinkRecord;)Lorg/apache/kafka/connect/data/Schema;
+        43: getstatic     #122                // Field org/apache/kafka/connect/data/Schema.STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        46: if_acmpne     57
+        49: aload_0
+        50: aload_1
+        51: invokevirtual #125                // Method convertValueToString:(Lorg/apache/kafka/connect/sink/SinkRecord;)Ljava/lang/String;
+        54: goto          61
+        57: aload_1
+        58: invokevirtual #102                // Method org/apache/kafka/connect/sink/SinkRecord.value:()Ljava/lang/Object;
+        61: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+        64: ldc           #111                // String timestamp
+        66: aload_1
+        67: invokevirtual #126                // Method org/apache/kafka/connect/sink/SinkRecord.timestamp:()Ljava/lang/Long;
+        70: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+        73: ldc           #113                // String topic
+        75: aload_1
+        76: invokevirtual #90                 // Method org/apache/kafka/connect/sink/SinkRecord.topic:()Ljava/lang/String;
+        79: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+        82: ldc           #115                // String partition
+        84: aload_1
+        85: invokevirtual #127                // Method org/apache/kafka/connect/sink/SinkRecord.kafkaPartition:()Ljava/lang/Integer;
+        88: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+        91: ldc           #117                // String offset
+        93: aload_1
+        94: invokevirtual #128                // Method org/apache/kafka/connect/sink/SinkRecord.kafkaOffset:()J
+        97: invokestatic  #129                // Method java/lang/Long.valueOf:(J)Ljava/lang/Long;
+       100: invokevirtual #124                // Method org/apache/kafka/connect/data/Struct.put:(Ljava/lang/String;Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Struct;
+       103: areturn
+      LineNumberTable:
+        line 329: 0
+        line 330: 12
+        line 331: 23
+        line 330: 33
+        line 332: 40
+        line 333: 51
+        line 332: 61
+        line 334: 67
+        line 335: 76
+        line 336: 85
+        line 337: 94
+        line 329: 103
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0     104     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0     104     1 record   Lorg/apache/kafka/connect/sink/SinkRecord;
+            0     104     2 recordSchema   Lorg/apache/kafka/connect/data/Schema;
+      StackMapTable: number_of_entries = 4
+        frame_type = 255 /* full_frame */
+          offset_delta = 29
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class org/apache/kafka/connect/sink/SinkRecord, class org/apache/kafka/connect/data/Schema ]
+          stack = [ class org/apache/kafka/connect/data/Struct, class java/lang/String ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 3
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class org/apache/kafka/connect/sink/SinkRecord, class org/apache/kafka/connect/data/Schema ]
+          stack = [ class org/apache/kafka/connect/data/Struct, class java/lang/String, class java/lang/Object ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 23
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class org/apache/kafka/connect/sink/SinkRecord, class org/apache/kafka/connect/data/Schema ]
+          stack = [ class org/apache/kafka/connect/data/Struct, class java/lang/String ]
+        frame_type = 255 /* full_frame */
+          offset_delta = 3
+          locals = [ class io/confluent/connect/pinecone/VectorConverter, class org/apache/kafka/connect/sink/SinkRecord, class org/apache/kafka/connect/data/Schema ]
+          stack = [ class org/apache/kafka/connect/data/Struct, class java/lang/String, class java/lang/Object ]
 
   private org.apache.kafka.connect.data.Schema deduceSchema(java.lang.Object);
+    descriptor: (Ljava/lang/Object;)Lorg/apache/kafka/connect/data/Schema;
+    flags: (0x0002) ACC_PRIVATE
     Code:
-       0: aload_1
-       1: ifnonnull     8
-       4: getstatic     #114                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-       7: areturn
-       8: aload_1
-       9: instanceof    #58                 // class java/lang/Boolean
-      12: ifeq          19
-      15: getstatic     #130                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_BOOLEAN_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      18: areturn
-      19: aload_1
-      20: instanceof    #61                 // class java/lang/Integer
-      23: ifeq          30
-      26: getstatic     #116                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      29: areturn
-      30: aload_1
-      31: instanceof    #64                 // class java/lang/Long
-      34: ifeq          41
-      37: getstatic     #112                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      40: areturn
-      41: aload_1
-      42: instanceof    #65                 // class java/lang/Float
-      45: ifeq          52
-      48: getstatic     #131                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_FLOAT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      51: areturn
-      52: aload_1
-      53: instanceof    #66                 // class java/lang/Double
-      56: ifeq          63
-      59: getstatic     #132                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_FLOAT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      62: areturn
-      63: aload_1
-      64: instanceof    #133                // class "[B"
-      67: ifeq          74
-      70: getstatic     #134                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_BYTES_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      73: areturn
-      74: aload_1
-      75: instanceof    #31                 // class java/lang/String
-      78: ifeq          87
-      81: getstatic     #114                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      84: goto          90
-      87: getstatic     #122                // Field org/apache/kafka/connect/data/Schema.STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
-      90: areturn
+      stack=1, locals=2, args_size=2
+         0: aload_1
+         1: ifnonnull     8
+         4: getstatic     #114                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+         7: areturn
+         8: aload_1
+         9: instanceof    #58                 // class java/lang/Boolean
+        12: ifeq          19
+        15: getstatic     #130                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_BOOLEAN_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        18: areturn
+        19: aload_1
+        20: instanceof    #61                 // class java/lang/Integer
+        23: ifeq          30
+        26: getstatic     #116                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        29: areturn
+        30: aload_1
+        31: instanceof    #64                 // class java/lang/Long
+        34: ifeq          41
+        37: getstatic     #112                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_INT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        40: areturn
+        41: aload_1
+        42: instanceof    #65                 // class java/lang/Float
+        45: ifeq          52
+        48: getstatic     #131                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_FLOAT32_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        51: areturn
+        52: aload_1
+        53: instanceof    #66                 // class java/lang/Double
+        56: ifeq          63
+        59: getstatic     #132                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_FLOAT64_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        62: areturn
+        63: aload_1
+        64: instanceof    #133                // class "[B"
+        67: ifeq          74
+        70: getstatic     #134                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_BYTES_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        73: areturn
+        74: aload_1
+        75: instanceof    #31                 // class java/lang/String
+        78: ifeq          87
+        81: getstatic     #114                // Field org/apache/kafka/connect/data/Schema.OPTIONAL_STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        84: goto          90
+        87: getstatic     #122                // Field org/apache/kafka/connect/data/Schema.STRING_SCHEMA:Lorg/apache/kafka/connect/data/Schema;
+        90: areturn
+      LineNumberTable:
+        line 341: 0
+        line 342: 4
+        line 343: 8
+        line 344: 15
+        line 345: 19
+        line 346: 26
+        line 347: 30
+        line 348: 37
+        line 349: 41
+        line 350: 48
+        line 351: 52
+        line 352: 59
+        line 353: 63
+        line 354: 70
+        line 356: 74
+      LocalVariableTable:
+        Start  Length  Slot  Name   Signature
+            0      91     0  this   Lio/confluent/connect/pinecone/VectorConverter;
+            0      91     1 value   Ljava/lang/Object;
+      StackMapTable: number_of_entries = 9
+        frame_type = 8 /* same */
+        frame_type = 10 /* same */
+        frame_type = 10 /* same */
+        frame_type = 10 /* same */
+        frame_type = 10 /* same */
+        frame_type = 10 /* same */
+        frame_type = 10 /* same */
+        frame_type = 12 /* same */
+        frame_type = 66 /* same_locals_1_stack_item */
+          stack = [ class org/apache/kafka/connect/data/Schema ]
 
   static {};
+    descriptor: ()V
+    flags: (0x0008) ACC_STATIC
     Code:
-       0: ldc           #9                  // class io/confluent/connect/pinecone/VectorConverter
-       2: invokestatic  #135                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
-       5: putstatic     #14                 // Field log:Lorg/slf4j/Logger;
-       8: new           #136                // class com/fasterxml/jackson/databind/ObjectMapper
-      11: dup
-      12: invokespecial #137                // Method com/fasterxml/jackson/databind/ObjectMapper."<init>":()V
-      15: putstatic     #20                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
-      18: return
+      stack=2, locals=0, args_size=0
+         0: ldc           #9                  // class io/confluent/connect/pinecone/VectorConverter
+         2: invokestatic  #135                // Method org/slf4j/LoggerFactory.getLogger:(Ljava/lang/Class;)Lorg/slf4j/Logger;
+         5: putstatic     #14                 // Field log:Lorg/slf4j/Logger;
+         8: new           #136                // class com/fasterxml/jackson/databind/ObjectMapper
+        11: dup
+        12: invokespecial #137                // Method com/fasterxml/jackson/databind/ObjectMapper."<init>":()V
+        15: putstatic     #20                 // Field objectMapper:Lcom/fasterxml/jackson/databind/ObjectMapper;
+        18: return
+      LineNumberTable:
+        line 38: 0
+        line 44: 8
 }
+SourceFile: "VectorConverter.java"
+InnerClasses:
+  public static final #448= #316 of #312; // Builder=class com/google/protobuf/Value$Builder of class com/google/protobuf/Value
+  public static final #448= #336 of #334; // Builder=class com/google/protobuf/Struct$Builder of class com/google/protobuf/Struct
+  public static final #448= #347 of #345; // Builder=class io/pinecone/proto/Vector$Builder of class io/pinecone/proto/Vector

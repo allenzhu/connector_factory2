@@ -1,0 +1,50 @@
+schema_version: 1
+entrypoints:
+- original_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  implementation_class: io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  type: sink
+  verified: true
+- original_class: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask
+  implementation_class: io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkTask
+  type: task
+  verified: true
+package_migration:
+  original_prefix: io.confluent.connect
+  rewritten_prefix: io.automq.connect
+  mappings:
+  - from: io.confluent.connect.databricks.deltalake
+    to: io.automq.connect.databricks.deltalake
+    source_module: kafka-connect-databricks-delta-lake
+  - from: io.confluent.connect.s3.shaded
+    to: io.automq.connect.s3.shaded
+    source_module: kafka-connect-databricks-delta-lake
+  - from: io.confluent.connect.storage
+    to: io.automq.connect.storage
+    source_module: kafka-connect-storage-core
+  - from: io.confluent.connect.avro
+    to: io.automq.connect.avro
+    source_module: kafka-connect-storage-core
+dynamic_references:
+- kind: service_loader
+  original: io.confluent.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  rewritten: io.automq.connect.databricks.deltalake.DatabricksDeltaLakeSinkConnector
+  verified: true
+- kind: configured_class
+  original: io.confluent.connect.storage.partitioner.DefaultPartitioner
+  rewritten: io.automq.connect.storage.partitioner.DefaultPartitioner
+  verified: true
+- kind: configured_class
+  original: io.confluent.connect.s3.shaded.storage.S3Storage
+  rewritten: io.automq.connect.s3.shaded.storage.S3Storage
+  verified: true
+- kind: configured_class
+  original: io.confluent.connect.s3.shaded.format.parquet.ParquetFormat
+  rewritten: io.automq.connect.s3.shaded.format.parquet.ParquetFormat
+  verified: true
+- kind: resource
+  original: io/confluent/connect/databricks/deltalake/version.properties
+  rewritten: io/automq/connect/databricks/deltalake/version.properties
+  verified: true
+breaking_changes:
+- 连接器入口与内部实现改为 io.automq，新入口由 Kafka Connect ServiceLoader 发现。
+unresolved: []

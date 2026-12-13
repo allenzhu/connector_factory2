@@ -1,0 +1,6 @@
+从原始 ZIP 内嵌的主 JAR 与三份私有依赖恢复所需实现。
+主 JAR 保留 Connector、Task、配置、错误枚举和数据转换。package-info 无运行逻辑。
+Formatter 迁移调用的 API、JSON provider、formatter 实现和配置，使用 Kafka Connect JSON converter。
+工具只恢复版本查找、空值判断、URI 和枚举校验，以及枚举推荐值。
+保留同步 Pinecone TLS upsert、按批处理的 Azure embeddings、JSON 与 Struct 向量转换和 FAIL 错误处理。
+许可证调用和配置的删除、以及 Reporter 的移除依据记录在 evidence/static/license-and-unused-components.txt。

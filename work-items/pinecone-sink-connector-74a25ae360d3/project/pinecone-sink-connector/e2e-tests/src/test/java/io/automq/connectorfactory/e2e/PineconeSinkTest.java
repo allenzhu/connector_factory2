@@ -59,14 +59,12 @@ import org.testcontainers.utility.MountableFile;
 class PineconeSinkTest {
     private static final String CONNECTOR = "io.automq.connect.pinecone.PineconeSinkConnector";
     private static final String KAFKA_IMAGE = "apache/kafka:3.9.1";
+    private static final String JMX_PROBE_CLASS = JmxProbe.class.getName();
     private static final String TRUST_PATH = "/tmp/pinecone-fixture-trust.jks";
     private static final Duration WAIT = Duration.ofSeconds(45);
     private static final ObjectMapper JSON = new ObjectMapper();
-    private final HttpClient http =
-            HttpClient.newBuilder()
-                    .connectTimeout(Duration.ofSeconds(5))
-                    .version(HttpClient.Version.HTTP_1_1)
-                    .build();
+    private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5))
+        .version(HttpClient.Version.HTTP_1_1).build();
     private final List<String> cleanup = new ArrayList<>();
     private Network network;
     private KafkaContainer kafka;
@@ -75,18 +73,18 @@ class PineconeSinkTest {
     private AzureEmbeddingFixture azure;
     private Path temporary;
     private Path evidence;
+    private String profile;
 
     @BeforeAll
     void start() throws Exception {
-        String profile = property("connector.runtime.profile");
-        assertEquals("rewritten", profile, "unknown runtime profile");
+        profile = property("connector.runtime.profile");
+        assertEquals("rewritten", profile, "expected rewritten runtime profile");
         Path zip = Path.of(property("connector.plugin.zip"));
         assertTrue(zip.isAbsolute() && Files.isRegularFile(zip));
         String evidenceOverride = System.getProperty("connector.evidence.dir");
-        evidence =
-                evidenceOverride == null || evidenceOverride.isBlank()
-                        ? Path.of("target", "connector-evidence")
-                        : Path.of(evidenceOverride);
+        evidence = evidenceOverride == null || evidenceOverride.isBlank()
+            ? Path.of("target", "connector-evidence")
+            : Path.of(evidenceOverride);
         temporary = Files.createTempDirectory("pinecone-baseline-");
         Path plugin = temporary.resolve("plugin");
         unpack(zip, plugin);
@@ -98,11 +96,12 @@ class PineconeSinkTest {
         azure.start();
         Testcontainers.exposeHostPorts(fixture.port(), azure.port());
         network = Network.newNetwork();
-        kafka =
-                new KafkaContainer(DockerImageName.parse(KAFKA_IMAGE))
-                        .withNetwork(network)
-                        .withNetworkAliases("kafka")
-                        .withListener("kafka:19092");
+        kafka = new KafkaContainer(DockerImageName.parse(KAFKA_IMAGE));
+        kafka.withNetwork(network)
+            .withNetworkAliases("kafka")
+            .withListener("kafka:19092")
+            .withEnv("KAFKA_LOG_DIRS", "/tmp/kafka-logs")
+            .withTmpFs(Map.of("/tmp/kafka-logs", "rw,size=2g,mode=1777"));
         kafka.start();
         Path probe = temporary.resolve("JmxProbe.class");
         try (var code = JmxProbe.class.getResourceAsStream("JmxProbe.class")) {
@@ -114,86 +113,54 @@ class PineconeSinkTest {
         write("environment/plugin-discovery.json", plugins);
         assertTrue(plugins.toString().contains(CONNECTOR), plugins::toString);
         write("environment/connect-version.json", get("/"));
-        write(
-                "environment/connect-config.json",
-                get("/connector-plugins/" + CONNECTOR + "/config"));
-        write(
-                "environment/container-images.json",
-                Map.of(
-                        "profile",
-                        profile,
-                        "kafka",
-                        kafka.getDockerImageName(),
-                        "connect",
-                        connect.getDockerImageName(),
-                        "external",
-                        "local Pinecone TLS gRPC and Azure OpenAI HTTPS fixtures",
-                        "kafka_container_id",
-                        kafka.getContainerId(),
-                        "connect_container_id",
-                        connect.getContainerId(),
-                        "network_id",
-                        network.getId()));
+        write("environment/connect-config.json", get("/connector-plugins/" + CONNECTOR + "/config"));
+        write("environment/container-images.json", Map.of(
+            "profile", profile, "kafka", kafka.getDockerImageName(), "connect", connect.getDockerImageName(),
+            "external", "local Pinecone TLS gRPC and Azure OpenAI HTTPS fixtures",
+            "kafka_container_id", kafka.getContainerId(), "connect_container_id", connect.getContainerId(),
+            "network_id", network.getId()));
         jmx("before-connectors");
     }
 
     @AfterAll
     void stop() throws Exception {
         List<Exception> errors = new ArrayList<>();
-        clean(
-                "Connect container",
-                errors,
-                () -> {
-                    if (connect != null) {
-                        try {
-                            text("environment/connect-worker.log", connect.getLogs());
-                        } finally {
-                            connect.stop();
-                        }
+        clean("Connect container", errors, () -> {
+            if (connect != null) {
+                try {
+                    text("environment/connect-worker.log", connect.getLogs());
+                } finally {
+                    connect.stop();
+                }
+            }
+        });
+        clean("Kafka container", errors, () -> {
+            if (kafka != null) {
+                try {
+                    text("environment/kafka.log", kafka.getLogs());
+                } finally {
+                    kafka.stop();
+                }
+            }
+        });
+        clean("Testcontainers network", errors, () -> {
+            if (network != null) network.close();
+        });
+        clean("Azure HTTPS fixture", errors, () -> {
+            if (azure != null) azure.close();
+        });
+        clean("Pinecone gRPC fixture", errors, () -> {
+            if (fixture != null) fixture.close();
+        });
+        clean("temporary files", errors, () -> {
+            if (temporary != null) {
+                try (var files = Files.walk(temporary)) {
+                    for (Path path : files.sorted(Comparator.reverseOrder()).toList()) {
+                        Files.delete(path);
                     }
-                });
-        clean(
-                "Kafka container",
-                errors,
-                () -> {
-                    if (kafka != null) {
-                        try {
-                            text("environment/kafka.log", kafka.getLogs());
-                        } finally {
-                            kafka.stop();
-                        }
-                    }
-                });
-        clean(
-                "Testcontainers network",
-                errors,
-                () -> {
-                    if (network != null) network.close();
-                });
-        clean(
-                "Azure HTTPS fixture",
-                errors,
-                () -> {
-                    if (azure != null) azure.close();
-                });
-        clean(
-                "Pinecone gRPC fixture",
-                errors,
-                () -> {
-                    if (fixture != null) fixture.close();
-                });
-        clean(
-                "temporary files",
-                errors,
-                () -> {
-                    if (temporary != null) {
-                        try (var files = Files.walk(temporary)) {
-                            for (Path path : files.sorted(Comparator.reverseOrder()).toList()) {
-                                Files.delete(path);
-                            }
-                        }
-                    }
-                });
+                }
+            }
+        });
         if (evidence != null) {
             write("environment/cleanup.json", cleanup);
         }
@@ -210,24 +177,16 @@ class PineconeSinkTest {
         String id = "map-json-vector";
         provision(id, 1, Map.of());
         try {
-            String input =
-                    """
-          {"id":"vector-a","values":[0.25,-0.5],"metadata":{"category":"sample"}}
-          """;
+            String input = """
+                {"id":"vector-a","values":[0.25,-0.5],"metadata":{"category":"sample"}}
+                """;
             produce(id, 0, "ignored-key", input);
             Vector v = awaitVector(id, "vector-a");
             assertEquals(List.of(0.25f, -0.5f), v.getValuesList());
             assertEquals("sample", v.getMetadata().getFieldsOrThrow("category").getStringValue());
             assertTrue(fixture.calls(id).stream().allMatch(PineconeFixture.Call::authenticated));
-            record(
-                    id,
-                    Map.of(
-                            "input",
-                            JSON.readTree(input),
-                            "key",
-                            "ignored-key",
-                            "sent_header",
-                            "baseline-header"));
+            record(id, Map.of("input", JSON.readTree(input), "key", "ignored-key",
+                "sent_header", "baseline-header"));
         } finally {
             delete(id);
         }
@@ -243,13 +202,7 @@ class PineconeSinkTest {
             produce(id, 1, "p1", vector("p1", 2));
             awaitVector(id, "p0");
             awaitVector(id, "p1");
-            record(
-                    id,
-                    Map.of(
-                            "expected_partitions",
-                            2,
-                            "connector_tasks",
-                            get("/connectors/" + id + "/tasks").size()));
+            record(id, Map.of("expected_partitions", 2, "connector_tasks", get("/connectors/" + id + "/tasks").size()));
         } finally {
             delete(id);
         }
@@ -265,9 +218,7 @@ class PineconeSinkTest {
             awaitVector(id, "before");
             await("first committed offset", () -> offset(id, 0) == 1);
             put("/connectors/" + id + "/pause", null);
-            await(
-                    "paused task",
-                    () -> status(id).path("tasks").path(0).path("state").asText().equals("PAUSED"));
+            await("paused task", () -> status(id).path("tasks").path(0).path("state").asText().equals("PAUSED"));
             produce(id, 0, "after", vector("after", 2));
             assertFalse(fixture.vectors(id).containsKey("after"));
             put("/connectors/" + id + "/resume", null);
@@ -288,23 +239,12 @@ class PineconeSinkTest {
         try {
             produce(id, 0, "old", vector("same-id", 1));
             produce(id, 0, "new", vector("same-id", 2));
-            await(
-                    "ordered updates",
-                    () ->
-                            fixture.calls(id).stream()
-                                            .mapToInt(call -> call.request().getVectorsCount())
-                                            .sum()
-                                    == 2);
-            await(
-                    "final value",
-                    () ->
-                            fixture.vectors(id).containsKey("same-id")
-                                    && fixture.vectors(id).get("same-id").getValues(0) == 2f);
-            List<Float> values =
-                    fixture.calls(id).stream()
-                            .flatMap(call -> call.request().getVectorsList().stream())
-                            .map(v -> v.getValues(0))
-                            .toList();
+            await("ordered updates", () -> fixture.calls(id).stream()
+                .mapToInt(call -> call.request().getVectorsCount()).sum() == 2);
+            await("final value", () -> fixture.vectors(id).containsKey("same-id")
+                && fixture.vectors(id).get("same-id").getValues(0) == 2f);
+            List<Float> values = fixture.calls(id).stream().flatMap(call -> call.request().getVectorsList().stream())
+                .map(v -> v.getValues(0)).toList();
             assertEquals(List.of(1f, 2f), values);
             record(id, Map.of("upsert_order", values, "final", values.get(1)));
         } finally {
@@ -321,9 +261,8 @@ class PineconeSinkTest {
             fixture.failNext(id, 1);
             produce(id, 0, "fail", vector("rpc-fails", 1));
             await("task failure", () -> taskState(id).equals("FAILED"));
-            assertEquals(
-                    List.of(Status.Code.UNAVAILABLE),
-                    fixture.calls(id).stream().map(PineconeFixture.Call::status).toList());
+            assertEquals(List.of(Status.Code.UNAVAILABLE),
+                fixture.calls(id).stream().map(PineconeFixture.Call::status).toList());
             assertTrue(fixture.vectors(id).isEmpty());
             jmx("after-rpc-failure");
             record(id, Map.of("offset", offset(id, 0), "task_state", taskState(id)));
@@ -352,24 +291,12 @@ class PineconeSinkTest {
             var calls = fixture.calls(id);
             assertTrue(calls.stream().allMatch(call -> call.request().getVectorsCount() <= 2));
             assertTrue(calls.stream().anyMatch(call -> call.request().getVectorsCount() == 2));
-            assertTrue(
-                    calls.stream()
-                            .allMatch(
-                                    call ->
-                                            Duration.between(call.receivedAt(), call.completedAt())
-                                                            .toMillis()
-                                                    >= 2400));
+            assertTrue(calls.stream().allMatch(call ->
+                Duration.between(call.receivedAt(), call.completedAt()).toMillis() >= 2400));
             assertTrue(offsetDuringDelay < 6);
             jmx("slow-upsert-finished");
-            record(
-                    id,
-                    Map.of(
-                            "initial_offset_sample",
-                            offsetDuringDelay,
-                            "final_offset",
-                            6,
-                            "batch_sizes",
-                            calls.stream().map(call -> call.request().getVectorsCount()).toList()));
+            record(id, Map.of("initial_offset_sample", offsetDuringDelay, "final_offset", 6,
+                "batch_sizes", calls.stream().map(call -> call.request().getVectorsCount()).toList()));
         } finally {
             delete(id);
         }
@@ -385,15 +312,8 @@ class PineconeSinkTest {
             produce(id, 0, "v2", struct("struct-v2", 2));
             assertEquals(List.of(0.25f, -0.5f), awaitVector(id, "struct-v1").getValuesList());
             assertEquals(List.of(0.25f, -0.5f), awaitVector(id, "struct-v2").getValuesList());
-            record(
-                    id,
-                    Map.of(
-                            "inputs",
-                            List.of(
-                                    JSON.readTree(struct("struct-v1", 1)),
-                                    JSON.readTree(struct("struct-v2", 2))),
-                            "schema_versions",
-                            List.of(1, 2)));
+            record(id, Map.of("inputs", List.of(JSON.readTree(struct("struct-v1", 1)),
+                JSON.readTree(struct("struct-v2", 2))), "schema_versions", List.of(1, 2)));
         } finally {
             delete(id);
         }
@@ -431,14 +351,11 @@ class PineconeSinkTest {
             Instant restarted = Instant.now();
             request("POST", "/connectors/" + id + "/tasks/0/restart", null);
             awaitVector(id, "failed-then-stored");
-            assertEquals(
-                    List.of(Status.Code.UNAVAILABLE, Status.Code.OK),
-                    fixture.calls(id).stream().map(PineconeFixture.Call::status).toList());
+            assertEquals(List.of(Status.Code.UNAVAILABLE, Status.Code.OK),
+                fixture.calls(id).stream().map(PineconeFixture.Call::status).toList());
             assertEquals("RUNNING", taskState(id));
             jmx("after-task-restart");
-            record(
-                    id,
-                    Map.of("before_restart", failed, "restart_requested_at", restarted.toString()));
+            record(id, Map.of("before_restart", failed, "restart_requested_at", restarted.toString()));
         } finally {
             delete(id);
         }
@@ -455,9 +372,7 @@ class PineconeSinkTest {
             await("offset committed", () -> offset(id, 0) == 1);
             var docker = DockerClientFactory.instance().client();
             docker.restartContainerCmd(connect.getContainerId()).withTimeout(5).exec();
-            await(
-                    "Connect task running after worker restart",
-                    () -> taskState(id).equals("RUNNING"));
+            await("Connect task running after worker restart", () -> taskState(id).equals("RUNNING"));
             produce(id, 0, "after-worker", vector("after-worker", 2));
             awaitVector(id, "after-worker");
             await("post-restart offset committed", () -> offset(id, 0) == 2);
@@ -490,17 +405,8 @@ class PineconeSinkTest {
             awaitVector(id, "after-kafka");
             await("offset after broker recovery", () -> offset(id, 0) == 2);
             assertEquals(List.of("before-kafka", "after-kafka"), vectorOrder(id));
-            record(
-                    id,
-                    Map.of(
-                            "paused_at",
-                            paused.toString(),
-                            "resumed_at",
-                            unpaused.toString(),
-                            "record_ids",
-                            vectorOrder(id),
-                            "committed_after_resume",
-                            2));
+            record(id, Map.of("paused_at", paused.toString(), "resumed_at", unpaused.toString(),
+                "record_ids", vectorOrder(id), "committed_after_resume", 2));
         } finally {
             delete(id);
         }
@@ -510,51 +416,29 @@ class PineconeSinkTest {
     @Test
     void generatesEmbeddingsWithAzureFixture() throws Exception {
         String id = "azure-embeddings";
-        provision(
-                id,
-                1,
-                Map.of(
-                        "pinecone.azure.openai",
-                        "true",
-                        "pinecone.openai.endpoint",
-                        azure.endpoint(),
-                        "pinecone.openai.api.key",
-                        AzureEmbeddingFixture.API_KEY,
-                        "pinecone.openai.deployment",
-                        AzureEmbeddingFixture.DEPLOYMENT));
+        provision(id, 1, Map.of(
+            "pinecone.azure.openai", "true",
+            "pinecone.openai.endpoint", azure.endpoint(),
+            "pinecone.openai.api.key", AzureEmbeddingFixture.API_KEY,
+            "pinecone.openai.deployment", AzureEmbeddingFixture.DEPLOYMENT));
         try {
-            String input =
-                    """
-          {"id":"embedded-a","text":"local fixture example","metadata":{"category":"embedding"}}
-          """;
+            String input = """
+                {"id":"embedded-a","text":"local fixture example","metadata":{"category":"embedding"}}
+                """;
             produce(id, 0, "embedded-a", input);
             Vector vector = awaitVector(id, "embedded-a");
             assertEquals(AzureEmbeddingFixture.EMBEDDING, vector.getValuesList());
-            assertEquals(
-                    "embedding",
-                    vector.getMetadata().getFieldsOrThrow("category").getStringValue());
-            assertEquals(
-                    "local fixture example",
-                    vector.getMetadata().getFieldsOrThrow("text").getStringValue());
-            assertEquals(
-                    "embedded-a", vector.getMetadata().getFieldsOrThrow("id").getStringValue());
+            assertEquals("embedding", vector.getMetadata().getFieldsOrThrow("category").getStringValue());
+            assertEquals("local fixture example", vector.getMetadata().getFieldsOrThrow("text").getStringValue());
+            assertEquals("embedded-a", vector.getMetadata().getFieldsOrThrow("id").getStringValue());
             await("Azure embeddings request", () -> azure.calls().size() == 1);
             var call = azure.calls().get(0);
             assertTrue(call.authenticated());
             assertEquals(200, call.status());
             assertEquals(1, call.input().size());
             assertEquals(JSON.readTree(input), JSON.readTree(call.input().get(0)));
-            record(
-                    id,
-                    Map.of(
-                            "azure_path",
-                            call.path(),
-                            "azure_api_version",
-                            call.apiVersion(),
-                            "azure_fixture_authenticated",
-                            call.authenticated(),
-                            "azure_input",
-                            call.input()));
+            record(id, Map.of("azure_path", call.path(), "azure_api_version", call.apiVersion(),
+                "azure_fixture_authenticated", call.authenticated(), "azure_input", call.input()));
         } finally {
             delete(id);
         }
@@ -565,20 +449,12 @@ class PineconeSinkTest {
     void formatsStructForAzureEmbeddings() throws Exception {
         String id = "azure-struct-embeddings";
         int callsBefore = azure.calls().size();
-        provision(
-                id,
-                1,
-                Map.of(
-                        "value.converter.schemas.enable",
-                        "true",
-                        "pinecone.azure.openai",
-                        "true",
-                        "pinecone.openai.endpoint",
-                        azure.endpoint(),
-                        "pinecone.openai.api.key",
-                        AzureEmbeddingFixture.API_KEY,
-                        "pinecone.openai.deployment",
-                        AzureEmbeddingFixture.DEPLOYMENT));
+        provision(id, 1, Map.of(
+            "value.converter.schemas.enable", "true",
+            "pinecone.azure.openai", "true",
+            "pinecone.openai.endpoint", azure.endpoint(),
+            "pinecone.openai.api.key", AzureEmbeddingFixture.API_KEY,
+            "pinecone.openai.deployment", AzureEmbeddingFixture.DEPLOYMENT));
         try {
             String input = struct("embedded-struct", 1);
             produce(id, 0, "struct-key", input);
@@ -595,90 +471,64 @@ class PineconeSinkTest {
             assertEquals(0, formatted.path("partition").intValue());
             assertEquals(0, formatted.path("offset").longValue());
             assertTrue(formatted.path("timestamp").isIntegralNumber());
-            record(
-                    id,
-                    Map.of(
-                            "azure_formatted_input",
-                            formatted,
-                            "azure_path",
-                            call.path(),
-                            "azure_api_version",
-                            call.apiVersion(),
-                            "azure_fixture_authenticated",
-                            call.authenticated()));
+            record(id, Map.of("azure_formatted_input", formatted, "azure_path", call.path(),
+                "azure_api_version", call.apiVersion(), "azure_fixture_authenticated", call.authenticated()));
         } finally {
             delete(id);
         }
     }
 
     private GenericContainer<?> worker(Path plugin, Path probe) {
-        var container = new GenericContainer<>(DockerImageName.parse(KAFKA_IMAGE))
-            .withNetwork(network)
+        String probePath = "/tmp/" + JMX_PROBE_CLASS.replace('.', '/') + ".class";
+        String trustOptions = "-Djavax.net.ssl.trustStore=" + TRUST_PATH
+            + " -Djavax.net.ssl.trustStoreType=JKS -Djava.net.useSystemProxies=false"
+            + " -Djavax.net.ssl.trustStorePassword=" + PineconeFixture.TRUST_STORE_PASSWORD;
+        String jmxOptions = "-Dcom.sun.management.jmxremote "
+            + "-Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false "
+            + "-Dcom.sun.management.jmxremote.port=9999 -Dcom.sun.management.jmxremote.rmi.port=9999 "
+            + "-Djava.rmi.server.hostname=127.0.0.1";
+        var container = new GenericContainer<>(DockerImageName.parse(KAFKA_IMAGE));
+        container.withNetwork(network)
             .withNetworkAliases("connect")
             .withExposedPorts(8083)
             .withAccessToHost(true)
-            .withCopyFileToContainer(
-                    MountableFile.forHostPath(plugin), "/opt/plugins/pinecone")
-            .withCopyFileToContainer(
-                    MountableFile.forHostPath(fixture.trustStore()), TRUST_PATH)
-            .withCopyFileToContainer(
-                    MountableFile.forHostPath(probe),
-                    "/tmp/" + JmxProbe.class.getName().replace('.', '/') + ".class")
-            .withEnv(
-                    "KAFKA_OPTS",
-                    "-Djavax.net.ssl.trustStore="
-                            + TRUST_PATH
-                            + " -Djavax.net.ssl.trustStoreType=JKS -Djava.net.useSystemProxies=false"
-                            + " -Djavax.net.ssl.trustStorePassword="
-                            + PineconeFixture.TRUST_STORE_PASSWORD)
+            .withCopyFileToContainer(MountableFile.forHostPath(plugin), "/opt/plugins/pinecone")
+            .withCopyFileToContainer(MountableFile.forHostPath(fixture.trustStore()), TRUST_PATH)
+            .withCopyFileToContainer(MountableFile.forHostPath(probe), probePath)
+            .withEnv("KAFKA_OPTS", trustOptions)
             .withEnv("NO_PROXY", "host.testcontainers.internal,localhost,127.0.0.1")
-            .withEnv(
-                "KAFKA_JMX_OPTS",
-                "-Dcom.sun.management.jmxremote "
-                        + "-Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false "
-                        + "-Dcom.sun.management.jmxremote.port=9999 -Dcom.sun.management.jmxremote.rmi.port=9999 "
-                        + "-Djava.rmi.server.hostname=127.0.0.1")
+            .withEnv("KAFKA_JMX_OPTS", jmxOptions)
             .withStartupAttempts(1)
-            .waitingFor(
-                    Wait.forHttp("/connector-plugins")
-                            .forStatusCode(200)
-                            .withStartupTimeout(Duration.ofMinutes(3)));
-        String config =
-                """
-        bootstrap.servers=kafka:19092
-        group.id=pinecone-baseline-worker
-        key.converter=org.apache.kafka.connect.storage.StringConverter
-        value.converter=org.apache.kafka.connect.json.JsonConverter
-        value.converter.schemas.enable=false
-        config.storage.topic=pinecone-config
-        offset.storage.topic=pinecone-offset
-        status.storage.topic=pinecone-status
-        config.storage.replication.factor=1
-        offset.storage.replication.factor=1
-        status.storage.replication.factor=1
-        listeners=http://0.0.0.0:8083
-        rest.advertised.host.name=connect
-        plugin.path=/opt/plugins
-        plugin.discovery=hybrid_warn
-        connector.client.config.override.policy=All
-        offset.flush.interval.ms=1000
-        """;
-        return container
-                .withCopyToContainer(
-                        Transferable.of(config.getBytes(UTF_8), 0644),
-                        "/tmp/pinecone-connect.properties")
-                .withCommand(
-                        "/bin/bash",
-                        "-c",
-                        "exec /opt/kafka/bin/connect-distributed.sh /tmp/pinecone-connect.properties");
+            .waitingFor(Wait.forHttp("/connector-plugins").forStatusCode(200)
+                .withStartupTimeout(Duration.ofMinutes(3)));
+        String config = """
+            bootstrap.servers=kafka:19092
+            group.id=pinecone-baseline-worker
+            key.converter=org.apache.kafka.connect.storage.StringConverter
+            value.converter=org.apache.kafka.connect.json.JsonConverter
+            value.converter.schemas.enable=false
+            config.storage.topic=pinecone-config
+            offset.storage.topic=pinecone-offset
+            status.storage.topic=pinecone-status
+            config.storage.replication.factor=1
+            offset.storage.replication.factor=1
+            status.storage.replication.factor=1
+            listeners=http://0.0.0.0:8083
+            rest.advertised.host.name=connect
+            plugin.path=/opt/plugins
+            plugin.discovery=hybrid_warn
+            connector.client.config.override.policy=All
+            offset.flush.interval.ms=1000
+            """;
+        return container.withCopyToContainer(Transferable.of(config.getBytes(UTF_8), 0644),
+            "/tmp/pinecone-connect.properties")
+            .withCommand("/bin/bash", "-c",
+                "exec /opt/kafka/bin/connect-distributed.sh /tmp/pinecone-connect.properties");
     }
 
-    private void provision(String id, int partitions, Map<String, String> overrides)
-            throws Exception {
+    private void provision(String id, int partitions, Map<String, String> overrides) throws Exception {
         try (AdminClient admin = admin()) {
-            admin.createTopics(List.of(new NewTopic(id, partitions, (short) 1)))
-                    .all()
-                    .get(15, TimeUnit.SECONDS);
+            admin.createTopics(List.of(new NewTopic(id, partitions, (short) 1))).all().get(15, TimeUnit.SECONDS);
         }
         Map<String, String> cfg = new LinkedHashMap<>();
         cfg.put("connector.class", CONNECTOR);
@@ -694,27 +544,25 @@ class PineconeSinkTest {
         cfg.putAll(overrides);
         put("/connectors/" + id + "/config", cfg);
         int taskCount = Integer.parseInt(cfg.get("tasks.max"));
-        await(
-                "running Connector and " + taskCount + " Task(s): " + id,
-                () -> {
-                    JsonNode status = status(id);
-                    var tasks = status.path("tasks");
-                    for (JsonNode task : tasks) {
-                        if (task.path("state").asText().equals("FAILED")) {
-                            throw new AssertionError(redact(status.toString()));
-                        }
-                    }
-                    if (!status.path("connector").path("state").asText().equals("RUNNING")
-                            || tasks.size() != taskCount) {
-                        return false;
-                    }
-                    for (JsonNode task : tasks) {
-                        if (!task.path("state").asText().equals("RUNNING")) {
-                            return false;
-                        }
-                    }
-                    return true;
-                });
+        await("running Connector and " + taskCount + " Task(s): " + id, () -> {
+            JsonNode status = status(id);
+            var tasks = status.path("tasks");
+            for (JsonNode task : tasks) {
+                if (task.path("state").asText().equals("FAILED")) {
+                    throw new AssertionError(redact(status.toString()));
+                }
+            }
+            if (!status.path("connector").path("state").asText().equals("RUNNING")
+                || tasks.size() != taskCount) {
+                return false;
+            }
+            for (JsonNode task : tasks) {
+                if (!task.path("state").asText().equals("RUNNING")) {
+                    return false;
+                }
+            }
+            return true;
+        });
         write("scenarios/" + id + "/started.json", status(id));
     }
 
@@ -730,108 +578,58 @@ class PineconeSinkTest {
             var result = producer.send(record).get(15, TimeUnit.SECONDS);
             Path path = evidence.resolve("scenarios/" + topic + "/kafka-input.jsonl");
             Files.createDirectories(path.getParent());
-            Files.writeString(
-                    path,
-                    JSON.writeValueAsString(
-                                    Map.of(
-                                            "topic",
-                                            topic,
-                                            "partition",
-                                            partition,
-                                            "offset",
-                                            result.offset(),
-                                            "key",
-                                            key,
-                                            "value",
-                                            JSON.readTree(value)))
-                            + "\n",
-                    java.nio.file.StandardOpenOption.CREATE,
-                    java.nio.file.StandardOpenOption.APPEND);
+            Files.writeString(path, JSON.writeValueAsString(Map.of("topic", topic, "partition",
+                partition, "offset", result.offset(), "key", key, "value", JSON.readTree(value))) + "\n",
+                java.nio.file.StandardOpenOption.CREATE, java.nio.file.StandardOpenOption.APPEND);
         }
     }
 
     private Vector awaitVector(String namespace, String id) throws Exception {
-        await(
-                "upsert " + id + " in " + namespace,
-                () -> fixture.vectors(namespace).containsKey(id));
+        await("upsert " + id + " in " + namespace, () -> fixture.vectors(namespace).containsKey(id));
         return fixture.vectors(namespace).get(id);
     }
 
     private long offset(String id, int partition) throws Exception {
         try (AdminClient admin = admin()) {
-            var offsets =
-                    admin.listConsumerGroupOffsets("connect-" + id)
-                            .partitionsToOffsetAndMetadata()
-                            .get(10, TimeUnit.SECONDS);
+            var offsets = admin.listConsumerGroupOffsets("connect-" + id)
+                .partitionsToOffsetAndMetadata().get(10, TimeUnit.SECONDS);
             var offset = offsets.get(new TopicPartition(id, partition));
             return offset == null ? -1 : offset.offset();
         }
     }
 
     private AdminClient admin() {
-        return AdminClient.create(
-                Map.of(
-                        "bootstrap.servers",
-                        kafka.getBootstrapServers(),
-                        "request.timeout.ms",
-                        5000,
-                        "default.api.timeout.ms",
-                        10000));
+        return AdminClient.create(Map.of("bootstrap.servers", kafka.getBootstrapServers(),
+            "request.timeout.ms", 5000, "default.api.timeout.ms", 10000));
     }
 
     private List<String> vectorOrder(String namespace) {
         return fixture.calls(namespace).stream()
-                .filter(call -> call.status() == Status.Code.OK)
-                .flatMap(call -> call.request().getVectorsList().stream())
-                .map(Vector::getId)
-                .toList();
+            .filter(call -> call.status() == Status.Code.OK)
+            .flatMap(call -> call.request().getVectorsList().stream())
+            .map(Vector::getId).toList();
     }
 
     private void record(String id, Object detail) throws Exception {
         var calls = new ArrayList<Map<String, Object>>();
         for (var call : fixture.calls(id)) {
-            calls.add(
-                    Map.of(
-                            "sequence",
-                            call.sequence(),
-                            "received_at",
-                            call.receivedAt().toString(),
-                            "completed_at",
-                            call.completedAt().toString(),
-                            "status",
-                            call.status().name(),
-                            "authenticated",
-                            call.authenticated(),
-                            "request",
-                            JSON.readTree(JsonFormat.printer().print(call.request()))));
+            calls.add(Map.of("sequence", call.sequence(), "received_at", call.receivedAt().toString(),
+                "completed_at", call.completedAt().toString(), "status", call.status().name(),
+                "authenticated", call.authenticated(),
+                "request", JSON.readTree(JsonFormat.printer().print(call.request()))));
         }
         Map<String, JsonNode> stored = new LinkedHashMap<>();
         for (var entry : fixture.vectors(id).entrySet()) {
             stored.put(entry.getKey(), JSON.readTree(JsonFormat.printer().print(entry.getValue())));
         }
-        write(
-                "scenarios/" + id + "/result.json",
-                Map.of(
-                        "connect_status",
-                        status(id),
-                        "grpc_calls",
-                        calls,
-                        "external_vectors",
-                        stored,
-                        "detail",
-                        detail));
+        write("scenarios/" + id + "/result.json", Map.of(
+            "connect_status", status(id), "grpc_calls", calls, "external_vectors", stored, "detail", detail));
     }
 
     private void jmx(String snapshot) throws Exception {
-        var result = connect.execInContainer("java", "-cp", "/tmp", JmxProbe.class.getName());
-        text(
-                "metrics/" + snapshot + "-jmx.txt",
-                "java -cp /tmp JmxProbe exit="
-                        + result.getExitCode()
-                        + "\n"
-                        + result.getStdout()
-                        + "\n"
-                        + result.getStderr());
+        var result = connect.execInContainer("java", "-cp", "/tmp", JMX_PROBE_CLASS);
+        text("metrics/" + snapshot + "-jmx.txt", "java -cp /tmp JmxProbe exit=" + result.getExitCode()
+            + "\n" + result.getStdout() + "\n" + result.getStderr());
         assertEquals(0, result.getExitCode(), result::getStderr);
     }
 
@@ -856,38 +654,21 @@ class PineconeSinkTest {
     }
 
     private String request(String method, String path, Object payload) throws Exception {
-        var exposed =
-                DockerClientFactory.instance()
-                        .client()
-                        .inspectContainerCmd(connect.getContainerId())
-                        .exec()
-                        .getNetworkSettings()
-                        .getPorts()
-                        .getBindings();
+        var exposed = DockerClientFactory.instance().client().inspectContainerCmd(connect.getContainerId())
+            .exec().getNetworkSettings().getPorts().getBindings();
         var binding = exposed.get(com.github.dockerjava.api.model.ExposedPort.tcp(8083))[0];
-        URI uri =
-                URI.create("http://" + connect.getHost() + ":" + binding.getHostPortSpec() + path);
-        HttpRequest.BodyPublisher body =
-                payload == null
-                        ? HttpRequest.BodyPublishers.noBody()
-                        : HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(payload));
-        var response =
-                http.send(
-                        HttpRequest.newBuilder(uri)
-                                .timeout(Duration.ofSeconds(15))
-                                .header("Content-Type", "application/json")
-                                .method(method, body)
-                                .build(),
-                        HttpResponse.BodyHandlers.ofString());
+        URI uri = URI.create("http://" + connect.getHost() + ":" + binding.getHostPortSpec() + path);
+        HttpRequest.BodyPublisher body = payload == null
+            ? HttpRequest.BodyPublishers.noBody()
+            : HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(payload));
+        var builder = HttpRequest.newBuilder(uri);
+        builder.timeout(Duration.ofSeconds(15))
+            .header("Content-Type", "application/json")
+            .method(method, body);
+        var response = http.send(builder.build(), HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
-            throw new IOException(
-                    method
-                            + " "
-                            + path
-                            + " returned "
-                            + response.statusCode()
-                            + ": "
-                            + redact(response.body()));
+            throw new IOException(method + " " + path + " returned " + response.statusCode()
+                + ": " + redact(response.body()));
         }
         return response.body();
     }
@@ -900,47 +681,22 @@ class PineconeSinkTest {
         var fields = new ArrayList<Map<String, Object>>();
         fields.add(Map.of("field", "id", "type", "string"));
         fields.add(Map.of("field", "values", "type", "array", "items", Map.of("type", "float")));
-        fields.add(
-                Map.of(
-                        "field",
-                        "metadata",
-                        "type",
-                        "struct",
-                        "fields",
-                        List.of(Map.of("field", "category", "type", "string"))));
-        Map<String, Object> payload =
-                new LinkedHashMap<>(
-                        Map.of(
-                                "id",
-                                id,
-                                "values",
-                                List.of(0.25, -0.5),
-                                "metadata",
-                                Map.of("category", "schema")));
+        fields.add(Map.of("field", "metadata", "type", "struct",
+            "fields", List.of(Map.of("field", "category", "type", "string"))));
+        Map<String, Object> payload = new LinkedHashMap<>(
+            Map.of("id", id, "values", List.of(0.25, -0.5), "metadata", Map.of("category", "schema")));
         if (version == 2) {
             fields.add(Map.of("field", "extra", "type", "string", "optional", true));
             payload.put("extra", "known only to v2");
         }
-        return JSON.writeValueAsString(
-                Map.of(
-                        "schema",
-                        Map.of(
-                                "name",
-                                "fixtures.Vector",
-                                "type",
-                                "struct",
-                                "version",
-                                version,
-                                "fields",
-                                fields),
-                        "payload",
-                        payload));
+        return JSON.writeValueAsString(Map.of("schema",
+            Map.of("name", "fixtures.Vector", "type", "struct", "version", version, "fields", fields),
+            "payload", payload));
     }
 
     private static void unpack(Path zip, Path directory) throws IOException {
         Files.createDirectories(directory);
-        try (InputStream file = Files.newInputStream(zip);
-                var stream = new ZipInputStream(file)) {
+        try (InputStream file = Files.newInputStream(zip); var stream = new ZipInputStream(file)) {
             for (ZipEntry entry; (entry = stream.getNextEntry()) != null; ) {
                 Path path = directory.resolve(entry.getName()).normalize();
                 if (!path.startsWith(directory)) {
@@ -956,9 +712,7 @@ class PineconeSinkTest {
             }
         }
         try (var files = Files.walk(directory)) {
-            assertTrue(
-                    files.anyMatch(path -> path.toString().endsWith(".jar")),
-                    "ZIP contains no JARs");
+            assertTrue(files.anyMatch(path -> path.toString().endsWith(".jar")), "ZIP contains no JARs");
         }
     }
 
@@ -1008,7 +762,7 @@ class PineconeSinkTest {
 
     private static String redact(String value) {
         return value.replace(PineconeFixture.API_KEY, "[redacted]")
-                .replace(AzureEmbeddingFixture.API_KEY, "[redacted]");
+            .replace(AzureEmbeddingFixture.API_KEY, "[redacted]");
     }
 
     @FunctionalInterface

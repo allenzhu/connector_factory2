@@ -1,0 +1,27 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 未修改原始 ZIP 在本地 HTTPS Thrift、S3 和真实 Delta 表上通过 11 个行为场景。
+source_zip_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+test_command: mvn -B verify -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0002-s53rcrbk/source.zip
+  -Dconnector.runtime.profile=original -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/databricks-delta-lake-sink-connector-5447afa30433/stages/02-evaluate/attempts/evaluate-0002/evidence
+  -Djava.io.tmpdir=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0002-s53rcrbk
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: 3.9.1
+  evidence:
+  - evidence/environment/container-images.json
+  - evidence/environment/connect-version.json
+  - evidence/environment/staging.json
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 11
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 1
+  BLOCKED: 0
+issues: []

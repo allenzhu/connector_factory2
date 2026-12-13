@@ -1,0 +1,16 @@
+Comparison of prior and updated ZIPs
+Prior distribution:
+ZIP SHA-256: b50ac4ed1b57d31ac4fb3600b85b5bed2c88e282a6d17b92dc3aa2c7a06d3a5a
+Packaged JARs: 119
+Class overlaps across bundled JARs: 641
+Updated distribution:
+ZIP SHA-256: 0fdc2ae3c25857a990b66292b6734ef37d9a3385e4f66476202817ef436cfa82
+Packaged JARs: 117
+Class overlaps across bundled JARs: 614
+Class overlap summary: hadoop: 1 different
+Class overlap summary: parquet-shaded: 613 identical
+Class overlap: org/apache/hadoop/security/authentication/server/package-info.class: lib/hadoop-auth-3.4.2.jar, lib/hadoop-common-3.4.2.jar
+27 discrepant javax.activation classes from Activation 1.1 are absent from the updated ZIP.
+The Hadoop difference is limited to package-info.class, and the repeated shaded Parquet classes are byte-identical.
+Comparisons were computed by evidence/distribution/verify_distribution.py against the actual ZIP.
+Exit code: 0

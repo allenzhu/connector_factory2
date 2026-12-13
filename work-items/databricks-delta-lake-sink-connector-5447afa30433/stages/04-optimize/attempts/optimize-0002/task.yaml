@@ -1,0 +1,65 @@
+schema_version: 1
+work_item_id: databricks-delta-lake-sink-connector-5447afa30433
+attempt_id: optimize-0002
+stage: optimize
+created_at: '2026-12-10T15:45:08.508101Z'
+trigger:
+  mode: orchestrated
+  requested_by: connector-orchestrator:delta-20261210T230609-9a6b33
+  stage: optimize
+  attempt_id: optimize-0002
+skill:
+  name: connector-optimize
+  version: 1
+paths:
+  work_item: .
+  attempt: stages/04-optimize/attempts/optimize-0002
+inputs:
+  mode: repair
+  magic_attempt: magic-0001
+  magic_result: stages/03-magic/attempts/magic-0001/result.yaml
+  magic_outputs:
+    project_manifest: stages/03-magic/attempts/magic-0001/outputs/project-manifest.yaml
+    compatibility: stages/03-magic/attempts/magic-0001/outputs/analysis/compatibility.yaml
+    dependencies: stages/03-magic/attempts/magic-0001/outputs/analysis/dependencies.yaml
+    e2e_migration: stages/03-magic/attempts/magic-0001/outputs/e2e-migration.yaml
+    build_summary: stages/03-magic/attempts/magic-0001/outputs/build-summary.yaml
+    project_fingerprint: stages/03-magic/attempts/magic-0001/outputs/project-fingerprint.txt
+  evaluate_attempt: evaluate-0002
+  evaluate_baseline: stages/02-evaluate/attempts/evaluate-0002/outputs/behavior-baseline.yaml
+  baseline_scenario_ids:
+  - delta-batching-backpressure
+  - delta-delivery-ordering
+  - delta-error-retry
+  - delta-external-recovery
+  - delta-initial-write
+  - delta-invalid-address
+  - delta-kafka-recovery
+  - delta-offset-recovery
+  - delta-schema-evolution
+  - delta-task-assignment
+  - delta-worker-recovery
+  project_root: project/databricks-delta-lake-sink-connector
+  project_fingerprint_before: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263
+  e2e_tests_path: e2e-tests
+  distribution_path: distribution
+  e2e_failure:
+    attempt_id: e2e-0001
+    result: stages/05-e2e/attempts/e2e-0001/result.yaml
+    issues: stages/05-e2e/attempts/e2e-0001/outputs/issues.yaml
+    issue_ids:
+    - E2E-PARTITIONER-CAST-001
+    project_fingerprint: 8b47838fd168b407be8af8bef8adffee6b89aadc4a7faf8dec467a1d759d0263
+  source:
+    metadata: work-item.yaml
+    expected_sha256: 5447afa3043306a0a86f782514d14c8ad06e6911bdb087134a8daa2c10054664
+prerequisites:
+- stage: magic
+  attempt_id: magic-0001
+  result: stages/03-magic/attempts/magic-0001/result.yaml
+runtime:
+  mode: repair
+  java_version: '17'
+  maven_required: true
+  project_writable: true
+  full_e2e_deferred: true

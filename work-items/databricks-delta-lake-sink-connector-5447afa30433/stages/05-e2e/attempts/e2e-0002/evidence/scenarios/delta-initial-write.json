@@ -1,0 +1,236 @@
+{
+  "input" : [ {
+    "id" : 101,
+    "partition" : 0,
+    "message" : "alpha"
+  }, {
+    "id" : 102,
+    "partition" : 0,
+    "message" : "beta"
+  }, {
+    "id" : 201,
+    "partition" : 1,
+    "message" : "gamma"
+  } ],
+  "warehouse" : {
+    "active_sessions" : 2,
+    "active_operations" : 0,
+    "rpc" : [ {
+      "method" : "OpenSession",
+      "result" : "success",
+      "time" : 1.7969179109662035E9,
+      "protocol" : 42250
+    }, {
+      "method" : "OpenSession",
+      "result" : "success",
+      "time" : 1.7969179109686294E9,
+      "protocol" : 42250
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179124092605E9,
+      "sql_ordinal" : 1,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179124198E9,
+      "sql_ordinal" : 2,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179124398105E9,
+      "sql_ordinal" : 1,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179124429295E9,
+      "sql_ordinal" : 2,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179124528394E9
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179124537182E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179125089045E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.796917912509256E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179125700862E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179125710008E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179150673113E9,
+      "sql_ordinal" : 3,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179150675762E9,
+      "sql_ordinal" : 4,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179151443105E9,
+      "sql_ordinal" : 3,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179151460671E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179151554217E9,
+      "sql_ordinal" : 4,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179151573925E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.79691791518874E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179151997912E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.796917915246174E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179152464025E9
+    } ],
+    "backend" : {
+      "tables" : {
+        "default.delta_probe_table" : {
+          "rows" : [ {
+            "id" : 101,
+            "message" : "alpha",
+            "partition" : 0
+          }, {
+            "id" : 102,
+            "message" : "beta",
+            "partition" : 0
+          }, {
+            "id" : 201,
+            "message" : "gamma",
+            "partition" : 1
+          } ],
+          "schema" : {
+            "id" : "int32",
+            "message" : "string",
+            "partition" : "int32"
+          },
+          "partition_columns" : [ ],
+          "version" : 2,
+          "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet", "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet" ],
+          "commits" : [ {
+            "version" : 2,
+            "operation" : "WRITE"
+          }, {
+            "version" : 1,
+            "operation" : "WRITE"
+          }, {
+            "version" : 0,
+            "operation" : "CREATE TABLE"
+          } ],
+          "data_files" : [ "part-00000-25346336-c6f5-48db-a755-ebcf877f9314-c000.snappy.parquet", "part-00000-7187b9e7-4a08-41be-aa40-98391ed22c49-c000.snappy.parquet" ]
+        }
+      },
+      "events" : [ {
+        "event" : "create",
+        "timestamp_ms" : 1796917912439,
+        "table" : "default.delta_probe_table",
+        "columns" : [ "id", "message", "partition" ]
+      }, {
+        "event" : "create",
+        "timestamp_ms" : 1796917912442,
+        "table" : "default.delta_probe_table",
+        "columns" : [ "id", "message", "partition" ]
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917915067,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "1" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917915144,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet" ],
+        "skipped_files" : [ ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet" : [ 201 ]
+        },
+        "inserted_rows" : 1,
+        "version" : 1
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917915144,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917915155,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet" ],
+        "skipped_files" : [ ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet" : [ 101, 102 ]
+        },
+        "inserted_rows" : 2,
+        "version" : 2
+      } ]
+    }
+  },
+  "staging" : {
+    "Contents" : [ {
+      "Key" : "topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet",
+      "LastModified" : "2026-12-10T15:51:54.000Z",
+      "ETag" : "\"820cfbd32a95e5101d4b53c2102e6f80-1\"",
+      "ChecksumAlgorithm" : [ "CRC64NVME" ],
+      "ChecksumType" : "FULL_OBJECT",
+      "Size" : 705,
+      "StorageClass" : "STANDARD"
+    }, {
+      "Key" : "topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet",
+      "LastModified" : "2026-12-10T15:51:54.000Z",
+      "ETag" : "\"47f09fbdb32585c8d26af2eef566f745-1\"",
+      "ChecksumAlgorithm" : [ "CRC64NVME" ],
+      "ChecksumType" : "FULL_OBJECT",
+      "Size" : 707,
+      "StorageClass" : "STANDARD"
+    } ],
+    "RequestCharged" : null,
+    "Prefix" : ""
+  },
+  "offsets" : {
+    "0" : 2,
+    "1" : 1
+  }
+}

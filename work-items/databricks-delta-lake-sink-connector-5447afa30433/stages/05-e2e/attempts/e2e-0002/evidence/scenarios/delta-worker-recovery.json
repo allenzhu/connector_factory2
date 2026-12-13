@@ -1,0 +1,768 @@
+{
+  "worker_before" : "10758ed3c42835360cd3cfe71f51c037bdfe580e055da6d07f21ee9cd95e40b0",
+  "worker_after" : "788b3baa9909412f20ee649f015682196f6a3f46be9b1f86eb125c686d7a22e3",
+  "offsets_after" : {
+    "0" : 8,
+    "1" : 2
+  },
+  "warehouse" : {
+    "active_sessions" : 4,
+    "active_operations" : 0,
+    "rpc" : [ {
+      "method" : "OpenSession",
+      "result" : "success",
+      "time" : 1.7969179109662035E9,
+      "protocol" : 42250
+    }, {
+      "method" : "OpenSession",
+      "result" : "success",
+      "time" : 1.7969179109686294E9,
+      "protocol" : 42250
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179124092605E9,
+      "sql_ordinal" : 1,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179124198E9,
+      "sql_ordinal" : 2,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179124398105E9,
+      "sql_ordinal" : 1,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179124429295E9,
+      "sql_ordinal" : 2,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179124528394E9
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179124537182E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179125089045E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.796917912509256E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179125700862E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179125710008E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179150673113E9,
+      "sql_ordinal" : 3,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179150675762E9,
+      "sql_ordinal" : 4,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179151443105E9,
+      "sql_ordinal" : 3,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179151460671E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179151554217E9,
+      "sql_ordinal" : 4,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179151573925E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.79691791518874E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179151997912E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.796917915246174E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179152464025E9
+    }, {
+      "method" : "CloseSession",
+      "result" : "success",
+      "time" : 1.7969179183283982E9
+    }, {
+      "method" : "CloseSession",
+      "result" : "success",
+      "time" : 1.7969179183289795E9
+    }, {
+      "method" : "OpenSession",
+      "result" : "success",
+      "time" : 1.7969179185155218E9,
+      "protocol" : 42250
+    }, {
+      "method" : "OpenSession",
+      "result" : "success",
+      "time" : 1.7969179185185695E9,
+      "protocol" : 42250
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179192529254E9,
+      "sql_ordinal" : 5,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.796917919266319E9,
+      "sql_ordinal" : 5,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179192685266E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179193125224E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.796917919355988E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.79691791942608E9,
+      "sql_ordinal" : 6,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179194353037E9,
+      "sql_ordinal" : 6,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179194775274E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179195199525E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.796917919564342E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179199160807E9,
+      "sql_ordinal" : 7,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179199218426E9,
+      "sql_ordinal" : 7,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.796917919923331E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179199675763E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179200113237E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.796917921477437E9,
+      "sql_ordinal" : 8,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179215074272E9,
+      "sql_ordinal" : 8,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179215091121E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.796917921551341E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.796917921594525E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179231774259E9,
+      "sql_ordinal" : 9,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "error",
+      "time" : 1.7969179231804197E9,
+      "sql_ordinal" : 9,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'",
+      "error" : "ProtocolChangedException: the protocol version of the Delta table has been changed by a concurrent update"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179234084923E9,
+      "sql_ordinal" : 10,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179234371545E9,
+      "sql_ordinal" : 10,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179234386404E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.796917923481072E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179235249422E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179266305323E9,
+      "sql_ordinal" : 11,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "error",
+      "time" : 1.796917926668509E9,
+      "sql_ordinal" : 11,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'",
+      "error" : "NoHttpResponseException: fixture lost COPY response after Delta commit"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179268718216E9,
+      "sql_ordinal" : 12,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179268789084E9,
+      "sql_ordinal" : 12,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179268803313E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179269223764E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.79691792696754E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179300680432E9,
+      "sql_ordinal" : 13,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179381551244E9,
+      "sql_ordinal" : 13,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179381793044E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179382228875E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.796917938277524E9
+    }, {
+      "method" : "OpenSession",
+      "result" : "success",
+      "time" : 1.796917948113083E9,
+      "protocol" : 42250
+    }, {
+      "method" : "OpenSession",
+      "result" : "success",
+      "time" : 1.7969179481158085E9,
+      "protocol" : 42250
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179847872086E9,
+      "sql_ordinal" : 14,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.796917984791811E9,
+      "sql_ordinal" : 14,
+      "sql" : "CREATE TABLE IF NOT EXISTS default.delta_probe_table (id INT NOT NULL, message STRING NOT NULL, partition INT) USING DELTA"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179848018231E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179848514233E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179849175472E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.796917985161234E9,
+      "sql_ordinal" : 15,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.796917985174142E9,
+      "sql_ordinal" : 15,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179851756308E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.796917985218555E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179852759967E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179852771254E9,
+      "sql_ordinal" : 16,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "success",
+      "time" : 1.7969179852831228E9,
+      "sql_ordinal" : 16,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={0}/'"
+    }, {
+      "method" : "GetOperationStatus",
+      "result" : "success",
+      "time" : 1.7969179852844028E9
+    }, {
+      "method" : "FetchResults",
+      "result" : "success",
+      "time" : 1.7969179853258183E9
+    }, {
+      "method" : "CloseOperation",
+      "result" : "success",
+      "time" : 1.7969179853691716E9
+    }, {
+      "method" : "ExecuteStatement",
+      "result" : "received",
+      "time" : 1.7969179871849036E9,
+      "sql_ordinal" : 17,
+      "sql" : "COPY INTO default.delta_probe_table FROM 's3://delta-probe-bucket/topics/delta_probe_records' FILEFORMAT = PARQUET PATTERN = 'partition={1}/'"
+    } ],
+    "backend" : {
+      "tables" : {
+        "default.delta_probe_table" : {
+          "rows" : [ {
+            "id" : 202,
+            "message" : "worker-recovered",
+            "partition" : 1
+          }, {
+            "id" : 106,
+            "message" : "batch-first",
+            "partition" : 0
+          }, {
+            "id" : 107,
+            "message" : "batch-second",
+            "partition" : 0
+          }, {
+            "id" : 108,
+            "message" : "batch-third",
+            "partition" : 0
+          }, {
+            "id" : 105,
+            "message" : "retry-after",
+            "partition" : 0
+          }, {
+            "id" : 104,
+            "message" : "retry-before",
+            "partition" : 0
+          }, {
+            "id" : 103,
+            "message" : "delta",
+            "partition" : 0
+          }, {
+            "id" : 101,
+            "message" : "alpha",
+            "partition" : 0
+          }, {
+            "id" : 102,
+            "message" : "beta",
+            "partition" : 0
+          }, {
+            "id" : 201,
+            "message" : "gamma",
+            "partition" : 1
+          } ],
+          "schema" : {
+            "id" : "int32",
+            "message" : "string",
+            "partition" : "int32"
+          },
+          "partition_columns" : [ ],
+          "version" : 7,
+          "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet", "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000002.snappy.parquet", "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000003.snappy.parquet", "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000004.snappy.parquet", "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000005.snappy.parquet", "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet", "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000001.snappy.parquet" ],
+          "commits" : [ {
+            "version" : 7,
+            "operation" : "WRITE"
+          }, {
+            "version" : 6,
+            "operation" : "WRITE"
+          }, {
+            "version" : 5,
+            "operation" : "WRITE"
+          }, {
+            "version" : 4,
+            "operation" : "WRITE"
+          }, {
+            "version" : 3,
+            "operation" : "WRITE"
+          }, {
+            "version" : 2,
+            "operation" : "WRITE"
+          }, {
+            "version" : 1,
+            "operation" : "WRITE"
+          }, {
+            "version" : 0,
+            "operation" : "CREATE TABLE"
+          } ],
+          "data_files" : [ "part-00000-20666614-7f50-46c3-a78c-ded0b36d71fa-c000.snappy.parquet", "part-00000-25346336-c6f5-48db-a755-ebcf877f9314-c000.snappy.parquet", "part-00000-44faacf9-2a44-42bf-b8fe-7ef9d76c0133-c000.snappy.parquet", "part-00000-4534d22f-6042-44cc-8403-88805374fa8e-c000.snappy.parquet", "part-00000-573cc013-3506-4d7f-8b72-82bc90521b67-c000.snappy.parquet", "part-00000-708727ed-4d30-4e24-ad15-697424fa07c2-c000.snappy.parquet", "part-00000-7187b9e7-4a08-41be-aa40-98391ed22c49-c000.snappy.parquet" ]
+        }
+      },
+      "events" : [ {
+        "event" : "create",
+        "timestamp_ms" : 1796917912439,
+        "table" : "default.delta_probe_table",
+        "columns" : [ "id", "message", "partition" ]
+      }, {
+        "event" : "create",
+        "timestamp_ms" : 1796917912442,
+        "table" : "default.delta_probe_table",
+        "columns" : [ "id", "message", "partition" ]
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917915067,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "1" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917915144,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet" ],
+        "skipped_files" : [ ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet" : [ 201 ]
+        },
+        "inserted_rows" : 1,
+        "version" : 1
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917915144,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917915155,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet" ],
+        "skipped_files" : [ ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet" : [ 101, 102 ]
+        },
+        "inserted_rows" : 2,
+        "version" : 2
+      }, {
+        "event" : "create",
+        "timestamp_ms" : 1796917919266,
+        "table" : "default.delta_probe_table",
+        "columns" : [ "id", "message", "partition" ]
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917919426,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_skipped",
+        "timestamp_ms" : 1796917919435,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ ],
+        "skipped_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet" ],
+        "ids_by_file" : { },
+        "inserted_rows" : 0,
+        "version" : 2
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917919916,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "1" ]
+      }, {
+        "event" : "copy_skipped",
+        "timestamp_ms" : 1796917919921,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ ],
+        "skipped_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet" ],
+        "ids_by_file" : { },
+        "inserted_rows" : 0,
+        "version" : 2
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917921477,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917921507,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000002.snappy.parquet" ],
+        "skipped_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000000.snappy.parquet" ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000002.snappy.parquet" : [ 103 ]
+        },
+        "inserted_rows" : 1,
+        "version" : 3
+      }, {
+        "event" : "fault_configured",
+        "timestamp_ms" : 1796917922508,
+        "mode" : "before_commit",
+        "count" : 1,
+        "delay_seconds" : 0
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917923177,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_failed",
+        "timestamp_ms" : 1796917923177,
+        "table" : "default.delta_probe_table",
+        "phase" : "before_commit",
+        "error" : "ProtocolChangedException: the protocol version of the Delta table has been changed by a concurrent update"
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917923408,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917923437,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000003.snappy.parquet" ],
+        "skipped_files" : [ ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000003.snappy.parquet" : [ 104 ]
+        },
+        "inserted_rows" : 1,
+        "version" : 4
+      }, {
+        "event" : "fault_configured",
+        "timestamp_ms" : 1796917924002,
+        "mode" : "after_commit",
+        "count" : 1,
+        "delay_seconds" : 0
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917926630,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917926667,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000004.snappy.parquet" ],
+        "skipped_files" : [ ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000004.snappy.parquet" : [ 105 ]
+        },
+        "inserted_rows" : 1,
+        "version" : 5
+      }, {
+        "event" : "copy_failed",
+        "timestamp_ms" : 1796917926668,
+        "table" : "default.delta_probe_table",
+        "phase" : "after_commit",
+        "error" : "NoHttpResponseException: fixture lost COPY response after Delta commit"
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917926871,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_skipped",
+        "timestamp_ms" : 1796917926878,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ ],
+        "skipped_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000004.snappy.parquet" ],
+        "ids_by_file" : { },
+        "inserted_rows" : 0,
+        "version" : 5
+      }, {
+        "event" : "fault_configured",
+        "timestamp_ms" : 1796917927097,
+        "mode" : "delay",
+        "count" : 1,
+        "delay_seconds" : 8
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917930068,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917938154,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000005.snappy.parquet" ],
+        "skipped_files" : [ ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000005.snappy.parquet" : [ 106, 107, 108 ]
+        },
+        "inserted_rows" : 3,
+        "version" : 6
+      }, {
+        "event" : "create",
+        "timestamp_ms" : 1796917984791,
+        "table" : "default.delta_probe_table",
+        "columns" : [ "id", "message", "partition" ]
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917985161,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "1" ]
+      }, {
+        "event" : "copy_skipped",
+        "timestamp_ms" : 1796917985174,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ ],
+        "skipped_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet" ],
+        "ids_by_file" : { },
+        "inserted_rows" : 0,
+        "version" : 6
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917985277,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "0" ]
+      }, {
+        "event" : "copy_skipped",
+        "timestamp_ms" : 1796917985283,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ ],
+        "skipped_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=0/delta_probe_records+0+0000000005.snappy.parquet" ],
+        "ids_by_file" : { },
+        "inserted_rows" : 0,
+        "version" : 6
+      }, {
+        "event" : "copy_started",
+        "timestamp_ms" : 1796917987184,
+        "table" : "default.delta_probe_table",
+        "bucket" : "delta-probe-bucket",
+        "prefix" : "topics/delta_probe_records/",
+        "partitions" : [ "1" ]
+      }, {
+        "event" : "copy_committed",
+        "timestamp_ms" : 1796917987221,
+        "table" : "default.delta_probe_table",
+        "loaded_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000001.snappy.parquet" ],
+        "skipped_files" : [ "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000000.snappy.parquet" ],
+        "ids_by_file" : {
+          "s3://delta-probe-bucket/topics/delta_probe_records/partition=1/delta_probe_records+1+0000000001.snappy.parquet" : [ 202 ]
+        },
+        "inserted_rows" : 1,
+        "version" : 7
+      } ]
+    }
+  },
+  "offsets_before" : {
+    "0" : 8,
+    "1" : 1
+  }
+}

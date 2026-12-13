@@ -1,0 +1,16 @@
+源评估 evaluate-0002
+使用 Apache Kafka 和 Kafka Connect 3.9.1；保留 LocalStack、HTTPS Thrift、PyArrow 和 delta-rs 测试夹具。
+原始测试 profile 仅保留在 test-contract.yaml 作为审计元数据。
+schema 错误场景继续记录 Kafka offset，原版未通过的独立 offset 安全期望未加入门禁。
+
+delta-initial-write：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-task-assignment：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-offset-recovery：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-delivery-ordering：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-error-retry：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-batching-backpressure：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-schema-evolution：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-invalid-address：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-external-recovery：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-worker-recovery：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java
+delta-kafka-recovery：outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/DeltaSinkProbeTest.java → e2e-tests/src/test/java/io/automq/connect/databricks/deltalake/e2e/DeltaSinkProbeTest.java

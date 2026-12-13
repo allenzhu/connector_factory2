@@ -1,4 +1,49 @@
 {
+  "detail" : {
+    "expected_partitions" : 2,
+    "connector_tasks" : 2
+  },
+  "grpc_calls" : [ {
+    "received_at" : "2026-12-07T10:10:09.623107Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "p0",
+        "values" : [ 1.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "assign-two-tasks"
+    },
+    "status" : "OK",
+    "completed_at" : "2026-12-07T10:10:09.623123Z",
+    "sequence" : 2
+  }, {
+    "received_at" : "2026-12-07T10:10:09.634139Z",
+    "authenticated" : true,
+    "request" : {
+      "vectors" : [ {
+        "id" : "p1",
+        "values" : [ 2.0, 0.0 ],
+        "metadata" : { }
+      } ],
+      "namespace" : "assign-two-tasks"
+    },
+    "status" : "OK",
+    "completed_at" : "2026-12-07T10:10:09.634155Z",
+    "sequence" : 3
+  } ],
+  "external_vectors" : {
+    "p0" : {
+      "id" : "p0",
+      "values" : [ 1.0, 0.0 ],
+      "metadata" : { }
+    },
+    "p1" : {
+      "id" : "p1",
+      "values" : [ 2.0, 0.0 ],
+      "metadata" : { }
+    }
+  },
   "connect_status" : {
     "name" : "assign-two-tasks",
     "connector" : {
@@ -15,50 +60,5 @@
       "worker_id" : "connect:8083"
     } ],
     "type" : "sink"
-  },
-  "external_vectors" : {
-    "p1" : {
-      "id" : "p1",
-      "values" : [ 2.0, 0.0 ],
-      "metadata" : { }
-    },
-    "p0" : {
-      "id" : "p0",
-      "values" : [ 1.0, 0.0 ],
-      "metadata" : { }
-    }
-  },
-  "grpc_calls" : [ {
-    "sequence" : 2,
-    "completed_at" : "2026-12-04T13:54:18.245792Z",
-    "status" : "OK",
-    "request" : {
-      "vectors" : [ {
-        "id" : "p0",
-        "values" : [ 1.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "assign-two-tasks"
-    },
-    "authenticated" : true,
-    "received_at" : "2026-12-04T13:54:18.245784Z"
-  }, {
-    "sequence" : 3,
-    "completed_at" : "2026-12-04T13:54:18.249945Z",
-    "status" : "OK",
-    "request" : {
-      "vectors" : [ {
-        "id" : "p1",
-        "values" : [ 2.0, 0.0 ],
-        "metadata" : { }
-      } ],
-      "namespace" : "assign-two-tasks"
-    },
-    "authenticated" : true,
-    "received_at" : "2026-12-04T13:54:18.249932Z"
-  } ],
-  "detail" : {
-    "connector_tasks" : 2,
-    "expected_partitions" : 2
   }
 }

@@ -1,5 +1,27 @@
-Evaluate 的 13 个 BASELINE_PASSED 场景沿用原输入、执行动作、正常和故障断言。
-将接入类迁至 io.automq.connect.pinecone.PineconeSinkConnector，测试与探针移入 io.automq.connectorfactory.e2e。
-保留真实 Kafka、Pinecone TLS gRPC 测试服务、Azure HTTPS embeddings 测试服务和 JMX 探针。
-执行路径固定为 Apache Kafka 和 Kafka Connect 3.9.1，删除只用于原包的镜像分支及许可证主题配置。
-test-contract.yaml 保留原包审计元数据。已验证 Maven 测试源码编译，运行结果由后续 E2E 记录。
+Pinecone Sink 1.1.1 的 E2E 工程迁移
+
+来源 attempt evaluate-0001
+源 ZIP SHA-256 74a25ae360d3e6a20833acffcaf9b4b20b5032c551faea1c8fffb1f80826b653
+测试模块 e2e-tests
+测试源码 e2e-tests/src/test/java/io/automq/connectorfactory/e2e/PineconeSinkTest.java
+Connector 入口 io.automq.connect.pinecone.PineconeSinkConnector
+Kafka 和 Connect 容器 apache/kafka:3.9.1
+Kafka 将数据日志写入 /tmp/kafka-logs，挂载独立的 2 GiB tmpfs。
+原版运行时配置保留在 test-contract.yaml 的审计元数据中。
+Pinecone TLS gRPC、Azure HTTPS 与 JMX 夹具按新测试包迁移。
+场景操作、数据、断言、异步等待和故障注入保留。
+
+已核对基线场景、场景目录和 JUnit 测试方法的一一对应关系。
+- map-json-vector -> mapsJsonVector
+- azure-embeddings -> generatesEmbeddingsWithAzureFixture
+- azure-struct-embeddings -> formatsStructForAzureEmbeddings
+- assign-two-tasks -> assignsTwoTasks
+- resume-committed-offset -> resumesFromCommittedOffsetAfterPause
+- ordered-overwrite -> preservesSinglePartitionOrderForUpserts
+- unavailable-fail -> surfacesUnavailableWithFailMode
+- slow-upsert-backpressure -> waitsForSlowUpsertBeforeCommitting
+- struct-schema-versions -> mapsTwoSchemaVersions
+- worker-observability -> reportsRunningStatusWhileProcessing
+- endpoint-recovery -> restartsFailedTaskAfterEndpointRecovers
+- connect-worker-restart -> reconnectsAfterWorkerRestart
+- kafka-broker-recovery -> reconnectsAfterBrokerInterruption

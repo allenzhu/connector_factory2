@@ -2,20 +2,19 @@
 [INFO] ------------------------------------------------------------------------
 [INFO] Reactor Build Order:
 [INFO] 
-[INFO] Pinecone Sink Connector                                            [pom]
-[INFO] Pinecone Sink Implementation                                       [jar]
+[INFO] pinecone-sink-connector                                            [pom]
+[INFO] kafka-connect-pinecone-sink                                        [jar]
 [INFO] distribution                                                       [pom]
-[INFO] Pinecone Sink behavior baseline                                    [jar]
 [INFO] 
-[INFO] -----------------< io.automq:pinecone-sink-connector >------------------
-[INFO] Building Pinecone Sink Connector 1.1.1                             [1/4]
+[INFO] -------------< io.automq.connect:pinecone-sink-connector >--------------
+[INFO] Building pinecone-sink-connector 1.1.1                             [1/3]
 [INFO]   from pom.xml
 [INFO] --------------------------------[ pom ]---------------------------------
 [INFO] 
 [INFO] --- clean:3.2.0:clean (default-clean) @ pinecone-sink-connector ---
 [INFO] 
-[INFO] ---------------< io.automq:kafka-connect-pinecone-sink >----------------
-[INFO] Building Pinecone Sink Implementation 1.1.1                        [2/4]
+[INFO] -----------< io.automq.connect:kafka-connect-pinecone-sink >------------
+[INFO] Building kafka-connect-pinecone-sink 1.1.1                         [2/3]
 [INFO]   from kafka-connect-pinecone-sink/pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
@@ -23,7 +22,6 @@
 [INFO] 
 [INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-pinecone-sink ---
 [INFO] Copying 3 resources from src/main/resources to target/classes
-[INFO] The encoding used to copy filtered properties files have not been set. This means that the same encoding will be used to copy filtered properties files as when copying other filtered resources. This might not be what you want! Run your build with --debug to see which files might be affected. Read more at https://maven.apache.org/plugins/maven-resources-plugin/examples/filtering-properties-files.html
 [INFO] 
 [INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-pinecone-sink ---
 [INFO] Recompiling the module because of changed source code.
@@ -36,61 +34,30 @@
 [INFO] No sources to compile
 [INFO] 
 [INFO] --- surefire:3.2.5:test (default-test) @ kafka-connect-pinecone-sink ---
-[INFO] Tests are skipped.
+[INFO] No tests to run.
 [INFO] 
 [INFO] --- jar:3.4.1:jar (default-jar) @ kafka-connect-pinecone-sink ---
 [INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/kafka-connect-pinecone-sink/target/kafka-connect-pinecone-sink-1.1.1.jar
 [INFO] 
-[INFO] -----------------------< io.automq:distribution >-----------------------
-[INFO] Building distribution 1.1.1                                        [3/4]
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 1.1.1                                        [3/3]
 [INFO]   from distribution/pom.xml
 [INFO] --------------------------------[ pom ]---------------------------------
 [INFO] 
 [INFO] --- clean:3.2.0:clean (default-clean) @ distribution ---
 [INFO] 
-[INFO] --- assembly:3.7.1:single (plugin-zip) @ distribution ---
+[INFO] --- assembly:3.7.1:single (connector-distribution) @ distribution ---
 [INFO] Reading assembly descriptor: src/assembly/distribution.xml
-[WARNING] The following patterns were never triggered in this artifact exclusion filter:
-o  'org.apache.kafka'
-
 [INFO] Building zip: /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/distribution/target/pinecone-sink-connector-1.1.1.zip
-[INFO] 
-[INFO] ------------------------< io.automq:e2e-tests >-------------------------
-[INFO] Building Pinecone Sink behavior baseline 1.1.1                     [4/4]
-[INFO]   from e2e-tests/pom.xml
-[INFO] --------------------------------[ jar ]---------------------------------
-[INFO] 
-[INFO] --- clean:3.2.0:clean (default-clean) @ e2e-tests ---
-[INFO] 
-[INFO] --- resources:3.3.1:resources (default-resources) @ e2e-tests ---
-[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/e2e-tests/src/main/resources
-[INFO] 
-[INFO] --- compiler:3.13.0:compile (default-compile) @ e2e-tests ---
-[INFO] No sources to compile
-[INFO] 
-[INFO] --- resources:3.3.1:testResources (default-testResources) @ e2e-tests ---
-[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/e2e-tests/src/test/resources
-[INFO] 
-[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ e2e-tests ---
-[INFO] Recompiling the module because of changed source code.
-[INFO] Compiling 4 source files with javac [debug release 17] to target/test-classes
-[INFO] 
-[INFO] --- surefire:3.5.2:test (default-test) @ e2e-tests ---
-[INFO] Tests are skipped.
-[INFO] 
-[INFO] --- jar:3.4.1:jar (default-jar) @ e2e-tests ---
-[WARNING] JAR will be empty - no content was marked for inclusion!
-[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/project/pinecone-sink-connector/e2e-tests/target/e2e-tests-1.1.1.jar
 [INFO] ------------------------------------------------------------------------
-[INFO] Reactor Summary for Pinecone Sink Connector 1.1.1:
+[INFO] Reactor Summary for pinecone-sink-connector 1.1.1:
 [INFO] 
-[INFO] Pinecone Sink Connector ............................ SUCCESS [  0.070 s]
-[INFO] Pinecone Sink Implementation ....................... SUCCESS [  1.310 s]
-[INFO] distribution ....................................... SUCCESS [  0.528 s]
-[INFO] Pinecone Sink behavior baseline .................... SUCCESS [  0.575 s]
+[INFO] pinecone-sink-connector ............................ SUCCESS [  0.075 s]
+[INFO] kafka-connect-pinecone-sink ........................ SUCCESS [  1.525 s]
+[INFO] distribution ....................................... SUCCESS [  0.560 s]
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  2.567 s
-[INFO] Finished at: 2026-12-04T21:53:44+08:00
+[INFO] Total time:  2.244 s
+[INFO] Finished at: 2026-12-07T18:09:17+08:00
 [INFO] ------------------------------------------------------------------------

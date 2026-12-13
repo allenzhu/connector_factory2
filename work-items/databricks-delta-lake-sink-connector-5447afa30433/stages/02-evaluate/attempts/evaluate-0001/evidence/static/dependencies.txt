@@ -1,0 +1,132 @@
+来源：Init component-inventory.yaml 的归档坐标、主 JAR 内嵌 pom.xml、归档配置探针。
+POM io.confluent:connect-licensing-extensions:(managed) scope=compile
+POM org.apache.kafka:connect-api:(managed) scope=provided
+POM org.apache.kafka:kafka-clients:(managed) scope=provided
+POM com.databricks:databricks-jdbc:${databricks.jdbc.version} scope=compile
+POM io.confluent:kafka-connect-s3:${kafka.connect.s3.version} scope=compile
+POM io.confluent:connect-templates-api:${connect.templates.version} scope=provided
+主 JAR 的 Maven Shade 配置将 io.confluent.connect.s3 重定位到 io.confluent.connect.s3.shaded，排除 shaded S3 Connector 入口和 META-INF，保留 S3 Task 及格式实现。
+#
+# Copyright 2018 Confluent Inc.
+#
+# Licensed under the Confluent Community License (the "License"); you may not use
+# this file except in compliance with the License.  You may obtain a copy of the
+# License at
+#
+# http://www.confluent.io/confluent-community-license
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+# WARRANTIES OF ANY KIND, either express or implied.  See the License for the
+# specific language governing permissions and limitations under the License.
+#
+
+version=10.6.18
+Confluent Runtime 许可边界：隔离加载时需同时可见 worker 原版 Confluent 许可类及配套资源。Connect 的标准 API 与 Kafka client 属于 worker 依赖。
+archive JAR	primary coordinate	classification	metadata
+accessors-smart-2.4.9.jar	net.minidev:accessors-smart:2.4.9	public_dependency	pom.properties basename match
+aircompressor-2.0.3.jar	io.airlift:aircompressor:2.0.3	public_dependency	pom.properties basename match
+asm-9.3.jar	org.ow2.asm:asm:9.3	public_dependency	no unique pom.properties basename match
+audience-annotations-0.12.0.jar	org.apache.yetus:audience-annotations:0.12.0	public_dependency	pom.properties basename match
+avro-1.12.1.jar	org.apache.avro:avro:1.12.1	public_dependency	pom.properties basename match
+aws-java-sdk-core-1.12.779.jar	com.amazonaws:aws-java-sdk-core:1.12.779	public_dependency	pom.properties basename match
+aws-java-sdk-kms-1.12.779.jar	com.amazonaws:aws-java-sdk-kms:1.12.779	public_dependency	pom.properties basename match
+aws-java-sdk-s3-1.12.779.jar	com.amazonaws:aws-java-sdk-s3:1.12.779	public_dependency	pom.properties basename match
+aws-java-sdk-sts-1.12.779.jar	com.amazonaws:aws-java-sdk-sts:1.12.779	public_dependency	pom.properties basename match
+bcprov-jdk18on-1.85.jar	org.bouncycastle:bcprov-jdk18on:1.85	public_dependency	no unique pom.properties basename match
+commons-beanutils-1.11.0.jar	commons-beanutils:commons-beanutils:1.11.0	public_dependency	pom.properties basename match
+commons-cli-1.4.jar	commons-cli:commons-cli:1.4	public_dependency	pom.properties basename match
+commons-codec-1.15.jar	commons-codec:commons-codec:1.15	public_dependency	pom.properties basename match
+commons-collections-3.2.2.jar	commons-collections:commons-collections:3.2.2	public_dependency	pom.properties basename match
+commons-collections4-4.4.jar	org.apache.commons:commons-collections4:4.4	public_dependency	pom.properties basename match
+commons-compress-1.26.1.jar	org.apache.commons:commons-compress:1.26.1	public_dependency	pom.properties basename match
+commons-configuration2-2.15.0.jar	org.apache.commons:commons-configuration2:2.15.0	public_dependency	pom.properties basename match
+commons-io-2.14.0.jar	commons-io:commons-io:2.14.0	public_dependency	pom.properties basename match
+commons-lang-2.6.jar	commons-lang:commons-lang:2.6	public_dependency	pom.properties basename match
+commons-lang3-3.18.0.jar	org.apache.commons:commons-lang3:3.18.0	public_dependency	pom.properties basename match
+commons-logging-1.3.5.jar	commons-logging:commons-logging:1.3.5	public_dependency	pom.properties basename match
+commons-math3-3.6.1.jar	org.apache.commons:commons-math3:3.6.1	public_dependency	pom.properties basename match
+commons-pool-1.6.jar	commons-pool:commons-pool:1.6	public_dependency	pom.properties basename match
+commons-text-1.10.0.jar	org.apache.commons:commons-text:1.10.0	public_dependency	pom.properties basename match
+connect-licensing-extensions-0.9.56.jar	io.confluent:connect-licensing-extensions:0.9.56	license_component	pom.properties basename match
+connect-utils-0.5.0.jar	io.confluent:connect-utils:0.5.0	confluent_shared_dependency	pom.properties basename match
+curator-client-5.2.0.jar	org.apache.curator:curator-client:5.2.0	public_dependency	pom.properties basename match
+curator-framework-5.2.0.jar	org.apache.curator:curator-framework:5.2.0	public_dependency	pom.properties basename match
+curator-recipes-5.2.0.jar	org.apache.curator:curator-recipes:5.2.0	public_dependency	pom.properties basename match
+databricks-jdbc-3.4.5.jar	com.databricks:databricks-jdbc:3.4.5	public_dependency	pom.properties basename match
+dnsjava-3.6.1.jar	dnsjava:dnsjava:3.6.1	public_dependency	pom.properties basename match
+error_prone_annotations-2.18.0.jar	com.google.errorprone:error_prone_annotations:2.18.0	public_dependency	pom.properties basename match
+failureaccess-1.0.1.jar	com.google.guava:failureaccess:1.0.1	public_dependency	pom.properties basename match
+gson-2.9.0.jar	com.google.code.gson:gson:2.9.0	public_dependency	pom.properties basename match
+guava-33.7.2-jre.jar	com.google.guava:guava:33.7.2-jre	public_dependency	pom.properties basename match
+hadoop-annotations-3.4.2.jar	org.apache.hadoop:hadoop-annotations:3.4.2	public_dependency	pom.properties basename match
+hadoop-auth-3.4.2.jar	org.apache.hadoop:hadoop-auth:3.4.2	public_dependency	pom.properties basename match
+hadoop-common-3.4.2.jar	org.apache.hadoop:hadoop-common:3.4.2	public_dependency	pom.properties basename match
+hadoop-shaded-protobuf_3_25-1.4.0.jar	org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25:1.4.0	public_dependency	pom.properties basename match
+httpclient-4.5.13.jar	org.apache.httpcomponents:httpclient:4.5.13	public_dependency	pom.properties basename match
+httpcore-4.4.13.jar	org.apache.httpcomponents:httpcore:4.4.13	public_dependency	pom.properties basename match
+j2objc-annotations-2.8.jar	com.google.j2objc:j2objc-annotations:2.8	public_dependency	pom.properties basename match
+jackson-annotations-2.22.jar	com.fasterxml.jackson.core:jackson-annotations:2.22	public_dependency	pom.properties basename match
+jackson-core-2.22.3.jar	com.fasterxml.jackson.core:jackson-core:2.22.3	public_dependency	pom.properties basename match
+jackson-databind-2.22.3.jar	com.fasterxml.jackson.core:jackson-databind:2.22.3	public_dependency	pom.properties basename match
+jackson-dataformat-cbor-2.22.3.jar	com.fasterxml.jackson.dataformat:jackson-dataformat-cbor:2.22.3	public_dependency	pom.properties basename match
+jakarta.activation-api-1.2.1.jar	jakarta.activation:jakarta.activation-api:1.2.1	public_dependency	pom.properties basename match
+javax.annotation-api-1.3.2.jar	javax.annotation:javax.annotation-api:1.3.2	public_dependency	pom.properties basename match
+javax.servlet-api-3.1.0.jar	javax.servlet:javax.servlet-api:3.1.0	public_dependency	pom.properties basename match
+jaxb-api-2.3.0.jar	javax.xml.bind:jaxb-api:2.3.0	public_dependency	pom.properties basename match
+jaxb-impl-2.2.3-1.jar	com.sun.xml.bind:jaxb-impl:2.2.3-1	public_dependency	no unique pom.properties basename match
+jersey-core-1.19.4.jar	com.sun.jersey:jersey-core:1.19.4	public_dependency	pom.properties basename match
+jersey-json-1.22.0.jar	com.github.pjfanning:jersey-json:1.22.0	public_dependency	pom.properties basename match
+jersey-server-1.19.4.jar	com.sun.jersey:jersey-server:1.19.4	public_dependency	pom.properties basename match
+jersey-servlet-1.19.4.jar	com.sun.jersey:jersey-servlet:1.19.4	public_dependency	pom.properties basename match
+jline-2.12.1.jar	jline:jline:2.12.1	public_dependency	pom.properties basename match
+jmespath-java-1.12.701.jar	com.amazonaws:jmespath-java:1.12.701	public_dependency	pom.properties basename match
+joda-time-2.15.0.jar	joda-time:joda-time:2.15.0	public_dependency	pom.properties basename match
+jose4j-0.9.6.jar	org.bitbucket.b_c:jose4j:0.9.6	public_dependency	pom.properties basename match
+jsch-0.1.55.jar	com.jcraft:jsch:0.1.55	public_dependency	pom.properties basename match
+json-smart-2.4.10.jar	net.minidev:json-smart:2.4.10	public_dependency	pom.properties basename match
+jsp-api-2.1.jar	unknown	unknown	no unique pom.properties basename match
+jspecify-1.0.1.jar	org.jspecify:jspecify:1.0.1	public_dependency	no unique pom.properties basename match
+jsr305-3.0.2.jar	com.google.code.findbugs:jsr305:3.0.2	public_dependency	pom.properties basename match
+jsr311-api-1.1.1.jar	javax.ws.rs:jsr311-api:1.1.1	public_dependency	pom.properties basename match
+kafka-avro-serializer-7.7.11-42.jar	io.confluent:kafka-avro-serializer:7.7.11-42	confluent_shared_dependency	pom.properties basename match
+kafka-connect-avro-data-7.7.11-42.jar	io.confluent:kafka-connect-avro-data:7.7.11-42	confluent_shared_dependency	pom.properties basename match
+kafka-connect-databricks-delta-lake-1.1.0.jar	io.confluent:kafka-connect-databricks-delta-lake:1.1.0	plugin_owned	pom.properties basename match
+kafka-connect-storage-common-11.2.42.jar	io.confluent:kafka-connect-storage-common:11.2.42	confluent_shared_dependency	pom.properties basename match
+kafka-connect-storage-common-hadoop-shaded-guava-11.2.42.jar	io.confluent:kafka-connect-storage-common-hadoop-shaded-guava:11.2.42	confluent_shared_dependency	pom.properties basename match
+kafka-connect-storage-core-11.2.42.jar	io.confluent:kafka-connect-storage-core:11.2.42	confluent_shared_dependency	pom.properties basename match
+kafka-connect-storage-format-11.2.42.jar	io.confluent:kafka-connect-storage-format:11.2.42	confluent_shared_dependency	pom.properties basename match
+kafka-connect-storage-partitioner-11.2.42.jar	io.confluent:kafka-connect-storage-partitioner:11.2.42	confluent_shared_dependency	pom.properties basename match
+kerb-core-2.1.2.jar	org.apache.kerby:kerb-core:2.1.2	public_dependency	pom.properties basename match
+kerb-crypto-2.1.2.jar	org.apache.kerby:kerb-crypto:2.1.2	public_dependency	pom.properties basename match
+kerb-util-2.1.2.jar	org.apache.kerby:kerb-util:2.1.2	public_dependency	pom.properties basename match
+kerby-asn1-2.1.2.jar	org.apache.kerby:kerby-asn1:2.1.2	public_dependency	pom.properties basename match
+kerby-config-2.1.2.jar	org.apache.kerby:kerby-config:2.1.2	public_dependency	pom.properties basename match
+kerby-pkix-2.1.2.jar	org.apache.kerby:kerby-pkix:2.1.2	public_dependency	pom.properties basename match
+kerby-util-2.1.2.jar	org.apache.kerby:kerby-util:2.1.2	public_dependency	pom.properties basename match
+listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar	com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava	public_dependency	pom.properties basename match
+logredactor-1.0.18.jar	io.confluent:logredactor:1.0.18	confluent_shared_dependency	pom.properties basename match
+logredactor-metrics-1.0.18.jar	io.confluent:logredactor-metrics:1.0.18	confluent_shared_dependency	pom.properties basename match
+metrics-core-3.2.4.jar	io.dropwizard.metrics:metrics-core:3.2.4	public_dependency	pom.properties basename match
+minimal-json-0.9.5.jar	com.eclipsesource.minimal-json:minimal-json:0.9.5	public_dependency	pom.properties basename match
+parquet-avro-1.15.2.jar	org.apache.parquet:parquet-avro:1.15.2	public_dependency	pom.properties basename match
+parquet-column-1.15.2.jar	org.apache.parquet:parquet-column:1.15.2	public_dependency	pom.properties basename match
+parquet-common-1.15.2.jar	org.apache.parquet:parquet-common:1.15.2	public_dependency	pom.properties basename match
+parquet-encoding-1.15.2.jar	org.apache.parquet:parquet-encoding:1.15.2	public_dependency	pom.properties basename match
+parquet-format-structures-1.15.2.jar	org.apache.parquet:parquet-format-structures:1.15.2	public_dependency	pom.properties basename match
+parquet-hadoop-1.15.2.jar	org.apache.parquet:parquet-hadoop:1.15.2	public_dependency	pom.properties basename match
+protobuf-java-3.25.5.jar	com.google.protobuf:protobuf-java:3.25.5	public_dependency	no unique pom.properties basename match
+protobuf-java-util-3.25.5.jar	com.google.protobuf:protobuf-java-util:3.25.5	public_dependency	no unique pom.properties basename match
+re2j-1.1.jar	com.google.re2j:re2j:1.1	public_dependency	pom.properties basename match
+reload4j-1.2.25.jar	ch.qos.reload4j:reload4j:1.2.25	public_dependency	pom.properties basename match
+slf4j-api-1.7.36.jar	org.slf4j:slf4j-api:1.7.36	public_dependency	pom.properties basename match
+slf4j-reload4j-1.7.36.jar	org.slf4j:slf4j-reload4j:1.7.36	public_dependency	pom.properties basename match
+snakeyaml-2.0.jar	org.yaml:snakeyaml:2.0	public_dependency	pom.properties basename match
+snappy-java-1.1.10.12.jar	org.xerial.snappy:snappy-java:1.1.10.12	public_dependency	no unique pom.properties basename match
+stax2-api-4.2.jar	org.codehaus.woodstox:stax2-api:4.2	public_dependency	pom.properties basename match
+woodstox-core-5.4.0.jar	com.fasterxml.woodstox:woodstox-core:5.4.0	public_dependency	pom.properties basename match
+zookeeper-3.8.6.jar	org.apache.zookeeper:zookeeper:3.8.6	public_dependency	pom.properties basename match
+zookeeper-jute-3.8.6.jar	org.apache.zookeeper:zookeeper-jute:3.8.6	public_dependency	pom.properties basename match
+zstd-jni-1.5.5-1.jar	com.github.luben:zstd-jni:1.5.5-1	public_dependency	no unique pom.properties basename match
+原版 worker 首次隔离加载观测到如下缺类证据。以下仅保留异常类型与类名。
+java.lang.ClassNotFoundException: io.confluent.license.InvalidLicenseException

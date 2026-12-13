@@ -28,8 +28,7 @@ final class AzureEmbeddingFixture implements AutoCloseable {
     static final List<Float> EMBEDDING = List.of(0.125f, -0.25f);
 
     private static final ObjectMapper JSON = new ObjectMapper();
-    private static final String EMBEDDINGS_PATH =
-            "/openai/deployments/" + DEPLOYMENT + "/embeddings";
+    private static final String EMBEDDINGS_PATH = "/openai/deployments/" + DEPLOYMENT + "/embeddings";
 
     private final Path pineconeTrustDirectory;
     private final List<Call> calls = new CopyOnWriteArrayList<>();
@@ -43,12 +42,11 @@ final class AzureEmbeddingFixture implements AutoCloseable {
         // Share the test server certificate so both local endpoints use one worker truststore.
         char[] keyPassword = "fixture-key-password".toCharArray();
         KeyStore serverKeys = KeyStore.getInstance("PKCS12");
-        try (var source =
-                Files.newInputStream(pineconeTrustDirectory.resolve("fixture-server.p12"))) {
+        try (var source = Files.newInputStream(pineconeTrustDirectory.resolve("fixture-server.p12"))) {
             serverKeys.load(source, keyPassword);
         }
-        KeyManagerFactory keyManager =
-                KeyManagerFactory.getInstance(KeyManagerFactory.getDefaultAlgorithm());
+        KeyManagerFactory keyManager = KeyManagerFactory.getInstance(
+            KeyManagerFactory.getDefaultAlgorithm());
         keyManager.init(serverKeys, keyPassword);
         SSLContext tls = SSLContext.getInstance("TLS");
         tls.init(keyManager.getKeyManagers(), null, null);
@@ -112,11 +110,7 @@ final class AzureEmbeddingFixture implements AutoCloseable {
             }
             if (apiVersion.isBlank() || input.isEmpty()) {
                 status = 400;
-                error(
-                        exchange,
-                        status,
-                        "InvalidInput",
-                        "Expected api-version and an array of input strings");
+                error(exchange, status, "InvalidInput", "Expected api-version and an array of input strings");
                 return;
             }
 
@@ -125,28 +119,13 @@ final class AzureEmbeddingFixture implements AutoCloseable {
                 data.add(Map.of("object", "embedding", "index", index, "embedding", EMBEDDING));
             }
             status = 200;
-            respond(
-                    exchange,
-                    status,
-                    Map.of(
-                            "object",
-                            "list",
-                            "model",
-                            "fixture-embedding",
-                            "data",
-                            data,
-                            "usage",
-                            Map.of("prompt_tokens", input.size(), "total_tokens", input.size())));
+            respond(exchange, status, Map.of(
+                "object", "list",
+                "model", "fixture-embedding",
+                "data", data,
+                "usage", Map.of("prompt_tokens", input.size(), "total_tokens", input.size())));
         } finally {
-            calls.add(
-                    new Call(
-                            receivedAt,
-                            Instant.now(),
-                            path,
-                            apiVersion,
-                            authenticated,
-                            input,
-                            status));
+            calls.add(new Call(receivedAt, Instant.now(), path, apiVersion, authenticated, input, status));
         }
     }
 
@@ -177,7 +156,7 @@ final class AzureEmbeddingFixture implements AutoCloseable {
     }
 
     private static void error(HttpExchange exchange, int status, String code, String message)
-            throws IOException {
+        throws IOException {
         respond(exchange, status, Map.of("error", Map.of("code", code, "message", message)));
     }
 
@@ -190,12 +169,7 @@ final class AzureEmbeddingFixture implements AutoCloseable {
         }
     }
 
-    record Call(
-            Instant receivedAt,
-            Instant completedAt,
-            String path,
-            String apiVersion,
-            boolean authenticated,
-            List<String> input,
-            int status) {}
+    record Call(Instant receivedAt, Instant completedAt, String path, String apiVersion,
+                boolean authenticated, List<String> input, int status) {
+    }
 }

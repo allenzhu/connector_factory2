@@ -1,42 +1,45 @@
+/Users/jiezhu/setup/tools/java/jdk-17.0.14.jdk/Contents/Home/bin/javap -p -c -classpath <归档的全部 JAR 和本地 Kafka API> io.confluent.connect.utils.licensing.LicenseConfigUtil
+退出码 0
+
 Compiled from "LicenseConfigUtil.java"
 public class io.confluent.connect.utils.licensing.LicenseConfigUtil {
-  public static final java.lang.String CONFLUENT_LICENSE_CONFIG = "confluent.license";
+  public static final java.lang.String CONFLUENT_LICENSE_CONFIG;
 
-  public static final java.lang.String CONFLUENT_LICENSE_DISPLAY = "License";
+  public static final java.lang.String CONFLUENT_LICENSE_DISPLAY;
 
-  public static final java.lang.String CONFLUENT_LICENSE_DEFAULT = "";
+  public static final java.lang.String CONFLUENT_LICENSE_DEFAULT;
 
-  public static final java.lang.String CONFLUENT_LICENSE_DOC = "Confluent will issue a license key to each subscriber. The license key will be a short snippet of text that you can copy and paste. Without the license key, you can use the connector for a 30-day trial period. If you are a subscriber, please contact Confluent Support for more information.";
+  public static final java.lang.String CONFLUENT_LICENSE_DOC;
 
-  public static final java.lang.String CONFLUENT_TOPIC_CONFIG = "confluent.topic";
+  public static final java.lang.String CONFLUENT_TOPIC_CONFIG;
 
-  public static final java.lang.String CONFLUENT_TOPIC_DISPLAY = "Confluent Topic";
+  public static final java.lang.String CONFLUENT_TOPIC_DISPLAY;
 
-  public static final java.lang.String CONFLUENT_TOPIC_DEFAULT = "_confluent-command";
+  public static final java.lang.String CONFLUENT_TOPIC_DEFAULT;
 
-  public static final java.lang.String CONFLUENT_TOPIC_DOC = "Name of the Kafka topic used for Confluent Platform configuration, including licensing information.";
+  public static final java.lang.String CONFLUENT_TOPIC_DOC;
 
-  public static final java.lang.String CONFLUENT_TOPIC_PREFIX = "confluent.topic.";
+  public static final java.lang.String CONFLUENT_TOPIC_PREFIX;
 
-  public static final java.lang.String CONFLUENT_TOPIC_PRODUCER_PREFIX = "confluent.topic.producer.";
+  public static final java.lang.String CONFLUENT_TOPIC_PRODUCER_PREFIX;
 
-  public static final java.lang.String CONFLUENT_TOPIC_CONSUMER_PREFIX = "confluent.topic.consumer.";
+  public static final java.lang.String CONFLUENT_TOPIC_CONSUMER_PREFIX;
 
-  public static final java.lang.String CONFLUENT_TOPIC_BOOTSTRAP_SERVERS_CONFIG = "confluent.topic.bootstrap.servers";
+  public static final java.lang.String CONFLUENT_TOPIC_BOOTSTRAP_SERVERS_CONFIG;
 
-  public static final java.lang.String CONFLUENT_TOPIC_BOOTSTRAP_SERVERS_DISPLAY = "Confluent Topic Servers";
+  public static final java.lang.String CONFLUENT_TOPIC_BOOTSTRAP_SERVERS_DISPLAY;
 
-  public static final java.lang.String CONFLUENT_TOPIC_BOOTSTRAP_SERVERS_DOC = "A list of host/port pairs to use for establishing the initial connection to the Kafka cluster used for licensing. All servers in the cluster will be discovered from the initial connection. This list should be in the form ``host1:port1,host2:port2,...``. These servers are used only for the initial connection to discover the full cluster membership, which may change dynamically, so this list need not contain the full set of servers. You may want more than one, in case a server is down.";
+  public static final java.lang.String CONFLUENT_TOPIC_BOOTSTRAP_SERVERS_DOC;
 
-  public static final java.lang.String CONFLUENT_TOPIC_REPLICATION_FACTOR_CONFIG = "confluent.topic.replication.factor";
+  public static final java.lang.String CONFLUENT_TOPIC_REPLICATION_FACTOR_CONFIG;
 
-  public static final java.lang.String CONFLUENT_TOPIC_REPLICATION_FACTOR_DISPLAY = "Confluent Topic Replication Factor";
+  public static final java.lang.String CONFLUENT_TOPIC_REPLICATION_FACTOR_DISPLAY;
 
-  public static final int CONFLUENT_TOPIC_REPLICATION_FACTOR_DEFAULT = 3;
+  public static final int CONFLUENT_TOPIC_REPLICATION_FACTOR_DEFAULT;
 
-  public static final java.lang.String CONFLUENT_TOPIC_REPLICATION_FACTOR_DOC = "The replication factor for the Kafka topic used for Confluent Platform configuration, including licensing information. This is used only if the topic does not already exist, and the default of 3 is appropriate for production use. If you are using a development environment with less than 3 brokers, you must set this to the number of brokers (often 1).";
+  public static final java.lang.String CONFLUENT_TOPIC_REPLICATION_FACTOR_DOC;
 
-  public static final java.lang.String CONFLUENT_GROUP = "Confluent Licensing";
+  public static final java.lang.String CONFLUENT_GROUP;
 
   public io.confluent.connect.utils.licensing.LicenseConfigUtil();
     Code:

@@ -3,12 +3,13 @@ work_item_id: pinecone-sink-connector-74a25ae360d3
 attempt_id: evaluate-0001
 stage: evaluate
 status: SUCCEEDED
-started_at: '2026-12-04T13:29:34.724575Z'
-finished_at: '2026-12-04T13:40:01.157561Z'
-summary: 由 Confluent Connect 7.9.6 运行原始 ZIP，11 个维度完成分类，13 个场景纳入行为基线、0 个原版未通过、0 个阻塞。
+started_at: '2026-12-07T09:42:50.044913Z'
+finished_at: '2026-12-07T09:50:09.454700Z'
+summary: Kafka 3.9.1 与 Confluent Connect 7.9.6 完成原始 ZIP 验证。11 个维度完成分类，13 个场景纳入行为基线，0
+  个场景阻塞。
 outputs:
 - path: outputs/analysis/behavior-analysis.md
-  sha256: ab0e5c3faeb2a4931e36344a8ef93b6ca4afe6d5987e235783d09f49f624d6b7
+  sha256: 9c55af9dfeb27955a58463d8a062376b0c6f2af03fd658dd80bfc33115b493f0
 - path: outputs/analysis/configuration.yaml
   sha256: 0a92eefdabd4db6d1875ce05c17e07f312579860df5253bbae2f0e79e762c74f
 - path: outputs/analysis/connectors.yaml
@@ -16,13 +17,13 @@ outputs:
 - path: outputs/analysis/dependencies.yaml
   sha256: 540a7f91d2ef323fb2392578db8c9e43bf6a5d1e553c4fe0176b64f78640e376
 - path: outputs/analysis/dynamic-loading.yaml
-  sha256: 7a6dbb9ecb940c448154ceda0acbe402cff6876382710f441794e09ee06726f2
+  sha256: c80529c141096ff1ee1deb75ed535b8b1d6a07252c43e990c8d66574f904ecdf
 - path: outputs/analysis/metrics-analysis.md
-  sha256: aa0d846de1d9f2887b1cd2894b68635fc3f9c232e406394a4572f120a872c72a
+  sha256: 393abf82e5b1ef0f0a531c4fd46ca7b7d2dfe53c2f9da918d8a59557aa846175
 - path: outputs/behavior-baseline.yaml
-  sha256: 7932950eb92d6dc34520069f0ecd14c65f3c428769b2726fda3d6c1fc7d81509
+  sha256: 25d5787bcff1f871e2d3283e9466ece263415cf950e60abf845b2e421449ce46
 - path: outputs/dimension-assessment.yaml
-  sha256: e9cadb1bb677c0dc9f52a1a826b085b809a3b182d36cf485582eeb8d3eddb221
+  sha256: 875fa9029195d9afa5b3acb1e09c5e55c70232b8764b9636cb7260ef821024b5
 - path: outputs/e2e-tests/pom.xml
   sha256: 7ffae0b278440f7c320be97fd59e9f48d85e222dd4c8027d13b655a276675e24
 - path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/AzureEmbeddingFixture.java
@@ -32,30 +33,36 @@ outputs:
 - path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeFixture.java
   sha256: b03867978ac248b0d299e9f8685d2b4b6c7c7e2421490cf5f0a4887c9e02203f
 - path: outputs/e2e-tests/src/test/java/io/automq/connectorfactory/evaluate/PineconeSinkTest.java
-  sha256: 56b24f0e75c48b213eebbc5988d6b6253219722aa0ea254922857534d88a7b93
+  sha256: 19d81b35d486b12d65c8bb803ddd7670e1d361f6220874bd472d31f727e1f6bd
 - path: outputs/e2e-tests/test-contract.yaml
   sha256: 19c0afd29e574b4f6d0f696a3a145902e690042457b00cc79b840f122771db95
 - path: outputs/normalization-rules.yaml
   sha256: d9658f7d6157b01f2dda97453cdaf33a0343568cef8dbc12233317a7f758eda3
 - path: outputs/original-test-summary.yaml
-  sha256: 073a4aee6edf4d4447e83a02599595119761ea889dd5de8136079e9e8d6b5081
+  sha256: 91fd14611bdcc905ff9d9a1b66cdfa9a5a9ba6ad5355eeac10d3331910bbdd55
 - path: outputs/scenario-catalog.yaml
-  sha256: 0e8cd99c2c24e61a367cd72fe4e36fbcfcf9c2916a3fde0489c7b9bf9943f562
+  sha256: 5a71cc01b14ceae83dbc74ba65d983d1fa818a74380055e032fdb971569b7143
 evidence:
 - path: evidence/environment/cleanup.json
 - path: evidence/environment/connect-config.json
 - path: evidence/environment/connect-version.json
 - path: evidence/environment/connect-worker.log
 - path: evidence/environment/container-images.json
+- path: evidence/environment/docker-filesystems.txt
 - path: evidence/environment/image-digests.txt
-- path: evidence/environment/intermediate-maven.log
-- path: evidence/environment/intermediate-runs.md
 - path: evidence/environment/kafka.log
 - path: evidence/environment/original-command.json
 - path: evidence/environment/original-exit.txt
 - path: evidence/environment/original-junit.xml
 - path: evidence/environment/original-maven.log
 - path: evidence/environment/plugin-discovery.json
+- path: evidence/environment/preflight-cleanup.json
+- path: evidence/environment/preflight-command.json
+- path: evidence/environment/preflight-connect-worker.log
+- path: evidence/environment/preflight-exit.txt
+- path: evidence/environment/preflight-kafka.log
+- path: evidence/environment/preflight-maven.log
+- path: evidence/environment/preflight-network-cleanup.json
 - path: evidence/environment/tool-versions.txt
 - path: evidence/environment/verified-docker-cleanup.json
 - path: evidence/metrics/after-rpc-failure-jmx.txt

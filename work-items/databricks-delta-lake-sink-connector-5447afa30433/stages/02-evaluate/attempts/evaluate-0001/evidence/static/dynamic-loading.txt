@@ -1,0 +1,25 @@
+工具：javap -p -c；检查 Connector、Task、S3Storage、S3SinkTask、原 JAR 服务描述和 Manifest。
+50: 5: ldc           #43                 // String com.databricks.client.jdbc.Driver
+53: 11: ldc           #85                 // String com.simba.spark.jdbc.Driver
+101: 56: new           #140                // class io/confluent/connect/databricks/deltalake/S3SinkTaskHelper
+105: 64: invokespecial #147                // Method io/confluent/connect/databricks/deltalake/S3SinkTaskHelper."<init>":(Lorg/apache/kafka/connect/sink/SinkTaskContext;)V
+110: 75: invokevirtual #153                // Method io/confluent/connect/s3/shaded/S3SinkTask.start:(Ljava/util/Map;)V
+119: 92: ldc           #161                // String store.url
+788: 0: ldc_w         #677                // String jdbc:databricks://%s:443/default;httpPath=%s;AuthMech=3;UserAgentEntry=%s;UseThriftClient=1;EnableTelemetry=0;socketTimeout=60;EnableQueryResultDownload=0
+830: 4: invokestatic  #694                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+868: 4: invokestatic  #694                // Method java/lang/Class.forName:(Ljava/lang/String;)Ljava/lang/Class;
+879: 29: invokestatic  #735                // Method java/sql/DriverManager.getConnection:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/sql/Connection;
+1760: 4: invokestatic  #1089               // Method io/confluent/connect/utils/Version.forClass:(Ljava/lang/Class;)Ljava/lang/String;
+37: invokevirtual #108                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withPathStyleAccessEnabled:(Ljava/lang/Boolean;)Lcom/amazonaws/services/s3/AmazonS3Builder;
+117: new           #20                 // class com/amazonaws/client/builder/AwsClientBuilder$EndpointConfiguration
+127: invokespecial #158                // Method com/amazonaws/client/builder/AwsClientBuilder$EndpointConfiguration."<init>":(Ljava/lang/String;Ljava/lang/String;)V
+130: invokevirtual #162                // Method com/amazonaws/services/s3/AmazonS3ClientBuilder.withEndpointConfiguration:(Lcom/amazonaws/client/builder/AwsClientBuilder$EndpointConfiguration;)Lcom/amazonaws/client/builder/AwsClientBuilder;
+public boolean bucketExists();
+18: invokeinterface #311,  2          // InterfaceMethod com/amazonaws/services/s3/AmazonS3.doesBucketExistV2:(Ljava/lang/String;)Z
+76: invokevirtual #175                // Method io/confluent/connect/s3/shaded/storage/S3Storage.bucketExists:()Z
+Manifest-Version: 1.0
+Archiver-Version: Plexus Archiver
+Built-By: semaphore
+Created-By: Apache Maven 3.9.4.1
+Build-Jdk: 1.8.0_514
+主 JAR 含 Databricks 插件版本资源和重定位后的 S3 版本资源。

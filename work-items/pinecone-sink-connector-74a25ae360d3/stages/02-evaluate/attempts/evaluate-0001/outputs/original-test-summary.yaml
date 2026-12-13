@@ -1,10 +1,11 @@
 schema_version: 1
 status: SUCCEEDED
-summary: 由 Confluent Connect 7.9.6 运行原始 ZIP，11 个维度完成分类，13 个场景纳入行为基线、0 个原版未通过、0 个阻塞。
+summary: Kafka 3.9.1 与 Confluent Connect 7.9.6 完成原始 ZIP 验证。11 个维度完成分类，13 个场景纳入行为基线，0 个场景阻塞。
 source_zip_sha256: 74a25ae360d3e6a20833acffcaf9b4b20b5032c551faea1c8fffb1f80826b653
 test_command: mvn -B -f /Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/pom.xml
-  verify -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-vif816tb/source.zip
+  verify -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-_8k83pdj/source.zip
   -Dconnector.runtime.profile=original -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/pinecone-sink-connector-74a25ae360d3/stages/02-evaluate/attempts/evaluate-0001/evidence
+  -DargLine=-Djava.io.tmpdir=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-_8k83pdj
 runtime:
   profile: original
   package_origin: confluent
@@ -14,6 +15,7 @@ runtime:
   evidence:
   - evidence/environment/container-images.json
   - evidence/environment/connect-version.json
+  - evidence/environment/image-digests.txt
   - evidence/environment/original-maven.log
 plugin:
   discovered: true
