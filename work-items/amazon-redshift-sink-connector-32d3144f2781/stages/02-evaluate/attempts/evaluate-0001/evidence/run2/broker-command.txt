@@ -1,0 +1,2 @@
+["cd","/opt/kafka/bin;","./kafka-storage.sh","format","-t","$(./kafka-storage.sh","random-uuid)","-c","/fixtures/broker.properties;","exec","./kafka-server-start.sh","/fixtures/broker.properties"]
+Testcontainers 分割 sh -ec 命令，broker 提前退出，手动结束本次等待。

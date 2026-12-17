@@ -1,0 +1,40 @@
+{
+  "scenario_id": "batch-backpressure",
+  "status": "PASSED",
+  "expected": "锁期间表内 10 行，释放后共 16 行且提交 offset 16。",
+  "actual": "首批存在双行 INSERT。锁期间 10 行，在途记录数为 6，解锁后归零，最终 16 行且 offset 为 16。",
+  "dimension": "batching_backpressure",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "确认双行 INSERT，持有表 SHARE 锁后发送 11 至 16，再等待锁释放。"
+  ],
+  "fault_injection": [
+    "数据库事务持有 SHARE 锁 10 秒。"
+  ],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:20:25.259194Z batch-backpressure lock acquired",
+    "2026-12-16T17:20:26.784228Z batch-backpressure {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:20:31.022574Z batch-backpressure {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:20:35.186795Z batch-backpressure {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:20:36.030777Z batch-backpressure rows=16",
+    "2026-12-16T17:20:36.070615Z batch-backpressure committed=16",
+    "2026-12-16T17:20:36.467350Z batch-backpressure PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/input-11.jsonl",
+    "evidence/runtime/postgres.log",
+    "evidence/runtime/jmx-backlog.txt",
+    "evidence/runtime/jmx-caught-up.txt",
+    "evidence/runtime/batch-backpressure-offsets.json",
+    "evidence/runtime/final.txt",
+    "evidence/runtime/batch-backpressure-state.json",
+    "evidence/runtime/batch-backpressure-rows.txt",
+    "evidence/runtime/worker2.log",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

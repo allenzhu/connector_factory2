@@ -1,0 +1,36 @@
+{
+  "scenario_id": "database-recovery",
+  "status": "PASSED",
+  "expected": "拒绝期间没有 id=8，恢复后只出现一次并提交 offset 8。",
+  "actual": "CHECK 约束拒绝写入时 id 8 为 0 行，移除约束后只出现一次，提交位置为 8。",
+  "dimension": "external_system_recovery",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "通过 CHECK 约束临时拒绝第 8 条，移除后等待原任务写入。"
+  ],
+  "fault_injection": [
+    "在线增加再删除 pause_writes 约束。"
+  ],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:20:02.285019Z database-recovery constraint rejected id=8",
+    "2026-12-16T17:20:02.376349Z database-recovery {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:20:04.876251Z database-recovery rows=8",
+    "2026-12-16T17:20:04.894227Z database-recovery committed=8",
+    "2026-12-16T17:20:04.895348Z database-recovery PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/input-8.jsonl",
+    "evidence/runtime/postgres.log",
+    "evidence/runtime/worker1.log",
+    "evidence/runtime/database-recovery-rows.txt",
+    "evidence/runtime/database-recovery-offsets.json",
+    "evidence/runtime/database-recovery-state.json",
+    "evidence/runtime/jmx-db-failure.txt",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

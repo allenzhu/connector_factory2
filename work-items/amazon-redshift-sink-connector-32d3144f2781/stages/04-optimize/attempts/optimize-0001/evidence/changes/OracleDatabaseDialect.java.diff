@@ -1,0 +1,20 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/OracleDatabaseDialect.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/OracleDatabaseDialect.java
+@@ -119,8 +119,7 @@
+ 
+                         return true;
+                     }
+-                default:
+-                    return super.maybeBindPrimitive(statement, index, schema, value, fieldName);
++                    break;
+                 case FLOAT32:
+                     ((OraclePreparedStatement) statement).setBinaryFloat(index, (Float) value);
+                     return true;
+@@ -128,6 +127,7 @@
+                     ((OraclePreparedStatement) statement).setBinaryDouble(index, (Double) value);
+                     return true;
+             }
++            return super.maybeBindPrimitive(statement, index, schema, value, fieldName);
+         }
+     }
+ 

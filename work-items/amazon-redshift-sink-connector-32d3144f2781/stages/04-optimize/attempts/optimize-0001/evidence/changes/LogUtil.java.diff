@@ -1,0 +1,244 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/LogUtil.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/LogUtil.java
+@@ -2,160 +2,121 @@
+ 
+ import java.sql.BatchUpdateException;
+ import java.sql.SQLException;
++import java.sql.Statement;
++import java.util.IdentityHashMap;
++import java.util.Map;
+ 
+-public class LogUtil {
++public final class LogUtil {
+     private static final String REDACTED_VALUE = "<redacted>";
+-    private static final String[] STRUCTURED_END_MARKERS =
+-        new String[]{"\n  Detail: ", "\n  Hint: "};
+-    private static final String BATCH_SUFFIX_FALLBACK = "  Call getNextException ";
+ 
+-    public static SQLException trimSensitiveData(SQLException e) {
+-        return (SQLException) trimSensitiveData((Throwable) e);
++    private LogUtil() {
+     }
+ 
+-    public static Throwable trimSensitiveData(Throwable t) {
+-        if (!(t instanceof SQLException)) {
+-            return t;
+-        } else if (!(t instanceof BatchUpdateException)) {
+-            SQLException oldSqe = (SQLException) t;
+-            SQLException newSqe = new SQLException(oldSqe.getLocalizedMessage());
+-            newSqe.setNextException(trimSensitiveData(oldSqe.getNextException()));
+-            return newSqe;
+-        } else {
+-            BatchUpdateException e = (BatchUpdateException) t;
+-            return new BatchUpdateException(
+-                getNonSensitiveErrorMessage(e.getLocalizedMessage()), e.getUpdateCounts());
+-        }
++    public static SQLException trimSensitiveData(SQLException failure) {
++        return redactSensitiveData(failure);
+     }
+ 
+-    public static SQLException redactSensitiveData(SQLException e) {
+-        return (SQLException) redactSensitiveData((Throwable) e);
++    public static Throwable trimSensitiveData(Throwable failure) {
++        return redactSensitiveData(failure);
+     }
+ 
+-    public static Throwable redactSensitiveData(Throwable t) {
+-        if (!(t instanceof SQLException)) {
+-            return t;
+-        } else if (t instanceof LogUtil.RedactedSqlException
+-            || t instanceof LogUtil.RedactedBatchUpdateException) {
+-            return t;
+-        } else if (!(t instanceof BatchUpdateException)) {
+-            SQLException oldSqlException = (SQLException) t;
+-            SQLException newSqlException =
+-                new LogUtil.RedactedSqlException(
+-                    buildRedactedMessage(oldSqlException, null),
+-                    oldSqlException.getSQLState(),
+-                    oldSqlException.getErrorCode());
+-            newSqlException.setNextException(
+-                redactSensitiveData(oldSqlException.getNextException()));
+-            newSqlException.setStackTrace(oldSqlException.getStackTrace());
+-            return newSqlException;
+-        } else {
+-            BatchUpdateException oldBatchUpdateException = (BatchUpdateException) t;
+-            int[] updateCounts = oldBatchUpdateException.getUpdateCounts();
+-            BatchUpdateException newBatchUpdateException =
+-                new LogUtil.RedactedBatchUpdateException(
+-                    buildRedactedMessage(oldBatchUpdateException, updateCounts),
+-                    oldBatchUpdateException.getSQLState(),
+-                    oldBatchUpdateException.getErrorCode(),
+-                    updateCounts);
+-            newBatchUpdateException.setNextException(
+-                redactSensitiveData(oldBatchUpdateException.getNextException()));
+-            newBatchUpdateException.setStackTrace(oldBatchUpdateException.getStackTrace());
+-            return newBatchUpdateException;
+-        }
++    public static SQLException redactSensitiveData(SQLException failure) {
++        return (SQLException) redactSensitiveData((Throwable) failure);
+     }
+ 
+-    private static String buildRedactedMessage(SQLException e, int[] updateCounts) {
+-        StringBuilder sb =
+-            new StringBuilder("<redacted>")
+-                .append(" [class=")
+-                .append(e.getClass().getName())
+-                .append("; SQLState=")
+-                .append(safeSqlState(e.getSQLState()))
+-                .append("; errorCode=")
+-                .append(e.getErrorCode());
++    public static Throwable redactSensitiveData(Throwable failure) {
++        return copyForLogging(failure, new IdentityHashMap<>());
++    }
++
++    // Drivers may share a cause with getNextException(), or link back to a parent.
++    // Reuse finished copies and drop only the back edge of a cycle.
++    private static Throwable copyForLogging(Throwable failure, Map<Throwable, Throwable> copies) {
++        if (failure == null || failure instanceof RedactedSqlException
++            || failure instanceof RedactedBatchUpdateException) {
++            return failure;
++        }
++        if (copies.containsKey(failure)) {
++            return copies.get(failure);
++        }
++        copies.put(failure, null);
++        Throwable cause = copyForLogging(failure.getCause(), copies);
++        Throwable safe;
++        if (failure instanceof SQLException sql) {
++            SQLException copy = sql instanceof BatchUpdateException batch
++                ? new RedactedBatchUpdateException(batch, cause)
++                : new RedactedSqlException(sql, cause);
++            SQLException next = (SQLException) copyForLogging(sql.getNextException(), copies);
++            if (next != null) {
++                copy.setNextException(next);
++                // A plain printStackTrace does not render JDBC's next-exception chain.
++                if (next != cause) {
++                    copy.addSuppressed(next);
++                }
++            }
++            safe = copy;
++        } else {
++            safe = new Exception(REDACTED_VALUE + " [class=" + failure.getClass().getName() + "]", cause);
++        }
++        safe.setStackTrace(failure.getStackTrace());
++        for (Throwable suppressed : failure.getSuppressed()) {
++            Throwable nested = copyForLogging(suppressed, copies);
++            if (nested != null) {
++                safe.addSuppressed(nested);
++            }
++        }
++        copies.put(failure, safe);
++        return safe;
++    }
++
++    private static String buildRedactedMessage(SQLException failure, long[] updateCounts) {
++        StringBuilder message = new StringBuilder(REDACTED_VALUE)
++            .append(" [class=").append(failure.getClass().getName())
++            .append("; SQLState=").append(safeSqlState(failure.getSQLState()))
++            .append("; errorCode=").append(failure.getErrorCode());
+         if (updateCounts != null) {
+-            int firstExecuteFailedIndex = -1;
+-
++            int failedIndex = -1;
+             for (int i = 0; i < updateCounts.length; i++) {
+-                if (updateCounts[i] == -3) {
+-                    firstExecuteFailedIndex = i;
++                if (updateCounts[i] == Statement.EXECUTE_FAILED) {
++                    failedIndex = i;
+                     break;
+                 }
+             }
+-
+-            sb.append("; updateCountLength=")
+-                .append(updateCounts.length)
+-                .append("; firstExecuteFailedIndex=")
+-                .append(firstExecuteFailedIndex);
++            message.append("; updateCountLength=").append(updateCounts.length)
++                .append("; firstExecuteFailedIndex=").append(failedIndex);
+         }
+-
+-        return sb.append("]").toString();
++        return message.append(']').toString();
+     }
+ 
+     private static String safeSqlState(String sqlState) {
+-        if (sqlState == null) {
+-            return "null";
+-        } else {
+-            return sqlState.matches("[A-Za-z0-9]{5}") ? sqlState : "<invalid>";
+-        }
+-    }
+-
+-    private static String getNonSensitiveErrorMessage(String errMsg) {
+-        String sensitiveStartSearchText = ") VALUES (";
+-        String errorStartSearchText = ": ERROR: ";
+-        if (errMsg == null) {
+-            return null;
+-        } else {
+-            int trimStartIdx = 0;
+-            int trimEndIdx = errMsg.indexOf(") VALUES (");
+-            if (trimEndIdx < 0) {
+-                return errMsg;
+-            } else {
+-                String msg1 = errMsg.substring(0, trimEndIdx + 1);
+-                int errorStartIdx = errMsg.indexOf(": ERROR: ");
+-                if (errorStartIdx < trimEndIdx) {
+-                    return msg1;
+-                } else {
+-                    int errorEndIdx = -1;
+-
+-                    for (String marker : STRUCTURED_END_MARKERS) {
+-                        int idx = errMsg.indexOf(marker, errorStartIdx);
+-                        if (idx > 0 && (errorEndIdx < 0 || idx < errorEndIdx)) {
+-                            errorEndIdx = idx;
+-                        }
+-                    }
+-
+-                    if (errorEndIdx < 0) {
+-                        errorEndIdx = errMsg.indexOf("  Call getNextException ", errorStartIdx);
+-                    }
+-
+-                    return errorEndIdx < 0
+-                        ? msg1
+-                        : msg1 + errMsg.substring(errorStartIdx, errorEndIdx);
+-                }
+-            }
+-        }
++        return sqlState == null || sqlState.matches("[A-Za-z0-9]{5}") ? sqlState : "<invalid>";
+     }
+ 
+     public static String maybeRedact(boolean shouldRedactSensitiveLogs, String msg) {
+-        return shouldRedactSensitiveLogs ? "<redacted>" : String.valueOf(msg);
++        return shouldRedactSensitiveLogs ? REDACTED_VALUE : String.valueOf(msg);
+     }
+ 
+     private static final class RedactedBatchUpdateException extends BatchUpdateException {
+         private static final long serialVersionUID = 1L;
+ 
+-        RedactedBatchUpdateException(
+-            String message, String sqlState, int errorCode, int[] updateCounts) {
+-            super(message, sqlState, errorCode, updateCounts);
++        RedactedBatchUpdateException(BatchUpdateException failure, Throwable cause) {
++            super(
++                buildRedactedMessage(failure, failure.getLargeUpdateCounts()),
++                safeSqlState(failure.getSQLState()),
++                failure.getErrorCode(),
++                failure.getLargeUpdateCounts(),
++                cause);
+         }
+     }
+ 
+     private static final class RedactedSqlException extends SQLException {
+         private static final long serialVersionUID = 1L;
+ 
+-        RedactedSqlException(String message, String sqlState, int errorCode) {
+-            super(message, sqlState, errorCode);
++        RedactedSqlException(SQLException failure, Throwable cause) {
++            super(
++                buildRedactedMessage(failure, null),
++                safeSqlState(failure.getSQLState()),
++                failure.getErrorCode(),
++                cause);
+         }
+     }
+ }

@@ -1,0 +1,31 @@
+{
+  "scenario_id": "record-mapping",
+  "status": "PASSED",
+  "expected": "id 和 title 落入同名列，第二行 title 为 SQL NULL。",
+  "actual": "前 5 行 id、title 与输入逐项相符，第二行经 IS NULL 查询确认。",
+  "dimension": "data_mapping",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "以带 schema 的 JsonConverter 发送 5 条 Struct，第二条 title 为空。"
+  ],
+  "fault_injection": [],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:19:52.877114Z record-mapping {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:19:54.521007Z record-mapping rows=5",
+    "2026-12-16T17:19:54.587366Z record-mapping PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/input-1.jsonl",
+    "evidence/runtime/record-mapping-rows.txt",
+    "evidence/runtime/task-start-offsets.json",
+    "evidence/runtime/record-mapping-state.json",
+    "evidence/runtime/postgres.log",
+    "evidence/runtime/worker1.log",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

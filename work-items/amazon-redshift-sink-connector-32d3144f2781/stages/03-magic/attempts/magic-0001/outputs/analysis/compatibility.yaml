@@ -1,0 +1,48 @@
+schema_version: 1
+entrypoints:
+- original_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  implementation_class: io.automq.connect.aws.redshift.RedshiftSinkConnector
+  type: sink
+  verified: true
+- original_class: io.confluent.connect.aws.redshift.RedshiftSinkTask
+  implementation_class: io.automq.connect.aws.redshift.RedshiftSinkTask
+  type: task
+  verified: true
+package_migration:
+  original_prefix: io.confluent.connect.aws.redshift
+  rewritten_prefix: io.automq.connect.aws.redshift
+  mappings:
+  - from: io.confluent.connect.aws.redshift
+    to: io.automq.connect.aws.redshift
+    source_module: kafka-connect-aws-redshift
+  - from: io.confluent.connect.utils
+    to: io.automq.connect.utils
+    source_module: kafka-connect-aws-redshift
+dynamic_references:
+- kind: service_loader
+  evaluate_reference: service_loaders[0]
+  original: META-INF/services/io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  rewritten: META-INF/services/io.automq.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  verified: true
+- kind: reflection
+  evaluate_reference: reflection_sites[0]
+  original: io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  rewritten: io.automq.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  verified: true
+- kind: class_name_config
+  evaluate_reference: class_name_configs[0]
+  original: io.confluent.connect.aws.redshift.jdbc.util.DefaultJdbcCredentialsProvider
+  rewritten: io.automq.connect.aws.redshift.jdbc.util.DefaultJdbcCredentialsProvider
+  verified: true
+- kind: resource
+  original: io/confluent/connect/aws/redshift/version.properties
+  rewritten: io/automq/connect/aws/redshift/version.properties
+  verified: true
+breaking_changes:
+- 连接器、任务、方言与凭据提供器迁入 io.automq，同名旧入口不再保留。
+- 原授权配置和注册集成未移植。其余 29 个配置项保留。
+- 写入失败时日志默认脱敏，保留 SQLState、错误码和堆栈。
+unresolved: []
+evidence:
+- evidence/compatibility/loading.txt
+- evidence/build/unit-tests.txt

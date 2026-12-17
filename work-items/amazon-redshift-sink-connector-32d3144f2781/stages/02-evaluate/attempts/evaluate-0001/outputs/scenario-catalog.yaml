@@ -1,0 +1,157 @@
+schema_version: 1
+scenarios:
+- id: record-mapping
+  dimension: data_mapping
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 以带 schema 的 JsonConverter 发送 5 条 Struct，第二条 title 为空。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: id 和 title 落入同名列，第二行 title 为 SQL NULL。
+  actual: 查询返回 1 至 5，第 2 行保留 SQL NULL。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/input-1.jsonl
+  - evidence/run7/record-mapping-rows.txt
+- id: task-start
+  dimension: task_assignment
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 将单分区 events 分配给 tasks.max=1 的 rs。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: Connector、唯一 Task 0 为 RUNNING，提交 events-0 的 offset 5。
+  actual: 状态、任务数量和分区位置与期望一致。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/task-start-state.json
+  - evidence/run7/task-start-offsets.json
+  - evidence/run7/worker1.log
+- id: offset-resume
+  dimension: offset_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 确认 offset 8 后移除 worker，在同一集群恢复并写入第 9 行。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: events-0 前进至 9，表内恰有 1 至 9，无重复和缺失。
+  actual: 旧进度 8，恢复后进度 9，行序列保持完整。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/database-recovery-offsets.json
+  - evidence/run7/offset-resume-offsets.json
+  - evidence/run7/worker-restart-rows.txt
+- id: partition-order
+  dimension: delivery_ordering
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 按单分区发送顺序检查自增序列排序后的 id。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: 首批 1 到 5 依次入库，跨批次保序。
+  actual: 首批 id 顺序为 1、2、3、4、5，最终 16 条同样按顺序写入。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/input-1.jsonl
+  - evidence/run7/record-mapping-rows.txt
+  - evidence/run7/final.txt
+- id: transient-retry
+  dimension: error_retry_dlq
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 为第 7 条设置一次性事务错误，检查回滚、重试和最终表。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: 注入后重试，序列计数恰为 2，id=7 只出现一次。
+  actual: 第一次 SQLSTATE 40001，第二次写入成功，未测试 DLQ。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/input-7.jsonl
+  - evidence/run7/worker1.log
+  - evidence/run7/postgres.log
+  - evidence/run7/transient-retry-rows.txt
+- id: batch-backpressure
+  dimension: batching_backpressure
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 确认双行 INSERT，持有表 SHARE 锁后发送 11 至 16，再等待锁释放。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: 锁期间表内 10 行，释放后共 16 行且提交 offset 16。
+  actual: 首批有双行 INSERT，锁期间积压，解锁后 6 条均按序写入。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/input-11.jsonl
+  - evidence/run7/postgres.log
+  - evidence/run7/jmx-backlog.txt
+  - evidence/run7/jmx-caught-up.txt
+  - evidence/run7/batch-backpressure-offsets.json
+  - evidence/run7/final.txt
+- id: add-column
+  dimension: schema_evolution
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 以 auto.evolve=true 发送含新增可空 int32 score 字段的第 6 条。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: 新增可空 INTEGER 列，旧行为空，新行 score 为 60。
+  actual: DDL 及数据查询均确认 score 新增，旧 5 行保持空值。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/input-6.jsonl
+  - evidence/run7/postgres.log
+  - evidence/run7/schema.txt
+  - evidence/run7/final.txt
+- id: monitoring
+  dimension: observability_operations
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 在发现、运行、重试、阻塞与恢复时检查 REST 和 JMX。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: Sink 入口可发现，运行态可查，存在 Connect 通用 sink-task-metrics。
+  actual: 已观察运行状态和通用指标，未发现插件自定义指标，见 outputs/analysis/metrics-analysis.md。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/plugins.json
+  - evidence/run7/task-start-state.json
+  - evidence/run7/jmx-before.txt
+  - evidence/run7/jmx-idle.txt
+  - evidence/run7/jmx-retry.txt
+  - evidence/run7/jmx-backlog.txt
+- id: database-recovery
+  dimension: external_system_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 通过 CHECK 约束临时拒绝第 8 条，移除后等待原任务写入。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: 拒绝期间没有 id=8，恢复后只出现一次并提交 offset 8。
+  actual: 数据库拒写和任务重试均有日志，移除约束后数据和进度均恢复。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/input-8.jsonl
+  - evidence/run7/postgres.log
+  - evidence/run7/worker1.log
+  - evidence/run7/database-recovery-rows.txt
+  - evidence/run7/database-recovery-offsets.json
+- id: worker-restart
+  dimension: connect_worker_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 移除原 worker，再以相同集群、组和插件启动新容器，不重新提交配置。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: 恢复 RUNNING 且能继续写入第 9 条。
+  actual: 第二个独立 worker 接管 Task 0 并落库第 9 条。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/input-9.jsonl
+  - evidence/run7/worker1.log
+  - evidence/run7/worker2.log
+  - evidence/run7/worker-restart-state.json
+  - evidence/run7/worker-restart-rows.txt
+- id: broker-resume
+  dimension: kafka_recovery
+  status: BASELINE_PASSED
+  connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  rationale: 短暂停顿 broker，恢复后继续生产第 10 条。
+  test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  expected: 表内共 10 行，提交位置为 10。
+  actual: 暂停和恢复均执行成功，检查表和 Kafka 位置一致。
+  evidence:
+  - evidence/run7/timeline.log
+  - evidence/run7/input-10.jsonl
+  - evidence/run7/broker.log
+  - evidence/run7/broker-resume-rows.txt
+  - evidence/run7/broker-resume-offsets.json

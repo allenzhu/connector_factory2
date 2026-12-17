@@ -1,0 +1,30 @@
+import java.sql.Driver;
+import java.util.ServiceLoader;
+import java.util.TreeSet;
+import io.automq.connect.aws.redshift.RedshiftSinkConnector;
+import io.automq.connect.aws.redshift.RedshiftSinkTask;
+import io.automq.connect.aws.redshift.jdbc.dialect.DatabaseDialects;
+import io.automq.connect.aws.redshift.jdbc.util.DefaultJdbcCredentialsProvider;
+import org.apache.kafka.connect.sink.SinkConnector;
+
+public class Probe {
+    public static void main(String... args) throws Exception {
+        var sink = ServiceLoader.load(SinkConnector.class).findFirst().orElseThrow();
+        System.out.println("sink=" + sink.getClass().getName() + " version=" + sink.version());
+        System.out.println("task=" + sink.taskClass().getName() + " version=" + new RedshiftSinkTask().version());
+        if (sink.getClass() != RedshiftSinkConnector.class || sink.taskClass() != RedshiftSinkTask.class
+            || !sink.version().equals("1.2.12")) throw new AssertionError();
+        var config = sink.config();
+        Object provider = config.configKeys().get("jdbc.credentials.provider.class").defaultValue;
+        System.out.println("provider=" + provider);
+        System.out.println("config=" + new TreeSet<>(config.names()));
+        if (!provider.equals(DefaultJdbcCredentialsProvider.class) || config.names().size() != 29) throw new AssertionError();
+        var dialects = new TreeSet<>(DatabaseDialects.registeredDialectNames());
+        System.out.println("dialects=" + dialects);
+        if (dialects.size() != 12 || !dialects.contains("RedshiftDatabaseDialect")) throw new AssertionError();
+        var driver = ServiceLoader.load(Driver.class).findFirst().orElseThrow();
+        System.out.println("driver=" + driver.getClass().getName());
+        if (!driver.getClass().getName().equals("com.amazon.redshift.Driver")) throw new AssertionError();
+        System.out.println("PASS");
+    }
+}

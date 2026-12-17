@@ -1,0 +1,74 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] amazon-redshift-sink-connector                                     [pom]
+[INFO] kafka-connect-aws-redshift                                         [jar]
+[INFO] distribution                                                       [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] ----------< io.automq.connect:amazon-redshift-sink-connector >----------
+[INFO] Building amazon-redshift-sink-connector 1.2.12                     [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ amazon-redshift-sink-connector ---
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-aws-redshift >------------
+[INFO] Building kafka-connect-aws-redshift 1.2.12                         [2/4]
+[INFO]   from kafka-connect-aws-redshift/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-aws-redshift ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-aws-redshift ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-aws-redshift ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 86 source files with javac [debug release 17] to target/classes
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java: /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java使用或覆盖了已过时的 API。
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java: 某些输入文件使用了未经检查或不安全的操作。
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialects.java:[29,9] java.security 中的 java.security.AccessController 已过时, 且标记为待删除
+[INFO] 1 warning
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java:[219,37] 不兼容的类型: java.lang.Object无法转换为java.lang.String
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java:[240,39] 不兼容的类型: java.lang.Object无法转换为java.lang.String
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java:[289,39] 不兼容的类型: java.lang.Object无法转换为java.lang.String
+[INFO] 3 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for amazon-redshift-sink-connector 1.2.12:
+[INFO] 
+[INFO] amazon-redshift-sink-connector ..................... SUCCESS [  0.082 s]
+[INFO] kafka-connect-aws-redshift ......................... FAILURE [  2.355 s]
+[INFO] distribution ....................................... SKIPPED
+[INFO] e2e-tests .......................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.494 s
+[INFO] Finished at: 2026-12-17T01:05:28+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.13.0:compile (default-compile) on project kafka-connect-aws-redshift: Compilation failure: Compilation failure: 
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java:[219,37] 不兼容的类型: java.lang.Object无法转换为java.lang.String
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java:[240,39] 不兼容的类型: java.lang.Object无法转换为java.lang.String
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java:[289,39] 不兼容的类型: java.lang.Object无法转换为java.lang.String
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-aws-redshift

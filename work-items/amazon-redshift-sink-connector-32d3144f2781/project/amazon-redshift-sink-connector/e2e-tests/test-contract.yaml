@@ -1,0 +1,36 @@
+schema_version: 1
+plugin_zip_property: connector.plugin.zip
+runtime_profile_property: connector.runtime.profile
+evidence_property: connector.evidence.dir
+original_test_command: mvn -B verify -Dconnector.plugin.zip=/absolute/path/source.zip -Dconnector.runtime.profile=original
+rewritten_test_command: mvn -B verify -Dconnector.plugin.zip=/absolute/path/rewritten.zip -Dconnector.runtime.profile=rewritten
+runtime_profiles:
+  original:
+    package_origin: confluent
+    connect_distribution: confluent
+    image: confluentinc/cp-kafka-connect:7.9.6
+    kafka_version: 3.9.1
+  rewritten:
+    connect_distribution: apache
+    kafka_version: 3.9.1
+    kafka_connect_version: 3.9.1
+    image: apache/kafka:3.9.1
+fixture:
+  backend: postgres:16.4
+  gateway: fixture.Gateway
+  scope: 仅适配 TLS、启动参数、JDBC 元数据查询。真实执行表写入、DDL、权限检查、事务、锁及失败注入。
+  requirements:
+  - 本地 Docker 支持只读挂载、tmpfs、pause、unpause。
+  - 构建时保留加载 JdbcSinkConfig 所需的 RE2/J 及方言 SPI。
+scenario_ids:
+- record-mapping
+- task-start
+- offset-resume
+- partition-order
+- transient-retry
+- batch-backpressure
+- add-column
+- monitoring
+- database-recovery
+- worker-restart
+- broker-resume

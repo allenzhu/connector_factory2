@@ -1,0 +1,46 @@
+schema_version: 1
+dimensions:
+- id: data_mapping
+  assessment: 查询返回 1 至 5，第 2 行保留 SQL NULL。
+  scenario_ids:
+  - record-mapping
+- id: task_assignment
+  assessment: 状态、任务数量和分区位置与期望一致。
+  scenario_ids:
+  - task-start
+- id: offset_recovery
+  assessment: 旧进度 8，恢复后进度 9，行序列保持完整。
+  scenario_ids:
+  - offset-resume
+- id: delivery_ordering
+  assessment: 首批 id 顺序为 1、2、3、4、5，最终 16 条同样按顺序写入。
+  scenario_ids:
+  - partition-order
+- id: error_retry_dlq
+  assessment: 第一次 SQLSTATE 40001，第二次写入成功，未测试 DLQ。
+  scenario_ids:
+  - transient-retry
+- id: batching_backpressure
+  assessment: 首批有双行 INSERT，锁期间积压，解锁后 6 条均按序写入。
+  scenario_ids:
+  - batch-backpressure
+- id: schema_evolution
+  assessment: DDL 及数据查询均确认 score 新增，旧 5 行保持空值。
+  scenario_ids:
+  - add-column
+- id: observability_operations
+  assessment: 已观察运行状态和通用指标，未发现插件自定义指标，见 outputs/analysis/metrics-analysis.md。
+  scenario_ids:
+  - monitoring
+- id: external_system_recovery
+  assessment: 数据库拒写和任务重试均有日志，移除约束后数据和进度均恢复。
+  scenario_ids:
+  - database-recovery
+- id: connect_worker_recovery
+  assessment: 第二个独立 worker 接管 Task 0 并落库第 9 条。
+  scenario_ids:
+  - worker-restart
+- id: kafka_recovery
+  assessment: 暂停和恢复均执行成功，检查表和 Kafka 位置一致。
+  scenario_ids:
+  - broker-resume

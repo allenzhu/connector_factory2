@@ -1,0 +1,76 @@
+$ mvn -o -B -ntp org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:check -Dcheckstyle.config.location=/Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/stages/04-optimize/attempts/optimize-0001/evidence/static/checkstyle.xml -Dcheckstyle.includeTestSourceDirectory=true -Dcheckstyle.consoleOutput=true 
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] amazon-redshift-sink-connector                                     [pom]
+[INFO] kafka-connect-aws-redshift                                         [jar]
+[INFO] distribution                                                       [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] ----------< io.automq.connect:amazon-redshift-sink-connector >----------
+[INFO] Building amazon-redshift-sink-connector 1.2.12                     [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ amazon-redshift-sink-connector ---
+[INFO] ??????????????????
+???????????????
+[INFO] You have 0 Checkstyle violations.
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-aws-redshift >------------
+[INFO] Building kafka-connect-aws-redshift 1.2.12                         [2/4]
+[INFO]   from kafka-connect-aws-redshift/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- checkstyle:3.6.0:check (default-cli) @ kafka-connect-aws-redshift ---
+[INFO] ??????????????????
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java:117:13: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java:131:13: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java:379:17: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/RecordValidator.java:42:13: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java:938:13: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java:1152:13: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/OracleDatabaseDialect.java:122:17: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java:163:13: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java:190:13: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java:458:13: ??? switch ??????????????????????????? [FallThrough]
+[ERROR] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SybaseDatabaseDialect.java:163:13: ??? switch ??????????????????????????? [FallThrough]
+???????????????
+[INFO] There are 11 errors reported by Checkstyle 9.3 with /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/stages/04-optimize/attempts/optimize-0001/evidence/static/checkstyle.xml ruleset.
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java:[117,13] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java:[131,13] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java:[379,17] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/sink/RecordValidator.java:[42,13] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java:[938,13] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java:[1152,13] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/OracleDatabaseDialect.java:[122,17] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java:[163,13] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java:[190,13] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java:[458,13] (coding) FallThrough: ? switch ?????????
+[ERROR] src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SybaseDatabaseDialect.java:[163,13] (coding) FallThrough: ? switch ?????????
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for amazon-redshift-sink-connector 1.2.12:
+[INFO] 
+[INFO] amazon-redshift-sink-connector ..................... SUCCESS [  0.588 s]
+[INFO] kafka-connect-aws-redshift ......................... FAILURE [  2.043 s]
+[INFO] distribution ....................................... SKIPPED
+[INFO] e2e-tests .......................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  2.718 s
+[INFO] Finished at: 2026-12-17T01:15:55+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-checkstyle-plugin:3.6.0:check (default-cli) on project kafka-connect-aws-redshift: You have 11 Checkstyle violations. -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :kafka-connect-aws-redshift
+
+exit_code=1

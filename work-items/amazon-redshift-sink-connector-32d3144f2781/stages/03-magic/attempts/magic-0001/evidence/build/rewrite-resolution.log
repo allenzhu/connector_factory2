@@ -1,0 +1,58 @@
+$ mvn -B -o org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork -Drewrite.configLocation=rewrite.yml -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,org.openrewrite.java.format.AutoFormat -Drewrite.activeStyles=io.automq.magic.MagicFormatting -Drewrite.checkstyleDetectionEnabled=false -Drewrite.failOnInvalidActiveRecipes=true -Drewrite.skip=false
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] amazon-redshift-sink-connector                                     [pom]
+[INFO] kafka-connect-aws-redshift                                         [jar]
+[INFO] distribution                                                       [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] ----------< io.automq.connect:amazon-redshift-sink-connector >----------
+[INFO] Building amazon-redshift-sink-connector 1.2.12                     [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ amazon-redshift-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:amazon-redshift-sink-connector:1.2.12
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-aws-redshift >------------
+[INFO] Building kafka-connect-aws-redshift 1.2.12                         [2/4]
+[INFO]   from kafka-connect-aws-redshift/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-aws-redshift ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-aws-redshift:1.2.12
+[INFO] 
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 1.2.12                                       [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for amazon-redshift-sink-connector 1.2.12:
+[INFO] 
+[INFO] amazon-redshift-sink-connector ..................... SUCCESS [  0.358 s]
+[INFO] kafka-connect-aws-redshift ......................... SUCCESS [  0.018 s]
+[INFO] distribution ....................................... FAILURE [  0.003 s]
+[INFO] e2e-tests .......................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  0.467 s
+[INFO] Finished at: 2026-12-17T01:07:15+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal on project distribution: Could not resolve dependencies for project io.automq.connect:distribution:pom:1.2.12
+[ERROR] dependency: io.automq.connect:kafka-connect-aws-redshift:jar:1.2.12 (compile)
+[ERROR] 	Cannot access aliyunmaven (https://maven.aliyun.com/repository/public) in offline mode and the artifact io.automq.connect:kafka-connect-aws-redshift:jar:1.2.12 has not been downloaded from it before.
+[ERROR] 	Cannot access confluent (https://packages.confluent.io/maven/) in offline mode and the artifact io.automq.connect:kafka-connect-aws-redshift:jar:1.2.12 has not been downloaded from it before.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/DependencyResolutionException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :distribution
+exit_code= 1

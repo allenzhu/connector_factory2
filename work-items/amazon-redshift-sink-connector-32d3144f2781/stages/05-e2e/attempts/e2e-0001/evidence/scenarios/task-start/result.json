@@ -1,0 +1,31 @@
+{
+  "scenario_id": "task-start",
+  "status": "PASSED",
+  "expected": "Connector、唯一 Task 0 为 RUNNING，提交 events-0 的 offset 5。",
+  "actual": "Connector 和唯一 Task 0 处于 RUNNING，events-0 提交位置为 5。",
+  "dimension": "task_assignment",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "将单分区 events 分配给 tasks.max=1 的 rs。"
+  ],
+  "fault_injection": [],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:19:51.286566Z task-start {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:19:54.606204Z task-start committed=5",
+    "2026-12-16T17:19:54.606374Z task-start PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/task-start-state.json",
+    "evidence/runtime/task-start-offsets.json",
+    "evidence/runtime/worker1.log",
+    "evidence/runtime/input-1.jsonl",
+    "evidence/runtime/record-mapping-rows.txt",
+    "evidence/runtime/config.json",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

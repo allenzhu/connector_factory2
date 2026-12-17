@@ -1,0 +1,152 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/validation/RedshiftConfigValidation.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/validation/RedshiftConfigValidation.java
+@@ -73,6 +73,7 @@
+         }
+     }
+ 
++    @Override
+     protected void performValidation() {
+         if (areAnyNotValid(
+             "aws.redshift.domain",
+@@ -82,39 +83,23 @@
+             "aws.redshift.password")) {
+             return;
+         }
+-        boolean isResolvable = this.validateResolvable(this);
+-        if (isResolvable) {
+-            boolean isReachable = this.validateReachable(this);
+-            if (isReachable) {
+-                Connection conn = null;
+-
+-                try {
+-                    conn = this.validateConnection();
+-                    if (conn == null
+-                        || this.areAnyNotValid(
+-                            new String[]{
+-                                "aws.redshift.user",
+-                                "aws.redshift.password",
+-                                "aws.redshift.database",
+-                                "aws.redshift.domain",
+-                                "aws.redshift.port"
+-                                })) {
+-                        return;
+-                    }
+-
+-                    String topics = (String) this.originals().get("topics");
+-                    if (topics != null) {
+-                        this.validateTopicsTables(conn, topics);
+-                    }
+-                } finally {
+-                    if (conn != null) {
+-                        try {
+-                            conn.close();
+-                        } catch (SQLException ignored) {
+-                        }
+-                    }
+-                }
+-            }
++        if (!validateResolvable(this) || !validateReachable(this)) {
++            return;
++        }
++        Connection connection;
++        try {
++            connection = createConnection();
++        } catch (SQLException failure) {
++            recordConnectionFailure(failure);
++            return;
++        }
++        try (connection) {
++            String topics = originals().get("topics");
++            if (topics != null && redshiftDatabaseDialect != null) {
++                validateTopicsTables(connection, topics);
++            }
++        } catch (SQLException failure) {
++            log.warn("Failed to close connection after validation", LogUtil.redactSensitiveData(failure));
+         }
+     }
+ 
+@@ -135,18 +120,10 @@
+                 String userName = (String) this.parsedConfig.get("aws.redshift.user");
+                 String database = (String) this.parsedConfig.get("aws.redshift.database");
+                 Set<String> schemas = new HashSet<>();
+-                nonExistingTables.forEach(
+-                    fqn -> {
+-                        String schemaName =
+-                            this.redshiftDatabaseDialect
+-                                .parseTableIdentifier(fqn)
+-                                .schemaName();
+-                        if (schemaName != null && !schemaName.isEmpty()) {
+-                            schemas.add(schemaName);
+-                            } else {
+-                            schemas.add(PUBLIC_SCHEMA_NAME);
+-                            }
+-                        });
++                for (String tableName : nonExistingTables) {
++                    String schema = redshiftDatabaseDialect.parseTableIdentifier(tableName).schemaName();
++                    schemas.add(schema == null || schema.isEmpty() ? PUBLIC_SCHEMA_NAME : schema);
++                }
+ 
+                 for (String schema : schemas) {
+                     this.validateUserCanCreateTables(this, conn, userName, schema, database);
+@@ -164,26 +141,17 @@
+                         this, conn, existingTableName, autoEvolveEnabled));
+     }
+ 
+-    private Connection validateConnection() {
+-        try {
+-            return this.createConnection();
+-        } catch (SQLException failure) {
+-            if (INVALID_AUTH_SPEC_STATE_CODE.equals(failure.getSQLState())) {
+-                this.recordErrors(
+-                    INVALID_REDSHIFT_CREDENTIALS_MSG,
+-                    new String[]{"aws.redshift.user", "aws.redshift.password"});
+-            } else if (DATABASE_DOESNT_EXIST_CODE.equals(failure.getSQLState())) {
+-                this.recordError(INVALID_DATABASE_NAME_MSG, "aws.redshift.database");
+-            } else {
+-                this.recordErrors(
+-                    String.format(
+-                        UNKNOWN_CONNECTION_ERROR_TEMPLATE,
+-                        failure.getSQLState(),
+-                        failure.getErrorCode()),
+-                    new String[0]);
+-            }
+-
+-            return null;
++    void recordConnectionFailure(SQLException failure) {
++        SQLException safe = LogUtil.redactSensitiveData(failure);
++        log.warn("Redshift connection validation failed", safe);
++        if (INVALID_AUTH_SPEC_STATE_CODE.equals(safe.getSQLState())) {
++            recordErrors(INVALID_REDSHIFT_CREDENTIALS_MSG, "aws.redshift.user", "aws.redshift.password");
++        } else if (DATABASE_DOESNT_EXIST_CODE.equals(safe.getSQLState())) {
++            recordError(INVALID_DATABASE_NAME_MSG, "aws.redshift.database");
++        } else {
++            recordError(
++                String.format(UNKNOWN_CONNECTION_ERROR_TEMPLATE, safe.getSQLState(), safe.getErrorCode()),
++                "aws.redshift.domain");
+         }
+     }
+ 
+@@ -340,16 +308,13 @@
+ 
+     private List<String> nonExistingTables(Connection conn, List<String> tableNames) {
+         List<String> result = new ArrayList<>();
+-        tableNames.stream()
+-            .forEach(
+-                tableName -> {
+-                    try (Statement statement = conn.createStatement()) {
+-                        statement.executeQuery(
+-                            "SELECT NULL FROM " + tableName + " WHERE 0 = 1");
+-                        } catch (SQLException ignored) {
+-                        result.add(tableName);
+-                        }
+-                    });
++        for (String tableName : tableNames) {
++            try (Statement statement = conn.createStatement()) {
++                statement.executeQuery("SELECT NULL FROM " + tableName + " WHERE 0 = 1");
++            } catch (SQLException ignored) {
++                result.add(tableName);
++            }
++        }
+         return result;
+     }
+ 

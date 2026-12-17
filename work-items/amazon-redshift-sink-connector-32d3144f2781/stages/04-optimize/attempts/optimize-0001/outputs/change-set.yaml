@@ -1,0 +1,94 @@
+schema_version: 1
+before_project_fingerprint: c1ffef54de0e8de40ef7d653230c9256a0fc40b3e8fea2f6cb6f542a7f0266ed
+after_project_fingerprint: 017bda1b7e9c8e24b66adf11ed3a5e22c5e1a789980fb0947962acd0e10012cb
+changes:
+- path: e2e-tests/pom.xml
+  action: modified
+  rationale: 在测试模块固定既有解析版本 Jackson annotations 2.18.2 和 SLF4J 1.7.36，消除三条传递依赖冲突。
+  issue_ids: []
+  evidence:
+  - evidence/changes/pom.xml.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialects.java
+  action: modified
+  rationale: 使用标准 ServiceLoader 加载方言，移除废弃的 AccessController 与模糊异常处理，避免输出 JDBC URL 参数。
+  issue_ids: []
+  evidence:
+  - evidence/changes/DatabaseDialects.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java
+  action: modified
+  rationale: 脱敏连接及元数据异常，在 NUMERIC 映射和读取分支说明需要 DECIMAL 兜底的条件。
+  issue_ids: []
+  evidence:
+  - evidence/changes/GenericDatabaseDialect.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/OracleDatabaseDialect.java
+  action: modified
+  rationale: 非 BLOB 字节绑定显式转入父类通用实现，保留现有分支行为。
+  issue_ids: []
+  evidence:
+  - evidence/changes/OracleDatabaseDialect.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java
+  action: modified
+  rationale: 移除预编译语句日志中的 SQL 文本，脱敏元数据异常，明确数组和对象类型的回退路径。
+  issue_ids: []
+  evidence:
+  - evidence/changes/PostgreSqlDatabaseDialect.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SybaseDatabaseDialect.java
+  action: modified
+  rationale: 将 INT8 数值特例与父类默认绑定分开，避免隐式穿透分支。
+  issue_ids: []
+  evidence:
+  - evidence/changes/SybaseDatabaseDialect.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/DbStructure.java
+  action: modified
+  rationale: 从日志移除 ALTER SQL 和可能含默认值的载荷，保留刷新表定义失败的附带异常，保护最终 DDL 错误。
+  issue_ids: []
+  evidence:
+  - evidence/changes/DbStructure.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcSinkTask.java
+  action: modified
+  rationale: 重试耗尽日志以脱敏异常作为最后一个参数，保留 SQLState 和供应商错误码并避免重复拼接。
+  issue_ids: []
+  evidence:
+  - evidence/changes/JdbcSinkTask.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/RecordValidator.java
+  action: modified
+  rationale: 明确主键模式校验分支的结束位置，保留键和值的约束。
+  issue_ids: []
+  evidence:
+  - evidence/changes/RecordValidator.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java
+  action: modified
+  rationale: 将无操作的 switch 分支简化为按引号策略选择追加，保留标识符输出。
+  issue_ids: []
+  evidence:
+  - evidence/changes/ExpressionBuilder.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/LogUtil.java
+  action: modified
+  rationale: 保留脱敏前的嵌套、附带和 JDBC 后继异常堆栈，处理共享原因与循环引用，过滤异常文本及不合法的 SQLState。
+  issue_ids: []
+  evidence:
+  - evidence/changes/LogUtil.java.diff
+- path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/validation/RedshiftConfigValidation.java
+  action: modified
+  rationale: 未分类连接失败原先因参数列表为空被丢弃，现关联到连接端点。保留认证和数据库分类，关闭连接故障只记脱敏堆栈。
+  issue_ids: []
+  evidence:
+  - evidence/changes/RedshiftConfigValidation.java.diff
+- path: kafka-connect-aws-redshift/src/test/java/io/automq/connect/aws/redshift/jdbc/dialect/DialectBehaviorTest.java
+  action: added
+  rationale: 增加表名引用及诊断字符串不含 URL 参数的回归检查。
+  issue_ids: []
+  evidence:
+  - evidence/changes/DialectBehaviorTest.java.diff
+- path: kafka-connect-aws-redshift/src/test/java/io/automq/connect/aws/redshift/jdbc/util/LogUtilTest.java
+  action: added
+  rationale: 覆盖嵌套及附带异常、共享根因、环、独立 JDBC 异常链、更新计数和敏感值过滤。
+  issue_ids: []
+  evidence:
+  - evidence/changes/LogUtilTest.java.diff
+- path: kafka-connect-aws-redshift/src/test/java/io/automq/connect/aws/redshift/validation/RedshiftConfigValidationTest.java
+  action: added
+  rationale: 验证未知 SQL 故障标记端点错误，认证错误仍映射到用户和密码。
+  issue_ids: []
+  evidence:
+  - evidence/changes/RedshiftConfigValidationTest.java.diff

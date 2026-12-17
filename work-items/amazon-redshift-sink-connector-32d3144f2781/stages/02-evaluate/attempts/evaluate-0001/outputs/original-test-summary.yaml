@@ -1,0 +1,27 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 原包 1.2.12 在 Confluent Connect 7.9.6 上完成 11 项本地场景验证，16 行有序写入并提交 offset 16。
+source_zip_sha256: 32d3144f2781d8bec3e016a73b961312297cf3c96800a5912de0b1d0281255dc
+test_command: mvn -o -B verify -Dconnector.plugin.zip=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-5micd_zy/source.zip
+  -Dconnector.runtime.profile=original -DargLine=-Djava.io.tmpdir=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-evaluate-evaluate-0001-5micd_zy
+  -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/stages/02-evaluate/attempts/evaluate-0001/evidence/run7
+runtime:
+  profile: original
+  package_origin: confluent
+  connect_distribution: confluent
+  image: confluentinc/cp-kafka-connect:7.9.6
+  kafka_version: 3.9.1
+  evidence:
+  - evidence/environment/runtime.txt
+  - evidence/run7/version.json
+  - evidence/run7/timeline.log
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  BASELINE_PASSED: 11
+  NOT_APPLICABLE: 0
+  ORIGINAL_FAILED: 0
+  BLOCKED: 0
+issues: []

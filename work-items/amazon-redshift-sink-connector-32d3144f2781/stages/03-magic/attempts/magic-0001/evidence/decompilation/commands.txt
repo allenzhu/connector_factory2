@@ -1,0 +1,10 @@
+JDK 17.0.14 与 Maven 3.9.9。以下相对路径从临时 runtime 开始，lib 对应原始 ZIP 的 lib 目录，j 对应其中的 kafka-connect-aws-redshift-1.2.12.jar。
+jar tf "$j"
+jdeps -verbose:class --multi-release 17 --class-path "$lib/*" "$j"
+javap -classpath "$lib/*" -c -p io.confluent.connect.aws.redshift.{RedshiftSinkConnector,RedshiftSinkTask,RedshiftSinkConnectorConfig}
+java -jar ~/.m2/repository/org/benf/cfr/0.152/cfr-0.152.jar "$j" --extraclasspath "$lib/*:$HOME/.m2/repository/org/apache/kafka/connect-api/3.9.1/connect-api-3.9.1.jar:$HOME/.m2/repository/org/apache/kafka/kafka-clients/3.9.1/kafka-clients-3.9.1.jar" --outputdir cfr
+java -jar vineflower.jar --thread-count=4 --indent-string='    ' --log-level=WARN "$j" vf
+java -jar vineflower.jar --thread-count=3 --indent-string='    ' --log-level=WARN "$lib/connect-utils-0.4.0.jar" utils
+CFR 0.152 在校验器和通用方言的部分控制流上报告还原错误。改由 Vineflower 1.11.1 全量解析主包和共用工具包，WARN 级别无输出。初始化元数据、字节码和 Maven 编译用于交叉核实。主包 83 个顶层 class 包括 1 个仅声明包名的 package-info，保留 82 个实现文件。工具包只实现 ConfigKeys、Version、ConfigValidation、ConfigValidationResult 及使用到的嵌套类型。未复刻未调用的 API、空包声明和许可集成。
+工具来源 https://repo.maven.apache.org/maven2/org/vineflower/vineflower/1.11.1/vineflower-1.11.1.jar
+a615d07ddbbcd489369674f40e42df639c32be95410890b38f173d5c1e2ea39c  /var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-magic-magic-0001-ialoupzz/vineflower.jar

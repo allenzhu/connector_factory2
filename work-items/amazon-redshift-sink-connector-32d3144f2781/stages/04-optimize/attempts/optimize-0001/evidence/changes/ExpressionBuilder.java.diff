@@ -1,0 +1,51 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java
+@@ -111,13 +111,10 @@
+     }
+ 
+     protected ExpressionBuilder appendLeadingQuote(QuoteMethod method) {
+-        switch (method) {
+-            case ALWAYS:
+-                this.sb.append(this.rules.leadingQuoteString());
+-            case NEVER:
+-            default:
+-                return this;
+-        }
++        if (method == QuoteMethod.ALWAYS) {
++            sb.append(rules.leadingQuoteString());
++        }
++        return this;
+     }
+ 
+     public ExpressionBuilder appendTrailingQuote() {
+@@ -125,13 +122,10 @@
+     }
+ 
+     protected ExpressionBuilder appendTrailingQuote(QuoteMethod method) {
+-        switch (method) {
+-            case ALWAYS:
+-                this.sb.append(this.rules.trailingQuoteString());
+-            case NEVER:
+-            default:
+-                return this;
+-        }
++        if (method == QuoteMethod.ALWAYS) {
++            sb.append(rules.trailingQuoteString());
++        }
++        return this;
+     }
+ 
+     public ExpressionBuilder appendStringQuote() {
+@@ -373,10 +367,8 @@
+         void appendTo(ExpressionBuilder builder, boolean quoted);
+ 
+         default void appendTo(ExpressionBuilder builder, QuoteMethod useQuotes) {
+-            switch (useQuotes) {
+-                case ALWAYS:
+-                    this.appendTo(builder, true);
+-                case NEVER:
++            if (useQuotes == QuoteMethod.ALWAYS) {
++                appendTo(builder, true);
+             }
+         }
+     }

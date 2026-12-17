@@ -1,0 +1,21 @@
+schema_version: 1
+package_origin:
+  type: confluent
+  rationale: Confluent Hub 的 confluentinc 发布归档，插件描述 owner 为 Confluent, Inc.，主 JAR 的实现厂商、Maven 坐标和版本 1.2.12
+    一致。
+  evidence:
+  - evidence/static/manifest.json
+  - evidence/static/inventory.json
+  - evidence/source-verification.yaml
+connectors:
+- class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  type: sink
+  task_class: io.confluent.connect.aws.redshift.RedshiftSinkTask
+  discovery:
+    mechanisms:
+    - reflection_scan
+    evidence:
+    - evidence/static/archives.txt
+    - evidence/static/bytecode.txt
+    - evidence/run5/plugins.json
+    - evidence/run5/worker1.log

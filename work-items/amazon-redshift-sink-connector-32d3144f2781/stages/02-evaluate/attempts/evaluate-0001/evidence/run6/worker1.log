@@ -1,0 +1,284 @@
+Gateway ready
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/share/java/kafka/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/share/java/kafka-serde-tools/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+[2026-12-16 16:58:00,535] WARN One or more plugins are missing ServiceLoader manifests may not be usable with plugin.discovery=service_load: [
+classpath	io.confluent.connect.avro.AvroConverter	converter	undefined
+file:/plugins/confluentinc-kafka-connect-aws-redshift-1.2.12/	io.confluent.connect.aws.redshift.RedshiftSinkConnector	sink	1.2.12
+classpath	io.confluent.connect.json.JsonSchemaConverter	converter	undefined
+classpath	io.confluent.connect.protobuf.ProtobufConverter	converter	undefined
+]
+Read the documentation at https://kafka.apache.org/documentation.html#connect_plugindiscovery for instructions on migrating your plugins to take advantage of the performance improvements of service_load mode. To silence this warning, set plugin.discovery=only_scan in the worker config. (org.apache.kafka.connect.runtime.isolation.Plugins)
+[2026-12-16 16:58:00,962] INFO Worker starting (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:01,131] INFO Worker started (org.apache.kafka.connect.runtime.Worker)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:58:03,290] INFO Creating connector rs of type io.confluent.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:03,298] INFO Instantiated connector rs with version 1.2.12 of type class io.confluent.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:03,299] INFO Finished creating connector rs (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:04,653] INFO Creating task rs-0 (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:04,657] INFO Instantiated task rs-0 with version 1.2.12 of type io.confluent.connect.aws.redshift.RedshiftSinkTask (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:04,659] INFO Set up the key converter class org.apache.kafka.connect.storage.StringConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:04,660] INFO Set up the value converter class org.apache.kafka.connect.json.JsonConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:04,660] INFO Set up the header converter class org.apache.kafka.connect.storage.SimpleHeaderConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:04,663] INFO Initializing: org.apache.kafka.connect.runtime.TransformationChain{} (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:58:04,680] INFO WorkerSinkTask{id=rs-0} Sink task finished initialization and start (org.apache.kafka.connect.runtime.WorkerSinkTask)
+[2026-12-16 16:58:04,681] INFO WorkerSinkTask{id=rs-0} Executing sink task (org.apache.kafka.connect.runtime.WorkerSinkTask)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Resolving JDBC columns via local_catalog
+Resolving JDBC columns via local_catalog
+[2026-12-16 16:58:13,190] ERROR Error during write operation. Attempting rollback. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+java.sql.BatchUpdateException: Batch entry 0 /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES (('7'::int4),('event-7'),('70'::int4)) was aborted: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE  Call getNextException to see other errors in the batch.
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:198)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:188)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:86)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: com.amazon.redshift.util.RedshiftException: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+[2026-12-16 16:58:13,236] WARN Write of 1 records failed, remainingRetries=5 (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+java.sql.BatchUpdateException: Batch entry 0 /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES (('7'::int4),('event-7'),('70'::int4)) was aborted: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE  Call getNextException to see other errors in the batch.
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:198)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:188)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:86)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: com.amazon.redshift.util.RedshiftException: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+[2026-12-16 16:58:13,242] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+java.sql.BatchUpdateException: Batch entry 0 /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES (('7'::int4),('event-7'),('70'::int4)) was aborted: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE  Call getNextException to see other errors in the batch.
+com.amazon.redshift.util.RedshiftException: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE
+com.amazon.redshift.util.RedshiftException: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:115)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+java.sql.BatchUpdateException: Batch entry 0 /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES (('7'::int4),('event-7'),('70'::int4)) was aborted: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE  Call getNextException to see other errors in the batch.
+com.amazon.redshift.util.RedshiftException: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE
+com.amazon.redshift.util.RedshiftException: ERROR: injected write failure
+  Where: PL/pgSQL function inject_retry() line 5 at RAISE
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Resolving JDBC columns via local_catalog
+[2026-12-16 16:58:16,644] ERROR Error during write operation. Attempting rollback. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+java.sql.BatchUpdateException: Batch entry 0 /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES (('8'::int4),('event-8'),('80'::int4)) was aborted: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).  Call getNextException to see other errors in the batch.
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:198)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:188)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:86)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: com.amazon.redshift.util.RedshiftException: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+[2026-12-16 16:58:16,687] WARN Write of 1 records failed, remainingRetries=5 (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+java.sql.BatchUpdateException: Batch entry 0 /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES (('8'::int4),('event-8'),('80'::int4)) was aborted: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).  Call getNextException to see other errors in the batch.
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:198)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:188)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:86)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: com.amazon.redshift.util.RedshiftException: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+[2026-12-16 16:58:16,698] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+java.sql.BatchUpdateException: Batch entry 0 /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES (('8'::int4),('event-8'),('80'::int4)) was aborted: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).  Call getNextException to see other errors in the batch.
+com.amazon.redshift.util.RedshiftException: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).
+com.amazon.redshift.util.RedshiftException: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:115)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+java.sql.BatchUpdateException: Batch entry 0 /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES (('8'::int4),('event-8'),('80'::int4)) was aborted: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).  Call getNextException to see other errors in the batch.
+com.amazon.redshift.util.RedshiftException: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).
+com.amazon.redshift.util.RedshiftException: ERROR: new row for relation "events" violates check constraint "pause_writes"
+  Detail: Failing row contains (9, 8, event-8, 80).
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Resolving JDBC columns via local_catalog

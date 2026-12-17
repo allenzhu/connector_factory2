@@ -1,0 +1,119 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java
+@@ -7,6 +7,7 @@
+ import io.automq.connect.aws.redshift.jdbc.util.ColumnId;
+ import io.automq.connect.aws.redshift.jdbc.util.ExpressionBuilder;
+ import io.automq.connect.aws.redshift.jdbc.util.IdentifierRules;
++import io.automq.connect.aws.redshift.jdbc.util.LogUtil;
+ import io.automq.connect.aws.redshift.jdbc.util.QuoteMethod;
+ import io.automq.connect.aws.redshift.jdbc.util.TableDefinition;
+ import io.automq.connect.aws.redshift.jdbc.util.TableId;
+@@ -87,7 +88,7 @@
+                 result = Integer.MAX_VALUE;
+             }
+         } catch (SQLException failure) {
+-            log.warn(warningMessage, failure);
++            log.warn(warningMessage, LogUtil.redactSensitiveData(failure));
+             result = Integer.MAX_VALUE;
+         }
+ 
+@@ -121,7 +122,7 @@
+     @Override
+     protected void initializePreparedStatement(PreparedStatement stmt) throws SQLException {
+         super.initializePreparedStatement(stmt);
+-        log.trace("Initializing PreparedStatement fetch direction to FETCH_FORWARD for '{}'", stmt);
++        log.trace("Initializing prepared statement fetch direction to FETCH_FORWARD");
+         stmt.setFetchDirection(1000);
+     }
+ 
+@@ -159,9 +160,9 @@
+                             : Schema.STRING_SCHEMA);
+                     return fieldName;
+                 }
+-            default:
+-                return super.addFieldToSchema(columnDefn, builder);
+-        }
++                break;
++        }
++        return super.addFieldToSchema(columnDefn, builder);
+     }
+ 
+     @Override
+@@ -186,9 +187,9 @@
+                 } else if (UUID.class.getName().equals(columnDefn.classNameForType())) {
+                     return rs -> rs.getString(col);
+                 }
+-            default:
+-                return super.columnConverterFor(mapping, defn, col, isJdbc4);
+-        }
++                break;
++        }
++        return super.columnConverterFor(mapping, defn, col, isJdbc4);
+     }
+ 
+     protected boolean isJsonType(ColumnDefinition columnDefn) {
+@@ -406,7 +407,6 @@
+         switch (schema.type()) {
+             case ARRAY:
+                 Class<?> valueClass = value.getClass();
+-                Object newValue = null;
+                 Collection<?> valueCollection;
+                 if (Collection.class.isAssignableFrom(valueClass)) {
+                     valueCollection = (Collection<?>) value;
+@@ -421,42 +421,25 @@
+                     valueCollection = Arrays.asList((Object[]) value);
+                 }
+ 
+-                switch (schema.valueSchema().type()) {
+-                    case INT8:
+-                    newValue =
+-                        valueCollection.stream()
+-                            .map(o -> ((Byte) o).shortValue())
+-                            .toArray(Short[]::new);
+-                    break;
+-                    case INT16:
+-                    newValue = valueCollection.toArray(new Short[0]);
+-                    break;
+-                    case INT32:
+-                    newValue = valueCollection.toArray(new Integer[0]);
+-                    break;
+-                    case INT64:
+-                    newValue = valueCollection.toArray(new Long[0]);
+-                    break;
+-                    case FLOAT32:
+-                    newValue = valueCollection.toArray(new Float[0]);
+-                    break;
+-                    case FLOAT64:
+-                    newValue = valueCollection.toArray(new Double[0]);
+-                    break;
+-                    case BOOLEAN:
+-                    newValue = valueCollection.toArray(new Boolean[0]);
+-                    break;
+-                    case STRING:
+-                    newValue = valueCollection.toArray(new String[0]);
+-                }
++                Object newValue = switch (schema.valueSchema().type()) {
++                    case INT8 -> valueCollection.stream().map(o -> ((Byte) o).shortValue()).toArray(Short[]::new);
++                    case INT16 -> valueCollection.toArray(Short[]::new);
++                    case INT32 -> valueCollection.toArray(Integer[]::new);
++                    case INT64 -> valueCollection.toArray(Long[]::new);
++                    case FLOAT32 -> valueCollection.toArray(Float[]::new);
++                    case FLOAT64 -> valueCollection.toArray(Double[]::new);
++                    case BOOLEAN -> valueCollection.toArray(Boolean[]::new);
++                    case STRING -> valueCollection.toArray(String[]::new);
++                    default -> null;
++                };
+ 
+                 if (newValue != null) {
+                     statement.setObject(index, newValue, 2003);
+                     return true;
+                 }
+-            default:
+-                return super.maybeBindPrimitive(statement, index, schema, value, fieldName);
+-        }
++                break;
++        }
++        return super.maybeBindPrimitive(statement, index, schema, value, fieldName);
+     }
+ 
+     protected ExpressionBuilder.Transform<ColumnId> columnNamesWithValueVariables(

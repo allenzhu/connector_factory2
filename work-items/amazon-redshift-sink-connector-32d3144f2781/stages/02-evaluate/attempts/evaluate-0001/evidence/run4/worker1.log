@@ -1,0 +1,144 @@
+Gateway ready
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/share/java/kafka/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/share/java/kafka-serde-tools/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+[2026-12-16 16:56:14,444] WARN One or more plugins are missing ServiceLoader manifests may not be usable with plugin.discovery=service_load: [
+classpath	io.confluent.connect.avro.AvroConverter	converter	undefined
+file:/plugins/confluentinc-kafka-connect-aws-redshift-1.2.12/	io.confluent.connect.aws.redshift.RedshiftSinkConnector	sink	1.2.12
+classpath	io.confluent.connect.json.JsonSchemaConverter	converter	undefined
+classpath	io.confluent.connect.protobuf.ProtobufConverter	converter	undefined
+]
+Read the documentation at https://kafka.apache.org/documentation.html#connect_plugindiscovery for instructions on migrating your plugins to take advantage of the performance improvements of service_load mode. To silence this warning, set plugin.discovery=only_scan in the worker config. (org.apache.kafka.connect.runtime.isolation.Plugins)
+[2026-12-16 16:56:14,768] INFO Worker starting (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:14,928] INFO Worker started (org.apache.kafka.connect.runtime.Worker)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:56:17,561] INFO Creating connector rs of type io.confluent.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:17,564] INFO Instantiated connector rs with version 1.2.12 of type class io.confluent.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:17,565] INFO Finished creating connector rs (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:17,686] ERROR WorkerConnector{id=rs} Error while starting connector (org.apache.kafka.connect.runtime.WorkerConnector)
+java.lang.NoClassDefFoundError: io/confluent/serializers/ProtoSerde
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at java.base/java.lang.ClassLoader.defineClass(Unknown Source)
+	at java.base/java.security.SecureClassLoader.defineClass(Unknown Source)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(Unknown Source)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(Unknown Source)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(Unknown Source)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(Unknown Source)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(Unknown Source)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	at io.confluent.license.LicenseStore.setupAndCreateKafkaBasedLog(LicenseStore.java:261)
+	at io.confluent.license.LicenseStore.<init>(LicenseStore.java:202)
+	at io.confluent.license.LicenseStore.<init>(LicenseStore.java:160)
+	at io.confluent.license.LicenseStore.<init>(LicenseStore.java:133)
+	at io.confluent.license.LicenseStore.<init>(LicenseStore.java:119)
+	at io.confluent.license.LicenseManager.<init>(LicenseManager.java:188)
+	at io.confluent.license.LicenseManager.<init>(LicenseManager.java:172)
+	at io.confluent.connect.utils.licensing.ConnectLicenseManager$Builder.lambda$build$0(ConnectLicenseManager.java:210)
+	at io.confluent.connect.utils.licensing.ConnectLicenseManager.registerOrValidateLicense(ConnectLicenseManager.java:255)
+	at io.confluent.connect.aws.redshift.RedshiftSinkConnector.doStart(RedshiftSinkConnector.java:52)
+	at io.confluent.connect.aws.redshift.RedshiftSinkConnector.start(RedshiftSinkConnector.java:44)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doStart(WorkerConnector.java:216)
+	at org.apache.kafka.connect.runtime.WorkerConnector.start(WorkerConnector.java:245)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:404)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:385)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doRun(WorkerConnector.java:165)
+	at org.apache.kafka.connect.runtime.WorkerConnector.run(WorkerConnector.java:125)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.lang.ClassNotFoundException: io.confluent.serializers.ProtoSerde
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(Unknown Source)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(Unknown Source)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	... 32 more
+[2026-12-16 16:56:17,695] ERROR [Worker clientId=connect-worker:8083, groupId=redshift-workers] Failed to start connector 'rs' (org.apache.kafka.connect.runtime.distributed.DistributedHerder)
+org.apache.kafka.connect.errors.ConnectException: Failed to start connector: rs
+	at org.apache.kafka.connect.runtime.distributed.DistributedHerder.lambda$startConnector$43(DistributedHerder.java:2105)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:388)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doRun(WorkerConnector.java:165)
+	at org.apache.kafka.connect.runtime.WorkerConnector.run(WorkerConnector.java:125)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.kafka.connect.errors.ConnectException: Failed to transition connector rs to state STARTED
+	... 9 more
+Caused by: java.lang.NoClassDefFoundError: io/confluent/serializers/ProtoSerde
+	at java.base/java.lang.ClassLoader.defineClass1(Native Method)
+	at java.base/java.lang.ClassLoader.defineClass(Unknown Source)
+	at java.base/java.security.SecureClassLoader.defineClass(Unknown Source)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(Unknown Source)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(Unknown Source)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(Unknown Source)
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(Unknown Source)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(Unknown Source)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	at io.confluent.license.LicenseStore.setupAndCreateKafkaBasedLog(LicenseStore.java:261)
+	at io.confluent.license.LicenseStore.<init>(LicenseStore.java:202)
+	at io.confluent.license.LicenseStore.<init>(LicenseStore.java:160)
+	at io.confluent.license.LicenseStore.<init>(LicenseStore.java:133)
+	at io.confluent.license.LicenseStore.<init>(LicenseStore.java:119)
+	at io.confluent.license.LicenseManager.<init>(LicenseManager.java:188)
+	at io.confluent.license.LicenseManager.<init>(LicenseManager.java:172)
+	at io.confluent.connect.utils.licensing.ConnectLicenseManager$Builder.lambda$build$0(ConnectLicenseManager.java:210)
+	at io.confluent.connect.utils.licensing.ConnectLicenseManager.registerOrValidateLicense(ConnectLicenseManager.java:255)
+	at io.confluent.connect.aws.redshift.RedshiftSinkConnector.doStart(RedshiftSinkConnector.java:52)
+	at io.confluent.connect.aws.redshift.RedshiftSinkConnector.start(RedshiftSinkConnector.java:44)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doStart(WorkerConnector.java:216)
+	at org.apache.kafka.connect.runtime.WorkerConnector.start(WorkerConnector.java:245)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:404)
+	at org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:385)
+	... 8 more
+Caused by: java.lang.ClassNotFoundException: io.confluent.serializers.ProtoSerde
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(Unknown Source)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(Unknown Source)
+	at java.base/java.lang.ClassLoader.loadClass(Unknown Source)
+	... 32 more

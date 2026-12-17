@@ -1,0 +1,208 @@
+$ mvn -o -B -ntp clean verify org.apache.maven.plugins:maven-dependency-plugin:3.8.1:tree -Dverbose org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Denforcer.rules=dependencyConvergence 
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] amazon-redshift-sink-connector                                     [pom]
+[INFO] kafka-connect-aws-redshift                                         [jar]
+[INFO] distribution                                                       [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] ----------< io.automq.connect:amazon-redshift-sink-connector >----------
+[INFO] Building amazon-redshift-sink-connector 1.2.12                     [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ amazon-redshift-sink-connector ---
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ amazon-redshift-sink-connector ---
+[INFO] io.automq.connect:amazon-redshift-sink-connector:pom:1.2.12
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ amazon-redshift-sink-connector ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-aws-redshift >------------
+[INFO] Building kafka-connect-aws-redshift 1.2.12                         [2/4]
+[INFO]   from kafka-connect-aws-redshift/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ kafka-connect-aws-redshift ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ kafka-connect-aws-redshift ---
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ kafka-connect-aws-redshift ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 86 source files with javac [debug release 17] to target/classes
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java: /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java?????????? API?
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java: ??????, ??? -Xlint:deprecation ?????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java: ?????????????????????
+[INFO] /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java: ??????, ??? -Xlint:unchecked ?????
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ kafka-connect-aws-redshift ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ kafka-connect-aws-redshift ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.0:test (default-test) @ kafka-connect-aws-redshift ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running io.automq.connect.aws.redshift.jdbc.util.LogUtilTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in io.automq.connect.aws.redshift.jdbc.util.LogUtilTest
+[INFO] Running io.automq.connect.aws.redshift.RedshiftSinkConnectorTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.118 s -- in io.automq.connect.aws.redshift.RedshiftSinkConnectorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ kafka-connect-aws-redshift ---
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/target/kafka-connect-aws-redshift-1.2.12.jar
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ kafka-connect-aws-redshift ---
+[INFO] io.automq.connect:kafka-connect-aws-redshift:jar:1.2.12
+[INFO] +- org.apache.kafka:connect-api:jar:3.9.1:provided
+[INFO] |  +- (org.apache.kafka:kafka-clients:jar:3.9.1:provided - omitted for duplicate)
+[INFO] |  +- (org.slf4j:slf4j-api:jar:1.7.36:provided - omitted for duplicate)
+[INFO] |  \- javax.ws.rs:javax.ws.rs-api:jar:2.1.1:provided
+[INFO] +- org.apache.kafka:kafka-clients:jar:3.9.1:provided (scope not updated to provided)
+[INFO] |  +- com.github.luben:zstd-jni:jar:1.5.6-4:provided
+[INFO] |  +- org.lz4:lz4-java:jar:1.8.0:provided
+[INFO] |  +- org.xerial.snappy:snappy-java:jar:1.1.10.5:provided
+[INFO] |  \- (org.slf4j:slf4j-api:jar:1.7.36:provided - omitted for duplicate)
+[INFO] +- org.slf4j:slf4j-api:jar:1.7.36:provided (scope not updated to provided)
+[INFO] +- com.oracle.database.jdbc:ojdbc8:jar:19.7.0.0:provided
+[INFO] +- com.google.re2j:re2j:jar:1.7:compile
+[INFO] +- com.amazon.redshift:redshift-jdbc42:jar:2.2.2:runtime
+[INFO] \- org.junit.jupiter:junit-jupiter:jar:5.11.0:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-api:jar:5.11.0:test
+[INFO]    |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO]    |  +- org.junit.platform:junit-platform-commons:jar:1.11.0:test
+[INFO]    |  |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO]    |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO]    +- org.junit.jupiter:junit-jupiter-params:jar:5.11.0:test
+[INFO]    |  +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.0:test - omitted for duplicate)
+[INFO]    |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO]    \- org.junit.jupiter:junit-jupiter-engine:jar:5.11.0:test
+[INFO]       +- org.junit.platform:junit-platform-engine:jar:1.11.0:test
+[INFO]       |  +- (org.opentest4j:opentest4j:jar:1.3.0:test - omitted for duplicate)
+[INFO]       |  +- (org.junit.platform:junit-platform-commons:jar:1.11.0:test - omitted for duplicate)
+[INFO]       |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO]       +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.0:test - omitted for duplicate)
+[INFO]       \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ kafka-connect-aws-redshift ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 1.2.12                                       [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ distribution ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/distribution/target
+[INFO] 
+[INFO] --- assembly:3.7.1:single (plugin-zip) @ distribution ---
+[INFO] Reading assembly descriptor: plugin.xml
+[INFO] Building zip: /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/distribution/target/amazon-redshift-sink-connector-1.2.12.zip
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ distribution ---
+[INFO] io.automq.connect:distribution:pom:1.2.12
+[INFO] \- io.automq.connect:kafka-connect-aws-redshift:jar:1.2.12:compile
+[INFO]    +- com.google.re2j:re2j:jar:1.7:compile
+[INFO]    \- com.amazon.redshift:redshift-jdbc42:jar:2.2.2:runtime
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ distribution ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] 
+[INFO] --------------------< io.automq.connect:e2e-tests >---------------------
+[INFO] Building e2e-tests 1.2.12                                          [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ e2e-tests ---
+[INFO] Deleting /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/e2e-tests/target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ e2e-tests ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ e2e-tests ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ e2e-tests ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ e2e-tests ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.0:test (default-test) @ e2e-tests ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ e2e-tests ---
+[WARNING] JAR will be empty - no content was marked for inclusion!
+[INFO] Building jar: /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/e2e-tests/target/e2e-tests-1.2.12.jar
+[INFO] 
+[INFO] --- dependency:3.8.1:tree (default-cli) @ e2e-tests ---
+[INFO] io.automq.connect:e2e-tests:jar:1.2.12
+[INFO] +- org.junit.jupiter:junit-jupiter:jar:5.11.0:test
+[INFO] |  +- org.junit.jupiter:junit-jupiter-api:jar:5.11.0:test
+[INFO] |  |  +- org.opentest4j:opentest4j:jar:1.3.0:test
+[INFO] |  |  +- org.junit.platform:junit-platform-commons:jar:1.11.0:test
+[INFO] |  |  |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |  |  \- org.apiguardian:apiguardian-api:jar:1.1.2:test
+[INFO] |  +- org.junit.jupiter:junit-jupiter-params:jar:5.11.0:test
+[INFO] |  |  +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.0:test - omitted for duplicate)
+[INFO] |  |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |  \- org.junit.jupiter:junit-jupiter-engine:jar:5.11.0:test
+[INFO] |     +- org.junit.platform:junit-platform-engine:jar:1.11.0:test
+[INFO] |     |  +- (org.opentest4j:opentest4j:jar:1.3.0:test - omitted for duplicate)
+[INFO] |     |  +- (org.junit.platform:junit-platform-commons:jar:1.11.0:test - omitted for duplicate)
+[INFO] |     |  \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] |     +- (org.junit.jupiter:junit-jupiter-api:jar:5.11.0:test - omitted for duplicate)
+[INFO] |     \- (org.apiguardian:apiguardian-api:jar:1.1.2:test - omitted for duplicate)
+[INFO] +- org.testcontainers:testcontainers:jar:1.21.4:test
+[INFO] |  +- junit:junit:jar:4.13.2:test
+[INFO] |  |  \- org.hamcrest:hamcrest-core:jar:1.3:test
+[INFO] |  +- org.slf4j:slf4j-api:jar:1.7.36:test (version managed from 1.7.36)
+[INFO] |  +- org.apache.commons:commons-compress:jar:1.24.0:test
+[INFO] |  +- org.rnorth.duct-tape:duct-tape:jar:1.0.8:test
+[INFO] |  |  \- org.jetbrains:annotations:jar:17.0.0:test
+[INFO] |  +- com.github.docker-java:docker-java-api:jar:3.4.2:test
+[INFO] |  |  +- (com.fasterxml.jackson.core:jackson-annotations:jar:2.18.2:test - version managed from 2.10.3; omitted for duplicate)
+[INFO] |  |  \- (org.slf4j:slf4j-api:jar:1.7.36:test - version managed from 1.7.30; omitted for duplicate)
+[INFO] |  \- com.github.docker-java:docker-java-transport-zerodep:jar:3.4.2:test
+[INFO] |     +- com.github.docker-java:docker-java-transport:jar:3.4.2:test
+[INFO] |     +- (org.slf4j:slf4j-api:jar:1.7.36:test - version managed from 1.7.25; omitted for duplicate)
+[INFO] |     \- net.java.dev.jna:jna:jar:5.13.0:test
+[INFO] \- com.fasterxml.jackson.core:jackson-databind:jar:2.18.2:test
+[INFO]    +- com.fasterxml.jackson.core:jackson-annotations:jar:2.18.2:test (version managed from 2.18.2)
+[INFO]    \- com.fasterxml.jackson.core:jackson-core:jar:2.18.2:test
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (default-cli) @ e2e-tests ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.DependencyConvergence passed
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for amazon-redshift-sink-connector 1.2.12:
+[INFO] 
+[INFO] amazon-redshift-sink-connector ..................... SUCCESS [  0.523 s]
+[INFO] kafka-connect-aws-redshift ......................... SUCCESS [  2.450 s]
+[INFO] distribution ....................................... SUCCESS [  0.230 s]
+[INFO] e2e-tests .......................................... SUCCESS [  0.310 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  3.620 s
+[INFO] Finished at: 2026-12-17T01:14:44+08:00
+[INFO] ------------------------------------------------------------------------
+
+exit_code=0

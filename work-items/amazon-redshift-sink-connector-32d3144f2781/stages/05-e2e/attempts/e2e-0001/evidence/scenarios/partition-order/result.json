@@ -1,0 +1,30 @@
+{
+  "scenario_id": "partition-order",
+  "status": "PASSED",
+  "expected": "首批 1 到 5 依次入库，跨批次保序。",
+  "actual": "按 seq 查询结果与发送顺序一致，首批 1 至 5，全量 1 至 16。",
+  "dimension": "delivery_ordering",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "按单分区发送顺序检查自增序列排序后的 id。"
+  ],
+  "fault_injection": [],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:19:54.606468Z partition-order PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/input-1.jsonl",
+    "evidence/runtime/record-mapping-rows.txt",
+    "evidence/runtime/final.txt",
+    "evidence/runtime/task-start-state.json",
+    "evidence/runtime/task-start-offsets.json",
+    "evidence/runtime/batch-backpressure-offsets.json",
+    "evidence/runtime/postgres.log",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}
