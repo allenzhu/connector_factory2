@@ -1,0 +1,786 @@
+schema_version: 1
+tool:
+  name: vineflower
+  version: 1.11.1
+  command: java -jar vineflower.jar --thread-count=4 --indent-string='    ' --log-level=WARN kafka-connect-aws-redshift-1.2.12.jar
+    vf
+classes:
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/RedshiftSinkConnector.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.RedshiftSinkConnectorConfig
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/RedshiftSinkConnectorConfig.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.RedshiftSinkTask
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/RedshiftSinkTask.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.JdbcSinkConnector
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/JdbcSinkConnector.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialectProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialects
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialects.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.Db2DatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/Db2DatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.DerbyDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DerbyDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.DropOptions
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DropOptions.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.MySqlDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/MySqlDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.OracleDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/OracleDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.PostgreSqlDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.RedshiftDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/RedshiftDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.SapHanaDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SapHanaDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.SqlServerDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SqlServerDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.SqliteDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SqliteDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.SybaseDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SybaseDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.dialect.VerticaDatabaseDialect
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/VerticaDatabaseDialect.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/BufferedRecords.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.DbStructure
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/DbStructure.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcDbWriter.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkConfig
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcSinkConfig.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcSinkTask.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.PreparedStatementBinder
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/PreparedStatementBinder.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.RecordValidator
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/RecordValidator.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.TableAlterOrCreateException
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/TableAlterOrCreateException.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.metadata.FieldsMetadata
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/metadata/FieldsMetadata.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.metadata.SchemaPair
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/metadata/SchemaPair.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.sink.metadata.SinkRecordField
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/metadata/SinkRecordField.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.BulkTableQuerier
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/BulkTableQuerier.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.ColumnMapping
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/ColumnMapping.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.JdbcSourceConnectorConfig
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.JdbcSourceConnectorConstants
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConstants.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.JdbcSourceTask
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceTask.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.JdbcSourceTaskConfig
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceTaskConfig.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.OffsetProtocols
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/OffsetProtocols.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.SchemaMapping
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/SchemaMapping.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.TableMonitorThread
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TableMonitorThread.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.TableQuerier
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TableQuerier.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.TableQuerierProcessor
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TableQuerierProcessor.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.TimestampIncrementingCriteria
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TimestampIncrementingCriteria.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.TimestampIncrementingOffset
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TimestampIncrementingOffset.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.TimestampIncrementingTableQuerier
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TimestampIncrementingTableQuerier.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.source.TimestampTableQuerier
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TimestampTableQuerier.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.BasicJdbcCredentials
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/BasicJdbcCredentials.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.BytesUtil
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/BytesUtil.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.CachedConnectionProvider
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/CachedConnectionProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.ColumnDefinition
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ColumnDefinition.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.ColumnId
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ColumnId.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.ConfigUtils
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ConfigUtils.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.ConnectLogContext
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ConnectLogContext.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.ConnectionProvider
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ConnectionProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.DatabaseDialectRecommender
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/DatabaseDialectRecommender.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.DateCalendarSystem
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/DateCalendarSystem.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.DateTimeUtils
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/DateTimeUtils.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.DefaultJdbcCredentialsProvider
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/DefaultJdbcCredentialsProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.DeleteEnabledRecommender
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/DeleteEnabledRecommender.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.EnumRecommender
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/EnumRecommender.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.ExpressionBuilder
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.IdentifierRules
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/IdentifierRules.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.JdbcCredentials
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/JdbcCredentials.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.JdbcCredentialsProvider
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/JdbcCredentialsProvider.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.JdbcCredentialsProviderValidator
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/JdbcCredentialsProviderValidator.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.JdbcDriverInfo
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/JdbcDriverInfo.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.LogUtil
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/LogUtil.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.LruCache
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/LruCache.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.PrimaryKeyModeRecommender
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/PrimaryKeyModeRecommender.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.QuoteMethod
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/QuoteMethod.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.RecordDestination
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/RecordDestination.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.RecordQueue
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/RecordQueue.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.StringUtils
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/StringUtils.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.TableCollectionUtils
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/TableCollectionUtils.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.TableDefinition
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/TableDefinition.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/TableDefinitions.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.TableId
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/TableId.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.TableType
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/TableType.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.TimeZoneValidator
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/TimeZoneValidator.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.util.Version
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/Version.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.jdbc.validation.JdbcSourceConnectorValidation
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/validation/JdbcSourceConnectorValidation.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  original_class: io.confluent.connect.aws.redshift.validation.RedshiftConfigValidation
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/validation/RedshiftConfigValidation.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/decompilation/vineflower.log
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-utils-0.4.0.jar
+  original_class: io.confluent.connect.utils.ConfigKeys
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/utils/ConfigKeys.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/dependencies/usage.txt
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-utils-0.4.0.jar
+  original_class: io.confluent.connect.utils.Version
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/utils/Version.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/dependencies/usage.txt
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-utils-0.4.0.jar
+  original_class: io.confluent.connect.utils.validators.all.ConfigValidation
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/utils/validators/all/ConfigValidation.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/dependencies/usage.txt
+  - evidence/build/plugin-contents.txt
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-utils-0.4.0.jar
+  original_class: io.confluent.connect.utils.validators.all.ConfigValidationResult
+  source_module: kafka-connect-aws-redshift
+  source_path: kafka-connect-aws-redshift/src/main/java/io/automq/connect/utils/validators/all/ConfigValidationResult.java
+  status: recovered
+  evidence:
+  - evidence/decompilation/commands.txt
+  - evidence/dependencies/usage.txt
+  - evidence/build/plugin-contents.txt
+source_recovery_complete: true
+unresolved_classes: []
+notes:
+- 共用工具仅恢复被使用的类和方法，内嵌 JDBC 的原类路径层次保留。
+- CFR 0.152 交叉检查的异常见 cfr-summary.txt，使用 Vineflower 的输出解决。

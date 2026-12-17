@@ -1,0 +1,67 @@
+schema_version: 1
+work_item_id: amazon-redshift-sink-connector-32d3144f2781
+attempt_id: optimize-0001
+stage: optimize
+status: SUCCEEDED
+started_at: '2026-12-16T17:12:20.391410Z'
+finished_at: '2026-12-16T17:18:33.753241Z'
+summary: 修复 SQL 异常链脱敏时丢失堆栈及未知连接失败未报告的问题。12 项单元测试、依赖收敛、格式与静态检查、隔离加载和打包验证通过，11 个基线场景保持原样。
+outputs:
+- path: outputs/baseline-guard.yaml
+  sha256: 73fcadfbce0e99fa81ae074cb38510e119b1549948f67d97ce23c7a8c43251a3
+- path: outputs/change-set.yaml
+  sha256: 81791b5234420a7d3d5a583fa5d774a1e5e403694d7796de429477953a32c6e8
+- path: outputs/issue-resolution.yaml
+  sha256: b278760df7c4167445fd68a644ddeb05ee52b1b757699a4ad3a9438bd01f3e9e
+- path: outputs/optimize-summary.yaml
+  sha256: 64bce3038998943ecaf0d09426dbfe7b60492b4244e08481fc40948c500008a6
+- path: outputs/project-fingerprint-after.txt
+  sha256: 55ee664866e5f70370eea26ee4f8db561362585a8c514529ed698470cbcab955
+- path: outputs/project-fingerprint-before.txt
+  sha256: 3f0634798ed688a6d593a151a1412503c5425e8fd64227ae522ca224efc9b409
+- path: outputs/verification-summary.yaml
+  sha256: a970d62236cbf75980f358877933df8e210cd5357cf9972ce006365be006532c
+evidence:
+- path: evidence/build/clean.log
+- path: evidence/build/dependencies-before.log
+- path: evidence/build/iteration.log
+- path: evidence/build/maven.log
+- path: evidence/changes/DatabaseDialects.java.diff
+- path: evidence/changes/DbStructure.java.diff
+- path: evidence/changes/DialectBehaviorTest.java.diff
+- path: evidence/changes/ExpressionBuilder.java.diff
+- path: evidence/changes/GenericDatabaseDialect.java.diff
+- path: evidence/changes/JdbcSinkTask.java.diff
+- path: evidence/changes/LogUtil.java.diff
+- path: evidence/changes/LogUtilTest.java.diff
+- path: evidence/changes/OracleDatabaseDialect.java.diff
+- path: evidence/changes/PostgreSqlDatabaseDialect.java.diff
+- path: evidence/changes/RecordValidator.java.diff
+- path: evidence/changes/RedshiftConfigValidation.java.diff
+- path: evidence/changes/RedshiftConfigValidationTest.java.diff
+- path: evidence/changes/SybaseDatabaseDialect.java.diff
+- path: evidence/changes/locate.py
+- path: evidence/changes/locations.log
+- path: evidence/changes/pom.xml.diff
+- path: evidence/compatibility/Probe.java.txt
+- path: evidence/compatibility/load.log
+- path: evidence/distribution/verification.log
+- path: evidence/distribution/verify.py
+- path: evidence/project-before.yaml
+- path: evidence/run.sh
+- path: evidence/static/checkstyle-final.log
+- path: evidence/static/checkstyle-first.log
+- path: evidence/static/checkstyle.log
+- path: evidence/static/checkstyle.xml
+- path: evidence/static/format.log
+- path: evidence/static/format.py
+- path: evidence/static/jdeps.log
+- path: evidence/tests/after.log
+- path: evidence/tests/before.log
+- path: evidence/tests/io.automq.connect.aws.redshift.RedshiftSinkConnectorTest.txt
+- path: evidence/tests/io.automq.connect.aws.redshift.jdbc.dialect.DialectBehaviorTest.txt
+- path: evidence/tests/io.automq.connect.aws.redshift.jdbc.util.LogUtilTest.txt
+- path: evidence/tests/io.automq.connect.aws.redshift.validation.RedshiftConfigValidationTest.txt
+- path: evidence/tests/iteration.log
+issues: []
+project_fingerprint: 017bda1b7e9c8e24b66adf11ed3a5e22c5e1a789980fb0947962acd0e10012cb

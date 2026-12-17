@@ -1,0 +1,62 @@
+2026-12-16T16:59:53.147993Z services apache/kafka:3.9.1 confluentinc/cp-kafka-connect:7.9.6 postgres:16.4
+2026-12-16T16:59:58.078516Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T16:59:58.081337Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:01.601776Z task-start {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:01.859990Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:01.863902Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:01.864450Z monitoring PASS
+2026-12-16T17:00:03.231429Z produced 1..5
+2026-12-16T17:00:03.302628Z record-mapping {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:04.106926Z record-mapping rows=5
+2026-12-16T17:00:04.172636Z record-mapping PASS
+2026-12-16T17:00:04.202858Z task-start committed=5
+2026-12-16T17:00:04.203105Z task-start PASS
+2026-12-16T17:00:04.203212Z partition-order PASS
+2026-12-16T17:00:04.704309Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:04.715284Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:06.406229Z produced 6..6
+2026-12-16T17:00:06.532453Z add-column {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:07.362898Z add-column rows=6
+2026-12-16T17:00:07.456445Z add-column PASS
+2026-12-16T17:00:08.621929Z produced 7..7
+2026-12-16T17:00:08.941682Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:08.945941Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:08.990666Z transient-retry {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:10.680670Z transient-retry rows=7
+2026-12-16T17:00:10.727641Z transient-retry PASS tries=2
+2026-12-16T17:00:11.037708Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:11.040967Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:12.233523Z produced 8..8
+2026-12-16T17:00:12.509843Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:12.511650Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:12.549076Z database-recovery constraint rejected id=8
+2026-12-16T17:00:12.629500Z database-recovery {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:15.117393Z database-recovery rows=8
+2026-12-16T17:00:15.133507Z database-recovery committed=8
+2026-12-16T17:00:15.133705Z database-recovery PASS
+2026-12-16T17:00:15.396543Z first worker removed
+2026-12-16T17:00:23.042261Z worker-restart {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:24.473073Z produced 9..9
+2026-12-16T17:00:24.558394Z worker-restart {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:28.650106Z worker-restart rows=9
+2026-12-16T17:00:28.669384Z offset-resume committed=9
+2026-12-16T17:00:28.669568Z worker-restart PASS
+2026-12-16T17:00:28.669674Z offset-resume PASS
+2026-12-16T17:00:28.703195Z broker-resume paused
+2026-12-16T17:00:33.769074Z broker-resume unpaused
+2026-12-16T17:00:34.870739Z produced 10..10
+2026-12-16T17:00:34.941593Z broker-resume rows=10
+2026-12-16T17:00:34.968515Z broker-resume committed=10
+2026-12-16T17:00:34.968915Z broker-resume PASS
+2026-12-16T17:00:35.094316Z batch-backpressure lock acquired
+2026-12-16T17:00:36.646724Z produced 11..16
+2026-12-16T17:00:37.109068Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:37.112524Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:37.161257Z batch-backpressure {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:41.349980Z batch-backpressure {"name":"rs","connector":{"state":"RUNNING","worker_id":"worker:8083"},"tasks":[{"id":0,"state":"RUNNING","worker_id":"worker:8083"}],"type":"sink"}
+2026-12-16T17:00:45.499650Z batch-backpressure rows=16
+2026-12-16T17:00:45.531217Z batch-backpressure committed=16
+2026-12-16T17:00:45.746722Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:45.748775Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T17:00:45.824312Z batch-backpressure PASS
+2026-12-16T17:00:47.082069Z containers and network closed

@@ -1,0 +1,36 @@
+{
+  "scenario_id": "broker-resume",
+  "status": "PASSED",
+  "expected": "表内共 10 行，提交位置为 10。",
+  "actual": "单 broker 暂停 5 秒再恢复，第 10 条写入成功，表内有 10 行，提交位置为 10。",
+  "dimension": "kafka_recovery",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "短暂停顿 broker，恢复后继续生产第 10 条。"
+  ],
+  "fault_injection": [
+    "使用 Docker pause 和 unpause 暂停单 broker 5 秒。"
+  ],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:20:18.833686Z broker-resume paused",
+    "2026-12-16T17:20:23.895332Z broker-resume unpaused",
+    "2026-12-16T17:20:25.136024Z broker-resume rows=10",
+    "2026-12-16T17:20:25.150463Z broker-resume committed=10",
+    "2026-12-16T17:20:25.150632Z broker-resume PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/input-10.jsonl",
+    "evidence/runtime/broker.log",
+    "evidence/runtime/broker-resume-rows.txt",
+    "evidence/runtime/broker-resume-offsets.json",
+    "evidence/runtime/worker2.log",
+    "evidence/runtime/worker-restart-state.json",
+    "evidence/runtime/batch-backpressure-state.json",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

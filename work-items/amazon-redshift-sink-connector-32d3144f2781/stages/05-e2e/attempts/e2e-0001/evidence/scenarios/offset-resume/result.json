@@ -1,0 +1,32 @@
+{
+  "scenario_id": "offset-resume",
+  "status": "PASSED",
+  "expected": "events-0 前进至 9，表内恰有 1 至 9，无重复和缺失。",
+  "actual": "替换 worker 前后提交位置由 8 推进至 9，按 seq 查询仅有 id 1 至 9。",
+  "dimension": "offset_recovery",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "确认 offset 8 后移除 worker，在同一集群恢复并写入第 9 行。"
+  ],
+  "fault_injection": [
+    "在已提交进度处移除首个 worker。"
+  ],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:20:18.810733Z offset-resume committed=9",
+    "2026-12-16T17:20:18.811054Z offset-resume PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/database-recovery-offsets.json",
+    "evidence/runtime/offset-resume-offsets.json",
+    "evidence/runtime/worker-restart-rows.txt",
+    "evidence/runtime/input-9.jsonl",
+    "evidence/runtime/worker-restart-state.json",
+    "evidence/runtime/worker2.log",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

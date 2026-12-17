@@ -1,0 +1,153 @@
+$ mvn -B -o -Dmaven.repo.local=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-magic-magic-0001-ialoupzz/repository org.openrewrite.maven:rewrite-maven-plugin:6.46.1:runNoFork -Drewrite.configLocation=rewrite.yml -Drewrite.activeRecipes=org.openrewrite.java.RemoveUnusedImports,org.openrewrite.java.format.AutoFormat -Drewrite.activeStyles=io.automq.magic.MagicFormatting -Drewrite.checkstyleDetectionEnabled=false -Drewrite.failOnInvalidActiveRecipes=true -Drewrite.skip=false
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] amazon-redshift-sink-connector                                     [pom]
+[INFO] kafka-connect-aws-redshift                                         [jar]
+[INFO] distribution                                                       [pom]
+[INFO] e2e-tests                                                          [jar]
+[INFO] 
+[INFO] ----------< io.automq.connect:amazon-redshift-sink-connector >----------
+[INFO] Building amazon-redshift-sink-connector 1.2.12                     [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ amazon-redshift-sink-connector ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:amazon-redshift-sink-connector:1.2.12
+[INFO] 
+[INFO] ------------< io.automq.connect:kafka-connect-aws-redshift >------------
+[INFO] Building kafka-connect-aws-redshift 1.2.12                         [2/4]
+[INFO]   from kafka-connect-aws-redshift/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ kafka-connect-aws-redshift ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:kafka-connect-aws-redshift:1.2.12
+[INFO] 
+[INFO] -------------------< io.automq.connect:distribution >-------------------
+[INFO] Building distribution 1.2.12                                       [3/4]
+[INFO]   from distribution/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ distribution ---
+[INFO] REWRITE: Delaying execution to the end of multi-module project for io.automq.connect:distribution:1.2.12
+[INFO] 
+[INFO] --------------------< io.automq.connect:e2e-tests >---------------------
+[INFO] Building e2e-tests 1.2.12                                          [4/4]
+[INFO]   from e2e-tests/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- rewrite:6.46.1:runNoFork (default-cli) @ e2e-tests ---
+[INFO] Using active recipe(s) [org.openrewrite.java.RemoveUnusedImports, org.openrewrite.java.format.AutoFormat]
+[INFO] Using active styles(s) [io.automq.magic.MagicFormatting]
+[INFO] Validating active recipes...
+[INFO] Project [amazon-redshift-sink-connector] Resolving Poms...
+[INFO] Project [amazon-redshift-sink-connector] Parsing source files
+[INFO] Project [kafka-connect-aws-redshift] Parsing source files
+[INFO] Project [distribution] Parsing source files
+[INFO] Project [e2e-tests] Parsing source files
+[INFO] Running recipe(s)...
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/utils/Version.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/TimeZoneValidator.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/DateCalendarSystem.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/JdbcCredentialsProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ExpressionBuilder.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/IdentifierRules.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/RecordQueue.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/DateTimeUtils.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/LogUtil.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/TableCollectionUtils.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/JdbcDriverInfo.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/CachedConnectionProvider.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/Version.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/ColumnDefinition.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TableQuerierProcessor.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TimestampIncrementingCriteria.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceTask.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TimestampIncrementingTableQuerier.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/JdbcSourceConnectorConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TimestampTableQuerier.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/source/TableMonitorThread.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/RecordValidator.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcSinkTask.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/DbStructure.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcDbWriter.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/BufferedRecords.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcSinkConfig.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/metadata/FieldsMetadata.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/JdbcSinkConnector.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/RedshiftDatabaseDialect.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SqlServerDatabaseDialect.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/OracleDatabaseDialect.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/MySqlDatabaseDialect.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialects.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SapHanaDatabaseDialect.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/SybaseDatabaseDialect.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/validation/JdbcSourceConnectorValidation.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/validation/RedshiftConfigValidation.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/kafka-connect-aws-redshift/src/test/java/io/automq/connect/aws/redshift/RedshiftSinkConnectorTest.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/e2e-tests/src/test/java/fixture/MBeanSnapshot.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/e2e-tests/src/test/java/fixture/Gateway.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Changes have been made to work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/e2e-tests/src/test/java/fixture/RedshiftTest.java by:
+[WARNING]     org.openrewrite.java.format.AutoFormat
+[WARNING] Please review and commit the results.
+[WARNING] Estimate time saved: 3h 40m
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for amazon-redshift-sink-connector 1.2.12:
+[INFO] 
+[INFO] amazon-redshift-sink-connector ..................... SUCCESS [  0.484 s]
+[INFO] kafka-connect-aws-redshift ......................... SUCCESS [  0.030 s]
+[INFO] distribution ....................................... SUCCESS [  0.003 s]
+[INFO] e2e-tests .......................................... SUCCESS [  8.145 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.769 s
+[INFO] Finished at: 2026-12-17T01:07:47+08:00
+[INFO] ------------------------------------------------------------------------
+exit_code= 0

@@ -1,0 +1,20 @@
+schema_version: 1
+project_root: project/amazon-redshift-sink-connector
+connector_name: amazon-redshift-sink-connector
+version: 1.2.12
+modules:
+- name: kafka-connect-aws-redshift
+  path: kafka-connect-aws-redshift
+  kind: source
+  source_jar: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+- name: distribution
+  path: distribution
+  kind: distribution
+- name: e2e-tests
+  path: e2e-tests
+  kind: e2e-tests
+distribution:
+  path: distribution
+  zip_name: amazon-redshift-sink-connector-1.2.12.zip
+e2e_tests:
+  path: e2e-tests

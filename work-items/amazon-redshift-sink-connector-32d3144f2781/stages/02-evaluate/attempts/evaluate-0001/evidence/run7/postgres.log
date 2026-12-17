@@ -1,0 +1,119 @@
+The files belonging to this database system will be owned by user "postgres".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "en_US.utf8".
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+fixing permissions on existing directory /var/lib/postgresql/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /var/lib/postgresql/data -l logfile start
+
+initdb: warning: enabling "trust" authentication for local connections
+initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+waiting for server to start....2026-12-16 16:59:47.804 UTC [49] LOG:  starting PostgreSQL 16.4 (Debian 16.4-1.pgdg120+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2026-12-16 16:59:47.815 UTC [49] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-16 16:59:47.817 UTC [52] LOG:  database system was shut down at 2026-12-16 16:59:47 UTC
+2026-12-16 16:59:47.825 UTC [49] LOG:  database system is ready to accept connections
+ done
+server started
+
+/usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+
+waiting for server to shut down....2026-12-16 16:59:47.928 UTC [49] LOG:  received fast shutdown request
+2026-12-16 16:59:47.928 UTC [49] LOG:  aborting any active transactions
+2026-12-16 16:59:47.930 UTC [49] LOG:  background worker "logical replication launcher" (PID 55) exited with exit code 1
+2026-12-16 16:59:47.930 UTC [50] LOG:  shutting down
+2026-12-16 16:59:47.930 UTC [50] LOG:  checkpoint starting: shutdown immediate
+2026-12-16 16:59:47.930 UTC [50] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=2, longest=0.001 s, average=0.001 s; distance=0 kB, estimate=0 kB; lsn=0/14EA228, redo lsn=0/14EA228
+2026-12-16 16:59:47.932 UTC [49] LOG:  database system is shut down
+ done
+server stopped
+
+PostgreSQL init process complete; ready for start up.
+
+2026-12-16 16:59:48.048 UTC [1] LOG:  starting PostgreSQL 16.4 (Debian 16.4-1.pgdg120+2) on aarch64-unknown-linux-gnu, compiled by gcc (Debian 12.2.0-14) 12.2.0, 64-bit
+2026-12-16 16:59:48.049 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-16 16:59:48.049 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-16 16:59:48.052 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-16 16:59:48.053 UTC [63] LOG:  database system was shut down at 2026-12-16 16:59:47 UTC
+2026-12-16 16:59:48.055 UTC [1] LOG:  database system is ready to accept connections
+2026-12-16 16:59:48.115 UTC [73] LOG:  statement: CREATE VIEW svv_columns AS SELECT *, NULL::text AS remarks, 'NO'::text AS is_autoincrement
+	    FROM information_schema.columns;
+2026-12-16 16:59:48.119 UTC [73] LOG:  statement: CREATE VIEW svv_tables AS SELECT *, NULL::text AS remarks FROM information_schema.tables;
+2026-12-16 16:59:48.119 UTC [73] LOG:  statement: CREATE TABLE events (seq bigserial, id integer NOT NULL, title varchar(80));
+2026-12-16 16:59:48.120 UTC [73] LOG:  statement: CREATE SEQUENCE tries;
+2026-12-16 16:59:48.120 UTC [73] LOG:  statement: CREATE FUNCTION inject_retry() RETURNS trigger LANGUAGE plpgsql AS $$
+	BEGIN
+	    IF NEW.id = 7 THEN
+	        IF nextval('tries') = 1 THEN
+	            RAISE EXCEPTION 'injected write failure' USING ERRCODE = '40001';
+	        END IF;
+	    END IF;
+	    RETURN NEW;
+	END
+	$$;
+2026-12-16 16:59:48.121 UTC [73] LOG:  statement: CREATE TRIGGER one_retry BEFORE INSERT ON events FOR EACH ROW EXECUTE FUNCTION inject_retry();
+2026-12-16 16:59:48.121 UTC [73] LOG:  statement: CREATE VIEW svv_external_schemas AS SELECT NULL::text AS schemaname WHERE false;
+2026-12-16 16:59:48.121 UTC [73] LOG:  statement: CREATE VIEW local_catalog AS
+	SELECT table_catalog AS table_cat, table_schema AS table_schem, table_name, column_name,
+	       CASE udt_name WHEN 'int4' THEN 4 WHEN 'int8' THEN -5 WHEN 'varchar' THEN 12 ELSE 1111 END AS data_type,
+	       udt_name AS type_name, coalesce(character_maximum_length, numeric_precision) AS column_size,
+	       NULL::integer AS buffer_length, numeric_scale AS decimal_digits, numeric_precision_radix AS num_prec_radix,
+	       CASE is_nullable WHEN 'YES' THEN 1 ELSE 0 END AS nullable, NULL::text AS remarks, column_default AS column_def,
+	       NULL::integer AS sql_data_type, NULL::integer AS sql_datetime_sub,
+	       character_octet_length AS char_octet_length, ordinal_position, is_nullable,
+	       NULL::text AS scope_catalog, NULL::text AS scope_schema, NULL::text AS scope_table,
+	       NULL::integer AS source_data_type,
+	       CASE WHEN column_default LIKE 'nextval(%' THEN 'YES' ELSE 'NO' END AS is_autoincrement,
+	       CASE WHEN is_generated='NEVER' THEN 'NO' ELSE 'YES' END AS is_generatedcolumn
+	FROM information_schema.columns;
+2026-12-16 17:00:03.845 UTC [76] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title") VALUES ($1,$2),($3,$4)
+2026-12-16 17:00:03.845 UTC [76] DETAIL:  parameters: $1 = '1', $2 = 'event-1', $3 = '2', $4 = NULL
+2026-12-16 17:00:03.892 UTC [76] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title") VALUES ($1,$2),($3,$4)
+2026-12-16 17:00:03.892 UTC [76] DETAIL:  parameters: $1 = '3', $2 = 'event-3', $3 = '4', $4 = 'event-4'
+2026-12-16 17:00:03.940 UTC [76] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title") VALUES ($1,$2)
+2026-12-16 17:00:03.940 UTC [76] DETAIL:  parameters: $1 = '5', $2 = 'event-5'
+2026-12-16 17:00:06.292 UTC [76] LOG:  execute <unnamed>: ALTER TABLE "postgres"."public"."events" ADD "score" INT NULL
+2026-12-16 17:00:06.817 UTC [76] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:06.817 UTC [76] DETAIL:  parameters: $1 = '6', $2 = 'event-6', $3 = '60'
+2026-12-16 17:00:08.443 UTC [76] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:08.443 UTC [76] DETAIL:  parameters: $1 = '7', $2 = 'event-7', $3 = '70'
+2026-12-16 17:00:08.443 UTC [76] ERROR:  injected write failure
+2026-12-16 17:00:08.443 UTC [76] CONTEXT:  PL/pgSQL function inject_retry() line 5 at RAISE
+2026-12-16 17:00:08.443 UTC [76] STATEMENT:  /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:10.032 UTC [135] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:10.032 UTC [135] DETAIL:  parameters: $1 = '7', $2 = 'event-7', $3 = '70'
+2026-12-16 17:00:11.097 UTC [171] LOG:  statement: alter table events add constraint pause_writes check (id<>8)
+2026-12-16 17:00:12.096 UTC [135] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:12.096 UTC [135] DETAIL:  parameters: $1 = '8', $2 = 'event-8', $3 = '80'
+2026-12-16 17:00:12.097 UTC [135] ERROR:  new row for relation "events" violates check constraint "pause_writes"
+2026-12-16 17:00:12.097 UTC [135] DETAIL:  Failing row contains (9, 8, event-8, 80).
+2026-12-16 17:00:12.097 UTC [135] STATEMENT:  /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:12.574 UTC [185] LOG:  statement: alter table events drop constraint pause_writes
+2026-12-16 17:00:14.469 UTC [193] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:14.469 UTC [193] DETAIL:  parameters: $1 = '8', $2 = 'event-8', $3 = '80'
+2026-12-16 17:00:28.299 UTC [246] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:28.299 UTC [246] DETAIL:  parameters: $1 = '9', $2 = 'event-9', $3 = '90'
+2026-12-16 17:00:34.678 UTC [246] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3)
+2026-12-16 17:00:34.678 UTC [246] DETAIL:  parameters: $1 = '10', $2 = 'event-10', $3 = '100'
+2026-12-16 17:00:45.033 UTC [246] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3),($4,$5,$6)
+2026-12-16 17:00:45.033 UTC [246] DETAIL:  parameters: $1 = '11', $2 = 'event-11', $3 = '110', $4 = '12', $5 = 'event-12', $6 = '120'
+2026-12-16 17:00:45.081 UTC [246] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3),($4,$5,$6)
+2026-12-16 17:00:45.081 UTC [246] DETAIL:  parameters: $1 = '13', $2 = 'event-13', $3 = '130', $4 = '14', $5 = 'event-14', $6 = '140'
+2026-12-16 17:00:45.125 UTC [246] LOG:  execute <unnamed>: /* -partner Confluent Redshift Connector -version 1.2.12 */ INSERT INTO "postgres"."public"."events" ("id","title","score") VALUES ($1,$2,$3),($4,$5,$6)
+2026-12-16 17:00:45.125 UTC [246] DETAIL:  parameters: $1 = '15', $2 = 'event-15', $3 = '150', $4 = '16', $5 = 'event-16', $6 = '160'

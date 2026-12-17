@@ -1,0 +1,34 @@
+{
+  "scenario_id": "transient-retry",
+  "status": "PASSED",
+  "expected": "注入后重试，序列计数恰为 2，id=7 只出现一次。",
+  "actual": "第 7 条首次写入触发一次性异常，重试计数为 2，id 7 仅落库一次。",
+  "dimension": "error_retry_dlq",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "为第 7 条设置一次性事务错误，检查回滚、重试和最终表。"
+  ],
+  "fault_injection": [
+    "触发器在首次插入 id=7 时抛出异常。"
+  ],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:19:58.277078Z transient-retry {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:19:59.911385Z transient-retry rows=7",
+    "2026-12-16T17:19:59.958575Z transient-retry PASS tries=2"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/input-7.jsonl",
+    "evidence/runtime/worker1.log",
+    "evidence/runtime/postgres.log",
+    "evidence/runtime/transient-retry-rows.txt",
+    "evidence/runtime/transient-retry-state.json",
+    "evidence/runtime/database-recovery-offsets.json",
+    "evidence/runtime/jmx-retry.txt",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

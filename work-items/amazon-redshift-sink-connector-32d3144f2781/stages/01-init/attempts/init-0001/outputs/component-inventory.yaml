@@ -1,0 +1,408 @@
+schema_version: 1
+archive_sha256: 32d3144f2781d8bec3e016a73b961312297cf3c96800a5912de0b1d0281255dc
+components:
+- path: <archive>
+  kind: archive
+  size_bytes: 6732358
+  sha256: 32d3144f2781d8bec3e016a73b961312297cf3c96800a5912de0b1d0281255dc
+  manifest: {}
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files:
+  - confluentinc-kafka-connect-aws-redshift-1.2.12/manifest.json
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-licensing-extensions-0.9.56.jar
+  kind: nested-jar
+  size_bytes: 12572
+  sha256: 80860a943cebb35d5bb2df56725946d93cca5dc913faece9f0a5ed9297ba7a9f
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-licensing-extensions
+    Implementation-Version: 0.9.56
+    Built-By: semaphore
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-licensing-extensions
+    Implementation-Vendor-Id: io.confluent
+    Commit-ID: 0de37a7552dc1fe35a3f52c8d884ee9624ac5c9a
+    Implementation-Vendor: Confluent, Inc.
+    Created-By: Apache Maven 3.9.4.1
+    Build-Jdk: 1.8.0_504
+    Specification-Version: '0.9'
+    Implementation-URL: http://confluent.io/connect-licensing-extensions
+  pom_properties:
+  - version: 0.9.56
+    groupId: io.confluent
+    artifactId: connect-licensing-extensions
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/jsr305-3.0.2.jar
+  kind: nested-jar
+  size_bytes: 19936
+  sha256: 766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7
+  manifest:
+    Manifest-Version: '1.0'
+    Bundle-Description: JSR305 Annotations for Findbugs
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-SymbolicName: org.jsr-305
+    Archiver-Version: Plexus Archiver
+    Built-By: lan
+    Bnd-LastModified: '1490936130302'
+    Bundle-ManifestVersion: '2'
+    Tool: Bnd-2.1.0.20130426-122213
+    Export-Package: javax.annotation;uses:="javax.annotation.meta";version="3.0.2",javax.annotation.concurrent;version="3.0.2",javax.annotation.meta;uses:="javax.annotation";version="3.0.2"
+    Bundle-Name: FindBugs-jsr305
+    Bundle-Version: 3.0.2
+    Created-By: Apache Maven Bundle Plugin
+    Build-Jdk: 1.8.0_101
+  pom_properties:
+  - version: 3.0.2
+    groupId: com.google.code.findbugs
+    artifactId: jsr305
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/gson-2.9.0.jar
+  kind: nested-jar
+  size_bytes: 249277
+  sha256: c96d60551331a196dac54b745aa642cd078ef89b6f267146b705f2c2cbef052d
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: 11.0.12 (Azul Systems, Inc.)
+    Build-Jdk-Spec: '11'
+    Bnd-LastModified: '1644606872024'
+    Bundle-ContactAddress: https://github.com/google/gson
+    Bundle-Description: Gson JSON library
+    Bundle-DocURL: https://github.com/google/gson/gson
+    Bundle-License: '"Apache-2.0";link="https://www.apache.org/licenses/LICENSE-2.0.txt"'
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Gson
+    Bundle-RequiredExecutionEnvironment: JavaSE-1.7, JavaSE-1.8
+    Bundle-SCM: url="https://github.com/google/gson/gson/",connection="scm:git:https://github.com/google/gson.git/gson",developer-connection="scm:git:git@github.com:google/gson.git/gson",tag="gson-parent-2.9.0"
+    Bundle-SymbolicName: com.google.gson
+    Bundle-Vendor: Google Gson Project
+    Bundle-Version: 2.9.0
+    Export-Package: com.google.gson;uses:="com.google.gson.reflect,com.google.gson.stream";version="2.9.0",com.google.gson.annotations;version="2.9.0",com.google.gson.reflect;version="2.9.0",com.google.gson.stream;version="2.9.0"
+    Import-Package: sun.misc;resolution:=optional,com.google.gson.annotations
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.7))"
+    Tool: Bnd-6.1.0.202111221555
+    Multi-Release: 'true'
+  pom_properties:
+  - artifactId: gson
+    groupId: com.google.code.gson
+    version: 2.9.0
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  kind: nested-jar
+  size_bytes: 371018
+  sha256: 16040c80a54374ada6f335bbb8869267624d9ecc487e54cef5060045c28af2ff
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: kafka-connect-aws-redshift
+    Implementation-Version: 1.2.12
+    Built-By: semaphore
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: kafka-connect-aws-redshift
+    Implementation-Vendor-Id: io.confluent
+    Commit-ID: 139ab3288255f20087363140340a052639c6979f
+    Implementation-Vendor: Confluent, Inc.
+    Created-By: Apache Maven 3.9.4.1
+    Build-Jdk: 1.8.0_504
+    Specification-Version: '1.2'
+    Implementation-URL: https://github.com/confluentinc/kafka-connect-aws-redshift
+  pom_properties:
+  - version: 1.2.12
+    groupId: io.confluent
+    artifactId: kafka-connect-aws-redshift
+  - artifactId: kafka-connect-jdbc
+    groupId: io.confluent
+    version: 10.8.14
+  service_loader_files:
+  - META-INF/services/io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/jose4j-0.9.6.jar
+  kind: nested-jar
+  size_bytes: 299502
+  sha256: 7314af50cde9c99e8eaf43eee617a23edcc6bb43036221064355094999d837ef
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Created-By: Apache Maven Bundle Plugin
+    Built-By: briancampbell
+    Build-Jdk: 17.0.3
+    Automatic-Module-Name: org.jose4j
+    Bundle-ManifestVersion: '2'
+    Tool: Bnd-1.43.0
+    Bnd-LastModified: '1709750890420'
+    Export-Package: org.jose4j.jws;uses:="org.jose4j.jwa,org.slf4j,org.jose4j.keys,org.jose4j.lang,org.jose4j.jca,org.jose4j.jwk,org.jose4j.jwx,org.jose4j.mac,javax.crypto,org.jose4j.base64url";version="0.9.6",org.jose4j.jwt;uses:="org.jose4j.jwt.consumer,org.jose4j.json,org.jose4j.lang,org.jose4j.base64url";version="0.9.6",org.jose4j.jwt.consumer;uses:="org.jose4j.jwt,org.jose4j.jws,org.jose4j.jwx,org.jose4j.jwe,org.jose4j.keys,org.jose4j.lang,org.jose4j.keys.resolvers,org.jose4j.jwa,org.jose4j.jca";version="0.9.6",org.jose4j.jwa;uses:="org.jose4j.keys,org.slf4j,org.jose4j.jws,org.jose4j.lang,org.jose4j.zip,org.jose4j.jwx,org.jose4j.jwe,javax.crypto";version="0.9.6",org.jose4j.base64url;uses:="org.jose4j.lang";version="0.9.6",org.jose4j.jwk;uses:="org.slf4j,org.jose4j.lang,org.jose4j.jwe,org.jose4j.keys,org.jose4j.http,org.jose4j.json,org.jose4j.base64url,javax.crypto.spec,org.jose4j.jws,org.jose4j.jwa,org.jose4j.jwx";version="0.9.6",org.jose4j.jwe;uses:="org.jose4j.mac,javax.crypto,org.jose4j.keys,javax.crypto.spec,org.jose4j.lang,org.jose4j.jwa,org.jose4j.jwx,org.jose4j.base64url,org.jose4j.jca,org.slf4j,org.jose4j.jwk,org.jose4j.jwe.kdf,org.jose4j.zip";version="0.9.6",org.jose4j.jwe.kdf;uses:="org.slf4j,org.jose4j.lang,org.jose4j.base64url,javax.crypto,org.jose4j.keys,org.jose4j.mac";version="0.9.6",org.jose4j.lang;uses:="org.jose4j.base64url,org.jose4j.jwt";version="0.9.6",org.jose4j.mac;uses:="javax.crypto,org.jose4j.lang";version="0.9.6",org.jose4j.zip;uses:="org.jose4j.jwa,org.jose4j.lang,org.jose4j.keys,org.slf4j";version="0.9.6",org.jose4j.json;uses:="org.jose4j.lang";version="0.9.6",org.jose4j.jwx;uses:="org.jose4j.lang,org.jose4j.json,org.jose4j.jwk,org.jose4j.base64url,org.jose4j.jws,org.jose4j.keys,org.jose4j.jwe,org.jose4j.jwa,org.jose4j.jca";version="0.9.6",org.jose4j.jca;version="0.9.6",org.jose4j.http;uses:="org.slf4j,javax.net.ssl,org.jose4j.lang";version="0.9.6",org.jose4j.keys;uses:="javax.crypto.spec,org.jose4j.lang,org.jose4j.base64url,org.jose4j.jwk";version="0.9.6",org.jose4j.keys.resolvers;uses:="org.jose4j.jwx,org.jose4j.lang,org.jose4j.jwe,org.jose4j.jws,org.jose4j.jwk,org.slf4j,org.jose4j.keys";version="0.9.6"
+    Import-Package: javax.crypto,javax.crypto.spec,javax.net.ssl,org.jose4j.lang,org.slf4j;version="[1.7,2)"
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-Description: The jose.4.j library is a robust and easy to use open source
+      implementation of JSON Web Token (JWT) and the JOSE specification suite (JWS,
+      JWE, and JWK).     It is written in Java and relies solely on the JCA APIs for
+      cryptography.     Please see https://bitbucket.org/b_c/jose4j/wiki/Home for
+      more info, examples, etc..
+    Bundle-SymbolicName: org.bitbucket.b_c.jose4j
+    Bundle-Version: 0.9.6
+    Bundle-Name: jose4j
+  pom_properties:
+  - groupId: org.bitbucket.b_c
+    artifactId: jose4j
+    version: 0.9.6
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/failureaccess-1.0.1.jar
+  kind: nested-jar
+  size_bytes: 4617
+  sha256: a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26
+  manifest:
+    Manifest-Version: '1.0'
+    Bnd-LastModified: '1542650233980'
+    Build-Jdk: 1.8.0_161-google-v7
+    Built-By: cgdecker
+    Bundle-Description: Contains    com.google.common.util.concurrent.internal.InternalFutureFailureAccess
+      and    InternalFutures. Most users will never need to use this artifact. Its    classes
+      is conceptually a part of Guava, but they're in this separate    artifact so
+      that Android libraries can use them without pulling in all of    Guava (just
+      as they can use ListenableFuture by depending on the    listenablefuture artifact).
+    Bundle-DocURL: https://github.com/google/guava/
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Guava InternalFutureFailureAccess and InternalFutures
+    Bundle-SymbolicName: com.google.guava.failureaccess
+    Bundle-Version: 1.0.1
+    Created-By: Apache Maven Bundle Plugin
+    Export-Package: com.google.common.util.concurrent.internal;version="1.0.1"
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.7))"
+    Tool: Bnd-2.3.0.201405100607
+  pom_properties:
+  - version: 1.0.1
+    groupId: com.google.guava
+    artifactId: failureaccess
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+  kind: nested-jar
+  size_bytes: 2199
+  sha256: b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Apache Maven 3.5.0
+    Built-By: cpovirk
+    Build-Jdk: 1.8.0_151-google-v7
+  pom_properties:
+  - version: 9999.0-empty-to-avoid-conflict-with-guava
+    groupId: com.google.guava
+    artifactId: listenablefuture
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/jspecify-1.0.1.jar
+  kind: nested-jar
+  size_bytes: 3064
+  sha256: 070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66
+  manifest:
+    Manifest-Version: '1.0'
+    Bundle-Description: An artifact of well-specified annotations to power static
+      analysis checks and JVM language interop.
+    Bundle-DocURL: https://jspecify.dev/docs/start-here
+    Bundle-License: https://www.apache.org/licenses/LICENSE-2.0
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: JSpecify annotations
+    Bundle-SymbolicName: org.jspecify.jspecify
+    Bundle-Vendor: The JSpecify Authors
+    Bundle-Version: 1.0.1
+    Export-Package: org.jspecify.annotations;version="1.0.1"
+    Implementation-Version: 1.0.1
+    Import-Package: java.lang,java.lang.annotation
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/j2objc-annotations-2.8.jar
+  kind: nested-jar
+  size_bytes: 9301
+  sha256: f02a95fa1a5e95edb3ed859fd0fb7df709d121a35290eff8b74dce2ab7f4d6ed
+  manifest:
+    Manifest-Version: '1.0'
+    Archiver-Version: Plexus Archiver
+    Created-By: Apache Maven 3.8.5
+    Built-By: tball
+    Build-Jdk: 11.0.16.1
+  pom_properties:
+  - groupId: com.google.j2objc
+    artifactId: j2objc-annotations
+    version: '2.8'
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-utils-0.4.0.jar
+  kind: nested-jar
+  size_bytes: 176775
+  sha256: f2d39d060e38f71c6e3af26d80716f5ed317a0e857a50e091de4c973112302f9
+  manifest:
+    Manifest-Version: '1.0'
+    Implementation-Title: connect-utils
+    Implementation-Version: 0.4.0
+    Built-By: jenkins
+    Specification-Vendor: Confluent, Inc.
+    Specification-Title: connect-utils
+    Implementation-Vendor-Id: io.confluent
+    Created-By: Apache Maven 3.6.3
+    Build-Jdk: 1.8.0_202
+    Specification-Version: '0.4'
+    Implementation-URL: https://github.com/confluentinc/connect-utils
+    Implementation-Vendor: Confluent, Inc.
+  pom_properties:
+  - version: 0.4.0
+    groupId: io.confluent
+    artifactId: connect-utils
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/redshift-jdbc42-2.2.2.jar
+  kind: nested-jar
+  size_bytes: 1124945
+  sha256: 2d96cb524f7e649500a91d5e5a531e997017c014ea336d38ebbafc4b644f3ff9
+  manifest:
+    Manifest-Version: '1.0'
+    Automatic-Module-Name: com.amazon.redshift.jdbc
+    Specification-Vendor: Oracle Corporation
+    Specification-Title: JDBC
+    Class-Path: devicefarm-2.31.2.jar redshift-2.31.2.jar secretsmanager-2.31.2.jar
+      sts-2.31.2.jar ssooidc-2.31.2.jar redshiftserverless-2.31.2.jar apache-client-2.31.2.jar
+      httpclient-4.5.14.jar jackson-core-2.16.0.jar jackson-annotations-2.16.0.jar
+      jackson-dataformat-cbor-2.16.0.jar jackson-databind-2.16.0.jar commons-codec-1.17.1.jar
+      jsoup-1.16.1.jar aws-json-protocol-2.31.2.jar aws-query-protocol-2.31.2.jar
+      aws-core-2.31.2.jar auth-2.31.2.jar regions-2.31.2.jar protocol-core-2.31.2.jar
+      sdk-core-2.31.2.jar profiles-2.31.2.jar http-auth-aws-2.31.2.jar http-auth-2.31.2.jar
+      http-auth-spi-2.31.2.jar identity-spi-2.31.2.jar netty-nio-client-2.31.2.jar
+      http-client-spi-2.31.2.jar json-utils-2.31.2.jar metrics-spi-2.31.2.jar checksums-2.31.2.jar
+      retries-2.31.2.jar retries-spi-2.31.2.jar utils-2.31.2.jar http-auth-aws-eventstream-2.31.2.jar
+      endpoints-spi-2.31.2.jar checksums-spi-2.31.2.jar annotations-2.31.2.jar third-party-jackson-core-2.31.2.jar
+      httpcore-4.4.16.jar commons-logging-1.2.jar eventstream-1.0.1.jar slf4j-api-1.7.36.jar
+      reactive-streams-1.0.4.jar netty-codec-http2-4.1.118.Final.jar netty-codec-http-4.1.118.Final.jar
+      netty-handler-4.1.118.Final.jar netty-codec-4.1.118.Final.jar netty-transport-classes-epoll-4.1.118.Final.jar
+      netty-transport-native-unix-common-4.1.118.Final.jar netty-transport-4.1.118.Final.jar
+      netty-buffer-4.1.118.Final.jar netty-resolver-4.1.118.Final.jar netty-common-4.1.118.Final.jar
+    Specification-Version: '4.2'
+    Main-Class: com.amazon.redshift.util.RedshiftJDBCMain
+    Name: com/amazon/redshift/jdbc/MetadataAPIHelper$GetBestRowIdentifier_Metadata.class
+    SHA-256-Digest: BMF7D9aBILMiNEYRremkRhf/uJOeTGXiKbWP5v1hhOo=
+  pom_properties: []
+  service_loader_files:
+  - META-INF/services/java.sql.Driver
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/slf4j-api-1.7.36.jar
+  kind: nested-jar
+  size_bytes: 41125
+  sha256: d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0
+  manifest:
+    Manifest-Version: '1.0'
+    Bundle-Description: The slf4j API
+    Implementation-Title: slf4j-api
+    Automatic-Module-Name: org.slf4j
+    Bundle-SymbolicName: slf4j.api
+    Implementation-Version: 1.7.36
+    Bundle-ManifestVersion: '2'
+    Bundle-RequiredExecutionEnvironment: J2SE-1.5
+    Bundle-Vendor: SLF4J.ORG
+    Import-Package: org.slf4j.impl;version=1.6.0
+    Export-Package: org.slf4j;version=1.7.36, org.slf4j.spi;version=1.7.36, org.slf4j.helpers;version=1.7.36,
+      org.slf4j.event;version=1.7.36
+    Bundle-Version: 1.7.36
+    Bundle-Name: slf4j-api
+    X-Compile-Target-JDK: '1.5'
+    X-Compile-Source-JDK: '1.5'
+    Build-Jdk-Spec: '1.8'
+    Created-By: Maven Jar Plugin 3.2.0
+  pom_properties:
+  - artifactId: slf4j-api
+    groupId: org.slf4j
+    version: 1.7.36
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/protobuf-java-util-3.25.5.jar
+  kind: nested-jar
+  size_bytes: 73140
+  sha256: dacc58b2c3d2fa8d4bddc1acb881e78d6cf7c137dd78bc1d67f6aca732436a8d
+  manifest:
+    Manifest-Version: '1.0'
+    Automatic-Module-Name: com.google.protobuf.util
+    Bnd-LastModified: '1726689423746'
+    Bundle-Description: Utilities for Protocol Buffers
+    Bundle-DocURL: https://developers.google.com/protocol-buffers/
+    Bundle-License: https://opensource.org/licenses/BSD-3-Clause
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Protocol Buffers [Util]
+    Bundle-SymbolicName: com.google.protobuf.util
+    Bundle-Version: 3.25.5
+    Export-Package: com.google.protobuf.util;version="3.25.5";uses:="com.google.protobuf,javax.annotation"
+    Import-Package: com.google.common.base;version="[32.0,33)",com.google.common.io;version="[32.0,33)",com.google.common.math;version="[32.0,33)",com.google.common.primitives;version="[32.0,33)",com.google.gson;version="[2.8,3)",com.google.gson.stream;version="[2.8,3)",com.google.protobuf,javax.annotation;version="[3.0,4)",sun.misc;resolution:=optional
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.4.0.202211291949
+    Created-By: mergejars
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/error_prone_annotations-2.18.0.jar
+  kind: nested-jar
+  size_bytes: 16017
+  sha256: 9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: Maven JAR Plugin 3.2.2
+    Build-Jdk-Spec: '11'
+    Automatic-Module-Name: com.google.errorprone.annotations
+  pom_properties:
+  - artifactId: error_prone_annotations
+    groupId: com.google.errorprone
+    version: 2.18.0
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/guava-33.7.2-jre.jar
+  kind: nested-jar
+  size_bytes: 3057659
+  sha256: b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+  manifest:
+    Manifest-Version: '1.0'
+    Build-Jdk-Spec: '21'
+    Bundle-Description: Guava is a suite of core and expanded libraries that include    utility
+      classes, Google's collections, I/O classes, and    much more.
+    Bundle-DocURL: https://github.com/google/guava/
+    Bundle-License: http://www.apache.org/licenses/LICENSE-2.0.txt
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: 'Guava: Google Core Libraries for Java'
+    Bundle-SymbolicName: com.google.guava
+    Bundle-Version: 33.7.2.jre
+    Created-By: Apache Maven Bundle Plugin 5.1.9
+    Export-Package: com.google.common.annotations;version="33.7.2",com.google.common.base;version="33.7.2";uses:="org.jspecify.annotations",com.google.common.cache;version="33.7.2";uses:="com.google.common.base,com.google.common.collect,com.google.common.util.concurrent,org.jspecify.annotations",com.google.common.collect;version="33.7.2";uses:="com.google.common.base,org.jspecify.annotations",com.google.common.escape;version="33.7.2";uses:="com.google.common.base,org.jspecify.annotations",com.google.common.eventbus;version="33.7.2",com.google.common.graph;version="33.7.2";uses:="com.google.common.collect,org.jspecify.annotations",com.google.common.hash;version="33.7.2";uses:="com.google.common.base,org.jspecify.annotations",com.google.common.html;version="33.7.2";uses:="com.google.common.escape",com.google.common.io;version="33.7.2";uses:="com.google.common.base,com.google.common.collect,com.google.common.graph,com.google.common.hash,org.jspecify.annotations",com.google.common.math;version="33.7.2";uses:="org.jspecify.annotations",com.google.common.net;version="33.7.2";uses:="com.google.common.base,com.google.common.collect,com.google.common.escape,org.jspecify.annotations",com.google.common.primitives;version="33.7.2";uses:="com.google.common.base,org.jspecify.annotations",com.google.common.reflect;version="33.7.2";uses:="com.google.common.collect,com.google.common.io,org.jspecify.annotations",com.google.common.util.concurrent;version="33.7.2";uses:="com.google.common.base,com.google.common.collect,org.jspecify.annotations",com.google.common.xml;version="33.7.2";uses:="com.google.common.escape"
+    Import-Package: com.google.common.util.concurrent.internal;version="[1.0,2)",org.jspecify.annotations;resolution:=optional;version="[1.0,2)",javax.crypto;resolution:=optional,javax.crypto.spec;resolution:=optional,sun.misc;resolution:=optional
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.3.1.202206071316
+  pom_properties:
+  - artifactId: guava
+    groupId: com.google.guava
+    version: 33.7.2-jre
+  service_loader_files: []
+  descriptor_files: []
+- path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/protobuf-java-3.25.5.jar
+  kind: nested-jar
+  size_bytes: 1875414
+  sha256: 8540247fad9e06baefa8fb45eb313802d019f485f14300e0f9d6b556ed88e753
+  manifest:
+    Manifest-Version: '1.0'
+    Created-By: mergejars
+    Automatic-Module-Name: com.google.protobuf
+    Bnd-LastModified: '1726689439980'
+    Bundle-Description: Core Protocol Buffers library. Protocol Buffers are a way
+      of encoding structured data in an efficient yet extensible format.
+    Bundle-DocURL: https://developers.google.com/protocol-buffers/
+    Bundle-License: https://opensource.org/licenses/BSD-3-Clause
+    Bundle-ManifestVersion: '2'
+    Bundle-Name: Protocol Buffers [Core]
+    Bundle-SymbolicName: com.google.protobuf
+    Bundle-Version: 3.25.5
+    Export-Package: com.google.protobuf;version="3.25.5",com.google.protobuf.compiler;version="3.25.5";uses:="com.google.protobuf"
+    Import-Package: com.google.protobuf;version="[3.25,4)",sun.misc;resolution:=optional
+    Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version=1.8))"
+    Tool: Bnd-6.4.0.202211291949
+    Target-Label: //java/core:lite_runtime_only
+  pom_properties: []
+  service_loader_files: []
+  descriptor_files: []

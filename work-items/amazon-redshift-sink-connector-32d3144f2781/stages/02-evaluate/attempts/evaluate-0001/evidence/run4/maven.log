@@ -1,0 +1,75 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< fixture:redshift-contract >----------------------
+[INFO] Building redshift-contract 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ redshift-contract ---
+[INFO] skip non existing resourceDirectory /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ redshift-contract ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ redshift-contract ---
+[INFO] Copying 4 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ redshift-contract ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.0:test (default-test) @ redshift-contract ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running fixture.RedshiftTest
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: Failed to load class "org.slf4j.impl.StaticMDCBinder".
+SLF4J: Defaulting to no-operation MDCAdapter implementation.
+SLF4J: See http://www.slf4j.org/codes.html#no_static_mdc_binder for further details.
+2026-12-16T16:56:11.695511Z services apache/kafka:3.9.1 confluentinc/cp-kafka-connect:7.9.6 postgres:16.4
+2026-12-16T16:56:16.441634Z GET /metrics 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+2026-12-16T16:56:16.444721Z GET /prometheus 404 {"error_code":404,"message":"HTTP 404 Not Found"}
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 16.69 s <<< FAILURE! -- in fixture.RedshiftTest
+[ERROR] fixture.RedshiftTest.redshiftContract -- Time elapsed: 16.48 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: {"name":"rs","connector":{"state":"FAILED","worker_id":"worker:8083","trace":"java.lang.NoClassDefFoundError: io/confluent/serializers/ProtoSerde\n\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)\n\tat java.base/java.lang.ClassLoader.defineClass(Unknown Source)\n\tat java.base/java.security.SecureClassLoader.defineClass(Unknown Source)\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(Unknown Source)\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(Unknown Source)\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(Unknown Source)\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(Unknown Source)\n\tat java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(Unknown Source)\n\tat java.base/java.lang.ClassLoader.loadClass(Unknown Source)\n\tat io.confluent.license.LicenseStore.setupAndCreateKafkaBasedLog(LicenseStore.java:261)\n\tat io.confluent.license.LicenseStore.<init>(LicenseStore.java:202)\n\tat io.confluent.license.LicenseStore.<init>(LicenseStore.java:160)\n\tat io.confluent.license.LicenseStore.<init>(LicenseStore.java:133)\n\tat io.confluent.license.LicenseStore.<init>(LicenseStore.java:119)\n\tat io.confluent.license.LicenseManager.<init>(LicenseManager.java:188)\n\tat io.confluent.license.LicenseManager.<init>(LicenseManager.java:172)\n\tat io.confluent.connect.utils.licensing.ConnectLicenseManager$Builder.lambda$build$0(ConnectLicenseManager.java:210)\n\tat io.confluent.connect.utils.licensing.ConnectLicenseManager.registerOrValidateLicense(ConnectLicenseManager.java:255)\n\tat io.confluent.connect.aws.redshift.RedshiftSinkConnector.doStart(RedshiftSinkConnector.java:52)\n\tat io.confluent.connect.aws.redshift.RedshiftSinkConnector.start(RedshiftSinkConnector.java:44)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doStart(WorkerConnector.java:216)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.start(WorkerConnector.java:245)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:404)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:385)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doRun(WorkerConnector.java:165)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.run(WorkerConnector.java:125)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: java.lang.ClassNotFoundException: io.confluent.serializers.ProtoSerde\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(Unknown Source)\n\tat java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(Unknown Source)\n\tat java.base/java.lang.ClassLoader.loadClass(Unknown Source)\n\t... 32 more\n"},"tasks":[],"type":"sink"}
+	at org.junit.jupiter.api.AssertionUtils.fail(AssertionUtils.java:38)
+	at org.junit.jupiter.api.Assertions.fail(Assertions.java:138)
+	at fixture.RedshiftTest.running(RedshiftTest.java:209)
+	at fixture.RedshiftTest.configure(RedshiftTest.java:296)
+	at fixture.RedshiftTest.exercise(RedshiftTest.java:302)
+	at fixture.RedshiftTest.runWorker(RedshiftTest.java:390)
+	at fixture.RedshiftTest.redshiftContract(RedshiftTest.java:416)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   RedshiftTest.redshiftContract:416->runWorker:390->exercise:302->configure:296->running:209 {"name":"rs","connector":{"state":"FAILED","worker_id":"worker:8083","trace":"java.lang.NoClassDefFoundError: io/confluent/serializers/ProtoSerde\n\tat java.base/java.lang.ClassLoader.defineClass1(Native Method)\n\tat java.base/java.lang.ClassLoader.defineClass(Unknown Source)\n\tat java.base/java.security.SecureClassLoader.defineClass(Unknown Source)\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.defineClass(Unknown Source)\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.findClassOnClassPathOrNull(Unknown Source)\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClassOrNull(Unknown Source)\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(Unknown Source)\n\tat java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(Unknown Source)\n\tat java.base/java.lang.ClassLoader.loadClass(Unknown Source)\n\tat io.confluent.license.LicenseStore.setupAndCreateKafkaBasedLog(LicenseStore.java:261)\n\tat io.confluent.license.LicenseStore.<init>(LicenseStore.java:202)\n\tat io.confluent.license.LicenseStore.<init>(LicenseStore.java:160)\n\tat io.confluent.license.LicenseStore.<init>(LicenseStore.java:133)\n\tat io.confluent.license.LicenseStore.<init>(LicenseStore.java:119)\n\tat io.confluent.license.LicenseManager.<init>(LicenseManager.java:188)\n\tat io.confluent.license.LicenseManager.<init>(LicenseManager.java:172)\n\tat io.confluent.connect.utils.licensing.ConnectLicenseManager$Builder.lambda$build$0(ConnectLicenseManager.java:210)\n\tat io.confluent.connect.utils.licensing.ConnectLicenseManager.registerOrValidateLicense(ConnectLicenseManager.java:255)\n\tat io.confluent.connect.aws.redshift.RedshiftSinkConnector.doStart(RedshiftSinkConnector.java:52)\n\tat io.confluent.connect.aws.redshift.RedshiftSinkConnector.start(RedshiftSinkConnector.java:44)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doStart(WorkerConnector.java:216)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.start(WorkerConnector.java:245)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:404)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doTransitionTo(WorkerConnector.java:385)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.doRun(WorkerConnector.java:165)\n\tat org.apache.kafka.connect.runtime.WorkerConnector.run(WorkerConnector.java:125)\n\tat org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)\n\tat java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)\n\tat java.base/java.util.concurrent.FutureTask.run(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)\n\tat java.base/java.lang.Thread.run(Unknown Source)\nCaused by: java.lang.ClassNotFoundException: io.confluent.serializers.ProtoSerde\n\tat java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(Unknown Source)\n\tat java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(Unknown Source)\n\tat java.base/java.lang.ClassLoader.loadClass(Unknown Source)\n\t... 32 more\n"},"tasks":[],"type":"sink"}
+[INFO] 
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.978 s
+[INFO] Finished at: 2026-12-17T00:56:20+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.0:test (default-test) on project redshift-contract: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/stages/02-evaluate/attempts/evaluate-0001/outputs/e2e-tests/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

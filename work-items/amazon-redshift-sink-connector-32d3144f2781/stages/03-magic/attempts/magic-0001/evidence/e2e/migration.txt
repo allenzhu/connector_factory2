@@ -1,0 +1,21 @@
+测试迁移清单。原运行时信息只保留在测试契约。测试使用 -Dconnector.runtime.profile=rewritten 和 -Dconnector.plugin.zip=<绝对路径>。不传插件路径时构建仅编译 E2E。测试夹具、单 Task 与分区、合成数据和 PostgreSQL 后端不变，原归一化规则为空。
+e2e-tests/pom.xml   Evaluate 018516f3502b425e759448796b855d894ccd30820c87803edf0114b6be0333e7   Magic eba9f5ffdff88532e6b0d5f603deef95d945fa3aabb897806b773aa511b6fb59
+e2e-tests/src/test/java/fixture/Gateway.java   Evaluate 48f34bf0e295a2db5006781069e706b50b443ad50d3c375866173855e5d60a34   Magic 4ca3bf80e834bf321c55091a16d400e3645069e5c359c23ca8ad8c2fa7c14205
+e2e-tests/src/test/java/fixture/MBeanSnapshot.java   Evaluate e8a88c6536b47a70f7a9bdff63e30c361c7b88555d2d2425caa84ed471b09914   Magic 80737f8e604fdeb719318083a2d84b71ec193afba5ddfbf70075cfb3cb43eccf
+e2e-tests/src/test/java/fixture/RedshiftTest.java   Evaluate 26d883c5b88f70a39cd77ee64ec30b4c18dff652ce49ebbee4337c13cb899b88   Magic 2c9f1e9e7eaa1bf21b649cfc5c94baa790fa7e579496c543f58274a686fc83b9
+e2e-tests/src/test/resources/backend.sql   Evaluate db4dbf7d6802b7e9befed99e1fb873493ef966c4b6fe37fa20c3770e897e0b2e   Magic db4dbf7d6802b7e9befed99e1fb873493ef966c4b6fe37fa20c3770e897e0b2e
+e2e-tests/src/test/resources/broker.properties   Evaluate 4671ee429e460fbf9c705905ed4767116104d2225369c3d3b51a979b3303f5a3   Magic 4671ee429e460fbf9c705905ed4767116104d2225369c3d3b51a979b3303f5a3
+e2e-tests/src/test/resources/quiet.properties   Evaluate d1ac4924dd85d8353f9439b5177e449f1e16fc19fd152331e48e39f9a8abe437   Magic d1ac4924dd85d8353f9439b5177e449f1e16fc19fd152331e48e39f9a8abe437
+e2e-tests/src/test/resources/worker.properties   Evaluate 3c36ccd16b412016577fcbf1bbe76aa6d716d7c4a7de81b3599c2732c0641564   Magic 3c36ccd16b412016577fcbf1bbe76aa6d716d7c4a7de81b3599c2732c0641564
+e2e-tests/test-contract.yaml   Evaluate 5ee9512b002f9fe54364540a31eee7c0eb995a937541f67ee57d9e056b6f9fac   Magic 5ee9512b002f9fe54364540a31eee7c0eb995a937541f67ee57d9e056b6f9fac
+record-mapping  data_mapping  e2e-tests/src/test/java/fixture/RedshiftTest.java  id 和 title 落入同名列，第二行 title 为 SQL NULL。
+task-start  task_assignment  e2e-tests/src/test/java/fixture/RedshiftTest.java  Connector、唯一 Task 0 为 RUNNING，提交 events-0 的 offset 5。
+offset-resume  offset_recovery  e2e-tests/src/test/java/fixture/RedshiftTest.java  events-0 前进至 9，表内恰有 1 至 9，无重复和缺失。
+partition-order  delivery_ordering  e2e-tests/src/test/java/fixture/RedshiftTest.java  首批 1 到 5 依次入库，跨批次保序。
+transient-retry  error_retry_dlq  e2e-tests/src/test/java/fixture/RedshiftTest.java  注入后重试，序列计数恰为 2，id=7 只出现一次。
+batch-backpressure  batching_backpressure  e2e-tests/src/test/java/fixture/RedshiftTest.java  锁期间表内 10 行，释放后共 16 行且提交 offset 16。
+add-column  schema_evolution  e2e-tests/src/test/java/fixture/RedshiftTest.java  新增可空 INTEGER 列，旧行为空，新行 score 为 60。
+monitoring  observability_operations  e2e-tests/src/test/java/fixture/RedshiftTest.java  Sink 入口可发现，运行态可查，存在 Connect 通用 sink-task-metrics。
+database-recovery  external_system_recovery  e2e-tests/src/test/java/fixture/RedshiftTest.java  拒绝期间没有 id=8，恢复后只出现一次并提交 offset 8。
+worker-restart  connect_worker_recovery  e2e-tests/src/test/java/fixture/RedshiftTest.java  恢复 RUNNING 且能继续写入第 9 条。
+broker-resume  kafka_recovery  e2e-tests/src/test/java/fixture/RedshiftTest.java  表内共 10 行，提交位置为 10。

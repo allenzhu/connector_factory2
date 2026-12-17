@@ -1,0 +1,245 @@
+schema_version: 1
+status: SUCCEEDED
+summary: 改写 ZIP 在 Apache Kafka 和 Kafka Connect 3.9.1 上通过全部 11 个基线场景。按序写入 16 行，events-0 提交位置为 16。
+magic_attempt: magic-0001
+optimize_attempt: optimize-0001
+evaluate_attempt: evaluate-0001
+project_root: project/amazon-redshift-sink-connector
+project_fingerprint: 017bda1b7e9c8e24b66adf11ed3a5e22c5e1a789980fb0947962acd0e10012cb
+test_command: mvn -B -ntp -o -pl e2e-tests verify -Dconnector.plugin.zip=/Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/project/amazon-redshift-sink-connector/distribution/target/amazon-redshift-sink-connector-1.2.12.zip
+  -Dconnector.runtime.profile=rewritten -Dconnector.evidence.dir=/Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/stages/05-e2e/attempts/e2e-0001/evidence/runtime
+  -DargLine=-Djava.io.tmpdir=/var/folders/_r/snl3n9j972s_075n9cd7999c0000gn/T/connector-factory2-e2e-e2e-0001-a3wl9pps
+test_exit_code: 0
+runtime:
+  profile: rewritten
+  connect_distribution: apache
+  kafka_version: 3.9.1
+  kafka_connect_version: 3.9.1
+  image: apache/kafka:3.9.1
+  external_system: postgres:16.4
+  adapter: fixture.Gateway
+  evidence:
+  - evidence/runtime/images.txt
+  - evidence/runtime/version.json
+  - evidence/runtime/plugins.json
+  - evidence/runtime/task-start-state.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/broker.log
+  - evidence/runtime/maven.log
+  - evidence/runtime/fixture.RedshiftTest.txt
+build:
+  status: SUCCEEDED
+  command: mvn -B -ntp clean verify
+  exit_code: 0
+  evidence:
+  - evidence/build/maven.log
+  - evidence/build/summary.md
+  - evidence/build/distribution.txt
+  - evidence/build/zip-integrity.txt
+  - evidence/build/verified-mount.json
+  - evidence/build/after.sha256
+plugin:
+  discovered: true
+  connector_started: true
+  task_started: true
+scenario_counts:
+  PASSED: 11
+  FAILED: 0
+  BLOCKED: 0
+  NOT_RUN: 0
+scenarios:
+- scenario_id: record-mapping
+  status: PASSED
+  expected: id 和 title 落入同名列，第二行 title 为 SQL NULL。
+  actual: 前 5 行 id、title 与输入逐项相符，第二行经 IS NULL 查询确认。
+  evidence:
+  - evidence/scenarios/record-mapping/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/input-1.jsonl
+  - evidence/runtime/record-mapping-rows.txt
+  - evidence/runtime/task-start-offsets.json
+  - evidence/runtime/record-mapping-state.json
+  - evidence/runtime/postgres.log
+  - evidence/runtime/worker1.log
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: task-start
+  status: PASSED
+  expected: Connector、唯一 Task 0 为 RUNNING，提交 events-0 的 offset 5。
+  actual: Connector 和唯一 Task 0 处于 RUNNING，events-0 提交位置为 5。
+  evidence:
+  - evidence/scenarios/task-start/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/task-start-state.json
+  - evidence/runtime/task-start-offsets.json
+  - evidence/runtime/worker1.log
+  - evidence/runtime/input-1.jsonl
+  - evidence/runtime/record-mapping-rows.txt
+  - evidence/runtime/config.json
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: offset-resume
+  status: PASSED
+  expected: events-0 前进至 9，表内恰有 1 至 9，无重复和缺失。
+  actual: 替换 worker 前后提交位置由 8 推进至 9，按 seq 查询仅有 id 1 至 9。
+  evidence:
+  - evidence/scenarios/offset-resume/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/database-recovery-offsets.json
+  - evidence/runtime/offset-resume-offsets.json
+  - evidence/runtime/worker-restart-rows.txt
+  - evidence/runtime/input-9.jsonl
+  - evidence/runtime/worker-restart-state.json
+  - evidence/runtime/worker2.log
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: partition-order
+  status: PASSED
+  expected: 首批 1 到 5 依次入库，跨批次保序。
+  actual: 按 seq 查询结果与发送顺序一致，首批 1 至 5，全量 1 至 16。
+  evidence:
+  - evidence/scenarios/partition-order/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/input-1.jsonl
+  - evidence/runtime/record-mapping-rows.txt
+  - evidence/runtime/final.txt
+  - evidence/runtime/task-start-state.json
+  - evidence/runtime/task-start-offsets.json
+  - evidence/runtime/batch-backpressure-offsets.json
+  - evidence/runtime/postgres.log
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: transient-retry
+  status: PASSED
+  expected: 注入后重试，序列计数恰为 2，id=7 只出现一次。
+  actual: 第 7 条首次写入触发一次性异常，重试计数为 2，id 7 仅落库一次。
+  evidence:
+  - evidence/scenarios/transient-retry/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/input-7.jsonl
+  - evidence/runtime/worker1.log
+  - evidence/runtime/postgres.log
+  - evidence/runtime/transient-retry-rows.txt
+  - evidence/runtime/transient-retry-state.json
+  - evidence/runtime/database-recovery-offsets.json
+  - evidence/runtime/jmx-retry.txt
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: batch-backpressure
+  status: PASSED
+  expected: 锁期间表内 10 行，释放后共 16 行且提交 offset 16。
+  actual: 首批存在双行 INSERT。锁期间 10 行，在途记录数为 6，解锁后归零，最终 16 行且 offset 为 16。
+  evidence:
+  - evidence/scenarios/batch-backpressure/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/input-11.jsonl
+  - evidence/runtime/postgres.log
+  - evidence/runtime/jmx-backlog.txt
+  - evidence/runtime/jmx-caught-up.txt
+  - evidence/runtime/batch-backpressure-offsets.json
+  - evidence/runtime/final.txt
+  - evidence/runtime/batch-backpressure-state.json
+  - evidence/runtime/batch-backpressure-rows.txt
+  - evidence/runtime/worker2.log
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: add-column
+  status: PASSED
+  expected: 新增可空 INTEGER 列，旧行为空，新行 score 为 60。
+  actual: score 列为可空 integer，旧 5 行均为空，第 6 行为 60。
+  evidence:
+  - evidence/scenarios/add-column/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/input-6.jsonl
+  - evidence/runtime/postgres.log
+  - evidence/runtime/schema.txt
+  - evidence/runtime/final.txt
+  - evidence/runtime/add-column-rows.txt
+  - evidence/runtime/add-column-state.json
+  - evidence/runtime/database-recovery-offsets.json
+  - evidence/runtime/worker1.log
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: monitoring
+  status: PASSED
+  expected: Sink 入口可发现，运行态可查，存在 Connect 通用 sink-task-metrics。
+  actual: REST 发现 Sink 1.2.12，Task 0 运行中，JMX 检出 Connect 通用 sink-task-metrics。
+  evidence:
+  - evidence/scenarios/monitoring/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/plugins.json
+  - evidence/runtime/task-start-state.json
+  - evidence/runtime/jmx-before.txt
+  - evidence/runtime/jmx-idle.txt
+  - evidence/runtime/jmx-retry.txt
+  - evidence/runtime/jmx-backlog.txt
+  - evidence/runtime/config.json
+  - evidence/runtime/task-start-offsets.json
+  - evidence/runtime/jmx-caught-up.txt
+  - evidence/runtime/worker1.log
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: database-recovery
+  status: PASSED
+  expected: 拒绝期间没有 id=8，恢复后只出现一次并提交 offset 8。
+  actual: CHECK 约束拒绝写入时 id 8 为 0 行，移除约束后只出现一次，提交位置为 8。
+  evidence:
+  - evidence/scenarios/database-recovery/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/input-8.jsonl
+  - evidence/runtime/postgres.log
+  - evidence/runtime/worker1.log
+  - evidence/runtime/database-recovery-rows.txt
+  - evidence/runtime/database-recovery-offsets.json
+  - evidence/runtime/database-recovery-state.json
+  - evidence/runtime/jmx-db-failure.txt
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: worker-restart
+  status: PASSED
+  expected: 恢复 RUNNING 且能继续写入第 9 条。
+  actual: 原 worker 被移除后另一个容器接管同一组的 Task 0，恢复 RUNNING 并完成第 9 条写入。
+  evidence:
+  - evidence/scenarios/worker-restart/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/input-9.jsonl
+  - evidence/runtime/worker1.log
+  - evidence/runtime/worker2.log
+  - evidence/runtime/worker-restart-state.json
+  - evidence/runtime/worker-restart-rows.txt
+  - evidence/runtime/running.txt
+  - evidence/runtime/after-restart.txt
+  - evidence/runtime/offset-resume-offsets.json
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+- scenario_id: broker-resume
+  status: PASSED
+  expected: 表内共 10 行，提交位置为 10。
+  actual: 单 broker 暂停 5 秒再恢复，第 10 条写入成功，表内有 10 行，提交位置为 10。
+  evidence:
+  - evidence/scenarios/broker-resume/result.json
+  - evidence/runtime/timeline.log
+  - evidence/runtime/input-10.jsonl
+  - evidence/runtime/broker.log
+  - evidence/runtime/broker-resume-rows.txt
+  - evidence/runtime/broker-resume-offsets.json
+  - evidence/runtime/worker2.log
+  - evidence/runtime/worker-restart-state.json
+  - evidence/runtime/batch-backpressure-state.json
+  - evidence/runtime/schema.txt
+  - evidence/runtime/fixture.sha256
+  - evidence/runtime/fixture.RedshiftTest.txt
+artifact:
+  path: outputs/tested-artifact.zip
+  sha256: d695862261ba3b9859bc79e3c12abe30d373f1ec4da34d1ada44a01296e93111
+  available: true
+issues: []

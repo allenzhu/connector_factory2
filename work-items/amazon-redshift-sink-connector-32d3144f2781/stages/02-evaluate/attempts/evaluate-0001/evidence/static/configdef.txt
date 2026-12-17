@@ -1,0 +1,304 @@
+Connection
+^^^^^^^^^^
+
+``aws.redshift.domain``
+  Domain of the leader of the cluster
+
+  * Type: string
+  * Importance: high
+
+``aws.redshift.port``
+  Port number for incoming connections to the leader
+
+  * Type: int
+  * Default: 5439
+  * Valid Values: [0,...,65535]
+  * Importance: medium
+
+``aws.redshift.database``
+  Name of the database on the cluster
+
+  * Type: string
+  * Importance: high
+
+``aws.redshift.user``
+  Username to authenticate with the database
+
+  * Type: string
+  * Importance: high
+
+``jdbc.credentials.provider.class``
+  Credentials provider or provider chain to use for authentication to database. By default the connector uses ``io.confluent.connect.aws.redshift.jdbc.util.DefaultJdbcCredentialsProvider``.
+
+  * Type: class
+  * Default: io.confluent.connect.aws.redshift.jdbc.util.DefaultJdbcCredentialsProvider
+  * Valid Values: Any class implementing: interface io.confluent.connect.aws.redshift.jdbc.util.JdbcCredentialsProvider
+  * Importance: low
+
+``aws.redshift.password``
+  Password to authenticate with the database
+
+  * Type: password
+  * Importance: high
+
+``connection.attempts``
+  Maximum number of attempts to retrieve a valid JDBC connection. Must be a positive integer.
+
+  * Type: int
+  * Default: 3
+  * Valid Values: [1,...]
+  * Importance: low
+
+``connection.backoff.ms``
+  Backoff time in milliseconds between connection attempts.
+
+  * Type: long
+  * Default: 10000 (10 seconds)
+  * Importance: low
+
+Writes
+^^^^^^
+
+``insert.mode``
+  The insertion mode to use. Supported modes are:
+
+  ``insert``
+
+      Use standard SQL ``INSERT`` statements.
+
+  ``upsert``
+
+      Use the appropriate upsert semantics for the target database if it is supported by the connector, e.g. ``INSERT OR IGNORE``.
+
+  ``update``
+
+      Use the appropriate update semantics for the target database if it is supported by the connector, e.g. ``UPDATE``.
+
+  * Type: string
+  * Default: insert
+  * Valid Values: [insert, upsert, update]
+  * Importance: high
+
+``batch.size``
+  Specifies how many records to attempt to batch together for insertion into the destination table, when possible.
+
+  * Type: int
+  * Default: 3000
+  * Valid Values: [0,...]
+  * Importance: medium
+
+``delete.enabled``
+  Whether to treat ``null`` record values as deletes. Requires ``pk.mode`` to be ``record_key``.
+
+  * Type: boolean
+  * Default: false
+  * Importance: medium
+
+``table.types``
+  The comma-separated types of database tables to which the sink connector can write. By default this is ``TABLE``, but any combination of ``TABLE``, ``PARTITIONED TABLE`` and ``VIEW`` is allowed. Not all databases support writing to views, and when they do the sink connector will fail if the view definition does not match the records' schemas (regardless of ``auto.evolve``).
+
+  * Type: list
+  * Default: TABLE
+  * Valid Values: [table, partitioned table, view]
+  * Importance: low
+
+``replace.null.with.default``
+  Whether to replace ``null`` value with default value
+
+  * Type: boolean
+  * Default: true
+  * Importance: low
+
+Data Mapping
+^^^^^^^^^^^^
+
+``table.name.format``
+  A format string for the destination table name, which may contain '${topic}' as a placeholder for the originating topic name.
+
+  For example, ``kafka_${topic}`` for the topic 'orders' will map to the table name 'kafka_orders'.
+
+  * Type: string
+  * Default: ${topic}
+  * Valid Values: non-empty string
+  * Importance: medium
+
+``pk.mode``
+  The primary key mode, also refer to ``pk.fields`` documentation for interplay. Supported modes are:
+
+  ``none``
+
+      No keys utilized.
+
+  ``kafka``
+
+      Kafka coordinates are used as the PK.
+
+  ``record_key``
+
+      Field(s) from the record key are used, which may be a primitive or a struct.
+
+  ``record_value``
+
+      Field(s) from the record value are used, which must be a struct.
+
+  * Type: string
+  * Default: none
+  * Valid Values: [none, kafka, record_key, record_value]
+  * Importance: high
+
+``pk.fields``
+  List of comma-separated primary key field names. The runtime interpretation of this config depends on the ``pk.mode``:
+
+  ``none``
+
+      Ignored as no fields are used as primary key in this mode.
+
+  ``kafka``
+
+      Must be a trio representing the Kafka coordinates, defaults to ``__connect_topic,__connect_partition,__connect_offset`` if empty.
+
+  ``record_key``
+
+      If empty, all fields from the key struct will be used, otherwise used to extract the desired fields - for primitive key only a single field name must be configured.
+
+  ``record_value``
+
+      If empty, all fields from the value struct will be used, otherwise used to extract the desired fields.
+
+  * Type: list
+  * Default: ""
+  * Importance: medium
+
+``fields.whitelist``
+  List of comma-separated record value field names. If empty, all fields from the record value are utilized, otherwise used to filter to the desired fields.
+
+  Note that ``pk.fields`` is applied independently in the context of which field(s) form the primary key columns in the destination database, while this configuration is applicable for the other columns.
+
+  * Type: list
+  * Default: ""
+  * Importance: medium
+
+``db.timezone``
+  Name of the JDBC timezone that should be used in the connector when inserting time-based values. Defaults to UTC.
+
+  * Type: string
+  * Default: UTC
+  * Valid Values: Any valid JDK time zone
+  * Importance: medium
+
+``date.timezone``
+  Name of the JDBC timezone that should be used in the connector when inserting DATE type values. Defaults to DB_TIMEZONE that uses the timezone set for db.timzeone configuration (to maintain backward compatibility). It is recommended to set this to UTC to avoid conversion for DATE type values.
+
+  * Type: string
+  * Default: DB_TIMEZONE
+  * Valid Values: [db_timezone, utc]
+  * Importance: low
+
+``timestamp.fields.list``
+  List of comma-separated record value timestamp field names that should be converted to timestamps. These fields will be converted based on precision mode specified in timestamp.precision.mode(microseconds or nanoseconds). The timestamp fields included here should be Long or String type and nested fields are not supported.
+
+  * Type: list
+  * Default: ""
+  * Importance: medium
+
+``timestamp.precision.mode``
+  Convert the Timestamp with precision. If set to microseconds, the timestamp will be converted to microsecond precision. If set to nanoseconds the timestamp will be converted to nanoseconds precision.
+
+  * Type: string
+  * Default: MICROSECONDS
+  * Valid Values: [microseconds, nanoseconds]
+  * Importance: low
+
+``date.calendar.system``
+  Conversion of time since epoch value in kafka topic record to DATE or TIMESTAMP depends on the calendar used to interpret it. If LEGACY is used, it will use the hybrid Gregorian/Julian calendar which was the default in the older java date time APIs. However, if 'PROLEPTIC_GREGORIAN' is used, then it will use the proleptic gregorian calendar which extends the Gregorian rules backward indefinitely and does not apply the 1582 cutover. This matches the behavior of modern Java date/time APIs (java.time). This is defaulted to LEGACY for backward compatibility. The ideal setting for this depends on whether the values in source topic were populated using old or new java date time APIs. Changing this configuration on an existing connector might lead to a drift in the DATE/TIMESTAMP column's values populated in the sink database.
+
+  * Type: string
+  * Default: LEGACY
+  * Valid Values: [LEGACY, PROLEPTIC_GREGORIAN]
+  * Importance: low
+
+DDL Support
+^^^^^^^^^^^
+
+``auto.create``
+  Whether to automatically create the destination table based on record schema if it is found to be missing by issuing ``CREATE``.
+
+  * Type: boolean
+  * Default: false
+  * Importance: medium
+
+``auto.evolve``
+  Whether to automatically add columns in the table schema when found to be missing relative to the record schema by issuing ``ALTER``.
+
+  * Type: boolean
+  * Default: false
+  * Importance: medium
+
+``quote.sql.identifiers``
+  When to quote table names, column names, and other identifiers in SQL statements. For backward compatibility, the default is ``always``. Identifiers containing control characters are always rejected. With ``never``, identifiers also may not contain ``;``, SQL comment sequences (including ``#`` on MySQL and MariaDB), whitespace, quote characters, parentheses, or commas, since they cannot be used unquoted.
+
+  * Type: string
+  * Default: ALWAYS
+  * Importance: medium
+
+DML Support
+^^^^^^^^^^^
+
+``mssql.use.merge.holdlock``
+  Whether to use HOLDLOCK when performing a MERGE INTO upsert statement. Note that it is only applicable to SQL Server.
+
+  * Type: boolean
+  * Default: true
+  * Importance: low
+
+Retries
+^^^^^^^
+
+``max.retries``
+  The maximum number of times to retry on errors before failing the task.
+
+  * Type: int
+  * Default: 10
+  * Valid Values: [0,...]
+  * Importance: medium
+
+``retry.backoff.ms``
+  The time in milliseconds to wait following an error before a retry attempt is made.
+
+  * Type: int
+  * Default: 3000 (3 seconds)
+  * Valid Values: [0,...]
+  * Importance: medium
+
+Confluent Licensing
+^^^^^^^^^^^^^^^^^^^
+
+``confluent.license``
+  Confluent will issue a license key to each subscriber. The license key will be a short snippet of text that you can copy and paste. Without the license key, you can use the connector for a 30-day trial period. If you are a subscriber, please contact Confluent Support for more information.
+
+  * Type: password
+  * Default: [hidden]
+  * Valid Values: Confluent Platform license
+  * Importance: high
+
+``confluent.topic.bootstrap.servers``
+  A list of host/port pairs to use for establishing the initial connection to the Kafka cluster used for licensing. All servers in the cluster will be discovered from the initial connection. This list should be in the form ``host1:port1,host2:port2,...``. These servers are used only for the initial connection to discover the full cluster membership, which may change dynamically, so this list need not contain the full set of servers. You may want more than one, in case a server is down.
+
+  * Type: list
+  * Importance: high
+
+``confluent.topic``
+  Name of the Kafka topic used for Confluent Platform configuration, including licensing information.
+
+  * Type: string
+  * Default: _confluent-command
+  * Importance: low
+
+``confluent.topic.replication.factor``
+  The replication factor for the Kafka topic used for Confluent Platform configuration, including licensing information. This is used only if the topic does not already exist, and the default of 3 is appropriate for production use. If you are using a development environment with less than 3 brokers, you must set this to the number of brokers (often 1).
+
+  * Type: int
+  * Default: 3
+  * Importance: low
+
+

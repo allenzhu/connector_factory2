@@ -1,0 +1,15 @@
+schema_version: 1
+status: SUCCEEDED
+mode: initial
+summary: 修复 SQL 异常链脱敏时丢失堆栈及未知连接失败未报告的问题。12 项单元测试、依赖收敛、格式与静态检查、隔离加载和打包验证通过，11 个基线场景保持原样。
+magic_attempt: magic-0001
+e2e_attempt: null
+project_root: project/amazon-redshift-sink-connector
+before_project_fingerprint: c1ffef54de0e8de40ef7d653230c9256a0fc40b3e8fea2f6cb6f542a7f0266ed
+after_project_fingerprint: 017bda1b7e9c8e24b66adf11ed3a5e22c5e1a789980fb0947962acd0e10012cb
+changed_file_count: 15
+key_findings:
+- 两项回归测试在修复前均因异常原因缺失失败，修复后全部通过。
+- 测试依赖树三处原本由 Maven 选取的版本已显式固定。
+- 隔离加载验证 12 个方言、29 个业务配置项与驱动，未加载原包入口。
+issues: []

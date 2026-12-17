@@ -1,0 +1,51 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/DbStructure.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/DbStructure.java
+@@ -40,7 +40,6 @@
+             try {
+                 this.create(config, connection, tableId, fieldsMetadata);
+             } catch (SQLException cause) {
+-                SQLException sqle = cause;
+                 log.warn(
+                     "Create failed, will attempt amend if table already exists",
+                     LogUtil.redactSensitiveData(cause));
+@@ -48,9 +47,12 @@
+                 try {
+                     TableDefinition newDefn = this.tableDefns.refresh(connection, tableId);
+                     if (newDefn == null) {
+-                        throw sqle;
+-                    }
+-                } catch (SQLException ignored) {
++                        throw cause;
++                    }
++                } catch (SQLException refreshFailure) {
++                    if (refreshFailure != cause) {
++                        cause.addSuppressed(refreshFailure);
++                    }
+                     throw cause;
+                 } catch (TableAlterOrCreateException failure) {
+                     log.warn("Could not refresh table definition", failure);
+@@ -124,18 +126,18 @@
+                         List<String> amendTableQueries =
+                             this.dbDialect.buildAlterTable(tableId, missingFields);
+                         log.info(
+-                            "Amending {} to add missing fields:{} maxRetries:{} with SQL: {}",
+-                            new Object[]{type, missingFields, maxRetries, amendTableQueries});
++                            "Amending table {}, missingFieldCount={}, retriesRemaining={}",
++                            tableId,
++                            missingFields.size(),
++                            maxRetries);
+ 
+                         try {
+                             this.dbDialect.applyDdlStatements(connection, amendTableQueries);
+                         } catch (SQLException failure) {
+                             if (maxRetries <= 0) {
+                                 throw new TableAlterOrCreateException(
+-                                    String.format(
+-                                        "Failed to amend %s '%s' to add missing fields: %s",
+-                                        type, tableId, missingFields),
+-                                    failure);
++                                    "Failed to amend table " + tableId,
++                                    LogUtil.redactSensitiveData(failure));
+                             }
+ 
+                             log.warn(

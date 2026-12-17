@@ -1,0 +1,37 @@
+{
+  "scenario_id": "worker-restart",
+  "status": "PASSED",
+  "expected": "恢复 RUNNING 且能继续写入第 9 条。",
+  "actual": "原 worker 被移除后另一个容器接管同一组的 Task 0，恢复 RUNNING 并完成第 9 条写入。",
+  "dimension": "connect_worker_recovery",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "移除原 worker，再以相同集群、组和插件启动新容器，不重新提交配置。"
+  ],
+  "fault_injection": [
+    "替换 Connect worker。"
+  ],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:20:12.639428Z worker-restart {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:20:13.786643Z worker-restart {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:20:17.938894Z worker-restart {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:20:18.783917Z worker-restart rows=9",
+    "2026-12-16T17:20:18.810951Z worker-restart PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/input-9.jsonl",
+    "evidence/runtime/worker1.log",
+    "evidence/runtime/worker2.log",
+    "evidence/runtime/worker-restart-state.json",
+    "evidence/runtime/worker-restart-rows.txt",
+    "evidence/runtime/running.txt",
+    "evidence/runtime/after-restart.txt",
+    "evidence/runtime/offset-resume-offsets.json",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

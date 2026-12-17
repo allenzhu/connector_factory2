@@ -1,0 +1,33 @@
+{
+  "scenario_id": "monitoring",
+  "status": "PASSED",
+  "expected": "Sink 入口可发现，运行态可查，存在 Connect 通用 sink-task-metrics。",
+  "actual": "REST 发现 Sink 1.2.12，Task 0 运行中，JMX 检出 Connect 通用 sink-task-metrics。",
+  "dimension": "observability_operations",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "在发现、运行、重试、阻塞与恢复时检查 REST 和 JMX。"
+  ],
+  "fault_injection": [],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:19:51.578533Z monitoring PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/plugins.json",
+    "evidence/runtime/task-start-state.json",
+    "evidence/runtime/jmx-before.txt",
+    "evidence/runtime/jmx-idle.txt",
+    "evidence/runtime/jmx-retry.txt",
+    "evidence/runtime/jmx-backlog.txt",
+    "evidence/runtime/config.json",
+    "evidence/runtime/task-start-offsets.json",
+    "evidence/runtime/jmx-caught-up.txt",
+    "evidence/runtime/worker1.log",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

@@ -1,0 +1,30 @@
+schema_version: 1
+mode: initial
+evaluate_attempt: evaluate-0001
+baseline_scenario_ids:
+- add-column
+- batch-backpressure
+- broker-resume
+- database-recovery
+- monitoring
+- offset-resume
+- partition-order
+- record-mapping
+- task-start
+- transient-retry
+- worker-restart
+changed_test_paths:
+- e2e-tests/pom.xml
+reviews:
+- path: e2e-tests/pom.xml
+  kind: dependency_management
+  effect: ENVIRONMENT_ONLY
+  rationale: 只固定已解析的两个传递依赖版本，测试代码、输入、故障注入、容差及断言文件校验和均未变。
+  evidence:
+  - evidence/changes/pom.xml.diff
+  - evidence/build/dependencies-before.log
+  - evidence/build/maven.log
+removed_scenario_ids: []
+weakened_assertions: []
+expanded_tolerances: []
+baseline_revalidation_required: false

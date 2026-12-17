@@ -1,0 +1,30 @@
+schema_version: 1
+dependencies:
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-utils-0.4.0.jar
+  classification: private_rewritten
+  source_module: kafka-connect-aws-redshift
+  usage:
+    evidence:
+    - evidence/static/jdeps.txt
+    - evidence/dependencies/usage.txt
+    - evidence/compatibility/dependencies.txt
+  public_resolution:
+    status: unavailable
+    repositories:
+    - maven_central
+    - confluent_public
+    evidence:
+    - evidence/dependencies/resolution.txt
+unresolved: []
+runtime_dependencies:
+- coordinates: com.google.re2j:re2j:1.7
+  classification: public_dependency
+  repository: maven_central
+  evidence:
+  - evidence/dependencies/resolution.txt
+  - evidence/build/resolve.log
+- coordinates: com.oracle.database.jdbc:ojdbc8:19.7.0.0
+  classification: optional_provided
+  evidence:
+  - evidence/dependencies/optional.txt
+  - evidence/dependencies/metadata.txt

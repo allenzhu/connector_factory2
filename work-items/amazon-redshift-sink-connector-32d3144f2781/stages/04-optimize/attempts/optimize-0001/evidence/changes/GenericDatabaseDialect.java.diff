@@ -1,0 +1,95 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java
+@@ -18,6 +18,7 @@
+ import io.automq.connect.aws.redshift.jdbc.util.JdbcCredentials;
+ import io.automq.connect.aws.redshift.jdbc.util.JdbcCredentialsProvider;
+ import io.automq.connect.aws.redshift.jdbc.util.JdbcDriverInfo;
++import io.automq.connect.aws.redshift.jdbc.util.LogUtil;
+ import io.automq.connect.aws.redshift.jdbc.util.QuoteMethod;
+ import io.automq.connect.aws.redshift.jdbc.util.StringUtils;
+ import io.automq.connect.aws.redshift.jdbc.util.TableDefinition;
+@@ -197,7 +198,7 @@
+             try {
+                 conn.close();
+             } catch (Throwable failure) {
+-                glog.warn("Error while closing connection to {}", this.jdbcDriverInfo, failure);
++                glog.warn("Error closing connection for dialect {}", name(), LogUtil.redactSensitiveData(failure));
+             }
+         }
+     }
+@@ -237,7 +238,8 @@
+             try (Connection connection = this.getConnection()) {
+                 this.jdbcDriverInfo = this.createJdbcDriverInfo(connection);
+             } catch (SQLException failure) {
+-                throw new ConnectException("Unable to get JDBC driver information", failure);
++                throw new ConnectException(
++                    "Unable to get JDBC driver information", LogUtil.redactSensitiveData(failure));
+             }
+         }
+ 
+@@ -262,8 +264,8 @@
+                 (k, v) -> {
+                     if (!configKeys.contains("connection." + k)) {
+                         properties.put(k, v);
+-                        }
+-                    });
++                    }
++                });
+         return properties;
+     }
+ 
+@@ -395,11 +397,13 @@
+                     new IdentifierRules(separator, leadingQuoteStr, trailingQuoteStr));
+             } catch (SQLException failure) {
+                 if (this.defaultIdentifierRules == null) {
+-                    throw new ConnectException("Unable to get identifier metadata", failure);
++                    throw new ConnectException(
++                        "Unable to get identifier metadata", LogUtil.redactSensitiveData(failure));
+                 }
+ 
+                 this.identifierRules.set(this.defaultIdentifierRules);
+-                glog.warn("Unable to get identifier metadata; using default rules", failure);
++                glog.warn(
++                    "Using default identifier rules after a metadata error", LogUtil.redactSensitiveData(failure));
+             }
+         }
+ 
+@@ -451,8 +455,9 @@
+ 
+         } catch (SQLException failure) {
+             glog.error(
+-                "Failed to get current time from DB using {} and query '{}'",
+-                new Object[]{this, query, failure});
++                "Failed to get current time using dialect {}",
++                name(),
++                LogUtil.redactSensitiveData(failure));
+             throw failure;
+         }
+     }
+@@ -509,7 +514,7 @@
+                 this.log.warn(
+                     "Unable to set transaction isolation mode {}",
+                     transactionIsolationMode,
+-                    failure);
++                    LogUtil.redactSensitiveData(failure));
+             }
+         }
+     }
+@@ -930,6 +935,8 @@
+                         break;
+                     }
+                 }
++                // NUMERIC without an exact primitive mapping uses the DECIMAL schema.
++                // fall through
+             case 3:
+                 glog.debug("DECIMAL with precision: '{}' and scale: '{}'", precision, scale);
+                 scale = this.decimalScale(columnDefn);
+@@ -1144,6 +1151,8 @@
+                         return rs -> rs.getDouble(col);
+                     }
+                 }
++                // Keep the BigDecimal converter aligned with the DECIMAL schema fallback.
++                // fall through
+             case 3:
+                 int precision = defn.precision();
+                 glog.debug("DECIMAL with precision: '{}' and scale: '{}'", precision, defn.scale());

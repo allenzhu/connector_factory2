@@ -1,0 +1,35 @@
+--- a/e2e-tests/pom.xml
++++ b/e2e-tests/pom.xml
+@@ -6,6 +6,23 @@
+     <version>1.2.12</version>
+   </parent>
+   <artifactId>e2e-tests</artifactId>
++  <properties>
++    <jackson.version>2.18.2</jackson.version>
++  </properties>
++  <dependencyManagement>
++    <dependencies>
++      <dependency>
++        <groupId>com.fasterxml.jackson.core</groupId>
++        <artifactId>jackson-annotations</artifactId>
++        <version>${jackson.version}</version>
++      </dependency>
++      <dependency>
++        <groupId>org.slf4j</groupId>
++        <artifactId>slf4j-api</artifactId>
++        <version>1.7.36</version>
++      </dependency>
++    </dependencies>
++  </dependencyManagement>
+   <dependencies>
+     <dependency>
+       <groupId>org.junit.jupiter</groupId>
+@@ -22,7 +39,7 @@
+     <dependency>
+       <groupId>com.fasterxml.jackson.core</groupId>
+       <artifactId>jackson-databind</artifactId>
+-      <version>2.18.2</version>
++      <version>${jackson.version}</version>
+       <scope>test</scope>
+     </dependency>
+   </dependencies>

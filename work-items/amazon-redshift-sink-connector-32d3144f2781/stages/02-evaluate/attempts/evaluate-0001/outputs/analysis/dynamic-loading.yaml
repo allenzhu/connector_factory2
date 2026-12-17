@@ -1,0 +1,46 @@
+schema_version: 1
+service_loaders:
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  descriptor: META-INF/services/io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  service: io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  providers:
+  - io.confluent.connect.aws.redshift.jdbc.dialect.RedshiftDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.Db2DatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.DerbyDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.OracleDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.SqliteDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.PostgreSqlDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.MySqlDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.SqlServerDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.SapHanaDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.SybaseDatabaseDialect$Provider
+  - io.confluent.connect.aws.redshift.jdbc.dialect.VerticaDatabaseDialect$Provider
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/redshift-jdbc42-2.2.2.jar
+  descriptor: META-INF/services/java.sql.Driver
+  service: java.sql.Driver
+  providers:
+  - com.amazon.redshift.Driver
+reflection_sites:
+- owner: io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialects$1
+  target_class: io.confluent.connect.aws.redshift.jdbc.dialect.DatabaseDialectProvider
+  mechanism: ServiceLoader.load
+- owner: com.amazon.redshift.util.ObjectFactory
+  mechanism: Class.forName
+  rationale: 驱动可按配置反射创建对象，未观测额外用户类。
+class_name_configs:
+- name: jdbc.credentials.provider.class
+  default: io.confluent.connect.aws.redshift.jdbc.util.DefaultJdbcCredentialsProvider
+manifest_entries: []
+resources:
+- io/confluent/connect/aws/redshift/version.properties
+- kafka-connect-jdbc-version.properties
+risks:
+- 主类由插件扫描发现，原包未声明 SinkConnector 服务文件。
+- 迁移时同时处理方言 SPI 的路径、接口和实现、用户凭据实现的默认类名和版本资源。
+- 应保留 JDBC 驱动发现机制，避免混入其他版本的驱动。
+inspection_evidence:
+- evidence/static/archives.txt
+- evidence/static/services.json
+- evidence/metrics/javap.txt
+- evidence/run5/worker1.log

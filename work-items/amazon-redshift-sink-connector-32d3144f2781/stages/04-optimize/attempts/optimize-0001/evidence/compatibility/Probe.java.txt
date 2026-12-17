@@ -1,0 +1,59 @@
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.nio.file.*;
+import java.sql.Driver;
+import java.util.*;
+import org.apache.kafka.connect.sink.SinkConnector;
+
+class Probe {
+    static void require(boolean ok, String description) {
+        if (!ok) {
+            throw new AssertionError(description);
+        }
+        System.out.println("PASS " + description);
+    }
+
+    public static void main(String... args) throws Exception {
+        List<URL> urls = new ArrayList<>();
+        try (var files = Files.list(Path.of(args[0]))) {
+            for (Path p : files.sorted().toList()) {
+                urls.add(p.toUri().toURL());
+            }
+        }
+        try (var plugin = new URLClassLoader(urls.toArray(URL[]::new), Probe.class.getClassLoader())) {
+            Thread.currentThread().setContextClassLoader(plugin);
+            var connectors = ServiceLoader.load(SinkConnector.class).stream().toList();
+            require(connectors.size() == 1, "one SinkConnector provider");
+            var sink = connectors.get(0).get();
+            String base = "io.automq.connect.aws.redshift.";
+            require(sink.getClass().getName().equals(base + "RedshiftSinkConnector"), sink.getClass().getName());
+            require(sink.getClass().getClassLoader() == plugin, "isolated plugin classloader");
+            var task = sink.taskClass().getDeclaredConstructor().newInstance();
+            require(task.getClass().getName().equals(base + "RedshiftSinkTask"), task.getClass().getName());
+            require("1.2.12".equals(sink.version()) && task.version().equals(sink.version()), "both versions 1.2.12");
+            require(sink.config().names().size() == 29, "29 business config keys");
+            var credentials = sink.config().configKeys().get("jdbc.credentials.provider.class").defaultValue;
+            require(credentials == plugin.loadClass(base + "jdbc.util.DefaultJdbcCredentialsProvider"), "provider");
+            var registry = plugin.loadClass(base + "jdbc.dialect.DatabaseDialects");
+            var names = (Collection<?>) registry.getMethod("registeredDialectNames").invoke(null);
+            require(names.size() == 12 && names.contains("RedshiftDatabaseDialect"), names.toString());
+            require(ServiceLoader.load(Driver.class).stream()
+                .anyMatch(p -> p.type().getName().equals("com.amazon.redshift.Driver")), "Redshift JDBC SPI");
+            Map<String, String> config = Map.of("aws.redshift.domain", "example.invalid",
+                "aws.redshift.user", "test", "aws.redshift.password", UUID.randomUUID().toString(),
+                "aws.redshift.database", "test");
+            sink.start(config);
+            try {
+                require(sink.taskConfigs(2).size() == 2, "two task configurations");
+            } finally {
+                sink.stop();
+            }
+            try {
+                plugin.loadClass("io.confluent.connect.aws.redshift.RedshiftSinkConnector");
+                throw new AssertionError("unexpected old class");
+            } catch (ClassNotFoundException expected) {
+                System.out.println("PASS old entrypoint absent");
+            }
+        }
+    }
+}

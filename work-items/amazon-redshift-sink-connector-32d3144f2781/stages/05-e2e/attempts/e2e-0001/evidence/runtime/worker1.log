@@ -1,0 +1,253 @@
+Gateway ready
+[2026-12-16 17:19:46,822] WARN All plugins have ServiceLoader manifests, consider reconfiguring plugin.discovery=service_load (org.apache.kafka.connect.runtime.isolation.Plugins)
+[2026-12-16 17:19:47,381] INFO Worker starting (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:47,586] INFO Worker started (org.apache.kafka.connect.runtime.Worker)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+[2026-12-16 17:19:50,217] INFO Creating connector rs of type io.automq.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,219] INFO Instantiated connector rs with version 1.2.12 of type class io.automq.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,220] INFO Finished creating connector rs (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,256] INFO Creating task rs-0 (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,258] INFO Instantiated task rs-0 with version 1.2.12 of type io.automq.connect.aws.redshift.RedshiftSinkTask (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,258] INFO Set up the key converter class org.apache.kafka.connect.storage.StringConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,259] INFO Set up the value converter class org.apache.kafka.connect.json.JsonConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,259] INFO Set up the header converter class org.apache.kafka.connect.storage.SimpleHeaderConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,260] INFO Initializing: org.apache.kafka.connect.runtime.TransformationChain{} (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:19:50,272] INFO WorkerSinkTask{id=rs-0} Sink task finished initialization and start (org.apache.kafka.connect.runtime.WorkerSinkTask)
+[2026-12-16 17:19:50,272] INFO WorkerSinkTask{id=rs-0} Executing sink task (org.apache.kafka.connect.runtime.WorkerSinkTask)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Resolving JDBC columns via local_catalog
+Resolving JDBC columns via local_catalog
+[2026-12-16 17:19:57,692] ERROR Error during write operation. Attempting rollback. (io.automq.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=40001; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:159)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:149)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:75)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:72)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=40001; errorCode=0]
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+[2026-12-16 17:19:57,744] WARN Write of 1 records failed, remainingRetries=5 (io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=40001; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:159)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:149)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:75)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:72)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=40001; errorCode=0]
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+[2026-12-16 17:19:57,750] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=40001; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=40001; errorCode=0]
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=40001; errorCode=0]
+
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:96)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=40001; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=40001; errorCode=0]
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=40001; errorCode=0]
+
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:142)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:89)
+	... 12 more
+Caused by: io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=40001; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:159)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:149)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:75)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:72)
+	... 12 more
+Caused by: io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=40001; errorCode=0]
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Resolving JDBC columns via local_catalog
+[2026-12-16 17:20:01,683] ERROR Error during write operation. Attempting rollback. (io.automq.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=23514; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:159)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:149)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:75)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:72)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=23514; errorCode=0]
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+[2026-12-16 17:20:01,733] WARN Write of 1 records failed, remainingRetries=5 (io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=23514; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:159)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:149)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:75)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:72)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=23514; errorCode=0]
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+[2026-12-16 17:20:01,737] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=23514; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=23514; errorCode=0]
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=23514; errorCode=0]
+
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:96)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=23514; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=23514; errorCode=0]
+io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=23514; errorCode=0]
+
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:142)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:89)
+	... 12 more
+Caused by: io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedBatchUpdateException: <redacted> [class=java.sql.BatchUpdateException; SQLState=23514; errorCode=0; updateCountLength=1; firstExecuteFailedIndex=0]
+	at com.amazon.redshift.jdbc.BatchResultHandler.handleError(BatchResultHandler.java:168)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2224)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:590)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.internalExecuteBatch(RedshiftStatementImpl.java:1014)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeBatch(RedshiftStatementImpl.java:1042)
+	at com.amazon.redshift.jdbc.RedshiftPreparedStatement.executeBatch(RedshiftPreparedStatement.java:1809)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.executeUpdates(BufferedRecords.java:159)
+	at io.automq.connect.aws.redshift.jdbc.sink.BufferedRecords.flush(BufferedRecords.java:149)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:75)
+	at io.automq.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:72)
+	... 12 more
+Caused by: io.automq.connect.aws.redshift.jdbc.util.LogUtil$RedactedSqlException: <redacted> [class=com.amazon.redshift.util.RedshiftException; SQLState=23514; errorCode=0]
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	... 22 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Resolving JDBC columns via local_catalog

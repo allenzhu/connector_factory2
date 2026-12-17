@@ -1,0 +1,32 @@
+{
+  "scenario_id": "add-column",
+  "status": "PASSED",
+  "expected": "新增可空 INTEGER 列，旧行为空，新行 score 为 60。",
+  "actual": "score 列为可空 integer，旧 5 行均为空，第 6 行为 60。",
+  "dimension": "schema_evolution",
+  "operations": [
+    "以 RedshiftTest.redshiftContract 顺序共享同一隔离环境。",
+    "以 auto.evolve=true 发送含新增可空 int32 score 字段的第 6 条。"
+  ],
+  "fault_injection": [],
+  "normalization_rules": [],
+  "tolerance": "行序、值和提交位置精确比较，异步轮询有界，整项最长 360 秒。",
+  "timeline": [
+    "2026-12-16T17:19:55.938949Z add-column {\"name\":\"rs\",\"connector\":{\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"},\"tasks\":[{\"id\":0,\"state\":\"RUNNING\",\"worker_id\":\"worker:8083\"}],\"type\":\"sink\"}",
+    "2026-12-16T17:19:56.763876Z add-column rows=6",
+    "2026-12-16T17:19:56.840455Z add-column PASS"
+  ],
+  "evidence": [
+    "evidence/runtime/timeline.log",
+    "evidence/runtime/input-6.jsonl",
+    "evidence/runtime/postgres.log",
+    "evidence/runtime/schema.txt",
+    "evidence/runtime/final.txt",
+    "evidence/runtime/add-column-rows.txt",
+    "evidence/runtime/add-column-state.json",
+    "evidence/runtime/database-recovery-offsets.json",
+    "evidence/runtime/worker1.log",
+    "evidence/runtime/fixture.sha256",
+    "evidence/runtime/fixture.RedshiftTest.txt"
+  ]
+}

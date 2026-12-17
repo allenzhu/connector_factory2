@@ -1,0 +1,113 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialects.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialects.java
+@@ -8,16 +8,14 @@
+ import org.slf4j.Logger;
+ import org.slf4j.LoggerFactory;
+ 
+-import java.security.AccessController;
+-import java.security.PrivilegedAction;
+ import java.util.Collection;
+ import java.util.HashSet;
+ import java.util.Iterator;
++import java.util.ServiceConfigurationError;
+ import java.util.ServiceLoader;
+ import java.util.Set;
+ import java.util.concurrent.ConcurrentMap;
+ import java.util.concurrent.ConcurrentSkipListMap;
+-import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.stream.Collectors;
+ 
+ public class DatabaseDialects {
+@@ -27,41 +25,22 @@
+         new ConcurrentSkipListMap<>();
+ 
+     private static void loadAllDialects() {
+-        LOG.debug("Searching for and loading all JDBC source dialects on the classpath");
+-        final AtomicInteger count = new AtomicInteger();
+-        AccessController.doPrivileged(
+-            new PrivilegedAction<Void>() {
+-                public Void run() {
+-                    ServiceLoader<DatabaseDialectProvider> loadedDialects =
+-                        ServiceLoader.load(DatabaseDialectProvider.class);
+-                    Iterator<DatabaseDialectProvider> dialectIterator =
+-                        loadedDialects.iterator();
+-
+-                    try {
+-                        while (dialectIterator.hasNext()) {
+-                            try {
+-                                DatabaseDialectProvider provider = dialectIterator.next();
+-                                DatabaseDialects.REGISTRY.put(
+-                                    provider.getClass().getName(), provider);
+-                                count.incrementAndGet();
+-                                DatabaseDialects.LOG.debug(
+-                                    "Found '{}' provider {}",
+-                                    provider,
+-                                    provider.getClass());
+-                                } catch (Throwable failure) {
+-                                DatabaseDialects.LOG.debug(
+-                                    "Skipping dialect provider after error while loading",
+-                                    failure);
+-                                }
+-                            }
+-                        } catch (Throwable failure) {
+-                        DatabaseDialects.LOG.debug("Error loading dialect providers", failure);
+-                        }
+-
+-                    return null;
+-                    }
+-                });
+-        LOG.debug("Registered {} source dialects", count.get());
++        Iterator<DatabaseDialectProvider> providers =
++            ServiceLoader.load(DatabaseDialectProvider.class).iterator();
++        try {
++            while (providers.hasNext()) {
++                try {
++                    DatabaseDialectProvider provider = providers.next();
++                    REGISTRY.put(provider.getClass().getName(), provider);
++                    LOG.debug("Registered dialect provider {}", provider.getClass().getName());
++                } catch (ServiceConfigurationError | LinkageError | RuntimeException failure) {
++                    LOG.warn("Failed to load a JDBC dialect provider", failure);
++                }
++            }
++        } catch (ServiceConfigurationError | LinkageError | RuntimeException failure) {
++            LOG.warn("Failed to enumerate JDBC dialect providers", failure);
++        }
++        LOG.debug("Registered {} JDBC dialects", REGISTRY.size());
+     }
+ 
+     public static DatabaseDialect findBestFor(String jdbcUrl, AbstractConfig config)
+@@ -82,6 +61,9 @@
+             }
+         }
+ 
++        if (bestMatch == null) {
++            throw new ConnectException("No JDBC dialect provider matched the configured URL");
++        }
+         LOG.debug(
+             "Using dialect {} with score {} against {}",
+             new Object[]{bestMatch, bestScore, info.subprotocol()});
+@@ -120,14 +102,8 @@
+             LOG.debug("Validated JDBC URL.");
+             return new DatabaseDialects.JdbcUrlDetails(matcher.group(1), matcher.group(2), url);
+         } else {
+-            String sanitizedUrl = sanitizeUrl(url);
+-            LOG.error("Not a valid JDBC URL: " + sanitizedUrl);
+-            throw new ConnectException("Not a valid JDBC URL: " + sanitizedUrl);
++            throw new ConnectException("Invalid JDBC URL");
+         }
+-    }
+-
+-    private static String sanitizeUrl(String url) {
+-        return url.replaceAll("(?i)([?&]([^=&]*)password([^=&]*)=)[^&]*", "$1****");
+     }
+ 
+     public static Collection<DatabaseDialectProvider> registeredDialectProviders() {
+@@ -175,7 +151,7 @@
+ 
+         @Override
+         public String toString() {
+-            return "JDBC subprotocol '" + this.subprotocol + "' and source '" + this.url + "'";
++            return "JDBC subprotocol '" + this.subprotocol + "'";
+         }
+     }
+ }

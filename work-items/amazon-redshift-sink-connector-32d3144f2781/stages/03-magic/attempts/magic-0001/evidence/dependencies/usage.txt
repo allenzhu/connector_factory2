@@ -1,0 +1,5 @@
+原包 jdeps 结果见 evidence/static/jdeps.txt，入口字节码见 evidence/static/entrypoints.txt，改写后 jdeps 结果见 evidence/compatibility/dependencies.txt。原包分析只使用分发包 lib，故缺少 worker 类。改写后 jdeps 使用 Java 17、分发包 lib、connect-api 3.9.1、kafka-clients 3.9.1 和 slf4j-api 1.7.36。
+1. 主 JAR 同时含 Redshift 入口和已重定位的 JDBC 10.8.14，详情见 metadata.txt。未独立引入另一份 JDBC 连接器。Redshift JDBC 2.2.2 的 Maven 构件与原包逐字节一致。保留 JDBC Driver 声明，补入 DatabaseDialects 和 JdbcSourceConnectorConfig 依赖的 RE2/J 1.7。
+2. ConfigKeys 和嵌套 Key 构建连接参数，ConfigValidation 系列聚合字段与数据库权限错误，Version 为 Connector、Task、RedshiftDatabaseDialect 提供版本。公共库返回 404，保留调用改用同模块私有工具源码，测试参考单元测试和 loading.txt。
+3. 主入口的 ConnectLicenseManager、LicenseConfigUtil 仅关联原许可配置和注册路径。去掉专有集成后 jdeps、生产源码、SPI 均不再依赖对应二进制。其余原分发包中的通用依赖在改写插件静态依赖和运行时资源里不再被使用。新包的 ZIP 仅用主 JAR、RE2/J、Redshift JDBC 与 Connect 提供依赖即可通过加载检查。
+4. 原嵌入 JDBC POM 明确 ojdbc8 版本 19.7.0.0，仅 OracleDatabaseDialect 的二进制浮点绑定方法引用 OraclePreparedStatement。该可选编译依赖不进入 Redshift ZIP，与原始 ZIP 一致。去掉 Oracle JAR 的独立 SPI 探针已确认 12 个方言均能注册。若自行扩展为 Oracle 写入，需补充驱动，本项目没有验证 Oracle 业务操作。

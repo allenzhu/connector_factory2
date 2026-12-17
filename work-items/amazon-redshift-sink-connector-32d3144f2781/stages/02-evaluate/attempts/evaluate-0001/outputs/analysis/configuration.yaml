@@ -1,0 +1,393 @@
+schema_version: 1
+connector_class: io.confluent.connect.aws.redshift.RedshiftSinkConnector
+configurations:
+- name: aws.redshift.domain
+  type: STRING
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: aws.redshift.port
+  type: INT
+  required: false
+  default: '5439'
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - '[0,...,65535]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: aws.redshift.database
+  type: STRING
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: aws.redshift.user
+  type: STRING
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: aws.redshift.password
+  type: PASSWORD
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: true
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: jdbc.credentials.provider.class
+  type: CLASS
+  required: false
+  default: io.confluent.connect.aws.redshift.jdbc.util.DefaultJdbcCredentialsProvider
+  importance: LOW
+  sensitive: false
+  validators:
+  - 'Any class implementing: interface io.confluent.connect.aws.redshift.jdbc.util.JdbcCredentialsProvider'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: connection.attempts
+  type: INT
+  required: false
+  default: '3'
+  importance: LOW
+  sensitive: false
+  validators:
+  - '[1,...]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: connection.backoff.ms
+  type: LONG
+  required: false
+  default: '10000'
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: insert.mode
+  type: STRING
+  required: false
+  default: insert
+  importance: HIGH
+  sensitive: false
+  validators:
+  - '[insert, upsert, update]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: batch.size
+  type: INT
+  required: false
+  default: '3000'
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - '[0,...]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: delete.enabled
+  type: BOOLEAN
+  required: false
+  default: 'false'
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values:
+  - 'false'
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: table.types
+  type: LIST
+  required: false
+  default: TABLE
+  importance: LOW
+  sensitive: false
+  validators:
+  - '[table, partitioned table, view]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: replace.null.with.default
+  type: BOOLEAN
+  required: false
+  default: 'true'
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: table.name.format
+  type: STRING
+  required: false
+  default: ${topic}
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - non-empty string
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: pk.mode
+  type: STRING
+  required: false
+  default: none
+  importance: HIGH
+  sensitive: false
+  validators:
+  - '[none, kafka, record_key, record_value]'
+  recommended_values:
+  - none
+  - kafka
+  - record_key
+  - record_value
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: pk.fields
+  type: LIST
+  required: false
+  default: ''
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: fields.whitelist
+  type: LIST
+  required: false
+  default: ''
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: db.timezone
+  type: STRING
+  required: false
+  default: UTC
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - Any valid JDK time zone
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: date.timezone
+  type: STRING
+  required: false
+  default: DB_TIMEZONE
+  importance: LOW
+  sensitive: false
+  validators:
+  - '[db_timezone, utc]'
+  recommended_values:
+  - db_timezone
+  - utc
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: timestamp.fields.list
+  type: LIST
+  required: false
+  default: ''
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: timestamp.precision.mode
+  type: STRING
+  required: false
+  default: MICROSECONDS
+  importance: LOW
+  sensitive: false
+  validators:
+  - '[microseconds, nanoseconds]'
+  recommended_values:
+  - microseconds
+  - nanoseconds
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: date.calendar.system
+  type: STRING
+  required: false
+  default: LEGACY
+  importance: LOW
+  sensitive: false
+  validators:
+  - '[LEGACY, PROLEPTIC_GREGORIAN]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: auto.create
+  type: BOOLEAN
+  required: false
+  default: 'false'
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: auto.evolve
+  type: BOOLEAN
+  required: false
+  default: 'false'
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: quote.sql.identifiers
+  type: STRING
+  required: false
+  default: ALWAYS
+  importance: MEDIUM
+  sensitive: false
+  validators: []
+  recommended_values:
+  - always
+  - never
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: mssql.use.merge.holdlock
+  type: BOOLEAN
+  required: false
+  default: 'true'
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: max.retries
+  type: INT
+  required: false
+  default: '10'
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - '[0,...]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: retry.backoff.ms
+  type: INT
+  required: false
+  default: '3000'
+  importance: MEDIUM
+  sensitive: false
+  validators:
+  - '[0,...]'
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: trim.sensitive.log
+  type: BOOLEAN
+  required: false
+  default: 'false'
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: confluent.license
+  type: PASSWORD
+  required: false
+  default: '[hidden]'
+  importance: HIGH
+  sensitive: true
+  validators:
+  - Confluent Platform license
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: confluent.topic.bootstrap.servers
+  type: LIST
+  required: true
+  default: null
+  importance: HIGH
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: confluent.topic
+  type: STRING
+  required: false
+  default: _confluent-command
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+- name: confluent.topic.replication.factor
+  type: INT
+  required: false
+  default: '3'
+  importance: LOW
+  sensitive: false
+  validators: []
+  recommended_values: []
+  evidence:
+  - evidence/static/configdef.txt
+  - evidence/run5/config.json
+notes: 默认值使用 REST 返回的字符串表示。空验证器列表代表 ConfigDef 文本未声明，仍有 DNS、端口、JDBC、权限与建表校验。trim.sensitive.log 是 REST 可见的内部项。

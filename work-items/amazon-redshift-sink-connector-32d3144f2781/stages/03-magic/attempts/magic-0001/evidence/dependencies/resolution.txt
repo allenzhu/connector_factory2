@@ -1,0 +1,87 @@
+公共依赖验证
+
+使用 curl GET 读取 Maven 标准坐标。命令中的 -w 在响应正文之后附加换行和 HTTP 状态码，计算 SHA-256 时已排除这段内容。JAR 通过 ZIP 完整性检查且含 class 文件，POM 包含 project 与对应 artifactId。未保存响应正文。HTTP 404 表示对应路径未找到，不适用于超时或其他下载错误。
+
+io.confluent:connect-utils:0.4.0  maven_central  https://repo.maven.apache.org/maven2  JAR 和 POM 均返回 HTTP 404
+io.confluent:connect-utils:0.4.0  confluent_public  https://packages.confluent.io/maven  JAR 和 POM 均返回 HTTP 404
+com.amazon.redshift:redshift-jdbc42:2.2.2  maven_central  https://repo.maven.apache.org/maven2  JAR 和 POM 均可下载
+com.google.re2j:re2j:1.7  maven_central  https://repo.maven.apache.org/maven2  JAR 和 POM 均可下载
+org.slf4j:slf4j-api:1.7.36  maven_central  https://repo.maven.apache.org/maven2  JAR 和 POM 均可下载
+org.apache.kafka:connect-api:3.9.1  maven_central  https://repo.maven.apache.org/maven2  JAR 和 POM 均可下载
+org.apache.kafka:kafka-clients:3.9.1  maven_central  https://repo.maven.apache.org/maven2  JAR 和 POM 均可下载
+com.google.guava:guava:33.7.2-jre  maven_central  https://repo.maven.apache.org/maven2  JAR 和 POM 均可下载
+com.google.code.findbugs:jsr305:3.0.2  maven_central  https://repo.maven.apache.org/maven2  JAR 和 POM 均可下载
+
+分项结果及复现命令
+
+io.confluent:connect-utils:0.4.0  maven_central  jar  HTTP 404  curl_exit=0  未找到
+2026-12-16T17:03:16+00:00  bytes=554  sha256=N/A
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/io/confluent/connect-utils/0.4.0/connect-utils-0.4.0.jar
+
+io.confluent:connect-utils:0.4.0  maven_central  pom  HTTP 404  curl_exit=0  未找到
+2026-12-16T17:03:16+00:00  bytes=554  sha256=N/A
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/io/confluent/connect-utils/0.4.0/connect-utils-0.4.0.pom
+
+io.confluent:connect-utils:0.4.0  confluent_public  jar  HTTP 404  curl_exit=0  未找到
+2026-12-16T17:03:16+00:00  bytes=353  sha256=N/A
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://packages.confluent.io/maven/io/confluent/connect-utils/0.4.0/connect-utils-0.4.0.jar
+
+io.confluent:connect-utils:0.4.0  confluent_public  pom  HTTP 404  curl_exit=0  未找到
+2026-12-16T17:03:17+00:00  bytes=333  sha256=N/A
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://packages.confluent.io/maven/io/confluent/connect-utils/0.4.0/connect-utils-0.4.0.pom
+
+com.amazon.redshift:redshift-jdbc42:2.2.2  maven_central  jar  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:17+00:00  bytes=1124945  sha256=2d96cb524f7e649500a91d5e5a531e997017c014ea336d38ebbafc4b644f3ff9
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/com/amazon/redshift/redshift-jdbc42/2.2.2/redshift-jdbc42-2.2.2.jar
+
+com.amazon.redshift:redshift-jdbc42:2.2.2  maven_central  pom  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:16+00:00  bytes=4829  sha256=febea3e931d9233ee5e1c04493d20a47f9f85e8f72925aaf3c85956991aa09c8
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/com/amazon/redshift/redshift-jdbc42/2.2.2/redshift-jdbc42-2.2.2.pom
+
+com.google.re2j:re2j:1.7  maven_central  jar  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:17+00:00  bytes=113826  sha256=4f657af51ab8bb0909bcc3eb40862d26125af8cbcf92aaaba595fed77f947bc0
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/com/google/re2j/re2j/1.7/re2j-1.7.jar
+
+com.google.re2j:re2j:1.7  maven_central  pom  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:16+00:00  bytes=933  sha256=8bb0b7ae941f572cc49c7d0315da477fcf701c59193c96a5a8fe2d59c0957a9a
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/com/google/re2j/re2j/1.7/re2j-1.7.pom
+
+org.slf4j:slf4j-api:1.7.36  maven_central  jar  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:17+00:00  bytes=41125  sha256=d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.jar
+
+org.slf4j:slf4j-api:1.7.36  maven_central  pom  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:17+00:00  bytes=2743  sha256=fb046a9c229437928bb11c2d27c8b5d773eb8a25e60cbd253d985210dedc2684
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.36/slf4j-api-1.7.36.pom
+
+org.apache.kafka:connect-api:3.9.1  maven_central  jar  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:17+00:00  bytes=109977  sha256=c26bb05b8a83654d6dca13c42511d1cd1ded3d0778447fa2f46b47e075e511d0
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/org/apache/kafka/connect-api/3.9.1/connect-api-3.9.1.jar
+
+org.apache.kafka:connect-api:3.9.1  maven_central  pom  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:17+00:00  bytes=1603  sha256=d333036ce6eabecdd95af4e32580a0765b08ccdf581f984abb8703cedd2be0b4
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/org/apache/kafka/connect-api/3.9.1/connect-api-3.9.1.pom
+
+org.apache.kafka:kafka-clients:3.9.1  maven_central  jar  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:22+00:00  bytes=9215194  sha256=7568b998572d256f0b7bc0afdc1b7a2588b8b08415c62ce314c864a6851ae9d9
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/org/apache/kafka/kafka-clients/3.9.1/kafka-clients-3.9.1.jar
+
+org.apache.kafka:kafka-clients:3.9.1  maven_central  pom  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:17+00:00  bytes=1414  sha256=700d6f1633ab96418ef99e5b24ecb043fe20521535989eb7ae1ebf92eda0103e
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/org/apache/kafka/kafka-clients/3.9.1/kafka-clients-3.9.1.pom
+
+com.google.guava:guava:33.7.2-jre  maven_central  jar  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:18+00:00  bytes=3057659  sha256=b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.jar
+
+com.google.guava:guava:33.7.2-jre  maven_central  pom  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:17+00:00  bytes=9732  sha256=5d1501a97230f90df54ea33164831a61c6714a8b2a4c6a04e90bb729581bbabc
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/com/google/guava/guava/33.7.2-jre/guava-33.7.2-jre.pom
+
+com.google.code.findbugs:jsr305:3.0.2  maven_central  jar  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:18+00:00  bytes=19936  sha256=766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar
+
+com.google.code.findbugs:jsr305:3.0.2  maven_central  pom  HTTP 200  curl_exit=0  有效
+2026-12-16T17:03:18+00:00  bytes=4286  sha256=19889dbdf1b254b2601a5ee645b8147a974644882297684c798afe5d63d78dfe
+curl -q -sS --proto =https --retry 1 --max-time 24 --connect-timeout 6 -w '\n%{http_code}' https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom

@@ -1,0 +1,155 @@
+schema_version: 1
+components:
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-licensing-extensions-0.9.56.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/static/entrypoints.txt
+  classification: license
+  rationale: 字节码仅指向原有许可管理与配置注册路径，移除该集成后没有保留引用。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/jsr305-3.0.2.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/gson-2.9.0.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/kafka-connect-aws-redshift-1.2.12.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/static/contents.txt
+  - evidence/dependencies/metadata.txt
+  classification: plugin_owned
+  source_module: kafka-connect-aws-redshift
+  rationale: 原包入口、Task、Redshift 方言及重定位 JDBC 位于同一 JAR。模块采用原 artifactId。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/jose4j-0.9.6.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/failureaccess-1.0.1.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/jspecify-1.0.1.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/j2objc-annotations-2.8.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/connect-utils-0.4.0.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/dependencies/resolution.txt
+  classification: private_rewritten
+  source_module: kafka-connect-aws-redshift
+  rationale: 配置构建、校验与版本读取仍被使用，两个公共仓库的原坐标均返回 404。只改写实际调用的工具类及其必要内部类型。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/redshift-jdbc42-2.2.2.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  classification: public_dependency
+  coordinates: com.amazon.redshift:redshift-jdbc42:2.2.2
+  public_resolution:
+    status: available
+    repository: maven_central
+    evidence:
+    - evidence/dependencies/resolution.txt
+    - evidence/dependencies/metadata.txt
+  rationale: 公开驱动 JAR 与原包 SHA-256 一致，保留 java.sql.Driver SPI。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/slf4j-api-1.7.36.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/build/resolve.log
+  classification: connect_provided
+  rationale: Connect 由 worker 提供 SLF4J API，POM 以 provided 形式编译，分发包不再携带第二份。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/protobuf-java-util-3.25.5.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/error_prone_annotations-2.18.0.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/guava-33.7.2-jre.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。
+- archive_path: confluentinc-kafka-connect-aws-redshift-1.2.12/lib/protobuf-java-3.25.5.jar
+  evidence:
+  - evidence/static/jdeps.txt
+  - evidence/dependencies/usage.txt
+  - evidence/compatibility/dependencies.txt
+  - evidence/build/distribution-contents.txt
+  - evidence/compatibility/loading.txt
+  classification: removed_unused
+  rationale: 保留的生产字节码和 SPI 不引用该组件，使用最小运行时依赖的装载探针已通过。

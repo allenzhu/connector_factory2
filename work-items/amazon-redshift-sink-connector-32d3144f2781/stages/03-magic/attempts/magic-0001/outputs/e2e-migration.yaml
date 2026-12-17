@@ -1,0 +1,118 @@
+schema_version: 1
+status: COMPLETE
+evaluate_attempt: evaluate-0001
+source_zip_sha256: 32d3144f2781d8bec3e016a73b961312297cf3c96800a5912de0b1d0281255dc
+baseline_scenario_ids:
+- record-mapping
+- task-start
+- offset-resume
+- partition-order
+- transient-retry
+- batch-backpressure
+- add-column
+- monitoring
+- database-recovery
+- worker-restart
+- broker-resume
+scenario_migrations:
+- scenario_id: record-mapping
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: task-start
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: offset-resume
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: partition-order
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: transient-retry
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: batch-backpressure
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: add-column
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: monitoring
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: database-recovery
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: worker-restart
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+- scenario_id: broker-resume
+  evaluate_test_source: outputs/e2e-tests/src/test/java/fixture/RedshiftTest.java
+  migrated_test_source: e2e-tests/src/test/java/fixture/RedshiftTest.java
+  adaptations:
+  - 入口固定为 io.automq.connect.aws.redshift.RedshiftSinkConnector。
+  - 运行 Apache Kafka 与 Connect 3.9.1，移除 original 专用加载和许可主题设置，保留测试输入、动作与断言。
+  evidence:
+  - evidence/e2e/migration.txt
+copied_paths:
+- e2e-tests/pom.xml
+- e2e-tests/src/test/java/fixture/Gateway.java
+- e2e-tests/src/test/java/fixture/MBeanSnapshot.java
+- e2e-tests/src/test/java/fixture/RedshiftTest.java
+- e2e-tests/src/test/resources/backend.sql
+- e2e-tests/src/test/resources/broker.properties
+- e2e-tests/src/test/resources/quiet.properties
+- e2e-tests/src/test/resources/worker.properties
+- e2e-tests/test-contract.yaml
+test_contract: e2e-tests/test-contract.yaml
+evidence:
+- evidence/e2e/migration.txt

@@ -1,0 +1,763 @@
+Gateway ready
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/share/java/kafka/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/share/java/kafka-serde-tools/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+[2026-12-16 16:56:51,080] WARN could not create Dir using jarFile from url file:/usr/share/java/confluent-control-center/gson-2.10.1.jar. skipping. (org.reflections.Reflections)
+java.lang.NullPointerException: Cannot invoke "java.io.File.getPath()" because "<parameter1>" is null
+	at java.base/java.util.zip.ZipFile.<init>(Unknown Source)
+	at java.base/java.util.zip.ZipFile.<init>(Unknown Source)
+	at java.base/java.util.jar.JarFile.<init>(Unknown Source)
+	at java.base/java.util.jar.JarFile.<init>(Unknown Source)
+	at java.base/java.util.jar.JarFile.<init>(Unknown Source)
+	at org.reflections.vfs.Vfs$DefaultUrlTypes$1.createDir(Vfs.java:215)
+	at org.reflections.vfs.Vfs.fromURL(Vfs.java:103)
+	at org.reflections.vfs.Vfs.fromURL(Vfs.java:95)
+	at org.reflections.Reflections.lambda$scan$2(Reflections.java:176)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
+	at java.base/java.util.HashMap$KeySpliterator.forEachRemaining(Unknown Source)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
+	at java.base/java.util.stream.ForEachOps$ForEachTask.compute(Unknown Source)
+	at java.base/java.util.concurrent.CountedCompleter.exec(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)
+[2026-12-16 16:56:51,092] WARN could not create Vfs.Dir from url. ignoring the exception and continuing (org.reflections.Reflections)
+org.reflections.ReflectionsException: Could not open url connection
+	at org.reflections.vfs.JarInputDir$1.<init>(JarInputDir.java:31)
+	at org.reflections.vfs.JarInputDir.lambda$getFiles$0(JarInputDir.java:28)
+	at org.reflections.Reflections.lambda$scan$2(Reflections.java:177)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(Unknown Source)
+	at java.base/java.util.HashMap$KeySpliterator.forEachRemaining(Unknown Source)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(Unknown Source)
+	at java.base/java.util.stream.ForEachOps$ForEachTask.compute(Unknown Source)
+	at java.base/java.util.concurrent.CountedCompleter.exec(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinTask.doExec(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinPool.scan(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinPool.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ForkJoinWorkerThread.run(Unknown Source)
+Caused by: java.io.FileNotFoundException: /usr/share/java/confluent-control-center/gson-2.10.1.jar (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(Unknown Source)
+	at java.base/java.io.FileInputStream.<init>(Unknown Source)
+	at java.base/java.io.FileInputStream.<init>(Unknown Source)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(Unknown Source)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(Unknown Source)
+	at org.reflections.vfs.JarInputDir$1.<init>(JarInputDir.java:30)
+	... 12 more
+[2026-12-16 16:56:52,303] WARN One or more plugins are missing ServiceLoader manifests may not be usable with plugin.discovery=service_load: [
+classpath	io.confluent.connect.avro.AvroConverter	converter	undefined
+file:/plugins/confluentinc-kafka-connect-aws-redshift-1.2.12/	io.confluent.connect.aws.redshift.RedshiftSinkConnector	sink	1.2.12
+classpath	io.confluent.connect.json.JsonSchemaConverter	converter	undefined
+classpath	io.confluent.connect.protobuf.ProtobufConverter	converter	undefined
+]
+Read the documentation at https://kafka.apache.org/documentation.html#connect_plugindiscovery for instructions on migrating your plugins to take advantage of the performance improvements of service_load mode. To silence this warning, set plugin.discovery=only_scan in the worker config. (org.apache.kafka.connect.runtime.isolation.Plugins)
+[2026-12-16 16:56:52,983] INFO Worker starting (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:53,292] INFO Worker started (org.apache.kafka.connect.runtime.Worker)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+java.io.IOException: Expected PostgreSQL SSLRequest
+	at fixture.Gateway.handle(Gateway.java:56)
+	at fixture.Gateway.lambda$main$0(Gateway.java:41)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:56:55,990] INFO Creating connector rs of type io.confluent.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:55,992] INFO Instantiated connector rs with version 1.2.12 of type class io.confluent.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:55,993] INFO Finished creating connector rs (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:57,239] INFO Creating task rs-0 (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:57,240] INFO Instantiated task rs-0 with version 1.2.12 of type io.confluent.connect.aws.redshift.RedshiftSinkTask (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:57,241] INFO Set up the key converter class org.apache.kafka.connect.storage.StringConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:57,241] INFO Set up the value converter class org.apache.kafka.connect.json.JsonConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:57,241] INFO Set up the header converter class org.apache.kafka.connect.storage.SimpleHeaderConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:57,243] INFO Initializing: org.apache.kafka.connect.runtime.TransformationChain{} (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 16:56:57,253] INFO WorkerSinkTask{id=rs-0} Sink task finished initialization and start (org.apache.kafka.connect.runtime.WorkerSinkTask)
+[2026-12-16 16:56:57,254] INFO WorkerSinkTask{id=rs-0} Executing sink task (org.apache.kafka.connect.runtime.WorkerSinkTask)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+[2026-12-16 16:56:59,852] ERROR Error during write operation. Attempting rollback. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:56:59,853] WARN Write of 5 records failed, remainingRetries=5 (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:56:59,854] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:115)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+[2026-12-16 16:57:01,557] ERROR Error during write operation. Attempting rollback. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:01,602] WARN Write of 5 records failed, remainingRetries=4 (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:01,615] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:115)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+[2026-12-16 16:57:03,270] ERROR Error during write operation. Attempting rollback. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:03,271] WARN Write of 5 records failed, remainingRetries=3 (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:03,273] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:115)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+[2026-12-16 16:57:05,053] ERROR Error during write operation. Attempting rollback. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:05,103] WARN Write of 5 records failed, remainingRetries=2 (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:05,114] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:115)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+[2026-12-16 16:57:06,862] ERROR Error during write operation. Attempting rollback. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:06,905] WARN Write of 5 records failed, remainingRetries=1 (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:06,907] ERROR WorkerSinkTask{id=rs-0} RetriableException from SinkTask: (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.RetriableException: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:115)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+[2026-12-16 16:57:08,479] ERROR Error during write operation. Attempting rollback. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:08,523] WARN Write of 5 records failed, remainingRetries=0 (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.receiveErrorResponse(QueryExecutorImpl.java:2566)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResultsOnThread(QueryExecutorImpl.java:2223)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1794)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.processResults(QueryExecutorImpl.java:1786)
+	at com.amazon.redshift.core.v3.QueryExecutorImpl.execute(QueryExecutorImpl.java:365)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeInternal(RedshiftStatementImpl.java:546)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.execute(RedshiftStatementImpl.java:467)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:408)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeCachedSql(RedshiftStatementImpl.java:394)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeWithFlags(RedshiftStatementImpl.java:371)
+	at com.amazon.redshift.jdbc.RedshiftStatementImpl.executeQuery(RedshiftStatementImpl.java:295)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getExtSchemaPatternMatch(RedshiftDatabaseMetaData.java:5841)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumnsLegacyHardcodedQuery(RedshiftDatabaseMetaData.java:2236)
+	at com.amazon.redshift.jdbc.RedshiftDatabaseMetaData.getColumns(RedshiftDatabaseMetaData.java:2206)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeColumns(GenericDatabaseDialect.java:725)
+	at io.confluent.connect.aws.redshift.jdbc.dialect.GenericDatabaseDialect.describeTable(GenericDatabaseDialect.java:917)
+	at io.confluent.connect.aws.redshift.jdbc.util.TableDefinitions.get(TableDefinitions.java:62)
+	at io.confluent.connect.aws.redshift.jdbc.sink.DbStructure.createOrAmendIfNecessary(DbStructure.java:64)
+	at io.confluent.connect.aws.redshift.jdbc.sink.BufferedRecords.add(BufferedRecords.java:122)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcDbWriter.write(JdbcDbWriter.java:80)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:87)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+[2026-12-16 16:57:08,524] ERROR Failing task after exhausting retries; encountered 1 exceptions on last write attempt. For complete details on each exception, please enable DEBUG logging. (io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask)
+[2026-12-16 16:57:08,524] ERROR WorkerSinkTask{id=rs-0} Task threw an uncaught and unrecoverable exception. Task is being killed and will not recover until manually restarted. Error: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+ (org.apache.kafka.connect.runtime.WorkerSinkTask)
+org.apache.kafka.connect.errors.ConnectException: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:129)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more
+[2026-12-16 16:57:08,525] ERROR WorkerSinkTask{id=rs-0} Task threw an uncaught and unrecoverable exception. Task is being killed and will not recover until manually restarted (org.apache.kafka.connect.runtime.WorkerTask)
+org.apache.kafka.connect.errors.ConnectException: Exiting WorkerSinkTask due to unrecoverable exception.
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:636)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.poll(WorkerSinkTask.java:345)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.iteration(WorkerSinkTask.java:247)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.execute(WorkerSinkTask.java:216)
+	at org.apache.kafka.connect.runtime.WorkerTask.doRun(WorkerTask.java:226)
+	at org.apache.kafka.connect.runtime.WorkerTask.run(WorkerTask.java:281)
+	at org.apache.kafka.connect.runtime.isolation.Plugins.lambda$withClassLoader$1(Plugins.java:238)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Unknown Source)
+	at java.base/java.util.concurrent.FutureTask.run(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+	at java.base/java.lang.Thread.run(Unknown Source)
+Caused by: org.apache.kafka.connect.errors.ConnectException: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:129)
+	at org.apache.kafka.connect.runtime.WorkerSinkTask.deliverMessages(WorkerSinkTask.java:606)
+	... 11 more
+Caused by: java.sql.SQLException: Exception chain:
+com.amazon.redshift.util.RedshiftException: ERROR: relation "svv_external_schemas" does not exist
+  Position: 15
+
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.getAllMessagesException(JdbcSinkTask.java:162)
+	at io.confluent.connect.aws.redshift.jdbc.sink.JdbcSinkTask.put(JdbcSinkTask.java:108)
+	... 12 more

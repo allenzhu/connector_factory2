@@ -1,0 +1,34 @@
+Gateway ready
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/share/java/kafka/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/share/java/kafka-serde-tools/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+[2026-12-16 17:00:18,809] WARN One or more plugins are missing ServiceLoader manifests may not be usable with plugin.discovery=service_load: [
+classpath	io.confluent.connect.avro.AvroConverter	converter	undefined
+file:/plugins/confluentinc-kafka-connect-aws-redshift-1.2.12/	io.confluent.connect.aws.redshift.RedshiftSinkConnector	sink	1.2.12
+classpath	io.confluent.connect.json.JsonSchemaConverter	converter	undefined
+classpath	io.confluent.connect.protobuf.ProtobufConverter	converter	undefined
+]
+Read the documentation at https://kafka.apache.org/documentation.html#connect_plugindiscovery for instructions on migrating your plugins to take advantage of the performance improvements of service_load mode. To silence this warning, set plugin.discovery=only_scan in the worker config. (org.apache.kafka.connect.runtime.isolation.Plugins)
+[2026-12-16 17:00:19,311] INFO Worker starting (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:19,476] INFO Worker started (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,840] WARN [Worker clientId=connect-worker:8083, groupId=redshift-workers] Catching up to assignment's config offset. (org.apache.kafka.connect.runtime.distributed.DistributedHerder)
+[2026-12-16 17:00:22,853] INFO Creating connector rs of type io.confluent.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,854] INFO Creating task rs-0 (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,857] INFO Instantiated connector rs with version 1.2.12 of type class io.confluent.connect.aws.redshift.RedshiftSinkConnector (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,858] INFO Instantiated task rs-0 with version 1.2.12 of type io.confluent.connect.aws.redshift.RedshiftSinkTask (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,858] INFO Finished creating connector rs (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,859] INFO Set up the key converter class org.apache.kafka.connect.storage.StringConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,860] INFO Set up the value converter class org.apache.kafka.connect.json.JsonConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,860] INFO Set up the header converter class org.apache.kafka.connect.storage.SimpleHeaderConverter for task rs-0 using the worker config (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,862] INFO Initializing: org.apache.kafka.connect.runtime.TransformationChain{} (org.apache.kafka.connect.runtime.Worker)
+[2026-12-16 17:00:22,901] INFO WorkerSinkTask{id=rs-0} Sink task finished initialization and start (org.apache.kafka.connect.runtime.WorkerSinkTask)
+[2026-12-16 17:00:22,911] INFO WorkerSinkTask{id=rs-0} Executing sink task (org.apache.kafka.connect.runtime.WorkerSinkTask)
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Ignoring startup extension driver_version
+Ignoring startup extension os_version
+Ignoring startup extension client_protocol_version
+Resolving JDBC columns via local_catalog

@@ -1,0 +1,39 @@
+$ python3 /Users/jiezhu/github/connector_factory2/work-items/amazon-redshift-sink-connector-32d3144f2781/stages/04-optimize/attempts/optimize-0001/evidence/changes/locate.py 
+kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/util/LogUtil.java
+50: newSqlException.setStackTrace(oldSqlException.getStackTrace());
+63: newBatchUpdateException.setStackTrace(oldBatchUpdateException.getStackTrace());
+kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/DbStructure.java
+56: log.warn("Could not refresh table definition", failure);
+127: "Amending {} to add missing fields:{} maxRetries:{} with SQL: {}",
+138: failure);
+kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcSinkTask.java
+76: log.error("Unable to create or alter table", failure);
+82: SQLException loggedException = LogUtil.redactSensitiveData(failure);
+95: this.getAllMessagesException(loggedException);
+136: log.debug("Unable to create or alter table", failure);
+137: this.reporter.report(record, failure);
+141: this.getAllMessagesException(LogUtil.redactSensitiveData(failure));
+149: private SQLException getAllMessagesException(SQLException sqle) {
+176: log.warn("Error while closing the {} dialect: ", this.dialect.name(), failure);
+kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/DatabaseDialects.java
+11: import java.security.AccessController;
+32: AccessController.doPrivileged(
+54: failure);
+58: DatabaseDialects.LOG.debug("Error loading dialect providers", failure);
+kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/GenericDatabaseDialect.java
+200: glog.warn("Error while closing connection to {}", this.jdbcDriverInfo, failure);
+240: throw new ConnectException("Unable to get JDBC driver information", failure);
+398: throw new ConnectException("Unable to get identifier metadata", failure);
+402: glog.warn("Unable to get identifier metadata; using default rules", failure);
+512: failure);
+1717: failure);
+1753: "Invalid class for: jdbc.credentials.provider.class", failure);
+kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/dialect/PostgreSqlDatabaseDialect.java
+90: log.warn(warningMessage, failure);
+450: newValue = valueCollection.toArray(new String[0]);
+kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/validation/RedshiftConfigValidation.java
+183: new String[0]);
+e2e-tests/pom.xml
+9: <dependencies>
+
+exit_code=0

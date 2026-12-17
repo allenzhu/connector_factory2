@@ -1,0 +1,66 @@
+--- a/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcSinkTask.java
++++ b/kafka-connect-aws-redshift/src/main/java/io/automq/connect/aws/redshift/jdbc/sink/JdbcSinkTask.java
+@@ -85,12 +85,6 @@
+                     records.size(),
+                     this.remainingRetries,
+                     loggedException);
+-                int totalExceptions = 0;
+-
+-                for (Throwable e : failure) {
+-                    totalExceptions++;
+-                }
+-
+                 SQLException sqlAllMessagesException =
+                     this.getAllMessagesException(loggedException);
+                 if (this.remainingRetries > 0) {
+@@ -104,15 +98,9 @@
+ 
+                 if (this.reporter == null) {
+                     log.error(
+-                        "Failing task after exhausting retries; encountered {} exceptions on"
+-                            + " last write attempt. For complete details on each exception,"
+-                            + " please enable DEBUG logging.",
+-                        totalExceptions);
+-                    int exceptionCount = 1;
+-
+-                    for (Throwable e : loggedException) {
+-                        log.debug("Exception {}:", exceptionCount++, e);
+-                    }
++                        "Failing task after exhausting retries for {} records",
++                        recordsCount,
++                        loggedException);
+ 
+                     throw new ConnectException(sqlAllMessagesException);
+                 }
+@@ -147,16 +135,13 @@
+     }
+ 
+     private SQLException getAllMessagesException(SQLException sqle) {
+-        String sqleAllMessages = "Exception chain:" + System.lineSeparator();
+-
+-        for (Throwable e : sqle) {
+-            sqleAllMessages = sqleAllMessages + e + System.lineSeparator();
++        StringBuilder messages = new StringBuilder("Exception chain:").append(System.lineSeparator());
++        for (Throwable cause : sqle) {
++            messages.append(cause).append(System.lineSeparator());
+         }
+-
+-        SQLException sqlAllMessagesException = new SQLException(sqleAllMessages);
+-        sqlAllMessagesException.setNextException(sqle);
+-        sqlAllMessagesException.initCause(sqle);
+-        return sqlAllMessagesException;
++        SQLException chain = new SQLException(messages.toString(), sqle.getSQLState(), sqle.getErrorCode(), sqle);
++        chain.setNextException(sqle);
++        return chain;
+     }
+ 
+     public void flush(Map<TopicPartition, OffsetAndMetadata> map) {
+@@ -173,7 +158,7 @@
+                     this.dialect.close();
+                 }
+             } catch (Throwable failure) {
+-                log.warn("Error while closing the {} dialect: ", this.dialect.name(), failure);
++                log.warn("Error closing the {} dialect", this.dialect.name(), LogUtil.redactSensitiveData(failure));
+             } finally {
+                 this.dialect = null;
+             }
